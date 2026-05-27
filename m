@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asyncapi: init at 6.0.0
-Date: Mon, 25 May 2026 13:39:59 +0000
-Message-ID: <495016.merged.1779716399@nixpkgs.nixlore.dev>
-In-Reply-To: <495016@nixpkgs.nixlore.dev>
-References: <495016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] nixos/kopia: init module
+Date: Wed, 27 May 2026 23:08:37 +0000
+Message-ID: <494870.c4559415883@nixpkgs.nixlore.dev>
+In-Reply-To: <494870@nixpkgs.nixlore.dev>
+References: <494870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495016
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#issuecomment-4559415883
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fffa7978e65ab39ba5f6a1af8f442b5374d1e97.
+Hey @efficacy38, are you still working on this? I'd love to see this land
+
+I have some time on my hands right now and would like to help out ^^
