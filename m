@@ -1,50 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.webdriver-manager: 4.0.2 -> 4.1.1
-Date: Wed, 27 May 2026 09:44:00 +0000
-Message-ID: <524766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.webdriver-manager: 4.0.2 -> 4.1.1
+Date: Wed, 27 May 2026 09:44:01 +0000
+Message-ID: <524766.patch.0671b2b90b49@nixpkgs.nixlore.dev>
+In-Reply-To: <524766@nixpkgs.nixlore.dev>
+References: <524766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524766/commits/0671b2b90b49ae9d36bcb4731d841750b3b5e207
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/SergeyPirogov/webdriver_manager/blob/4.1.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524766
-base-commit: 6173d6d5a5c5013781eb218c7fc4675ba42bf7b8
+ .../python-modules/webdriver-manager/default.nix            | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/webdriver-manager/default.nix b/pkgs/development/python-modules/webdriver-manager/default.nix
+index 284c31e74c26..d48f10d11a5f 100644
+--- a/pkgs/development/python-modules/webdriver-manager/default.nix
++++ b/pkgs/development/python-modules/webdriver-manager/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   packaging,
+   pybrowsers,
++  pytest-cov-stub,
+   pytestCheckHook,
+   python-dotenv,
+   requests,
+@@ -13,14 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "webdriver-manager";
+-  version = "4.0.2";
++  version = "4.1.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "SergeyPirogov";
+     repo = "webdriver_manager";
+     tag = "v${version}";
+-    hash = "sha256-ZmrQa/2vPwYgSvY3ZUvilg4RizVXpu5hvJJBQVXkK8E=";
++    hash = "sha256-MqLM1mSfoirBaJYKkikNuS2XPWPTM2MQNgEwhtp+2ek=";
+   };
+ 
+   __darwinAllowLocalNetworking = true;
+@@ -35,6 +36,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pybrowsers
++    pytest-cov-stub
+     pytestCheckHook
+     selenium
+   ];
