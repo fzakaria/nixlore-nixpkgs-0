@@ -1,15 +1,17 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lstk: 0.6.0 -> 0.9.0
-Date: Wed, 27 May 2026 13:19:01 +0000
-Message-ID: <524047.c4554866071@nixpkgs.nixlore.dev>
-In-Reply-To: <524047@nixpkgs.nixlore.dev>
-References: <524047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.djangorestframework: 3.16.1 -> 3.17.1
+Date: Wed, 27 May 2026 13:26:04 +0000
+Message-ID: <523937.rc3311052647@nixpkgs.nixlore.dev>
+In-Reply-To: <523937.patch.0ec6254be07c@nixpkgs.nixlore.dev>
+References: <523937@nixpkgs.nixlore.dev> <523937.patch.0ec6254be07c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524047#issuecomment-4554866071
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523937#discussion_r3311052647
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @pbsds
+> diff --git a/pkgs/development/python-modules/drf-flex-fields/drf-3.17-compat.patch b/pkgs/development/python-modules/drf-flex-fields/drf-3.17-compat.patch
+
+This patch should be sent upstream.
