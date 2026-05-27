@@ -1,48 +1,54 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/43] arkpandora_ttf: switch to finalAttrs pattern
-Date: Wed, 27 May 2026 14:53:29 +0000
-Message-ID: <524874.patch.d5c4bb1576e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/43] arp-scan: switch to finalAttrs pattern
+Date: Wed, 27 May 2026 14:53:30 +0000
+Message-ID: <524874.patch.e206bd6fd794@nixpkgs.nixlore.dev>
 In-Reply-To: <524874@nixpkgs.nixlore.dev>
 References: <524874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524874/commits/d5c4bb1576e4f2fa96c007acdd471d9c9ee1a07e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524874/commits/e206bd6fd794ddc65fc1c9defc9510cd1aa087f1
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/arkpandora_ttf/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ar/arp-scan/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ar/arkpandora_ttf/package.nix b/pkgs/by-name/ar/arkpandora_ttf/package.nix
-index 177f98237f8c..be7aab21f28b 100644
---- a/pkgs/by-name/ar/arkpandora_ttf/package.nix
-+++ b/pkgs/by-name/ar/arkpandora_ttf/package.nix
-@@ -4,15 +4,15 @@
-   fetchurl,
+diff --git a/pkgs/by-name/ar/arp-scan/package.nix b/pkgs/by-name/ar/arp-scan/package.nix
+index 0efca7f8033f..dea9f8e42486 100644
+--- a/pkgs/by-name/ar/arp-scan/package.nix
++++ b/pkgs/by-name/ar/arp-scan/package.nix
+@@ -8,14 +8,14 @@
+   perlPackages,
  }:
  
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arkpandora";
-   version = "2.04";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "arp-scan";
+   version = "1.10.0";
  
-   src = fetchurl {
-     urls = [
--      "http://distcache.FreeBSD.org/ports-distfiles/ttf-arkpandora-${version}.tgz"
--      "ftp://ftp.FreeBSD.org/pub/FreeBSD/ports/distfiles/ttf-arkpandora-${version}.tgz"
--      "http://www.users.bigpond.net.au/gavindi/ttf-arkpandora-${version}.tgz"
-+      "http://distcache.FreeBSD.org/ports-distfiles/ttf-arkpandora-${finalAttrs.version}.tgz"
-+      "ftp://ftp.FreeBSD.org/pub/FreeBSD/ports/distfiles/ttf-arkpandora-${finalAttrs.version}.tgz"
-+      "http://www.users.bigpond.net.au/gavindi/ttf-arkpandora-${finalAttrs.version}.tgz"
-     ];
-     hash = "sha256-ofyVPJjQD8w+8WgETF2UcJlfbSsKQgBsH3ob+yjvrpo=";
+   src = fetchFromGitHub {
+     owner = "royhills";
+     repo = "arp-scan";
+-    tag = version;
++    tag = finalAttrs.version;
+     sha256 = "sha256-BS+ItZd6cSMX92M6XGYrIeAiCB2iBdvbMvKdLfwawLQ=";
    };
-@@ -30,4 +30,4 @@ stdenvNoCC.mkDerivation rec {
-     description = "Font, metrically identical to Arial and Times New Roman";
-     license = lib.licenses.bitstreamVera;
+ 
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     for binary in get-{oui,iab}; do
+-      wrapProgram "$out/bin/$binary" --set PERL5LIB "${perlPackages.makeFullPerlPath perlModules}"
++      wrapProgram "$out/bin/$binary" --set PERL5LIB "${perlPackages.makeFullPerlPath finalAttrs.perlModules}"
+     done;
+   '';
+ 
+@@ -62,4 +62,4 @@ stdenv.mkDerivation rec {
+     ];
+     mainProgram = "arp-scan";
    };
 -}
 +})
