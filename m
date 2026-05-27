@@ -1,17 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitoxide - Command Injection via Partial .gitmodules Override in gix-submodule
-Date: Wed, 27 May 2026 15:13:22 +0000
-Message-ID: <524783.c4555875954@nixpkgs.nixlore.dev>
-In-Reply-To: <524783@nixpkgs.nixlore.dev>
-References: <524783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faac: 1.31.1 -> 1.50
+Date: Wed, 27 May 2026 15:13:44 +0000
+Message-ID: <524576.rc3311785258@nixpkgs.nixlore.dev>
+In-Reply-To: <524576.patch.9e03c05be69d@nixpkgs.nixlore.dev>
+References: <524576@nixpkgs.nixlore.dev> <524576.patch.9e03c05be69d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524783#issuecomment-4555875954
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524576#discussion_r3311785258
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The versioning in https://github.com/GitoxideLabs/gitoxide/security/advisories/GHSA-f26g-jm89-4g65 is a bit weird as one is from the `gix-submodule`'s crate and the other one is from the `gix`'s crate. 
-The `unstable-` and `release-26.05` branches are fine as they are already on the latest version. Will draft a backport for the `release-25.11`.
-This should be resolved with version `0.52.1`+.
+> diff --git a/pkgs/by-name/fa/faac/package.nix b/pkgs/by-name/fa/faac/package.nix
+> @@ -2,33 +2,36 @@
+>    lib,
+>    stdenv,
+>    fetchFromGitHub,
+> -  autoreconfHook,
+> -  mp4v2Support ? true,
+> -  mp4v2,
+
+Only thing related to that I could find is https://github.com/knik0/faac/pull/38 which suggests it is not required anymore and that fact that the code does not reference it at all.
