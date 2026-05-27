@@ -1,256 +1,27 @@
-From: "Alexey Babkin" <babkin.alexey.1805@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modelio: init at 5.4.1
-Date: Wed, 27 May 2026 19:36:37 +0000
-Message-ID: <524977.patch.ab7d8e0a70af@nixpkgs.nixlore.dev>
-In-Reply-To: <524977@nixpkgs.nixlore.dev>
-References: <524977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantarell-fonts: 0.303.1 -> 0.311
+Date: Wed, 27 May 2026 19:37:03 +0000
+Message-ID: <524947.c4558037114@nixpkgs.nixlore.dev>
+In-Reply-To: <524947@nixpkgs.nixlore.dev>
+References: <524947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524977/commits/ab7d8e0a70afc17db2c7f780627acbec7c15b930
-X-GitHub-Login: alsebrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524947#issuecomment-4558037114
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Hermes Agent <hermes-agent@nousresearch.com> (DeepSeek/deepseek-v4-flash)
----
- maintainers/maintainer-list.nix     |   6 +
- pkgs/by-name/mo/modelio/package.nix | 212 ++++++++++++++++++++++++++++
- 2 files changed, 218 insertions(+)
- create mode 100644 pkgs/by-name/mo/modelio/package.nix
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a57e00aa135e..23c17e39a63e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1479,6 +1479,12 @@
-     githubId = 89567766;
-     name = "Zynix";
-   };
-+  alsebrus = {
-+    email = "babkin.alexey.1805@gmail.com";
-+    github = "alsebrus";
-+    githubId = 9195682;
-+    name = "alsebrus";
-+  };
-   alternateved = {
-     email = "alternateved@pm.me";
-     github = "alternateved";
-diff --git a/pkgs/by-name/mo/modelio/package.nix b/pkgs/by-name/mo/modelio/package.nix
-new file mode 100644
-index 000000000000..3805468a110f
---- /dev/null
-+++ b/pkgs/by-name/mo/modelio/package.nix
-@@ -0,0 +1,212 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  autoPatchelfHook,
-+  makeWrapper,
-+  unzip,
-+  gtk3,
-+  glib,
-+  atk,
-+  gdk-pixbuf,
-+  cairo,
-+  pango,
-+  openjdk11,
-+  freetype,
-+  fontconfig,
-+  libnotify,
-+  cups,
-+  alsa-lib,
-+  nspr,
-+  nss,
-+  libsecret,
-+  libGLU,
-+  libGL,
-+  webkitgtk_4_1,
-+  glib-networking,
-+  libx11,
-+  libxext,
-+  libxrender,
-+  libxi,
-+  libxtst,
-+  libxxf86vm,
-+  libxcursor,
-+  libxfixes,
-+  libxcomposite,
-+  libxdamage,
-+  libxrandr,
-+  libxkbfile,
-+  lcms2,
-+}:
-+
-+let
-+  modelioVersion = "5.4";
-+  swtJar = "org.eclipse.swt.gtk.linux.x86_64_3.120.0.v20220530-1036.jar";
-+
-+  # SWT 3.120 hardcodes dlopen("libwebkit2gtk-4.0.so.37") but nixpkgs
-+  # only ships webkitgtk_4_1 (soname libwebkit2gtk-4.1.so.0).
-+  # The 4.0->4.1 change was solely a libsoup2->libsoup3 switch; the
-+  # webkit2gtk C API and ABI are otherwise identical.
-+  webkitCompat = stdenvNoCC.mkDerivation {
-+    name = "webkitgtk-4.0-compat";
-+    dontUnpack = true;
-+    installPhase = ''
-+      mkdir -p $out/lib
-+      ln -s ${lib.getLib webkitgtk_4_1}/lib/libwebkit2gtk-4.1.so.0 $out/lib/libwebkit2gtk-4.0.so.37
-+    '';
-+  };
-+
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "modelio";
-+  version = "5.4.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/ModelioOpenSource/Modelio/releases/download/v${finalAttrs.version}/modelio-open-source-${finalAttrs.version}_amd64.deb";
-+    hash = "sha256-cg7ruIYpOgz2nfax37M8sUs89Qvbb5PMudyR0ZNiURo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    makeWrapper
-+    unzip
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-+    glib
-+    atk
-+    gdk-pixbuf
-+    cairo
-+    pango
-+    freetype
-+    fontconfig
-+    libnotify
-+    cups
-+    alsa-lib
-+    nspr
-+    nss
-+    libsecret
-+    libGLU
-+    libGL
-+    webkitgtk_4_1
-+    openjdk11
-+    lcms2
-+    libx11
-+    libxext
-+    libxrender
-+    libxi
-+    libxtst
-+    libxxf86vm
-+    libxcursor
-+    libxfixes
-+    libxcomposite
-+    libxdamage
-+    libxrandr
-+    libxkbfile
-+  ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  dontWrapPrograms = true;
-+  dontBuild = true;
-+  sourceRoot = ".";
-+
-+  unpackPhase = ''
-+    mkdir -p extracted
-+    cd extracted
-+    ar x "$src"
-+    tar xf data.tar.xz
-+    cd ..
-+  '';
-+
-+  installPhase = ''
-+        runHook preInstall
-+
-+        mkdir -p "$out/lib"
-+        cp -r extracted/usr/lib/modelio-open-source${modelioVersion}/* "$out/lib/"
-+        mkdir -p "$out/share"
-+        if [ -d extracted/usr/share ]; then
-+          cp -r extracted/usr/share/* "$out/share/"
-+        fi
-+
-+        # Use nixpkgs OpenJDK instead of bundled one
-+        rm -rf "$out/lib/jre"
-+
-+        cat > "$out/lib/modelio.config" <<'CONFIG_EOF'
-+    MODELIO_PATH=@out@/lib
-+    SWT_GTK3=1
-+    SWT_WEBKIT2=1
-+    UBUNTU_MENUPROXY=0
-+    LIBOVERLAY_SCROLLBAR=0
-+    CONFIG_EOF
-+        substituteInPlace "$out/lib/modelio.config" --replace "@out@" "$out"
-+
-+        runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    # Pre-extract SWT native libraries from the SWT GTK jar
-+    mkdir -p "$out/lib/swt-native"
-+    unzip -o "$out/lib/plugins/${swtJar}" "*.so" -d "$out/lib/swt-native/" 2>/dev/null || true
-+    rm -f "$out/lib/swt-native/libswt-awt"*
-+    # Create symlinks for all possible SWT library name variants
-+    for lib in "$out/lib/swt-native/"*.so; do
-+      base=$(basename "$lib")
-+      simple=$(echo "$base" | sed 's/-[0-9]*r[0-9]*\.so$/.so/')
-+      if [ "$simple" != "$base" ] && [ ! -f "$out/lib/swt-native/$simple" ]; then
-+        ln -sf "$base" "$out/lib/swt-native/$simple"
-+      fi
-+      base_only=$(echo "$base" | sed 's/-gtk-[0-9]*r[0-9]*\.so$/.so/')
-+      if [ "$base_only" != "$base" ] && [ "$base_only" != "$simple" ] && [ ! -f "$out/lib/swt-native/$base_only" ]; then
-+        ln -sf "$base" "$out/lib/swt-native/$base_only"
-+      fi
-+    done
-+
-+    # Fix modelio.sh paths
-+    substituteInPlace "$out/lib/modelio.sh" \
-+      --replace-fail 'MODELIO_PATH="$(getModelioInstallPath "$0")"' \
-+        "MODELIO_PATH=$out/lib" \
-+      --replace-fail '/etc/modelio-open-source5.2/modelio.config' \
-+        "$out/lib/modelio.config"
-+
-+    chmod +x "$out/lib/modelio" "$out/lib/modelio.sh" 2>/dev/null || true
-+
-+    # Add java.library.path for SWT native libraries
-+    echo "-Djava.library.path=$out/lib/swt-native" >> "$out/lib/modelio.ini"
-+
-+    makeWrapper "$out/lib/modelio.sh" "$out/bin/modelio" \
-+      --prefix LD_LIBRARY_PATH : "$out/lib/swt-native:${webkitCompat}/lib" \
-+      --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules" \
-+      --prefix PATH : "${openjdk11}/bin" \
-+      --set JAVA_HOME "${openjdk11.home}" \
-+      --set SWT_GTK3 "1" \
-+      --set SWT_WEBKIT2 "1" \
-+      --set GDK_BACKEND "x11" \
-+      --set UBUNTU_MENUPROXY "0" \
-+      --set LIBOVERLAY_SCROLLBAR "0"
-+
-+    # Fix desktop file
-+    if [ -f "$out/share/applications/modelio-open-source${modelioVersion}.desktop" ]; then
-+      substituteInPlace "$out/share/applications/modelio-open-source${modelioVersion}.desktop" \
-+        --replace-fail "/usr/bin/modelio-open-source${modelioVersion}" "modelio"
-+    fi
-+  '';
-+
-+  meta = {
-+    description = "Open Source UML/BPMN modeler (Eclipse RCP-based)";
-+    longDescription = ''
-+      Modelio is a modeling solution offering a wide range of functionality
-+      based on commonly used standards for enterprise architecture, software
-+      development and systems engineering. It supports UML2 and BPMN standards.
-+    '';
-+    homepage = "https://www.modelio.org/";
-+    changelog = "https://github.com/ModelioOpenSource/Modelio/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ alsebrus ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "modelio";
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524947`
+Commit: `991cfacaba4ecd96e96b34f7345a26939672c796`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cantarell-fonts
