@@ -1,50 +1,52 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libyang - Heap Use-After-Free Write in XML Metadata Parsing
-Date: Wed, 27 May 2026 10:05:11 +0000
-Message-ID: <524779@nixpkgs.nixlore.dev>
+Subject: GNU libredwg Dwgbmp Utility bits.c bit_read_RC heap-based overflow
+Date: Wed, 27 May 2026 10:05:19 +0000
+Message-ID: <524780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524780
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-41401](https://nvd.nist.gov/vuln/detail/CVE-2026-41401)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1726)
-- affected package maintainers: cc @woffs
+- [CVE-2026-9605](https://nvd.nist.gov/vuln/detail/CVE-2026-9605)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1727)
+- affected package maintainers: cc @thorstenweber83
 
 ## Description
 
-libyang before 5.2.6 contains a heap use-after-free write vulnerability in lyd_parser_set_data_flags that incorrectly updates metadata list pointers when freeing non-head default metadata entries. Attackers can trigger this vulnerability by submitting crafted YANG XML documents with specific metadata attributes to applications parsing untrusted XML data, causing process crashes or potential code execution.
+A flaw has been found in GNU libredwg up to 0.13.4.8160. This issue affects the function bit_read_RC of the file bits.c of the component Dwgbmp Utility. This manipulation causes heap-based buffer overflow. The attack is possible to be carried out remotely. The exploit has been published and may be used. Patch name: 8f03865f37f5d4ffd616fef802acc980be54d300. Applying a patch is the recommended action to fix this issue.
 
 ## References
 
-- [GHSA Advisory GHSA-9f49-8x56-jmjc](https://github.com/CESNET/libyang/security/advisories/GHSA-9f49-8x56-jmjc) (`exploit`, `vendor-advisory`)
-- [https://github.com/CESNET/libyang/commit/6b5ed47ee674fbe86b31bbebc4ff26889aeff38c](https://github.com/CESNET/libyang/commit/6b5ed47ee674fbe86b31bbebc4ff26889aeff38c) (`patch`)
-- [Anthropic CVD Finding ANT-2026-TZQ1KH7E](https://red.anthropic.com/2026/cvd/findings/ANT-2026-TZQ1KH7E) (`third-party-advisory`, `exploit`)
+- [VDB-365678 | GNU libredwg Dwgbmp Utility bits.c bit_read_RC heap-based overflow](https://vuldb.com/vuln/365678) (`vdb-entry`, `technical-description`)
+- https://github.com/LibreDWG/libredwg/issues/1248 (`issue-tracking`)
+- https://github.com/HackC0der/CVE-Repos/blob/main/libredwg/libredwg_6d6a339_heap_oob_write_read_2004_compressed_section.dwg (`exploit`)
+- https://github.com/LibreDWG/libredwg/commit/8f03865f37f5d4ffd616fef802acc980be54d300 (`patch`)
 
-**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**5.5 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -57,10 +59,12 @@ libyang before 5.2.6 contains a heap use-after-free write vulnerability in lyd_p
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
 Affected packages
-- `libyang` (3.13.6@nixos-25.11, 3.13.6@nixos-unstable)
+- `libredwg` (0.13.3@nixos-25.11, 0.13.4@nixos-unstable)
+- `python312Packages.libredwg` (0.13.3@nixos-25.11)
+- `python313Packages.libredwg` (0.13.3@nixos-25.11, 0.13.4@nixos-unstable)
+- `python314Packages.libredwg` (0.13.4@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/524779
+GitHub: https://github.com/NixOS/nixpkgs/issues/524780
