@@ -1,27 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitmproxy2swagger: 0.14.0 -> 0.15.0
-Date: Wed, 27 May 2026 09:27:55 +0000
-Message-ID: <524741.c4553263824@nixpkgs.nixlore.dev>
-In-Reply-To: <524741@nixpkgs.nixlore.dev>
-References: <524741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] gnat16Packages.{gprbuild{,-boot},gnatcoll-core}: fix build
+Date: Wed, 27 May 2026 09:28:03 +0000
+Message-ID: <524753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524741#issuecomment-4553263824
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524753
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #523094.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 524741`
-Commit: `843ac01b45807c058ea2620d57f87f904f02e5de`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mitmproxy2swagger
+GitHub: https://github.com/NixOS/nixpkgs/pull/524753
+base-commit: 8193eb6f3edbba166e1bde4fcd13fa62f0e918ff
