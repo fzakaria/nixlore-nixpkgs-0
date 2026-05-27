@@ -1,66 +1,15 @@
-From: "Eric Roberts" <eric@ericroberts.dev>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] karakeep: 0.31.0 -> 0.32.0
-Date: Wed, 27 May 2026 11:02:50 +0000
-Message-ID: <524809.patch.4dc5ccb246ee@nixpkgs.nixlore.dev>
-In-Reply-To: <524809@nixpkgs.nixlore.dev>
-References: <524809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] openblas: 0.3.32 -> 0.3.33
+Date: Wed, 27 May 2026 11:06:24 +0000
+Message-ID: <524608.merged.1779879984@nixpkgs.nixlore.dev>
+In-Reply-To: <524608@nixpkgs.nixlore.dev>
+References: <524608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524809/commits/4dc5ccb246ee1718497b1c2caccef06b1005e252
-X-GitHub-Login: three
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524608
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/karakeep/package.nix                      | 6 +++---
- .../ka/karakeep/patches/dont-lock-pnpm-version.patch      | 8 +-------
- 2 files changed, 4 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
-index c4c19194f9ef..31c3823c1ff2 100644
---- a/pkgs/by-name/ka/karakeep/package.nix
-+++ b/pkgs/by-name/ka/karakeep/package.nix
-@@ -18,13 +18,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "karakeep";
--  version = "0.31.0";
-+  version = "0.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "karakeep-app";
-     repo = "karakeep";
-     tag = "cli/v${finalAttrs.version}";
--    hash = "sha256-++aNTkLOkwgkzRxg/WdrHfchXQwUUir0qqmb7WfdZJ0=";
-+    hash = "sha256-P88DQi0T7tmBH7cjs8/Hz77bU0oG7u67XPoLsdePNhI=";
-   };
- 
-   patches = [
-@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
-     };
- 
-     fetcherVersion = 3;
--    hash = "sha256-+MbKG0h3cD0kZua0OkdQsUeTjAY4ysK41KXUSaOSKHA=";
-+    hash = "sha256-aT4JPx3iYw4kw8GHXKWMnelSVT0q2S3PK8DgSCQCyKQ=";
-   };
-   buildPhase = ''
-     runHook preBuild
-diff --git a/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch b/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch
-index 43a546386af8..b9e5609b33f0 100644
---- a/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch
-+++ b/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch
-@@ -5,12 +5,6 @@ requirement.
- ---
- --- a/package.json
- +++ b/package.json
--@@ -32,7 +32,7 @@
--     "turbo": "^2.1.2"
--   },
--   "prettier": "@karakeep/prettier-config",
-+@@ -40 +40 @@
- -  "packageManager": "pnpm@9.15.9",
- +  "packageManager": "pnpm",
--   "pnpm": {
--     "patchedDependencies": {
--       "xcode@3.0.1": "patches/xcode@3.0.1.patch"
+Merged into staging-26.05 as 822ce43c172d89f4f0c237fcef38ad02c1c1959d.
