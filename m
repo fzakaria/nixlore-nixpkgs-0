@@ -1,51 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.twscrape: migrate to finalAttrs
-Date: Wed, 27 May 2026 11:12:32 +0000
-Message-ID: <524810.patch.96b3f086476c@nixpkgs.nixlore.dev>
-In-Reply-To: <524810@nixpkgs.nixlore.dev>
-References: <524810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] project-graph: init at 3.0.7
+Date: Wed, 27 May 2026 11:16:03 +0000
+Message-ID: <524799.rc3310459337@nixpkgs.nixlore.dev>
+In-Reply-To: <524799.patch.2391734f4f4c@nixpkgs.nixlore.dev>
+References: <524799@nixpkgs.nixlore.dev> <524799.patch.2391734f4f4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524810/commits/96b3f086476c4ed26646ff7ed947cd27a8f35e9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524799#discussion_r3310459337
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/twscrape/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/pr/project-graph/package.nix b/pkgs/by-name/pr/project-graph/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +  webkitgtk_4_1,
+> +  glib-networking,
+> +  wrapGAppsHook4,
+> +  pnpmConfigHook,
+> +  jq,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-diff --git a/pkgs/development/python-modules/twscrape/default.nix b/pkgs/development/python-modules/twscrape/default.nix
-index a85ac5d68acd..c0704a289e3d 100644
---- a/pkgs/development/python-modules/twscrape/default.nix
-+++ b/pkgs/development/python-modules/twscrape/default.nix
-@@ -14,7 +14,7 @@
-   pytest-httpx,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "twscrape";
-   version = "0.18.1";
-   pyproject = true;
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "vladkens";
-     repo = "twscrape";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-FQYBC/b2L+c6UtqMZcsuVom01n0sRpBvMTnE2zZh86U=";
-   };
- 
-@@ -50,8 +50,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Twitter API scrapper with authorization support";
-     homepage = "https://github.com/vladkens/twscrape";
--    changelog = "https://github.com/vladkens/twscrape/releases/tag/v${version}";
-+    changelog = "https://github.com/vladkens/twscrape/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.amadejkastelic ];
-   };
--}
-+})
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```
+finalAttrs is prefered over rec. just close parentheses at end and a the prefix finalAttrs. where needed
