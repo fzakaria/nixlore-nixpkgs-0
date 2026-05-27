@@ -1,44 +1,29 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.15.10 -> 1.15.11
-Date: Wed, 27 May 2026 05:24:57 +0000
-Message-ID: <524685.c4551592606@nixpkgs.nixlore.dev>
-In-Reply-To: <524685@nixpkgs.nixlore.dev>
-References: <524685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itgmaniaPackages.arrowcloud-theme: 20260424 -> 20260525
+Date: Wed, 27 May 2026 05:26:48 +0000
+Message-ID: <524631.c4551600909@nixpkgs.nixlore.dev>
+In-Reply-To: <524631@nixpkgs.nixlore.dev>
+References: <524631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524685#issuecomment-4551592606
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524631#issuecomment-4551600909
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@ungeskriptet wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ungeskriptet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ungeskriptet is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 524685`
-Commit: `ec3cdac1647e79ee1467ee97fef83a181fa3f920`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
