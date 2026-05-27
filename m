@@ -1,17 +1,17 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linuxPackages.nvidiaPackages: move the driver derivation into binaries.nix, find nvidia-settings data via XDG
-Date: Wed, 27 May 2026 04:46:12 +0000
-Message-ID: <519313.rc3308501569@nixpkgs.nixlore.dev>
-In-Reply-To: <519313.rc3305546649@nixpkgs.nixlore.dev>
-References: <519313@nixpkgs.nixlore.dev> <519313.rc3305546649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jay: 1.12.0 -> 1.13.0
+Date: Wed, 27 May 2026 07:35:36 +0000
+Message-ID: <519295.c4552454368@nixpkgs.nixlore.dev>
+In-Reply-To: <519295@nixpkgs.nixlore.dev>
+References: <519295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#discussion_r3308501569
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519295#issuecomment-4552454368
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-fixed by removing $out/CHANGELOG.md
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6963
