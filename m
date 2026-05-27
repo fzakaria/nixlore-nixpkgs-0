@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] github-runner: Disable node20 runtime by default
-Date: Wed, 27 May 2026 18:57:57 +0000
-Message-ID: <524963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] github-runner: Disable node20 runtime by default
+Date: Wed, 27 May 2026 18:57:58 +0000
+Message-ID: <524963.patch.eca36e4374ee@nixpkgs.nixlore.dev>
+In-Reply-To: <524963@nixpkgs.nixlore.dev>
+References: <524963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524963/commits/eca36e4374ee0001681d615d269d0d1e9b7ddb5d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #524856.
+Node.js 20 is now EOL, see https://github.com/NixOS/nixpkgs/issues/515284
+Remove it from the default list of runtimes, but keep the support around
+as long as upstream supports it.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 505e8321d8e11970b06bc3ea3759ae5e0286cc96)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524963
-base-commit: f2513f069b11ad4b36c3fbdc6fb7acdcf4cc6da4
+ .../services/continuous-integration/github-runner/options.nix   | 1 -
+ pkgs/by-name/gi/github-runner/package.nix                       | 2 +-
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/continuous-integration/github-runner/options.nix b/nixos/modules/services/continuous-integration/github-runner/options.nix
+index 23436c2adf71..e571a96ccb86 100644
+--- a/nixos/modules/services/continuous-integration/github-runner/options.nix
++++ b/nixos/modules/services/continuous-integration/github-runner/options.nix
+@@ -289,7 +289,6 @@
+                   "node24"
+                 ]);
+               default = [
+-                "node20"
+                 "node24"
+               ];
+               description = ''
+diff --git a/pkgs/by-name/gi/github-runner/package.nix b/pkgs/by-name/gi/github-runner/package.nix
+index 6999b71a8a44..c38f27abb913 100644
+--- a/pkgs/by-name/gi/github-runner/package.nix
++++ b/pkgs/by-name/gi/github-runner/package.nix
+@@ -17,7 +17,7 @@
+   runtimeShell,
+   # List of Node.js runtimes the package should support
+   nodeRuntimes ? [
+-    "node20"
++    # Node.js 20.x has reached EOL and is marked as insecure in Nixpkgs, thus omitted here
+     "node24"
+   ],
+   nodejs_20,
