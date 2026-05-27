@@ -1,43 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] statix: 0-unstable-2026-05-14 -> 0.5.8-unstable-2026-06-13
-Date: Wed, 27 May 2026 05:46:23 +0000
-Message-ID: <524695.patch.42e134272909@nixpkgs.nixlore.dev>
-In-Reply-To: <524695@nixpkgs.nixlore.dev>
-References: <524695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnomeExtensions: update-extensions.py: format with ruff
+Date: Wed, 27 May 2026 05:47:09 +0000
+Message-ID: <524696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524695/commits/42e134272909bd79765e5e872b67f0ddf71f8942
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524696
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/statix/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This PR formats the Python update script of `gnomeExtensions` with `ruff format`.
 
-diff --git a/pkgs/by-name/st/statix/package.nix b/pkgs/by-name/st/statix/package.nix
-index ea7986f959b6..3c6ed8dbb302 100644
---- a/pkgs/by-name/st/statix/package.nix
-+++ b/pkgs/by-name/st/statix/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "statix";
--  version = "0-unstable-2026-05-14";
-+  version = "0.5.8-unstable-2026-06-13";
- 
-   src = fetchFromGitHub {
-     owner = "molybdenumsoftware";
-     repo = "statix";
--    rev = "f0d256d60d9b9736b274a0edc0492be472318166";
--    hash = "sha256-dylteN19qQ/MclInQ+x4vf+rBGNIsaKWJ+WgiS0ZBjI=";
-+    rev = "127a42f761909e5caa79f616a353e9b6e1a0587f";
-+    hash = "sha256-epwk3oW5A0ttTKSO2zgC50PkD9mTFjLtDlofTIeOdf8=";
-   };
- 
--  cargoHash = "sha256-lODAnIGw8MncMT5xicWORSbCChn2HQXENsOStJYHepQ=";
-+  cargoHash = "sha256-bsy8p8zbfQ7EjXCDwFbVaq4qN8aEsp27Jcn9zfW2eXw=";
- 
-   buildFeatures = lib.optional withJson "json";
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524696
+base-commit: d5d05d13579974ec99d8ea36efadacc0f4884b1d
