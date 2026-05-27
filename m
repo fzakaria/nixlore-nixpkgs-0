@@ -1,19 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] zellijPlugins: add more plugins
-Date: Wed, 27 May 2026 21:22:51 +0000
-Message-ID: <524984.rc3313922520@nixpkgs.nixlore.dev>
-In-Reply-To: <524984.rc3313665016@nixpkgs.nixlore.dev>
-References: <524984@nixpkgs.nixlore.dev> <524984.rc3313665016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uv-build: 0.10.0 -> 0.11.16
+Date: Wed, 27 May 2026 21:23:04 +0000
+Message-ID: <525016.r4376150735@nixpkgs.nixlore.dev>
+In-Reply-To: <525016@nixpkgs.nixlore.dev>
+References: <525016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984#discussion_r3313922520
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525016#pullrequestreview-4376150735
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zellij/plugins/rust/compact-bar-indexed.nix b/pkgs/by-name/ze/zellij/plugins/rust/compact-bar-indexed.nix
+Changes requested.
 
-> Maybe we could look into writing two wrappers for this plugin
-
-That's an interesting idea, and I will definitely implement it. But in a different PR, it's a bit out of scope for this one and tricky to implement. For now, I can either keep it as is or remove plugins temporarily
+The PR's base branch is set to `master`, but this PR causes 11038 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
