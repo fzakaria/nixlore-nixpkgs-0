@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-esr: 140.7.2esr -> 140.11.1esr
-Date: Wed, 27 May 2026 16:47:27 +0000
-Message-ID: <524715.c4556643336@nixpkgs.nixlore.dev>
-In-Reply-To: <524715@nixpkgs.nixlore.dev>
-References: <524715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] thunderbird-esr: 140.7.2esr -> 140.11.1esr
+Date: Wed, 27 May 2026 16:47:49 +0000
+Message-ID: <524921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524715#issuecomment-4556643336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524921
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #524920
+Bot-based backport to `release-26.05`, triggered by a label in #524715.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524921
+base-commit: 31f8371c17e02c6481c720502581c93426c51b9c
