@@ -1,15 +1,16 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.tar:_3.3.0_=E2=86=92_3.5.0?=
-Date: Wed, 27 May 2026 13:18:05 +0000
-Message-ID: <524321.merged.1779887885@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 13:18:48 +0000
+Message-ID: <524321.c4554864068@nixpkgs.nixlore.dev>
 In-Reply-To: <524321@nixpkgs.nixlore.dev>
 References: <524321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524321
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524321#issuecomment-4554864068
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5453332c71345b43f37df1b953a9d74d1e92e78.
+Successfully created backport PR for `release-26.05`:
+- #524840
