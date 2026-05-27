@@ -1,27 +1,37 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: PURL fetcher introduction
-Date: Tue, 26 May 2026 23:15:38 +0000
-Message-ID: <454333.rc3307418926@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 13:38:59 +0000
+Message-ID: <454333.rc3311138238@nixpkgs.nixlore.dev>
 In-Reply-To: <454333.rc3307049590@nixpkgs.nixlore.dev>
 References: <454333@nixpkgs.nixlore.dev> <454333.rc3307049590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454333#discussion_r3307418926
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454333#discussion_r3311138238
+X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/jq/jq/package.nix b/pkgs/by-name/jq/jq/package.nix
 
-> > and the patch information doesn't need to be in the purl itself.
-> 
-> I tried to express this carefully, but apparently failed.
+Yeah, sorry, I also was getting a bit tired.
 
-My bad, it's late here :). I now see the relevance in your formatting :)
+I don't have a strong opinion, but the way I'm understanding the purpose of PURLs, I'm seeing a weird disconnect here:
 
-> > > Should patches be included in `purls` too?
-> 
-> I think I got confused with the list of `purls`, and thinking about the aggregation of the PURLs of a given component. In this case, I'm thinking about the fact we would be missing PURLs for the patches. Though they are vendored for `jq`, it would be more relevant for `fetchpatch`'d patches.
+> For now my thinking is that whatever tool is extracting the provenance information from a nix structure could/should likely just get that information from the patches
 
-Right. While I now see your point (I think :) ), I don't see a super obvious use case for this information. For now my thinking is that whatever tool is extracting the provenance information from a nix structure could/should likely just get that information from the patches, and wouldn't benefit from encoding something in the `purls`. But if somehow a derivation included a patch that 'represents introducing a whole separate component', I could see adding a purl for that component in the `purls`, I think, yes.
+I'm assuming you're implying that the patches themselves would have `meta.purl` each to consume.
+
+Otherwise, and the less charitable interpretation, is that the tooling would have to extract the URLs and “get that information” (read: generate PURLs) from the patches. If that was the case, the same would apply to the package source's own PURLs, making this change unneeded. Which is why I'm thinking you meant `patches.[...].meta.purl`.
+
+* * *
+
+Forgive this abrupt tangent, but I've had this thought floating about in my mind since I thought about the problem space yesterday: for an hypothetical "new semantics mkDerivation", all "remote inputs" (i.e. that requires a fetch) like FODs should be described in a way that makes them actual “inputs” that can be overridden confidently, and more importantly, intrinsically introspectable, so they can be inspected.
+
+... now back to the comment.
+
+* * *
+
+While I focused on patches, there is the broader concern that there is no way to list "all the 'remote' inputs for this derivation", other than heuristics after the fact from sifting through the `.drv` in the `--requisites` of the derivation. Unless I'm missing something.
+
+So I guess from thinking a bit more and one night's sleep, I'm seeing that this comment chain really should have been: **We are still missing information about provenance, and is that something that matters regarding the intent behind PURLs in the broader ecosystem?** :thinking:
