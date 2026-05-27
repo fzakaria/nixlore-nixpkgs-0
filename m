@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yara: update license
-Date: Wed, 27 May 2026 19:21:33 +0000
-Message-ID: <524418.r4375389258@nixpkgs.nixlore.dev>
-In-Reply-To: <524418@nixpkgs.nixlore.dev>
-References: <524418@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_sway_1.11_crashes_(SIGABRT)_every_1=E2=80=932_minutes_after?= =?utf-8?q?_nixpkgs_bump_to_libdrm_2.4.133?=
+Date: Wed, 27 May 2026 19:30:34 +0000
+Message-ID: <524354.c4557989467@nixpkgs.nixlore.dev>
+In-Reply-To: <524354@nixpkgs.nixlore.dev>
+References: <524354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524418#pullrequestreview-4375389258
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524354#issuecomment-4557989467
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+seatd issue. closing as resolved
