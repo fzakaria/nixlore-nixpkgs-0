@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-switch: init at 3.15.0
-Date: Wed, 27 May 2026 01:00:54 +0000
-Message-ID: <524489.rc3307791880@nixpkgs.nixlore.dev>
-In-Reply-To: <524489.patch.9e7f02648690@nixpkgs.nixlore.dev>
-References: <524489@nixpkgs.nixlore.dev> <524489.patch.9e7f02648690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supabase-cli: 2.100.1 -> 2.101.0
+Date: Wed, 27 May 2026 01:17:11 +0000
+Message-ID: <524537.merged.1779844631@nixpkgs.nixlore.dev>
+In-Reply-To: <524537@nixpkgs.nixlore.dev>
+References: <524537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524489#discussion_r3307791880
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524537
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cc/cc-switch/package.nix b/pkgs/by-name/cc/cc-switch/package.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isLinux [
-> +    copyDesktopItems
-> +    pkg-config
-> +    wrapGAppsHook3
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    makeBinaryWrapper
-
-Is this actually used? Is this implicit?
+Merged into master as a8bdc096a8cb9832a86cbecb56414e66d32d47dd.
