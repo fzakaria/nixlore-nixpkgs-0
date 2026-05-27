@@ -1,10 +1,12 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-{web,desktop}: 1.12.18 -> 1.12.21
-Date: Wed, 27 May 2026 15:39:04 +0000
-Message-ID: <524899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-{web,desktop}: 1.12.18 -> 1.12.21
+Date: Wed, 27 May 2026 15:39:05 +0000
+Message-ID: <524899.patch.b0dd09c4c995@nixpkgs.nixlore.dev>
+In-Reply-To: <524899@nixpkgs.nixlore.dev>
+References: <524899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524899/commits/b0dd09c4c99568e0462e16dfc562e2c821f9d90f
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,40 +17,109 @@ https://github.com/element-hq/element-web/releases/tag/v1.12.20
 https://github.com/element-hq/element-web/releases/tag/v1.12.21
 
 https://github.com/element-hq/element-web/compare/v1.12.18...v1.12.21
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524899
-base-commit: fd8c5a3124c5a8da792ec87352494b2be99d59e3
+ pkgs/by-name/el/element-desktop/package.nix       | 14 +++++++-------
+ pkgs/by-name/el/element-web-unwrapped/package.nix | 11 +++++------
+ 2 files changed, 12 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
+index c4e70b9ab233..118a37a0023c 100644
+--- a/pkgs/by-name/el/element-desktop/package.nix
++++ b/pkgs/by-name/el/element-desktop/package.nix
+@@ -5,7 +5,7 @@
+   makeWrapper,
+   makeDesktopItem,
+   nodejs,
+-  electron_41,
++  electron_42,
+   element-web,
+   callPackage,
+   typescript,
+@@ -15,7 +15,7 @@
+   commandLineArgs ? "",
+   fetchPnpmDeps,
+   pnpmConfigHook,
+-  pnpm_10,
++  pnpm_11,
+   faketty,
+   asar,
+   copyDesktopItems,
+@@ -24,19 +24,19 @@
+ }:
+ 
+ let
+-  pnpm = pnpm_10;
+-  electron = electron_41;
++  pnpm = pnpm_11;
++  electron = electron_42;
+   seshat = callPackage ./seshat { };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "element-desktop";
+-  version = "1.12.18";
++  version = "1.12.21";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "element-web";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-G2HEOv1fHVgbT79bo8ibp9VmtQ8o5vA6/i6Q5TUKqdw=";
++    hash = "sha256-wtMmfNZptCMPp3j6dicEM/80otz20UBQw+HXb8EXJl0=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     inherit pnpm;
+     fetcherVersion = 3;
+-    hash = "sha256-0iGzjwT+99tvRuxYD+1+SrYrCYAI1dcjhXT3x6E/wHg=";
++    hash = "sha256-OPpJ5XJ0YeidvlT88JwQIKXxbQ40l0xdVH/9uT3La2M=";
+   };
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+diff --git a/pkgs/by-name/el/element-web-unwrapped/package.nix b/pkgs/by-name/el/element-web-unwrapped/package.nix
+index 389ffe8251ca..ee61fce02654 100644
+--- a/pkgs/by-name/el/element-web-unwrapped/package.nix
++++ b/pkgs/by-name/el/element-web-unwrapped/package.nix
+@@ -6,14 +6,13 @@
+   nodejs,
+   jitsi-meet,
+   fetchPnpmDeps,
+-  pnpm_10,
++  pnpm_11,
+   pnpmConfigHook,
+   faketty,
+ }:
+ 
+ let
+-  pnpm = pnpm_10;
+-
++  pnpm = pnpm_11;
+   noPhoningHome = {
+     disable_guests = true; # disable automatic guest account registration at matrix.org
+   };
+@@ -26,13 +25,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "element-web";
+-  version = "1.12.18";
++  version = "1.12.21";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "element-web";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-G2HEOv1fHVgbT79bo8ibp9VmtQ8o5vA6/i6Q5TUKqdw=";
++    hash = "sha256-wtMmfNZptCMPp3j6dicEM/80otz20UBQw+HXb8EXJl0=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -40,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) version src;
+     inherit pnpm;
+     fetcherVersion = 3;
+-    hash = "sha256-0iGzjwT+99tvRuxYD+1+SrYrCYAI1dcjhXT3x6E/wHg=";
++    hash = "sha256-OPpJ5XJ0YeidvlT88JwQIKXxbQ40l0xdVH/9uT3La2M=";
+   };
+ 
+   nativeBuildInputs = [
