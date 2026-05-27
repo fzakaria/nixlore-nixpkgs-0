@@ -1,38 +1,23 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tinygrad: fix GPU tests
-Date: Wed, 27 May 2026 08:51:08 +0000
-Message-ID: <524737.patch.d295eb6cb49d@nixpkgs.nixlore.dev>
-In-Reply-To: <524737@nixpkgs.nixlore.dev>
-References: <524737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] statix: 0-unstable-2026-05-14 -> 0.5.8-unstable-2026-06-13
+Date: Wed, 27 May 2026 08:55:15 +0000
+Message-ID: <524695.rc3309675784@nixpkgs.nixlore.dev>
+In-Reply-To: <524695.rc3308782740@nixpkgs.nixlore.dev>
+References: <524695@nixpkgs.nixlore.dev> <524695.rc3308782740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524737/commits/d295eb6cb49dcb13c0e9b8188b927b330092e320
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524695#discussion_r3309675784
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tinygrad/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/by-name/st/statix/package.nix b/pkgs/by-name/st/statix/package.nix
+> @@ -8,16 +8,16 @@
+>  
+>  rustPlatform.buildRustPackage (finalAttrs: {
+>    pname = "statix";
+> -  version = "0-unstable-2026-05-14";
+> +  version = "0.5.8-unstable-2026-05-26";
 
-diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
-index e5d5a5a870f0..910f54ac14c1 100644
---- a/pkgs/development/python-modules/tinygrad/default.nix
-+++ b/pkgs/development/python-modules/tinygrad/default.nix
-@@ -308,6 +308,15 @@ buildPythonPackage (finalAttrs: {
-     gpuCheck = tinygrad.overridePythonAttrs (old: {
-       requiredSystemFeatures = [ "cuda" ];
- 
-+      disabledTests = (old.disabledTests or [ ]) ++ [
-+        # Require internet access
-+        "TestWhisper"
-+        "test_hevc_decode"
-+
-+        # AssertionError: Not equal to tolerance
-+        "test_svd_general"
-+      ];
-+
-       pytestFlags = (old.pytestFlags or [ ]) ++ [
-         # When running in parallel, with GPU support, some tests become flaky:
-         # RuntimeError: Wait timeout: 30000 ms! (the signal is not set to 153, but 151)
+I dont think so, do you have a concrete log? Apparently 0.5.8 is the last released tag
