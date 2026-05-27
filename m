@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.diffview-plus-nvim: init at 0.34
-Date: Wed, 27 May 2026 13:48:57 +0000
-Message-ID: <524851.c4555117575@nixpkgs.nixlore.dev>
-In-Reply-To: <524851@nixpkgs.nixlore.dev>
-References: <524851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] erlang: 27.3.4.11 -> 27.3.4.12, 28.5 -> 28.5.0.1, 29.0 -> 29.0.1
+Date: Wed, 27 May 2026 13:49:24 +0000
+Message-ID: <524847.merged.1779889764@nixpkgs.nixlore.dev>
+In-Reply-To: <524847@nixpkgs.nixlore.dev>
+References: <524847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524851#issuecomment-4555117575
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524847
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-last commit is 2 years old. Is there any word from the maintainer mentioning he wanted to archive/support a fork ?
+Merged into release-26.05 as 9ae1c8233e17dfccd51e755a096e0bf306696d8a.
