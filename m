@@ -2,14 +2,14 @@ From: "Blooym" <Blooym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] porxie: 0.3.1 -> 0.3.3
 Date: Wed, 27 May 2026 08:20:54 +0000
-Message-ID: <524712.c4552761264@nixpkgs.nixlore.dev>
+Message-ID: <524712.closed.1779870054@nixpkgs.nixlore.dev>
 In-Reply-To: <524712@nixpkgs.nixlore.dev>
 References: <524712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524712#issuecomment-4552761264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524712
 X-GitHub-Login: Blooym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-superseded by #524728
+Closed without merging.
