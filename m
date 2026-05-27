@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-server: 1.5.1 -> 1.5.2
-Date: Wed, 27 May 2026 08:12:47 +0000
-Message-ID: <524554.closed.1779869567@nixpkgs.nixlore.dev>
-In-Reply-To: <524554@nixpkgs.nixlore.dev>
-References: <524554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-switch: init at 3.15.0
+Date: Wed, 27 May 2026 08:39:57 +0000
+Message-ID: <524489.rc3309587757@nixpkgs.nixlore.dev>
+In-Reply-To: <524489.rc3307791880@nixpkgs.nixlore.dev>
+References: <524489@nixpkgs.nixlore.dev> <524489.rc3307791880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524554
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524489#discussion_r3309587757
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/cc/cc-switch/package.nix b/pkgs/by-name/cc/cc-switch/package.nix
+> @@ -0,0 +1,136 @@
+> [...]
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isLinux [
+> +    copyDesktopItems
+> +    pkg-config
+> +    wrapGAppsHook3
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +    makeBinaryWrapper
+
+Good catch! Removed it!
