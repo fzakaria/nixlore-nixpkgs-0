@@ -1,26 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: return nginx config formatter
-Date: Tue, 26 May 2026 17:20:02 +0000
-Message-ID: <510330.rc3305604803@nixpkgs.nixlore.dev>
-In-Reply-To: <510330.rc3305200531@nixpkgs.nixlore.dev>
-References: <510330@nixpkgs.nixlore.dev> <510330.rc3305200531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: 2026.01.19 -> 2026.04.15
+Date: Wed, 27 May 2026 09:20:37 +0000
+Message-ID: <510230.c4553206929@nixpkgs.nixlore.dev>
+In-Reply-To: <510230@nixpkgs.nixlore.dev>
+References: <510230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510330#discussion_r3305604803
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510230#issuecomment-4553206929
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-> @@ -1111,8 +1103,9 @@ rec {
->          nativeBuildInputs = [ gixy ];
->        } # sh
->        ''
-> -        # nginx-config-formatter has an error - https://github.com/1connect/nginx-config-formatter/issues/16
-> -        awk -f ${awkFormatNginx} "$textPath" | sed '/^\s*$/d' > $out
-> +        cp "$textPath" $out
-> +        ${pkgs.nginx-config-formatter}/bin/nginxfmt --max-empty-lines 0 $out
-> +        ${pkgs.gnused}/bin/sed -i 's/ ;/;/g' $out
-
-Fixed!
+@NixOS/nixpkgs-merge-bot merge
