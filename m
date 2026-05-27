@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goshs: 2.0.8 -> 2.0.9
-Date: Wed, 27 May 2026 15:51:30 +0000
-Message-ID: <524883.c4556202399@nixpkgs.nixlore.dev>
-In-Reply-To: <524883@nixpkgs.nixlore.dev>
-References: <524883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meta.donationPage: add and set for a few projects
+Date: Wed, 27 May 2026 15:53:05 +0000
+Message-ID: <524711.r4373877925@nixpkgs.nixlore.dev>
+In-Reply-To: <524711@nixpkgs.nixlore.dev>
+References: <524711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524883#issuecomment-4556202399
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524711#pullrequestreview-4373877925
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
