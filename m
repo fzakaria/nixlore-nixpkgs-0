@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] halide: backport upstream simd_op_check_x86 zen4/zen5 fix
-Date: Wed, 27 May 2026 09:32:34 +0000
-Message-ID: <524754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] halide: fix correctness_simd_op_check_x86 bf16 disagreement
+Date: Wed, 27 May 2026 09:32:35 +0000
+Message-ID: <524754.patch.ff0d1794902a@nixpkgs.nixlore.dev>
+In-Reply-To: <524754@nixpkgs.nixlore.dev>
+References: <524754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524754/commits/ff0d1794902a156f274f9c664b6f6828b9f16483
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #521633.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7513744a7a08b04768c153e16aace6e4e98a2e40)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524754
-base-commit: 74fe587af7fd50ba5d54c3e18b6d1fde82ca7abf
+ pkgs/by-name/ha/halide/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/ha/halide/package.nix b/pkgs/by-name/ha/halide/package.nix
+index c48162371c5c..1f1cbceeebb1 100644
+--- a/pkgs/by-name/ha/halide/package.nix
++++ b/pkgs/by-name/ha/halide/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   llvmPackages,
+   fetchFromGitHub,
++  fetchpatch2,
+   cmake,
+   flatbuffers,
+   libffi,
+@@ -37,6 +38,19 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-A5EnZgXc9+L+bzWHftaL74nHmP8Jf0rnT5KJAAWvKis=";
+   };
+ 
++  patches = [
++    # Backport: properly initialize bf16 inputs in simd_op_check.
++    (fetchpatch2 {
++      url = "https://github.com/halide/Halide/commit/acb58504f0ce02e07b8b9008668c8779d3561ec8.patch?full_index=1";
++      hash = "sha256-n9avTYe8JFYQKeJQBQQV9xoOoYp0imXD2GQgifRym/A=";
++    })
++    # Backport: add Zen4/Zen5/AVXVNNI feature flags to simd_op_check's can_run_code.
++    (fetchpatch2 {
++      url = "https://github.com/halide/Halide/commit/1b9be55dfaa162fad6a3ed3c6e8d83f966ce8af1.patch?full_index=1";
++      hash = "sha256-5f6Q2Q1pvimlFV3lCcMzIHMIze6A8TmnMjVpQ8/ceyg=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace src/runtime/CMakeLists.txt --replace-fail \
+         '-isystem "''${VulkanHeaders_INCLUDE_DIR}"' \
