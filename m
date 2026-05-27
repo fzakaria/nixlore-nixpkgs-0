@@ -1,26 +1,19 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beon: use installFonts
-Date: Wed, 27 May 2026 09:40:40 +0000
-Message-ID: <524169.c4553357248@nixpkgs.nixlore.dev>
-In-Reply-To: <524169@nixpkgs.nixlore.dev>
-References: <524169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chroma: 2.24.1 -> 2.25.0
+Date: Wed, 27 May 2026 09:46:47 +0000
+Message-ID: <524335.r4371330196@nixpkgs.nixlore.dev>
+In-Reply-To: <524335@nixpkgs.nixlore.dev>
+References: <524335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524169#issuecomment-4553357248
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524335#pullrequestreview-4371330196
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
---- result-local
-+++ result-remote
-├── stat {}
-│ @@ -1,7 +1,7 @@
-│  
-│    Size: 59        	Blocks: 0          IO Block: 4096   symbolic link
-│  Device: 259,3	Access: (0777/lrwxrwxrwx)  Uid: ( 1000/ pancaek)   Gid: (  100/   users)
-│  
-│ -Modify: 2026-05-27 09:33:31.132605679 +0000
-│ +Modify: 2026-05-27 09:33:44.969481734 +0000
-```
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
