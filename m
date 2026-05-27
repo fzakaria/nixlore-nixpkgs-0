@@ -1,42 +1,52 @@
-From: "Chenglun Hu" <chenglunhu@gmail.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dufs: 0.45.0 -> 0.46.0
-Date: Wed, 27 May 2026 00:52:12 +0000
-Message-ID: <524651.patch.f0aeeedf78b1@nixpkgs.nixlore.dev>
-In-Reply-To: <524651@nixpkgs.nixlore.dev>
-References: <524651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] flap-alerted: init at 4.5.0; nixos/flap-alerted: init module
+Date: Wed, 27 May 2026 00:56:48 +0000
+Message-ID: <524652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524651/commits/f0aeeedf78b19a85b5edb7b21888aedfae197576
-X-GitHub-Login: hclsys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524652
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dufs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> BGP Update based flap detection & statistics
 
-diff --git a/pkgs/by-name/du/dufs/package.nix b/pkgs/by-name/du/dufs/package.nix
-index 76404706156b..3feeb18d54e3 100644
---- a/pkgs/by-name/du/dufs/package.nix
-+++ b/pkgs/by-name/du/dufs/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dufs";
--  version = "0.45.0";
-+  version = "0.46.0";
- 
-   src = fetchFromGitHub {
-     owner = "sigoden";
-     repo = "dufs";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-83lFnT4eRYaBe4e2o6l6AGQycm/oK96n5DXutBNvBsE=";
-+    hash = "sha256-Be7aJ5Bo5JSMcyyWsZ3ZamQ691TSIO4Ylxzil7UNJxk=";
-   };
- 
--  cargoHash = "sha256-WdjqG2URtloh5OnpBBnEWHD3WKGkCKLDcCyWRVGIXto=";
-+  cargoHash = "sha256-H2ew+sb60UnXe3Dls9MSKwAk4hT/yLSbgZz6pVOkHQQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+https://github.com/Kioubit/FlapAlerted
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524652
+base-commit: 1a5614a88c0af7445150651d195c976310b687b9
