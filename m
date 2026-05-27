@@ -1,19 +1,22 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wasmtime: 44.0.1 -> 45.0.0
-Date: Wed, 27 May 2026 06:34:40 +0000
-Message-ID: <522774.r4369936765@nixpkgs.nixlore.dev>
-In-Reply-To: <522774@nixpkgs.nixlore.dev>
-References: <522774@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_vsrocq-language-server:_2.3.4_=E2=86=92_2.4.3?=
+Date: Wed, 27 May 2026 06:54:16 +0000
+Message-ID: <523053.rc3308992759@nixpkgs.nixlore.dev>
+In-Reply-To: <523053.patch.9f822bb13bb5@nixpkgs.nixlore.dev>
+References: <523053@nixpkgs.nixlore.dev> <523053.patch.9f822bb13bb5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522774#pullrequestreview-4369936765
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523053#discussion_r3308992759
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/rocq-modules/vsrocq-language-server/default.nix b/pkgs/development/rocq-modules/vsrocq-language-server/default.nix
 
-LGTM after a commit cleanup, keeping the two commits separate with no merge commit. Thanks!
+Watch out, this should be (currently, it says `release."2.4.3".rev = "v2.3.4";`):
+```suggestion
+    release."2.4.3".rev = "v2.4.3";
+```
 
-Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
+Once this is fixed, make sure to also update the `sha256`.
