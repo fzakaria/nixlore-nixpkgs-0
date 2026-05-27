@@ -1,27 +1,19 @@
-From: "zinzilulo" <zinzilulo@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
-Date: Wed, 27 May 2026 16:57:59 +0000
-Message-ID: <522847.rc3312448428@nixpkgs.nixlore.dev>
-In-Reply-To: <522847.rc3308222165@nixpkgs.nixlore.dev>
-References: <522847@nixpkgs.nixlore.dev> <522847.rc3308222165@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 17:05:25 +0000
+Message-ID: <522847.c4556779534@nixpkgs.nixlore.dev>
+In-Reply-To: <522847@nixpkgs.nixlore.dev>
+References: <522847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#discussion_r3312448428
-X-GitHub-Login: zinzilulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#issuecomment-4556779534
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
-> @@ -159,26 +162,25 @@ let
-> [...]
-> -      "--with-build-sysroot=${if targetPlatform.isDarwin then apple-sdk.sdkroot else "/"}"
->        # Same with the stdlibc++ headers embedded in the gcc output
->        "--with-gxx-include-dir=${placeholder "out"}/include/c++/${version}/"
->      ]
-> +    ++ lib.optionals (!withoutTargetLibc && targetPlatform.isDarwin) [
-> +      # Darwin requires using the SDK as the sysroot for `SDKROOT` to work correctly.
-> +      "--with-sysroot=${appleSdk.sdkroot}"
-> +    ]
+> Update: I have successfully built GNAT 13 on aarch64-darwin; the fix should also apply to x86_64-darwin. There is an ABI mismatch between the bootstrap GCC (AlireGNAT 13.2.0-2) and our source tree (Iains 13.4.0-darwin-r0), requiring patches to allow compilation. As a result, the build output may diverge from what upstream produces.
 
-Hi, I’ve updated the condition to `!withoutTargetLibc && targetPlatform.isDarwin && !crossDarwin`; please refer to the latest commit for details.
+Thank you so much for looking into this. Only one last thing I have is asking if you can add a blurb to the gnat 13 nested ptr patch explaining why it is needed, and where the differences come from. Everything else looks amazing and with that I should be able to approve it. 
+
+For adding the blurb, one good way would be committing it and `git format-patch` the commit into a file. Gives you all the changes and everything like one would expect in the lkml or similar.
