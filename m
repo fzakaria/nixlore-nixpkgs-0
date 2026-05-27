@@ -1,17 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torrent7z: remove
-Date: Tue, 26 May 2026 23:55:46 +0000
-Message-ID: <516566.r4368345327@nixpkgs.nixlore.dev>
-In-Reply-To: <516566@nixpkgs.nixlore.dev>
-References: <516566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/virtualisation: remove hard-coded virtio-gpu-pci device from aarch machines
+Date: Wed, 27 May 2026 18:35:06 +0000
+Message-ID: <517012.r4375052381@nixpkgs.nixlore.dev>
+In-Reply-To: <517012@nixpkgs.nixlore.dev>
+References: <517012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516566#pullrequestreview-4368345327
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517012#pullrequestreview-4375052381
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
