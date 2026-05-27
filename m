@@ -1,59 +1,68 @@
 From: "Cobalt" <cobalt@cobalt.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] harfbuzz: 13.2.1 -> 14.4.0
-Date: Wed, 27 May 2026 00:04:36 +0000
-Message-ID: <524641.patch.c34c1b4b0a7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] harfbuzz: 14.4.0 -> 14.5.1
+Date: Wed, 27 May 2026 00:04:37 +0000
+Message-ID: <524641.patch.baa8d5f75bbe@nixpkgs.nixlore.dev>
 In-Reply-To: <524641@nixpkgs.nixlore.dev>
 References: <524641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524641/commits/c34c1b4b0a7c205f117870ee40937c6dccad3732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524641/commits/baa8d5f75bbef384465661c2f10b182322004045
 X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/harfbuzz/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ .../ha/harfbuzz/fix-disabled-vector-tests.patch       | 11 +++++++++++
+ pkgs/by-name/ha/harfbuzz/package.nix                  | 10 ++++++----
+ 2 files changed, 17 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/ha/harfbuzz/fix-disabled-vector-tests.patch
 
+diff --git a/pkgs/by-name/ha/harfbuzz/fix-disabled-vector-tests.patch b/pkgs/by-name/ha/harfbuzz/fix-disabled-vector-tests.patch
+new file mode 100644
+index 000000000000..d66c07623419
+--- /dev/null
++++ b/pkgs/by-name/ha/harfbuzz/fix-disabled-vector-tests.patch
+@@ -0,0 +1,11 @@
++diff --git a/test/meson.build b/test/meson.build
++--- a/test/meson.build
+++++ b/test/meson.build
++@@ -4,5 +4,7 @@ subdir('threads')
++ if not get_option('utilities').disabled()
++ subdir('subset')
++ subdir('shape')
+++if not get_option('vector').disabled()
++ subdir('vector')
++ endif
+++endif
 diff --git a/pkgs/by-name/ha/harfbuzz/package.nix b/pkgs/by-name/ha/harfbuzz/package.nix
-index 881b996970e3..c6d539f7517b 100644
+index c6d539f7517b..6cf181365a8e 100644
 --- a/pkgs/by-name/ha/harfbuzz/package.nix
 +++ b/pkgs/by-name/ha/harfbuzz/package.nix
-@@ -14,6 +14,8 @@
-     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
-     && stdenv.hostPlatform.emulatorAvailable buildPackages,
-   withRaster ? false,
-+  withVector ? false,
-+  withGPU ? false,
-   withCairo ? false,
-   cairo,
-   icu,
-@@ -37,11 +39,11 @@
- 
+@@ -36,20 +36,22 @@
+   qt5,
+   testers,
+ }:
+-
  stdenv.mkDerivation (finalAttrs: {
    pname = "harfbuzz${lib.optionalString withIcu "-icu"}";
--  version = "13.2.1";
-+  version = "14.4.0";
+-  version = "14.4.0";
++  version = "14.5.1";
  
    src = fetchurl {
      url = "https://github.com/harfbuzz/harfbuzz/releases/download/${finalAttrs.version}/harfbuzz-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ZpXaPrfhvgqjCS/k2BQzoztH9FGSWcdZ1ynjqaVcFCk=";
-+    hash = "sha256-I1ftlmxs7Xv6cgsGQMAjEGWvARWPvqIVCT/6Fa7UQ3E=";
+-    hash = "sha256-I1ftlmxs7Xv6cgsGQMAjEGWvARWPvqIVCT/6Fa7UQ3E=";
++    hash = "sha256-fi+k6MfJjo2BQGcfV3JUKvqqaszPvXRlBohrbYX3+NY=";
    };
  
    # This test fails reliably when executed through mesonCheckPhase but passes with
-@@ -71,7 +73,13 @@ stdenv.mkDerivation (finalAttrs: {
-     # Cairo causes transitive (build) dependencies on various X11 or other
-     # GUI-related libraries, so it shouldn't be re-added lightly.
-     (lib.mesonEnable "cairo" withCairo)
-+    # experimental libraries
-     (lib.mesonEnable "raster" withRaster)
-+    (lib.mesonEnable "vector" withVector)
-+    (lib.mesonEnable "gpu" withGPU)
-+    # hb-gpu has a dependency on glfw3, which would introduce a cyclic dependency on harfbuzz
-+    # (glfw3 -> libdecor -> gtk3 -> harfbuzz)
-+    (lib.mesonEnable "gpu_demo" false)
-     # chafa is only used in a development utility, not in the library
-     (lib.mesonEnable "chafa" false)
-     (lib.mesonEnable "coretext" withCoreText)
+   # a direct 'meson test' checkPhase, the validated symbols are fine but msan is not happy
+   # skipping this for now as it is not relevant for the packaging
+-  patches = [ ./disable-check-symbols-test.patch ];
++  patches = [
++    ./disable-check-symbols-test.patch
++    ./fix-disabled-vector-tests.patch
++  ];
+ 
+   postPatch = ''
+     patchShebangs src/*.py test
