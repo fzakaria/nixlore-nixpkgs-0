@@ -1,17 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate-panel-with-applets: re-enable man output
-Date: Wed, 27 May 2026 16:47:07 +0000
-Message-ID: <523612.c4556640927@nixpkgs.nixlore.dev>
-In-Reply-To: <523612@nixpkgs.nixlore.dev>
-References: <523612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] utterly-nord-plasma: 3.2->3.3, add qsvg to propagatedBuildInputs
+Date: Wed, 27 May 2026 17:35:35 +0000
+Message-ID: <523571.r4374636506@nixpkgs.nixlore.dev>
+In-Reply-To: <523571@nixpkgs.nixlore.dev>
+References: <523571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523612#issuecomment-4556640927
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523571#pullrequestreview-4374636506
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So we do need a full revert here?
+Approved.
 
-EDIT: Ah, I read the mail notification and not the edit :)
+Reviewed-by: romildo <romildo@users.noreply.github.com>
