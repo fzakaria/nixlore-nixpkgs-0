@@ -1,42 +1,42 @@
-From: "hclsys" <hclsys@users.noreply.github.com>
+From: "Chenglun Hu" <chenglunhu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dufs: 0.45.0 -> 0.46.0
-Date: Wed, 27 May 2026 00:52:11 +0000
-Message-ID: <524651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dufs: 0.45.0 -> 0.46.0
+Date: Wed, 27 May 2026 00:52:12 +0000
+Message-ID: <524651.patch.f0aeeedf78b1@nixpkgs.nixlore.dev>
+In-Reply-To: <524651@nixpkgs.nixlore.dev>
+References: <524651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524651/commits/f0aeeedf78b19a85b5edb7b21888aedfae197576
 X-GitHub-Login: hclsys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-`dufs`: 0.45.0 -> 0.46.0
-
-Upstream release: https://github.com/sigoden/dufs/releases/tag/v0.46.0 (2026-05-07).
-
-Built and ran locally on `x86_64-linux`:
-
-```
-$ nix-build -A dufs
-...
-test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
-$ result/bin/dufs --version
-dufs 0.46.0
-```
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (N/A — Linux)
-- [x] Tested, as applicable: package test suite passes (22/22) via `versionCheckHook` + cargo checks
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` — no reverse deps
-- [x] Tested execution of all binary files added or changed: `result/bin/dufs --version` -> `dufs 0.46.0`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524651
-base-commit: c0523a4c8f49c51cc8a6accb47cb33cea4334ef1
+ pkgs/by-name/du/dufs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/du/dufs/package.nix b/pkgs/by-name/du/dufs/package.nix
+index 76404706156b..3feeb18d54e3 100644
+--- a/pkgs/by-name/du/dufs/package.nix
++++ b/pkgs/by-name/du/dufs/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "dufs";
+-  version = "0.45.0";
++  version = "0.46.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sigoden";
+     repo = "dufs";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-83lFnT4eRYaBe4e2o6l6AGQycm/oK96n5DXutBNvBsE=";
++    hash = "sha256-Be7aJ5Bo5JSMcyyWsZ3ZamQ691TSIO4Ylxzil7UNJxk=";
+   };
+ 
+-  cargoHash = "sha256-WdjqG2URtloh5OnpBBnEWHD3WKGkCKLDcCyWRVGIXto=";
++  cargoHash = "sha256-H2ew+sb60UnXe3Dls9MSKwAk4hT/yLSbgZz6pVOkHQQ=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
