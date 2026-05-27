@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kenshineto" <kenshineto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unofficial-homestuck-collection: upgrade Electron requirement to 14
-Date: Wed, 27 May 2026 01:25:15 +0000
-Message-ID: <523535.c4550435755@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 01:26:52 +0000
+Message-ID: <523535.c4550444763@nixpkgs.nixlore.dev>
 In-Reply-To: <523535@nixpkgs.nixlore.dev>
 References: <523535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523535#issuecomment-4550435755
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523535#issuecomment-4550444763
+X-GitHub-Login: kenshineto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kenshineto wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: kenshineto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kenshineto is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+Big sad, @ItsShamed I guess you will need to get approval with someone with write access.
