@@ -1,46 +1,41 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.aiokef: use finalAttrs
-Date: Wed, 27 May 2026 21:30:25 +0000
-Message-ID: <525021.patch.6648ba71f122@nixpkgs.nixlore.dev>
-In-Reply-To: <525021@nixpkgs.nixlore.dev>
-References: <525021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.advantage-air: migrate to pyproject
+Date: Wed, 27 May 2026 21:35:36 +0000
+Message-ID: <525015.c4558859203@nixpkgs.nixlore.dev>
+In-Reply-To: <525015@nixpkgs.nixlore.dev>
+References: <525015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525021/commits/6648ba71f122bc66a1545e6c382659e573f8e668
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525015#issuecomment-4558859203
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiokef/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aiokef/default.nix b/pkgs/development/python-modules/aiokef/default.nix
-index 56f85beffd65..0b99a8f8ba29 100644
---- a/pkgs/development/python-modules/aiokef/default.nix
-+++ b/pkgs/development/python-modules/aiokef/default.nix
-@@ -9,7 +9,7 @@
-   tenacity,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "aiokef";
-   version = "0.2.17";
-   pyproject = true;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "basnijholt";
-     repo = "aiokef";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     sha256 = "0ms0dwrpj80w55svcppbnp7vyl5ipnjfp1c436k5c7pph4q5pxk9";
-   };
- 
-@@ -47,4 +47,4 @@ buildPythonPackage rec {
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 525015`
+Commit: [`f5b8fec1b21df2ffe8ba3b7514157d8b2b215871`](https://github.com/NixOS/nixpkgs/commit/f5b8fec1b21df2ffe8ba3b7514157d8b2b215871) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f5b8fec1b21df2ffe8ba3b7514157d8b2b215871..pull/525015/head))
+Merge: [`7998df2c7eec3c8fb8b3cbade6caccc8c47bdf3e`](https://github.com/NixOS/nixpkgs/commit/7998df2c7eec3c8fb8b3cbade6caccc8c47bdf3e)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/26540004483
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.advantage-air
+- python314Packages.advantage-air
+- tests.home-assistant-components.advantage_air
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.advantage-air
+- python314Packages.advantage-air
+- tests.home-assistant-components.advantage_air
