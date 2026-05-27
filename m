@@ -1,43 +1,54 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/43] altermime: switch to finalAttrs pattern
-Date: Wed, 27 May 2026 14:53:10 +0000
-Message-ID: <524874.patch.87ea02c7bab9@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/43] amiri: switch to finalAttrs pattern
+Date: Wed, 27 May 2026 14:53:11 +0000
+Message-ID: <524874.patch.150c71542552@nixpkgs.nixlore.dev>
 In-Reply-To: <524874@nixpkgs.nixlore.dev>
 References: <524874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524874/commits/87ea02c7bab9e6cc0f2b04915e929ef71e65c6c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524874/commits/150c71542552e83cd078772a2c358efe1031cd38
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/altermime/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/am/amiri/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/al/altermime/package.nix b/pkgs/by-name/al/altermime/package.nix
-index 02bf3fd7c373..9f57dbd528c3 100644
---- a/pkgs/by-name/al/altermime/package.nix
-+++ b/pkgs/by-name/al/altermime/package.nix
+diff --git a/pkgs/by-name/am/amiri/package.nix b/pkgs/by-name/am/amiri/package.nix
+index 3419dd996661..d6dccaa14eee 100644
+--- a/pkgs/by-name/am/amiri/package.nix
++++ b/pkgs/by-name/am/amiri/package.nix
 @@ -4,12 +4,12 @@
-   fetchurl,
+   fetchzip,
  }:
  
--gccStdenv.mkDerivation rec {
-+gccStdenv.mkDerivation (finalAttrs: {
-   pname = "altermime";
-   version = "0.3.11";
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "amiri";
+   version = "1.003";
  
-   src = fetchurl {
--    url = "https://pldaniels.com/altermime/altermime-${version}.tar.gz";
-+    url = "https://pldaniels.com/altermime/altermime-${finalAttrs.version}.tar.gz";
-     sha256 = "15zxg6spcmd35r6xbidq2fgcg2nzyv1sbbqds08lzll70mqx4pj7";
+   src = fetchzip {
+-    url = "https://github.com/aliftype/amiri/releases/download/${version}/Amiri-${version}.zip";
++    url = "https://github.com/aliftype/amiri/releases/download/${finalAttrs.version}/Amiri-${finalAttrs.version}.zip";
+     hash = "sha256-BsYPMBlRdzlkvyleZIxGDuGjmqhDlEJ4udj8zoKUSzA=";
    };
  
-@@ -36,4 +36,4 @@ gccStdenv.mkDerivation rec {
-     downloadPage = "https://pldaniels.com/altermime/";
-     mainProgram = "altermime";
+@@ -18,8 +18,8 @@ stdenvNoCC.mkDerivation rec {
+ 
+     mkdir -p $out/share/fonts/truetype
+     mv *.ttf $out/share/fonts/truetype/
+-    mkdir -p $out/share/doc/${pname}-${version}
+-    mv {*.html,*.txt,*.md} $out/share/doc/${pname}-${version}/
++    mkdir -p $out/share/doc/amiri-${finalAttrs.version}
++    mv {*.html,*.txt,*.md} $out/share/doc/amiri-${finalAttrs.version}/
+ 
+     runHook postInstall
+   '';
+@@ -31,4 +31,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ lib.maintainers.vbgl ];
+     platforms = lib.platforms.all;
    };
 -}
 +})
