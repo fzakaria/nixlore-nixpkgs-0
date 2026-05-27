@@ -1,23 +1,15 @@
-From: "zinzilulo" <zinzilulo@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
-Date: Wed, 27 May 2026 17:29:04 +0000
-Message-ID: <522847.c4556962825@nixpkgs.nixlore.dev>
-In-Reply-To: <522847@nixpkgs.nixlore.dev>
-References: <522847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: add hello test
+Date: Wed, 27 May 2026 19:15:32 +0000
+Message-ID: <523017.c4557875919@nixpkgs.nixlore.dev>
+In-Reply-To: <523017@nixpkgs.nixlore.dev>
+References: <523017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#issuecomment-4556962825
-X-GitHub-Login: zinzilulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523017#issuecomment-4557875919
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Update: I have successfully built GNAT 13 on aarch64-darwin; the fix should also apply to x86_64-darwin. There is an ABI mismatch between the bootstrap GCC (AlireGNAT 13.2.0-2) and our source tree (Iains 13.4.0-darwin-r0), requiring patches to allow compilation. As a result, the build output may diverge from what upstream produces.
-> 
-> Thank you so much for looking into this. Only one last thing I have is asking if you can add a blurb to the gnat 13 nested ptr patch explaining why it is needed, and where the differences come from. Everything else looks amazing and with that I should be able to approve it.
-> 
-> For adding the blurb, one good way would be committing it and `git format-patch` the commit into a file. Gives you all the changes and everything like one would expect in the lkml or similar.
-
-Hi, I have updated the patch.
-
-Edit: My bad, will fix shortly.
+When I initially thought of this test was to easily "decouple" a Bun failure from downstream issues. If you think this test is not necessary, feel free to close the PR. Either way, I think, a decision has to be made whether to move this forward or not. And I am neutral on this. I am no longer thinking this is very needed. Since if downstream breaks, something downstream will catch failure, albeit at a likely longer time cost.
