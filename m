@@ -1,12 +1,12 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tor-browser: remove unnecessary auto-update policies
-Date: Wed, 27 May 2026 14:48:44 +0000
-Message-ID: <524873.patch.8fce018efdf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mullvad-browser: remove unnecessary auto-update policies
+Date: Wed, 27 May 2026 14:48:45 +0000
+Message-ID: <524873.patch.75b48cfbf17e@nixpkgs.nixlore.dev>
 In-Reply-To: <524873@nixpkgs.nixlore.dev>
 References: <524873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524873/commits/8fce018efdf36eb72c1c36d02a5933d24d26c8d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524873/commits/75b48cfbf17e146a25f546b5f731a2e9f6b4c56d
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,16 +32,16 @@ intended upstream behavior), so this seems like a win for clarity.
 
 Tested by downgrading the version in the derivation, and seeing no
 update UI appear, either in the hamburger menu in the toolbar or under
-Help > About Tor Browser.
+Help > About Mullvad Browser.
 ---
- pkgs/by-name/to/tor-browser/package.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/by-name/mu/mullvad-browser/package.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
-index 83bc910e7697..009c201e13f6 100644
---- a/pkgs/by-name/to/tor-browser/package.nix
-+++ b/pkgs/by-name/to/tor-browser/package.nix
-@@ -136,12 +136,6 @@ let
+diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
+index 5dba16159a22..6f7675405b2e 100644
+--- a/pkgs/by-name/mu/mullvad-browser/package.nix
++++ b/pkgs/by-name/mu/mullvad-browser/package.nix
+@@ -123,12 +123,6 @@ let
        };
      }
    );
@@ -53,23 +53,21 @@ index 83bc910e7697..009c201e13f6 100644
 -  );
  in
  stdenv.mkDerivation rec {
-   pname = "tor-browser";
-@@ -213,8 +207,8 @@ stdenv.mkDerivation rec {
-     # firefox is a wrapper that checks for a more recent libstdc++ & appends it to the ld path
-     mv firefox.real firefox
+   pname = "mullvad-browser";
+@@ -200,7 +194,7 @@ stdenv.mkDerivation rec {
+     mv mullvadbrowser.real mullvadbrowser
  
--    # store state at `~/.tor browser` instead of relative to executable
--    touch "$TBB_IN_STORE/system-install"
-+    # store state at `~/.tor project` instead of relative to executable
-+    touch "$TBB_IN_STORE/is-packaged-app"
+     # store state at `~/.mullvad` instead of relative to executable
+-    touch "$MB_IN_STORE/system-install"
++    touch "$MB_IN_STORE/is-packaged-app"
  
-     # The final libPath.  Note, we could split this into firefoxLibPath
-     # and torLibPath for accuracy, but this is more convenient ...
-@@ -331,7 +325,6 @@ stdenv.mkDerivation rec {
+     # Add bundled libraries to libPath.
+     libPath=${libPath}:$MB_IN_STORE
+@@ -282,7 +276,6 @@ stdenv.mkDerivation rec {
  
      # Install distribution customizations
-     install -Dvm644 ${distributionIni} $out/share/tor-browser/distribution/distribution.ini
--    install -Dvm644 ${policiesJson} $out/share/tor-browser/distribution/policies.json
+     install -Dvm644 ${distributionIni} $out/share/mullvad-browser/distribution/distribution.ini
+-    install -Dvm644 ${policiesJson} $out/share/mullvad-browser/distribution/policies.json
  
      runHook postInstall
    '';
