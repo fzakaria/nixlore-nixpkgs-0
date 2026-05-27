@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flash-attn: 2.8.2 -> 2.8.3
-Date: Tue, 26 May 2026 17:32:04 +0000
-Message-ID: <514440.rc3305672377@nixpkgs.nixlore.dev>
-In-Reply-To: <514440.rc3304456944@nixpkgs.nixlore.dev>
-References: <514440@nixpkgs.nixlore.dev> <514440.rc3304456944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: fix `import std` support with Clang + LLVM libc++
+Date: Wed, 27 May 2026 13:55:37 +0000
+Message-ID: <514323.rc3311250001@nixpkgs.nixlore.dev>
+In-Reply-To: <514323.patch.f1be15e82a1c@nixpkgs.nixlore.dev>
+References: <514323@nixpkgs.nixlore.dev> <514323.patch.f1be15e82a1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514440#discussion_r3305672377
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514323#discussion_r3311250001
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flash-attn/default.nix b/pkgs/development/python-modules/flash-attn/default.nix
-> @@ -2,74 +2,114 @@
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -556,6 +556,14 @@ stdenvNoCC.mkDerivation {
 > [...]
-> +      export MAX_JOBS="$NIX_BUILD_CORES"
-> +      export NVCC_THREADS=2
-> +    '';
-> +
-> +    env = lib.optionalAttrs cudaSupport {
-> +      FORCE_BUILD = "TRUE";
-> +      FLASH_ATTENTION_SKIP_CUDA_BUILD = "FALSE";
-> +      TORCH_CUDA_ARCH_LIST = "${lib.concatStringsSep ";" cudaCapabilities}";
+>  
+> +  # This is used by C++20 modules support in cmake.
+> +  + optionalString isClang ''
+> +    if [ -e $ccPath/clang-scan-deps${exeSuffix} ]; then
+> +      export clang="$out"
+> +      wrap ${targetPrefix}clang-scan-deps ${../../development/compilers/llvm/common/clang-tools/wrapper} $ccPath/clang-scan-deps${exeSuffix}
+> +    fi
+> +  ''
 
-Nice catch. I did check for the `;`, but not far enough to see the `.` issue. Fixed now.
+If we have to wrap here anyway, maybe we should just move all the clang tool wrapping here and out of clang-tools, rather than doing it in two places?
