@@ -1,41 +1,43 @@
-From: "shuni64" <shuni64@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.importCargoLock: use static.crates.io
-Date: Wed, 27 May 2026 19:49:54 +0000
-Message-ID: <524986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.importCargoLock: download crates from static.crates.io
+Date: Wed, 27 May 2026 19:49:55 +0000
+Message-ID: <524985.patch.f830e6112b4d@nixpkgs.nixlore.dev>
+In-Reply-To: <524985@nixpkgs.nixlore.dev>
+References: <524985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524986
-X-GitHub-Login: shuni64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524985/commits/f830e6112b4dbdb98cb7668cd291ea07ffc288e8
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As mentioned in https://github.com/NixOS/nixpkgs/pull/512735#issuecomment-4321022053, `ìmportCargoLock` still uses the crates.io API, which is subject to a 1 req/s rate limit and has recently been more strictly enforcing their Data Access Policy by preventing various user agents from accessing the API.
-At the time of writing this is currently affecting `importCargoLock` because the user agent string used by `fetchurl` is getting blocked: https://github.com/rust-lang/crates.io/issues/13783
+The crates.io API server's 1 req/sec rate limit currently surfaces as
+intermittent HTTP 403 errors when vendoring lockfiles. Switch to the CDN
+endpoint as recommended by upstream (rust-lang/crates.io#13482), mirroring
+the fix already applied to fetchCargoVendor in #512735.
 
-While this particular instance of the problem will likely be resolved upstream by crates.io, using the CDN for `importCargoLock` matches the behavior already implemented in `rustPlatform.fetchCargoVendor` and should also help protect Nixpkgs against further upstream changes of the API access.
+fetchurl is content-addressed by sha256, so the URL change does not affect
+any downstream store paths.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
+Fixes #524979
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524986
-base-commit: 347b6ada2011aa0ea7bf9643df4f3e9c2cb986b6
+ pkgs/build-support/rust/import-cargo-lock.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+index 9c172c7842f8..e9ebedfe98a4 100644
+--- a/pkgs/build-support/rust/import-cargo-lock.nix
++++ b/pkgs/build-support/rust/import-cargo-lock.nix
+@@ -130,7 +130,10 @@ let
+     };
+ 
+   registries = {
+-    "https://github.com/rust-lang/crates.io-index" = "https://crates.io/api/v1/crates";
++    # Use static.crates.io (CDN) instead of crates.io/api to avoid the 1 req/sec
++    # rate limit on the API servers, which currently returns intermittent 403s.
++    # See https://github.com/rust-lang/crates.io/issues/13482
++    "https://github.com/rust-lang/crates.io-index" = "https://static.crates.io/crates";
+   }
+   // extraRegistries;
+ 
