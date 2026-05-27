@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] kdePackages: add donationPage
-Date: Wed, 27 May 2026 07:23:18 +0000
-Message-ID: <524711.patch.142d500318f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] neovim-unwrapped: add donationPage
+Date: Wed, 27 May 2026 07:23:19 +0000
+Message-ID: <524711.patch.d0b7c0e6310e@nixpkgs.nixlore.dev>
 In-Reply-To: <524711@nixpkgs.nixlore.dev>
 References: <524711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524711/commits/142d500318f8722fcad0243ee5a86495ec2bc8f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524711/commits/d0b7c0e6310e91e0c1cf326299892deaab38a70f
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,18 @@ Good software deserves our money.
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/kde/lib/mk-kde-derivation.nix | 1 +
+ pkgs/by-name/ne/neovim-unwrapped/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/kde/lib/mk-kde-derivation.nix b/pkgs/kde/lib/mk-kde-derivation.nix
-index 8408a31f2633..a43a4548a391 100644
---- a/pkgs/kde/lib/mk-kde-derivation.nix
-+++ b/pkgs/kde/lib/mk-kde-derivation.nix
-@@ -189,6 +189,7 @@ let
-   meta = {
-     description = projectInfo.${pname}.description;
-     homepage = "https://invent.kde.org/${projectInfo.${pname}.repo_path}";
-+    donationPage = "https://kde.org/donate/";
-     license = lib.filter (l: l != null) (map (l: licensesBySpdxId.${l}) licenseInfo.${pname});
-     teams = [ lib.teams.qt-kde ];
-     # Platforms are currently limited to what upstream tests in CI, but can be extended if there's interest.
+diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+index 18559067c590..0f0f799d5ccd 100644
+--- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
++++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+@@ -287,6 +287,7 @@ stdenv.mkDerivation (
+       '';
+       homepage = "https://neovim.io";
+       changelog = "https://github.com/neovim/neovim/releases/tag/${finalAttrs.src.tag}";
++      donationPage = "https://neovim.io/sponsors/";
+       mainProgram = "nvim";
+       # "Contributions committed before b17d96 by authors who did not sign the
+       # Contributor License Agreement (CLA) remain under the Vim license.
