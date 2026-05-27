@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamMinimal27Packages.erlang: fix build failure from ignored DOC_TARGETS
-Date: Wed, 27 May 2026 19:26:14 +0000
-Message-ID: <524970.c4557954091@nixpkgs.nixlore.dev>
-In-Reply-To: <524970@nixpkgs.nixlore.dev>
-References: <524970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vinz: init at 1.0.0
+Date: Wed, 27 May 2026 19:26:45 +0000
+Message-ID: <524929.rc3313321357@nixpkgs.nixlore.dev>
+In-Reply-To: <524929.r4375426140@nixpkgs.nixlore.dev>
+References: <524929@nixpkgs.nixlore.dev> <524929.r4375426140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524970#issuecomment-4557954091
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524929#discussion_r3313321357
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #524973
+> diff --git a/pkgs/by-name/cl/clorinde/package.nix b/pkgs/by-name/cl/clorinde/package.nix
+
+This should be its own commit and maybe own PR.
