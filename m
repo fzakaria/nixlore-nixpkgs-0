@@ -1,13 +1,13 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ethercat: add myself as maintainer, fix license, add kernel modules
-Date: Wed, 27 May 2026 15:44:17 +0000
-Message-ID: <522126.rc3311988402@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 15:50:09 +0000
+Message-ID: <522126.rc3312026848@nixpkgs.nixlore.dev>
 In-Reply-To: <522126.rc3311328877@nixpkgs.nixlore.dev>
 References: <522126@nixpkgs.nixlore.dev> <522126.rc3311328877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522126#discussion_r3311988402
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522126#discussion_r3312026848
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  extraSupportedKernel = lib.elem (lib.versions.majorMinor kernel.version) [
 
-Renaming and/or code comment suggestions welcome
+What you wrote above sounds fine as a comment.
