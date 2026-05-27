@@ -1,22 +1,24 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `rustPlatform.importCargoLock` errors out with HTTP 403 error
-Date: Wed, 27 May 2026 19:40:04 +0000
-Message-ID: <524979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] nixos-rebuild-ng: use hash token in ControlPath
+Date: Wed, 27 May 2026 19:40:15 +0000
+Message-ID: <524980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524979
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524980
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rust package builds using `fetchCargoVendor` have started failing intermittently with HTTP 403 responses when downloading crate tarballs from `https://crates.io/api/v1/crates/<name>/<version>/download`. The failures are not caused by any recent change in nixpkgs, they're triggered server-side by crates.io, which has begun blocklisting specific `python-requests/<version>` User-Agent strings.
+Bot-based backport to `staging-26.05`, triggered by a label in #524882.
 
-This was fixed for `fetchCargoDeps` in https://github.com/NixOS/nixpkgs/pull/512735, but `importCargoLock` is a separate fetcher that is still affected by this issue. Currently, this affects 106 packages out of all 2759 Rust packages (3.84%)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-See also the upstream issue https://github.com/rust-lang/crates.io/issues/13482
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-CC @emilazy @andresilva
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/524979
+GitHub: https://github.com/NixOS/nixpkgs/pull/524980
+base-commit: 9a9700d1b93ec06294450bb385aa0600bd0f822d
