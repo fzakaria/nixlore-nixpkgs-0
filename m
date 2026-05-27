@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] erlang: 27.3.4.11 -> 27.3.4.12, 28.5 -> 28.5.0.1, 29.0 -> 29.0.1
-Date: Wed, 27 May 2026 13:30:42 +0000
-Message-ID: <524836.merged.1779888642@nixpkgs.nixlore.dev>
-In-Reply-To: <524836@nixpkgs.nixlore.dev>
-References: <524836@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_ocamlPackages.tar:_3.3?= =?utf-8?q?.0_=E2=86=92_3.5.0?=
+Date: Wed, 27 May 2026 13:31:23 +0000
+Message-ID: <524840.merged.1779888683@nixpkgs.nixlore.dev>
+In-Reply-To: <524840@nixpkgs.nixlore.dev>
+References: <524840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524836
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524840
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f64ffeb55882a18046fd3faae1189b530c1d4f97.
+Merged into release-26.05 as ed1fdb4766e0be56a6918f70e63f020d3ac3e54a.
