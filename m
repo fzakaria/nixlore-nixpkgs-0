@@ -1,37 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmeters: unstable-2025-12-15 -> 1.4.1
-Date: Wed, 27 May 2026 13:56:34 +0000
-Message-ID: <521029.c4555181170@nixpkgs.nixlore.dev>
-In-Reply-To: <521029@nixpkgs.nixlore.dev>
-References: <521029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo-workflows: 3.6.10 -> 4.0.5
+Date: Wed, 27 May 2026 14:39:27 +0000
+Message-ID: <520934.c4555559967@nixpkgs.nixlore.dev>
+In-Reply-To: <520934@nixpkgs.nixlore.dev>
+References: <520934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521029#issuecomment-4555181170
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520934#issuecomment-4555559967
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 521029`
-Commit: [`55df87f4f73abdd1ab66dba855bd287c71cad088`](https://github.com/NixOS/nixpkgs/commit/55df87f4f73abdd1ab66dba855bd287c71cad088) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55df87f4f73abdd1ab66dba855bd287c71cad088..pull/521029/head))
-Merge: [`a6fac2da5ac832167c65a8d90e5906f6ce89b230`](https://github.com/NixOS/nixpkgs/commit/a6fac2da5ac832167c65a8d90e5906f6ce89b230)
-
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/26514945623
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openmeters
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openmeters
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6966
