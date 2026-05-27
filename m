@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parallel: 20260422 -> 20260622
-Date: Wed, 27 May 2026 14:54:28 +0000
-Message-ID: <524876.patch.b87df43ad568@nixpkgs.nixlore.dev>
-In-Reply-To: <524876@nixpkgs.nixlore.dev>
-References: <524876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wapiti: 3.2.10 -> 3.3.0
+Date: Wed, 27 May 2026 14:54:47 +0000
+Message-ID: <524794.merged.1779893687@nixpkgs.nixlore.dev>
+In-Reply-To: <524794@nixpkgs.nixlore.dev>
+References: <524794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524876/commits/b87df43ad5683257f19b32c4c3296cc8ce7f7581
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524794
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parallel/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pa/parallel/package.nix b/pkgs/by-name/pa/parallel/package.nix
-index 4c59752a8f8b..d498da762d6f 100644
---- a/pkgs/by-name/pa/parallel/package.nix
-+++ b/pkgs/by-name/pa/parallel/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "parallel";
--  version = "20260422";
-+  version = "20260622";
- 
-   src = fetchurl {
-     url = "mirror://gnu/parallel/parallel-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-ZkzxZdZuohey9JzZanhl7PkMnQYWWZzCq6jK1IHZB7s=";
-+    hash = "sha256-vNtwbZKp8KSWwF4UPZDCa1fhhI8GhCx95BncPvtWqGU=";
-   };
- 
-   outputs = [
+Merged into master as 1b54700b849ad21c431de69e325564a785e525f5.
