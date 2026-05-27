@@ -1,31 +1,24 @@
-From: "lords1nister1" <youubepro@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vinz: pinned rev to exact commit instead of main
-Date: Wed, 27 May 2026 17:11:18 +0000
-Message-ID: <524929.patch.fe6a55fb7afe@nixpkgs.nixlore.dev>
-In-Reply-To: <524929@nixpkgs.nixlore.dev>
-References: <524929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] curl: set structuredAttrs
+Date: Wed, 27 May 2026 17:11:46 +0000
+Message-ID: <524930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524929/commits/fe6a55fb7afee28292607ad122a3590e7ca0ce9d
-X-GitHub-Login: lords1nister1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524930
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vinz/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #524528.
 
-diff --git a/pkgs/by-name/vi/vinz/package.nix b/pkgs/by-name/vi/vinz/package.nix
-index d3de99c4237e..b1e620368bf4 100644
---- a/pkgs/by-name/vi/vinz/package.nix
-+++ b/pkgs/by-name/vi/vinz/package.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "vinz-ux";
-     repo = "VinZ";
--    rev = "main";
-+    rev = "aa48ba85903bc027072aa82d1cf13a4cd4bee83c";
-     hash = "sha256-CKZvxWBlMx7Ubcs5XqoIJ3+4A3N++Q0UTXDjNHnAoNU=";
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524930
+base-commit: 822ce43c172d89f4f0c237fcef38ad02c1c1959d
