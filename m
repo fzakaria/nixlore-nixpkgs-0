@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] Thunderbird: 150.0.2 -> 151.0.1
-Date: Wed, 27 May 2026 00:39:28 +0000
-Message-ID: <524617.merged.1779842368@nixpkgs.nixlore.dev>
-In-Reply-To: <524617@nixpkgs.nixlore.dev>
-References: <524617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] harfbuzz: 13.2.1 -> 14.5.0
+Date: Wed, 27 May 2026 00:39:44 +0000
+Message-ID: <524641.c4550233590@nixpkgs.nixlore.dev>
+In-Reply-To: <524641@nixpkgs.nixlore.dev>
+References: <524641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524617
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524641#issuecomment-4550233590
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7386ebeda4d74d1d36b8ca2264839a3191f2b6cd.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6960
