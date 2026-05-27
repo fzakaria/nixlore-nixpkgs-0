@@ -1,19 +1,27 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.camlp5:_8.05.00_=E2=86=92_8.05.01?=
-Date: Wed, 27 May 2026 14:56:01 +0000
-Message-ID: <522480.c4555717570@nixpkgs.nixlore.dev>
-In-Reply-To: <522480@nixpkgs.nixlore.dev>
-References: <522480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ethercat: add myself as maintainer, fix license, add kernel modules
+Date: Wed, 27 May 2026 15:39:22 +0000
+Message-ID: <522126.rc3311955506@nixpkgs.nixlore.dev>
+In-Reply-To: <522126.rc3311328877@nixpkgs.nixlore.dev>
+References: <522126@nixpkgs.nixlore.dev> <522126.rc3311328877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522480#issuecomment-4555717570
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522126#discussion_r3311955506
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl should we drop prooftree or keep it until gtksourceview is dropped? https://github.com/NixOS/nixpkgs/issues/410814
+> diff --git a/pkgs/by-name/et/ethercat/kernel-module.nix b/pkgs/by-name/et/ethercat/kernel-module.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +{
+> +  lib,
+> +  stdenv,
+> +  kernelModuleMakeFlags,
+> +  kernel,
+> +}:
+> +let
+> +  extraSupportedKernel = lib.elem (lib.versions.majorMinor kernel.version) [
 
-also prooftree is pinned to ocaml 4.12 which is broken on darwin
-
-i think i could get it to build but that would required touching gtksourceview (which idk how long it will last) and repin 4.12 to 4.14
+Aside from a generic driver there are special drivers for specific NICs (for example `r8139`, `r8169`, `e100`, `e1000`, `e1000e`) which are only available for these kernel versions
