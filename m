@@ -1,52 +1,46 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] composefs: patch composefs#415
-Date: Wed, 27 May 2026 14:06:36 +0000
-Message-ID: <524861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] composefs: patch composefs#415
+Date: Wed, 27 May 2026 14:06:37 +0000
+Message-ID: <524861.patch.aa27bf83bef7@nixpkgs.nixlore.dev>
+In-Reply-To: <524861@nixpkgs.nixlore.dev>
+References: <524861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524861/commits/aa27bf83bef7a3d410e9dd75df268ba916b29d65
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Import patch for https://github.com/composefs/composefs/pull/415 since there hasn't been a release since it was merged.
-
 fixes #524816
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524861
-base-commit: 2425b8d54b143bf89ce9b5ec3b41a17ac60347fb
+ pkgs/by-name/co/composefs/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/co/composefs/package.nix b/pkgs/by-name/co/composefs/package.nix
+index a393347d4464..e83296962053 100644
+--- a/pkgs/by-name/co/composefs/package.nix
++++ b/pkgs/by-name/co/composefs/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   meson,
+   ninja,
+   go-md2man,
+@@ -40,6 +41,14 @@ stdenv.mkDerivation (finalAttrs: {
+     "dev"
+   ];
+ 
++  patches = [
++    # "tests: ignore EOPNOTSUPP in in fsverity tests" https://github.com/composefs/composefs/pull/415
++    (fetchpatch {
++      url = "https://github.com/composefs/composefs/commit/b3cb176a771386081c993e29ae42e77dabe5a577.patch";
++      hash = "sha256-nzUENLM24G6NezhPywVsRzRgWmL1VZdMfZTsXNorJl8=";
++    })
++  ];
++
+   postPatch =
+     # 'both_libraries' as an install target always builds both versions.
+     #  This results in double disk usage for normal builds and broken static builds,
