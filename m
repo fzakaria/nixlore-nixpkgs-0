@@ -1,8 +1,8 @@
 From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/limine: correct timeout logic
-Date: Wed, 27 May 2026 20:21:39 +0000
-Message-ID: <523423.closed.1779913299@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 20:21:44 +0000
+Message-ID: <523423.reopened.1779913304@nixpkgs.nixlore.dev>
 In-Reply-To: <523423@nixpkgs.nixlore.dev>
 References: <523423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
