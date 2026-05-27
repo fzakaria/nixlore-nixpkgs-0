@@ -1,42 +1,21 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mistune: 3.2.0 -> 3.2.1
-Date: Wed, 27 May 2026 17:17:49 +0000
-Message-ID: <524933.patch.efdf5458bd1b@nixpkgs.nixlore.dev>
-In-Reply-To: <524933@nixpkgs.nixlore.dev>
-References: <524933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinysparql: include upstream patch for sqlite float-related test fixes
+Date: Wed, 27 May 2026 17:17:54 +0000
+Message-ID: <524845.c4556871038@nixpkgs.nixlore.dev>
+In-Reply-To: <524845@nixpkgs.nixlore.dev>
+References: <524845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524933/commits/efdf5458bd1bbff0bb38dba4b05ac1766ecd9590
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524845#issuecomment-4556871038
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lepture/mistune/compare/v3.2.0...v3.2.1
+> We should add tinysparql to sqlite's passthru.tests.
 
-Changelog: https://github.com/lepture/mistune/blob/v3.2.1/docs/changes.rst
----
- pkgs/development/python-modules/mistune/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It's there: https://github.com/NixOS/nixpkgs/blob/70bf138dfe687985e108978de2c4c60e9f0adf32/pkgs/development/libraries/sqlite/default.nix#L146
 
-diff --git a/pkgs/development/python-modules/mistune/default.nix b/pkgs/development/python-modules/mistune/default.nix
-index a130857e1a71..8cdfa4023ded 100644
---- a/pkgs/development/python-modules/mistune/default.nix
-+++ b/pkgs/development/python-modules/mistune/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "mistune";
--  version = "3.2.0";
-+  version = "3.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lepture";
-     repo = "mistune";
-     tag = "v${version}";
--    hash = "sha256-rUEZNVuMT5+GsMakrkK6rshKSKtTTN72kK92AmQ8bl8=";
-+    hash = "sha256-8AEEh/SWAk/Esq0jAoZGLw1FIQUw6C5Xq8CgnI2fjv0=";
-   };
- 
-   build-system = [ setuptools ];
+It seems like the update just left the regressions for later:
+> I'll try to look into / bisect this failure, but not as part of this patch.
+https://github.com/NixOS/nixpkgs/pull/519724#issuecomment-4522226455
