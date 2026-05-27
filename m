@@ -1,13 +1,13 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rsync: 3.4.1 -> 3.4.3
-Date: Wed, 27 May 2026 16:37:44 +0000
-Message-ID: <522245.rc3312332123@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 16:54:12 +0000
+Message-ID: <522245.rc3312425358@nixpkgs.nixlore.dev>
 In-Reply-To: <522245.rc3279117404@nixpkgs.nixlore.dev>
 References: <522245@nixpkgs.nixlore.dev> <522245.rc3279117404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522245#discussion_r3312332123
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522245#discussion_r3312425358
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      perl
 > +    python3
 
-Apologies, been taking a break because of pretty bad burnout. Resolved.
+No worries, take care of yourself first!
