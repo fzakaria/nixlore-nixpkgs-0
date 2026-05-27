@@ -1,15 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsncd: 1.5.2 -> .1.5.2
-Date: Wed, 27 May 2026 11:01:45 +0000
-Message-ID: <524808.c4553921579@nixpkgs.nixlore.dev>
-In-Reply-To: <524808@nixpkgs.nixlore.dev>
-References: <524808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshwifty: 0.4.5-beta-release -> 0.4.7-beta-release
+Date: Wed, 27 May 2026 11:02:19 +0000
+Message-ID: <524700.c4553925591@nixpkgs.nixlore.dev>
+In-Reply-To: <524700@nixpkgs.nixlore.dev>
+References: <524700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524808#issuecomment-4553921579
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524700#issuecomment-4553925591
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will keep popping up if we don't keep a draft PR open. Maybe a more long-term fix is to explicitly provide an update script that filters out the stray tag, upstream didn't react on [my issue asking for clarification](https://github.com/twosigma/nsncd/issues/202) yet.
+@ungeskriptet wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ungeskriptet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ungeskriptet is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
