@@ -1,17 +1,16 @@
-From: "bashfulrobot" <bashfulrobot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] insomnia: 12.2.0 -> 12.6.0
-Date: Wed, 27 May 2026 02:49:38 +0000
-Message-ID: <524112.c4550799971@nixpkgs.nixlore.dev>
-In-Reply-To: <524112@nixpkgs.nixlore.dev>
-References: <524112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qsv: 19.1.0 -> 20.1.0
+Date: Wed, 27 May 2026 04:53:25 +0000
+Message-ID: <524329.c4551415621@nixpkgs.nixlore.dev>
+In-Reply-To: <524329@nixpkgs.nixlore.dev>
+References: <524329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524112#issuecomment-4550799971
-X-GitHub-Login: bashfulrobot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524329#issuecomment-4551415621
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM! Thanks for the warning and testing via desktop entry. I don't usually test those kind of entry points when reviewing or testing PRs... Let's keep it in draft while they fix it upstream. Thanks for the contribution 🙏
-
-Yeah, I haven't seen much movement on the issue, but I know people are looking at it internally (at Kong).
+Successfully created backport PR for `release-26.05`:
+- #524687
