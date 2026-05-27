@@ -1,61 +1,23 @@
-From: "NTBBloodbath" <bloodbathalchemist@protonmail.com>
+From: "hclsys" <hclsys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] penpot-desktop: 0.23.0 -> 0.23.1
-Date: Wed, 27 May 2026 02:28:01 +0000
-Message-ID: <524666.patch.599cef92f59f@nixpkgs.nixlore.dev>
-In-Reply-To: <524666@nixpkgs.nixlore.dev>
-References: <524666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpcap: enable RDMA for all supported platforms
+Date: Wed, 27 May 2026 02:36:38 +0000
+Message-ID: <524657.c4550749818@nixpkgs.nixlore.dev>
+In-Reply-To: <524657@nixpkgs.nixlore.dev>
+References: <524657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524666/commits/599cef92f59fa5548d11140f7fab72ea4f97efd1
-X-GitHub-Login: NTBBloodbath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524657#issuecomment-4550749818
+X-GitHub-Login: hclsys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/penpot-desktop/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Nice approach — `withRdma ? lib.meta.availableOn stdenv.hostPlatform rdma-core` is the right idiom for "default-on wherever the dependency actually builds," and `lib` + `stdenv` + `rdma-core` are all in scope here so it evaluates cleanly.
 
-diff --git a/pkgs/by-name/pe/penpot-desktop/package.nix b/pkgs/by-name/pe/penpot-desktop/package.nix
-index d0ef0a17bc81..664a74686731 100644
---- a/pkgs/by-name/pe/penpot-desktop/package.nix
-+++ b/pkgs/by-name/pe/penpot-desktop/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildNpmPackage,
-   copyDesktopItems,
--  electron_39,
-+  electron_41,
-   fetchFromGitHub,
-   jq,
-   makeDesktopItem,
-@@ -15,17 +15,17 @@ let
-   description = "Unofficial desktop application for the open-source design tool, Penpot";
-   icon = "penpot";
-   nodejs = nodejs_24;
--  electron = electron_39;
-+  electron = electron_41;
- in
- buildNpmPackage rec {
-   pname = "penpot-desktop";
--  version = "0.23.0";
-+  version = "0.23.1";
- 
-   src = fetchFromGitHub {
-     owner = "author-more";
-     repo = "penpot-desktop";
-     tag = "v${version}";
--    hash = "sha256-2thLD8ECfHZMD3Yw/lQgnCqqEGxCE1AXsHGP9JKof+Q=";
-+    hash = "sha256-/vRF5eqtjdmd2Qmb+OAgKfLJmh78S0WrLWA94SeOJQA=";
-   };
- 
-   makeCacheWritable = true;
-@@ -33,7 +33,7 @@ buildNpmPackage rec {
-     "--engine-strict"
-     "--legacy-peer-deps"
-   ];
--  npmDepsHash = "sha256-uyt9gmmytDwSCnXk9HUBwJoPMcqMt2wLwHHmY2Kx0yk=";
-+  npmDepsHash = "sha256-hu2v2Dw2SRs4Egmsi5hb81vgnZDjQahLXyAYm/uaMao=";
-   # Do not run the default build script as it leads to errors caused by the electron-builder configuration
-   dontNpmBuild = true;
- 
+One ordering concern worth flagging: this default is only as correct as `rdma-core`'s `meta`. On current `master`, `rdma-core` declares `platforms = lib.platforms.linux` with **no `badPlatforms`**, so `lib.meta.availableOn` returns `true` for *every* Linux host — including `pkgsStatic`. That means `pkgsStatic.libpcap` would now flip `withRdma` on and try to pull in `rdma-core`, which can't build statically (it `dlopen`s provider plugins) — exactly the breakage your companion PR #524621 fixes by adding the static targets to `rdma-core.badPlatforms`.
+
+So these two are coupled: if this one lands before #524621, static Linux libpcap builds will start failing. Suggest either:
+- merging #524621 first (or noting the dependency so a committer batches them), or
+- mentioning the ordering in the PR body so it isn't merged in isolation.
+
+Once #524621 is in, `availableOn` will correctly return `false` on static and this becomes a clean default. Did you confirm a `pkgsStatic.libpcap` eval/build with both PRs applied? That'd be the proof that closes the loop.
