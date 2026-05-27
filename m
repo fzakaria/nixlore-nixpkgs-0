@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openstacksdk: 4.10.0 -> 4.13.0
-Date: Wed, 27 May 2026 22:13:13 +0000
-Message-ID: <524713.closed.1779919993@nixpkgs.nixlore.dev>
-In-Reply-To: <524713@nixpkgs.nixlore.dev>
-References: <524713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: add libxcb-util FHS dependencies
+Date: Wed, 27 May 2026 22:14:35 +0000
+Message-ID: <524865.r4376408864@nixpkgs.nixlore.dev>
+In-Reply-To: <524865@nixpkgs.nixlore.dev>
+References: <524865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524713
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524865#pullrequestreview-4376408864
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
