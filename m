@@ -1,27 +1,27 @@
 From: "Perchun Pak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] zellijPlugins.switch: init at 0.2.1
-Date: Wed, 27 May 2026 19:49:49 +0000
-Message-ID: <524984.patch.aaa6546ad491@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] zellijPlugins.vertical-tabs: init at 0.1.0
+Date: Wed, 27 May 2026 19:49:50 +0000
+Message-ID: <524984.patch.b86b3696ef24@nixpkgs.nixlore.dev>
 In-Reply-To: <524984@nixpkgs.nixlore.dev>
 References: <524984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984/commits/aaa6546ad491c273d21a992a753578cf8d97ee1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984/commits/b86b3696ef2455c555207960e3519186051e92eb
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/ze/zellij/plugins/rust/switch.nix | 24 +++++++++++++++++++
+ .../ze/zellij/plugins/rust/vertical-tabs.nix  | 24 +++++++++++++++++++
  1 file changed, 24 insertions(+)
- create mode 100644 pkgs/by-name/ze/zellij/plugins/rust/switch.nix
+ create mode 100644 pkgs/by-name/ze/zellij/plugins/rust/vertical-tabs.nix
 
-diff --git a/pkgs/by-name/ze/zellij/plugins/rust/switch.nix b/pkgs/by-name/ze/zellij/plugins/rust/switch.nix
+diff --git a/pkgs/by-name/ze/zellij/plugins/rust/vertical-tabs.nix b/pkgs/by-name/ze/zellij/plugins/rust/vertical-tabs.nix
 new file mode 100644
-index 000000000000..d30a62dfd9e6
+index 000000000000..4a27afed2224
 --- /dev/null
-+++ b/pkgs/by-name/ze/zellij/plugins/rust/switch.nix
++++ b/pkgs/by-name/ze/zellij/plugins/rust/vertical-tabs.nix
 @@ -0,0 +1,24 @@
 +{
 +  lib,
@@ -29,21 +29,21 @@ index 000000000000..d30a62dfd9e6
 +  fetchFromGitHub,
 +}:
 +rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "zellij-switch";
-+  version = "0.2.1";
++  pname = "zellij-vertical-tabs";
++  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "mostafaqanbaryan";
-+    repo = "zellij-switch";
-+    tag = finalAttrs.version;
-+    hash = "sha256-IPg0pBw0ciF+xl6viq3nK+dvZoDZrfBDui7dkPLz258=";
++    owner = "cfal";
++    repo = "zellij-vertical-tabs";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0+Ye7IUtGjOqCtzCkZZgwUkYaFFX+74HBZwtRdY4sH4=";
 +  };
 +
-+  cargoHash = "sha256-Fv8PRfVzIOTHHChXBy9rkrnu7/bD07a+sQJlLw9Qwgc=";
++  cargoHash = "sha256-m9so6yv9lHBjAJGM4u+S+Tzh06aCAjN+Db2caV+1QA4=";
 +
 +  meta = {
-+    description = "Switch between sessions in CLI using `zellij pipe`";
-+    homepage = "https://github.com/mostafaqanbaryan/zellij-switch";
-+    license = lib.licenses.unfree; # https://github.com/mostafaqanbaryan/zellij-switch/pull/14
++    description = "Display tabs vertically on the left or right side of the screen";
++    homepage = "https://github.com/cfal/zellij-vertical-tabs";
++    license = lib.licenses.mit;
 +  };
 +})
