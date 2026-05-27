@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] arrow-cpp: 23.0.0 -> 24.0.0
-Date: Wed, 27 May 2026 20:23:38 +0000
-Message-ID: <524340.closed.1779913418@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 20:23:39 +0000
+Message-ID: <524340.reopened.1779913419@nixpkgs.nixlore.dev>
 In-Reply-To: <524340@nixpkgs.nixlore.dev>
 References: <524340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
