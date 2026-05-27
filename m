@@ -1,21 +1,24 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] activitywatch: pin aw-webui nodejs version
-Date: Wed, 27 May 2026 04:35:32 +0000
-Message-ID: <524671.r4369433805@nixpkgs.nixlore.dev>
-In-Reply-To: <524671@nixpkgs.nixlore.dev>
-References: <524671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] qsv: 19.1.0 -> 20.1.0
+Date: Wed, 27 May 2026 04:53:24 +0000
+Message-ID: <524687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524671#pullrequestreview-4369433805
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524687
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #524329.
 
-Thanks for the fix and bringing it to my attention! Didn’t get an email for the issue somehow….. can’t test rn but will approve in the meantime
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Is there anything we can do to allow us to bump the version back up? Or should we ask upstream to do something?
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: huantianad <huantianad@users.noreply.github.com>
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524687
+base-commit: 2f00f9d6f15e68cf57b790e8312bc66cec8e4965
