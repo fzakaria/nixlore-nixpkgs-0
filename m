@@ -1,17 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: remove unnecessary bwrap wrapper
-Date: Wed, 27 May 2026 19:50:57 +0000
-Message-ID: <524488.rc3313457668@nixpkgs.nixlore.dev>
-In-Reply-To: <524488.patch.12b7b2fac95b@nixpkgs.nixlore.dev>
-References: <524488@nixpkgs.nixlore.dev> <524488.patch.12b7b2fac95b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cine: 1.3.1 -> 1.4.1
+Date: Wed, 27 May 2026 19:51:04 +0000
+Message-ID: <524513.r4375587034@nixpkgs.nixlore.dev>
+In-Reply-To: <524513@nixpkgs.nixlore.dev>
+References: <524513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524488#discussion_r3313457668
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524513#pullrequestreview-4375587034
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+Approved.
 
-Here
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
