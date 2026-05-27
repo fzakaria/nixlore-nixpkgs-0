@@ -1,15 +1,15 @@
-From: "cdombroski" <cdombroski@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js-ui: 11.18.0 -> 11.19.0
-Date: Wed, 27 May 2026 20:57:01 +0000
-Message-ID: <524949.c4558605958@nixpkgs.nixlore.dev>
-In-Reply-To: <524949@nixpkgs.nixlore.dev>
-References: <524949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.monosat: fix build with cython 3.1
+Date: Wed, 27 May 2026 20:58:46 +0000
+Message-ID: <524740.merged.1779915526@nixpkgs.nixlore.dev>
+In-Reply-To: <524740@nixpkgs.nixlore.dev>
+References: <524740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524949#issuecomment-4558605958
-X-GitHub-Login: cdombroski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524740
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as 8594958d8e59d97656f1004dc718af258c1358ba.
