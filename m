@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] buildMozillaMach: fix darwin build for 140.x
-Date: Wed, 27 May 2026 22:21:31 +0000
-Message-ID: <524917.merged.1779920491@nixpkgs.nixlore.dev>
-In-Reply-To: <524917@nixpkgs.nixlore.dev>
-References: <524917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karakeep: 0.31.0 -> 0.32.0
+Date: Wed, 27 May 2026 22:22:47 +0000
+Message-ID: <524809.merged.1779920567@nixpkgs.nixlore.dev>
+In-Reply-To: <524809@nixpkgs.nixlore.dev>
+References: <524809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524917
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524809
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d3b41ceaf2cea68e337c4ab1d8e061a9406f472c.
+Merged into master as e2c6d26c86a60fbd4e34e451526e21d30c270193.
