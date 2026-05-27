@@ -1,19 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-experimental: drop
-Date: Wed, 27 May 2026 17:06:40 +0000
-Message-ID: <523292.r4374427985@nixpkgs.nixlore.dev>
-In-Reply-To: <523292@nixpkgs.nixlore.dev>
-References: <523292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: refactor option `capSysNice` using `lib.mkEnableOption`
+Date: Wed, 27 May 2026 17:18:28 +0000
+Message-ID: <523400.rc3312560407@nixpkgs.nixlore.dev>
+In-Reply-To: <523400.rc3294311278@nixpkgs.nixlore.dev>
+References: <523400@nixpkgs.nixlore.dev> <523400.rc3294311278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523292#pullrequestreview-4374427985
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523400#discussion_r3312560407
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/gamescope.nix b/nixos/modules/programs/gamescope.nix
+> @@ -26,14 +26,7 @@ in
+> [...]
+> -      type = lib.types.bool;
+> -      default = false;
+> -      description = ''
+> -        Add cap_sys_nice capability to the GameScope
+> -        binary so that it may renice itself.
+> -      '';
+> -    };
+> +    capSysNice = lib.mkEnableOption "cap_sys_nice capability on the GameScope binary so that it may renice itself";
 
-LGTM. Thanks!
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+@SuperSandro2000 ^
