@@ -1,43 +1,48 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/43] ario: switch to finalAttrs pattern
-Date: Wed, 27 May 2026 14:53:28 +0000
-Message-ID: <524874.patch.bdd2a457643c@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/43] arkpandora_ttf: switch to finalAttrs pattern
+Date: Wed, 27 May 2026 14:53:29 +0000
+Message-ID: <524874.patch.d5c4bb1576e4@nixpkgs.nixlore.dev>
 In-Reply-To: <524874@nixpkgs.nixlore.dev>
 References: <524874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524874/commits/bdd2a457643c153fbeddac2b008d3a5d3f35e380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524874/commits/d5c4bb1576e4f2fa96c007acdd471d9c9ee1a07e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/ario/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ar/arkpandora_ttf/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ar/ario/package.nix b/pkgs/by-name/ar/ario/package.nix
-index d08fca8aed30..2322e68c517e 100644
---- a/pkgs/by-name/ar/ario/package.nix
-+++ b/pkgs/by-name/ar/ario/package.nix
-@@ -17,12 +17,12 @@
-   wrapGAppsHook3,
+diff --git a/pkgs/by-name/ar/arkpandora_ttf/package.nix b/pkgs/by-name/ar/arkpandora_ttf/package.nix
+index 177f98237f8c..be7aab21f28b 100644
+--- a/pkgs/by-name/ar/arkpandora_ttf/package.nix
++++ b/pkgs/by-name/ar/arkpandora_ttf/package.nix
+@@ -4,15 +4,15 @@
+   fetchurl,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ario";
-   version = "1.6";
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "arkpandora";
+   version = "2.04";
  
    src = fetchurl {
--    url = "mirror://sourceforge/ario-player/${pname}-${version}.tar.gz";
-+    url = "mirror://sourceforge/ario-player/ario-${finalAttrs.version}.tar.gz";
-     sha256 = "16nhfb3h5pc7flagfdz7xy0iq6kvgy6h4bfpi523i57rxvlfshhl";
+     urls = [
+-      "http://distcache.FreeBSD.org/ports-distfiles/ttf-arkpandora-${version}.tgz"
+-      "ftp://ftp.FreeBSD.org/pub/FreeBSD/ports/distfiles/ttf-arkpandora-${version}.tgz"
+-      "http://www.users.bigpond.net.au/gavindi/ttf-arkpandora-${version}.tgz"
++      "http://distcache.FreeBSD.org/ports-distfiles/ttf-arkpandora-${finalAttrs.version}.tgz"
++      "ftp://ftp.FreeBSD.org/pub/FreeBSD/ports/distfiles/ttf-arkpandora-${finalAttrs.version}.tgz"
++      "http://www.users.bigpond.net.au/gavindi/ttf-arkpandora-${finalAttrs.version}.tgz"
+     ];
+     hash = "sha256-ofyVPJjQD8w+8WgETF2UcJlfbSsKQgBsH3ob+yjvrpo=";
    };
- 
-@@ -63,4 +63,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ lib.maintainers.garrison ];
-     platforms = lib.platforms.all;
+@@ -30,4 +30,4 @@ stdenvNoCC.mkDerivation rec {
+     description = "Font, metrically identical to Arial and Times New Roman";
+     license = lib.licenses.bitstreamVera;
    };
 -}
 +})
