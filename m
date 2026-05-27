@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.tensorboard: set meta.sourceProvenance
-Date: Wed, 27 May 2026 15:16:19 +0000
-Message-ID: <524888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tensorboard: set meta.sourceProvenance
+Date: Wed, 27 May 2026 15:16:20 +0000
+Message-ID: <524888.patch.61c6be594be2@nixpkgs.nixlore.dev>
+In-Reply-To: <524888@nixpkgs.nixlore.dev>
+References: <524888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524888/commits/61c6be594be2e3f160b3c60fa8a797f96736f556
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #524520.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 17b0fa54fe13c2ea3d24eeedebd4f64f65928f9e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524888
-base-commit: 70f3f87ca70436ba0145125e4df26aaa55270c67
+ pkgs/development/python-modules/tensorboard/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
+index 106a5753fc98..d96daa9ed04e 100644
+--- a/pkgs/development/python-modules/tensorboard/default.nix
++++ b/pkgs/development/python-modules/tensorboard/default.nix
+@@ -78,5 +78,6 @@ buildPythonPackage rec {
+     license = lib.licenses.asl20;
+     mainProgram = "tensorboard";
+     maintainers = [ ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };
+ }
