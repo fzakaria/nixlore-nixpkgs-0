@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.safety: 3.7.0 -> 3.8.0
-Date: Wed, 27 May 2026 17:09:40 +0000
-Message-ID: <524656.merged.1779901780@nixpkgs.nixlore.dev>
-In-Reply-To: <524656@nixpkgs.nixlore.dev>
-References: <524656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] imagemagick: 7.1.2-23 -> 7.1.2-24
+Date: Wed, 27 May 2026 17:09:52 +0000
+Message-ID: <524928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524656
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524928
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 936d549b446b2cc0b0b61d7bb15f3b23f07ea9f2.
+Bot-based backport to `staging-26.05`, triggered by a label in #524514.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524928
+base-commit: 822ce43c172d89f4f0c237fcef38ad02c1c1959d
