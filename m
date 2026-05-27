@@ -1,53 +1,45 @@
-From: "Bouraoui Ochi" <bouraoui@outlook.it>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zetui: init at 0.1.0
-Date: Wed, 27 May 2026 03:15:52 +0000
-Message-ID: <524673.patch.0e9586eb5ec8@nixpkgs.nixlore.dev>
-In-Reply-To: <524673@nixpkgs.nixlore.dev>
-References: <524673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kazumi: 2.1.1 -> 2.1.3
+Date: Wed, 27 May 2026 03:20:17 +0000
+Message-ID: <524672.c4550923380@nixpkgs.nixlore.dev>
+In-Reply-To: <524672@nixpkgs.nixlore.dev>
+References: <524672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524673/commits/0e9586eb5ec8f3a23c4b90d76191ec45544752ea
-X-GitHub-Login: zexk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524672#issuecomment-4550923380
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zetui/package.nix | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/ze/zetui/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ze/zetui/package.nix b/pkgs/by-name/ze/zetui/package.nix
-new file mode 100644
-index 000000000000..ae2df3765bc3
---- /dev/null
-+++ b/pkgs/by-name/ze/zetui/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  zig_0_14,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "zetui";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "zexk";
-+    repo = "zetui";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-D5vpMUZAhIUMO3xvm3mlqy4Ky0VzTxeVX85y+w7vzpY=";
-+  };
-+
-+  nativeBuildInputs = [ zig_0_14.hook ];
-+
-+  meta = {
-+    description = "ANSI/C89 single-header TUI library with first-class Zig bindings";
-+    homepage = "https://github.com/zexk/zetui";
-+    license = lib.licenses.unlicense;
-+    maintainers = with lib.maintainers; [ zexk ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 524672`
+Commit: [`81effe99cc12f796f64c9dd8fdd0efa779308efc`](https://github.com/NixOS/nixpkgs/commit/81effe99cc12f796f64c9dd8fdd0efa779308efc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81effe99cc12f796f64c9dd8fdd0efa779308efc..pull/524672/head))
+Merge: [`3d445a38e042f4c47c11d779fe01b3a71900001f`](https://github.com/NixOS/nixpkgs/commit/3d445a38e042f4c47c11d779fe01b3a71900001f)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/26488556205
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kazumi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kazumi
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
