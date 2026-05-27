@@ -1,17 +1,44 @@
-From: "josefbachmann" <josefbachmann@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_sway_1.11_crashes_(SIGABRT)_every_1=E2=80=932_minutes_after?= =?utf-8?q?_nixpkgs_bump_to_libdrm_2.4.133?=
-Date: Wed, 27 May 2026 19:31:10 +0000
-Message-ID: <524354.c4557994348@nixpkgs.nixlore.dev>
-In-Reply-To: <524354@nixpkgs.nixlore.dev>
-References: <524354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valkey: 9.0.4 -> 9.1.0
+Date: Wed, 27 May 2026 20:05:18 +0000
+Message-ID: <524123.r4375679635@nixpkgs.nixlore.dev>
+In-Reply-To: <524123@nixpkgs.nixlore.dev>
+References: <524123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524354#issuecomment-4557994348
-X-GitHub-Login: josefbachmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524123#pullrequestreview-4375679635
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> sway 1.12 was merged on master and so far I haven't had any resets
+I built and tested locally on `aarch64-darwin`.
 
-i wait for the unstable merge and then test again (https://nixpk.gs/pr-tracker.html?pr=524152)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524123 --package valkey`
+Commit: `51f6d0a44cbf2051f267b101abd331b4fd372915`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- valkey
+
+---
+
+re:
+
+> Not sure if it's preffered to backport this or not since the changes don't seem to be breaking
+
+I am relatively new at maintaining this package, but I have noticed pattern of:
+
+* 25.11 only has 8.x.x changes/patches
+* 26.05 and later to contain 9.x.x changes/patches
+
+So, no need to backport.
+
+Waiting for `nixpkgs-review-gha` to complete (which will provide final approval).
