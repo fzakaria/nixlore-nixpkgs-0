@@ -1,15 +1,15 @@
-From: "caverav" <caverav@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/check-meta: route warnings through handleEvalIssue
-Date: Wed, 27 May 2026 08:34:03 +0000
-Message-ID: <523892.c4552852113@nixpkgs.nixlore.dev>
-In-Reply-To: <523892@nixpkgs.nixlore.dev>
-References: <523892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream-glib: 0.8.2 -> 0.8.3
+Date: Wed, 27 May 2026 10:32:36 +0000
+Message-ID: <523863.merged.1779877956@nixpkgs.nixlore.dev>
+In-Reply-To: <523863@nixpkgs.nixlore.dev>
+References: <523863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523892#issuecomment-4552852113
-X-GitHub-Login: caverav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523863
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-side note: `reason = "problem"` on the warning record isn't read anywhere (or I didn't find it), the warning path never branched on it the way the error path does, happy to delete it if you'd prefer
+Merged into master as a298ec1483a6d0d9fa506fed3d3b5566b8cf7fc2.
