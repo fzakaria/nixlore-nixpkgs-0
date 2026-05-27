@@ -1,33 +1,17 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.tinyimg: fixed build
-Date: Wed, 27 May 2026 15:18:49 +0000
-Message-ID: <524893.patch.0e04d691b804@nixpkgs.nixlore.dev>
-In-Reply-To: <524893@nixpkgs.nixlore.dev>
-References: <524893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero-{cli,gui}: 0.18.4.6 -> 0.18.5.0
+Date: Wed, 27 May 2026 15:19:05 +0000
+Message-ID: <524694.r4373612824@nixpkgs.nixlore.dev>
+In-Reply-To: <524694@nixpkgs.nixlore.dev>
+References: <524694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524893/commits/0e04d691b804e5e33c56ab648438cc35409cd0fb
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524694#pullrequestreview-4373612824
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index bfe0202d7a02..cdaa3ac191b9 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -867,6 +867,10 @@ let
-       cargo
-       rustc
-     ];
-+    tinyimg = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     caugi = with pkgs; [
-       cargo
-       rustc
+Reviewed-by: philipmw <philipmw@users.noreply.github.com>
