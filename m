@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: WSL2: no platform detection, no CI coverage - silent regressions go uncaught
-Date: Wed, 27 May 2026 10:05:22 +0000
-Message-ID: <523027.closed.1779876322@nixpkgs.nixlore.dev>
-In-Reply-To: <523027@nixpkgs.nixlore.dev>
-References: <523027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wasmtime: 44.0.1 -> 45.0.0
+Date: Wed, 27 May 2026 12:31:35 +0000
+Message-ID: <522774.merged.1779885095@nixpkgs.nixlore.dev>
+In-Reply-To: <522774@nixpkgs.nixlore.dev>
+References: <522774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523027
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522774
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d8d36b4657476ee6d528e777a3f025460500049b.
