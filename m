@@ -1,17 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.pytest-notebook: fix build with pytest 9
-Date: Wed, 27 May 2026 09:12:36 +0000
-Message-ID: <524745.r4371047620@nixpkgs.nixlore.dev>
-In-Reply-To: <524745@nixpkgs.nixlore.dev>
-References: <524745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meta.donationPage: add and set for a few projects
+Date: Wed, 27 May 2026 09:13:22 +0000
+Message-ID: <524711.c4553150103@nixpkgs.nixlore.dev>
+In-Reply-To: <524711@nixpkgs.nixlore.dev>
+References: <524711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524745#pullrequestreview-4371047620
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524711#issuecomment-4553150103
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+LGTM
