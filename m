@@ -1,19 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lua-ml:_0.9.4_=E2=86=92_0.9.5?=
-Date: Wed, 27 May 2026 13:03:32 +0000
-Message-ID: <524646.r4372523811@nixpkgs.nixlore.dev>
-In-Reply-To: <524646@nixpkgs.nixlore.dev>
-References: <524646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datashader: 0.19.0 -> 0.19.1
+Date: Wed, 27 May 2026 13:04:24 +0000
+Message-ID: <524692.merged.1779887064@nixpkgs.nixlore.dev>
+In-Reply-To: <524692@nixpkgs.nixlore.dev>
+References: <524692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524646#pullrequestreview-4372523811
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524692
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+Merged into master as 6ea354b8c16d8eb3a8188e6dd05cc9ee6e58b824.
