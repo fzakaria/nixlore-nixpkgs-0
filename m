@@ -1,47 +1,82 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh: 2.92.0 -> 2.93.0
-Date: Wed, 27 May 2026 21:53:37 +0000
-Message-ID: <525026.patch.3b0e4f9cbdbd@nixpkgs.nixlore.dev>
-In-Reply-To: <525026@nixpkgs.nixlore.dev>
-References: <525026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 148.0.7778.178 -> 148.0.7778.215
+Date: Wed, 27 May 2026 21:54:33 +0000
+Message-ID: <525023.c4558969457@nixpkgs.nixlore.dev>
+In-Reply-To: <525023@nixpkgs.nixlore.dev>
+References: <525023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525026/commits/3b0e4f9cbdbddc848cab70d0849dc7c9e3dcef51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525023#issuecomment-4558969457
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cli/cli/compare/v2.92.0...v2.93.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/cli/cli/releases/tag/v2.93.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 525023`
+Commit: [`2c044ef431ad5794a6cc4ab1a3b7cbc46c679d5f`](https://github.com/NixOS/nixpkgs/commit/2c044ef431ad5794a6cc4ab1a3b7cbc46c679d5f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c044ef431ad5794a6cc4ab1a3b7cbc46c679d5f..pull/525023/head))
+Merge: [`d557df2e422c2bb2d2bec2c2e1540781e7745d4d`](https://github.com/NixOS/nixpkgs/commit/d557df2e422c2bb2d2bec2c2e1540781e7745d4d)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/26540745629
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-525023-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/20crh01lwmlq0njl7pfqgq8q26kpdqnn-google-chrome-148.0.7778.215 \
+  /nix/store/rmf66bslnk8c5gd1h1a8w8s1y5ms9v2d-netflix-via-google-chrome
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-525023-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/cwvhpma37c86dki1l6r27hbschlb8zk1-google-chrome-148.0.7778.216 \
+  /nix/store/h8ram17mzhwnngca9wk6l9mllj75375l-netflix-via-google-chrome
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-525023-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/f67pffi1zw8cl2f3smqajwj22w91bcby-google-chrome-148.0.7778.216 \
+  /nix/store/c7sfqr57q2jplslnzs6rhbgnf3j0isrb-netflix-via-google-chrome
+```
 ---
- pkgs/by-name/gh/gh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
-index 040823be21be..75907d8c9ea5 100644
---- a/pkgs/by-name/gh/gh/package.nix
-+++ b/pkgs/by-name/gh/gh/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gh";
--  version = "2.92.0";
-+  version = "2.93.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
-     owner = "cli";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/7EiX4ZZPhSNgY/D5OVOako/c0ujHq05GMj3UB11bqQ=";
-+    hash = "sha256-r/+JFdMOUIb32St+VkUw+Q7Lb2L6IiPczmONFE4hwDw=";
-   };
- 
--  vendorHash = "sha256-pBLRCIRjN3VoXbTFSq+R9/N3uAUCEjvPtk8LKKKS51s=";
-+  vendorHash = "sha256-eMPcla1XKfq+zBb633Zz4cn820FWuEaRrXQJ1TQ8Lkg=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
