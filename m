@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.plpgsql_check: 2.8.11 -> 2.9.0
-Date: Wed, 27 May 2026 16:21:12 +0000
-Message-ID: <524450.merged.1779898872@nixpkgs.nixlore.dev>
-In-Reply-To: <524450@nixpkgs.nixlore.dev>
-References: <524450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knope: 0.22.4 -> 0.23.0
+Date: Wed, 27 May 2026 16:23:22 +0000
+Message-ID: <524248.merged.1779899002@nixpkgs.nixlore.dev>
+In-Reply-To: <524248@nixpkgs.nixlore.dev>
+References: <524248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524450
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524248
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cc2a9687b03d393edacc99a955883164f757d64.
+Merged into master as 0b73abd466973d0ebedb246c447d51bae3094daa.
