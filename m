@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitolite: add declarative configuration support
-Date: Wed, 27 May 2026 17:35:59 +0000
-Message-ID: <522345.c4557016103@nixpkgs.nixlore.dev>
-In-Reply-To: <522345@nixpkgs.nixlore.dev>
-References: <522345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ethercat: add myself as maintainer, fix license, add kernel modules
+Date: Wed, 27 May 2026 17:38:35 +0000
+Message-ID: <522126.r4374654156@nixpkgs.nixlore.dev>
+In-Reply-To: <522126@nixpkgs.nixlore.dev>
+References: <522126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522345#issuecomment-4557016103
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522126#pullrequestreview-4374654156
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6968
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
