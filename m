@@ -1,15 +1,17 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wrangler on aarch64-darwin
-Date: Wed, 27 May 2026 21:35:49 +0000
-Message-ID: <524440.c4558860684@nixpkgs.nixlore.dev>
-In-Reply-To: <524440@nixpkgs.nixlore.dev>
-References: <524440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] colmap: cleanup, fix on aarch64-linux and darwin
+Date: Wed, 27 May 2026 22:17:55 +0000
+Message-ID: <524173.c4559112179@nixpkgs.nixlore.dev>
+In-Reply-To: <524173@nixpkgs.nixlore.dev>
+References: <524173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524440#issuecomment-4558860684
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524173#issuecomment-4559112179
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I can reproduce the issue on my flake after bumping Nixpkgs input.
+> @GaetanLepage I think I found it: [colmap/colmap#4428](https://github.com/colmap/colmap/issues/4428)
+
+Well done! With both PRs applied, the full test suite is successful on the Ampere box!
