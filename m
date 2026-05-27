@@ -1,48 +1,15 @@
-From: "frantathefranta" <frantathefranta@users.noreply.github.com>
+From: "iniw" <iniw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rura: init at 1.3.0
-Date: Wed, 27 May 2026 13:33:43 +0000
-Message-ID: <523056.c4554988933@nixpkgs.nixlore.dev>
-In-Reply-To: <523056@nixpkgs.nixlore.dev>
-References: <523056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: fix ASAN detection (unbreaks aarch64-darwin)
+Date: Wed, 27 May 2026 15:31:39 +0000
+Message-ID: <523139.c4556032041@nixpkgs.nixlore.dev>
+In-Reply-To: <523139@nixpkgs.nixlore.dev>
+References: <523139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523056#issuecomment-4554988933
-X-GitHub-Login: frantathefranta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523139#issuecomment-4556032041
+X-GitHub-Login: iniw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 523056`
-Commit: `1415ba99da5d1dd13ef5b7b3e06c6fa312499767`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rura
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rura
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rura
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rura
+I'm sorry @mdaniels5757 but I can't reproduce the failures you're reporting at all. Both `nixpkgs-review` and manually building the packages succeed and I even have `sandbox = true` on my darwin machine 😭 I don't understand how this is possible...
