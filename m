@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] gnat16Packages.{gprbuild{,-boot},gnatcoll-core}: fix build
-Date: Wed, 27 May 2026 09:40:44 +0000
-Message-ID: <524753.merged.1779874844@nixpkgs.nixlore.dev>
-In-Reply-To: <524753@nixpkgs.nixlore.dev>
-References: <524753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multica-cli: 0.3.2 -> 0.3.9
+Date: Wed, 27 May 2026 09:41:02 +0000
+Message-ID: <524635.merged.1779874862@nixpkgs.nixlore.dev>
+In-Reply-To: <524635@nixpkgs.nixlore.dev>
+References: <524635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524753
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524635
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 9e649b4d77dfe57329f3a8ffd79d1a38208e2f20.
+Merged into master as d0ce85d5d178ba3441e7b6d8467b7823bf4ad247.
