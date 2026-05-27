@@ -1,28 +1,28 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GPAC MP4Box isom_intern.c MergeFragment null pointer dereference
-Date: Wed, 27 May 2026 10:05:33 +0000
-Message-ID: <524787@nixpkgs.nixlore.dev>
+Subject: GNU LibreDWG Dwggrep Utility dwggrep.c match_BLOCK_HEADER null pointer dereference
+Date: Wed, 27 May 2026 10:05:36 +0000
+Message-ID: <524788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524788
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-9567](https://nvd.nist.gov/vuln/detail/CVE-2026-9567)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1734)
-- affected package maintainers: cc @mgdelacroix, @thesn10
+- [CVE-2026-9529](https://nvd.nist.gov/vuln/detail/CVE-2026-9529)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1735)
+- affected package maintainers: cc @thorstenweber83
 
 ## Description
 
-A security flaw has been discovered in GPAC up to 2.4.0. Affected is the function MergeFragment of the file src/isomedia/isom_intern.c of the component MP4Box. The manipulation results in null pointer dereference. The attack needs to be approached locally. The exploit has been released to the public and may be used for attacks. The patch is identified as 525bf1af642c30af04e4df5345e6d798c0a4d8a1. It is advisable to implement a patch to correct this issue.
+A security flaw has been discovered in GNU LibreDWG up to 0.14. The affected element is the function match_BLOCK_HEADER of the file dwggrep.c of the component Dwggrep Utility. Performing a manipulation results in null pointer dereference. The attack requires a local approach. The exploit has been released to the public and may be used for attacks.
 
 ## References
 
-- [VDB-365629 | GPAC MP4Box isom_intern.c MergeFragment null pointer dereference](https://vuldb.com/vuln/365629) (`vdb-entry`, `technical-description`)
-- https://github.com/gpac/gpac/issues/3549 (`issue-tracking`)
-- https://github.com/user-attachments/files/27196918/poc.zip (`exploit`)
+- [VDB-365548 | GNU LibreDWG Dwggrep Utility dwggrep.c match_BLOCK_HEADER null pointer dereference](https://vuldb.com/vuln/365548) (`vdb-entry`, `technical-description`)
+- https://github.com/LibreDWG/libredwg/issues/1247 (`issue-tracking`)
+- https://github.com/HackC0der/CVE-Repos/blob/main/libredwg/libredwg_6d6a339_heap_oob_write_read_2004_compressed_section.dwg (`exploit`)
 
 **1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
@@ -60,12 +60,10 @@ A security flaw has been discovered in GPAC up to 2.4.0. Affected is the functio
 - Availability Req. (AR): Not Defined (X)
 
 Affected packages
-- `gpac` (2.4.0@nixos-25.11, 26.02.0@nixos-unstable)
-
-## Additional comment
-```
-Patch: https://github.com/gpac/gpac/commit/525bf1af642c30af04e4df5345e6d798c0a4d8a1
-```
+- `libredwg` (0.13.3@nixos-25.11, 0.13.4@nixos-unstable)
+- `python312Packages.libredwg` (0.13.3@nixos-25.11)
+- `python313Packages.libredwg` (0.13.3@nixos-25.11, 0.13.4@nixos-unstable)
+- `python314Packages.libredwg` (0.13.4@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/524787
+GitHub: https://github.com/NixOS/nixpkgs/issues/524788
