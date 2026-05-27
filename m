@@ -1,17 +1,39 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.usb-devices: 0.4.5 -> 0.5.0
-Date: Wed, 27 May 2026 09:44:58 +0000
-Message-ID: <524760.r4371316718@nixpkgs.nixlore.dev>
-In-Reply-To: <524760@nixpkgs.nixlore.dev>
-References: <524760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmplay2: add deno support for yt-dlp
+Date: Wed, 27 May 2026 09:45:24 +0000
+Message-ID: <524743.c4553390017@nixpkgs.nixlore.dev>
+In-Reply-To: <524743@nixpkgs.nixlore.dev>
+References: <524743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524760#pullrequestreview-4371316718
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524743#issuecomment-4553390017
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1252 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 524743`
+Commit: [`ec082eafd0ea69d40106dd6b0b77bfa95531ed87`](https://github.com/NixOS/nixpkgs/commit/ec082eafd0ea69d40106dd6b0b77bfa95531ed87) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec082eafd0ea69d40106dd6b0b77bfa95531ed87..pull/524743/head))
+Merge: [`c512a11ffca870566f84ea2865f1ab878f7889cb`](https://github.com/NixOS/nixpkgs/commit/c512a11ffca870566f84ea2865f1ab878f7889cb)
+
+Logs: https://github.com/ProxyVT/nixpkgs-review-gha/actions/runs/26503258469
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qmplay2 (qmplay2-qt6)
+- qmplay2-qt5
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qmplay2 (qmplay2-qt6)
+- qmplay2-qt5
