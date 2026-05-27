@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcsclite: 2.4.1 -> 2.5.2
-Date: Wed, 27 May 2026 16:43:26 +0000
-Message-ID: <524919.patch.083c930c9d69@nixpkgs.nixlore.dev>
-In-Reply-To: <524919@nixpkgs.nixlore.dev>
-References: <524919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] Cosmic stable 1.0.14
+Date: Wed, 27 May 2026 16:44:02 +0000
+Message-ID: <524670.c4556617794@nixpkgs.nixlore.dev>
+In-Reply-To: <524670@nixpkgs.nixlore.dev>
+References: <524670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524919/commits/083c930c9d699bb81c95f331092e3c634a319801
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524670#issuecomment-4556617794
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pc/pcsclite/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+How do you propose I diff the `cargoDeps` results?
 
-diff --git a/pkgs/by-name/pc/pcsclite/package.nix b/pkgs/by-name/pc/pcsclite/package.nix
-index 271bf0fdd121..fd8d28f58e6f 100644
---- a/pkgs/by-name/pc/pcsclite/package.nix
-+++ b/pkgs/by-name/pc/pcsclite/package.nix
-@@ -25,7 +25,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   inherit pname;
--  version = "2.4.1";
-+  version = "2.5.2";
- 
-   outputs = [
-     "out"
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "rousseau";
-     repo = "PCSC";
-     tag = finalAttrs.version;
--    hash = "sha256-I4kWToLixfkP0XaONiWqNLXXmz+3n+LafbITfZOxLZw=";
-+    hash = "sha256-7C710Z44tySox3aJ14EZWYT9ITdqMJtVCZFqN0FHvuk=";
-   };
- 
-   mesonFlags = [
+I'm guessing you want me to do this?
+1. Generate one `cargoHash` with an empty hash.
+2. Use the hash from step 1 and build the vendor drv.
+3. Do step 1 again, get a new hash.
+4. Use the hash from step 3 and build the vendor drv.
+5. Diff vendor drvs from step 2 and 4.
