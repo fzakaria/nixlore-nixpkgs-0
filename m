@@ -1,24 +1,67 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Eric Roberts" <eric@ericroberts.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] karakeep: 0.31.0 -> 0.32.0
-Date: Wed, 27 May 2026 22:24:41 +0000
-Message-ID: <525041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] karakeep: 0.31.0 -> 0.32.0
+Date: Wed, 27 May 2026 22:24:42 +0000
+Message-ID: <525041.patch.6ec76b678ac6@nixpkgs.nixlore.dev>
+In-Reply-To: <525041@nixpkgs.nixlore.dev>
+References: <525041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525041/commits/6ec76b678ac6209f65d7c11b50cb807999392e65
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #524809.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4dc5ccb246ee1718497b1c2caccef06b1005e252)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525041
-base-commit: d3b41ceaf2cea68e337c4ab1d8e061a9406f472c
+ pkgs/by-name/ka/karakeep/package.nix                      | 6 +++---
+ .../ka/karakeep/patches/dont-lock-pnpm-version.patch      | 8 +-------
+ 2 files changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
+index c4c19194f9ef..31c3823c1ff2 100644
+--- a/pkgs/by-name/ka/karakeep/package.nix
++++ b/pkgs/by-name/ka/karakeep/package.nix
+@@ -18,13 +18,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "karakeep";
+-  version = "0.31.0";
++  version = "0.32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "karakeep-app";
+     repo = "karakeep";
+     tag = "cli/v${finalAttrs.version}";
+-    hash = "sha256-++aNTkLOkwgkzRxg/WdrHfchXQwUUir0qqmb7WfdZJ0=";
++    hash = "sha256-P88DQi0T7tmBH7cjs8/Hz77bU0oG7u67XPoLsdePNhI=";
+   };
+ 
+   patches = [
+@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+     };
+ 
+     fetcherVersion = 3;
+-    hash = "sha256-+MbKG0h3cD0kZua0OkdQsUeTjAY4ysK41KXUSaOSKHA=";
++    hash = "sha256-aT4JPx3iYw4kw8GHXKWMnelSVT0q2S3PK8DgSCQCyKQ=";
+   };
+   buildPhase = ''
+     runHook preBuild
+diff --git a/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch b/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch
+index 43a546386af8..b9e5609b33f0 100644
+--- a/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch
++++ b/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch
+@@ -5,12 +5,6 @@ requirement.
+ ---
+ --- a/package.json
+ +++ b/package.json
+-@@ -32,7 +32,7 @@
+-     "turbo": "^2.1.2"
+-   },
+-   "prettier": "@karakeep/prettier-config",
++@@ -40 +40 @@
+ -  "packageManager": "pnpm@9.15.9",
+ +  "packageManager": "pnpm",
+-   "pnpm": {
+-     "patchedDependencies": {
+-       "xcode@3.0.1": "patches/xcode@3.0.1.patch"
