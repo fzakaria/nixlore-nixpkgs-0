@@ -1,46 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DaGenix" <DaGenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcporter: 0.11.1 -> 0.11.3
-Date: Tue, 26 May 2026 23:59:19 +0000
-Message-ID: <524638.patch.b3ef17d14b13@nixpkgs.nixlore.dev>
-In-Reply-To: <524638@nixpkgs.nixlore.dev>
-References: <524638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_4: 4.4.6 -> 4.4.7
+Date: Wed, 27 May 2026 00:02:12 +0000
+Message-ID: <524587.c4550048612@nixpkgs.nixlore.dev>
+In-Reply-To: <524587@nixpkgs.nixlore.dev>
+References: <524587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524638/commits/b3ef17d14b13b36b90affc0b8d98080ac4d5d063
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524587#issuecomment-4550048612
+X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/mc/mcporter/package.nix b/pkgs/by-name/mc/mcporter/package.nix
-index 02f62f804dfa..68cfd3f26480 100644
---- a/pkgs/by-name/mc/mcporter/package.nix
-+++ b/pkgs/by-name/mc/mcporter/package.nix
-@@ -15,20 +15,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mcporter";
--  version = "0.11.1";
-+  version = "0.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "steipete";
-     repo = "mcporter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fhIU5z0H6piHNNHSQ3UQW6IqCdpCTjTxngT7AwQm5S0=";
-+    hash = "sha256-xBH0OMrAQ3eVqBczzJnbaxbBLo2mRc6cCZBb5w4SkhI=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-TZfEoUSjba8cRz6L9uY2PGskYsR7S/xAahiKLd8dhFM=";
-+    hash = "sha256-Ga1M3SQBaQnODQXh4+AXQ0FVCr7e8wPpbaV1ffQYNLM=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 17 packages built:
+
+- ffmpeg_4
+- ffmpeg_4-full
+- ffmpeg_4-full.bin
+- ffmpeg_4-full.data
+- ffmpeg_4-full.dev
+- ffmpeg_4-full.lib
+- ffmpeg_4-headless
+- ffmpeg_4-headless.bin
+- ffmpeg_4-headless.data
+- ffmpeg_4-headless.dev
+- ffmpeg_4-headless.lib
+- ffmpeg_4.bin
+- ffmpeg_4.data
+- ffmpeg_4.dev
+- ffmpeg_4.lib
+- szurubooru.server
+- szurubooru.server.dist
