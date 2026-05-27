@@ -1,48 +1,34 @@
-From: "cxandru" <cxandru@users.noreply.github.com>
+From: "Cass" <44643640+cxandru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoom-us: add libxcb-util FHS dependencies
-Date: Wed, 27 May 2026 14:19:10 +0000
-Message-ID: <524865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoom-us: add libxcb-util to FHS dependencies
+Date: Wed, 27 May 2026 14:19:11 +0000
+Message-ID: <524865.patch.b6b31116d8f6@nixpkgs.nixlore.dev>
+In-Reply-To: <524865@nixpkgs.nixlore.dev>
+References: <524865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524865/commits/b6b31116d8f6054f9771c9bc2f00d679ff2aade1
 X-GitHub-Login: cxandru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes #524832
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524865
-base-commit: 825b7a53de9fe050049779089e1620077b0f4ef2
+ pkgs/by-name/zo/zoom-us/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
+index 607fd14740d6..c22987044c21 100644
+--- a/pkgs/by-name/zo/zoom-us/package.nix
++++ b/pkgs/by-name/zo/zoom-us/package.nix
+@@ -197,8 +197,9 @@ let
+       pkgs.libxrandr
+       pkgs.libxrender
+       pkgs.libxtst
+-      pkgs.libxcb
+       pkgs.libxshmfence
++      pkgs.libxcb
++      pkgs.libxcb-util
+       pkgs.libxcb-cursor
+       pkgs.libxcb-image
+       pkgs.libxcb-keysyms
