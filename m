@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] erlang: 27.3.4.11 -> 27.3.4.12, 28.5 -> 28.5.0.1, 29.0 -> 29.0.1
+Subject: Re: [PATCH 0/5] openvino-genai: init at 2026.2.0.0
 Date: Wed, 27 May 2026 17:04:41 +0000
-Message-ID: <524836.c4556773016@nixpkgs.nixlore.dev>
-In-Reply-To: <524836@nixpkgs.nixlore.dev>
-References: <524836@nixpkgs.nixlore.dev>
+Message-ID: <524922.rc3312483257@nixpkgs.nixlore.dev>
+In-Reply-To: <524922.patch.5bc6eb63e6f5@nixpkgs.nixlore.dev>
+References: <524922@nixpkgs.nixlore.dev> <524922.patch.5bc6eb63e6f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524836#issuecomment-4556773016
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524922#discussion_r3312483257
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, that uses the minimal package. Looks like maybe an upstream bug, as minimal builds for 29. That script seems only intended to run for `html` docs, but we only specify `man` and `chunks`.
+> diff --git a/pkgs/by-name/op/openvino-genai/move-gguf-format-template-into-header.patch b/pkgs/by-name/op/openvino-genai/move-gguf-format-template-into-header.patch
+
+upstreamable?
