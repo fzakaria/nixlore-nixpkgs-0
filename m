@@ -1,52 +1,56 @@
-From: "Perchun Pak" <git@perchun.it>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] zellijPlugins.zellaude: init at 0.5.0
-Date: Wed, 27 May 2026 19:49:51 +0000
-Message-ID: <524984.patch.5a574eb0a494@nixpkgs.nixlore.dev>
-In-Reply-To: <524984@nixpkgs.nixlore.dev>
-References: <524984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustPlatform.importCargoLock: download crates from static.crates.io
+Date: Wed, 27 May 2026 19:49:54 +0000
+Message-ID: <524985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984/commits/5a574eb0a4946a385029a8efbc50005b40dd292d
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524985
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ze/zellij/plugins/rust/zellaude.nix       | 27 +++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/ze/zellij/plugins/rust/zellaude.nix
+The crates.io API server's 1 req/sec rate limit currently surfaces as intermittent HTTP 403 errors when vendoring lockfiles. Switch to the CDN endpoint as recommended by upstream (https://github.com/rust-lang/crates.io#13482), mirroring the fix already applied to `fetchCargoVendor` in #512735.
 
-diff --git a/pkgs/by-name/ze/zellij/plugins/rust/zellaude.nix b/pkgs/by-name/ze/zellij/plugins/rust/zellaude.nix
-new file mode 100644
-index 000000000000..f12a54bc65a8
---- /dev/null
-+++ b/pkgs/by-name/ze/zellij/plugins/rust/zellaude.nix
-@@ -0,0 +1,27 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkgsBuildBuild,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "zellaude";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ishefi";
-+    repo = "zellaude";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-jPFiMabR4LHDg6w/1M4PA/w/3VBnrVA6QjwZrMnTwbo=";
-+  };
-+
-+  cargoHash = "sha256-4tplwN0qGUhPZay/U03jgxbWl7sdgNL+H6HxCar7jo0=";
-+
-+  passthru.runtimeDeps = [ pkgsBuildBuild.jq ];
-+
-+  meta = {
-+    description = "Claude Code-aware status bar plugin for Zellij";
-+    homepage = "https://github.com/ishefi/zellaude";
-+    license = lib.licenses.mit;
-+  };
-+})
+`fetchurl` is content-addressed by sha256, so the URL change does not affect any downstream store paths.
+
+Fixes #524979
+
+I used Claude Code to help with this patch.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524985
+base-commit: 347b6ada2011aa0ea7bf9643df4f3e9c2cb986b6
