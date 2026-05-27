@@ -1,56 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wapiti: 3.2.10 -> 3.3.0
-Date: Wed, 27 May 2026 10:16:55 +0000
-Message-ID: <524794.patch.bae8ba70343f@nixpkgs.nixlore.dev>
-In-Reply-To: <524794@nixpkgs.nixlore.dev>
-References: <524794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.socid-extractor: 0.0.28 -> 0.1.0
+Date: Wed, 27 May 2026 10:18:05 +0000
+Message-ID: <524769.c4553622961@nixpkgs.nixlore.dev>
+In-Reply-To: <524769@nixpkgs.nixlore.dev>
+References: <524769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524794/commits/bae8ba70343fba0cd6f3c76cad6ab8fa67d9b55c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524769#issuecomment-4553622961
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/wapiti-scanner/wapiti/blob/3.3.0/doc/ChangeLog_Wapiti
----
- pkgs/by-name/wa/wapiti/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/wapiti/package.nix b/pkgs/by-name/wa/wapiti/package.nix
-index d694a4f40495..ad75aa851859 100644
---- a/pkgs/by-name/wa/wapiti/package.nix
-+++ b/pkgs/by-name/wa/wapiti/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "wapiti";
--  version = "3.2.10";
-+  version = "3.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "wapiti-scanner";
-     repo = "wapiti";
-     tag = finalAttrs.version;
--    hash = "sha256-/w5t/BcMPewl0Wp6vx9kZamqHArb7+fnfktfEIUDL8Y=";
-+    hash = "sha256-hUkEwyIzYhlip6vtwO8EYcUsL5B/ZVnbJKpTR6osVuc=";
-   };
- 
-   pythonRelaxDeps = true;
-@@ -87,11 +87,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "test_explorer_extract_links"
-     "test_explorer_filtering"
-     "test_false"
-+    "test_fetch_source_files_typo3"
-+    "test_fetch_source_files"
-     "test_frame"
-     "test_headers_detection"
-     "test_html_detection"
-     "test_implies_detection"
-     "test_inclusion_detection"
-+    "test_magento_multi_version_detected"
-+    "test_magento_version_detected"
-     "test_merge_with_and_without_redirection"
-     "test_meta_detection"
-     "test_multi_detection"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524769`
+Commit: `23bd1a3ae7c239b611bcd7a3c97cef921872704f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- maigret
+- python313Packages.socid-extractor
+- python314Packages.socid-extractor
