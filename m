@@ -1,87 +1,199 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] flap-alerted: init at 4.5.0
-Date: Wed, 27 May 2026 00:56:49 +0000
-Message-ID: <524652.patch.ef322bf350e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/flap-alerted: init module
+Date: Wed, 27 May 2026 00:56:50 +0000
+Message-ID: <524652.patch.316a705cd716@nixpkgs.nixlore.dev>
 In-Reply-To: <524652@nixpkgs.nixlore.dev>
 References: <524652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524652/commits/ef322bf350e637271ed60f863397638d26e43a9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524652/commits/316a705cd716606bb812b5e7cb02b890a27ca9ce
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/flap-alerted/package.nix | 62 ++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/fl/flap-alerted/package.nix
+ .../manual/release-notes/rl-2611.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/monitoring/flap-alerted.nix      | 147 ++++++++++++++++++
+ 3 files changed, 150 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/flap-alerted.nix
 
-diff --git a/pkgs/by-name/fl/flap-alerted/package.nix b/pkgs/by-name/fl/flap-alerted/package.nix
-new file mode 100644
-index 000000000000..2eb3bbf60fca
---- /dev/null
-+++ b/pkgs/by-name/fl/flap-alerted/package.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 798e204a578d..ff176da4b7fc 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -12,6 +12,8 @@
+ 
+ - [tranquil](https://tangled.org/tranquil.farm/tranquil-pds) is an ATProto PDS (personal data server) implementation in Rust. A featureful, spec conscious and community driven alternative to the Bluesky reference implementation PDS. Available as [services.tranquil-pds](#opt-services.tranquil-pds.enable).
+ 
++- [FlapAlerted](https://github.com/Kioubit/FlapAlerted), detects BGP flapping events and provides statistics based on BGP update messages. Available as [services.flap-alerted](#opt-services.flap-alerted.enable).
 +
-+  # modules (https://github.com/Kioubit/FlapAlerted#module-documentation)
-+  withHttpApi ? true,
-+  withLog ? true,
-+  withScript ? true,
-+  withWebhook ? true,
-+  withCollector ? true,
-+  withHistory ? true,
-+  withRoaFilter ? false,
+ ## Backward Incompatibilities {#sec-release-26.11-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index eb21ab718578..3ba8703f8555 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1017,6 +1017,7 @@
+   ./services/monitoring/das_watchdog.nix
+   ./services/monitoring/datadog-agent.nix
+   ./services/monitoring/do-agent.nix
++  ./services/monitoring/flap-alerted.nix
+   ./services/monitoring/fluent-bit.nix
+   ./services/monitoring/fusion-inventory.nix
+   ./services/monitoring/gatus.nix
+diff --git a/nixos/modules/services/monitoring/flap-alerted.nix b/nixos/modules/services/monitoring/flap-alerted.nix
+new file mode 100644
+index 000000000000..03c20f5b562b
+--- /dev/null
++++ b/nixos/modules/services/monitoring/flap-alerted.nix
+@@ -0,0 +1,147 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
 +}:
 +
-+buildGoModule (finalAttrs: {
-+  pname = "flap-alerted";
-+  version = "4.5.0";
-+  __structuredAttrs = true;
++let
++  cfg = config.services.flap-alerted;
 +
-+  src = fetchFromGitHub {
-+    owner = "Kioubit";
-+    repo = "FlapAlerted";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-D4+FLAMt/cHXCks4GQI33ymbZIHzBajpvKU6QQntofk=";
-+  };
-+
-+  vendorHash = null;
-+
-+  env.CGO_ENABLED = 0;
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.Version=v${finalAttrs.version}"
++  settingsArgs = lib.pipe cfg.settings [
++    (lib.mapAttrsToList (
++      name: value:
++      if value == null || value == false then
++        [ ]
++      else if value == true then
++        [ "-${name}" ]
++      else
++        [
++          "-${name}"
++          (toString value)
++        ]
++    ))
++    lib.concatLists
 +  ];
++in
 +
-+  tags =
-+    lib.optionals (!withHttpApi) [ "disable_mod_httpAPI" ]
-+    ++ lib.optionals (!withLog) [ "disable_mod_log" ]
-+    ++ lib.optionals (!withScript) [ "disable_mod_script" ]
-+    ++ lib.optionals (!withWebhook) [ "disable_mod_webhook" ]
-+    ++ lib.optionals (!withCollector) [ "disable_mod_collector" ]
-+    ++ lib.optionals (!withHistory) [ "disable_mod_history" ]
-+    ++ lib.optionals withRoaFilter [ "mod_roaFilter" ];
++{
++  meta.maintainers = with lib.maintainers; [ defelo ];
 +
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
++  options.services.flap-alerted = {
++    enable = lib.mkEnableOption "FlapAlerted";
 +
-+  passthru.updateScript = nix-update-script { };
++    package = lib.mkPackageOption pkgs "flap-alerted" { };
 +
-+  meta = {
-+    description = "BGP Update based flap detection & statistics";
-+    homepage = "https://github.com/Kioubit/FlapAlerted";
-+    changelog = "https://github.com/Kioubit/FlapAlerted/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = with lib.maintainers; [ defelo ];
-+    mainProgram = "FlapAlerted";
++    environmentFiles = lib.mkOption {
++      type = lib.types.listOf lib.types.path;
++      default = [ ];
++      example = [ "/run/secrets/flap-alerted.env" ];
++      description = ''
++        Files to load environment variables from.
++        This is useful to avoid putting secrets into the nix store.
++        See <https://github.com/Kioubit/FlapAlerted> for a list of options.
++      '';
++    };
++
++    extraArgs = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
++      description = ''
++        Extra command line arguments to pass to FlapAlerted.
++        See <https://github.com/Kioubit/FlapAlerted> for a list of options.
++      '';
++      default = [ ];
++    };
++
++    settings = lib.mkOption {
++      description = ''
++        Configuration of FlapAlerted.
++        See <https://github.com/Kioubit/FlapAlerted> for a list of options.
++      '';
++      default = { };
++
++      type = lib.types.submodule {
++        freeformType = lib.types.attrsOf (
++          lib.types.nullOr (
++            lib.types.oneOf [
++              lib.types.str
++              lib.types.int
++              lib.types.bool
++            ]
++          )
++        );
++
++        options = {
++          asn = lib.mkOption {
++            type = lib.types.ints.u32;
++            description = "Your ASN number";
++          };
++
++          bgpListenAddress = lib.mkOption {
++            type = lib.types.str;
++            description = "Address to listen on for incoming BGP connections";
++            default = ":1790";
++          };
++
++          debug = lib.mkOption {
++            type = lib.types.bool;
++            description = "Enable debug mode (produces a lot of output)";
++            default = false;
++          };
++        };
++      };
++    };
 +  };
-+})
++
++  config = lib.mkIf cfg.enable {
++    systemd.services.flap-alerted = {
++      wantedBy = [ "multi-user.target" ];
++
++      wants = [ "network-online.target" ];
++      after = [ "network-online.target" ];
++
++      serviceConfig = {
++        User = "flap-alerted";
++        Group = "flap-alerted";
++        DynamicUser = true;
++
++        EnvironmentFile = cfg.environmentFiles;
++
++        ExecStart = lib.escapeShellArgs ([ (lib.getExe cfg.package) ] ++ settingsArgs ++ cfg.extraArgs);
++
++        # Hardening
++        AmbientCapabilities = "";
++        CapabilityBoundingSet = [ "" ];
++        DevicePolicy = "closed";
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        NoNewPrivileges = true;
++        PrivateDevices = true;
++        PrivateTmp = true;
++        PrivateUsers = true;
++        ProcSubset = "pid";
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "strict";
++        RemoveIPC = true;
++        RestrictAddressFamilies = [ "AF_INET AF_INET6" ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service"
++          "~@privileged"
++          "~@resources"
++        ];
++        UMask = "0077";
++      };
++    };
++  };
++}
