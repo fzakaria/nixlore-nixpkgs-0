@@ -1,44 +1,22 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valkey: 9.0.4 -> 9.1.0
-Date: Wed, 27 May 2026 20:05:18 +0000
-Message-ID: <524123.r4375679635@nixpkgs.nixlore.dev>
-In-Reply-To: <524123@nixpkgs.nixlore.dev>
-References: <524123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: 23.0.0 -> 24.0.0
+Date: Wed, 27 May 2026 20:21:14 +0000
+Message-ID: <524340.r4375781976@nixpkgs.nixlore.dev>
+In-Reply-To: <524340@nixpkgs.nixlore.dev>
+References: <524340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524123#pullrequestreview-4375679635
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524340#pullrequestreview-4375781976
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built and tested locally on `aarch64-darwin`.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 524123 --package valkey`
-Commit: `51f6d0a44cbf2051f267b101abd331b4fd372915`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- valkey
-
----
-
-re:
-
-> Not sure if it's preffered to backport this or not since the changes don't seem to be breaking
-
-I am relatively new at maintaining this package, but I have noticed pattern of:
-
-* 25.11 only has 8.x.x changes/patches
-* 26.05 and later to contain 9.x.x changes/patches
-
-So, no need to backport.
-
-Waiting for `nixpkgs-review-gha` to complete (which will provide final approval).
+The PR's base branch is set to `r-updates`, but 2095 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `r-updates` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/r-updates HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto d30e720ca6f9c9c748a56ca27031a65b105d05ca 2391366a06517c2b14697955345befdf62e02755
+  git push --force-with-lease
+  ```
