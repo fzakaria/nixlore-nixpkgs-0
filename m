@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wasmtime: 44.0.1 -> 45.0.0
-Date: Wed, 27 May 2026 12:31:35 +0000
-Message-ID: <522774.merged.1779885095@nixpkgs.nixlore.dev>
-In-Reply-To: <522774@nixpkgs.nixlore.dev>
-References: <522774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.rocq-elpi: 3.3.0 -> 3.4.0
+Date: Wed, 27 May 2026 14:11:03 +0000
+Message-ID: <523035.r4373054166@nixpkgs.nixlore.dev>
+In-Reply-To: <523035@nixpkgs.nixlore.dev>
+References: <523035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522774
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523035#pullrequestreview-4373054166
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8d36b4657476ee6d528e777a3f025460500049b.
+Approved.
+
+@vbgl please merge
+
+Reviewed-by: CohenCyril <CohenCyril@users.noreply.github.com>
