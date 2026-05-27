@@ -1,60 +1,31 @@
-From: "kggx" <v36qpk0d@b-raum.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tmpo: init at 0.8.1
-Date: Wed, 27 May 2026 09:19:59 +0000
-Message-ID: <524750.patch.763f0d3175b3@nixpkgs.nixlore.dev>
-In-Reply-To: <524750@nixpkgs.nixlore.dev>
-References: <524750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202605261 -> 0.1.202605271
+Date: Wed, 27 May 2026 09:20:38 +0000
+Message-ID: <524718.c4553206982@nixpkgs.nixlore.dev>
+In-Reply-To: <524718@nixpkgs.nixlore.dev>
+References: <524718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524750/commits/763f0d3175b3c08bbbe0f6871b3cb75db4da9e41
-X-GitHub-Login: kggx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524718#issuecomment-4553206982
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tm/tmpo/package.nix | 35 ++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/tm/tmpo/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tm/tmpo/package.nix b/pkgs/by-name/tm/tmpo/package.nix
-new file mode 100644
-index 000000000000..ca47d0858527
---- /dev/null
-+++ b/pkgs/by-name/tm/tmpo/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  ...
-+}:
-+{
-+  tmpo = buildGoModule rec {
-+    pname = "tmpo";
-+    version = "0.8.1";
-+
-+    src = fetchFromGitHub {
-+      owner = "DylanDevelops";
-+      repo = "tmpo";
-+      rev = "v0.8.1";
-+      hash = "sha256-dnHvkTFX6SAMnyLewgYDj3a4EwKAQp7B8j0Mxuyy37E=";
-+    };
-+    proxyVendor = true;
-+    vendorHash = "sha256-mj9gRkFiNyQDlp8U9G27uRENvulmuZhnHuIDc3FESvA=";
-+
-+    checkFlags = [
-+      "-skip=TestIsInGitRepo" # fetchFromGithub does not include a .git folder.
-+    ];
-+
-+    meta = with lib; {
-+      description = "A minimal CLI time tracker for developers.";
-+      homepage = "https://github.com/DylanDevelops/tmpo?tab=readme-ov-file";
-+      license = licenses.mit;
-+      mainProgram = "tmpo";
-+      platforms = platforms.linux;
-+      maintainers = with maintainers; [ kggx ];
-+    };
-+  };
-+
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524718`
+Commit: `c88ec138b53b2e29d992ba0a58a769bd43843b4f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- prowler
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
