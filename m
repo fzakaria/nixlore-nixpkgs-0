@@ -1,16 +1,15 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.arcmenu: 67.2 -> 69.2
-Date: Wed, 27 May 2026 17:16:03 +0000
-Message-ID: <523506.c4556857908@nixpkgs.nixlore.dev>
-In-Reply-To: <523506@nixpkgs.nixlore.dev>
-References: <523506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glfw3: add dev output to get rid of libglvnd dev output
+Date: Wed, 27 May 2026 17:22:38 +0000
+Message-ID: <523502.merged.1779902558@nixpkgs.nixlore.dev>
+In-Reply-To: <523502@nixpkgs.nixlore.dev>
+References: <523502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523506#issuecomment-4556857908
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523502
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM as well!
-https://github.com/user-attachments/assets/8f39f050-ddb1-473c-b25f-9e7c2fd8c4a6
+Merged into master as 2477ee9f4b4b6f1972ad4f9467e292688d3fdf90.
