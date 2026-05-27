@@ -1,54 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mistral-vibe: 2.11.1 -> 2.12.1
-Date: Wed, 27 May 2026 21:54:45 +0000
-Message-ID: <525027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mistral-vibe: 2.11.1 -> 2.12.1
+Date: Wed, 27 May 2026 21:54:46 +0000
+Message-ID: <525027.patch.28dfeb7daf28@nixpkgs.nixlore.dev>
+In-Reply-To: <525027@nixpkgs.nixlore.dev>
+References: <525027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525027/commits/28dfeb7daf28059c6e1d79914ee516f5cbfc7875
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/mistralai/mistral-vibe/compare/v2.11.1...v2.12.1
+
 Changelog: https://github.com/mistralai/mistral-vibe/blob/v2.12.1/CHANGELOG.md
-
-cc @shikanime @mana-byte
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525027
-base-commit: a707a5d84cdce6887275a1f9c6339e7755eae6c8
+ pkgs/by-name/mi/mistral-vibe/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
+index d9e96df5b6b4..3c8025e22034 100644
+--- a/pkgs/by-name/mi/mistral-vibe/package.nix
++++ b/pkgs/by-name/mi/mistral-vibe/package.nix
+@@ -28,7 +28,7 @@ let
+ in
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mistral-vibe";
+-  version = "2.11.1";
++  version = "2.12.1";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -36,7 +36,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "mistralai";
+     repo = "mistral-vibe";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7JVX2FmAJi9h6a3p4+X1Kpn0lrKAmNR1Vmr9i4N6Sl8=";
++    hash = "sha256-aMh1gVTsK8rDe9DVGjFci40OizCln4lDKCN/Vz+6vAs=";
+   };
+ 
+   build-system = with python3Packages; [
