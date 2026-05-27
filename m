@@ -1,15 +1,15 @@
-From: "u3kkasha" <u3kkasha@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] antigravity-cli: Update to 1.0.3 and adding additonal maintainer
-Date: Wed, 27 May 2026 16:59:37 +0000
-Message-ID: <524900.c4556736195@nixpkgs.nixlore.dev>
-In-Reply-To: <524900@nixpkgs.nixlore.dev>
-References: <524900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.23.5 -> 4.23.8
+Date: Wed, 27 May 2026 17:00:43 +0000
+Message-ID: <524825.c4556744183@nixpkgs.nixlore.dev>
+In-Reply-To: <524825@nixpkgs.nixlore.dev>
+References: <524825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524900#issuecomment-4556736195
-X-GitHub-Login: u3kkasha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524825#issuecomment-4556744183
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+This can't apply to 25.11.
