@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "three" <three@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blightmud-tts: 5.6.1 -> 5.7.0
-Date: Wed, 27 May 2026 23:09:15 +0000
-Message-ID: <524604.c4559420292@nixpkgs.nixlore.dev>
-In-Reply-To: <524604@nixpkgs.nixlore.dev>
-References: <524604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] karakeep: 0.31.0 -> 0.32.0
+Date: Wed, 27 May 2026 23:11:33 +0000
+Message-ID: <525040.r4376703370@nixpkgs.nixlore.dev>
+In-Reply-To: <525040@nixpkgs.nixlore.dev>
+References: <525040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524604#issuecomment-4559420292
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525040#pullrequestreview-4376703370
+X-GitHub-Login: three
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NickCao Are you a user of this derivation? Would you like to take over (or join) maintainership?
+Approved.
 
-Sorry I'm not.
+Reviewed-by: three <three@users.noreply.github.com>
