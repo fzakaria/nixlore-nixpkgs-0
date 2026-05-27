@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chhoto-url: 7.0.4 -> 7.1.5
-Date: Wed, 27 May 2026 11:53:16 +0000
-Message-ID: <524817.patch.442080f1fd85@nixpkgs.nixlore.dev>
-In-Reply-To: <524817@nixpkgs.nixlore.dev>
-References: <524817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.monosat: fix build with cython 3.1
+Date: Wed, 27 May 2026 11:53:44 +0000
+Message-ID: <524740.r4372123207@nixpkgs.nixlore.dev>
+In-Reply-To: <524740@nixpkgs.nixlore.dev>
+References: <524740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524817/commits/442080f1fd857ed69e1e5327f9f0399750492910
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524740#pullrequestreview-4372123207
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chhoto-url/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ch/chhoto-url/package.nix b/pkgs/by-name/ch/chhoto-url/package.nix
-index 9df908763dcd..0cbef07a654c 100644
---- a/pkgs/by-name/ch/chhoto-url/package.nix
-+++ b/pkgs/by-name/ch/chhoto-url/package.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "chhoto-url";
--  version = "7.0.4";
-+  version = "7.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "SinTan1729";
-     repo = "chhoto-url";
-     tag = finalAttrs.version;
--    hash = "sha256-ntI2jWV1kS8ojbkhLaZhxkjK5ZNYOp9MIbzHpnCyEu0=";
-+    hash = "sha256-TREBriuK7k3ZBDkdQ5gGdptWCG/5UOdhoWcOj1Ppd/8=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/actix";
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail "./resources/" "${placeholder "out"}/share/chhoto-url/resources/"
-   '';
- 
--  cargoHash = "sha256-tkPMlJqkQzFYItPPYW5kqLiymlNZPkwj0j/2Zj4Ysc8=";
-+  cargoHash = "sha256-S+fWxhPRB+JZPjWQkww9VYtYfc9vnXCZgUZTu+ND1So=";
- 
-   postInstall = ''
-     mkdir -p $out/share/chhoto-url
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
