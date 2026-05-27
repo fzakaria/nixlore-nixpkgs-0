@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.92.0 -> 2.93.0
-Date: Wed, 27 May 2026 22:43:37 +0000
-Message-ID: <525026.c4559245616@nixpkgs.nixlore.dev>
-In-Reply-To: <525026@nixpkgs.nixlore.dev>
-References: <525026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-05-15 -> 0-unstable-2026-05-22
+Date: Wed, 27 May 2026 22:43:54 +0000
+Message-ID: <525022.merged.1779921834@nixpkgs.nixlore.dev>
+In-Reply-To: <525022@nixpkgs.nixlore.dev>
+References: <525022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525026#issuecomment-4559245616
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525022
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #525052
+Merged into master as 7531b81d67ad0170969c79effc56fd8083a4bddc.
