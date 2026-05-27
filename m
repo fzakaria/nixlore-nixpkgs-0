@@ -1,42 +1,66 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.socid-extractor: 0.0.28 -> 0.1.0
-Date: Wed, 27 May 2026 10:04:06 +0000
-Message-ID: <524769.patch.23bd1a3ae7c2@nixpkgs.nixlore.dev>
-In-Reply-To: <524769@nixpkgs.nixlore.dev>
-References: <524769@nixpkgs.nixlore.dev>
+Subject: FreeRDP - Heap-buffer-overflow in gdi_CacheToSurface via rectangle validation bypass
+Date: Wed, 27 May 2026 10:04:52 +0000
+Message-ID: <524770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524769/commits/23bd1a3ae7c239b611bcd7a3c97cef921872704f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524770
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/soxoj/socid-extractor/compare/v0.0.28...v0.1.0
+- [CVE-2026-40033](https://nvd.nist.gov/vuln/detail/CVE-2026-40033)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1717)
+- affected package maintainers: cc @DeimElias
 
-Changelog: https://github.com/soxoj/socid-extractor/blob/v0.1.0/CHANGELOG.md
+## Description
+
+FreeRDP before 3.26.0 contains a heap-buffer-overflow vulnerability in gdi_CacheToSurface that allows remote attackers to write out-of-bounds heap memory. The vulnerability occurs because rectangle validation clamps coordinates to UINT16_MAX but performs copy operations using unclamped cache entry dimensions, enabling malicious RDP servers to trigger large out-of-bounds writes and potentially achieve remote code execution or client crash.
+
+## References
+
+- [GHSA Advisory GHSA-p6r2-4hgm-m6ff](https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-p6r2-4hgm-m6ff) (`exploit`, `vendor-advisory`)
+- [https://github.com/FreeRDP/FreeRDP/commit/23b36cd00ebf0ccd97750fcdbc9aa2f362352da7](https://github.com/FreeRDP/FreeRDP/commit/23b36cd00ebf0ccd97750fcdbc9aa2f362352da7) (`patch`)
+- [VulnCheck Advisory: FreeRDP - Heap-buffer-overflow in gdi_CacheToSurface via rectangle validation bypass](https://www.vulncheck.com/advisories/freerdp-heap-buffer-overflow-in-gdi-cachetosurface-via-rectangle-validation-bypass) (`third-party-advisory`)
+
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+Affected packages
+- `freerdp` (3.23.0@nixos-25.11, 3.26.0@nixos-unstable)
+
 ---
- pkgs/development/python-modules/socid-extractor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/socid-extractor/default.nix b/pkgs/development/python-modules/socid-extractor/default.nix
-index 9a2c740ec7b9..55ff357ffd52 100644
---- a/pkgs/development/python-modules/socid-extractor/default.nix
-+++ b/pkgs/development/python-modules/socid-extractor/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "socid-extractor";
--  version = "0.0.28";
-+  version = "0.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "soxoj";
-     repo = "socid-extractor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eLdJw2teMG/DlG8F8p3nm+L2+iY1zD2QbNHjWAyjtPY=";
-+    hash = "sha256-ZYLoHFyRnSHP3Od/cMOx690KFbJoEYK3cICjzbSfLm0=";
-   };
- 
-   pythonRelaxDeps = [ "beautifulsoup4" ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/524770
