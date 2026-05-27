@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.openstack*: updates
-Date: Wed, 27 May 2026 22:11:57 +0000
-Message-ID: <522035.merged.1779919917@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 22:12:39 +0000
+Message-ID: <522035.c4559082754@nixpkgs.nixlore.dev>
 In-Reply-To: <522035@nixpkgs.nixlore.dev>
 References: <522035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522035
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522035#issuecomment-4559082754
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 825b7a53de9fe050049779089e1620077b0f4ef2.
+Successfully created backport PR for `release-26.05`:
+- #525039
