@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamMinimal27Packages.erlang: fix build failure from ignored DOC_TARGETS
-Date: Wed, 27 May 2026 19:25:32 +0000
-Message-ID: <524970.merged.1779909932@nixpkgs.nixlore.dev>
-In-Reply-To: <524970@nixpkgs.nixlore.dev>
-References: <524970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] losslesscut: 3.68.0 -> 3.68.1
+Date: Wed, 27 May 2026 19:25:34 +0000
+Message-ID: <524654.r4375416985@nixpkgs.nixlore.dev>
+In-Reply-To: <524654@nixpkgs.nixlore.dev>
+References: <524654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524970
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524654#pullrequestreview-4375416985
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbce39b9abca54aef5e51900ddeacc46242b1331.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
