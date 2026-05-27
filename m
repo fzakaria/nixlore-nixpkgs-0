@@ -1,85 +1,63 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/43] arena: switch to finalAttrs pattern
-Date: Wed, 27 May 2026 14:53:26 +0000
-Message-ID: <524874.patch.312d2d0112ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/43] argyllcms: switch to finalAttrs pattern
+Date: Wed, 27 May 2026 14:53:27 +0000
+Message-ID: <524874.patch.cd8a29b24293@nixpkgs.nixlore.dev>
 In-Reply-To: <524874@nixpkgs.nixlore.dev>
 References: <524874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524874/commits/312d2d0112ae21dbf11e7af45ea98f8ec70faf68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524874/commits/cd8a29b24293bca6ec93fadc85322924ce7c4e4e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/arena/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/by-name/ar/argyllcms/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ar/arena/package.nix b/pkgs/by-name/ar/arena/package.nix
-index 5c4cbac0783d..81cdb7bdc81d 100644
---- a/pkgs/by-name/ar/arena/package.nix
-+++ b/pkgs/by-name/ar/arena/package.nix
-@@ -22,13 +22,13 @@ let
-   libDir = "lib64";
+diff --git a/pkgs/by-name/ar/argyllcms/package.nix b/pkgs/by-name/ar/argyllcms/package.nix
+index 2b04d47a936b..73adcf00d154 100644
+--- a/pkgs/by-name/ar/argyllcms/package.nix
++++ b/pkgs/by-name/ar/argyllcms/package.nix
+@@ -24,14 +24,14 @@
+   writeScript,
+ }:
  
- in
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "arena";
-   version = "3.10-beta";
+   pname = "argyllcms";
+   version = "3.4.1";
  
-   src = fetchurl {
-     url = "http://www.playwitharena.de/downloads/arenalinux_64bit_${
--      lib.replaceStrings [ "-" ] [ "" ] version
-+      lib.replaceStrings [ "-" ] [ "" ] finalAttrs.version
-     }.tar.gz";
-     sha256 = "1pzb9sg4lzbbi4gbldvlb85p8xyl9xnplxwyb9pkk2mwzvvxkf0d";
-   };
-@@ -48,19 +48,19 @@ stdenv.mkDerivation rec {
-   unpackPhase = ''
-     # This is is a tar bomb, i.e. it extract a dozen files and directories to
-     # the top-level, so we must create a sub-directory first.
--    mkdir -p $out/lib/${pname}-${version}
--    tar -C $out/lib/${pname}-${version} -xf ${src}
-+    mkdir -p $out/lib/arena-${finalAttrs.version}
-+    tar -C $out/lib/arena-${finalAttrs.version} -xf ${finalAttrs.src}
- 
-     # Remove executable bits from data files. This matters for the find command
-     # we'll use below to find all bundled engines.
--    chmod -x $out/lib/${pname}-${version}/Engines/*/*.{txt,bin,bmp,zip}
-+    chmod -x $out/lib/arena-${finalAttrs.version}/Engines/*/*.{txt,bin,bmp,zip}
-   '';
- 
-   buildPhase = ''
-     # Arena has (at least) two executables plus a couple of bundled chess
-     # engines that we need to patch.
-     exes=( $(find $out -name '*x86_64_linux')
--           $(find $out/lib/${pname}-${version}/Engines -type f -perm /u+x)
-+           $(find $out/lib/arena-${finalAttrs.version}/Engines -type f -perm /u+x)
-          )
-     for i in "''${exes[@]}"; do
-       # Arminius is statically linked.
-@@ -68,14 +68,14 @@ stdenv.mkDerivation rec {
-       echo Fixing interpreter and rpath paths in $i ...
-       patchelf                                                                                   \
-         --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)"                                \
--        --set-rpath ${makeLibraryPath buildInputs}:$(cat $NIX_CC/nix-support/orig-cc)/${libDir}  \
-+        --set-rpath ${makeLibraryPath finalAttrs.buildInputs}:$(cat $NIX_CC/nix-support/orig-cc)/${libDir}  \
-         $i
-     done
-   '';
- 
-   installPhase = ''
-     mkdir -p $out/bin
--    ln -s $out/lib/${pname}-${version}/Arena_x86_64_linux $out/bin/arena
-+    ln -s $out/lib/arena-${finalAttrs.version}/Arena_x86_64_linux $out/bin/arena
-   '';
- 
-   dontStrip = true;
-@@ -95,4 +95,4 @@ stdenv.mkDerivation rec {
-     platforms = [ "x86_64-linux" ];
+   src = fetchzip {
+     # Kind of flacky URL, it was reaturning 406 and inconsistent binaries for a
+     # while on me. It might be good to find a mirror
+-    url = "https://www.argyllcms.com/Argyll_V${version}_src.zip";
++    url = "https://www.argyllcms.com/Argyll_V${finalAttrs.version}_src.zip";
+     hash = "sha256-QVugWtAk8xBn+/fRFqCoi072Q2q8OlB0LRhavrHC5MI=";
    };
  
+@@ -118,7 +118,7 @@ stdenv.mkDerivation rec {
+         HAVE_SSL = true ;
+ 
+         LINKFLAGS +=
+-          ${lib.concatStringsSep " " (map (x: "-L${x}/lib") buildInputs)}
++          ${lib.concatStringsSep " " (map (x: "-L${x}/lib") finalAttrs.buildInputs)}
+           -lrt -lX11 -lXext -lXxf86vm -lXinerama -lXrandr -lXau -lXdmcp -lXss
+           -ljpeg -ltiff -lpng -lssl ;
+       '';
+@@ -178,7 +178,7 @@ stdenv.mkDerivation rec {
+       # Expect the text in format of 'Current Version 3.0.1 (19th October 2023)'
+       new_version="$(curl -s https://www.argyllcms.com/ |
+           pcregrep -o1 '>Current Version ([0-9.]+) ')"
+-      update-source-version ${pname} "$new_version"
++      update-source-version argyllcms "$new_version"
+     '';
+   };
+ 
+@@ -189,4 +189,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ ];
+     platforms = lib.platforms.linux;
+   };
 -}
 +})
