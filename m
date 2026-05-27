@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "spartanxd31" <spartanxd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] barman: 3.14.1 -> 3.19.0
-Date: Wed, 27 May 2026 14:27:11 +0000
-Message-ID: <524850.c4555450952@nixpkgs.nixlore.dev>
-In-Reply-To: <524850@nixpkgs.nixlore.dev>
-References: <524850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnissa-horizon-client: 2512->2605
+Date: Wed, 27 May 2026 14:28:01 +0000
+Message-ID: <524662.c4555458502@nixpkgs.nixlore.dev>
+In-Reply-To: <524662@nixpkgs.nixlore.dev>
+References: <524662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524850#issuecomment-4555450952
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524662#issuecomment-4555458502
+X-GitHub-Login: spartanxd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 524850`
-Commit: `846d035df74f2b42baf3e429ba2fd0d86deba1c0`
+Command: `nixpkgs-review pr 524662`
+Commit: `a118c9f7f4b76b482e93069ea16d9abb58d263a8`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- barman
+- omnissa-horizon-client
