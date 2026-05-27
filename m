@@ -1,34 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thelounge: 4.4.3 -> 4.5.0
-Date: Wed, 27 May 2026 11:01:28 +0000
-Message-ID: <523351.c4553919846@nixpkgs.nixlore.dev>
-In-Reply-To: <523351@nixpkgs.nixlore.dev>
-References: <523351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocm-cli: init at 0.42.0
+Date: Wed, 27 May 2026 11:34:06 +0000
+Message-ID: <523457.rc3310554333@nixpkgs.nixlore.dev>
+In-Reply-To: <523457.rc3309311528@nixpkgs.nixlore.dev>
+References: <523457@nixpkgs.nixlore.dev> <523457.rc3309311528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523351#issuecomment-4553919846
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523457#discussion_r3310554333
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aduh95 wants to merge this PR.
+> diff --git a/pkgs/by-name/oc/ocm-cli/package.nix b/pkgs/by-name/oc/ocm-cli/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/open-component-model/ocm/pkg/version.version=${finalAttrs.version}"
+> +  ];
+> +
+> +  postInstall = ''
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: aduh95 is a maintainer of all touched packages on the master branch.
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - RaitoBezarius
-> - winterqt
-
-:x: Pull Request could not be merged (#305350)
+I suppose @SuperSandro2000 means something like this:
+```
+postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+  installShellCompletion --cmd ocm \
+    --bash <($out/bin/ocm completion bash) \
+    --zsh <($out/bin/ocm completion zsh) \
+    --fish <($out/bin/ocm completion fish)
+'';
+```
