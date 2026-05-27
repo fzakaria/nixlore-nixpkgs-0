@@ -1,40 +1,58 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshx{,-server}: migrate to by-name
-Date: Wed, 27 May 2026 01:17:57 +0000
-Message-ID: <524558.c4550401924@nixpkgs.nixlore.dev>
-In-Reply-To: <524558@nixpkgs.nixlore.dev>
-References: <524558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faac: 1.31.1 -> 1.50
+Date: Wed, 27 May 2026 01:19:21 +0000
+Message-ID: <524576.c4550408469@nixpkgs.nixlore.dev>
+In-Reply-To: <524576@nixpkgs.nixlore.dev>
+References: <524576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524558#issuecomment-4550401924
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524576#issuecomment-4550408469
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 524558`
-Commit: [`1d55ca8177e87b43f88dd71fdf7ecbb78355c96c`](https://github.com/NixOS/nixpkgs/commit/1d55ca8177e87b43f88dd71fdf7ecbb78355c96c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1d55ca8177e87b43f88dd71fdf7ecbb78355c96c..pull/524558/head))
-Merge: [`5a7b9b32e1f7050df4f7a3befe28b2ec49c8064d`](https://github.com/NixOS/nixpkgs/commit/5a7b9b32e1f7050df4f7a3befe28b2ec49c8064d)
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26470634933
-
+Command: `nixpkgs-review pr 524576`
+Commit: `fbd82fe63ae61c34c792083c9d73534adc2062df`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+
+  :x: 1 package failed to build:
+
+- cinelerra
+
+  :white_check_mark: 2 packages built:
+
+- darkice
+- faac
 
 ---
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+Error logs: `x86_64-linux`
 
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+cinelerra
+<pre>Running phase: configurePhase
+autopoint: File m4/gettext.m4 has been locally modified.
+autopoint: File m4/iconv.m4 has been locally modified.
+autopoint: File m4/lib-ld.m4 has been locally modified.
+autopoint: File m4/lib-link.m4 has been locally modified.
+autopoint: File m4/lib-prefix.m4 has been locally modified.
+autopoint: File m4/nls.m4 has been locally modified.
+autopoint: File m4/po.m4 has been locally modified.
+autopoint: File m4/progtest.m4 has been locally modified.
+autopoint: File po/Makevars.template has been locally modified.
+autopoint: File po/Rules-quot has been locally modified.
+autopoint: File po/boldquot.sed has been locally modified.
+autopoint: File po/en@boldquot.header has been locally modified.
+autopoint: File po/en@quot.header has been locally modified.
+autopoint: File po/quot.sed has been locally modified.
+autopoint: *** Some files have been locally modified. Not overwriting them because --force has not been specified. For your convenience, you find the local modifications in the file &#x27;/build/ar8uVEmR/gt9JL5bP/autopoint.diff&#x27;.
+autopoint: *** Stop.
+autoreconf: error: autopoint failed with exit status: 1
+You should add the contents of &#x27;/nix/store/bhggdmmgkb48bcz1nbqb28r71nbl8fq4-intltool-0.51.0/share/aclocal/intltool.m4&#x27; to &#x27;aclocal.m4&#x27;.
+sed: can&#x27;t read ./configure: No such file or directory</pre>
