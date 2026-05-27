@@ -1,27 +1,50 @@
-From: "wduo87391" <wduo87391@users.noreply.github.com>
+From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] project-graph: init at 3.0.7
-Date: Wed, 27 May 2026 17:18:50 +0000
-Message-ID: <524799.rc3312562378@nixpkgs.nixlore.dev>
-In-Reply-To: <524799.rc3311997172@nixpkgs.nixlore.dev>
-References: <524799@nixpkgs.nixlore.dev> <524799.rc3311997172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tyrquake: init at 0-unstable-2026-05-19
+Date: Wed, 27 May 2026 17:22:35 +0000
+Message-ID: <524934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524799#discussion_r3312562378
-X-GitHub-Login: wduo87391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524934
+X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/project-graph/package.nix b/pkgs/by-name/pr/project-graph/package.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    description = "Node-based visual tool for organizing thoughts and notes";
-> +    homepage = "https://graphif.dev";
-> +    license = [
-> +      lib.licenses.mit
-> +      lib.licenses.gpl3Plus
+Add a new core `tyrquake`: https://github.com/libretro/tyrquake
 
-I see, thanks.  the MIT license is in the packages/shapes directory.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524934
+base-commit: 243d5b19efd17f8a698bbca705e22dc6b4b337f3
