@@ -1,12 +1,12 @@
 From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tetro-tui: init at 3.6.1
-Date: Wed, 27 May 2026 20:32:47 +0000
-Message-ID: <493620.rc3313673087@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 20:33:00 +0000
+Message-ID: <493620.rc3313674112@nixpkgs.nixlore.dev>
 In-Reply-To: <493620.patch.53b7c86bdad5@nixpkgs.nixlore.dev>
 References: <493620@nixpkgs.nixlore.dev> <493620.patch.53b7c86bdad5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493620#discussion_r3313673087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493620#discussion_r3313674112
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/te/tetro-tui/package.nix b/pkgs/by-name/te/tetro-tui/package.nix
 > @@ -0,0 +1,52 @@
 > [...]
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +  nix-update-script,
-> +  makeDesktopItem,
-> +  copyDesktopItems,
-> +}:
+> +  pname = "tetro-tui";
+> +  version = "3.5.2";
+> +  __structuredAttrs = true;
 > +
-> +rustPlatform.buildRustPackage rec {
+> +  src = fetchFromGitHub {
+> +    owner = "Strophox";
+> +    repo = "tetro-tui";
+> +    rev = "v${version}";
 
 ```suggestion
-rustPlatform.buildRustPackage (finalAttrs: {
+    rev = "v${finalAttrs.version}";
 ```
-`rec` is no longer preferred; use `finalAttrs` instead. See #315337.
