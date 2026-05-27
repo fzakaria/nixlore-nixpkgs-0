@@ -1,27 +1,19 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] project-graph: init at 3.0.7
-Date: Wed, 27 May 2026 15:41:37 +0000
-Message-ID: <524799.rc3311970134@nixpkgs.nixlore.dev>
-In-Reply-To: <524799.patch.2391734f4f4c@nixpkgs.nixlore.dev>
-References: <524799@nixpkgs.nixlore.dev> <524799.patch.2391734f4f4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swpui: init at 0.8.0
+Date: Wed, 27 May 2026 15:42:00 +0000
+Message-ID: <524889.c4556122246@nixpkgs.nixlore.dev>
+In-Reply-To: <524889@nixpkgs.nixlore.dev>
+References: <524889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524799#discussion_r3311970134
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524889#issuecomment-4556122246
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/project-graph/package.nix b/pkgs/by-name/pr/project-graph/package.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +    openssl
-> +    webkitgtk_4_1
-> +  ];
-> +
-> +  cargoRoot = "app/src-tauri";
-> +  buildAndTestSubdir = finalAttrs.cargoRoot;
-> +
-> +  doCheck = false;
+> My only suggestion would be to use the [CHANGELOG.md](https://github.com/beeb/swpui/blob/main/CHANGELOG.md) file instead of the GitHub tags
 
-Do you have a reason for that? If yes, add a commit explaining.
+Good point. I could even link to the version of [CHANGELOG.md](https://github.com/beeb/swpui/blob/v0.8.0/CHANGELOG.md) from the git tag so that it only contains changes relevant to this version (and not later ones if any).
+
+EDIT: done :)
