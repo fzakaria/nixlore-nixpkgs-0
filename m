@@ -1,30 +1,15 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] project-graph: init at 3.0.7
-Date: Wed, 27 May 2026 11:16:26 +0000
-Message-ID: <524799.rc3310461531@nixpkgs.nixlore.dev>
-In-Reply-To: <524799.patch.2391734f4f4c@nixpkgs.nixlore.dev>
-References: <524799@nixpkgs.nixlore.dev> <524799.patch.2391734f4f4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seatd: fix broken sd notify
+Date: Wed, 27 May 2026 11:16:37 +0000
+Message-ID: <524699.merged.1779880597@nixpkgs.nixlore.dev>
+In-Reply-To: <524699@nixpkgs.nixlore.dev>
+References: <524699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524799#discussion_r3310461531
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524699
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/project-graph/package.nix b/pkgs/by-name/pr/project-graph/package.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +  version = "3.0.7";
-> +
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "graphif";
-> +    repo = "project-graph";
-> +    rev = "v${version}";
-
-```suggestion
-    tag = "v${version}";
-```
-Tag is preferred over rev
+Merged into master as be74783c33994616456381b9fd42c158df1c872d.
