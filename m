@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: fix timeout on Darwin
-Date: Wed, 27 May 2026 12:53:32 +0000
-Message-ID: <519195.c4554656772@nixpkgs.nixlore.dev>
-In-Reply-To: <519195@nixpkgs.nixlore.dev>
-References: <519195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixosTests/cosmic: move core logic into a dedicated script
+Date: Wed, 27 May 2026 16:16:38 +0000
+Message-ID: <519448.c4556407811@nixpkgs.nixlore.dev>
+In-Reply-To: <519448@nixpkgs.nixlore.dev>
+References: <519448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519195#issuecomment-4554656772
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519448#issuecomment-4556407811
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct, they're failing for unrelated reasons.
+This is a `git mv`. But due to a large enough delta, it doesn't register as a rename. Want me to split it into two commits instead? One that renames it and the second with the actual change.
