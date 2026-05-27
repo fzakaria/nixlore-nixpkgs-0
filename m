@@ -1,43 +1,61 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/43] ats2: switch to finalAttrs pattern
-Date: Wed, 27 May 2026 14:53:35 +0000
-Message-ID: <524874.patch.56736164edf8@nixpkgs.nixlore.dev>
-In-Reply-To: <524874@nixpkgs.nixlore.dev>
-References: <524874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-esr: 140.7.2esr -> 140.11.1esr
+Date: Wed, 27 May 2026 14:53:36 +0000
+Message-ID: <524715.c4555695298@nixpkgs.nixlore.dev>
+In-Reply-To: <524715@nixpkgs.nixlore.dev>
+References: <524715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524874/commits/56736164edf8610a5cee93db129e4fc4a0c1a1c8
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524715#issuecomment-4555695298
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/ats2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+https://www.thunderbird.net/en-US/thunderbird/140.8.0esr/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/140.8.1esr/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/140.9.0esr/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/140.9.1esr/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/140.10.0esr/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/140.10.1esr/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/140.10.2esr/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/140.11.0esr/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/140.11.1esr/releasenotes/
 
-diff --git a/pkgs/by-name/at/ats2/package.nix b/pkgs/by-name/at/ats2/package.nix
-index ea804a173894..40fb2f31975c 100644
---- a/pkgs/by-name/at/ats2/package.nix
-+++ b/pkgs/by-name/at/ats2/package.nix
-@@ -28,12 +28,12 @@ let
-   '';
- in
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ats2";
-   version = versionPkg;
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/ats2-lang/ATS2-Postiats-gmp-${version}.tgz";
-+    url = "mirror://sourceforge/ats2-lang/ATS2-Postiats-gmp-${finalAttrs.version}.tgz";
-     hash = "sha256-UWgDjFojPBYgykrCrJyYvVWY+Gc5d4aRGjTWjc528AM=";
-   };
- 
-@@ -80,4 +80,4 @@ stdenv.mkDerivation rec {
-       bbarker
-     ];
-   };
--}
-+})
+Fixes:
+CVE-2025-59375, CVE-2026-2757, CVE-2026-2758, CVE-2026-2759,
+CVE-2026-2760, CVE-2026-2761, CVE-2026-2762, CVE-2026-2763,
+CVE-2026-2764, CVE-2026-2765, CVE-2026-2766, CVE-2026-2767,
+CVE-2026-2768, CVE-2026-2769, CVE-2026-2770, CVE-2026-2771,
+CVE-2026-2772, CVE-2026-2773, CVE-2026-2774, CVE-2026-2775,
+CVE-2026-2776, CVE-2026-2777, CVE-2026-2778, CVE-2026-2779,
+CVE-2026-2780, CVE-2026-2781, CVE-2026-2782, CVE-2026-2783,
+CVE-2026-2784, CVE-2026-2785, CVE-2026-2786, CVE-2026-2787,
+CVE-2026-2788, CVE-2026-2789, CVE-2026-2790, CVE-2026-2791,
+CVE-2026-2792, CVE-2026-2793, CVE-2026-3889, CVE-2026-4371,
+CVE-2026-4684, CVE-2026-4685, CVE-2026-4686, CVE-2026-4687,
+CVE-2026-4688, CVE-2026-4689, CVE-2026-4690, CVE-2026-4691,
+CVE-2026-4692, CVE-2026-4693, CVE-2026-4694, CVE-2026-4695,
+CVE-2026-4696, CVE-2026-4697, CVE-2026-4698, CVE-2026-4699,
+CVE-2026-4700, CVE-2026-4701, CVE-2026-4702, CVE-2026-4704,
+CVE-2026-4705, CVE-2026-4706, CVE-2026-4707, CVE-2026-4708,
+CVE-2026-4709, CVE-2026-4710, CVE-2026-4711, CVE-2026-4712,
+CVE-2026-4713, CVE-2026-4714, CVE-2026-4715, CVE-2026-4716,
+CVE-2026-4717, CVE-2026-4718, CVE-2026-4719, CVE-2026-4720,
+CVE-2026-4721, CVE-2026-5731, CVE-2026-5732, CVE-2026-5734,
+CVE-2026-6746, CVE-2026-6747, CVE-2026-6748, CVE-2026-6749,
+CVE-2026-6750, CVE-2026-6751, CVE-2026-6752, CVE-2026-6753,
+CVE-2026-6754, CVE-2026-6757, CVE-2026-6759, CVE-2026-6761,
+CVE-2026-6762, CVE-2026-6763, CVE-2026-6764, CVE-2026-6765,
+CVE-2026-6766, CVE-2026-6767, CVE-2026-6769, CVE-2026-6770,
+CVE-2026-6771, CVE-2026-6772, CVE-2026-6776, CVE-2026-6785,
+CVE-2026-6786, CVE-2026-7320, CVE-2026-7321, CVE-2026-7322,
+CVE-2026-7323, CVE-2026-8090, CVE-2026-8091, CVE-2026-8092,
+CVE-2026-8094, CVE-2026-8388, CVE-2026-8391, CVE-2026-8401,
+CVE-2026-8946, CVE-2026-8947, CVE-2026-8949, CVE-2026-8950,
+CVE-2026-8953, CVE-2026-8954, CVE-2026-8955, CVE-2026-8956,
+CVE-2026-8957, CVE-2026-8958, CVE-2026-8959, CVE-2026-8961,
+CVE-2026-8962, CVE-2026-8968, CVE-2026-8970, CVE-2026-8974,
+CVE-2026-8975
+```
