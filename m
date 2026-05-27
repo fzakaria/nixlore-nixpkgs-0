@@ -1,12 +1,12 @@
 From: "Curious-r" <Curious-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aerion: init at 0.3.2
-Date: Wed, 27 May 2026 15:53:09 +0000
-Message-ID: <521267.rc3312046511@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 15:53:28 +0000
+Message-ID: <521267.rc3312048488@nixpkgs.nixlore.dev>
 In-Reply-To: <521267.rc3309902424@nixpkgs.nixlore.dev>
 References: <521267@nixpkgs.nixlore.dev> <521267.rc3309902424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521267#discussion_r3312046511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521267#discussion_r3312048488
 X-GitHub-Login: Curious-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        install -Dm644 build/linux/aerion.png $out/share/pixmaps/io.github.hkdb.Aerion.png
 > +      fi
 
-It seems that due to a hardcoded reference to `io.github.hkdb.Aerion.desktop` in the source code, we cannot use the standard nixpkgs hook to generate this file.
+I'll make a update soon.
