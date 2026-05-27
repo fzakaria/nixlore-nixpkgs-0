@@ -1,22 +1,24 @@
-From: "hclsys" <hclsys@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix: bitlebee-plugins buildInputs
-Date: Wed, 27 May 2026 09:06:50 +0000
-Message-ID: <524735.c4553096000@nixpkgs.nixlore.dev>
-In-Reply-To: <524735@nixpkgs.nixlore.dev>
-References: <524735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] activitywatch: pin aw-webui nodejs version
+Date: Wed, 27 May 2026 09:07:30 +0000
+Message-ID: <524739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524735#issuecomment-4553096000
-X-GitHub-Login: hclsys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524739
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct fix. `plugins` is the function argument (a list — it's `inherit`'d into the builder env and iterated as `for plugin in $plugins`), so `buildInputs = [ bitlbee plugins ]` was building `[ bitlbee [p1 p2 …] ]`, i.e. the nested list the 26.05 deprecation warns about. `[ bitlbee ] ++ plugins` flattens it to `[ bitlbee p1 p2 … ]`, which is what `buildInputs` expects:
+Bot-based backport to `release-26.05`, triggered by a label in #524671.
 
-```
-nix-instantiate --eval --expr 'let plugins = [ "a" "b" ]; bitlbee = "bb"; in [ bitlbee ] ++ plugins'
-→ [ "bb" "a" "b" ]
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Worth noting it's purely a `buildInputs` shape fix — `inherit plugins;` still passes the list through unchanged, so `$plugins` in the builder's `for plugin in $plugins` loop is unaffected and the symlink behavior is preserved. So it silences the deprecation without changing what gets built. LGTM.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524739
+base-commit: 1a76d54453a30140e5c0aa5b6b4885a331d93d7a
