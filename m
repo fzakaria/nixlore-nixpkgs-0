@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thelounge: 4.4.3 -> 4.5.0
-Date: Wed, 27 May 2026 09:58:14 +0000
-Message-ID: <523351.c4553483097@nixpkgs.nixlore.dev>
-In-Reply-To: <523351@nixpkgs.nixlore.dev>
-References: <523351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: pyopenssl CVE fixes
+Date: Wed, 27 May 2026 10:26:16 +0000
+Message-ID: <523433.merged.1779877576@nixpkgs.nixlore.dev>
+In-Reply-To: <523433@nixpkgs.nixlore.dev>
+References: <523433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523351#issuecomment-4553483097
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523433
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-25.11 as e19a38a2cc48c99e804e7744a9aa3b402b5844c6.
