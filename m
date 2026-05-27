@@ -1,25 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.certbot: 5.4.0 -> 5.6.0
-Date: Tue, 26 May 2026 16:09:48 +0000
-Message-ID: <508197.c4546010188@nixpkgs.nixlore.dev>
-In-Reply-To: <508197@nixpkgs.nixlore.dev>
-References: <508197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 1.16.6 -> 1.20.4
+Date: Wed, 27 May 2026 03:15:19 +0000
+Message-ID: <508497.c4550903536@nixpkgs.nixlore.dev>
+In-Reply-To: <508497@nixpkgs.nixlore.dev>
+References: <508497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508197#issuecomment-4546010188
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508497#issuecomment-4550903536
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-certbot-nginx fails with
-```
-============================= test session starts ==============================
-platform linux -- Python 3.13.13, pytest-9.0.3, pluggy-1.6.0
-rootdir: /build/source
-configfile: pytest.ini
-collected 0 items                                                              
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-============================ no tests ran in 0.01s =============================
-```
-Please make sure that certbot-full builds.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6962
