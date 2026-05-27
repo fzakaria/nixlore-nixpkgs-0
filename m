@@ -1,39 +1,51 @@
-From: "haansn08" <stefan@kikeriki.at>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] poezio: 0.16 -> 0.18
-Date: Wed, 27 May 2026 15:22:18 +0000
-Message-ID: <524894.patch.3ed300907a6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.slixmpp: migrate to finalAttrs
+Date: Wed, 27 May 2026 15:22:19 +0000
+Message-ID: <524894.patch.f41804ec3c3c@nixpkgs.nixlore.dev>
 In-Reply-To: <524894@nixpkgs.nixlore.dev>
 References: <524894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524894/commits/3ed300907a6b5ccd3d963cea89d98c4fd4317025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524894/commits/f41804ec3c3cfcff202c613f83aaf341f578b752
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/poezio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/slixmpp/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/po/poezio/package.nix b/pkgs/by-name/po/poezio/package.nix
-index 78a64d62ee49..834cd4ea8701 100644
---- a/pkgs/by-name/po/poezio/package.nix
-+++ b/pkgs/by-name/po/poezio/package.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/slixmpp/default.nix b/pkgs/development/python-modules/slixmpp/default.nix
+index 2320d51cce71..c87c0b7a78ec 100644
+--- a/pkgs/development/python-modules/slixmpp/default.nix
++++ b/pkgs/development/python-modules/slixmpp/default.nix
+@@ -20,7 +20,7 @@
+   setuptools-scm,
+ }:
  
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "poezio";
--  version = "0.16";
-+  version = "0.18";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "slixmpp";
+   version = "1.15.0";
    pyproject = true;
- 
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
    src = fetchFromCodeberg {
      owner = "poezio";
-     repo = "poezio";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-bpudgf9oZ+7w7izAuWYKFVO9CIHraHaGvRKLDuSIF7c=";
-+    hash = "sha256-/QGxJrWK8Sl+t8SBsU8ZAMU/5pR+daf7Q43jczzENmw=";
+     repo = "slixmpp";
+-    tag = "slix-${version}";
++    tag = "slix-${finalAttrs.version}";
+     hash = "sha256-1Jns7kqYGpUvwfwyMoZ9ygD2Sm148f/QdJ0atvfwGTo=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
+@@ -90,8 +90,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python library for XMPP";
+     homepage = "https://slixmpp.readthedocs.io/";
+-    changelog = "https://codeberg.org/poezio/slixmpp/releases/tag/${src.tag}";
++    changelog = "https://codeberg.org/poezio/slixmpp/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
