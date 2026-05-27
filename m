@@ -1,22 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "shuni64" <shuni64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.importCargoLock: download crates from static.crates.io
+Subject: [PATCH 0/1] rustPlatform.importCargoLock: use static.crates.io
 Date: Wed, 27 May 2026 19:49:54 +0000
-Message-ID: <524985@nixpkgs.nixlore.dev>
+Message-ID: <524986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524985
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524986
+X-GitHub-Login: shuni64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The crates.io API server's 1 req/sec rate limit currently surfaces as intermittent HTTP 403 errors when vendoring lockfiles. Switch to the CDN endpoint as recommended by upstream (https://github.com/rust-lang/crates.io#13482), mirroring the fix already applied to `fetchCargoVendor` in #512735.
+As mentioned in https://github.com/NixOS/nixpkgs/pull/512735#issuecomment-4321022053, `ìmportCargoLock` still uses the crates.io API, which is subject to a 1 req/s rate limit and has recently been more strictly enforcing their Data Access Policy by preventing various user agents from accessing the API.
+At the time of writing this is currently affecting `importCargoLock` because the user agent string used by `fetchurl` is getting blocked: https://github.com/rust-lang/crates.io/issues/13783
 
-`fetchurl` is content-addressed by sha256, so the URL change does not affect any downstream store paths.
-
-Fixes #524979
-
-I used Claude Code to help with this patch.
+While this particular instance of the problem will likely be resolved upstream by crates.io, using the CDN for `importCargoLock` matches the behavior already implemented in `rustPlatform.fetchCargoVendor` and should also help protect Nixpkgs against further upstream changes of the API access.
 
 ## Things done
 
@@ -39,18 +36,6 @@ I used Claude Code to help with this patch.
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/524985
+GitHub: https://github.com/NixOS/nixpkgs/pull/524986
 base-commit: 347b6ada2011aa0ea7bf9643df4f3e9c2cb986b6
