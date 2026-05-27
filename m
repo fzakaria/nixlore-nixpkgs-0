@@ -1,19 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flap-alerted: init at 4.5.0; nixos/flap-alerted: init module
-Date: Wed, 27 May 2026 17:44:04 +0000
-Message-ID: <524652.r4374688879@nixpkgs.nixlore.dev>
-In-Reply-To: <524652@nixpkgs.nixlore.dev>
-References: <524652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] Cosmic stable 1.0.14
+Date: Wed, 27 May 2026 17:44:07 +0000
+Message-ID: <524670.c4557087097@nixpkgs.nixlore.dev>
+In-Reply-To: <524670@nixpkgs.nixlore.dev>
+References: <524670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524652#pullrequestreview-4374688879
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524670#issuecomment-4557087097
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff lgtm
-
-Reviewed-by: felbinger <felbinger@users.noreply.github.com>
+Paths are different, but the content isn't.
