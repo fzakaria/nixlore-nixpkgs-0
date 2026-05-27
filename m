@@ -1,35 +1,53 @@
 From: "Bouraoui Ochi" <bouraoui@outlook.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add zexk
-Date: Wed, 27 May 2026 03:15:51 +0000
-Message-ID: <524673.patch.6519eb2029d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zetui: init at 0.1.0
+Date: Wed, 27 May 2026 03:15:52 +0000
+Message-ID: <524673.patch.0e9586eb5ec8@nixpkgs.nixlore.dev>
 In-Reply-To: <524673@nixpkgs.nixlore.dev>
 References: <524673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524673/commits/6519eb2029d1cee3b6448fa803c956c9af352297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524673/commits/0e9586eb5ec8f3a23c4b90d76191ec45544752ea
 X-GitHub-Login: zexk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ze/zetui/package.nix | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/ze/zetui/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 23cf0097e5d6..2127903066f1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -30829,6 +30829,12 @@
-       { fingerprint = "897B 6DF1 D6FC 152C 9347  486D 042F 1F94 C62D DB03"; }
-     ];
-   };
-+  zexk = {
-+    email = "zexkeientei@protonmail.com";
-+    github = "zexk";
-+    githubId = 22141326;
-+    name = "zexk";
+diff --git a/pkgs/by-name/ze/zetui/package.nix b/pkgs/by-name/ze/zetui/package.nix
+new file mode 100644
+index 000000000000..ae2df3765bc3
+--- /dev/null
++++ b/pkgs/by-name/ze/zetui/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  zig_0_14,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "zetui";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "zexk";
++    repo = "zetui";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-D5vpMUZAhIUMO3xvm3mlqy4Ky0VzTxeVX85y+w7vzpY=";
 +  };
-   zfnmxt = {
-     name = "zfnmxt";
-     email = "zfnmxt@zfnmxt.com";
++
++  nativeBuildInputs = [ zig_0_14.hook ];
++
++  meta = {
++    description = "ANSI/C89 single-header TUI library with first-class Zig bindings";
++    homepage = "https://github.com/zexk/zetui";
++    license = lib.licenses.unlicense;
++    maintainers = with lib.maintainers; [ zexk ];
++    platforms = lib.platforms.unix;
++  };
++})
