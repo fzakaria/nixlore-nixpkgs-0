@@ -1,15 +1,31 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] olive-editor: drop
-Date: Wed, 27 May 2026 06:25:00 +0000
-Message-ID: <524688.merged.1779863100@nixpkgs.nixlore.dev>
-In-Reply-To: <524688@nixpkgs.nixlore.dev>
-References: <524688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] swtpm: 0.10.1 -> 0.10.1-unstable-2026-05-21
+Date: Wed, 27 May 2026 06:25:30 +0000
+Message-ID: <524592.rc3308856628@nixpkgs.nixlore.dev>
+In-Reply-To: <524592.r4369892323@nixpkgs.nixlore.dev>
+References: <524592@nixpkgs.nixlore.dev> <524592.r4369892323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524688
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524592#discussion_r3308856628
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 398f17d7c632805a4e0c7843a4a73edee6f53b8f.
+> diff --git a/pkgs/by-name/li/libtpms/package.nix b/pkgs/by-name/li/libtpms/package.nix
+> @@ -10,17 +10,15 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "stefanberger";
+>      repo = "libtpms";
+> -    rev = "v${finalAttrs.version}";
+> -    sha256 = "sha256-UhEpq5f/FT5DmtzQBe/Si414mOq+D4glikgRNK60GKQ=";
+> +    rev = "521c51073fe6f7c56023db78e56961fcaf7906e8";
+> +    sha256 = "sha256-wCipOOr3LnLq1NqDtxw6hq0VTyniDwp18vBxyET/WGM=";
+
+Nit:
+
+```suggestion
+    hash = "sha256-wCipOOr3LnLq1NqDtxw6hq0VTyniDwp18vBxyET/WGM=";
+```
