@@ -1,17 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.camlp5:_8.05.00_=E2=86=92_8.05.01?=
-Date: Wed, 27 May 2026 14:13:13 +0000
-Message-ID: <522480.r4373073066@nixpkgs.nixlore.dev>
-In-Reply-To: <522480@nixpkgs.nixlore.dev>
-References: <522480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bambu-studio: make this package functional/usable again (various fixes)
+Date: Wed, 27 May 2026 14:17:58 +0000
+Message-ID: <522161.merged.1779891478@nixpkgs.nixlore.dev>
+In-Reply-To: <522161@nixpkgs.nixlore.dev>
+References: <522161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522480#pullrequestreview-4373073066
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522161
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+Merged into master as 3dc39290654c7c595c9f3fa70c3b998ca2bd61b0.
