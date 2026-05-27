@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.paddlex: 3.5.2 -> 3.6.1
-Date: Wed, 27 May 2026 17:23:15 +0000
-Message-ID: <524936.patch.7d921ccb348b@nixpkgs.nixlore.dev>
-In-Reply-To: <524936@nixpkgs.nixlore.dev>
-References: <524936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] glfw3: add dev output to get rid of libglvnd dev output
+Date: Wed, 27 May 2026 17:23:24 +0000
+Message-ID: <524937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524936/commits/7d921ccb348b80191ead9783b2fb85834c3e0a95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524937
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/paddlex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #523502.
 
-diff --git a/pkgs/development/python-modules/paddlex/default.nix b/pkgs/development/python-modules/paddlex/default.nix
-index d4b6ad23d11b..c9b2b304b5df 100644
---- a/pkgs/development/python-modules/paddlex/default.nix
-+++ b/pkgs/development/python-modules/paddlex/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "paddlex";
--  version = "3.5.2";
-+  version = "3.6.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PaddlePaddle";
-     repo = "PaddleX";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Q6JVv+7HC/HtEK/LgKhld29tMrk0KY+h9c5VGDfHyvE=";
-+    hash = "sha256-GKYymu7+rgD+cpWb7P+/dJlbONepsZJu4XyFYFH3olU=";
-   };
- 
-   build-system = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524937
+base-commit: 822ce43c172d89f4f0c237fcef38ad02c1c1959d
