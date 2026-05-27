@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] restish: 0.21.2 -> 2.0.0
-Date: Wed, 27 May 2026 03:37:28 +0000
-Message-ID: <524677.patch.0d45ab91d5a8@nixpkgs.nixlore.dev>
-In-Reply-To: <524677@nixpkgs.nixlore.dev>
-References: <524677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brainflow: 5.22.1 -> 5.22.2
+Date: Wed, 27 May 2026 03:48:21 +0000
+Message-ID: <524623.c4551045106@nixpkgs.nixlore.dev>
+In-Reply-To: <524623@nixpkgs.nixlore.dev>
+References: <524623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524677/commits/0d45ab91d5a8fde2c4fa2c48d97c5228a0995625
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524623#issuecomment-4551045106
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/restish/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Pandapip1 wants to merge this PR.
 
-diff --git a/pkgs/by-name/re/restish/package.nix b/pkgs/by-name/re/restish/package.nix
-index be90b6890faa..b078977cc0e6 100644
---- a/pkgs/by-name/re/restish/package.nix
-+++ b/pkgs/by-name/re/restish/package.nix
-@@ -14,16 +14,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "restish";
--  version = "0.21.2";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "danielgtaylor";
-     repo = "restish";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-C+fB9UeEq+h6SlBtVPPZWs5fCCsJVe/TJFy4KhhaItU=";
-+    hash = "sha256-4piN0W/9y2NTsTuZ2B4Czhr9RQNb4eT9ZIX9MYzfMLI=";
-   };
- 
--  vendorHash = "sha256-5+N6iL9wD5J/E6H5qn1InQR8bbuAlTOzPQn0sawVbrI=";
-+  vendorHash = "sha256-ZRyGCdmPenOeLtFuj0howJH0rah05sPUuD7RH/c0LKI=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     libx11
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Pandapip1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Pandapip1 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
