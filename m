@@ -1,61 +1,44 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "hclsys" <hclsys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pyglossary-gui: switch to gtk4
-Date: Wed, 27 May 2026 01:33:08 +0000
-Message-ID: <524659.patch.29605d3f95e8@nixpkgs.nixlore.dev>
-In-Reply-To: <524659@nixpkgs.nixlore.dev>
-References: <524659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mprocs: 0.9.2 -> 0.9.3
+Date: Wed, 27 May 2026 01:38:42 +0000
+Message-ID: <524660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524659/commits/29605d3f95e886db5491e64b4ae0520661ff7256
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524660
+X-GitHub-Login: hclsys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could have been done since upstream's [`4.6.0` release][1]
+## Things done
 
-[1]: https://github.com/ilius/pyglossary/releases/tag/4.6.0
+Bumps `mprocs` to the latest upstream release [v0.9.3](https://github.com/pvolok/mprocs/releases/tag/v0.9.3) (2026-05-20).
+
+Verified locally on `x86_64-linux`:
+
+```
+$ nix-build -A mprocs
+...
+Executing versionCheckPhase
+Successfully managed to find version 0.9.3 in the output of the command .../bin/mprocs --version
+mprocs 0.9.3
+Finished versionCheckPhase
+/nix/store/xjlq5fp6859rwpjy912i37l0miqx4wq4-mprocs-0.9.3
+```
+
+`versionCheckHook` passes, so the built binary reports the expected version.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (N/A — Linux)
+- [x] Tested, as applicable: `versionCheckHook` passes (`mprocs --version` -> `mprocs 0.9.3`)
+- [x] Tested compilation of all packages that depend on this change: no reverse dependencies
+- [x] Tested execution of all binary files added or changed: `result/bin/mprocs --version` -> `mprocs 0.9.3`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/pyglossary/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyglossary/default.nix b/pkgs/development/python-modules/pyglossary/default.nix
-index 9543e9f2f1aa..9ffef926ce59 100644
---- a/pkgs/development/python-modules/pyglossary/default.nix
-+++ b/pkgs/development/python-modules/pyglossary/default.nix
-@@ -12,7 +12,7 @@
- 
-   # nativeBuildInputs for GUI
-   gobject-introspection,
--  wrapGAppsHook3,
-+  wrapGAppsHook4,
- 
-   # dependencies (required for most functionality)
-   pyicu,
-@@ -20,7 +20,7 @@
-   enableGui ? false,
-   # for GUI only
-   pygobject3,
--  gtk3,
-+  gtk4,
-   enableCmd ? false,
-   prompt-toolkit,
-   tqdm,
-@@ -43,7 +43,7 @@ buildPythonPackage (finalAttrs: {
-   ]
-   ++ lib.optionals enableGui [
-     gobject-introspection
--    wrapGAppsHook3
-+    wrapGAppsHook4
-   ];
- 
-   dependencies = [
-@@ -59,7 +59,7 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   buildInputs = lib.optionals enableGui [
--    gtk3
-+    gtk4
-   ];
- 
-   # Many issues with the tests: They require `cd tests` in `preCheck`; Some of
+GitHub: https://github.com/NixOS/nixpkgs/pull/524660
+base-commit: 2364b834d8a5c80fd302f295aff24db3087f21c7
