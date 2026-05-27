@@ -1,54 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.safety: use finalAttrs
-Date: Wed, 27 May 2026 01:11:55 +0000
-Message-ID: <524656.patch.bd7bc4839c22@nixpkgs.nixlore.dev>
-In-Reply-To: <524656@nixpkgs.nixlore.dev>
-References: <524656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpcap: enable RDMA for all supported platforms
+Date: Wed, 27 May 2026 01:12:20 +0000
+Message-ID: <524657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524656/commits/bd7bc4839c22879949f128b5d09da40d01b83fc4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524657
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/safety/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+RDMA support was added in https://github.com/NixOS/nixpkgs/pull/498298 but not enabled by default so as to avoid a mass rebuild.
 
-diff --git a/pkgs/development/python-modules/safety/default.nix b/pkgs/development/python-modules/safety/default.nix
-index 628397354abf..7f74c2c828f8 100644
---- a/pkgs/development/python-modules/safety/default.nix
-+++ b/pkgs/development/python-modules/safety/default.nix
-@@ -26,7 +26,7 @@
-   writableTmpDirAsHomeHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "safety";
-   version = "3.8.0";
-   pyproject = true;
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pyupio";
-     repo = "safety";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-/iLxcVku8ogVZyhQI0/U+m1RyECDYWxLix+S83HHrS4=";
-   };
- 
-@@ -85,11 +85,11 @@ buildPythonPackage rec {
-     description = "Checks installed dependencies for known vulnerabilities";
-     mainProgram = "safety";
-     homepage = "https://github.com/pyupio/safety";
--    changelog = "https://github.com/pyupio/safety/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/pyupio/safety/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       thomasdesr
-       dotlambda
-     ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524657
+base-commit: 8bde521f6bf2c0b0bdcf2e7de86ec4ba70a6753a
