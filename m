@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-test-driver: adher to `select`'s interface
-Date: Wed, 27 May 2026 22:37:44 +0000
-Message-ID: <525028.r4376499227@nixpkgs.nixlore.dev>
-In-Reply-To: <525028@nixpkgs.nixlore.dev>
-References: <525028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libredwg: 0.13.4 -> 0.13.4.8200
+Date: Wed, 27 May 2026 22:38:19 +0000
+Message-ID: <525031.c4559213863@nixpkgs.nixlore.dev>
+In-Reply-To: <525031@nixpkgs.nixlore.dev>
+References: <525031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525028#pullrequestreview-4376499227
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525031#issuecomment-4559213863
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Are you thinking of a fix for release-25.11, too?
