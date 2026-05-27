@@ -1,60 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.fonttools: use finalAttrs
-Date: Wed, 27 May 2026 18:39:56 +0000
-Message-ID: <524954.patch.b84bd317d020@nixpkgs.nixlore.dev>
-In-Reply-To: <524954@nixpkgs.nixlore.dev>
-References: <524954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prosody: 13.0.3 -> 13.0.6
+Date: Wed, 27 May 2026 18:40:18 +0000
+Message-ID: <524955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524954/commits/b84bd317d02036f02ad3875e7bf83f1d3e90b165
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524955
+X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fonttools/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+https://blog.prosody.im/prosody-13.0.6-released/
 
-diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
-index cdeeddf319ef..d854d9126cbc 100644
---- a/pkgs/development/python-modules/fonttools/default.nix
-+++ b/pkgs/development/python-modules/fonttools/default.nix
-@@ -25,7 +25,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "fonttools";
-   version = "4.63.0";
-   pyproject = true;
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "fonttools";
-     repo = "fonttools";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-XTE18TKpIa4MpbJ5tcHwCyLk3Q6CV/ElzMtddG86HJA=";
-   };
- 
-@@ -83,7 +83,7 @@ buildPythonPackage rec {
-             "pathops" # broken
-           ]
-       ++ [ "repacker" ]
--    ) optional-dependencies
-+    ) finalAttrs.passthru.optional-dependencies
-   );
- 
-   pythonImportsCheck = [ "fontTools" ];
-@@ -99,8 +99,8 @@ buildPythonPackage rec {
-   meta = {
-     homepage = "https://github.com/fonttools/fonttools";
-     description = "Library to manipulate font files from Python";
--    changelog = "https://github.com/fonttools/fonttools/blob/${src.tag}/NEWS.rst";
-+    changelog = "https://github.com/fonttools/fonttools/blob/${finalAttrs.src.tag}/NEWS.rst";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.sternenseemann ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/524955
+base-commit: eaf60343115ba30a9ee1b0ad1091dedf0cbb911e
