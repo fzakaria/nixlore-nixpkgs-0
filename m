@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wduo87391" <wduo87391@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] capypdf: 0.20.0 -> 0.21.0
-Date: Wed, 27 May 2026 16:18:56 +0000
-Message-ID: <524906.patch.ea66e0871190@nixpkgs.nixlore.dev>
-In-Reply-To: <524906@nixpkgs.nixlore.dev>
-References: <524906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] project-graph: init at 3.0.7
+Date: Wed, 27 May 2026 16:19:47 +0000
+Message-ID: <524799.rc3312217775@nixpkgs.nixlore.dev>
+In-Reply-To: <524799.rc3312003362@nixpkgs.nixlore.dev>
+References: <524799@nixpkgs.nixlore.dev> <524799.rc3312003362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524906/commits/ea66e08711907cffd58dd84a623d8e6ba2aa46c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524799#discussion_r3312217775
+X-GitHub-Login: wduo87391
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/capypdf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pr/project-graph/package.nix b/pkgs/by-name/pr/project-graph/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +    description = "Node-based visual tool for organizing thoughts and notes";
+> +    homepage = "https://graphif.dev";
+> +    license = [
+> +      lib.licenses.mit
+> +      lib.licenses.gpl3Plus
+> +    ];
+> +    mainProgram = "project-graph";
+> +    maintainers = [ lib.maintainers.wduo87391 ];
 
-diff --git a/pkgs/by-name/ca/capypdf/package.nix b/pkgs/by-name/ca/capypdf/package.nix
-index 1621be0f370d..b357bd496c0c 100644
---- a/pkgs/by-name/ca/capypdf/package.nix
-+++ b/pkgs/by-name/ca/capypdf/package.nix
-@@ -16,7 +16,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "capypdf";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   outputs = [
-     "out"
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "jpakkane";
-     repo = "capypdf";
-     rev = finalAttrs.version;
--    hash = "sha256-A2wjXYLiszWNaPChWGzBMG7OggsomT2cRi3LsjasOIQ=";
-+    hash = "sha256-NJ4pjjbZ7z1bLqqt8ewA/5I/rBUXqy3wGwP29AGV5Vs=";
-   };
- 
-   nativeBuildInputs = [
+Thank you for your advice.
