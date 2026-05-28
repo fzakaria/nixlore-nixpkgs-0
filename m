@@ -1,15 +1,32 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] Cosmic stable 1.0.14
-Date: Thu, 28 May 2026 13:47:32 +0000
-Message-ID: <524670.c4564634399@nixpkgs.nixlore.dev>
-In-Reply-To: <524670@nixpkgs.nixlore.dev>
-References: <524670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero-{cli,gui}: 0.18.4.6 -> 0.18.5.0
+Date: Thu, 28 May 2026 13:56:50 +0000
+Message-ID: <524694.c4564726354@nixpkgs.nixlore.dev>
+In-Reply-To: <524694@nixpkgs.nixlore.dev>
+References: <524694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524670#issuecomment-4564634399
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524694#issuecomment-4564726354
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pandapip1 the 403 is because a user agent is now required (see #512735).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524694`
+Commit: `b447e25ce68c57da00cb144996142f18455efb3b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- atomic-swap
+- basicswap
+- basicswap.dist
+- monero-cli
+- monero-cli.source
+- monero-gui
