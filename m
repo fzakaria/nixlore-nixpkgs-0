@@ -1,20 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix reproducibility of pnpm v11 store index
-Date: Thu, 28 May 2026 13:05:48 +0000
-Message-ID: <522703.c4564243623@nixpkgs.nixlore.dev>
-In-Reply-To: <522703@nixpkgs.nixlore.dev>
-References: <522703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
+Date: Thu, 28 May 2026 13:15:25 +0000
+Message-ID: <522847.c4564310322@nixpkgs.nixlore.dev>
+In-Reply-To: <522847@nixpkgs.nixlore.dev>
+References: <522847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522703#issuecomment-4564243623
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#issuecomment-4564310322
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:face_exhaling: spent the last 1 hr bisecting now ^^
-
-Seems https://github.com/NixOS/nixpkgs/pull/505103 is the actual source of the breakage.
-
-As per my comment there this is an architectural problem of complex fod-fetchers. Any change of the build-script can lead to new output hashes.
-I think its better to add invalidation mechanism on every build-script change rather than breaking silently.
+And thank you for your first contribution! It's honestly an amazing piece of work, and it's been lovely to help you get it all merged! Also helped me a lot, saves me having to go and fix all this myself.
