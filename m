@@ -1,20 +1,28 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openocd-adi: init at 0.12.0-1.3.1-1
-Date: Thu, 28 May 2026 08:01:48 +0000
-Message-ID: <522658.c4561931350@nixpkgs.nixlore.dev>
-In-Reply-To: <522658@nixpkgs.nixlore.dev>
-References: <522658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-annex-remote-dbx: switch to pyproject
+Date: Thu, 28 May 2026 08:03:53 +0000
+Message-ID: <522850.c4561944936@nixpkgs.nixlore.dev>
+In-Reply-To: <522850@nixpkgs.nixlore.dev>
+References: <522850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522658#issuecomment-4561931350
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522850#issuecomment-4561944936
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I played around with it a little.
-@bjornfor You appear to be right, the software in its current state is not running stable enough to run as a service.
-Whether that's a problem of the ADI fork, OpenOCD in general or me using it wrong I cannot tell apart at the moment.
+@matthiasbeyer wants to merge this PR.
 
-Thanks for the fast reviews, that helped me a lot.
-Let me know when I can return the favor one day.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
