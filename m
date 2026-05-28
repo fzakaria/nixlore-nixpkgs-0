@@ -1,61 +1,64 @@
-From: "lukas-mertens" <lukas-mertens@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_timeular_6.9.1_=E2=86=92_6.9.5?=
-Date: Thu, 28 May 2026 08:09:52 +0000
-Message-ID: <525137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastapi-pagination: 0.15.12 -> 0.15.13
+Date: Thu, 28 May 2026 08:10:34 +0000
+Message-ID: <525056.c4561989620@nixpkgs.nixlore.dev>
+In-Reply-To: <525056@nixpkgs.nixlore.dev>
+References: <525056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525137
-X-GitHub-Login: lukas-mertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525056#issuecomment-4561989620
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-timeular
-
-### Upstream version
-
-6.9.5
-
-### Nixpkgs version
-
-6.9.1
-
-### Changelog
-
-https://early.app/changelog/
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@ktor 
+Command: `nixpkgs-review pr 525056`
+Commit: `70c4640e10b83fbb50571f4c8cdcd54cf0d1b863`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 6 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- python313Packages.codecarbon
+- python313Packages.fastapi-pagination
+- python313Packages.pytorch-bench
+- python314Packages.codecarbon
+- python314Packages.fastapi-pagination
+- python314Packages.pytorch-bench
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/525137
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.codecarbon
+- python313Packages.fastapi-pagination
+- python313Packages.pytorch-bench
+- python314Packages.codecarbon
+- python314Packages.fastapi-pagination
+- python314Packages.pytorch-bench
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.fastapi-pagination
+- python314Packages.fastapi-pagination
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.codecarbon
+- python313Packages.fastapi-pagination
+- python313Packages.pytorch-bench
+- python314Packages.codecarbon
+- python314Packages.fastapi-pagination
+- python314Packages.pytorch-bench
