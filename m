@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renpy: 8.5.2.26010301-unstable-2026-03-27 -> 8.5.3.26051504-unstable-2026-05-17
-Date: Thu, 28 May 2026 15:20:10 +0000
-Message-ID: <520702.merged.1779981610@nixpkgs.nixlore.dev>
-In-Reply-To: <520702@nixpkgs.nixlore.dev>
-References: <520702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kmscon: 9.3.5 -> 10.0.0, nixos/kmscon: RFC42 treatment
+Date: Thu, 28 May 2026 15:40:34 +0000
+Message-ID: <520693.c4565763405@nixpkgs.nixlore.dev>
+In-Reply-To: <520693@nixpkgs.nixlore.dev>
+References: <520693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520702
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520693#issuecomment-4565763405
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a497373938e2e8c0115dd7a78e08b15a3a1aefd8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6973
