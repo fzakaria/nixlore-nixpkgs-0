@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_ocamlPackages.rpclib:_?= =?utf-8?q?9.0.0_=E2=86=92_10.2.0?=
-Date: Thu, 28 May 2026 20:18:12 +0000
-Message-ID: <525224.merged.1779999492@nixpkgs.nixlore.dev>
-In-Reply-To: <525224@nixpkgs.nixlore.dev>
-References: <525224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutter: fix cross compilation splicing
+Date: Thu, 28 May 2026 20:18:43 +0000
+Message-ID: <525259.r4384439108@nixpkgs.nixlore.dev>
+In-Reply-To: <525259@nixpkgs.nixlore.dev>
+References: <525259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525224
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525259#pullrequestreview-4384439108
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a7d993bba737fb5c4d91d1902dffe2b1ff740649.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
