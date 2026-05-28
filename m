@@ -1,19 +1,15 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] project-graph: init at 3.0.7
-Date: Thu, 28 May 2026 15:25:56 +0000
-Message-ID: <524799.r4382334092@nixpkgs.nixlore.dev>
-In-Reply-To: <524799@nixpkgs.nixlore.dev>
-References: <524799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_11: 11.3.0 -> 11.4.0
+Date: Thu, 28 May 2026 15:27:54 +0000
+Message-ID: <524867.merged.1779982074@nixpkgs.nixlore.dev>
+In-Reply-To: <524867@nixpkgs.nixlore.dev>
+References: <524867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524799#pullrequestreview-4382334092
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524867
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: tomasriveral <tomasriveral@users.noreply.github.com>
+Merged into master as 8e9f15d4869ae4cc70af195546083083fbcb64ab.
