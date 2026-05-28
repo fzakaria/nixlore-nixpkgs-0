@@ -1,15 +1,39 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] Merge staging-next into staging
-Date: Thu, 28 May 2026 15:48:54 +0000
-Message-ID: <525245.patch.026e06d881da@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] unbound: 1.25.0 -> 1.25.1
+Date: Thu, 28 May 2026 15:48:55 +0000
+Message-ID: <525245.patch.0c98395be2ba@nixpkgs.nixlore.dev>
 In-Reply-To: <525245@nixpkgs.nixlore.dev>
 References: <525245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525245/commits/026e06d881da97bbe28e6e18d95e5044623591c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525245/commits/0c98395be2ba98874b055e6ed709c385446bfe06
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 026e06d881da97bbe28e6e18d95e5044623591c8 is a merge and has no patch of its own.]
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+---
+ pkgs/by-name/un/unbound/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
+index 45cdc57ff0a8..935818521103 100644
+--- a/pkgs/by-name/un/unbound/package.nix
++++ b/pkgs/by-name/un/unbound/package.nix
+@@ -57,13 +57,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unbound";
+-  version = "1.25.0";
++  version = "1.25.1";
+ 
+   src = fetchFromGitHub {
+     owner = "NLnetLabs";
+     repo = "unbound";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-BAqGNi5lfYYTQd7CPH0lssLc5/AkeuKSVEFcrF/cNyc=";
++    hash = "sha256-1PXnxCPxoB5IrVBQIsrxiWAq+IoH7Ma9T1TTJsoTJc4=";
+   };
+ 
+   outputs = [
