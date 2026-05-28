@@ -1,27 +1,15 @@
-From: "coolGi69" <coolGi69@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rmfakecloud: 0.0.29 -> 0.0.31
-Date: Thu, 28 May 2026 04:48:14 +0000
-Message-ID: <524309.rc3315396110@nixpkgs.nixlore.dev>
-In-Reply-To: <524309.rc3301351098@nixpkgs.nixlore.dev>
-References: <524309@nixpkgs.nixlore.dev> <524309.rc3301351098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] double-conversion: 3.3.1 -> 3.4.0
+Date: Thu, 28 May 2026 05:45:15 +0000
+Message-ID: <524231.merged.1779947115@nixpkgs.nixlore.dev>
+In-Reply-To: <524231@nixpkgs.nixlore.dev>
+References: <524231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524309#discussion_r3315396110
-X-GitHub-Login: coolGi69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524231
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rm/rmfakecloud/package.nix b/pkgs/by-name/rm/rmfakecloud/package.nix
-> @@ -11,21 +11,21 @@
-> [...]
-> +    hash = "sha256-0eESaBe9FGqDrAumS8ANEEaB4FgbZsgWX1487J3Li4I=";
->    };
->  
-> -  vendorHash = "sha256-XksCJ9b5NDIutwqnWP63R2udp/Y5qkkgo2a4TPUi0Z4=";
-> +  vendorHash = "sha256-A+y63w+sEleXFh4ZHgFo1IhsQ2KhqqKW4vRPi393atI=";
->  
->    # if using webUI build it
->    # use env because of https://github.com/NixOS/nixpkgs/issues/358844
-
-Thanks for looking into this and making the `nix-update` PR!
+Merged into staging as 3596c328a973cf8f624c344170c2404e21abe8c8.
