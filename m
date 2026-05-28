@@ -1,15 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "mhutter" <mhutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypi-eeprom: 2026.05.11-2712 -> 2026.05.17-2711-0138c0
-Date: Thu, 28 May 2026 08:38:52 +0000
-Message-ID: <525034.c4562212272@nixpkgs.nixlore.dev>
-In-Reply-To: <525034@nixpkgs.nixlore.dev>
-References: <525034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnissa-horizon-client: 2512->2605
+Date: Thu, 28 May 2026 08:47:11 +0000
+Message-ID: <524662.r4379360006@nixpkgs.nixlore.dev>
+In-Reply-To: <524662@nixpkgs.nixlore.dev>
+References: <524662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525034#issuecomment-4562212272
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524662#pullrequestreview-4379360006
+X-GitHub-Login: mhutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: mhutter <mhutter@users.noreply.github.com>
