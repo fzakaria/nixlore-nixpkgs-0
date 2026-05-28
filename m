@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NULL Pointer Dereference in Wireshark
-Date: Thu, 28 May 2026 22:14:24 +0000
-Message-ID: <525293.closed.1780006464@nixpkgs.nixlore.dev>
-In-Reply-To: <525293@nixpkgs.nixlore.dev>
-References: <525293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] wireshark{,-cli}: 4.6.5 -> 4.6.6
+Date: Thu, 28 May 2026 22:15:11 +0000
+Message-ID: <525372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525293
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525372
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-25.11`, triggered by a label in #525326.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525372
+base-commit: 31e9aeaf5da169f4f7fc04a0f6706f397f137c62
