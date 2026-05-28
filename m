@@ -1,8 +1,8 @@
 From: "zinzilulo" <zinzilulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport staging-26.05] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
-Date: Thu, 28 May 2026 15:30:03 +0000
-Message-ID: <525192.closed.1779982203@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2026 15:30:11 +0000
+Message-ID: <525192.reopened.1779982211@nixpkgs.nixlore.dev>
 In-Reply-To: <525192@nixpkgs.nixlore.dev>
 References: <525192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
