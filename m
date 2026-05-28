@@ -1,80 +1,53 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gnat-bootstrap15: init at 15.2.0-1
-Date: Thu, 28 May 2026 10:11:02 +0000
-Message-ID: <525156.patch.ff8210b83c84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gnat-bootstrap16: init at 16.1.0-1
+Date: Thu, 28 May 2026 10:11:03 +0000
+Message-ID: <525156.patch.57b3c44a08d5@nixpkgs.nixlore.dev>
 In-Reply-To: <525156@nixpkgs.nixlore.dev>
 References: <525156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525156/commits/ff8210b83c8431dcc7a774a62155e516327d324c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525156/commits/57b3c44a08d5b7b10bef7dd97a586eade0faa399
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/gnat-bootstrap/default.nix      | 53 ++++++++++++-------
- pkgs/top-level/all-packages.nix               | 13 +++--
- 2 files changed, 42 insertions(+), 24 deletions(-)
+ .../compilers/gnat-bootstrap/default.nix      | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  9 +++++--
+ 2 files changed, 34 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/gnat-bootstrap/default.nix b/pkgs/development/compilers/gnat-bootstrap/default.nix
-index fad7f427fbe6..3a3cecb77620 100644
+index 3a3cecb77620..9a6e728c9fcc 100644
 --- a/pkgs/development/compilers/gnat-bootstrap/default.nix
 +++ b/pkgs/development/compilers/gnat-bootstrap/default.nix
-@@ -33,23 +33,6 @@ stdenv.mkDerivation (
-         url = "https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnat-${finalAttrs.version}/gnat-${stdenv.hostPlatform.system}-${finalAttrs.version}.tar.gz";
-       in
-       {
--        "12" = {
--          gccVersion = "12.1.0";
--          alireRevision = "2";
--        }
--        // {
--          x86_64-darwin = {
--            inherit url;
--            hash = "sha256-zrcVFvFZMlGUtkG0p1wST6kGInRI64Icdsvkcf25yVs=";
--            upstreamTriplet = "x86_64-apple-darwin19.6.0";
--          };
--          x86_64-linux = {
--            inherit url;
--            hash = "sha256-EPDPOOjWJnJsUM7GGxj20/PXumjfLoMIEFX1EDtvWVY=";
--            upstreamTriplet = "x86_64-pc-linux-gnu";
--          };
--        }
--        .${stdenv.hostPlatform.system} or throwUnsupportedSystem;
-         "13" = {
-           gccVersion = "13.2.0";
-           alireRevision = "2";
-@@ -99,6 +82,36 @@ stdenv.mkDerivation (
+@@ -112,6 +112,33 @@ stdenv.mkDerivation (
            };
          }
          .${stdenv.hostPlatform.system} or throwUnsupportedSystem;
-+        "15" = {
-+          gccVersion = "15.2.0";
++        "16" = {
++          gccVersion = "16.1.0";
++          alireRevision = "1";
 +        }
 +        // {
 +          x86_64-darwin = {
-+            alireRevision = "1";
 +            inherit url;
-+            hash = "sha256-1YTqWsLBwNH/GBAtF5CL/YZHQvfE/3PE0LlLJ9HmjAg=";
-+            upstreamTriplet = "x86_64-apple-darwin22.6.0";
++            hash = "sha256-u/cYFKqWLTaFADTscDxnrkYSoemKrfKpNIZ8XPlTbLI=";
++            upstreamTriplet = "x86_64-apple-darwin24.6.0";
 +          };
 +          x86_64-linux = {
-+            alireRevision = "1";
 +            inherit url;
-+            hash = "sha256-b4hAg3ifoBRqgPxpfMYuOdunw7wzRTL/G5YGBO+im24=";
++            hash = "sha256-5bKYPJnXDGa80BtAogLE82X0zTuYKdN2cKh503oMeic=";
 +            upstreamTriplet = "x86_64-pc-linux-gnu";
 +          };
 +          aarch64-linux = {
-+            alireRevision = "1";
 +            inherit url;
-+            hash = "sha256-0V/VHqOSYQI6LmvpUIHy3zB6hI3dG0njOcDsrg8oZq8=";
++            hash = "sha256-jJnqDJGBOjqbT4hDW0nRpV0oA3RXxJhvI7BuvQkPDQI=";
 +            upstreamTriplet = "aarch64-linux-gnu";
 +          };
 +          aarch64-darwin = {
-+            alireRevision = "2-pre0";
-+            url = "https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnat-15.2.0-2-macos-pre0/gnat-${stdenv.hostPlatform.system}-${finalAttrs.version}.tar.gz";
-+            hash = "sha256-4bFtsjixfXYc8wYOc+5iAbp1MmiIS1h1NcdKno2IdJg=";
++            inherit url;
++            hash = "sha256-TJlV/Ngq6SwpIgGkwamTN3aRGP2BnEzJyBGovtWb6Y0=";
 +            upstreamTriplet = "aarch64-apple-darwin24.6.0";
 +          };
 +        }
@@ -82,60 +55,16 @@ index fad7f427fbe6..3a3cecb77620 100644
        };
      inherit (versionMap.${majorVersion}) gccVersion alireRevision upstreamTriplet;
    in
-@@ -146,13 +159,15 @@ stdenv.mkDerivation (
-     ++
-       lib.optionals
-         (
--          lib.versionAtLeast majorVersion "14" && stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux
-+          (majorVersion == "14" && stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux)
-+          || (lib.versionAtLeast majorVersion "15" && stdenv.hostPlatform.isLinux)
-         )
-         [
-           # not sure why the bootstrap binaries link to zstd only on this architecture but they do
-           zstd
-         ];
- 
-+    __structuredAttrs = true;
-     strictDeps = true;
- 
-     # https://github.com/alire-project/GNAT-FSF-builds/issues/51
-@@ -245,8 +260,6 @@ stdenv.mkDerivation (
-       platforms = [
-         "x86_64-linux"
-         "x86_64-darwin"
--      ]
--      ++ lib.optionals (lib.versionAtLeast majorVersion "13") [
-         "aarch64-darwin"
-       ]
-       ++ lib.optionals (lib.versionAtLeast majorVersion "14") [
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a8f8f3e967a2..ac829ad6ab91 100644
+index ac829ad6ab91..2de22e5837ee 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3535,7 +3535,7 @@ with pkgs;
-       # If we are cross-compiling GNAT, we may as well do the same.
-       gnat-bootstrap =
-         if stdenv.hostPlatform == stdenv.targetPlatform && stdenv.buildPlatform == stdenv.hostPlatform then
--          buildPackages.gnat-bootstrap14
-+          buildPackages.gnat-bootstrap15
-         else
-           buildPackages.gnat15;
-       stdenv =
-@@ -3544,7 +3544,7 @@ with pkgs;
-           && stdenv.buildPlatform == stdenv.hostPlatform
-           && stdenv.buildPlatform.isDarwin
-         then
--          overrideCC gccStdenv gnat-bootstrap14
-+          overrideCC gccStdenv gnat-bootstrap15
-         else
-           stdenv;
-     }
 @@ -3562,7 +3562,7 @@ with pkgs;
        # If we are cross-compiling GNAT, we may as well do the same.
        gnat-bootstrap =
          if stdenv.hostPlatform == stdenv.targetPlatform && stdenv.buildPlatform == stdenv.hostPlatform then
--          buildPackages.gnat-bootstrap14
-+          buildPackages.gnat-bootstrap15
+-          buildPackages.gnat-bootstrap15
++          buildPackages.gnat-bootstrap16
          else
            buildPackages.gnat16;
        stdenv =
@@ -143,17 +72,17 @@ index a8f8f3e967a2..ac829ad6ab91 100644
            && stdenv.buildPlatform == stdenv.hostPlatform
            && stdenv.buildPlatform.isDarwin
          then
--          overrideCC gccStdenv gnat-bootstrap14
-+          overrideCC gccStdenv gnat-bootstrap15
+-          overrideCC gccStdenv gnat-bootstrap15
++          overrideCC gccStdenv gnat-bootstrap16
          else
            stdenv;
      }
-@@ -3588,6 +3588,11 @@ with pkgs;
+@@ -3593,6 +3593,11 @@ with pkgs;
      isAlireGNAT = true;
    };
  
-+  gnat-bootstrap15 = wrapCCWith {
-+    cc = callPackage ../development/compilers/gnat-bootstrap { majorVersion = "15"; };
++  gnat-bootstrap16 = wrapCCWith {
++    cc = callPackage ../development/compilers/gnat-bootstrap { majorVersion = "16"; };
 +    isAlireGNAT = true;
 +  };
 +
