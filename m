@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_ocamlPackages.arp:_4.0.0_?= =?utf-8?q?=E2=86=92_4.1.0?=
-Date: Thu, 28 May 2026 14:24:54 +0000
-Message-ID: <525225@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.arp:_4.0.0_=E2=86=92_4.1.0?=
+Date: Thu, 28 May 2026 14:24:55 +0000
+Message-ID: <525225.patch.abb378034d7f@nixpkgs.nixlore.dev>
+In-Reply-To: <525225@nixpkgs.nixlore.dev>
+References: <525225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525225/commits/abb378034d7f910ed3a54763031efd5b66877772
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525111.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 71af050348310ccde5f2641159ce931b1c18feff)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525225
-base-commit: 0a2f69320be9a390580c0e0ecf9eaea9b3f0b46e
+ pkgs/development/ocaml-modules/arp/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/arp/default.nix b/pkgs/development/ocaml-modules/arp/default.nix
+index c6a18ad87d88..72ffe195a89f 100644
+--- a/pkgs/development/ocaml-modules/arp/default.nix
++++ b/pkgs/development/ocaml-modules/arp/default.nix
+@@ -8,6 +8,7 @@
+   ethernet,
+   ipaddr,
+   logs,
++  lru,
+   lwt,
+   macaddr,
+   mirage-sleep,
+@@ -18,21 +19,20 @@
+ 
+ buildDunePackage (finalAttrs: {
+   pname = "arp";
+-  version = "4.0.0";
++  version = "4.1.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirage/arp/releases/download/v${finalAttrs.version}/arp-${finalAttrs.version}.tbz";
+-    hash = "sha256-C2Bh/2NwZqCJEidCnkhwRMoW3AsbQtvwdFh9IiJkDaU=";
++    hash = "sha256-AvjxveUgSRBNhZQvCp1oa+JfEXSIronECk4nNos8hl0=";
+   };
+ 
+-  minimalOCamlVersion = "4.08";
+-
+   propagatedBuildInputs = [
+     cstruct
+     duration
+     ethernet
+     ipaddr
+     logs
++    lru
+     lwt
+     macaddr
+     mirage-sleep
