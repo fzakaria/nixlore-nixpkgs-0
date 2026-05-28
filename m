@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ffmpeg_4: 4.4.6 -> 4.4.7
-Date: Thu, 28 May 2026 05:46:43 +0000
-Message-ID: <525114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg_4: 4.4.6 -> 4.4.7
+Date: Thu, 28 May 2026 05:46:44 +0000
+Message-ID: <525114.patch.40c643651387@nixpkgs.nixlore.dev>
+In-Reply-To: <525114@nixpkgs.nixlore.dev>
+References: <525114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525114/commits/40c64365138761e0b9805e548e6bff6c70e408b5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #524587.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/FFmpeg/FFmpeg/blob/n4.4.7/Changelog
+(cherry picked from commit 2dbc8d9a6615f2851526fc3faec1c9383ef65965)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525114
-base-commit: ea99d29d3400d2c68b4a6520cfbaf104b5c7235e
+ pkgs/development/libraries/ffmpeg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg/default.nix b/pkgs/development/libraries/ffmpeg/default.nix
+index cd003aecd13e..25c2caaa181e 100644
+--- a/pkgs/development/libraries/ffmpeg/default.nix
++++ b/pkgs/development/libraries/ffmpeg/default.nix
+@@ -16,8 +16,8 @@ let
+     );
+ 
+   v4 = {
+-    version = "4.4.6";
+-    hash = "sha256-IM+1+WJWHuUNHZCVs+eKlmaEkfbvay4vQ2I/GbV1fqk=";
++    version = "4.4.7";
++    hash = "sha256-A/75BOHNhoal0VLJPOoQmyBHF4BIVk8iZOdM3RBU6iE=";
+   };
+ 
+   v6 = {
