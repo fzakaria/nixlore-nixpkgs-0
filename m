@@ -1,27 +1,26 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "Denperidge" <Denperidge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] withlang: init at 0.14.4
-Date: Thu, 28 May 2026 11:56:03 +0000
-Message-ID: <525186.c4563741983@nixpkgs.nixlore.dev>
-In-Reply-To: <525186@nixpkgs.nixlore.dev>
-References: <525186@nixpkgs.nixlore.dev>
+Subject: Re: steam: crash on startup, missing 32-bit libraries & steam now requires user namespaces
+Date: Thu, 28 May 2026 11:57:10 +0000
+Message-ID: <525154.c4563749303@nixpkgs.nixlore.dev>
+In-Reply-To: <525154@nixpkgs.nixlore.dev>
+References: <525154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525186#issuecomment-4563741983
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525154#issuecomment-4563749303
+X-GitHub-Login: Denperidge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Are you using some sort of hardened profile?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 525186`
-Commit: `a53bf5a0836ccdfd793824d570c3a574d7a95e1c`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- withlang
+Nope! Closest relevant-ish things I've got are
+```nixos
+ security.pam.loginLimits = [{
+    domain = "cat";
+    type = "hard";
+    item = "nofile";
+    value = "524288";
+  }];
+  security.polkit.enable = true;
+```
