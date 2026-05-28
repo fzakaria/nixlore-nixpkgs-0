@@ -1,131 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "iniw" <iniw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] folly: fix ASAN detection (unbreaks aarch64-darwin)
-Date: Thu, 28 May 2026 00:08:36 +0000
-Message-ID: <523139.c4559710506@nixpkgs.nixlore.dev>
-In-Reply-To: <523139@nixpkgs.nixlore.dev>
-References: <523139@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2026 00:28:07 +0000
+Message-ID: <523139.rc3314635618@nixpkgs.nixlore.dev>
+In-Reply-To: <523139.rc3313868510@nixpkgs.nixlore.dev>
+References: <523139@nixpkgs.nixlore.dev> <523139.rc3313868510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523139#issuecomment-4559710506
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523139#discussion_r3314635618
+X-GitHub-Login: iniw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Progress!
+> diff --git a/pkgs/by-name/mv/mvfst/package.nix b/pkgs/by-name/mv/mvfst/package.nix
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 523139 --additional-package folly.passthru.tests`
-Commit: `aff52bc12bfddf033d05f62f2c93b582df8b5954`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- wdt
-
-  :white_check_mark: 12 packages built:
-
-- edencommon
-- fb303
-- fbthrift
-- fizz
-- folly
-- folly.passthru.tests.django
-- python313Packages.pywatchman (folly.passthru.tests.pywatchman)
-- watchman (folly.passthru.tests.watchman)
-- mvfst
-- python314Packages.pywatchman
-- rs-git-fsmonitor
-- wangle
-
----
-### `aarch64-linux`
-
-  :x: 11 packages failed to build:
-
-- edencommon
-- fb303
-- fbthrift
-- fizz
-- folly
-- python313Packages.pywatchman (folly.passthru.tests.pywatchman)
-- watchman (folly.passthru.tests.watchman)
-- mvfst
-- python314Packages.pywatchman
-- rs-git-fsmonitor
-- wangle
-
-  :white_check_mark: 1 package built:
-
-- folly.passthru.tests.django
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- edencommon
-- fb303
-- fbthrift
-- fizz
-- folly
-- folly.passthru.tests.django
-- python313Packages.pywatchman (folly.passthru.tests.pywatchman)
-- watchman (folly.passthru.tests.watchman)
-- mvfst
-- python314Packages.pywatchman
-- rs-git-fsmonitor
-- wangle
-
----
-
-wdt
-<pre>      |                                                ~~~~~~~~~~~~~^~~~~~~~~
-      |                                                constexpr
-/nix/store/2w1wq0hlb7v4a3ax1fvh6izdwkrf2jxy-folly-2026.05.18.00-dev/include/folly/lang/ToAscii.h: In instantiation of &#x27;size_t folly::detail::to_ascii_size_clzll(uint64_t) [with long unsigned int Base = 10; size_t = long unsigned int; uint64_t = long unsigned int]&#x27;:
-/nix/store/2w1wq0hlb7v4a3ax1fvh6izdwkrf2jxy-folly-2026.05.18.00-dev/include/folly/lang/ToAscii.h:232:34:   required from &#x27;size_t folly::detail::to_ascii_size_route(uint64_t) [with long unsigned int Base = 10; size_t = long unsigned int; uint64_t = long unsigned int]&#x27;
-  232 |       ? to_ascii_size_clzll&lt;Base&gt;(v)
-      |         ~~~~~~~~~~~~~~~~~~~~~~~~~^~~
-/nix/store/2w1wq0hlb7v4a3ax1fvh6izdwkrf2jxy-folly-2026.05.18.00-dev/include/folly/lang/ToAscii.h:352:43:   required from &#x27;size_t folly::to_ascii_size(uint64_t) [with long unsigned int Base = 10; size_t = long unsigned int; uint64_t = long unsigned int]&#x27;
-  352 |   return detail::to_ascii_size_route&lt;Base&gt;(v);
-      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
-/nix/store/2w1wq0hlb7v4a3ax1fvh6izdwkrf2jxy-folly-2026.05.18.00-dev/include/folly/lang/ToAscii.h:361:27:   required from here
-  361 |   return to_ascii_size&lt;10&gt;(v);
-      |          ~~~~~~~~~~~~~~~~~^~~
-/nix/store/2w1wq0hlb7v4a3ax1fvh6izdwkrf2jxy-folly-2026.05.18.00-dev/include/folly/lang/ToAscii.h:219:61: error: &#x27;constexpr_pow&#x27; was not declared in this scope; did you mean &#x27;constexpr&#x27;?
-  219 |   constexpr auto const blog2m = constexpr_log2(constexpr_pow(Base, 8));
-      |                                                ~~~~~~~~~~~~~^~~~~~~~~
-      |                                                constexpr
-make[2]: *** [CMakeFiles/wdt_min.dir/build.make:107: CMakeFiles/wdt_min.dir/util/EncryptionUtils.cpp.o] Error 1
-make[2]: *** [CMakeFiles/wdt_min.dir/build.make:79: CMakeFiles/wdt_min.dir/util/WdtSocket.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:93: CMakeFiles/wdt_min.dir/all] Error 2
-make: *** [Makefile:136: all] Error 2</pre>
-
----
-
-folly
-<pre>[1012/1067] Linking CXX executable portability_test
-[1013/1067] Building CXX object CMakeFiles/replaceable_test.dir/folly/test/ReplaceableTest.cpp.o
-[1014/1067] Building CXX object CMakeFiles/json_dynamic_converter_test.dir/folly/json/test/DynamicConverterTest.cpp.o
-[1015/1067] Building CXX object CMakeFiles/range_test.dir/folly/test/RangeTest.cpp.o
-In file included from /build/source/folly/test/RangeTest.cpp:17:
-In member function &#x27;bool folly::Range&lt;Iter&gt;::replaceAt(size_t, const_range_type) [with Iter = char*]&#x27;,
-    inlined from &#x27;virtual void ReplaceAt_exhaustiveTest_Test::TestBody()&#x27; at /build/source/folly/test/RangeTest.cpp:1385:3:
-/build/source/folly/Range.h:1103:14: warning: array subscript -3 is outside array bounds of &#x27;char [28]&#x27; [-Warray-bounds=]
- 1103 |     std::copy(replacement.begin(), replacement.end(), begin() + pos);
-      |     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/build/source/folly/test/RangeTest.cpp: In member function &#x27;virtual void ReplaceAt_exhaustiveTest_Test::TestBody()&#x27;:
-/build/source/folly/test/RangeTest.cpp:1366:8: note: at offset -3 into object &#x27;input&#x27; of size 28
- 1366 |   char input[] = &quot;this is nice and long input&quot;;
-      |        ^~~~~
-[1016/1067] Building CXX object CMakeFiles/json_json_test.dir/folly/json/test/JsonTest.cpp.o
-[1017/1067] Building CXX object CMakeFiles/synchronized_test.dir/folly/test/SynchronizedTest.cpp.o
-[1018/1067] Building CXX object CMakeFiles/json_dynamic_test.dir/folly/json/test/DynamicTest.cpp.o
-[1019/1067] Building CXX object CMakeFiles/string_test.dir/folly/test/StringTest.cpp.o
-[1020/1067] Building CXX object CMakeFiles/container_f14_map_test.dir/folly/container/test/F14MapTest.cpp.o
-ninja: build stopped: subcommand failed.</pre>
+The one in `nixos-unstable`, 3.8.0. I ran `sudo nix-collect-garbage -d` and ran nixpkgs-review again and this time `folly.passthru.tests.django` failed without even producing a log? But then I built it manually with `nix build .#folly.passthru.tests.django` and then it worked? 🤔
