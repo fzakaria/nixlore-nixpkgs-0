@@ -1,50 +1,97 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] digibyte: drop unused expression
-Date: Thu, 28 May 2026 20:51:28 +0000
-Message-ID: <525350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] digibyte: drop unused expression
+Date: Thu, 28 May 2026 20:51:29 +0000
+Message-ID: <525350.patch.4815b9ace7cf@nixpkgs.nixlore.dev>
+In-Reply-To: <525350@nixpkgs.nixlore.dev>
+References: <525350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525350/commits/4815b9ace7cfba10ace2a3ae2110a1fb6f610450
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clean up after #202664
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525350
-base-commit: efaabca36aea6b88d596498e63de82fd20e937d2
+ .../blockchains/digibyte/default.nix          | 72 -------------------
+ 1 file changed, 72 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/digibyte/default.nix
+
+diff --git a/pkgs/applications/blockchains/digibyte/default.nix b/pkgs/applications/blockchains/digibyte/default.nix
+deleted file mode 100644
+index 3ea3e96181e2..000000000000
+--- a/pkgs/applications/blockchains/digibyte/default.nix
++++ /dev/null
+@@ -1,72 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  openssl,
+-  boost,
+-  libevent,
+-  autoreconfHook,
+-  db4,
+-  pkg-config,
+-  protobuf,
+-  hexdump,
+-  zeromq,
+-  withGui,
+-  qtbase ? null,
+-  qttools ? null,
+-  wrapQtAppsHook ? null,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "digibyte";
+-  version = "7.17.3";
+-
+-  name = finalAttrs.pname + toString (lib.optional (!withGui) "d") + "-" + finalAttrs.version;
+-
+-  src = fetchFromGitHub {
+-    owner = "digibyte-core";
+-    repo = "digibyte";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "zPwnC2qd28fA1saG4nysPlKU1nnXhfuSG3DpCY6T+kM=";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-    hexdump
+-  ]
+-  ++ lib.optionals withGui [
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    openssl
+-    boost
+-    libevent
+-    db4
+-    zeromq
+-  ]
+-  ++ lib.optionals withGui [
+-    qtbase
+-    qttools
+-    protobuf
+-  ];
+-
+-  enableParallelBuilding = true;
+-
+-  configureFlags = [
+-    "--with-boost-libdir=${boost.out}/lib"
+-  ]
+-  ++ lib.optionals withGui [
+-    "--with-gui=qt5"
+-    "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
+-  ];
+-
+-  meta = {
+-    description = "DigiByte (DGB) is a rapidly growing decentralized, global blockchain";
+-    homepage = "https://digibyte.io/";
+-    license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.mmahut ];
+-    platforms = lib.platforms.linux;
+-  };
+-})
