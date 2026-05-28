@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oslo-config: 10.3.0 -> 10.4.0
-Date: Wed, 27 May 2026 22:47:35 +0000
-Message-ID: <524285.c4559275021@nixpkgs.nixlore.dev>
-In-Reply-To: <524285@nixpkgs.nixlore.dev>
-References: <524285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: disable git maintenance
+Date: Thu, 28 May 2026 00:07:23 +0000
+Message-ID: <524430.r4376954783@nixpkgs.nixlore.dev>
+In-Reply-To: <524430@nixpkgs.nixlore.dev>
+References: <524430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524285#issuecomment-4559275021
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524430#pullrequestreview-4376954783
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #525055
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
