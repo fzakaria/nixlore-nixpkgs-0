@@ -1,17 +1,30 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune_3: 3.21.1 -> 3.24.0
-Date: Thu, 28 May 2026 19:25:55 +0000
-Message-ID: <525323.r4384072767@nixpkgs.nixlore.dev>
-In-Reply-To: <525323@nixpkgs.nixlore.dev>
-References: <525323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-lovelace-modules.trash-card: init at 2.4.7
+Date: Thu, 28 May 2026 19:26:48 +0000
+Message-ID: <525127.rc3320178831@nixpkgs.nixlore.dev>
+In-Reply-To: <525127.patch.3f1fb205c274@nixpkgs.nixlore.dev>
+References: <525127@nixpkgs.nixlore.dev> <525127.patch.3f1fb205c274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525323#pullrequestreview-4384072767
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525127#discussion_r3320178831
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 2824 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/trash-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/trash-card/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.entrypoint = "trashcard.js";
+> +
+> +  meta = {
+> +    description = "TrashCard is a custom Home Assistant card that displays the your current and upcoming trash collection schedule. It uses events contained within the local calendar integration to display the information.";
+
+```suggestion
+    description = "Custom Home Assistant card that displays your current and upcoming trash collection schedule";
+```
+that's a bit long
