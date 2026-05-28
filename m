@@ -1,31 +1,51 @@
-From: "angelodlfrtr" <angelodlfrtr@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mustang-cli: init at 2.23.1
-Date: Thu, 28 May 2026 21:27:47 +0000
-Message-ID: <518374.rc3320774536@nixpkgs.nixlore.dev>
-In-Reply-To: <518374.rc3316337139@nixpkgs.nixlore.dev>
-References: <518374@nixpkgs.nixlore.dev> <518374.rc3316337139@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2026 21:49:20 +0000
+Message-ID: <518374.c4568626901@nixpkgs.nixlore.dev>
+In-Reply-To: <518374@nixpkgs.nixlore.dev>
+References: <518374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518374#discussion_r3320774536
-X-GitHub-Login: angelodlfrtr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518374#issuecomment-4568626901
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mustang-cli/package.nix b/pkgs/by-name/mu/mustang-cli/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  jre_minimal,
-> +  jdk_headless,
-> +  makeWrapper,
-> +  stripJavaArchivesHook,
-> +}:
-> +let
-> +  # Upstream hardcodes an incorrect version string in the generated JAR filename.
-> +  # Remove mismatchedVersion once fixed.
+## `nixpkgs-review` result
 
-Ok, updated to latest version and now use a glob to match the jar filename since the new release has the same issue.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Also opened an issue about that (https://github.com/ZUGFeRD/mustangproject/issues/1131).
+Command: `nixpkgs-review pr 518374`
+Commit: [`ec29e2cd792f7302d91916221255d5393697eb33`](https://github.com/NixOS/nixpkgs/commit/ec29e2cd792f7302d91916221255d5393697eb33) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec29e2cd792f7302d91916221255d5393697eb33..pull/518374/head))
+Merge: [`6e8ab2ce120d2a9eb8989d78f7903a314a29f556`](https://github.com/NixOS/nixpkgs/commit/6e8ab2ce120d2a9eb8989d78f7903a314a29f556)
 
-Since we match the generated jar with the glob, I also added automated update with nix-update-script.
+Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/26603411609
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mustang-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mustang-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mustang-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mustang-cli
