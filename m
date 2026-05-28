@@ -1,50 +1,31 @@
-From: "wariuccio" <wariuccio@users.noreply.github.com>
+From: "Mario" <191101255+wariuccio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/boinc: update documentation link
-Date: Thu, 28 May 2026 18:11:16 +0000
-Message-ID: <525305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/boinc: update documentation link
+Date: Thu, 28 May 2026 18:11:17 +0000
+Message-ID: <525305.patch.e1a6d8580241@nixpkgs.nixlore.dev>
+In-Reply-To: <525305@nixpkgs.nixlore.dev>
+References: <525305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525305/commits/e1a6d85802413bc6991b0699f892b0c76fed2e47
 X-GitHub-Login: wariuccio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Boinc wiki moved. This PR updates the link in the docs to the correct one.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525305
-base-commit: 9fd640414954a62330e7612d5c25a1d731c62038
+ nixos/modules/services/computing/boinc/client.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
+index a0d244337be8..a91beca21ec5 100644
+--- a/nixos/modules/services/computing/boinc/client.nix
++++ b/nixos/modules/services/computing/boinc/client.nix
+@@ -50,7 +50,7 @@ in
+         only the hosts listed in {var}`dataDir`/remote_hosts.cfg will be allowed to
+         connect.
+ 
+-        See also: <https://boinc.berkeley.edu/wiki/Controlling_BOINC_remotely#Remote_access>
++        See also: <https://github.com/BOINC/boinc/wiki/Controlling_BOINC_remotely#remote-access>
+       '';
+     };
+ 
