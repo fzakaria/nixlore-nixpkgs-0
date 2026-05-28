@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.vllm: mark insecure
-Date: Thu, 28 May 2026 09:14:09 +0000
-Message-ID: <525146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.vllm: mark insecure
+Date: Thu, 28 May 2026 09:14:10 +0000
+Message-ID: <525146.patch.d44f5aa98d61@nixpkgs.nixlore.dev>
+In-Reply-To: <525146@nixpkgs.nixlore.dev>
+References: <525146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525146/commits/d44f5aa98d6195fc27a484f0c530bd4e7727638d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523800.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1d8573f85ce60fcbd715f66d63b8f1a95ca8ebd2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525146
-base-commit: 84e58587289ef29644f51f74d99f03e990e9b8fd
+ pkgs/development/python-modules/vllm/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+index 4db1e66064ce..06946cc2ef2a 100644
+--- a/pkgs/development/python-modules/vllm/default.nix
++++ b/pkgs/development/python-modules/vllm/default.nix
+@@ -604,5 +604,10 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
+       # find_isa
+       "x86_64-darwin"
+     ];
++    knownVulnerabilities = [
++      "CVE-2026-27893"
++      "CVE-2026-44222"
++      "CVE-2026-44223"
++    ];
+   };
+ })
