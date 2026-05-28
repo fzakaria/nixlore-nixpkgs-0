@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] samba: 4.23.5 -> 4.23.8
-Date: Wed, 27 May 2026 23:35:14 +0000
-Message-ID: <524924.merged.1779924914@nixpkgs.nixlore.dev>
-In-Reply-To: <524924@nixpkgs.nixlore.dev>
-References: <524924@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: SSO hangs
+Date: Thu, 28 May 2026 00:28:17 +0000
+Message-ID: <524832.closed.1779928097@nixpkgs.nixlore.dev>
+In-Reply-To: <524832@nixpkgs.nixlore.dev>
+References: <524832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524924
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524832
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 68bfb205666f671ee0c6df75e9d2112453f13aa9.
+Closed.
