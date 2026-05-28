@@ -1,42 +1,29 @@
-From: "Soupstraw" <Soupstraw@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-x11: missing egl_external_platform.d JSON files
-Date: Thu, 28 May 2026 10:25:19 +0000
-Message-ID: <525152.c4563094407@nixpkgs.nixlore.dev>
-In-Reply-To: <525152@nixpkgs.nixlore.dev>
-References: <525152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_13_2: 13.2.0 -> 13.2.1
+Date: Thu, 28 May 2026 10:26:52 +0000
+Message-ID: <525132.c4563108268@nixpkgs.nixlore.dev>
+In-Reply-To: <525132@nixpkgs.nixlore.dev>
+References: <525132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525152#issuecomment-4563094407
-X-GitHub-Login: Soupstraw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525132#issuecomment-4563108268
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kiskae Here's what my `nvidia.nix` module looks like right now
-```nix
-{ config, lib, ... }:
-{
-  hardware.nvidia = {
-    modesetting.enable = true;
-    powerManagement = {
-      enable = false;
-      finegrained = false;
-    };
-    nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
-    forceFullCompositionPipeline = true;
-  };
-  boot.kernelParams = [
-    "nvidia-drm.modeset=1"
-    "nvidia-drm.fbdev=1"
-  ];
-  services.xserver.videoDrivers = [ "nvidia" ];
-  environment.sessionVariables = {
-    WLR_NO_HARDWARE_CURSORS = 1;
-    # TODO remove once nvidia drivers install egl_external_platform.d automatically
-    "__EGL_EXTERNAL_PLATFORM_CONFIG_DIRS" = "$HOME/.config/egl/egl_external_platform.d";
-  };
-}
-```
+## `nixpkgs-review` result
 
-I also set `hardware.nvidia.open = true` in another module and then I also use the `common-gpu-nvidia-nonprime` module from `nixos-hardware`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525132 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package cudaPackages_13_2.tests.redists-installed --package cudaPackages_13_2.tests.redists-unpacked --package cudaPackages_13_2.cudatoolkit`
+Commit: `d5bbc589f27e05d65e443bf1ff22f80777dd81e1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cudaPackages_13_2.cudatoolkit
+- cudaPackages_13_2.tests.redists-installed
+- cudaPackages_13_2.tests.redists-unpacked
