@@ -1,71 +1,37 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gradio < 6.15.0 Cookie Injection via Shared Proxy Client
-Date: Thu, 28 May 2026 18:10:40 +0000
-Message-ID: <525301@nixpkgs.nixlore.dev>
+Subject: IO::Uncompress::Unzip versions before 2.220 for Perl allow CPU exhaustion via per-byte read loop in fastForward
+Date: Thu, 28 May 2026 18:10:42 +0000
+Message-ID: <525302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525302
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-48545](https://nvd.nist.gov/vuln/detail/CVE-2026-48545)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1765)
-- affected package maintainers: cc @pbsds
+- [CVE-2026-48959](https://nvd.nist.gov/vuln/detail/CVE-2026-48959)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1766)
 
 ## Description
 
-Gradio before version 6.15.0 contains a cookie injection vulnerability that allows remote attackers to perform cross-Space session fixation by exploiting a shared module-level HTTP client used across all users in the reverse proxy endpoint. Attackers controlling any HF Space can return a parent-domain cookie that the shared client stores and automatically replays into all subsequent proxy requests to other legitimate Spaces, affecting all users of the same Gradio deployment.
+IO::Uncompress::Unzip versions before 2.220 for Perl allow CPU exhaustion via per-byte read loop in fastForward.
+
+fastForward() compares length $offset (the digit count of the offset, 1 to 19) against the chunk size $c instead of $offset itself, so $c shrinks from 16 KiB to 1-19 bytes per iteration.
+
+Extracting a named entry from an attacker supplied zip via IO::Uncompress::Unzip->new($zip, Name => $target) drives a per-byte read loop scaling with the entry's compressed size, up to the non-Zip64 4 GiB cap.
 
 ## References
 
-- https://github.com/gradio-app/gradio/releases/tag/gradio%406.15.0 (`release-notes`)
-- https://github.com/gradio-app/gradio/issues/13369 (`technical-description`, `exploit`)
-- https://github.com/gradio-app/gradio/pull/13384 (`issue-tracking`)
-- https://github.com/gradio-app/gradio/commit/feb7237d01f359d2ad4ee42d00344e61692b3b39 (`patch`)
-- https://www.vulncheck.com/advisories/gradio-cookie-injection-via-shared-pro (`third-party-advisory`)
-
-**7.6 HIGH** | CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- https://github.com/pmqs/IO-Compress/commit/68db44076f4c1a86a2ffe53a958eac6cabaf72e2.patch (`patch`)
+- https://metacpan.org/release/PMQS/IO-Compress-2.220/changes (`release-notes`)
+- http://www.openwall.com/lists/oss-security/2026/05/27/2
 
 Affected packages
-- `python312Packages.gradio` (5.49.1@nixos-25.11)
-- `python313Packages.gradio` (5.49.1@nixos-25.11, 6.9.0@nixos-unstable)
-- `python314Packages.gradio` (6.9.0@nixos-unstable)
-- `pkgsRocm.python3Packages.gradio` (5.49.1@nixos-25.11, 6.9.0@nixos-unstable)
+- `perlPackages.IOCompress` (2.206@nixos-25.11, 2.206@nixos-unstable)
+- `perl5Packages.IOCompress` (2.206@nixos-unstable)
+- `perl538Packages.IOCompress` (2.206@nixos-25.11)
+- `perl540Packages.IOCompress` (2.206@nixos-25.11)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/525301
+GitHub: https://github.com/NixOS/nixpkgs/issues/525302
