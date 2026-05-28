@@ -1,37 +1,50 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: IO::Compress versions from 2.207 before 2.220 for Perl ship a zipdetails CLI tool that crashes with undefined subroutine on Info-ZIP Unix Extra Field with 8-byte UID or GID
-Date: Thu, 28 May 2026 18:10:34 +0000
-Message-ID: <525298@nixpkgs.nixlore.dev>
+Subject: Authlib: Open Redirect in Authlib OIDC Implicit/Hybrid Authorization
+Date: Thu, 28 May 2026 18:10:37 +0000
+Message-ID: <525299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525299
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-48961](https://nvd.nist.gov/vuln/detail/CVE-2026-48961)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1762)
+- [CVE-2026-44681](https://nvd.nist.gov/vuln/detail/CVE-2026-44681)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1763)
+- affected package maintainers: cc @flokli
 
 ## Description
 
-IO::Compress versions from 2.207 before 2.220 for Perl ship a zipdetails CLI tool that crashes with undefined subroutine on Info-ZIP Unix Extra Field with 8-byte UID or GID.
-
-When decode_ux() in bin/zipdetails handles an Info-ZIP Unix Extra Field (tag 0x7875) with UID Size or GID Size set to 8, causing zipdetails to decode an 8-byte UID or GID value, it dispatches through decodeLitteEndian(), which calls a misnamed helper unpackValueQ. The actual function defined in the same file is unpackValue_Q (with underscore); the call raises 'Undefined subroutine &main::unpackValueQ' and the script exits with status 255.
-
-Library callers of IO::Compress and IO::Uncompress are not affected; the defect is in the bundled CLI tool.
+Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.6.12 and 1.7.1, an unauthenticated open redirect in Authlib's OpenIDImplicitGrant and OpenIDHybridGrant authorization endpoint lets a remote attacker cause the authorization server to issue an HTTP 302 to an attacker-chosen URL by submitting an authorization request that omits the openid scope. This vulnerability is fixed in 1.6.12 and 1.7.1.
 
 ## References
 
-- https://github.com/pmqs/IO-Compress/commit/33c89d03d6e746ed2ead4f2f6570d47864c61bc7.patch (`patch`)
-- https://metacpan.org/release/PMQS/IO-Compress-2.220/changes (`release-notes`)
-- http://www.openwall.com/lists/oss-security/2026/05/27/3
+- [https://github.com/authlib/authlib/security/advisories/GHSA-r95x-qfjj-fjj2](https://github.com/authlib/authlib/security/advisories/GHSA-r95x-qfjj-fjj2) (`x_refsource_CONFIRM`)
+
+**6.1 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): None (N)
 
 Affected packages
-- `perlPackages.IOCompress` (2.206@nixos-25.11, 2.206@nixos-unstable)
-- `perl5Packages.IOCompress` (2.206@nixos-unstable)
-- `perl538Packages.IOCompress` (2.206@nixos-25.11)
-- `perl540Packages.IOCompress` (2.206@nixos-25.11)
+- `python312Packages.authlib` (1.6.11@nixos-25.11)
+- `python313Packages.authlib` (1.6.11@nixos-25.11, 1.7.0@nixos-unstable)
+- `python314Packages.authlib` (1.7.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/525298
+GitHub: https://github.com/NixOS/nixpkgs/issues/525299
