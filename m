@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_13_2: 13.2.0 -> 13.2.1
+Subject: [PATCH 007/100] Merge staging-next into staging
 Date: Thu, 28 May 2026 15:47:46 +0000
-Message-ID: <525132.merged.1779983266@nixpkgs.nixlore.dev>
-In-Reply-To: <525132@nixpkgs.nixlore.dev>
-References: <525132@nixpkgs.nixlore.dev>
+Message-ID: <525245.patch.85c7278348f2@nixpkgs.nixlore.dev>
+In-Reply-To: <525245@nixpkgs.nixlore.dev>
+References: <525245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525132
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525245/commits/85c7278348f285566e398269e094e431e8a079ab
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f58cd5823864940ae9fe272b1f55bfb10c966ee4.
+[nixlore: commit 85c7278348f285566e398269e094e431e8a079ab is a merge and has no patch of its own.]
