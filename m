@@ -1,17 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: fix tmpfiles errors when mount is noatime
-Date: Thu, 28 May 2026 11:50:12 +0000
-Message-ID: <523026.c4563703515@nixpkgs.nixlore.dev>
-In-Reply-To: <523026@nixpkgs.nixlore.dev>
-References: <523026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix reproducibility of pnpm v11 store index
+Date: Thu, 28 May 2026 11:54:41 +0000
+Message-ID: <522703.c4563733545@nixpkgs.nixlore.dev>
+In-Reply-To: <522703@nixpkgs.nixlore.dev>
+References: <522703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523026#issuecomment-4563703515
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522703#issuecomment-4563733545
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry I didn't catch that but since I didn't get any answers from the systemd devs I didn't look too hard.
+@hsjobeki Have you bisected? I don't think this PR is the reason for stale hashes, as the changes are gated behind a new fetcherVersion. I had the same thing happen on projects I packaged out-of-tree and the culprit is the upgrade from pnpm 10 to pnpm 11.
 
-You couldn't have, 260.2 released just a few hours *after* this was merged.
+You can pass `pnpm = pnpm_10` to `fetchPnpmDeps` to fix this.
