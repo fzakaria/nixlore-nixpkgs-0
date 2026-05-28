@@ -1,40 +1,54 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pnpmConfigHook: disable lockfile verification against supply-chain policies
-Date: Thu, 28 May 2026 16:26:16 +0000
-Message-ID: <525251.patch.ea262e4380d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] fetchPnpmDeps,pnpmConfigHook: print final config before install
+Date: Thu, 28 May 2026 16:26:17 +0000
+Message-ID: <525251.patch.174f12335a00@nixpkgs.nixlore.dev>
 In-Reply-To: <525251@nixpkgs.nixlore.dev>
 References: <525251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525251/commits/ea262e4380d879ce8869c8cc9a8602ab5c250ffd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525251/commits/174f12335a0066fe049bfffe0d0816c71a67cdaa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These checks are still performed in fetchPnpmDeps. These checks require
-access to the registries used in the lockfile, making it infeasible to
-run during configurePhase in a sandboxed build.
+This should help debugging config values. I verified that `pnpm config
+list` works across pnpm_8, pnpm_9, pnpm_10, pnpm_10_29_2 and pnpm_11.
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 599909067c73a154d5c3a7866176d79734146555)
+(cherry picked from commit d5cbb9e641139edbe0ae9e2a4248ad7586bc4985)
 ---
- pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/build-support/node/fetch-pnpm-deps/default.nix         | 4 ++++
+ pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh | 4 ++++
+ 2 files changed, 8 insertions(+)
 
+diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+index c16a8fb1f89e..b6472839465d 100644
+--- a/pkgs/build-support/node/fetch-pnpm-deps/default.nix
++++ b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+@@ -146,6 +146,10 @@ in
+               # Run any additional pnpm configuration commands that users provide.
+               ${prePnpmInstall}
+ 
++              echo "Final pnpm config:"
++              pnpm config list
++              echo
++
+               # pnpm is going to warn us about using --force
+               # --force allows us to fetch all dependencies including ones that aren't meant for our host platform
+               pnpm install \
 diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
-index 79c8f2d1a3a9..576954e7baf1 100644
+index 576954e7baf1..dc732c3822f8 100644
 --- a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
 +++ b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
-@@ -28,6 +28,11 @@ pnpmConfigHook() {
-     if versionAtLeast "$pnpmVersion" "11"; then
-       # pnpm 11 uses a different mechanism to manage package manager versions
-       export pnpm_config_pm_on_fail=ignore
+@@ -89,6 +89,10 @@ pnpmConfigHook() {
+ 
+     runHook prePnpmInstall
+ 
++    echo "Final pnpm config:"
++    pnpm config list
++    echo
 +
-+      # Disable lockfile verification against supply-chain policies. This is
-+      # already done in fetchPnpmDeps, so if these checks failed there, we
-+      # wouldn't be here in the first place
-+      export pnpm_config_trust_lockfile=true
-     else
-       pnpm config set manage-package-manager-versions false
-     fi
+     if ! pnpm install \
+         --offline \
+         --ignore-scripts \
