@@ -1,102 +1,17 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: disable maintenance mode via environment variables
-Date: Thu, 28 May 2026 18:14:20 +0000
-Message-ID: <525255.c4566964496@nixpkgs.nixlore.dev>
-In-Reply-To: <525255@nixpkgs.nixlore.dev>
-References: <525255@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-x11: missing egl_external_platform.d JSON files
+Date: Thu, 28 May 2026 18:14:38 +0000
+Message-ID: <525152.c4566966689@nixpkgs.nixlore.dev>
+In-Reply-To: <525152@nixpkgs.nixlore.dev>
+References: <525152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525255#issuecomment-4566964496
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525152#issuecomment-4566966689
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Looking at https://github.com/NixOS/nixpkgs/blob/nixos-26.05/nixos/modules/hardware/video/nvidia.nix#L468 and evaluating it locally shows that it should be producing the correct configuration for this to work.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 525255 --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `88cfc54552d5678f27d292fd75df963aecd3b357`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 76 packages built:
-
-- bundix
-- cabal2nix
-- crate2nix
-- crystal2nix
-- dub-to-nix
-- git-unroll
-- haskellPackages.cli-nix
-- haskellPackages.nix-thunk
-- haskellPackages.nvfetcher
-- haskellPackages.update-nix-fetchgit
-- lidarr
-- lixPackageSets.git.nix-update
-- lixPackageSets.latest.nix-update
-- lixPackageSets.lix_2_94.nix-update
-- lon
-- luarocks-packages-updater
-- nim_lk
-- nix-prefetch-git
-- nix-prefetch-scripts
-- nix-update
-- nix-update-source
-- nixtamal
-- npins
-- nvfetcher
-- prefetch-yarn-deps
-- prowlarr
-- python313Packages.nixpkgs-updaters-library
-- python314Packages.nixpkgs-updaters-library
-- radarr
-- sonarr
-- tests.fetchFromBitbucket.withEncodedWhitespaceGit
-- tests.fetchFromGitHub.describe-tag
-- tests.fetchFromGitHub.fetchTags
-- tests.fetchFromGitHub.leave-git
-- tests.fetchFromGitHub.rootDir
-- tests.fetchFromGitHub.sparseCheckout
-- tests.fetchFromGitHub.sparseCheckoutNonConeMode
-- tests.fetchFromGitHub.submodule-deep
-- tests.fetchFromGitHub.submodule-leave-git
-- tests.fetchFromGitHub.submodule-leave-git-deep
-- tests.fetchFromGitHub.submodule-simple
-- tests.fetchgit.cached-prefetch-avoids-fetch
-- tests.fetchgit.collect-rev
-- tests.fetchgit.describe-tag
-- tests.fetchgit.dumb-http-signed-tag
-- tests.fetchgit.fetchTags
-- tests.fetchgit.leave-git
-- tests.fetchgit.prefetch-git-no-add-path
-- tests.fetchgit.rootDir
-- tests.fetchgit.simple
-- tests.fetchgit.simple-tag
-- tests.fetchgit.sparseCheckout
-- tests.fetchgit.sparseCheckoutNonConeMode
-- tests.fetchgit.submodule-deep
-- tests.fetchgit.submodule-leave-git
-- tests.fetchgit.submodule-leave-git-deep
-- tests.fetchgit.submodule-revision-count
-- tests.fetchgit.submodule-simple
-- tests.fetchgit.withGitConfig
-- tests.fetchtorrent.http-link (tests.fetchtorrent.http-link-transmission)
-- tests.fetchtorrent.http-link-rqbit (tests.fetchtorrent.http-link-rqbit-flattened)
-- tests.fetchtorrent.http-link-rqbit-unflattened
-- tests.fetchtorrent.magnet-link (tests.fetchtorrent.magnet-link-transmission)
-- tests.fetchtorrent.magnet-link-rqbit (tests.fetchtorrent.magnet-link-rqbit-flattened)
-- tests.fetchtorrent.magnet-link-rqbit-unflattened
-- tests.fetchurl.header
-- tests.pnpm.pnpm-fixup-state-db
-- tests.pnpm.pnpm_11_v3
-- tests.pnpm.pnpm_11_v4
-- tests.prefer-remote-fetch.fetchgit
-- tests.testers.runCommand.bork
-- typescript-language-server
-- update-nix-fetchgit
-- update-python-libraries
-- vimPlugins.typescript-tools-nvim
-- vimPluginsUpdater
+Could you load your nixos configuration in `nix repl` and see if `hardware.graphics.extraPackages` contains a ``nvidia-egl-external-platforms`  derivation?
