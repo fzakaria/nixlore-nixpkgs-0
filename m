@@ -1,96 +1,32 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.insightface: 0.7.3 -> 1.0.1
-Date: Thu, 28 May 2026 20:32:05 +0000
-Message-ID: <525339.patch.7a5f7080e4fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] immich-machine-learning: unpin insightface
+Date: Thu, 28 May 2026 20:32:06 +0000
+Message-ID: <525339.patch.7c8f41fd54ac@nixpkgs.nixlore.dev>
 In-Reply-To: <525339@nixpkgs.nixlore.dev>
 References: <525339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525339/commits/7a5f7080e4fe630c9a3284d9e970819d31c0f757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525339/commits/7c8f41fd54ac04a483a3736ced51c18c3d58cb3a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream did so in https://github.com/immich-app/immich/pull/28595
+without any code changes.
 ---
- .../python-modules/insightface/default.nix    | 31 ++++++++++++-------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ pkgs/by-name/im/immich-machine-learning/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/insightface/default.nix b/pkgs/development/python-modules/insightface/default.nix
-index 621f25a3a799..45c384fa1b91 100644
---- a/pkgs/development/python-modules/insightface/default.nix
-+++ b/pkgs/development/python-modules/insightface/default.nix
-@@ -3,7 +3,6 @@
-   albumentations,
-   buildPythonPackage,
-   cython,
--  easydict,
-   fetchPypi,
-   insightface,
-   matplotlib,
-@@ -11,9 +10,10 @@
-   numpy,
-   onnx,
-   onnxruntime,
--  opencv4,
-+  opencv-python,
-   pillow,
--  prettytable,
-+  pyside6,
-+  reportlab,
-   requests,
-   setuptools,
-   scipy,
-@@ -26,12 +26,12 @@
+diff --git a/pkgs/by-name/im/immich-machine-learning/package.nix b/pkgs/by-name/im/immich-machine-learning/package.nix
+index d56a22565a18..9c968802d3fd 100644
+--- a/pkgs/by-name/im/immich-machine-learning/package.nix
++++ b/pkgs/by-name/im/immich-machine-learning/package.nix
+@@ -18,6 +18,7 @@ python.pkgs.buildPythonApplication rec {
  
- buildPythonPackage rec {
-   pname = "insightface";
--  version = "0.7.3";
-+  version = "1.0.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8ZH3GWEuuzcBj0GTaBRQBUTND4bm/NZ2wCPzVMZo3fc=";
-+    hash = "sha256-J68kiRu7pHDLNXOzZqD8yomJ/IUDyfjygejLpv1xYHU=";
-   };
- 
-   build-system = [
-@@ -40,23 +40,30 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
--    albumentations
--    easydict
--    matplotlib
-     mxnet # used in insightface/commands/rec_add_mask_param.py
-     numpy
-     onnx
-     onnxruntime
--    opencv4
--    pillow
--    prettytable
-+    opencv-python
-     requests
--    scikit-learn
-     scikit-image
-     scipy
-     tqdm
-   ];
- 
-+  optional-dependencies = {
-+    gui = [
-+      pillow
-+      pyside6
-+      reportlab
-+      scikit-learn
-+    ];
-+    face3d = [
-+      albumentations
-+      matplotlib
-+    ];
-+  };
-+
-   # aarch64-linux tries to get cpu information from /sys, which isn't available
-   # inside the nix build sandbox.
-   dontUsePythonImportsCheck = stdenv.buildPlatform.system == "aarch64-linux";
+   pythonRelaxDeps = [
+     "huggingface-hub"
++    "insightface"
+     "numpy"
+     "pillow"
+     "pydantic-settings"
