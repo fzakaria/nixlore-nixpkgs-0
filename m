@@ -1,55 +1,24 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.arp:_4.0.0_=E2=86=92_4.1.0?=
-Date: Thu, 28 May 2026 05:35:32 +0000
-Message-ID: <525111.patch.71af05034831@nixpkgs.nixlore.dev>
-In-Reply-To: <525111@nixpkgs.nixlore.dev>
-References: <525111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-26.05] meta.donationPage: add and set for a few projects
+Date: Thu, 28 May 2026 05:41:27 +0000
+Message-ID: <525112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525111/commits/71af050348310ccde5f2641159ce931b1c18feff
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525112
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/arp/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #524711.
 
-diff --git a/pkgs/development/ocaml-modules/arp/default.nix b/pkgs/development/ocaml-modules/arp/default.nix
-index c6a18ad87d88..72ffe195a89f 100644
---- a/pkgs/development/ocaml-modules/arp/default.nix
-+++ b/pkgs/development/ocaml-modules/arp/default.nix
-@@ -8,6 +8,7 @@
-   ethernet,
-   ipaddr,
-   logs,
-+  lru,
-   lwt,
-   macaddr,
-   mirage-sleep,
-@@ -18,21 +19,20 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "arp";
--  version = "4.0.0";
-+  version = "4.1.0";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/arp/releases/download/v${finalAttrs.version}/arp-${finalAttrs.version}.tbz";
--    hash = "sha256-C2Bh/2NwZqCJEidCnkhwRMoW3AsbQtvwdFh9IiJkDaU=";
-+    hash = "sha256-AvjxveUgSRBNhZQvCp1oa+JfEXSIronECk4nNos8hl0=";
-   };
- 
--  minimalOCamlVersion = "4.08";
--
-   propagatedBuildInputs = [
-     cstruct
-     duration
-     ethernet
-     ipaddr
-     logs
-+    lru
-     lwt
-     macaddr
-     mirage-sleep
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525112
+base-commit: ea99d29d3400d2c68b4a6520cfbaf104b5c7235e
