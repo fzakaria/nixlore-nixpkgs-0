@@ -1,38 +1,42 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "Soupstraw" <Soupstraw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashunit: 0.26.0 -> 0.36.0
-Date: Thu, 28 May 2026 10:21:59 +0000
-Message-ID: <525151.rc3317071641@nixpkgs.nixlore.dev>
-In-Reply-To: <525151.patch.ac4c3a042723@nixpkgs.nixlore.dev>
-References: <525151@nixpkgs.nixlore.dev> <525151.patch.ac4c3a042723@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-x11: missing egl_external_platform.d JSON files
+Date: Thu, 28 May 2026 10:25:19 +0000
+Message-ID: <525152.c4563094407@nixpkgs.nixlore.dev>
+In-Reply-To: <525152@nixpkgs.nixlore.dev>
+References: <525152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525151#discussion_r3317071641
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525152#issuecomment-4563094407
+X-GitHub-Login: Soupstraw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/bashunit/package.nix b/pkgs/by-name/ba/bashunit/package.nix
-> @@ -61,7 +72,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->    '';
->  
->    nativeInstallCheckInputs = [ versionCheckHook ];
-> -  doInstallCheck = true;
-> +  # TODO: Investigate why this is no longer working.
-> +  # It happened in 0.34.1 (https://github.com/TypedDevs/bashunit/compare/0.34.0...0.34.1)
-> +  doInstallCheck = false;
-
-fixes the `versionCheckHook`
-```suggestion
-  preInstallCheck = ''
-    export HOME=$(mktemp -d)
-  '';
-
-  nativeInstallCheckInputs = [
-    gnugrep
-    versionCheckHook
+@Kiskae Here's what my `nvidia.nix` module looks like right now
+```nix
+{ config, lib, ... }:
+{
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement = {
+      enable = false;
+      finegrained = false;
+    };
+    nvidiaSettings = true;
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    forceFullCompositionPipeline = true;
+  };
+  boot.kernelParams = [
+    "nvidia-drm.modeset=1"
+    "nvidia-drm.fbdev=1"
   ];
-  
-  versionCheckKeepEnvironment = "HOME PATH";
-  doInstallCheck = true;
+  services.xserver.videoDrivers = [ "nvidia" ];
+  environment.sessionVariables = {
+    WLR_NO_HARDWARE_CURSORS = 1;
+    # TODO remove once nvidia drivers install egl_external_platform.d automatically
+    "__EGL_EXTERNAL_PLATFORM_CONFIG_DIRS" = "$HOME/.config/egl/egl_external_platform.d";
+  };
+}
 ```
+
+I also set `hardware.nvidia.open = true` in another module and then I also use the `common-gpu-nvidia-nonprime` module from `nixos-hardware`.
