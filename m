@@ -1,36 +1,104 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sgt-puzzles: 20260410.06e37f1 -> 20260523.7ad37c6
-Date: Thu, 28 May 2026 18:26:27 +0000
-Message-ID: <525309.patch.8d11f44245db@nixpkgs.nixlore.dev>
-In-Reply-To: <525309@nixpkgs.nixlore.dev>
-References: <525309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: disable maintenance mode via environment variables
+Date: Thu, 28 May 2026 18:26:28 +0000
+Message-ID: <525255.c4567052130@nixpkgs.nixlore.dev>
+In-Reply-To: <525255@nixpkgs.nixlore.dev>
+References: <525255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525309/commits/8d11f44245dbe216a9811950ac04636099ad40e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525255#issuecomment-4567052130
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sg/sgt-puzzles/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sg/sgt-puzzles/package.nix b/pkgs/by-name/sg/sgt-puzzles/package.nix
-index 2669dce85dfe..d4af4eb46e9c 100644
---- a/pkgs/by-name/sg/sgt-puzzles/package.nix
-+++ b/pkgs/by-name/sg/sgt-puzzles/package.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sgt-puzzles";
--  version = "20260410.06e37f1";
-+  version = "20260523.7ad37c6";
- 
-   src = fetchurl {
-     url = "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles-${finalAttrs.version}.tar.gz";
--    hash = "sha256-FdiDTPw3df/8j++wkGTxO3BvnKw7OIF8xXLNzLw8unM=";
-+    hash = "sha256-Pcl8wCXrnjQ68jMpZMhWcvKiHanqk1efMbzGbjOHupc=";
-   };
- 
-   sgt-puzzles-menu = fetchurl {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525255 --extra-nixpkgs-config '{ allowBroken = false; }' --additional-package tests.haskell.cabalSdist.localHasNoDirectReference --additional-package tests.haskell.cabalSdist.assumptionLocalHasDirectReference`
+Commit: `88cfc54552d5678f27d292fd75df963aecd3b357`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 78 packages built:
+
+- bundix
+- cabal2nix
+- crate2nix
+- crystal2nix
+- dub-to-nix
+- git-unroll
+- haskellPackages.cli-nix
+- haskellPackages.nix-thunk
+- haskellPackages.nvfetcher
+- haskellPackages.update-nix-fetchgit
+- lidarr
+- lixPackageSets.git.nix-update
+- lixPackageSets.latest.nix-update
+- lixPackageSets.lix_2_94.nix-update
+- lon
+- luarocks-packages-updater
+- nim_lk
+- nix-prefetch-git
+- nix-prefetch-scripts
+- nix-update
+- nix-update-source
+- nixtamal
+- npins
+- nvfetcher
+- prefetch-yarn-deps
+- prowlarr
+- python313Packages.nixpkgs-updaters-library
+- python314Packages.nixpkgs-updaters-library
+- radarr
+- sonarr
+- tests.fetchFromBitbucket.withEncodedWhitespaceGit
+- tests.fetchFromGitHub.describe-tag
+- tests.fetchFromGitHub.fetchTags
+- tests.fetchFromGitHub.leave-git
+- tests.fetchFromGitHub.rootDir
+- tests.fetchFromGitHub.sparseCheckout
+- tests.fetchFromGitHub.sparseCheckoutNonConeMode
+- tests.fetchFromGitHub.submodule-deep
+- tests.fetchFromGitHub.submodule-leave-git
+- tests.fetchFromGitHub.submodule-leave-git-deep
+- tests.fetchFromGitHub.submodule-simple
+- tests.fetchgit.cached-prefetch-avoids-fetch
+- tests.fetchgit.collect-rev
+- tests.fetchgit.describe-tag
+- tests.fetchgit.dumb-http-signed-tag
+- tests.fetchgit.fetchTags
+- tests.fetchgit.leave-git
+- tests.fetchgit.prefetch-git-no-add-path
+- tests.fetchgit.rootDir
+- tests.fetchgit.simple
+- tests.fetchgit.simple-tag
+- tests.fetchgit.sparseCheckout
+- tests.fetchgit.sparseCheckoutNonConeMode
+- tests.fetchgit.submodule-deep
+- tests.fetchgit.submodule-leave-git
+- tests.fetchgit.submodule-leave-git-deep
+- tests.fetchgit.submodule-revision-count
+- tests.fetchgit.submodule-simple
+- tests.fetchgit.withGitConfig
+- tests.fetchtorrent.http-link (tests.fetchtorrent.http-link-transmission)
+- tests.fetchtorrent.http-link-rqbit (tests.fetchtorrent.http-link-rqbit-flattened)
+- tests.fetchtorrent.http-link-rqbit-unflattened
+- tests.fetchtorrent.magnet-link (tests.fetchtorrent.magnet-link-transmission)
+- tests.fetchtorrent.magnet-link-rqbit (tests.fetchtorrent.magnet-link-rqbit-flattened)
+- tests.fetchtorrent.magnet-link-rqbit-unflattened
+- tests.fetchurl.header
+- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
+- tests.haskell.cabalSdist.localHasNoDirectReference
+- tests.pnpm.pnpm-fixup-state-db
+- tests.pnpm.pnpm_11_v3
+- tests.pnpm.pnpm_11_v4
+- tests.prefer-remote-fetch.fetchgit
+- tests.testers.runCommand.bork
+- typescript-language-server
+- update-nix-fetchgit
+- update-python-libraries
+- vimPlugins.typescript-tools-nvim
+- vimPluginsUpdater
