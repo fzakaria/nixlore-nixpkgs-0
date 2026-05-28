@@ -1,43 +1,56 @@
-From: "gusahlg" <gusahlg@gmail.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gharial: fix formatting
-Date: Thu, 28 May 2026 18:15:52 +0000
-Message-ID: <525306.patch.bc5d031c3520@nixpkgs.nixlore.dev>
-In-Reply-To: <525306@nixpkgs.nixlore.dev>
-References: <525306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redisjson: init at 8.10.0; redistimeseries: init at 8.10.1
+Date: Thu, 28 May 2026 18:15:54 +0000
+Message-ID: <525226.c4566975993@nixpkgs.nixlore.dev>
+In-Reply-To: <525226@nixpkgs.nixlore.dev>
+References: <525226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525306/commits/bc5d031c352003adc955ba05d0f41aac8d091d2d
-X-GitHub-Login: gusahlg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525226#issuecomment-4566975993
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gharial/package.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result for [#525226](https://github.com/NixOS/nixpkgs/pull/525226)
 
-diff --git a/pkgs/by-name/gh/gharial/package.nix b/pkgs/by-name/gh/gharial/package.nix
-index c9d736e79769..c5a5acc347c0 100644
---- a/pkgs/by-name/gh/gharial/package.nix
-+++ b/pkgs/by-name/gh/gharial/package.nix
-@@ -1,9 +1,9 @@
--{ lib
--, rustPlatform
--, fetchFromGitHub
--, pkg-config
--, wayland
--,
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  wayland,
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "gharial";
-@@ -35,4 +35,3 @@ rustPlatform.buildRustPackage rec {
-     platforms = lib.platforms.linux;
-   };
- }
--
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 525226`
+Commit: [`8e5d4c13f8d8e77c5e8b70e00b2222cb2327be3e`](https://github.com/NixOS/nixpkgs/commit/8e5d4c13f8d8e77c5e8b70e00b2222cb2327be3e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e5d4c13f8d8e77c5e8b70e00b2222cb2327be3e..pull/525226/head))
+Merge: [`3d57b37c5f00a358180dfbf4d38061567d07a71b`](https://github.com/NixOS/nixpkgs/commit/3d57b37c5f00a358180dfbf4d38061567d07a71b)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26592826192
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- redisbloom
+- redisjson
+- redistimeseries
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- redisbloom
+- redisjson
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- redisbloom
+- redisjson
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- redisbloom
+- redisjson
