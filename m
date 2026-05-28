@@ -1,26 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.amazonka: fix build
-Date: Thu, 28 May 2026 14:38:37 +0000
-Message-ID: <525212.rc3318566539@nixpkgs.nixlore.dev>
-In-Reply-To: <525212.patch.eb378a86bf47@nixpkgs.nixlore.dev>
-References: <525212@nixpkgs.nixlore.dev> <525212.patch.eb378a86bf47@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gitlab: 18.11.3 -> 18.11.4
+Date: Thu, 28 May 2026 14:39:12 +0000
+Message-ID: <525230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525212#discussion_r3318566539
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525230
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -3311,9 +3311,15 @@ with haskellLib;
->          self.microlens-pro
->        ])
->      ];
-> -    amazonka = warnAfterVersion "2.0" (
-> -      setAmazonkaSourceRoot "lib/amazonka" (doJailbreak super.amazonka)
-> -    );
-> +    amazonka = lib.pipe super.amazonka [
-> +      doJailbreak
+Bot-based backport to `release-26.05`, triggered by a label in #525176.
 
-Can you open an upstream issue about the offending bounds?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525230
+base-commit: 0a2f69320be9a390580c0e0ecf9eaea9b3f0b46e
