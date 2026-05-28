@@ -1,35 +1,17 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: "zinzilulo" <zinzilulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnat13: fix patch evaluation
-Date: Thu, 28 May 2026 15:29:43 +0000
-Message-ID: <525243.patch.10eb89c9785f@nixpkgs.nixlore.dev>
-In-Reply-To: <525243@nixpkgs.nixlore.dev>
-References: <525243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-26.05] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
+Date: Thu, 28 May 2026 15:30:03 +0000
+Message-ID: <525192.c4565669008@nixpkgs.nixlore.dev>
+In-Reply-To: <525192@nixpkgs.nixlore.dev>
+References: <525192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525243/commits/10eb89c9785fa59847fbcadea0152e53c5512b8b
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525192#issuecomment-4565669008
+X-GitHub-Login: zinzilulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch only applies on top of the iains gcc patchset, as it modifies
-the abi added by that patchset.
----
- pkgs/development/compilers/gcc/patches/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> Ah, I just noted a regression with this patchset, gnat13 fails to build on linux platforms. The patch added to fix the trampoline abi for gnat13 only applies atop the iains darwin patches, not cleanly to the linux patchset. Will post a PR soon with these changes, but we likely can't merge this until that is merged into staging
 
-diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-index 048cfee9ffde..cc0b5b47e9b4 100644
---- a/pkgs/development/compilers/gcc/patches/default.nix
-+++ b/pkgs/development/compilers/gcc/patches/default.nix
-@@ -187,7 +187,9 @@ optionals noSysDirs (
-   .${majorVersion} or [ ]
- )
- 
--++ optional (langAda && is13) ./13/gnat13-aarch64-darwin-trampoline.patch
-+++ optional (
-+  langAda && is13 && canApplyIainsDarwinPatches
-+) ./13/gnat13-aarch64-darwin-trampoline.patch
- 
- ++ optional (targetPlatform.isWindows || targetPlatform.isCygwin) (fetchpatch {
-   name = "libstdc-fix-compilation-in-freestanding-win32.patch";
+Sorry about the oversight. I’ve added a commit to check the target platform.
