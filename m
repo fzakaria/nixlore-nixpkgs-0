@@ -1,13 +1,13 @@
-From: "LennyPenny" <LennyPenny@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ycwd: 0-unstable-2025-07-09 -> 0-unstable-2026-05-10
-Date: Thu, 28 May 2026 18:39:52 +0000
-Message-ID: <525310.c4567156459@nixpkgs.nixlore.dev>
-In-Reply-To: <525310@nixpkgs.nixlore.dev>
-References: <525310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.153 -> 2.1.154
+Date: Thu, 28 May 2026 18:40:53 +0000
+Message-ID: <525311.c4567163998@nixpkgs.nixlore.dev>
+In-Reply-To: <525311@nixpkgs.nixlore.dev>
+References: <525311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525310#issuecomment-4567156459
-X-GitHub-Login: LennyPenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525311#issuecomment-4567163998
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 525310`
-Commit: `57461046801b27ca95be2e47b3f5a08173ca49b3`
+Command: `nixpkgs-review pr 525311`
+Commit: `58cfb7533bd108e3c0b1d2065abfd77d9bfdb124`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- ycwd
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
