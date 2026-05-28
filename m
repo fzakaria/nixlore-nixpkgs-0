@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] zellijPlugins: add more plugins
-Date: Thu, 28 May 2026 16:00:18 +0000
-Message-ID: <524984.r4382587805@nixpkgs.nixlore.dev>
-In-Reply-To: <524984@nixpkgs.nixlore.dev>
-References: <524984@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop: does not honor system theme preference anymore
+Date: Thu, 28 May 2026 16:08:56 +0000
+Message-ID: <524852.c4566003555@nixpkgs.nixlore.dev>
+In-Reply-To: <524852@nixpkgs.nixlore.dev>
+References: <524852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984#pullrequestreview-4382587805
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524852#issuecomment-4566003555
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Overall nice work. Thank you for your contribution
+Sorry, I missed that you pointed the exact commit that broke it. I don't have much time to do a deep dive currently but I'll try to look into it when I find the time.
