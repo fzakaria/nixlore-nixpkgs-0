@@ -1,37 +1,15 @@
-From: "hchokshi" <hchokshi@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-lovelace-modules.trash-card: init at 2.4.7
-Date: Thu, 28 May 2026 07:16:01 +0000
-Message-ID: <525127.c4561631791@nixpkgs.nixlore.dev>
-In-Reply-To: <525127@nixpkgs.nixlore.dev>
-References: <525127@nixpkgs.nixlore.dev>
+Subject: Re: Merge bot refuses to merge backport PR containing a new package
+Date: Thu, 28 May 2026 07:16:06 +0000
+Message-ID: <525129.c4561632323@nixpkgs.nixlore.dev>
+In-Reply-To: <525129@nixpkgs.nixlore.dev>
+References: <525129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525127#issuecomment-4561631791
-X-GitHub-Login: hchokshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525129#issuecomment-4561632323
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 525127`
-Commit: [`fd440dbd3cbb2bb97d4ff987e15563219470cf91`](https://github.com/NixOS/nixpkgs/commit/fd440dbd3cbb2bb97d4ff987e15563219470cf91) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fd440dbd3cbb2bb97d4ff987e15563219470cf91..pull/525127/head))
-Merge: [`1474f9364aeae6aefcf8ff8687a35927606452da`](https://github.com/NixOS/nixpkgs/commit/1474f9364aeae6aefcf8ff8687a35927606452da)
-
-Logs: https://github.com/hchokshi/nixpkgs-review-gha/actions/runs/26560423744
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-lovelace-modules.trash-card
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-lovelace-modules.trash-card
+It's a new package on that branch so they aren't actually maintaining it yet.
