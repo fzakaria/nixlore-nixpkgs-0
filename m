@@ -1,15 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-test-driver: adher to `select`'s interface
-Date: Thu, 28 May 2026 22:20:25 +0000
-Message-ID: <525028.merged.1780006825@nixpkgs.nixlore.dev>
-In-Reply-To: <525028@nixpkgs.nixlore.dev>
-References: <525028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fastnetmon: 2.0.372 -> 2.0.380
+Date: Thu, 28 May 2026 22:40:30 +0000
+Message-ID: <524864.c4568924654@nixpkgs.nixlore.dev>
+In-Reply-To: <524864@nixpkgs.nixlore.dev>
+References: <524864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525028
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524864#issuecomment-4568924654
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as c2b00d1db8b074ff57956b1924e71ac5cac06b46.
+For traceability:
+* CVE-2026-48691
+* CVE-2026-48690
+* CVE-2026-48688
+* CVE-2026-48683
+* CVE-2026-48684
+* CVE-2026-48689
+* CVE-2026-48686
