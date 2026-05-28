@@ -1,19 +1,17 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qman: init at 1.5.1
-Date: Wed, 11 Mar 2026 08:23:00 +0000
-Message-ID: <434438.r3927746085@nixpkgs.nixlore.dev>
-In-Reply-To: <434438@nixpkgs.nixlore.dev>
-References: <434438@nixpkgs.nixlore.dev>
+Subject: Re: python hook offsets wrong (`python3Packages.wrapPython`)
+Date: Thu, 28 May 2026 15:48:48 +0000
+Message-ID: <434307.c4565834672@nixpkgs.nixlore.dev>
+In-Reply-To: <434307@nixpkgs.nixlore.dev>
+References: <434307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434438#pullrequestreview-3927746085
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434307#issuecomment-4565834672
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Proposed solution:
 
-This file is now semantically identical to what I proposed, so I'm happy with it.
-
-Reviewed-by: lilyball <lilyball@users.noreply.github.com>
+- https://github.com/NixOS/nixpkgs/pull/525245
