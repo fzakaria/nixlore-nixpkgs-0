@@ -1,109 +1,57 @@
-From: "Denperidge" <Denperidge@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: steam: crash on startup, missing 32-bit libraries & steam now requires user namespaces
-Date: Thu, 28 May 2026 10:01:12 +0000
-Message-ID: <525154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.gradio: 6.9.0 -> 6.19.0
+Date: Thu, 28 May 2026 10:01:50 +0000
+Message-ID: <525155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525154
-X-GitHub-Login: Denperidge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525155
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
 
-- Stable (25.11)
 
-### Describe the bug
+## Things done
 
-I am no longer able to start Steam without the log output below. I haven't changed anything in my config since the last successful Steam usage.
+Diff: https://github.com/gradio-app/gradio/compare/gradio@6.9.0...gradio@6.19.0
+Changelog: https://github.com/gradio-app/gradio/releases/tag/gradio@6.19.0
 
-### Steps to reproduce
+cc @pbsds
 
-```nixos
-programs.steam = {
-    enable = true;
-    protontricks.enable = true;
-    extraCompatPackages = [ unstable.proton-ge-bin ];
-    extest.enable = true;
-  };
-}
-```
+pbsds edit: https://github.com/NixOS/nixpkgs/issues/525301 https://github.com/NixOS/nixpkgs/issues/528277
 
-Thing I have tried, as I do not know how to reproduce the bug:
-- Running from steam-unwrapped
-- Adding bubblewrap to nix-shell
-- 25.11 steam & nixos-unstable steam
-- Adding the requirements in a nix-shell
-- Disabling all Steam settings on NixOS aside from enable = true
-- Adding missing libs through extraPackages
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-### Expected behaviour
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Steam starts
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-steam.sh[26844]: Error: You are missing the following 32-bit libraries, and Steam may not run:
-libXtst.so.6
-libXi.so.6
-libgtk-x11-2.0.so.0
-libpipewire-0.3.so.0
-libpulse.so.0
-libgdk_pixbuf-2.0.so.0
-libvdpau.so.1
-ERROR: ld.so: object '/nix/store/3cyms9d1gx03nc3kj4xf7jrqmgiwvni9-extest-1.0.2/lib/libextest.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS32): ignored.
-steam-runtime-check-requirements[26947]: W: Failed to execute child process ?/home/cat/.local/share/Steam/ubuntu12_32/steam-runtime/amd64/usr/libexec/steam-runtime-tools-0/srt-bwrap? (Not a directory)
-steam.sh[26844]: Error: Steam now requires user namespaces to be enabled.
-
-This requirement is the same as for Flatpak, which has more detailed
-information available:
-https://github.com/flatpak/flatpak/wiki/User-namespace-requirements
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.0.9, NixOS, 25.11 (Xantusia), 25.11.11278.b77b3de87756`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.5`
- - channels(root): `"nixos-25.11"`
- - nixpkgs: `/nix/store/01iswjxjivm7ll7pc9pdknk7b7jqr72k-nixos-25.11/nixos`
-
-Running on Wayland & Niri
-
-### Notify maintainers
-
-@Atemu @K900 @mkg20001 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/525154
+GitHub: https://github.com/NixOS/nixpkgs/pull/525155
+base-commit: ce51d0b53ef2e69b220e996baa49bda5ca1b6f02
