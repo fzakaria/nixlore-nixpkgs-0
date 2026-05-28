@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] liferea: 1.16.9 -> 1.16.10
-Date: Thu, 28 May 2026 11:03:19 +0000
-Message-ID: <525172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liferea: 1.16.9 -> 1.16.10
+Date: Thu, 28 May 2026 11:03:20 +0000
+Message-ID: <525172.patch.7b108a0f7a73@nixpkgs.nixlore.dev>
+In-Reply-To: <525172@nixpkgs.nixlore.dev>
+References: <525172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525172/commits/7b108a0f7a7317b0d570816b301ccb7b76d00a58
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525008.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes: https://github.com/lwindolf/liferea/releases/tag/v1.16.10
+(cherry picked from commit 7a5669f0f2dfe5c5cc70e262c5b8fa5ac23d4ede)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525172
-base-commit: c7775ede84418138d25ea4c0dc40d19d5307e956
+ pkgs/by-name/li/liferea/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/liferea/package.nix b/pkgs/by-name/li/liferea/package.nix
+index da8adc78009e..494f4b65d837 100644
+--- a/pkgs/by-name/li/liferea/package.nix
++++ b/pkgs/by-name/li/liferea/package.nix
+@@ -26,11 +26,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "liferea";
+-  version = "1.16.9";
++  version = "1.16.10";
+ 
+   src = fetchurl {
+     url = "https://github.com/lwindolf/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
+-    hash = "sha256-c4ySTlAfL1Ebs1+pLZd5KidO3UcF9HKhV/RpGLRSlcY=";
++    hash = "sha256-4cprlrp/vCaoUN4HwZFa+H1DW1S5q/byQcd+g/g427g=";
+   };
+ 
+   nativeBuildInputs = [
