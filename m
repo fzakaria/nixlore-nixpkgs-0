@@ -1,24 +1,29 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] zellijPlugins: add more plugins
-Date: Thu, 28 May 2026 07:54:43 +0000
-Message-ID: <524984.rc3316192733@nixpkgs.nixlore.dev>
-In-Reply-To: <524984.rc3313949948@nixpkgs.nixlore.dev>
-References: <524984@nixpkgs.nixlore.dev> <524984.rc3313949948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panache: 2.47.0 -> 2.49.0
+Date: Thu, 28 May 2026 08:04:49 +0000
+Message-ID: <525029.c4561951027@nixpkgs.nixlore.dev>
+In-Reply-To: <525029@nixpkgs.nixlore.dev>
+References: <525029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984#discussion_r3316192733
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525029#issuecomment-4561951027
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zellij/plugins/rust/jbz.nix b/pkgs/by-name/ze/zellij/plugins/rust/jbz.nix
-> @@ -27,6 +27,5 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      homepage = "https://github.com/nim65s/jbz";
->      changelog = "https://github.com/nim65s/jbz/releases/tag/${finalAttrs.src.tag}";
->      license = lib.licenses.mit;
-> -    maintainers = with lib.maintainers; [ PerchunPak ];
+@jolars wants to merge this PR.
 
-I'd keep it a little more granular, given this: https://github.com/NixOS/nixpkgs/pull/524984#issuecomment-4561606122
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jolars is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jolars is a maintainer of all touched packages on the master branch.
 
-So that then we could have people wanting to package their favourite zellij plugin can do that without needing to be added to the list of maintainers for all of them.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
