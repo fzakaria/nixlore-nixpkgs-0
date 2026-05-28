@@ -1,21 +1,15 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qalculate-gtk: fix build by removing already applied patch
-Date: Thu, 28 May 2026 19:22:04 +0000
-Message-ID: <525322.r4384043601@nixpkgs.nixlore.dev>
-In-Reply-To: <525322@nixpkgs.nixlore.dev>
-References: <525322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune_3: 3.21.1 -> 3.24.0
+Date: Thu, 28 May 2026 19:23:05 +0000
+Message-ID: <525323.c4567465906@nixpkgs.nixlore.dev>
+In-Reply-To: <525323@nixpkgs.nixlore.dev>
+References: <525323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525322#pullrequestreview-4384043601
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525323#issuecomment-4567465906
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-damn, accidentally based my PR on a month old revision of master 💀 
-
-thanks for fixing :)
-
-Reviewed-by: cyclic-pentane <cyclic-pentane@users.noreply.github.com>
+@vbgl 3.24.0 is soon to be released and will remove the coq lang in favour of the rocq lang. This means that all dune based Coq projects are likely to break and will either need patches upstream or here. I'm opening this PR now so that we can get a head start.
