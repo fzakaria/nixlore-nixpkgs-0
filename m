@@ -1,53 +1,53 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.frida-python: 17.5.1 -> 17.9.11
-Date: Thu, 28 May 2026 08:53:00 +0000
-Message-ID: <525142.c4562308428@nixpkgs.nixlore.dev>
-In-Reply-To: <525142@nixpkgs.nixlore.dev>
-References: <525142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zellijPlugins: implement centralized updater
+Date: Thu, 28 May 2026 09:03:25 +0000
+Message-ID: <525143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525142#issuecomment-4562308428
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525143
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This implements a centralized updater script rather than letting @r-ryantm run on each plugin separately (as requested in https://github.com/NixOS/nixpkgs/pull/524984). If you know a better solution, please let me know
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+CC @ethancedwards8 @matthiasbeyer
 
-Command: `nixpkgs-review`
-Commit: `f42c7559a20b05d0dcddadc1b6632900832d3caa`
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+    I do not use AI
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python313Packages.androguard
-- python313Packages.androguard.dist
-- python314Packages.androguard
-- python314Packages.androguard.dist
-
-  :white_check_mark: 20 packages built:
-
-- androguard
-- androguard.dist
-- apkleaks
-- apkleaks.dist
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- fdroidserver
-- fdroidserver.dist
-- frida-tools
-- frida-tools.dist
-- jadx
-- jnitrace
-- jnitrace.dist
-- python313Packages.frida-python
-- python313Packages.frida-python.dist
-- python314Packages.frida-python
-- python314Packages.frida-python.dist
-- quark-engine
-- quark-engine.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/525143
+base-commit: c68260c8e62344ea238f398fcb003b1d29de6a5b
