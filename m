@@ -1,17 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: drop ttuegel
-Date: Thu, 28 May 2026 15:56:59 +0000
-Message-ID: <520887.c4565904473@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2026 15:59:16 +0000
+Message-ID: <520887.c4565923870@nixpkgs.nixlore.dev>
 In-Reply-To: <520887@nixpkgs.nixlore.dev>
 References: <520887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520887#issuecomment-4565904473
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520887#issuecomment-4565923870
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NixOS/org could you remove ttuegel from the [Qt-KDE team](https://github.com/orgs/NixOS/teams/qt-kde) and promote some of the remaining members to team maintainers?
-
-done, made @K900 the new maintainer for now
+Oh hah, I happen to do this at the same time, in addition to @K900, I also made @SuperSandro2000 and @NickCao maintainers.
