@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] Merge master into staging-next
-Date: Thu, 28 May 2026 15:49:17 +0000
-Message-ID: <525245.patch.578b082cb4ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] Merge staging-next into staging
+Date: Thu, 28 May 2026 15:49:18 +0000
+Message-ID: <525245.patch.5084cf5f345c@nixpkgs.nixlore.dev>
 In-Reply-To: <525245@nixpkgs.nixlore.dev>
 References: <525245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525245/commits/578b082cb4aee61b6e5d8fb3533f655f0ff58c94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525245/commits/5084cf5f345c2b58d06f09130bd71b28d63b4040
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 578b082cb4aee61b6e5d8fb3533f655f0ff58c94 is a merge and has no patch of its own.]
+[nixlore: commit 5084cf5f345c2b58d06f09130bd71b28d63b4040 is a merge and has no patch of its own.]
