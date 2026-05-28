@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dalfox: 2.12.0 -> 2.13.0
-Date: Thu, 28 May 2026 17:52:34 +0000
-Message-ID: <518391.c4566798523@nixpkgs.nixlore.dev>
-In-Reply-To: <518391@nixpkgs.nixlore.dev>
-References: <518391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] amule-{web,gui,daemon}: move overrides to by-name
+Date: Thu, 28 May 2026 19:40:39 +0000
+Message-ID: <518064.merged.1779997239@nixpkgs.nixlore.dev>
+In-Reply-To: <518064@nixpkgs.nixlore.dev>
+References: <518064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518391#issuecomment-4566798523
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518064
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-518391-to-release-25.11 origin/release-25.11
-cd .worktree/backport-518391-to-release-25.11
-git switch --create backport-518391-to-release-25.11
-git cherry-pick -x 1d6b342ccdf71e2e12fed6789a83810afe9f5d57
-```
+Merged into master as 099ca8f13c7f672abd461c1c57d5dfc390df651c.
