@@ -1,17 +1,18 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Merikei" <Merikei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 18.11.3 -> 18.11.4
-Date: Thu, 28 May 2026 14:32:02 +0000
-Message-ID: <525176.r4381883711@nixpkgs.nixlore.dev>
-In-Reply-To: <525176@nixpkgs.nixlore.dev>
-References: <525176@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pipx
+Date: Thu, 28 May 2026 14:32:05 +0000
+Message-ID: <525124.c4565113216@nixpkgs.nixlore.dev>
+In-Reply-To: <525124@nixpkgs.nixlore.dev>
+References: <525124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525176#pullrequestreview-4381883711
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525124#issuecomment-4565113216
+X-GitHub-Login: Merikei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> No, Hydra cannot reproduce this build failure.
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+I'm getting the same error on unstable, and it's also been failing on Hydra unstable for 5 days with [that error](https://hydra.nixos.org/build/328855236/nixlog/1)
+https://hydra.nixos.org/job/nixpkgs/unstable/pipx.x86_64-linux
