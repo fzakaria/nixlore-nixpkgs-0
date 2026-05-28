@@ -1,248 +1,249 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] stdenv/generic: memoise passing config to mkDerivation unless overriden
-Date: Thu, 28 May 2026 18:36:58 +0000
-Message-ID: <525312.patch.159a6daf6b6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] check-meta: only take hostPlatform for functions requiring it
+Date: Thu, 28 May 2026 18:36:59 +0000
+Message-ID: <525312.patch.c546655fb0fc@nixpkgs.nixlore.dev>
 In-Reply-To: <525312@nixpkgs.nixlore.dev>
 References: <525312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525312/commits/159a6daf6b6eafd1bb0179a9ee88fca3c3318f75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525312/commits/c546655fb0fcc8673fe94287daee677fe484ded7
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+By doing this, we can cache the rest of the file, including the import
+of problems.nix. This allows genCheckProblems to be cached on every
+bootstrapping stage, and not re-called each time.
 ---
- pkgs/stdenv/darwin/default.nix  |  9 +++------
- pkgs/stdenv/freebsd/default.nix |  8 ++++----
- pkgs/stdenv/generic/default.nix | 21 ++++++++++++++++++---
- pkgs/stdenv/linux/default.nix   |  9 +++++----
- pkgs/stdenv/native/default.nix  |  5 +++--
- pkgs/stdenv/nix/default.nix     |  8 ++++----
- 6 files changed, 37 insertions(+), 23 deletions(-)
+ .../linux/minimal-bootstrap/default.nix       |  6 ++++-
+ .../linux/minimal-bootstrap/utils.nix         |  9 +++++--
+ pkgs/stdenv/generic/check-meta-test.nix       |  2 +-
+ pkgs/stdenv/generic/check-meta.nix            | 24 ++++++++++++++-----
+ pkgs/stdenv/generic/make-derivation.nix       | 19 ++++++++-------
+ pkgs/stdenv/linux/stage0.nix                  |  2 +-
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 7 files changed, 43 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 3cf47e5a7334..48c2db483e4a 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -27,6 +27,7 @@ assert crossSystem == localSystem;
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index a8c44d52fc5c..dae72f79852a 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -361,7 +361,11 @@ lib.makeScope
+           gnutar = gnutar-latest;
+         };
  
- let
-   inherit (localSystem) system;
-+  genericStdenv = import ../generic { defaultConfig = config; };
- 
-   llvmVersion = "21"; # This needs to be updated when the default LLVM version is changed.
-   sdkMajorVersion = lib.versions.major localSystem.darwinSdkVersion;
-@@ -104,15 +105,13 @@ let
- 
-       bashNonInteractive = prevStage.bashNonInteractive or bootstrapTools;
- 
--      thisStdenv = import ../generic {
-+      thisStdenv = genericStdenv {
-         name = "${name}-stdenv-darwin";
- 
-         buildPlatform = localSystem;
-         hostPlatform = localSystem;
-         targetPlatform = localSystem;
- 
--        inherit config;
--
-         extraBuildInputs = [ prevStage.apple-sdk ];
-         inherit extraNativeBuildInputs;
- 
-@@ -975,15 +974,13 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-     in
-     {
-       inherit config overlays;
--      stdenv = import ../generic {
-+      stdenv = genericStdenv {
-         name = "stdenv-darwin";
- 
-         buildPlatform = localSystem;
-         hostPlatform = localSystem;
-         targetPlatform = localSystem;
- 
--        inherit config;
--
-         preHook = ''
-           ${commonPreHook}
-           stripDebugFlags="-S" # llvm-strip does not support "-p" for Mach-O
-diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
-index 046039d1ffbe..7ede014f80f1 100644
---- a/pkgs/stdenv/freebsd/default.nix
-+++ b/pkgs/stdenv/freebsd/default.nix
-@@ -21,6 +21,8 @@
- 
- assert crossSystem == localSystem;
- let
-+  genericStdenv = import ../generic { defaultConfig = config; };
-+
-   inherit (localSystem) system;
-   mkExtraBuildCommands0 = cc: ''
-     rsrc="$out/resource-root"
-@@ -383,9 +385,8 @@ let
-         bsdcp
-       ];
-       shell = "${prevStage.bashNonInteractive}/bin/bash";
--      stdenvNoCC = import ../generic {
-+      stdenvNoCC = genericStdenv {
-         inherit
--          config
-           initialPath
-           shell
-           fetchurlBoot
-@@ -401,9 +402,8 @@ let
-         inherit (prevStage) curl;
-         inherit (config) hashedMirrors rewriteURL;
-       };
--      stdenv = import ../generic {
-+      stdenv = genericStdenv {
-         inherit
--          config
-           initialPath
-           shell
-           fetchurlBoot
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 6fa172b9a0fd..95d9228d7da2 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -1,6 +1,20 @@
-+{
-+  defaultConfig ? null,
-+}@args:
- let
-   lib = import ../../../lib;
-+
-+  # By taking defaultConfig early, we can cache the result of calling
-+  # make-derivation.nix with config, which leads to more memoisation between
-+  # bootstrapping stages. We only have to re-call the file with another config
-+  # if stdenv-overridable is actually called with config, otherwise we stick to
-+  # defaultConfig. No stdenvs currently specify a non-default config, but we
-+  # leave it open as a possibility.
-   makeDerivationFile = import ./make-derivation.nix lib;
-+  makeDerivationFileWithConfig =
-+    assert args ? defaultConfig;
-+    makeDerivationFile args.defaultConfig;
-+
-   defaultNativeBuildInputs0 = [
-     ../../build-support/setup-hooks/no-broken-symlinks.sh
-     ../../build-support/setup-hooks/audit-tmpdir.sh
-@@ -39,7 +53,7 @@ let
-       allowedRequisites ? null,
-       extraAttrs ? { },
-       overrides ? (self: super: { }),
--      config,
-+      config ? args.defaultConfig,
-       disallowedRequisites ? [ ],
- 
-       # The `fetchurl' to use for downloading curl and its dependencies
-@@ -83,9 +97,10 @@ let
-       # This is convenient to have as a parameter so the stdenv "adapters" work better
-       mkDerivationFromStdenv ?
-         let
--          makeDerivationWithConfig = makeDerivationFile config;
-+          makeDerivationWithConfig' =
-+            if argsStdenv ? config then makeDerivationFile config else makeDerivationFileWithConfig;
-         in
--        stdenv: (makeDerivationWithConfig stdenv).mkDerivation,
-+        stdenv: (makeDerivationWithConfig' stdenv).mkDerivation,
-     }:
- 
+-        inherit (callPackage ./utils.nix { }) derivationWithMeta writeTextFile writeText;
++        inherit (callPackage ./utils.nix { inherit hostPlatform; })
++          derivationWithMeta
++          writeTextFile
++          writeText
++          ;
+         test = kaem.runCommand "minimal-bootstrap-test" { } (
+           ''
+             echo ${bash.tests.get-version}
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/utils.nix b/pkgs/os-specific/linux/minimal-bootstrap/utils.nix
+index 180d55a91494..96e983f537f8 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/utils.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/utils.nix
+@@ -6,7 +6,12 @@
+   kaem,
+   mescc-tools-extra,
+   checkMeta,
++  hostPlatform,
+ }:
++let
++  assertValidity = checkMeta.assertValidity hostPlatform;
++  commonMeta = checkMeta.commonMeta hostPlatform;
++in
+ rec {
+   maybeContentAddressed = lib.optionalAttrs config.contentAddressedByDefault {
+     __contentAddressed = true;
+@@ -18,8 +23,8 @@ rec {
+     attrs:
      let
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index d8c9470e5dfa..feb7f90a147f 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -121,6 +121,8 @@
- assert crossSystem == localSystem;
- 
- let
-+  genericStdenv = import ../generic { defaultConfig = config; };
-+
-   inherit (localSystem) system;
- 
-   isFromNixpkgs = pkg: !(isFromBootstrapFiles pkg);
-@@ -174,12 +176,12 @@ let
-     }:
- 
-     let
--      thisStdenv = import ../generic {
-+      thisStdenv = genericStdenv {
-         name = "${name}-stdenv-linux";
-         buildPlatform = localSystem;
-         hostPlatform = localSystem;
-         targetPlatform = localSystem;
--        inherit config extraNativeBuildInputs;
-+        inherit extraNativeBuildInputs;
-         inherit (stage0) initialPath;
-         preHook = ''
-           # Don't patch #!/interpreter because it leads to retained
-@@ -696,13 +698,12 @@ in
-     assert isBuiltByNixpkgsCompiler prevStage.patchelf;
-     {
-       inherit config overlays;
--      stdenv = import ../generic rec {
-+      stdenv = genericStdenv rec {
-         name = "stdenv-linux";
- 
-         buildPlatform = localSystem;
-         hostPlatform = localSystem;
-         targetPlatform = localSystem;
--        inherit config;
- 
-         preHook = commonPreHook;
- 
-diff --git a/pkgs/stdenv/native/default.nix b/pkgs/stdenv/native/default.nix
-index a4b2ca42b780..697e593e205a 100644
---- a/pkgs/stdenv/native/default.nix
-+++ b/pkgs/stdenv/native/default.nix
-@@ -10,6 +10,8 @@
- assert crossSystem == localSystem;
- 
- let
-+  genericStdenv = import ../generic { defaultConfig = config; };
-+
-   inherit (localSystem) system;
- 
-   shell =
-@@ -105,7 +107,7 @@ let
-       extraNativeBuildInputs ? [ ],
-     }:
- 
--    import ../generic {
-+    genericStdenv {
-       buildPlatform = localSystem;
-       hostPlatform = localSystem;
-       targetPlatform = localSystem;
-@@ -145,7 +147,6 @@ let
-         shell
-         cc
-         overrides
--        config
-         ;
-     };
- 
-diff --git a/pkgs/stdenv/nix/default.nix b/pkgs/stdenv/nix/default.nix
-index 59e67960aef1..84998fa52581 100644
---- a/pkgs/stdenv/nix/default.nix
-+++ b/pkgs/stdenv/nix/default.nix
-@@ -9,15 +9,15 @@
+       passthru = attrs.passthru or { };
+-      validity = checkMeta.assertValidity { inherit meta attrs; };
+-      meta = checkMeta.commonMeta { inherit validity attrs; };
++      validity = assertValidity { inherit meta attrs; };
++      meta = commonMeta { inherit validity attrs; };
+       baseDrv = derivation (
+         {
+           inherit (buildPlatform) system;
+diff --git a/pkgs/stdenv/generic/check-meta-test.nix b/pkgs/stdenv/generic/check-meta-test.nix
+index bbd24acf8614..336c6bd5a78e 100644
+--- a/pkgs/stdenv/generic/check-meta-test.nix
++++ b/pkgs/stdenv/generic/check-meta-test.nix
+@@ -47,7 +47,7 @@ let
+       checkMeta = testPkgs.callPackage ./check-meta.nix { };
+       tryEval = expression: builtins.tryEval (builtins.deepSeq expression expression);
+       actual = tryEval (
+-        checkMeta.assertValidity {
++        checkMeta.assertValidity pkgs.stdenv.hostPlatform {
+           meta = pkg.meta;
+           attrs = pkg;
+         }
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index ac5ff3c0a6f1..70c009c3e83a 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -4,7 +4,6 @@
+ {
+   lib,
+   config,
+-  hostPlatform,
  }:
  
- assert crossSystem == localSystem;
--
-+let
-+  genericStdenv = import ../generic { defaultConfig = config; };
-+in
- bootStages
- ++ [
-   (prevStage: {
-     inherit config overlays;
+ let
+@@ -122,6 +121,7 @@ let
  
--    stdenv = import ../generic rec {
--      inherit config;
--
-+    stdenv = genericStdenv rec {
-       inherit (prevStage.stdenv) buildPlatform hostPlatform targetPlatform;
+   # Logical inversion of meta.availableOn for hostPlatform
+   hasUnsupportedPlatform =
++    hostPlatform:
+     let
+       inherit (hostPlatform) system;
+       # in almost all cases, meta.platforms is a simple list of strings, and we
+@@ -416,6 +416,10 @@ let
+   # !!! reason strings are hardcoded into OfBorg, make sure to keep them in sync
+   # Along with a boolean flag for each reason
+   checkValidity =
++    hostPlatform:
++    let
++      hasUnsupportedPlatform' = hasUnsupportedPlatform hostPlatform;
++    in
+     attrs:
+     if !attrs ? meta then
+       null
+@@ -458,7 +462,7 @@ let
+         msg = "contains elements not built from source (‘${showSourceType attrs.meta.sourceProvenance}’)";
+         remediation = remediate_allowlist "NonSource" (remediate_predicate "allowNonSourcePredicate" attrs);
+       }
+-    else if hasUnsupportedPlatform attrs && !allowUnsupportedSystem then
++    else if hasUnsupportedPlatform' attrs && !allowUnsupportedSystem then
+       let
+         toPretty' = toPretty {
+           allowPrettyValues = true;
+@@ -518,9 +522,13 @@ let
+   # passed to the builder and is not a dependency.  But since we
+   # include it in the result, it *is* available to nix-env for queries.
+   # Example:
+-  #   meta = checkMeta.commonMeta { inherit validity attrs pos references; };
+-  #   validity = checkMeta.assertValidity { inherit meta attrs; };
++  #   meta = checkMeta.commonMeta hostPlatform { inherit validity attrs pos references; };
++  #   validity = checkMeta.assertValidity hostPlatform { inherit meta attrs; };
+   commonMeta =
++    hostPlatform:
++    let
++      hasUnsupportedPlatform' = hasUnsupportedPlatform hostPlatform;
++    in
+     {
+       validity,
+       attrs,
+@@ -659,7 +667,7 @@ let
+       # Expose the result of the checks for everyone to see.
+       unfree = hasUnfreeLicense attrs;
+       broken = isMarkedBroken attrs;
+-      unsupported = hasUnsupportedPlatform attrs;
++      unsupported = hasUnsupportedPlatform' attrs;
+       insecure = isMarkedInsecure attrs;
  
-       preHook = ''
+       available =
+@@ -705,9 +713,13 @@ let
+     builtins.seq (foldl' giveWarning null warnings) withError;
+ 
+   assertValidity =
++    hostPlatform:
++    let
++      checkValidity' = checkValidity hostPlatform;
++    in
+     { meta, attrs }:
+     let
+-      invalid = checkValidity attrs;
++      invalid = checkValidity' attrs;
+       problems = checkProblems attrs;
+     in
+     if isNull invalid then
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 85802f86160c..89d413931c1b 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -189,6 +189,9 @@ let
+   structuredAttrsByDefault = config.structuredAttrsByDefault or false;
+   inherit (config) enableParallelBuildingByDefault contentAddressedByDefault;
+   userHook = config.stdenv.userHook or null;
++  checkMeta = import ./check-meta.nix {
++    inherit lib config;
++  };
+ in
+ stdenv:
+ 
+@@ -196,6 +199,11 @@ let
+   inherit (import ../../build-support/lib/cmake.nix { inherit lib stdenv; }) makeCMakeFlags;
+   inherit (import ../../build-support/lib/meson.nix { inherit lib stdenv; }) makeMesonFlags;
+ 
++  # Nix itself uses the `system` field of a derivation to decide where
++  # to build it. This is a bit confusing for cross compilation.
++  commonMeta = checkMeta.commonMeta hostPlatform;
++  assertValidity = checkMeta.assertValidity hostPlatform;
++
+   /**
+     This function creates a derivation, and returns it in the form of a [package attribute set](https://nix.dev/manual/nix/latest/glossary#package-attribute-set)
+     that refers to the derivation's outputs.
+@@ -216,13 +224,6 @@ let
+   */
+   mkDerivation = fnOrAttrs: makeDerivationExtensible (toFunction fnOrAttrs);
+ 
+-  checkMeta = import ./check-meta.nix {
+-    inherit lib config;
+-    # Nix itself uses the `system` field of a derivation to decide where
+-    # to build it. This is a bit confusing for cross compilation.
+-    inherit (stdenv) hostPlatform;
+-  };
+-
+   # Based off lib.makeExtensible, with modifications:
+   makeDerivationExtensible =
+     rattrs:
+@@ -971,7 +972,7 @@ let
+         }
+       );
+ 
+-      meta = checkMeta.commonMeta {
++      meta = commonMeta {
+         inherit validity attrs pos;
+         references =
+           attrs.nativeBuildInputs or [ ]
+@@ -979,7 +980,7 @@ let
+           ++ attrs.propagatedNativeBuildInputs or [ ]
+           ++ attrs.propagatedBuildInputs or [ ];
+       };
+-      validity = checkMeta.assertValidity { inherit meta attrs; };
++      validity = assertValidity { inherit meta attrs; };
+ 
+       checkedEnv =
+         let
+diff --git a/pkgs/stdenv/linux/stage0.nix b/pkgs/stdenv/linux/stage0.nix
+index 53e5605d65ef..9fa4bb162efd 100644
+--- a/pkgs/stdenv/linux/stage0.nix
++++ b/pkgs/stdenv/linux/stage0.nix
+@@ -23,7 +23,7 @@ if minbootSupported then
+           system = localSystem;
+           inherit (config) rewriteURL;
+         };
+-        checkMeta = callPackage ../generic/check-meta.nix { hostPlatform = localSystem; };
++        checkMeta = callPackage ../generic/check-meta.nix { };
+       }
+     );
+     compilerPackage =
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2f9e52e654f5..2723b93b644a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8424,7 +8424,7 @@ with pkgs;
+         inherit (stdenv.buildPlatform) system;
+         inherit (config) rewriteURL;
+       };
+-      checkMeta = callPackage ../stdenv/generic/check-meta.nix { inherit (stdenv) hostPlatform; };
++      checkMeta = callPackage ../stdenv/generic/check-meta.nix { };
+     }
+   );
+   minimal-bootstrap-sources =
