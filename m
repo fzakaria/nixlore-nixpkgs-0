@@ -1,19 +1,19 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix reproducibility of pnpm v11 store index
-Date: Thu, 28 May 2026 11:26:00 +0000
-Message-ID: <522703.c4563530858@nixpkgs.nixlore.dev>
-In-Reply-To: <522703@nixpkgs.nixlore.dev>
-References: <522703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
+Date: Thu, 28 May 2026 11:34:07 +0000
+Message-ID: <522847.c4563587929@nixpkgs.nixlore.dev>
+In-Reply-To: <522847@nixpkgs.nixlore.dev>
+References: <522847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522703#issuecomment-4563530858
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#issuecomment-4563587929
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems this changes existing build time FOD hashes. Just noticed this while upgrading a project to 26.05.
+> > @zinzilulo would you like to make a backport, or would you like me too? Just so we can get these changes in the new 26.05 release.
+> 
+> Hi, I’ve already created [the backport branch](https://github.com/zinzilulo/nixpkgs/tree/backport-522847-to-staging-26.05), but I’m not very familiar with the backport process yet. I don’t have write access to the repository, so I’m unable to push the branch upstream. It would be great if you could help with the final steps to get the changes into the 26.05 staging branch. If still possible, I’d also like these changes to be backported to 25.11.
 
-I suspect people will now have stale FOD hashes and they wouldn't notice since they are already cached and wont get invalidated. Invalidation of an FOD happens through two mechanisms: "hash" eval-value changes, or "name" eval-value changes.
-
-I'm not sure if this was considered; But if this changes the build time hash, without changing the FOD eval-name. people and hydra has stale fod-derivations now.
+Sure thing! Creating a backport is just another pull request. You branch off from the `staging-26.05` (or `staging-25.11`), and then cherry pick the commits as the nixpkgs-ci bot said above, and then just push to your copy of the repo and open a pull request against that same branch. Here's one I did a bit back for an example #505938. Then it's just approved in much the same name as a normal PR. That make sense?
