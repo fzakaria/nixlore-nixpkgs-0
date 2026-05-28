@@ -1,33 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "zinzilulo" <zinzilulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] npins: 0.4.0 -> 0.4.1; add coca to maintainers
-Date: Thu, 28 May 2026 11:17:40 +0000
-Message-ID: <522644.r4380452201@nixpkgs.nixlore.dev>
-In-Reply-To: <522644@nixpkgs.nixlore.dev>
-References: <522644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
+Date: Thu, 28 May 2026 11:21:18 +0000
+Message-ID: <522847.c4563495624@nixpkgs.nixlore.dev>
+In-Reply-To: <522847@nixpkgs.nixlore.dev>
+References: <522847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522644#pullrequestreview-4380452201
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#issuecomment-4563495624
+X-GitHub-Login: zinzilulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @zinzilulo would you like to make a backport, or would you like me too? Just so we can get these changes in the new 26.05 release.
 
-diff LGTM
-
-# `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 522644`
-Commit: `973497fcd1b7cdda4b144c0348bab29ea055dc38`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- npins
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Hi, I’ve already created [the backport branch](https://github.com/zinzilulo/nixpkgs/tree/backport-522847-to-staging-26.05), but I’m not very familiar with the backport process yet. I don’t have write access to the repository, so I’m unable to push the branch upstream. It would be great if you could help with the final steps to get the changes into the 26.05 staging branch. If still possible, I’d also like these changes to be backported to 25.11.
