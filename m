@@ -1,54 +1,90 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.einops: 0.8.1 -> 0.8.2
-Date: Thu, 28 May 2026 16:51:28 +0000
-Message-ID: <525257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.einops: 0.8.1 -> 0.8.2
+Date: Thu, 28 May 2026 16:51:29 +0000
+Message-ID: <525257.patch.be9c2b24ff75@nixpkgs.nixlore.dev>
+In-Reply-To: <525257@nixpkgs.nixlore.dev>
+References: <525257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525257/commits/be9c2b24ff759f4c8ae8c1b0acf3d13ab8ec7ca2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/arogozhnikov/einops/compare/v0.8.1...v0.8.2
+
 Changelog: https://github.com/arogozhnikov/einops/releases/tag/v0.8.2
-
-cc @yl3dy
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525257
-base-commit: 3024fbac7b2d03d0763d25f986a2629bc001b459
+ .../python-modules/einops/default.nix         | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/einops/default.nix b/pkgs/development/python-modules/einops/default.nix
+index 84ac540577c9..d240ce0c43d9 100644
+--- a/pkgs/development/python-modules/einops/default.nix
++++ b/pkgs/development/python-modules/einops/default.nix
+@@ -2,33 +2,37 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
+   hatchling,
++
++  # tests
+   jupyter,
+   nbconvert,
+   numpy,
+   parameterized,
+   pillow,
+   pytestCheckHook,
+-  writableTmpDirAsHomeHook,
+   torch,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "einops";
+-  version = "0.8.1";
++  version = "0.8.2";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "arogozhnikov";
+     repo = "einops";
+-    tag = "v${version}";
+-    hash = "sha256-J9m5LMOleHf2UziUbOtwf+DFpu/wBDcAyHUor4kqrR8=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-d5Vbtkw/MChS2j2IC6j97wfVoKWZT9mU4OeXyEjm6ys=";
+   };
+ 
+   build-system = [ hatchling ];
+ 
+   nativeCheckInputs = [
+-    writableTmpDirAsHomeHook
+     jupyter
+     nbconvert
+     numpy
+@@ -36,6 +40,7 @@ buildPythonPackage rec {
+     pillow
+     pytestCheckHook
+     torch
++    writableTmpDirAsHomeHook
+   ];
+ 
+   env.EINOPS_TEST_BACKENDS = "numpy";
+@@ -51,10 +56,10 @@ buildPythonPackage rec {
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = {
+-    changelog = "https://github.com/arogozhnikov/einops/releases/tag/${src.tag}";
+     description = "Flexible and powerful tensor operations for readable and reliable code";
+     homepage = "https://github.com/arogozhnikov/einops";
++    changelog = "https://github.com/arogozhnikov/einops/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ yl3dy ];
+   };
+-}
++})
