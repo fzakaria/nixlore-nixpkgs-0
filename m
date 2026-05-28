@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] wireshark{,-cli}: 4.6.5 -> 4.6.6
-Date: Thu, 28 May 2026 22:15:45 +0000
-Message-ID: <525373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireshark{,-cli}: 4.6.5 -> 4.6.6
+Date: Thu, 28 May 2026 22:15:46 +0000
+Message-ID: <525373.patch.dc09c1655c05@nixpkgs.nixlore.dev>
+In-Reply-To: <525373@nixpkgs.nixlore.dev>
+References: <525373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525373/commits/dc09c1655c053e7263e74609f37b7bda6cb09ede
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525326.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://www.wireshark.org/docs/relnotes/wireshark-4.6.6.html
+Diff: https://gitlab.com/wireshark/wireshark/-/compare/v4.6.5...v4.6.6
+(cherry picked from commit 1c88add0ef81da90c7e773ffb1ddbab4d0493e98)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525373
-base-commit: 2fd826550fc7e24dac21e1bc88d0a42fdc1d4a94
+ pkgs/by-name/wi/wireshark/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wi/wireshark/package.nix b/pkgs/by-name/wi/wireshark/package.nix
+index e043aa5b4cb5..d1a7661b2f35 100644
+--- a/pkgs/by-name/wi/wireshark/package.nix
++++ b/pkgs/by-name/wi/wireshark/package.nix
+@@ -60,7 +60,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wireshark-${if withQt then "qt" else "cli"}";
+-  version = "4.6.5";
++  version = "4.6.6";
+ 
+   outputs = [
+     "out"
+@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "wireshark";
+     owner = "wireshark";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Zvrwxjp4LK2J3QnxmPxKKrU01YHQvPyp54UWzeGNCjA=";
++    hash = "sha256-ysSfCLnCakxsjLKt+UxzrcPWNXiqdvTlI/1dq56lMfA=";
+   };
+ 
+   patches = [
