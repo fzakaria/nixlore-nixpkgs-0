@@ -1,29 +1,24 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipeform: init at 0.2.1
-Date: Thu, 28 May 2026 15:54:29 +0000
-Message-ID: <525194.rc3319050487@nixpkgs.nixlore.dev>
-In-Reply-To: <525194.patch.ba4ffb966720@nixpkgs.nixlore.dev>
-References: <525194@nixpkgs.nixlore.dev> <525194.patch.ba4ffb966720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-26.05] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
+Date: Thu, 28 May 2026 15:55:19 +0000
+Message-ID: <525192.c4565890487@nixpkgs.nixlore.dev>
+In-Reply-To: <525192@nixpkgs.nixlore.dev>
+References: <525192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525194#discussion_r3319050487
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525192#issuecomment-4565890487
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pipeform/package.nix b/pkgs/by-name/pi/pipeform/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +buildGoModule (finalAttrs: {
-> +  pname = "pipeform";
-> +  version = "0.2.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "magodo";
-> +    repo = "pipeform";
-> +    rev = "v${finalAttrs.version}";
+> > > Ah, I just noted a regression with this patchset, gnat13 fails to build on linux platforms. The patch added to fix the trampoline abi for gnat13 only applies atop the iains darwin patches, not cleanly to the linux patchset. Will post a PR soon with these changes, but we likely can't merge this until that is merged into staging
+> > 
+> > 
+> > Sorry about the oversight. I’ve added a commit to check the target platform.
+> 
+> Since I don’t have access to x86_64 machines, could you help confirm that there are no other regressions on Linux and Darwin platforms?
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+For darwin, you can actually just pass `--option system x86_64-darwin`, and as long as you have rosetta installed, it'll just run the build as if you had an intel mac. However, if you could instead wait until #525243 hits staging, then you can `git cherry-pick -x` that commit and not cause issues. We want to avoid having commits that aren't in staging in the different stable staging branches as much as possible.
+
+But yes, happy to confirm that nothing breaks eval when everything is up for it.
