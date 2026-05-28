@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mynacol" <git@mynacol.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] zotero: fix the checks phase
-Date: Thu, 28 May 2026 21:59:29 +0000
-Message-ID: <525367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zotero: fix the checks phase
+Date: Thu, 28 May 2026 21:59:30 +0000
+Message-ID: <525367.patch.bee22226fba9@nixpkgs.nixlore.dev>
+In-Reply-To: <525367@nixpkgs.nixlore.dev>
+References: <525367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525367/commits/bee22226fba9643d2f03af5f37f848b5b70ae138
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525353.
+Follow-up to the 9.0.4 update in aa9f3b782453 that broke the (completely
+optional) tests, because upstream renamed the already ignored tests (as
+they try to access internet resources) in 5ebe8ea15f.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 45185e91bf6bcad7d8cce4a07b63c65bc1339f3c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525367
-base-commit: 33fc7557677acafa1c675b576ceb474f0689071f
+ pkgs/by-name/zo/zotero/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
+index ec1954aabc99..154db078eb82 100644
+--- a/pkgs/by-name/zo/zotero/package.nix
++++ b/pkgs/by-name/zo/zotero/package.nix
+@@ -213,8 +213,8 @@ buildNpmPackage (finalAttrs: {
+     # Skip some flaky/failing tests
+     rm test/tests/retractionsTest.js
+     for test in \
+-      "should use BrowserDownload for 403 when enforcing file type" \
+-      "should use BrowserDownload for a JS redirect page" \
++      "should use BrowserRequest for 403 when enforcing file type" \
++      "should use BrowserRequest for a JS redirect page" \
+       "should throw error on broken symlink" \
+       "should switch dialog from add note to add/edit citation" \
+       "should vacuum the database with force option" \
