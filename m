@@ -1,15 +1,24 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_verapdf_1.28.2_=E2=86=92_1.31.72?=
-Date: Thu, 28 May 2026 05:43:30 +0000
-Message-ID: <525080.c4561147081@nixpkgs.nixlore.dev>
-In-Reply-To: <525080@nixpkgs.nixlore.dev>
-References: <525080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] at-spi2-core: 2.60.1 -> 2.60.4
+Date: Thu, 28 May 2026 05:45:53 +0000
+Message-ID: <525113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525080#issuecomment-4561147081
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525113
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, veraPDF uses odd minor versions for development releases and even minor versions for official releases. See for example the "Versioning" paragraph on https://verapdf.org/software/.
+Bot-based backport to `staging-26.05`, triggered by a label in #523880.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525113
+base-commit: f0b32d1d00599d3391a9d1f792cd2191e4b3fbfe
