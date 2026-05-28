@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: 29.5.1 -> 29.5.2
-Date: Thu, 28 May 2026 16:57:29 +0000
-Message-ID: <525258.patch.e5b4a4fa185d@nixpkgs.nixlore.dev>
-In-Reply-To: <525258@nixpkgs.nixlore.dev>
-References: <525258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipeform: init at 0.2.1
+Date: Thu, 28 May 2026 17:07:54 +0000
+Message-ID: <525194.rc3319481548@nixpkgs.nixlore.dev>
+In-Reply-To: <525194.rc3319050487@nixpkgs.nixlore.dev>
+References: <525194@nixpkgs.nixlore.dev> <525194.rc3319050487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525258/commits/e5b4a4fa185d517a972f0a0bd195ce30289277ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525194#discussion_r3319481548
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pi/pipeform/package.nix b/pkgs/by-name/pi/pipeform/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +buildGoModule (finalAttrs: {
+> +  pname = "pipeform";
+> +  version = "0.2.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "magodo";
+> +    repo = "pipeform";
+> +    rev = "v${finalAttrs.version}";
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 07cb616ba1c9..01d55aa59add 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -420,14 +420,14 @@ in
- 
-   docker_29 =
-     let
--      version = "29.5.1";
-+      version = "29.5.2";
-     in
-     callPackage dockerGen {
-       inherit version;
-       cliRev = "v${version}";
--      cliHash = "sha256-oobGr0UaeJL800hHx3K0tQs50HZbOn559WcLnSRiRhU=";
-+      cliHash = "sha256-kHgDZVr6mAyCtZ6bSG9FWV0GhWDfXLXzHYFrmjFzO9w=";
-       mobyRev = "docker-v${version}";
--      mobyHash = "sha256-ghYEOWr5RUDm0YLyupaDSpLd+8gFqxp3VjCt+3lztcA=";
-+      mobyHash = "sha256-lux7tTyF6vm5wuIXs+z3Ygd2v4JjgHbRvOXNA4kjNtg=";
-       runcRev = "v1.3.5";
-       runcHash = "sha256-Swphxbu/OLkUrfRjLMZIVGwYb7AN0xHdyxm0ysAVam0=";
-       containerdRev = "v2.2.3";
+Good catch, applied the change, thanks!
