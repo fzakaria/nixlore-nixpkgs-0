@@ -1,48 +1,29 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swpui: init at 0.8.0
-Date: Thu, 28 May 2026 14:35:52 +0000
-Message-ID: <524889.r4381913527@nixpkgs.nixlore.dev>
-In-Reply-To: <524889@nixpkgs.nixlore.dev>
-References: <524889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] Cosmic stable 1.0.14
+Date: Thu, 28 May 2026 14:40:36 +0000
+Message-ID: <524670.c4565196060@nixpkgs.nixlore.dev>
+In-Reply-To: <524670@nixpkgs.nixlore.dev>
+References: <524670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524889#pullrequestreview-4381913527
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524670#issuecomment-4565196060
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Huh, so there _is_ an issue. We have a `.git` repository in the `cosmic-idle.cargoDeps.vendorStaging` derivation now. And since the git repository metadata files are not guaranteed to be deterministic, that is the cause behind the inconsistent `cargoHash` being reported.
 
-## `nixpkgs-review` result for [#524889](https://github.com/NixOS/nixpkgs/pull/524889)
+```
+$ nix-build -A cosmic-idle.cargoDeps.vendorStaging
+/nix/store/xgfhi6qzfx86iyvvky3qhqd23jwbc819-cosmic-idle-1.0.14-vendor-staging
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+$ find /nix/store/xgfhi6qzfx86iyvvky3qhqd23jwbc819-cosmic-idle-1.0.14-vendor-staging -name '.git' -type d
+/nix/store/xgfhi6qzfx86iyvvky3qhqd23jwbc819-cosmic-idle-1.0.14-vendor-staging/git/2f0b3334914e4ab1b0f3df821eeadd7ad700566f/.git
 
-Command: `nixpkgs-review pr 524889`
-Commit: [`942e7b42ce27caac7695dd1aed9d9e8b1fc3b333`](https://github.com/NixOS/nixpkgs/commit/942e7b42ce27caac7695dd1aed9d9e8b1fc3b333) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/942e7b42ce27caac7695dd1aed9d9e8b1fc3b333..pull/524889/head))
-Merge: [`9a9723825d67989e44675a951f71108bfa452ee3`](https://github.com/NixOS/nixpkgs/commit/9a9723825d67989e44675a951f71108bfa452ee3)
+$ nix build --print-out-paths github:nixos/nixpkgs?rev=20cda6e41556aeced3e60f272a095f984579b2ff#cosmic-idle.cargoDeps.vendorStaging
+/nix/store/71mb0mmb9amxn5y1q3kmixvmsx3fam2y-cosmic-idle-1.0.13-vendor-staging
 
-Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/26579689375
+$ find /nix/store/71mb0mmb9amxn5y1q3kmixvmsx3fam2y-cosmic-idle-1.0.13-vendor-staging -name '.git' -type d
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- swpui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- swpui
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- swpui
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+```
