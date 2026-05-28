@@ -1,17 +1,32 @@
-From: "shibahex" <shibahex@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] partydeck: init at 0.8.6
-Date: Thu, 28 May 2026 21:27:01 +0000
-Message-ID: <522351.c4568488046@nixpkgs.nixlore.dev>
-In-Reply-To: <522351@nixpkgs.nixlore.dev>
-References: <522351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: 6.6.2 -> 6.6.3
+Date: Thu, 28 May 2026 22:42:14 +0000
+Message-ID: <522506.r4385299207@nixpkgs.nixlore.dev>
+In-Reply-To: <522506@nixpkgs.nixlore.dev>
+References: <522506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522351#issuecomment-4568488046
-X-GitHub-Login: shibahex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522506#pullrequestreview-4385299207
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/colonelpanic8/nixpkgs/pull/1
+Approved.
 
-Ive made a pull request that got sandstorm insurgency, dark souls 3 and rocket league all working on my computer.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522506 --additional-package firefly-iii.tests`
+Commit: `971ffa19e0c849fe5ad684ff559b98a47eea3007`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- firefly-iii.tests
+- firefly-iii
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
