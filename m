@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zmberber" <zmberber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.simplicial: init at 1.0.1
-Date: Thu, 28 May 2026 21:05:27 +0000
-Message-ID: <505130.rc3320653087@nixpkgs.nixlore.dev>
-In-Reply-To: <505130.patch.882b21a6999c@nixpkgs.nixlore.dev>
-References: <505130@nixpkgs.nixlore.dev> <505130.patch.882b21a6999c@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2026 21:17:05 +0000
+Message-ID: <505130.c4568376031@nixpkgs.nixlore.dev>
+In-Reply-To: <505130@nixpkgs.nixlore.dev>
+References: <505130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505130#discussion_r3320653087
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505130#issuecomment-4568376031
+X-GitHub-Login: zmberber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/simplicial/default.nix b/pkgs/development/python-modules/simplicial/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  pname = "simplicial";
-> +  version = "1.0.1";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "simoninireland";
-> +    repo = "simplicial";
-> +    rev = "v${version}";
-
-```suggestion
-    tag = "v${version}";
-```
+@SuperSandro2000 Thank you for the review!  I force pushed the changes you suggested.
