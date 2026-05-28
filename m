@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] fetchgit: disable git maintenance
-Date: Thu, 28 May 2026 00:23:55 +0000
-Message-ID: <525073.merged.1779927835@nixpkgs.nixlore.dev>
-In-Reply-To: <525073@nixpkgs.nixlore.dev>
-References: <525073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bstone: 1.3.3 -> 1.3.4
+Date: Thu, 28 May 2026 00:28:04 +0000
+Message-ID: <525075.r4377032093@nixpkgs.nixlore.dev>
+In-Reply-To: <525075@nixpkgs.nixlore.dev>
+References: <525075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525073
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525075#pullrequestreview-4377032093
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1ce38c1d145e99415c72c91d3eb3b6447567061c.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
