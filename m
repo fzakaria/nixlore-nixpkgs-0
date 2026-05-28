@@ -1,32 +1,34 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] ffmpeg: add donationPage
-Date: Thu, 28 May 2026 05:41:29 +0000
-Message-ID: <525112.patch.41158df9abf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] vlc: add donationPage
+Date: Thu, 28 May 2026 05:41:30 +0000
+Message-ID: <525112.patch.e898225914fe@nixpkgs.nixlore.dev>
 In-Reply-To: <525112@nixpkgs.nixlore.dev>
 References: <525112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525112/commits/41158df9abf8fc10b9c988422bd2501c4e8a1f5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525112/commits/e898225914fe39985459fa395439649485f8fc7f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Good software deserves our money.
+
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
-(cherry picked from commit 780707890675c9db0d5227743ac02f4a8a4473f4)
+(cherry picked from commit 98f712b1fffab4024fec9cd801d3399f76aecdd5)
 ---
- pkgs/development/libraries/ffmpeg/generic.nix | 1 +
+ pkgs/by-name/vl/vlc/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 0b9142ed67a9..b1f682050f21 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -1063,6 +1063,7 @@ stdenv.mkDerivation (
-         No matter if they were designed by some standards committee, the community or
-         a corporation.
-       '';
-+      donationPage = "https://ffmpeg.org/donations.html";
-       license =
-         with lib.licenses;
-         [ lgpl21Plus ]
+diff --git a/pkgs/by-name/vl/vlc/package.nix b/pkgs/by-name/vl/vlc/package.nix
+index 77fa2e334641..5174bf62351b 100644
+--- a/pkgs/by-name/vl/vlc/package.nix
++++ b/pkgs/by-name/vl/vlc/package.nix
+@@ -314,6 +314,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Cross-platform media player and streaming server";
+     homepage = "https://www.videolan.org/vlc/";
++    donationPage = "https://www.videolan.org/contribute.html#money";
+     license = lib.licenses.lgpl21Plus;
+     maintainers = [ ];
+     platforms = lib.platforms.linux;
