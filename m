@@ -1,15 +1,20 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Merikei" <Merikei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/forgejo: allow extra arguments to service commands
-Date: Thu, 28 May 2026 21:46:45 +0000
-Message-ID: <525363.c4568612000@nixpkgs.nixlore.dev>
-In-Reply-To: <525363@nixpkgs.nixlore.dev>
-References: <525363@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pipx
+Date: Thu, 28 May 2026 21:49:05 +0000
+Message-ID: <525124.c4568625374@nixpkgs.nixlore.dev>
+In-Reply-To: <525124@nixpkgs.nixlore.dev>
+References: <525124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525363#issuecomment-4568612000
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525124#issuecomment-4568625374
+X-GitHub-Login: Merikei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's a good idea to investigate the `nixosTests.forgejo` failure on master I encountered. logs: [2k9nbmqmg0nvw6y658k039m02a3wsir1-vm-test-run-forgejo-sqlite3.drv.txt.gz](https://github.com/user-attachments/files/28369169/2k9nbmqmg0nvw6y658k039m02a3wsir1-vm-test-run-forgejo-sqlite3.drv.txt.gz)
+Just noticed this is a duplicate of https://github.com/NixOS/nixpkgs/issues/522307
+
+> Even with (pipx.overrideAttrs (old: { doCheck = false; })) there is same error.
+
+Should be `(pipx.overridePythonAttrs (old: { doCheck = false; }))`
+Verified this builds on unstable, however there's also [an alternative](https://github.com/aftix/cfg/commit/d36664aa1c3936746a1f9c0a710f4c6e590a2718) that only disables the offending checks (also builds on unstable)
