@@ -1,17 +1,24 @@
-From: "zinzilulo" <zinzilulo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-26.05] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
-Date: Thu, 28 May 2026 14:03:01 +0000
-Message-ID: <525192.c4564794212@nixpkgs.nixlore.dev>
-In-Reply-To: <525192@nixpkgs.nixlore.dev>
-References: <525192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.authlib: 1.7.0 -> 1.7.2
+Date: Thu, 28 May 2026 14:06:20 +0000
+Message-ID: <525220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525192#issuecomment-4564794212
-X-GitHub-Login: zinzilulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525220
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just to check, you have built them from this staging branch? I just can't run the builds myself now to check, but if everything builds on your machine this PR should be good. We branched off so recently that the diff applies sanely, so if it builds, I'm happy.
+Bot-based backport to `release-26.05`, triggered by a label in #523956.
 
-All of the packages I tested build successfully, so should be safe to merge.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525220
+base-commit: ec942ba042dad5ef097e2ef3a3effc034241f011
