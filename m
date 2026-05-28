@@ -1,39 +1,64 @@
-From: "yaaaarn" <30006414+yaaaarn@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] syshud: 0-unstable-2026-05-26 -> 0-unstable-2026-05-28
-Date: Thu, 28 May 2026 18:09:07 +0000
-Message-ID: <525286.patch.e7785649b782@nixpkgs.nixlore.dev>
-In-Reply-To: <525286@nixpkgs.nixlore.dev>
-References: <525286@nixpkgs.nixlore.dev>
+Subject: Kavita: IDOR in /api/Download/*
+Date: Thu, 28 May 2026 18:09:56 +0000
+Message-ID: <525287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525286/commits/e7785649b7822328293d88cdc8b3e0816cf99ff1
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525287
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syshud/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2026-44776](https://nvd.nist.gov/vuln/detail/CVE-2026-44776)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1751)
+- affected package maintainers: cc @Misterio77, @nevivurn
 
-diff --git a/pkgs/by-name/sy/syshud/package.nix b/pkgs/by-name/sy/syshud/package.nix
-index a7f862831a43..270ea691bc23 100644
---- a/pkgs/by-name/sy/syshud/package.nix
-+++ b/pkgs/by-name/sy/syshud/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "syshud";
--  version = "0-unstable-2026-05-26";
-+  version = "0-unstable-2026-05-28";
- 
-   src = fetchFromGitHub {
-     owner = "System64fumo";
-     repo = "syshud";
--    rev = "4b5957bc95172268ba390e435be8916c4d1e7238";
--    hash = "sha256-j2fCi1dgb9w2Hu9pVXUemcIyuX+Rn5wYEfID6qYEPm4=";
-+    rev = "4d0c4775fe38a14bd68fc654f8cc4ad624eed92a";
-+    hash = "sha256-3DqBg3RUaEJCG5o/pt2B/+m/8X+Ifu9uHLJpjzLo9t8=";
-   };
- 
-   postPatch = ''
+## Description
+
+Kavita is a cross platform reading server. Prior to 0.9.0, the download, size-check, and chapter metadata endpoints do not enforce library-level authorization. A low-privileged user who knows or guesses a chapterId, volumeId, or seriesId belonging to a library they are not assigned to can download the full file contents, query file sizes, and read metadata for that content. This affects /api/Download/volume-size, /api/Download/chapter-size, /api/Download/series-size, /api/Download/volume, /api/Download/chapter, /api/Download/series, and /api/Chapter. This vulnerability is fixed in 0.9.0.
+
+## References
+
+- [https://github.com/Kareadita/Kavita/security/advisories/GHSA-x3jq-95xw-gwvr](https://github.com/Kareadita/Kavita/security/advisories/GHSA-x3jq-95xw-gwvr) (`x_refsource_CONFIRM`, `exploit`)
+
+**5.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+Affected packages
+- `kavita` (0.8.7@nixos-25.11, 0.8.8.3@nixos-unstable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/525287
