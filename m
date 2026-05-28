@@ -1,50 +1,57 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Authlib: Open Redirect in Authlib OIDC Implicit/Hybrid Authorization
-Date: Thu, 28 May 2026 18:10:37 +0000
-Message-ID: <525299@nixpkgs.nixlore.dev>
+Subject: HTTP::Daemon versions before 6.17 for Perl allow OS command injection via send_file()
+Date: Thu, 28 May 2026 18:10:38 +0000
+Message-ID: <525300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525300
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-44681](https://nvd.nist.gov/vuln/detail/CVE-2026-44681)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1763)
-- affected package maintainers: cc @flokli
+- [CVE-2026-8450](https://nvd.nist.gov/vuln/detail/CVE-2026-8450)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1764)
 
 ## Description
 
-Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.6.12 and 1.7.1, an unauthenticated open redirect in Authlib's OpenIDImplicitGrant and OpenIDHybridGrant authorization endpoint lets a remote attacker cause the authorization server to issue an HTTP 302 to an attacker-chosen URL by submitting an authorization request that omits the openid scope. This vulnerability is fixed in 1.6.12 and 1.7.1.
+HTTP::Daemon versions before 6.17 for Perl allow OS command injection via send_file().
+
+send_file() opens its string argument with Perl's 2-arg open(). The 2-arg form interprets magic prefixes: '| cmd' and 'cmd |' open a pipe to a subprocess, '> path' and '>> path' open the path for write or append.
+
+Untrusted input passed to send_file() can run OS commands at the daemon process UID. The read-pipe form ('cmd |') also leaks subprocess stdout into the HTTP response body. The write-mode forms can create or truncate files at attacker chosen paths.
 
 ## References
 
-- [https://github.com/authlib/authlib/security/advisories/GHSA-r95x-qfjj-fjj2](https://github.com/authlib/authlib/security/advisories/GHSA-r95x-qfjj-fjj2) (`x_refsource_CONFIRM`)
+- https://github.com/libwww-perl/HTTP-Daemon/pull/89 (`issue-tracking`)
+- https://github.com/libwww-perl/HTTP-Daemon/commit/945d35141d94490f749640bd4390acd6a2193995.patch (`patch`)
+- https://metacpan.org/release/OALDERS/HTTP-Daemon-6.17/changes (`release-notes`)
+- http://www.openwall.com/lists/oss-security/2026/05/27/5
 
-**6.1 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N
+**9.1 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Changed (C)
-- Confidentiality (C): Low (L)
-- Integrity (I): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
 - Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): Low (L)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
 - Modified Availability (MA): None (N)
 
 Affected packages
-- `python312Packages.authlib` (1.6.11@nixos-25.11)
-- `python313Packages.authlib` (1.6.11@nixos-25.11, 1.7.0@nixos-unstable)
-- `python314Packages.authlib` (1.7.0@nixos-unstable)
+- `perlPackages.HTTPDaemon` (6.16@nixos-25.11, 6.16@nixos-unstable)
+- `perl5Packages.HTTPDaemon` (6.16@nixos-unstable)
+- `perl538Packages.HTTPDaemon` (6.16@nixos-25.11)
+- `perl540Packages.HTTPDaemon` (6.16@nixos-25.11)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/525299
+GitHub: https://github.com/NixOS/nixpkgs/issues/525300
