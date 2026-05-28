@@ -1,50 +1,138 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kronometer: migrate to pkgs/by-name
-Date: Thu, 28 May 2026 23:37:20 +0000
-Message-ID: <525390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kronometer: migrate to pkgs/by-name
+Date: Thu, 28 May 2026 23:37:21 +0000
+Message-ID: <525390.patch.efa2e56fdb2d@nixpkgs.nixlore.dev>
+In-Reply-To: <525390@nixpkgs.nixlore.dev>
+References: <525390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525390/commits/efa2e56fdb2db0386e4e53195bacc969fd1380d1
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also drops one of the 4 remaining `kdePackages.callPackage` in pkgs/top-level/all-packages.nix.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525390
-base-commit: d5d8cdae1edd19e52d59aeeb3e19b640cda98e5c
+ pkgs/by-name/kr/kronometer/package.nix | 43 +++++++++++++++++++++++
+ pkgs/tools/misc/kronometer/default.nix | 48 --------------------------
+ pkgs/top-level/all-packages.nix        |  2 --
+ 3 files changed, 43 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/by-name/kr/kronometer/package.nix
+ delete mode 100644 pkgs/tools/misc/kronometer/default.nix
+
+diff --git a/pkgs/by-name/kr/kronometer/package.nix b/pkgs/by-name/kr/kronometer/package.nix
+new file mode 100644
+index 000000000000..c69f64ff6d75
+--- /dev/null
++++ b/pkgs/by-name/kr/kronometer/package.nix
+@@ -0,0 +1,43 @@
++{
++  fetchFromGitLab,
++  stdenv,
++  lib,
++  cmake,
++  kdePackages,
++  qt6,
++}:
++
++stdenv.mkDerivation {
++  pname = "kronometer";
++  version = "2.3.0-unstable-2026-04-06";
++
++  src = fetchFromGitLab {
++    domain = "invent.kde.org";
++    owner = "utilities";
++    repo = "kronometer";
++    rev = "ca1e662f4e58540bd072982103204fa1418f5657";
++    hash = "sha256-IhKlFGxUqr7wKcNKnRA6gK9QJeR0QyQaSwYlIsr0wyE=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    kdePackages.extra-cmake-modules
++    kdePackages.kdoctools
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    kdePackages.kconfig
++    kdePackages.kcrash
++    kdePackages.kwidgetsaddons
++    kdePackages.kxmlgui
++  ];
++
++  meta = {
++    homepage = "https://kde.org/applications/utilities/kronometer/";
++    description = "Stopwatch application";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ peterhoeg ];
++    mainProgram = "kronometer";
++  };
++}
+diff --git a/pkgs/tools/misc/kronometer/default.nix b/pkgs/tools/misc/kronometer/default.nix
+deleted file mode 100644
+index bc24c8869673..000000000000
+--- a/pkgs/tools/misc/kronometer/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{
+-  fetchFromGitLab,
+-  stdenv,
+-  lib,
+-  cmake,
+-  extra-cmake-modules,
+-  kdoctools,
+-  wrapQtAppsHook,
+-  kconfig,
+-  kcrash,
+-  kwidgetsaddons,
+-  kxmlgui,
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "kronometer";
+-  version = "2.3.0-unstable-2026-04-06";
+-
+-  src = fetchFromGitLab {
+-    domain = "invent.kde.org";
+-    owner = "utilities";
+-    repo = "kronometer";
+-    rev = "ca1e662f4e58540bd072982103204fa1418f5657";
+-    hash = "sha256-IhKlFGxUqr7wKcNKnRA6gK9QJeR0QyQaSwYlIsr0wyE=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    extra-cmake-modules
+-    kdoctools
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    kconfig
+-    kcrash
+-    kwidgetsaddons
+-    kxmlgui
+-  ];
+-
+-  meta = {
+-    homepage = "https://kde.org/applications/utilities/kronometer/";
+-    description = "Stopwatch application";
+-    license = lib.licenses.gpl2Only;
+-    maintainers = with lib.maintainers; [ peterhoeg ];
+-    mainProgram = "kronometer";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d0e11e21108..78131ec10b8d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2580,8 +2580,6 @@ with pkgs;
+     inherit (darwin) sigtool;
+   };
+ 
+-  kronometer = kdePackages.callPackage ../tools/misc/kronometer { };
+-
+   limine-full = limine.override { enableAll = true; };
+ 
+   logstash7 = callPackage ../tools/misc/logstash/7.x.nix {
