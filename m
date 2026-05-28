@@ -1,15 +1,27 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] colmap: cleanup, fix on aarch64-linux and darwin
-Date: Thu, 28 May 2026 17:21:47 +0000
-Message-ID: <524173.c4566570501@nixpkgs.nixlore.dev>
-In-Reply-To: <524173@nixpkgs.nixlore.dev>
-References: <524173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazyspotify: init at 0.5.1
+Date: Thu, 28 May 2026 18:57:05 +0000
+Message-ID: <524059.rc3320040824@nixpkgs.nixlore.dev>
+In-Reply-To: <524059.patch.134397760f23@nixpkgs.nixlore.dev>
+References: <524059@nixpkgs.nixlore.dev> <524059.patch.134397760f23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524173#issuecomment-4566570501
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524059#discussion_r3320040824
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, let's only apply the SANITIZE_PR patch on aarch64 because upstream they seem a bit dubious about it.
+> diff --git a/pkgs/by-name/la/lazyspotify/package.nix b/pkgs/by-name/la/lazyspotify/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +    '';
+> +
+> +    meta = {
+> +      description = "Librespot daemon tailored for lazyspotify";
+> +      mainProgram = "lazyspotify-librespot";
+> +      license = lib.licenses.gpl3Plus;
+> +    };
+> +  });
+
+How about packaging this as a package on its own ?
