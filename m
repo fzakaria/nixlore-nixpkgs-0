@@ -1,57 +1,76 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.composer: 2.9.8 -> 2.10.0
-Date: Thu, 28 May 2026 12:26:56 +0000
-Message-ID: <525197.patch.73195e42ae1d@nixpkgs.nixlore.dev>
-In-Reply-To: <525197@nixpkgs.nixlore.dev>
-References: <525197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfspeedtest: fix build on darwin
+Date: Thu, 28 May 2026 12:27:36 +0000
+Message-ID: <525193.c4563965937@nixpkgs.nixlore.dev>
+In-Reply-To: <525193@nixpkgs.nixlore.dev>
+References: <525193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525197/commits/73195e42ae1d040f277f3bbabfd5fd51e15be6dc
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525193#issuecomment-4563965937
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/composer/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index 5af696920a9d..ea1349feb366 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -13,13 +13,14 @@
- }:
- php.buildComposerProject2 (finalAttrs: {
-   pname = "composer";
--  version = "2.9.8";
-+  version = "2.10.0";
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "composer";
-     repo = "composer";
-     tag = finalAttrs.version;
--    hash = "sha256-g9r6l0qjpAxVw0q3wbrUstnq2lISMSLgr13FsjcnHDQ=";
-+    hash = "sha256-DMwkArGYtrfWGCNjkD3hzRLXAV24KlntyydduZxKc/0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -33,7 +34,7 @@ php.buildComposerProject2 (finalAttrs: {
-     inherit (finalAttrs.passthru) pharHash;
-   };
- 
--  vendorHash = "sha256-GNu1BMKPi0SKH6+456NPnAVuNOk2ylONogtLygdi1y8=";
-+  vendorHash = "sha256-LlhB1Qo/tp2YcNAqwl3OS2QCN/SoZpeVYHMct5LsmXM=";
- 
-   postInstall = ''
-     wrapProgram $out/bin/composer \
-@@ -55,7 +56,7 @@ php.buildComposerProject2 (finalAttrs: {
-   # use together with the version from this package to keep the
-   # bootstrap phar file up-to-date together with the end user composer
-   # package.
--  passthru.pharHash = "sha256-WbLFDhDK+g2O/Bnt6aMm14LwlsZ0omuvmM8ELOI96JA=";
-+  passthru.pharHash = "sha256-o0ZTiFGYjq0RHRHjy9fTcu66RKvQr0EuCYkNPCHqbDE=";
- 
-   meta = {
-     changelog = "https://github.com/composer/composer/releases/tag/${finalAttrs.version}";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 525193`
+Commit: [`bdec0b7d1684ea6b9ff89996dff025c26abe090f`](https://github.com/NixOS/nixpkgs/commit/bdec0b7d1684ea6b9ff89996dff025c26abe090f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bdec0b7d1684ea6b9ff89996dff025c26abe090f..pull/525193/head))
+Merge: [`b315db8dc83402647721c401073a4b12fa34adbd`](https://github.com/NixOS/nixpkgs/commit/b315db8dc83402647721c401073a4b12fa34adbd)
+
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/26574339970
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-525193-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://cache.ysun.co/public' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  public:Y9EARSt+KLUY1JrY4X8XWmzs6uD+Zh2hRqN9eCUg55U=
+  ' \
+  /nix/store/l9xnm0j6ixgbf4bwnsb7zygz59brbsic-cfspeedtest-2.2.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-525193-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://cache.ysun.co/public' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  public:Y9EARSt+KLUY1JrY4X8XWmzs6uD+Zh2hRqN9eCUg55U=
+  ' \
+  /nix/store/07cdbkyfps4895ni3jing17d5r63i6gx-cfspeedtest-2.2.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-525193-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://cache.ysun.co/public' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  public:Y9EARSt+KLUY1JrY4X8XWmzs6uD+Zh2hRqN9eCUg55U=
+  ' \
+  /nix/store/ly7wr5am22jmfvvjb117nmni9gcag450-cfspeedtest-2.2.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cfspeedtest
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cfspeedtest
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cfspeedtest
