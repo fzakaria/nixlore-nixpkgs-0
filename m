@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_13_3: init at 13.3.0
-Date: Thu, 28 May 2026 07:31:38 +0000
-Message-ID: <525130.c4561731509@nixpkgs.nixlore.dev>
-In-Reply-To: <525130@nixpkgs.nixlore.dev>
-References: <525130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202605271 -> 0.1.202605281
+Date: Thu, 28 May 2026 07:33:26 +0000
+Message-ID: <525123.c4561742555@nixpkgs.nixlore.dev>
+In-Reply-To: <525123@nixpkgs.nixlore.dev>
+References: <525123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525130#issuecomment-4561731509
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525123#issuecomment-4561742555
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 525130 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package cudaPackages_13_3.tests.redists-installed --package cudaPackages_13_3.tests.redists-unpacked --package cudaPackages_13_3.cudatoolkit`
-Commit: `fe55e1a3787ab10fa79b35f0ac35a8df821965b7`
+Command: `nixpkgs-review pr 525123`
+Commit: `254e0c4c97bfab95c5fda7c84b4ea2b492d64411`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 5 packages built:
 
-- cudaPackages_13_3.tests.redists-installed
-- cudaPackages_13_3.tests.redists-unpacked
+- prowler
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
