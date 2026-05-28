@@ -1,38 +1,37 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazygit: 0.62.0 -> 0.62.1
-Date: Thu, 28 May 2026 18:21:48 +0000
-Message-ID: <525308.patch.509e6a929c98@nixpkgs.nixlore.dev>
-In-Reply-To: <525308@nixpkgs.nixlore.dev>
-References: <525308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stasis: 1.1.0 -> 1.2.0
+Date: Thu, 28 May 2026 18:21:58 +0000
+Message-ID: <525231.c4567020279@nixpkgs.nixlore.dev>
+In-Reply-To: <525231@nixpkgs.nixlore.dev>
+References: <525231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525308/commits/509e6a929c98d3f024399e8783baae31ca522336
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525231#issuecomment-4567020279
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lazygit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/la/lazygit/package.nix b/pkgs/by-name/la/lazygit/package.nix
-index bcbcc9335b47..6ce5b4d2238f 100644
---- a/pkgs/by-name/la/lazygit/package.nix
-+++ b/pkgs/by-name/la/lazygit/package.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "lazygit";
--  version = "0.62.0";
-+  version = "0.62.1";
- 
-   src = fetchFromGitHub {
-     owner = "jesseduffield";
-     repo = "lazygit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-D0Sg6FnbashNYTxM2HymJfRR8Ozric2c/IHnHKXuC+0=";
-+    hash = "sha256-JBSsLfng0W7uIbm6Jl/uDqYkl9cP+snbmDV9a83ZnR8=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 525231`
+Commit: [`6863de878ee2aefd8f00d28b4a8a87c760442f40`](https://github.com/NixOS/nixpkgs/commit/6863de878ee2aefd8f00d28b4a8a87c760442f40) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6863de878ee2aefd8f00d28b4a8a87c760442f40..pull/525231/head))
+Merge: [`a97c568e635619e1b57ba9ee0e5b18e0d76b472b`](https://github.com/NixOS/nixpkgs/commit/a97c568e635619e1b57ba9ee0e5b18e0d76b472b)
+
+Logs: https://github.com/nartsisss/nixpkgs-review-gha/actions/runs/26593582444
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stasis
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stasis
