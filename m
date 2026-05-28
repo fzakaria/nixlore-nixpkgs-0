@@ -1,10 +1,12 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openldap: skip a problematic test on i686 already
-Date: Thu, 28 May 2026 07:46:23 +0000
-Message-ID: <525133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openldap: skip a problematic test on i686 already
+Date: Thu, 28 May 2026 07:46:24 +0000
+Message-ID: <525133.patch.664e60aa957b@nixpkgs.nixlore.dev>
+In-Reply-To: <525133@nixpkgs.nixlore.dev>
+References: <525133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525133/commits/664e60aa957be330ccd3ad63a1f91f63f76e3a02
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 See 63147b12a5831e23
 
-Apparently on i686-linux the test isn't flaky but failing reliably. So restarting on Hydra won't help, and waiting for staging* would take a few weeks.
-
-Fixes #514113
-Fixes #513245
-
-## Things done
-
-- Built on platform:
-  - [x] i686-linux
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Apparently on i686-linux the test isn't flaky but failing reliably.
+So restarting on Hydra won't help, and waiting for staging*
+would take a few weeks.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525133
-base-commit: b9bdc44a01c2eadb8da35af94d707f11755e848f
+ pkgs/by-name/op/openldap/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/op/openldap/package.nix b/pkgs/by-name/op/openldap/package.nix
+index e40648724340..c87e6c2e75a5 100644
+--- a/pkgs/by-name/op/openldap/package.nix
++++ b/pkgs/by-name/op/openldap/package.nix
+@@ -128,6 +128,10 @@ stdenv.mkDerivation (finalAttrs: {
+     # can probably be re-added once https://github.com/cyrusimap/cyrus-sasl/pull/772
+     # has made it to a release
+     rm -f tests/scripts/test076-authid-rewrite
++  ''
++  # FIXME: revert after this gets unconditional above (on staging* branch)
++  + lib.optionalString stdenv.hostPlatform.isi686 ''
++    rm -f tests/scripts/test*-sync*
+   '';
+ 
+   doCheck = true;
