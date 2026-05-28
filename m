@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine-full: 12.3.0 -> 12.3.1
-Date: Thu, 28 May 2026 04:41:03 +0000
-Message-ID: <524655.c4560880919@nixpkgs.nixlore.dev>
-In-Reply-To: <524655@nixpkgs.nixlore.dev>
-References: <524655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qcs-sdk-python: 0.26.1 -> 0.26.2
+Date: Thu, 28 May 2026 04:59:44 +0000
+Message-ID: <525000.c4560958511@nixpkgs.nixlore.dev>
+In-Reply-To: <525000@nixpkgs.nixlore.dev>
+References: <525000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524655#issuecomment-4560880919
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525000#issuecomment-4560958511
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #525107
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525000`
+Commit: `33bb665a2514bd9d7219a8c3e39e8cb5ffe76abe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.qcs-sdk-python
+- python314Packages.qcs-sdk-python
