@@ -1,17 +1,24 @@
-From: "loucass003" <loucass003@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimevr: 18.2.0 -> 20.1.0
-Date: Thu, 28 May 2026 16:47:04 +0000
-Message-ID: <511205.r4382959060@nixpkgs.nixlore.dev>
-In-Reply-To: <511205@nixpkgs.nixlore.dev>
-References: <511205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caffe: migrate to by-name, modernize
+Date: Thu, 28 May 2026 21:39:41 +0000
+Message-ID: <511179.rc3320824330@nixpkgs.nixlore.dev>
+In-Reply-To: <511179.patch.d6c28e8e1fca@nixpkgs.nixlore.dev>
+References: <511179@nixpkgs.nixlore.dev> <511179.patch.d6c28e8e1fca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511205#pullrequestreview-4382959060
-X-GitHub-Login: loucass003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511179#discussion_r3320824330
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ca/caffe/package.nix b/pkgs/by-name/ca/caffe/package.nix
+> @@ -9,16 +10,17 @@
+>    gflags,
+>    glog,
+>    hdf5-cpp,
+> -  opencv4,
+> +  opencv4WithoutCuda,
+> +  opencv4 ? opencv4WithoutCuda, # Used only for image loading
 
-Reviewed-by: loucass003 <loucass003@users.noreply.github.com>
+I don't think `opencv4 ? opencv4WithoutCuda` would work as intended, as `opencv4` is already a valid attribute?
