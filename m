@@ -1,32 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse-lts: 26.3.10.62-lts -> 26.3.12.3-lts
-Date: Thu, 28 May 2026 19:48:35 +0000
-Message-ID: <525325.patch.b5b5a3d24bd7@nixpkgs.nixlore.dev>
-In-Reply-To: <525325@nixpkgs.nixlore.dev>
-References: <525325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: 9.0.2 -> 9.0.4
+Date: Thu, 28 May 2026 19:49:59 +0000
+Message-ID: <525166.c4567654256@nixpkgs.nixlore.dev>
+In-Reply-To: <525166@nixpkgs.nixlore.dev>
+References: <525166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525325/commits/b5b5a3d24bd76e9201a0a71d2f2deebdf1704b0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525166#issuecomment-4567654256
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickhouse/lts.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clickhouse/lts.nix b/pkgs/by-name/cl/clickhouse/lts.nix
-index 2dbde7ae2868..d039c92c54f7 100644
---- a/pkgs/by-name/cl/clickhouse/lts.nix
-+++ b/pkgs/by-name/cl/clickhouse/lts.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "26.3.10.62-lts";
--  rev = "e1c11930c28196f954a93287e43c1aa112c8c607";
--  hash = "sha256-2vU3PRJISFqrh1KWRKub95QA0cawWGP+wzrn2Kwo5Bc=";
-+  version = "26.3.12.3-lts";
-+  rev = "d23c7536b980c34b39c850b08ef23c509f06aaaa";
-+  hash = "sha256-xM+dqOSNa4rMaCGgz86UCdF3szwXgYr5vH1Ov7y4X08=";
-   lts = true;
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 525166`
+Commit: [`aa9f3b782453220436e0707cc4609b434dcdf48a`](https://github.com/NixOS/nixpkgs/commit/aa9f3b782453220436e0707cc4609b434dcdf48a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aa9f3b782453220436e0707cc4609b434dcdf48a..pull/525166/head))
+Merge: [`50cd3dfe7a340196f3072af397ab8c3d12556a7a`](https://github.com/NixOS/nixpkgs/commit/50cd3dfe7a340196f3072af397ab8c3d12556a7a)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/26597138630
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zotero
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zotero
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zotero
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zotero
