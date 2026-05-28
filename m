@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Kristoffer_Plagborg_Bak_S=C3=B8rensen?= <kristoffer.plagborgbak.soerensen@beumer.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] git-absorb: install nushell completion
-Date: Thu, 28 May 2026 12:24:26 +0000
-Message-ID: <525196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-absorb: install nushell completion
+Date: Thu, 28 May 2026 12:24:27 +0000
+Message-ID: <525196.patch.ca49d349d853@nixpkgs.nixlore.dev>
+In-Reply-To: <525196@nixpkgs.nixlore.dev>
+References: <525196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525196/commits/ca49d349d853c01d1d9a6c3d4531b2ce2fb68010
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #525185.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4b43c64139a50f349ecc3ce22070fd870c449fa2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525196
-base-commit: d3de62524af8e7a415b6a92a2a0fd1c915c7d273
+ pkgs/by-name/gi/git-absorb/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gi/git-absorb/package.nix b/pkgs/by-name/gi/git-absorb/package.nix
+index 45946deb11e1..827fd5884dfc 100644
+--- a/pkgs/by-name/gi/git-absorb/package.nix
++++ b/pkgs/by-name/gi/git-absorb/package.nix
+@@ -42,7 +42,8 @@ rustPlatform.buildRustPackage rec {
+     installShellCompletion --cmd git-absorb \
+       --bash <($out/bin/git-absorb --gen-completions bash) \
+       --fish <($out/bin/git-absorb --gen-completions fish) \
+-      --zsh <($out/bin/git-absorb --gen-completions zsh)
++      --zsh <($out/bin/git-absorb --gen-completions zsh) \
++      --nushell <($out/bin/git-absorb --gen-completions nushell)
+   '';
+ 
+   meta = {
