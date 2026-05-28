@@ -1,54 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pylance: 6.0.1 -> 7.0.0
-Date: Thu, 28 May 2026 08:59:41 +0000
-Message-ID: <525038.c4562358629@nixpkgs.nixlore.dev>
-In-Reply-To: <525038@nixpkgs.nixlore.dev>
-References: <525038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] zellijPlugins: add more plugins
+Date: Thu, 28 May 2026 08:59:45 +0000
+Message-ID: <524984.rc3316561439@nixpkgs.nixlore.dev>
+In-Reply-To: <524984.rc3313949948@nixpkgs.nixlore.dev>
+References: <524984@nixpkgs.nixlore.dev> <524984.rc3313949948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525038#issuecomment-4562358629
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984#discussion_r3316561439
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ze/zellij/plugins/rust/jbz.nix b/pkgs/by-name/ze/zellij/plugins/rust/jbz.nix
+> @@ -27,6 +27,5 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      homepage = "https://github.com/nim65s/jbz";
+>      changelog = "https://github.com/nim65s/jbz/releases/tag/${finalAttrs.src.tag}";
+>      license = lib.licenses.mit;
+> -    maintainers = with lib.maintainers; [ PerchunPak ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Wrapper doesn't override the list of maintainers, it only _adds_ us two to it
 
-Command: `nixpkgs-review pr 525038`
-Commit: `07226ef403749624ecea53bd45c2129ff032be90`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- crewai (python313Packages.crewai)
-- python313Packages.lancedb
-- python313Packages.pylance
-- python314Packages.crewai
-- python314Packages.lancedb
-- python314Packages.pylance
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- crewai (python313Packages.crewai)
-- python313Packages.lancedb
-- python313Packages.pylance
-- python314Packages.crewai
-- python314Packages.lancedb
-- python314Packages.pylance
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.lancedb
-- python313Packages.pylance
-- python314Packages.lancedb
-- python314Packages.pylance
+https://github.com/PerchunPak/nixpkgs/blob/4a5fa7c7301b182d9d19cdbf989ef73383839d55/pkgs/by-name/ze/zellij/plugins/default.nix#L48
