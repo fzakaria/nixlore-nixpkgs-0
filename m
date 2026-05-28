@@ -1,51 +1,62 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "victorhooi" <victorhooi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashunit: 0.26.0 -> 0.36.0
-Date: Thu, 28 May 2026 13:33:25 +0000
-Message-ID: <525151.c4564476754@nixpkgs.nixlore.dev>
-In-Reply-To: <525151@nixpkgs.nixlore.dev>
-References: <525151@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_atuin_18.15.2_=E2=86=92_18.16.1?=
+Date: Thu, 28 May 2026 13:35:05 +0000
+Message-ID: <525208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525151#issuecomment-4564476754
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525208
+X-GitHub-Login: victorhooi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 525151`
-Commit: [`ac4c3a0427232d8f60a85ab3f6032ecde7b41e0f`](https://github.com/NixOS/nixpkgs/commit/ac4c3a0427232d8f60a85ab3f6032ecde7b41e0f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac4c3a0427232d8f60a85ab3f6032ecde7b41e0f..pull/525151/head))
-Merge: [`12bbddb186c43561033e33976d19c81149b8b79c`](https://github.com/NixOS/nixpkgs/commit/12bbddb186c43561033e33976d19c81149b8b79c)
+### Package name
 
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/26575962765
+atuin
 
----
-### `x86_64-linux`
+### Upstream version
 
-  :white_check_mark: 1 package built:
+18.16.1
 
-- bashunit
+### Nixpkgs version
 
----
-### `aarch64-linux`
+18.15.2
 
-  :white_check_mark: 1 package built:
+### Changelog
 
-- bashunit
+https://github.com/atuinsh/atuin/releases/tag/v18.16.1
 
----
-### `x86_64-darwin` (sandbox = relaxed)
+### Additional context
 
-  :white_check_mark: 1 package built:
+_No response_
 
-- bashunit
+### Notify maintainers
+
+@SuperSandro2000  @Sciencentistguy  @0x4A6F  @r-vdp 
+
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- bashunit
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/525208
