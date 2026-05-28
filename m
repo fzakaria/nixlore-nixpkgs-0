@@ -1,18 +1,15 @@
-From: "Merikei" <Merikei@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pipx
-Date: Thu, 28 May 2026 21:57:50 +0000
-Message-ID: <525124.c4568677432@nixpkgs.nixlore.dev>
-In-Reply-To: <525124@nixpkgs.nixlore.dev>
-References: <525124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: fix the checks phase
+Date: Thu, 28 May 2026 21:58:50 +0000
+Message-ID: <525353.merged.1780005530@nixpkgs.nixlore.dev>
+In-Reply-To: <525353@nixpkgs.nixlore.dev>
+References: <525353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525124#issuecomment-4568677432
-X-GitHub-Login: Merikei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525353
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also notice you have `uv` package.
-Just noticed it [provides](https://search.nixos.org/packages?channel=26.05&query=uvx#show=uv) `uvx` which Gentoo [suggests using](https://bugs.gentoo.org/971387#c0) “If you need pipx functionality” with their recent removal of `pipx` because of tests that are hard to pass offline.
-
-Edit: note warning in package details about it using dynamically-linked libraries by default
+Merged into master as 001af4cb3abe18b4f13f9780b5ebc3dafb0b87e6.
