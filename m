@@ -1,62 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] home-assistant-custom-components.homematicip_local: 2.6.0 -> 2.7.3
-Date: Thu, 28 May 2026 09:42:22 +0000
-Message-ID: <517482.c4562707720@nixpkgs.nixlore.dev>
-In-Reply-To: <517482@nixpkgs.nixlore.dev>
-References: <517482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whatstyle: migrate to by-name, modernize derivation
+Date: Thu, 28 May 2026 21:38:23 +0000
+Message-ID: <517448.merged.1780004303@nixpkgs.nixlore.dev>
+In-Reply-To: <517448@nixpkgs.nixlore.dev>
+References: <517448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517482#issuecomment-4562707720
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517448
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 517482`
-Commit: `ccf59b91bb3b3d2826691b0ac42feae84455fd23`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- home-assistant-custom-components.homematicip_local
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.aiohomematic-test-support
-- python313Packages.openccu-data
-- python313Packages.pydevccu
-- python314Packages.aiohomematic
-- python314Packages.aiohomematic-config
-- python314Packages.aiohomematic-test-support
-- python314Packages.openccu-data
-- python314Packages.pydevccu
-
----
-
-home-assistant-custom-components.homematicip_local
-<pre>ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_6button_all_subtypes[action_left_bottom_long-5-press_long] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_6button_all_subtypes[action_right_bottom_short-6-press_short] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_6button_all_subtypes[action_right_bottom_long-6-press_long] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_1_short-1-press_short] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_1_long-1-press_long] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_2_short-2-press_short] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_2_long-2-press_long] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_3_short-3-press_short] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_3_long-3-press_long] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_4_short-4-press_short] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_4_long-4-press_long] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_5_short-5-press_short] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_5_long-5-press_long] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_6_short-6-press_short] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_6_long-6-press_long] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_7_short-7-press_short] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_7_long-7-press_long] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_8_short-8-press_short] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-ERROR tests/test_blueprints.py::TestAllButtonSubtypes::test_8button_all_subtypes[action_8_long-8-press_long] - PermissionError: [Errno 13] Permission denied: &#x27;/nix/store/mprgpp76wndxc1jd...
-======================= 738 passed, 65 errors in 23.77s ========================</pre>
+Merged into master as 18b211eb4e94c105e49d96af4a00b9fcd1edca4b.
