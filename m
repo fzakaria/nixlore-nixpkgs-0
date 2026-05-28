@@ -1,38 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] poezio: 0.16 -> 0.18
-Date: Thu, 28 May 2026 07:05:19 +0000
-Message-ID: <524894.c4561564665@nixpkgs.nixlore.dev>
-In-Reply-To: <524894@nixpkgs.nixlore.dev>
-References: <524894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] zellijPlugins: add more plugins
+Date: Thu, 28 May 2026 07:10:30 +0000
+Message-ID: <524984.r4378671421@nixpkgs.nixlore.dev>
+In-Reply-To: <524984@nixpkgs.nixlore.dev>
+References: <524984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524894#issuecomment-4561564665
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984#pullrequestreview-4378671421
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+yeah... i agree... i don't want to be that guy, but these at the very minimum probably need to be separate commits for git bisect purposes at the least. but maybe not necessary.
 
-Command: `nixpkgs-review pr 524894`
-Commit: `3ed300907a6b5ccd3d963cea89d98c4fd4317025`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- errbot
-- poezio
-- prometheus-xmpp-alerts
-- python313Packages.aioharmony
-- python313Packages.gekitchen
-- python313Packages.slixmpp
-- python313Packages.slixmpp-omemo
-- python314Packages.aioharmony
-- python314Packages.gekitchen
-- python314Packages.slixmpp
-- python314Packages.slixmpp-omemo
-- tests.home-assistant-components.harmony
+I think a few separate PRs is needed more, though. 11k lines of code is just a lot.
