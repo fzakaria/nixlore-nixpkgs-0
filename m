@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libpsl: remove gtk-doc dependency
-Date: Thu, 28 May 2026 03:18:25 +0000
-Message-ID: <525096.closed.1779938305@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2026 03:18:27 +0000
+Message-ID: <525096.reopened.1779938307@nixpkgs.nixlore.dev>
 In-Reply-To: <525096@nixpkgs.nixlore.dev>
 References: <525096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
