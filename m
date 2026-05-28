@@ -1,17 +1,24 @@
-From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgit: init at 1.1.3
-Date: Thu, 28 May 2026 13:42:04 +0000
-Message-ID: <518355.c4564568525@nixpkgs.nixlore.dev>
-In-Reply-To: <518355@nixpkgs.nixlore.dev>
-References: <518355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dalfox: 2.12.0 -> 2.13.0
+Date: Thu, 28 May 2026 17:52:34 +0000
+Message-ID: <518391.c4566798523@nixpkgs.nixlore.dev>
+In-Reply-To: <518391@nixpkgs.nixlore.dev>
+References: <518391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518355#issuecomment-4564568525
-X-GitHub-Login: Ra77a3l3-jar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518391#issuecomment-4566798523
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since #519915 was merged. If you rebase on master you can remove the workarounds for `nim_builder`.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-thank you for updating the builder
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-518391-to-release-25.11 origin/release-25.11
+cd .worktree/backport-518391-to-release-25.11
+git switch --create backport-518391-to-release-25.11
+git cherry-pick -x 1d6b342ccdf71e2e12fed6789a83810afe9f5d57
+```
