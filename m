@@ -1,27 +1,24 @@
-From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meandmyshadow: init at 0-unstable-2024-12-12
-Date: Thu, 28 May 2026 17:32:33 +0000
-Message-ID: <525227.rc3319611484@nixpkgs.nixlore.dev>
-In-Reply-To: <525227.rc3318926877@nixpkgs.nixlore.dev>
-References: <525227@nixpkgs.nixlore.dev> <525227.rc3318926877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] monero-{cli,gui}: 0.18.4.6 -> 0.18.5.0
+Date: Thu, 28 May 2026 17:40:47 +0000
+Message-ID: <525264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525227#discussion_r3319611484
-X-GitHub-Login: yet-another-npc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525264
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meandmyshadow/package.nix b/pkgs/by-name/me/meandmyshadow/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +  lua5_3,
-> +  libx11,
-> +  makeWrapper,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "meandmyshadow";
-> +  version = "0-unstable-2024-12-12";
+Bot-based backport to `release-26.05`, triggered by a label in #524694.
 
-Yes I though of using that but got saw that the tag is from 2018 and the latest commit is from 2024. I will update with the above version.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525264
+base-commit: 97852de5fa6bea57256a582f189f2043d402aced
