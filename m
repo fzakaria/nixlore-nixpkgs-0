@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/40] build-support/php: improve PHP builder stability
-Date: Wed, 27 May 2026 21:44:48 +0000
-Message-ID: <459254.rc3314016253@nixpkgs.nixlore.dev>
-In-Reply-To: <459254.patch.00824371bbf4@nixpkgs.nixlore.dev>
-References: <459254@nixpkgs.nixlore.dev> <459254.patch.00824371bbf4@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2026 09:11:49 +0000
+Message-ID: <459254.rc3316628145@nixpkgs.nixlore.dev>
+In-Reply-To: <459254.rc3314016253@nixpkgs.nixlore.dev>
+References: <459254@nixpkgs.nixlore.dev> <459254.rc3314016253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254#discussion_r3314016253
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254#discussion_r3316628145
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  cp -r "${composerVendor}/${COMPOSER_VENDOR_DIR}" .
 > +  chmod -R +w "${COMPOSER_VENDOR_DIR}"
 
-Some composer plugins like the one used in mediawiki installs the extensions not in the vendor directory but in the extension directory next to it. That is since this change no longer possible and causes a cache miss.
+We have additional paths added in https://github.com/NixOS/nixpkgs/pull/475201/changes#diff-3ae8e0b0e976564b5452156a8060bce56015c4f41d197c96966a1c93e02de044R60-R71 with extra paths. Maybe we could extend it even more.
