@@ -1,26 +1,27 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-prefetch-git: disable maintenance mode via environment variables
-Date: Thu, 28 May 2026 18:26:28 +0000
-Message-ID: <525255.c4567052130@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2026 18:26:47 +0000
+Message-ID: <525255.c4567054306@nixpkgs.nixlore.dev>
 In-Reply-To: <525255@nixpkgs.nixlore.dev>
 References: <525255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525255#issuecomment-4567052130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525255#issuecomment-4567054306
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 525255 --extra-nixpkgs-config '{ allowBroken = false; }' --additional-package tests.haskell.cabalSdist.localHasNoDirectReference --additional-package tests.haskell.cabalSdist.assumptionLocalHasDirectReference`
+Command: `nixpkgs-review pr 525255 --extra-nixpkgs-config '{ allowBroken = false; }' --additional-package tests.haskell.cabalSdist.assumptionLocalHasDirectReference --additional-package tests.haskell.cabalSdist.localHasNoDirectReference`
 Commit: `88cfc54552d5678f27d292fd75df963aecd3b357`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :white_check_mark: 78 packages built:
 
