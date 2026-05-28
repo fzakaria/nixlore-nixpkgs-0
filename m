@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3: Move hooks defenitions to python-packages.nix
-Date: Thu, 28 May 2026 17:18:38 +0000
-Message-ID: <525245.c4566545190@nixpkgs.nixlore.dev>
-In-Reply-To: <525245@nixpkgs.nixlore.dev>
-References: <525245@nixpkgs.nixlore.dev>
+Subject: Re: steam: crash on startup, missing 32-bit libraries & steam now requires user namespaces
+Date: Thu, 28 May 2026 17:19:05 +0000
+Message-ID: <525154.c4566549910@nixpkgs.nixlore.dev>
+In-Reply-To: <525154@nixpkgs.nixlore.dev>
+References: <525154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525245#issuecomment-4566545190
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525154#issuecomment-4566549910
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reusing the known-to-work registry does save a lot of review work even with a larger diff.
-
-I'll try to make time for reviewing this change the following week.
+Can you try disabling extest?
