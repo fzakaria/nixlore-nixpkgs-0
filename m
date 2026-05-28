@@ -1,39 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.microsoft-kiota-serialization-json: 1.10.1 -> 1.10.2
-Date: Thu, 28 May 2026 22:03:07 +0000
-Message-ID: <525370.patch.1a03f087f851@nixpkgs.nixlore.dev>
-In-Reply-To: <525370@nixpkgs.nixlore.dev>
-References: <525370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark{,-cli}: 4.6.5 -> 4.6.6
+Date: Thu, 28 May 2026 22:09:11 +0000
+Message-ID: <525326.r4385140996@nixpkgs.nixlore.dev>
+In-Reply-To: <525326@nixpkgs.nixlore.dev>
+References: <525326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525370/commits/1a03f087f851b9409f73f5a7c4308357f454754c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525326#pullrequestreview-4385140996
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../microsoft-kiota-serialization-json/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix b/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
-index bbed01867dad..ca3edef149bd 100644
---- a/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "microsoft-kiota-serialization-json";
--  version = "1.10.1";
-+  version = "1.10.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "kiota-python";
-     tag = "microsoft-kiota-serialization-json-v${finalAttrs.version}";
--    hash = "sha256-KBCjVNZDPMh0wxWm8UVLsrfl2AYp3rKMjAT5c8F7+64=";
-+    hash = "sha256-rj0NpuXvqS5rB6TrD3FyuMWb7Dl8/SIBcW/Lzj4cY6I=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/serialization/json/";
+Tested, everything seems fine.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525326`
+Commit: `1c88add0ef81da90c7e773ffb1ddbab4d0493e98`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- compactor
+
+  :white_check_mark: 14 packages built:
+
+- dbmonster
+- ghost
+- hfinger
+- ostinato
+- python313Packages.dissect-cobaltstrike
+- python313Packages.manuf
+- python313Packages.pex-entysec
+- python313Packages.pyshark
+- python314Packages.manuf
+- python314Packages.pex-entysec
+- termshark
+- tshark (wireshark-cli)
+- wifite2
+- wireshark
+
+---
+
+compactor
+<pre># TOTAL: 30
+# PASS:  29
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  1
+# XPASS: 0
+# ERROR: 0
+============================================================================
+See ./test-suite.log for debugging.
+Some test(s) failed.  Please report this to sara@sinodun.com,
+together with the test-suite.log file (gzipped) and your system
+information.  Thanks.
+============================================================================
+make[3]: *** [Makefile:2479: test-suite.log] Error 1
+make[3]: Leaving directory &#x27;/build/source&#x27;
+make[2]: *** [Makefile:2614: check-TESTS] Error 2
+make[2]: Leaving directory &#x27;/build/source&#x27;
+make[1]: *** [Makefile:3035: check-am] Error 2
+make[1]: Leaving directory &#x27;/build/source&#x27;
+make: *** [Makefile:3038: check] Error 2</pre>
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
