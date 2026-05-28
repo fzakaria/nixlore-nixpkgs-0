@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-vkcapture: 1.5.5 -> 1.5.6
-Date: Thu, 28 May 2026 10:13:33 +0000
-Message-ID: <525158.patch.3d2253b96cde@nixpkgs.nixlore.dev>
-In-Reply-To: <525158@nixpkgs.nixlore.dev>
-References: <525158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] slothy: init at 0.2.0
+Date: Thu, 28 May 2026 10:14:49 +0000
+Message-ID: <525159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525158/commits/3d2253b96cde5c8e1cbad6abf3356a33d74dba57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525159
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #518986.
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
-index 8519906eb6c0..f04d28bf9f66 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-vkcapture";
--  version = "1.5.5";
-+  version = "1.5.6";
- 
-   src = fetchFromGitHub {
-     owner = "nowrep";
-     repo = "obs-vkcapture";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-HRqXS+uzSxNzh1m4I4B+nf9EZbMxS8M3bUtGEBIuSXI=";
-+    hash = "sha256-G3nqr6bT27TfqmUp1RJ3+pnN2Nccb57u8hGMPslIQiI=";
-   };
- 
-   cmakeFlags = lib.optionals stdenv.hostPlatform.isi686 [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525159
+base-commit: 84e58587289ef29644f51f74d99f03e990e9b8fd
