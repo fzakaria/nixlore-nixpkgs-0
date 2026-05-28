@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SirYwell" <SirYwell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-meet-electron: 2025.2.0 -> 2026.5.0
-Date: Tue, 26 May 2026 16:00:27 +0000
-Message-ID: <484560.c4545921879@nixpkgs.nixlore.dev>
-In-Reply-To: <484560@nixpkgs.nixlore.dev>
-References: <484560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] temurin-bin: cleanups and minor version bumps
+Date: Thu, 28 May 2026 08:28:21 +0000
+Message-ID: <484741.c4562115168@nixpkgs.nixlore.dev>
+In-Reply-To: <484741@nixpkgs.nixlore.dev>
+References: <484741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484560#issuecomment-4545921879
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484741#issuecomment-4562115168
+X-GitHub-Login: SirYwell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #524492
+Was this superseded by #519192?
