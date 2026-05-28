@@ -1,29 +1,19 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Gcloud update
-Date: Thu, 28 May 2026 06:44:07 +0000
-Message-ID: <524872.c4561442334@nixpkgs.nixlore.dev>
-In-Reply-To: <524872@nixpkgs.nixlore.dev>
-References: <524872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nominatim: make UI optional
+Date: Thu, 28 May 2026 06:47:29 +0000
+Message-ID: <524915.r4378507236@nixpkgs.nixlore.dev>
+In-Reply-To: <524915@nixpkgs.nixlore.dev>
+References: <524915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524872#issuecomment-4561442334
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524915#pullrequestreview-4378507236
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks good . Thank you.
 
-Command: `nixpkgs-review pr 524872`
-Commit: `acf89eee2f37b4ded168f539c580b5948e7b8b8d`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- cve-bin-tool
-- google-cloud-sdk
-- google-cloud-sdk-gce
+Reviewed-by: imincik <imincik@users.noreply.github.com>
