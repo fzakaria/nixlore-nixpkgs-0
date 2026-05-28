@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pam: Write all pam.d config in a single derivation
-Date: Thu, 28 May 2026 04:11:59 +0000
-Message-ID: <525102.closed.1779941519@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2026 04:12:01 +0000
+Message-ID: <525102.reopened.1779941521@nixpkgs.nixlore.dev>
 In-Reply-To: <525102@nixpkgs.nixlore.dev>
 References: <525102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
