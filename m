@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dune_3: 3.21.1 -> 3.24.0
-Date: Thu, 28 May 2026 19:30:20 +0000
-Message-ID: <525323.closed.1779996620@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2026 19:30:22 +0000
+Message-ID: <525323.reopened.1779996622@nixpkgs.nixlore.dev>
 In-Reply-To: <525323@nixpkgs.nixlore.dev>
 References: <525323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
