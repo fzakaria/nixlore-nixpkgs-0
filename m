@@ -1,56 +1,57 @@
 From: "Jean-Baptiste Giraudeau" <jean-baptiste.giraudeau@ubicast.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/nginx: add option for config files included in http block
-Date: Thu, 28 May 2026 13:42:44 +0000
-Message-ID: <525211.patch.e41f4dbbaecb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/nginx: add daemon option to geenrate config with 'deamon on;'
+Date: Thu, 28 May 2026 13:42:45 +0000
+Message-ID: <525211.patch.7564611d6234@nixpkgs.nixlore.dev>
 In-Reply-To: <525211@nixpkgs.nixlore.dev>
 References: <525211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525211/commits/e41f4dbbaecb9f210f92f0a65810d4b5b2e6f45a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525211/commits/7564611d6234dc97b246bd025c2756be6b349928
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for various reason (eg. security), one might want to change/empty
-the list of config files included in the http block.
+this allows for custom deployment of nginx, with, eg., support for
+non-stop upgrade (cf. https://www.digitalocean.com/community/tutorials/how-to-upgrade-nginx-in-place-without-dropping-client-connections).
 ---
- .../services/web-servers/nginx/default.nix     | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-servers/nginx/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index b2467a7d2930..7f0b86e5127b 100644
+index 7f0b86e5127b..dee1f0f71244 100644
 --- a/nixos/modules/services/web-servers/nginx/default.nix
 +++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -152,8 +152,9 @@ let
-     include ${cfg.defaultMimeTypes};
-     types_hash_max_size ${toString cfg.typesHashMaxSize};
+@@ -166,7 +166,7 @@ let
  
--    include ${cfg.package}/conf/fastcgi.conf;
--    include ${cfg.package}/conf/uwsgi_params;
-+    ${concatMapStringsSep "\n" (i: ''
-+      include ${i};
-+    '') cfg.commonHttpIncludes}
+         pid ${cfg.pidFile};
+         error_log ${cfg.logError};
+-        daemon off;
++        daemon ${if cfg.daemon then "on" else "off"};
  
-     default_type application/octet-stream;
-   '';
-@@ -764,6 +765,19 @@ in
+         ${optionalString cfg.enableQuicBPF ''
+           quic_bpf on;
+@@ -828,6 +828,15 @@ in
          '';
        };
  
-+      commonHttpIncludes = mkOption {
-+        type = types.listOf types.path;
-+        default = [
-+          "${cfg.package}/conf/fastcgi.conf"
-+          "${cfg.package}/conf/uwsgi_params"
-+        ];
-+        defaultText = literalExpression ''[ "''${cfg.package}/conf/fastcgi.conf" "''${cfg.package}/conf/uwsgi_params" ]'';
-+        example = literalExpression "[ ]";
++      daemon = mkOption {
++        default = false;
++        type = types.bool;
 +        description = ''
-+          List of configuration files to include in the http block.
++          Whether NGINX runs in the background (daemon mode) or in the foreground (default).
++          Note that running nginx in daemon mode requires manual adjustments to the systemd service.
 +        '';
 +      };
 +
-       package = mkOption {
-         default = pkgs.nginxStable;
-         defaultText = literalExpression "pkgs.nginxStable";
+       preStart = mkOption {
+         type = types.lines;
+         default = "";
+@@ -847,6 +856,7 @@ in
+           - [](#opt-services.nginx.httpConfig)
+           - [](#opt-services.nginx.pidFile)
+           - [](#opt-services.nginx.logError)
++          - [](#opt-services.nginx.daemon)
+ 
+           If additional verbatim config in addition to other options is needed,
+           [](#opt-services.nginx.appendConfig) should be used instead.
