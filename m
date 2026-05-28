@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages_6_12: Bluetooth regression on MediaTek MT7921 (IMC Networks 13d3:3563) in kernel 6.12.90
-Date: Thu, 28 May 2026 00:31:47 +0000
-Message-ID: <525054.closed.1779928307@nixpkgs.nixlore.dev>
-In-Reply-To: <525054@nixpkgs.nixlore.dev>
-References: <525054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] Cosmic stable 1.0.14
+Date: Thu, 28 May 2026 00:42:35 +0000
+Message-ID: <524670.c4559861713@nixpkgs.nixlore.dev>
+In-Reply-To: <524670@nixpkgs.nixlore.dev>
+References: <524670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525054
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524670#issuecomment-4559861713
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I've been hitting 403's in general, not just for cosmic. I think https://crates.io/ updated their blocklist for some reason.
