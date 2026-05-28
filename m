@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] git-absorb: install nushell completion
-Date: Thu, 28 May 2026 13:51:37 +0000
-Message-ID: <525196.merged.1779976297@nixpkgs.nixlore.dev>
-In-Reply-To: <525196@nixpkgs.nixlore.dev>
-References: <525196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/nginx: make nginx more configurable with new options
+Date: Thu, 28 May 2026 13:51:40 +0000
+Message-ID: <525211.r4381533964@nixpkgs.nixlore.dev>
+In-Reply-To: <525211@nixpkgs.nixlore.dev>
+References: <525211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525196
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525211#pullrequestreview-4381533964
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 4d66785aca79f0b08eb560a82672f55859af59ca.
+I'm not using this service actively so I will not merge this and I won't delve into discussions about this, but besides the CI failure, there's an obvious issue here: Each new option should be added in a new commit, with a commit message explaining the motivation for it.
