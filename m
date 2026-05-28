@@ -1,70 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.playwrightcapture: 1.36.2 -> 1.39.12
-Date: Thu, 28 May 2026 20:07:13 +0000
-Message-ID: <525330.patch.f41f5da25b81@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python3Packages.lacuscore: 1.21.1 -> 1.24.7
+Date: Thu, 28 May 2026 20:07:14 +0000
+Message-ID: <525330.patch.e0fa08132ec8@nixpkgs.nixlore.dev>
 In-Reply-To: <525330@nixpkgs.nixlore.dev>
 References: <525330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525330/commits/f41f5da25b819abf3ed0bed0a0e5e497a5f2b636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525330/commits/e0fa08132ec83262495f971b3d12a428509ab6bd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Lookyloo/PlaywrightCapture/releases/tag/v1.39.12
+Changelog: https://github.com/ail-project/LacusCore/releases/tag/v1.24.7
 ---
- .../python-modules/playwrightcapture/default.nix     | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/lacuscore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/playwrightcapture/default.nix b/pkgs/development/python-modules/playwrightcapture/default.nix
-index 00823daa9188..ad55a96b3d7e 100644
---- a/pkgs/development/python-modules/playwrightcapture/default.nix
-+++ b/pkgs/development/python-modules/playwrightcapture/default.nix
-@@ -7,12 +7,14 @@
-   dateparser,
-   dnspython,
-   fetchFromGitHub,
-+  lookyloo-models,
-   orjson,
-   playwright-stealth,
-   playwright,
-   poetry-core,
--  puremagic,
-+  pure-magic-rs,
-   pydub,
-+  pyfaup-rs,
-   pytz,
-   requests,
-   rfc3161-client,
-@@ -24,14 +26,14 @@
+diff --git a/pkgs/development/python-modules/lacuscore/default.nix b/pkgs/development/python-modules/lacuscore/default.nix
+index fd787acd71cb..3d8f40441ca8 100644
+--- a/pkgs/development/python-modules/lacuscore/default.nix
++++ b/pkgs/development/python-modules/lacuscore/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "playwrightcapture";
--  version = "1.36.2";
-+  version = "1.39.12";
+   pname = "lacuscore";
+-  version = "1.21.1";
++  version = "1.24.7";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Lookyloo";
-     repo = "PlaywrightCapture";
+     owner = "ail-project";
+     repo = "LacusCore";
      tag = "v${version}";
--    hash = "sha256-/lXoubcwV/Lt/qg17BhMM6p+0XUgAe2pMtowobs3MA8=";
-+    hash = "sha256-k+mzrgw4BvTGmjp/j521BQKwnaHrcNrr/9U2mgzsf8E=";
+-    hash = "sha256-I6Qh7AzcTYDxNmvgTNVVPSenLfAbdLawdiN8JrrF25s=";
++    hash = "sha256-3LI36/+Ib67IyG69ww3A295Mqjzi+t7RIT3DBBqLJok=";
    };
  
    pythonRelaxDeps = [
-@@ -52,10 +54,12 @@ buildPythonPackage rec {
-     beautifulsoup4
-     dateparser
-     dnspython
-+    lookyloo-models
-     orjson
-     playwright
-     playwright-stealth
--    puremagic
-+    pure-magic-rs
-+    pyfaup-rs
-     pytz
-     requests
-     rfc3161-client
