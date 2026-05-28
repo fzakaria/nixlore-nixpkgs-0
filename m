@@ -1,64 +1,48 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kavita: IDOR in /api/Download/*
-Date: Thu, 28 May 2026 18:09:56 +0000
-Message-ID: <525287@nixpkgs.nixlore.dev>
+Subject: Sherlock: Command Injection via pull_request_target in validate_modified_targets.yml
+Date: Thu, 28 May 2026 18:09:58 +0000
+Message-ID: <525288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525288
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-44776](https://nvd.nist.gov/vuln/detail/CVE-2026-44776)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1751)
-- affected package maintainers: cc @Misterio77, @nevivurn
+- [CVE-2026-44590](https://nvd.nist.gov/vuln/detail/CVE-2026-44590)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1752)
+- affected package maintainers: cc @applePrincess
 
 ## Description
 
-Kavita is a cross platform reading server. Prior to 0.9.0, the download, size-check, and chapter metadata endpoints do not enforce library-level authorization. A low-privileged user who knows or guesses a chapterId, volumeId, or seriesId belonging to a library they are not assigned to can download the full file contents, query file sizes, and read metadata for that content. This affects /api/Download/volume-size, /api/Download/chapter-size, /api/Download/series-size, /api/Download/volume, /api/Download/chapter, /api/Download/series, and /api/Chapter. This vulnerability is fixed in 0.9.0.
+Sherlock hunts down social media accounts by username across social networks. Prior to 0.16.1, the GitHub Actions workflow validate_modified_targets.yml is vulnerable to command injection via the pull_request_target trigger. Any GitHub user can execute arbitrary commands on the CI runner and exfiltrate the GITHUB_TOKEN by opening a pull request. No approval, review, or merge is required. This vulnerability is fixed in 0.16.1.
 
 ## References
 
-- [https://github.com/Kareadita/Kavita/security/advisories/GHSA-x3jq-95xw-gwvr](https://github.com/Kareadita/Kavita/security/advisories/GHSA-x3jq-95xw-gwvr) (`x_refsource_CONFIRM`, `exploit`)
+- [https://github.com/sherlock-project/sherlock/security/advisories/GHSA-v6wr-ccr4-x8g9](https://github.com/sherlock-project/sherlock/security/advisories/GHSA-v6wr-ccr4-x8g9) (`x_refsource_CONFIRM`)
 
-**5.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**9.3 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:H/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): High (H)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Scope (S): Changed (C)
+- Confidentiality (C): Low (L)
+- Integrity (I): High (H)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): High (H)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): None (N)
 
 Affected packages
-- `kavita` (0.8.7@nixos-25.11, 0.8.8.3@nixos-unstable)
+- `sherlock` (0.15.0@nixos-25.11, 0.16.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/525287
+GitHub: https://github.com/NixOS/nixpkgs/issues/525288
