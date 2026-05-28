@@ -1,27 +1,26 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LibVNCClient Tight Gradient decoding allows malicious server-triggered heap/stack OOB writes
-Date: Thu, 28 May 2026 18:10:04 +0000
-Message-ID: <525291@nixpkgs.nixlore.dev>
+Subject: BentoML: Dockerfile command injection via docker.base_image
+Date: Thu, 28 May 2026 18:10:06 +0000
+Message-ID: <525292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525292
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-44988](https://nvd.nist.gov/vuln/detail/CVE-2026-44988)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1755)
-- affected package maintainers: cc @7c6f434c
+- [CVE-2026-44345](https://nvd.nist.gov/vuln/detail/CVE-2026-44345)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1756)
+- affected package maintainers: cc @happysalada, @natsukium
 
 ## Description
 
-LibVNCClient is a library for easy implementation of a VNC client. In 0.9.15 and earlier, LibVNCClient's Tight encoding decoder uses fixed-size 2048-pixel scratch buffers for the Gradient filter, but it does not reject Tight rectangles whose width is larger than 2048 pixels. A malicious VNC server can send a crafted FramebufferUpdate rectangle using Tight encoding with NoZlib | ExplicitFilter and the Gradient filter. When a LibVNCClient-based client connects, the client processes the server-controlled rectangle width and writes beyond fixed-size Gradient buffers. This vulnerability is fixed with commit 5b270544b85233668b98161323297d418a8f5fd1.
+BentoML is a Python library for building online serving systems optimized for AI apps and model inference. Prior to 1.4.39, src/bentoml/_internal/container/frontend/dockerfile/templates/base_v2.j2 interpolates docker.base_image raw with no escaping, newline filtering, or validation. A malicious bento.yaml with a multi-line docker.base_image value smuggles arbitrary Dockerfile directives into the generated Dockerfile, and bentoml containerize then runs docker build which executes the injected RUN directives on the victim host. This vulnerability is fixed in 1.4.39.
 
 ## References
 
-- [https://github.com/LibVNC/libvncserver/security/advisories/GHSA-jcc5-8wj4-7c58](https://github.com/LibVNC/libvncserver/security/advisories/GHSA-jcc5-8wj4-7c58) (`x_refsource_CONFIRM`)
-- [https://github.com/LibVNC/libvncserver/commit/5b270544b85233668b98161323297d418a8f5fd1](https://github.com/LibVNC/libvncserver/commit/5b270544b85233668b98161323297d418a8f5fd1) (`x_refsource_MISC`)
+- [https://github.com/bentoml/BentoML/security/advisories/GHSA-78f9-r8mh-4xm2](https://github.com/bentoml/BentoML/security/advisories/GHSA-78f9-r8mh-4xm2) (`x_refsource_CONFIRM`, `exploit`)
 
 **8.8 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
 - CVSS version (CVSS): 3.1
@@ -43,7 +42,8 @@ LibVNCClient is a library for easy implementation of a VNC client. In 0.9.15 and
 - Modified Availability (MA): High (H)
 
 Affected packages
-- `libvncserver` (0.9.15@nixos-25.11, 0.9.15@nixos-unstable)
+- `python312Packages.bentoml` (1.4.29@nixos-25.11)
+- `python313Packages.bentoml` (1.4.29@nixos-25.11, 1.4.33@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/525291
+GitHub: https://github.com/NixOS/nixpkgs/issues/525292
