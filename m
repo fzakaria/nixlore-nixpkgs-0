@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: fix on cuda 13.2
-Date: Thu, 28 May 2026 20:54:20 +0000
-Message-ID: <525342.merged.1780001660@nixpkgs.nixlore.dev>
-In-Reply-To: <525342@nixpkgs.nixlore.dev>
-References: <525342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] docker: 29.5.1 -> 29.5.2
+Date: Thu, 28 May 2026 20:55:04 +0000
+Message-ID: <525319.merged.1780001704@nixpkgs.nixlore.dev>
+In-Reply-To: <525319@nixpkgs.nixlore.dev>
+References: <525319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525342
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525319
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17a334aaf3dffab9f2390206e034d3d5c844c8f5.
+Merged into release-25.11 as 523fd44e8fd2e9d7f1fc754cb79c4c1402c164f3.
