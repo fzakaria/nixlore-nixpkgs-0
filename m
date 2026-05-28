@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: immich: plugin wasmPath persists a Nix store path in the DB, breaking immich-core after upgrade
-Date: Thu, 28 May 2026 13:39:42 +0000
-Message-ID: <524881.c4564540188@nixpkgs.nixlore.dev>
-In-Reply-To: <524881@nixpkgs.nixlore.dev>
-References: <524881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] Cosmic stable 1.0.14
+Date: Thu, 28 May 2026 13:47:32 +0000
+Message-ID: <524670.c4564634399@nixpkgs.nixlore.dev>
+In-Reply-To: <524670@nixpkgs.nixlore.dev>
+References: <524670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524881#issuecomment-4564540188
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524670#issuecomment-4564634399
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't looked much into it yet, but I wonder if this is something we could coordinate with upstream (e.g. add an env variable or setting to refresh the path on startup)
+@Pandapip1 the 403 is because a user agent is now required (see #512735).
