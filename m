@@ -1,50 +1,33 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easytier: 2.6.0 -> 2.6.4
-Date: Thu, 28 May 2026 20:22:17 +0000
-Message-ID: <524858.c4567890509@nixpkgs.nixlore.dev>
-In-Reply-To: <524858@nixpkgs.nixlore.dev>
-References: <524858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [25.11] gitoxide: 0.45.0 -> 0.54.0
+Date: Thu, 28 May 2026 20:36:46 +0000
+Message-ID: <524891.r4384553681@nixpkgs.nixlore.dev>
+In-Reply-To: <524891@nixpkgs.nixlore.dev>
+References: <524891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524858#issuecomment-4567890509
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524891#pullrequestreview-4384553681
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
+Tested the CLI, everything seems fine.
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 524858`
-Commit: [`3dcd51d04e29d12600da438941cc78db0df10162`](https://github.com/NixOS/nixpkgs/commit/3dcd51d04e29d12600da438941cc78db0df10162) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3dcd51d04e29d12600da438941cc78db0df10162..pull/524858/head))
-Merge: [`d8b2e6a1e6cef6e4039b262785157f6bbadcca8f`](https://github.com/NixOS/nixpkgs/commit/d8b2e6a1e6cef6e4039b262785157f6bbadcca8f)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/26598651963
+Command: `nixpkgs-review pr 524891`
+Commit: `88d3a55756b87dffbef8003971f5a621b21de0a5`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- easytier
-- hmcl
-- terracotta
+- gitoxide
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- easytier
-- hmcl
-- terracotta
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- easytier
-- hmcl
-- terracotta
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
