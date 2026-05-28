@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Coca" <me@coca.codes>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] npins: 0.4.0 -> 0.4.1; add coca to maintainers
-Date: Thu, 28 May 2026 11:23:47 +0000
-Message-ID: <525181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] npins: 0.4.0 -> 0.4.1
+Date: Thu, 28 May 2026 11:23:48 +0000
+Message-ID: <525181.patch.02088a3f8b74@nixpkgs.nixlore.dev>
+In-Reply-To: <525181@nixpkgs.nixlore.dev>
+References: <525181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525181/commits/02088a3f8b7411f951797005c068c3fe2dc9c15a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #522644.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bf490ae938d7858e9384305f82dddeed1fcccb79)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525181
-base-commit: aa3f0aa55185a6a55b7fdf0d0034f447407efe7c
+ pkgs/by-name/np/npins/package.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/np/npins/package.nix b/pkgs/by-name/np/npins/package.nix
+index 1337438243a0..1654acadff25 100644
+--- a/pkgs/by-name/np/npins/package.nix
++++ b/pkgs/by-name/np/npins/package.nix
+@@ -19,22 +19,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "npins";
+-  version = "0.4.0";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "andir";
+     repo = "npins";
+     tag = finalAttrs.version;
+-    sha256 = "sha256-ksOXi7u4bpHyWNHwkUR62fdwKowPW5GqBS7MA7Apwh4=";
++    sha256 = "sha256-XzJaDf5tlrYGTMJ+eS9hH9l79S4JA8h2KfbvKHF14xY=";
+   };
+ 
+-  cargoHash = "sha256-A93cFkBt+gHCuLAE7Zk8DRmsGoMwJkqtgHZd4lbpFs0=";
+-  buildNoDefaultFeatures = true;
+-  buildFeatures = [
+-    "clap"
+-    "crossterm"
+-    "env_logger"
+-  ];
++  cargoHash = "sha256-Fiku3UULsm6HL1skjJA/UiW9VRFRWbnXULQFBiVDCJ0=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
