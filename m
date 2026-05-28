@@ -1,27 +1,33 @@
-From: "LisaScheers" <LisaScheers@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authentik: 2025.12.6 -> 2026.5.3
-Date: Thu, 28 May 2026 22:37:04 +0000
-Message-ID: <523484.rc3321048902@nixpkgs.nixlore.dev>
-In-Reply-To: <523484.rc3295020522@nixpkgs.nixlore.dev>
-References: <523484@nixpkgs.nixlore.dev> <523484.rc3295020522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] distribution: 3.0.0 -> 3.1.0
+Date: Thu, 28 May 2026 22:57:59 +0000
+Message-ID: <523325.r4385360055@nixpkgs.nixlore.dev>
+In-Reply-To: <523325@nixpkgs.nixlore.dev>
+References: <523325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523484#discussion_r3321048902
-X-GitHub-Login: LisaScheers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523325#pullrequestreview-4385360055
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-> @@ -376,60 +375,37 @@ let
-> [...]
-> -      # Look in `pyproject.toml` for changes to the rev in the `[tool.uv.sources]` section.
-> -      # See https://github.com/goauthentik/authentik/pull/14057 for latest version bump.
-> -      djangorestframework = final.buildPythonPackage {
-> -        pname = "djangorestframework";
-> -        version = "3.16.0";
-> -        format = "setuptools";
-> -
-> +      # authentik requires a newer djangorestframework than the nixpkgs default.
+Approved.
 
-fixed with https://github.com/NixOS/nixpkgs/pull/523937
+A quick test shows nothing wrong.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523325`
+Commit: `33ea111a4beac27058312a2cb03ddf6e1db127c3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- distribution
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
