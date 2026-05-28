@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: 2.5.2 -> 2.6.3
-Date: Wed, 27 May 2026 20:32:28 +0000
-Message-ID: <496327.merged.1779913948@nixpkgs.nixlore.dev>
-In-Reply-To: <496327@nixpkgs.nixlore.dev>
-References: <496327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc902Binary: fix evaluation of package set
+Date: Thu, 28 May 2026 10:49:54 +0000
+Message-ID: <496292.rc3317225419@nixpkgs.nixlore.dev>
+In-Reply-To: <496292.rc2919041154@nixpkgs.nixlore.dev>
+References: <496292@nixpkgs.nixlore.dev> <496292.rc2919041154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496327
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496292#discussion_r3317225419
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d143fcce31dd014d8c82cbc915087d35088dab00.
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+> @@ -37,4 +37,17 @@ self: super: {
+> [...]
+> +  # or Hackage released version for (though they may not build).
+> +  Cabal-syntax = self.Cabal-syntax_3_6_0_0;
+> +  semaphore-compat = self.semaphore-compat_1_0_0;
+> +  os-string = self.os-string_2_0_10;
+> +
+> +  # core pkgs on later GHCs we can't provide at all
+> +  system-cxx-std-lib = null;
+> +  ghc-experimental = null;
+
+I think this can probably be refactored, though I'm not sure if the end result would be simpler. Let's discuss this somewhere else though since this PR is basically just doing what we are doing elsewhere.
