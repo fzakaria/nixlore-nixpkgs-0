@@ -2,14 +2,14 @@ From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: opencode: disable version check
 Date: Thu, 28 May 2026 13:19:00 +0000
-Message-ID: <525144.c4564340896@nixpkgs.nixlore.dev>
+Message-ID: <525144.closed.1779974340@nixpkgs.nixlore.dev>
 In-Reply-To: <525144@nixpkgs.nixlore.dev>
 References: <525144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525144#issuecomment-4564340896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525144
 X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, that update popup was annoying
+Closed.
