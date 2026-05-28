@@ -1,58 +1,50 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "FlashOnFire_" <flashonfire.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] wrapGAppsHook: prepare for structuredAttrs
-Date: Thu, 28 May 2026 15:47:55 +0000
-Message-ID: <525245.patch.a0ee89704420@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.librt: fix cross compilation
+Date: Thu, 28 May 2026 15:47:56 +0000
+Message-ID: <525245.patch.0ddb2c508c42@nixpkgs.nixlore.dev>
 In-Reply-To: <525245@nixpkgs.nixlore.dev>
 References: <525245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525245/commits/a0ee89704420278abb4c28c7b974500b0d19d39c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525245/commits/0ddb2c508c423ce9df7a073fbe1db2deb84b41ba
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This hook is called in the fixupPhase via
-
-```
-local output
-for output in $(getAllOutputNames); do
-  prefix="${!output}" runHook fixupOutput
-done
-```
-
-Without `__structuredAttrs`, `getAllOutputNames` returns the `output` array, in order.
-However, with `__structuredAttrs`, it returns the keys of the `output` associative array,
-which are no longer necessarily ordered in the same way.
-
-In the case of some packages (e.g. `mate-panel-with-applets`) this means that instead of
-`[ "out" "man" ]`, we process `[ "man" "out" ]`. Running the hook for `"man"` then sets
-`wrapGAppsHookHasRun` and no wrapping is done for `"out"`, which is what was really needed.
-
-Instead, keep track of whether the hook has run on a per-output basis. That way, the order
-does not matter and any executables that are spread around multiple outputs are wrapped.
+Signed-off-by: FlashOnFire_ <flashonfire.dev@gmail.com>
 ---
- .../setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh        | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/librt/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
-index 7487dabd5aad..ea3e81bfdf27 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
-@@ -42,11 +42,13 @@ wrapGApp() {
-     wrapProgram "$program" "${gappsWrapperArgs[@]}" "$@"
- }
+diff --git a/pkgs/development/python-modules/librt/default.nix b/pkgs/development/python-modules/librt/default.nix
+index 044a9c742517..c1531eed6054 100644
+--- a/pkgs/development/python-modules/librt/default.nix
++++ b/pkgs/development/python-modules/librt/default.nix
+@@ -6,6 +6,7 @@
+   mypy-extensions,
+   python,
+   pytest,
++  stdenv,
+ }:
  
-+declare -gA wrapGAppsHookHasRunForOutput
+ buildPythonPackage rec {
+@@ -23,6 +24,18 @@ buildPythonPackage rec {
+   # https://github.com/mypyc/librt/blob/v0.7.8/.github/workflows/buildwheels.yml#L90-L93
+   postPatch = ''
+     cp -rv lib-rt/* .
 +
- # Note: $gappsWrapperArgs still gets defined even if ${dontWrapGApps-} is set.
- wrapGAppsHook() {
--    # guard against running multiple times (e.g. due to propagation)
--    [ -z "$wrapGAppsHookHasRun" ] || return 0
--    wrapGAppsHookHasRun=1
-+    # guard against running multiple times for the same output (e.g. due to propagation)
-+    [ "${wrapGAppsHookHasRunForOutput["$output"]:-}" = 1 ] && return 0
-+    wrapGAppsHookHasRunForOutput["$output"]=1
++    # build_setup.py patches CCompiler.spawn to inject architecture-specific
++    # SIMD flags based on platform.machine() (which returns the build arch instead
++    # of the target arch). When cross-compiling, this causes the compiler to abort
++    # with "unrecognized command-line option" errors.
++    #
++    # The patch below forces the use of the target architecture, in order
++    # to keep SIMD flags for x86_64 targets while avoiding them elsewhere.
++    substituteInPlace build_setup.py \
++      --replace-fail \
++        'X86_64 = platform.machine() in ("x86_64", "AMD64", "amd64")' \
++        'X86_64 = ${if stdenv.hostPlatform.isx86_64 then "True" else "False"}'
+   '';
  
-     if [[ -z "${dontWrapGApps:-}" ]]; then
-         targetDirsThatExist=()
+   build-system = [
