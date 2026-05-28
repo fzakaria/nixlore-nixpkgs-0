@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "maxhbr" <maxhbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netboxPlugins.netbox-custom-objects: init at 0.5.1
-Date: Thu, 28 May 2026 12:55:56 +0000
-Message-ID: <523936.r4381108898@nixpkgs.nixlore.dev>
-In-Reply-To: <523936@nixpkgs.nixlore.dev>
-References: <523936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 9190 -> 9309
+Date: Thu, 28 May 2026 12:59:04 +0000
+Message-ID: <523912.r4381128579@nixpkgs.nixlore.dev>
+In-Reply-To: <523912@nixpkgs.nixlore.dev>
+References: <523912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523936#pullrequestreview-4381108898
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523912#pullrequestreview-4381128579
+X-GitHub-Login: maxhbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Works for me 👍. Also MTP (multi token prediction, new feature that comes with this release) runs fine
+
+Reviewed-by: maxhbr <maxhbr@users.noreply.github.com>
