@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Kreevoz" <Kreevoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qcelemental: 0.50.0rc3 -> 0.50.1
-Date: Wed, 27 May 2026 23:13:01 +0000
-Message-ID: <507579.merged.1779923581@nixpkgs.nixlore.dev>
-In-Reply-To: <507579@nixpkgs.nixlore.dev>
-References: <507579@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ocenaudio_3.15.3_=E2=86=92_3.18.2?=
+Date: Thu, 28 May 2026 00:11:00 +0000
+Message-ID: <507683.c4559720654@nixpkgs.nixlore.dev>
+In-Reply-To: <507683@nixpkgs.nixlore.dev>
+References: <507683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507579
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507683#issuecomment-4559720654
+X-GitHub-Login: Kreevoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d87b834371d09332e5f40ff1676ff16bbc12b1ac.
+Edited update request. Latest upstream version is now 3.18.2 , was 3.17.3 when this issue was created.
+Issue remains unchanged, package needs updating. Pinging maintainer @onny . Can you help?
