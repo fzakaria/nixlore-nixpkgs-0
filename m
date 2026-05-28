@@ -1,17 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.05] meta.donationPage: add and set for a few projects
-Date: Thu, 28 May 2026 07:36:27 +0000
-Message-ID: <525112.r4378863714@nixpkgs.nixlore.dev>
-In-Reply-To: <525112@nixpkgs.nixlore.dev>
-References: <525112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytorch-lightning: 2.6.4 -> 2.6.5
+Date: Thu, 28 May 2026 07:37:41 +0000
+Message-ID: <525100.c4561769091@nixpkgs.nixlore.dev>
+In-Reply-To: <525100@nixpkgs.nixlore.dev>
+References: <525100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525112#pullrequestreview-4378863714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525100#issuecomment-4561769091
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Superseded by #525131.
