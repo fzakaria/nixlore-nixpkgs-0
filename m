@@ -1,17 +1,27 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: Update stable channel in upgrading chapter
-Date: Thu, 28 May 2026 15:45:21 +0000
-Message-ID: <525213.r4382481752@nixpkgs.nixlore.dev>
-In-Reply-To: <525213@nixpkgs.nixlore.dev>
-References: <525213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meandmyshadow: init at 0-unstable-2024-12-12
+Date: Thu, 28 May 2026 15:46:36 +0000
+Message-ID: <525227.rc3319003173@nixpkgs.nixlore.dev>
+In-Reply-To: <525227.patch.d6881f949403@nixpkgs.nixlore.dev>
+References: <525227@nixpkgs.nixlore.dev> <525227.patch.d6881f949403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525213#pullrequestreview-4382481752
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525227#discussion_r3319003173
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/me/meandmyshadow/package.nix b/pkgs/by-name/me/meandmyshadow/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +      --replace-fail 'typedef struct _Mix_Music Mix_Music;' \
+> +                    'typedef struct Mix_Music Mix_Music;'
+> +  '';
+> +
+> +  postFixup = ''
+> +    wrapProgram $out/bin/meandmyshadow \
+> +      --set SDL_VIDEODRIVER x11
+> +  '';
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+will this force Xwayland?
