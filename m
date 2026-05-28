@@ -1,147 +1,133 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] python3Packages.tokenspeed-triton: init at 3.7.10.post20260531
-Date: Thu, 28 May 2026 08:39:44 +0000
-Message-ID: <525141.patch.cd6b9f15f165@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] python3Packages.xgrammar: 0.1.33 -> 0.2.1
+Date: Thu, 28 May 2026 08:39:45 +0000
+Message-ID: <525141.patch.65f69a9f003b@nixpkgs.nixlore.dev>
 In-Reply-To: <525141@nixpkgs.nixlore.dev>
 References: <525141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525141/commits/cd6b9f15f1651bcf5c4209aff5c660210c893a02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525141/commits/65f69a9f003bd3f60b45355c54f9f9fd64edd5f3
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tokenspeed-triton/default.nix             | 88 +++++++++++++++++++
- .../tokenspeed-triton/no-git.patch            | 10 +++
- pkgs/top-level/python-packages.nix            |  4 +
- 3 files changed, 102 insertions(+)
- create mode 100644 pkgs/development/python-modules/tokenspeed-triton/default.nix
- create mode 100644 pkgs/development/python-modules/tokenspeed-triton/no-git.patch
+ ...fix-find-nanobind-from-python-module.patch | 41 -------------------
+ .../python-modules/xgrammar/default.nix       | 21 ++++------
+ 2 files changed, 8 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/xgrammar/0001-fix-find-nanobind-from-python-module.patch
 
-diff --git a/pkgs/development/python-modules/tokenspeed-triton/default.nix b/pkgs/development/python-modules/tokenspeed-triton/default.nix
-new file mode 100644
-index 000000000000..8298f1f97875
---- /dev/null
-+++ b/pkgs/development/python-modules/tokenspeed-triton/default.nix
-@@ -0,0 +1,88 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  nanobind,
-+  numpy,
-+  setuptools,
-+
-+  # nativeBuildInputs
-+  cmake,
-+  llvm,
-+  ninja,
-+  nlohmann_json,
-+  writableTmpDirAsHomeHook,
-+
-+  # buildInputs
-+  zlib,
-+}:
+diff --git a/pkgs/development/python-modules/xgrammar/0001-fix-find-nanobind-from-python-module.patch b/pkgs/development/python-modules/xgrammar/0001-fix-find-nanobind-from-python-module.patch
+deleted file mode 100644
+index bedcb2211665..000000000000
+--- a/pkgs/development/python-modules/xgrammar/0001-fix-find-nanobind-from-python-module.patch
++++ /dev/null
+@@ -1,41 +0,0 @@
+-From c01e056ee845ae973ec36cc50125492ef8c02c12 Mon Sep 17 00:00:00 2001
+-From: Conroy Cheers <conroy@corncheese.org>
+-Date: Thu, 12 Jun 2025 17:45:27 +1000
+-Subject: [PATCH] [Fix] find nanobind from Python module
+-
+----
+- cpp/nanobind/CMakeLists.txt | 4 ++++
+- pyproject.toml              | 2 +-
+- 2 files changed, 5 insertions(+), 1 deletion(-)
+-
+-diff --git a/cpp/nanobind/CMakeLists.txt b/cpp/nanobind/CMakeLists.txt
+-index 8ea5622..02500ac 100644
+---- a/cpp/nanobind/CMakeLists.txt
+-+++ b/cpp/nanobind/CMakeLists.txt
+-@@ -3,6 +3,10 @@ find_package(
+-   COMPONENTS Interpreter Development.Module
+-   REQUIRED
+- )
+-+
+-+execute_process(
+-+  COMMAND "${Python_EXECUTABLE}" -m nanobind --cmake_dir
+-+  OUTPUT_STRIP_TRAILING_WHITESPACE OUTPUT_VARIABLE nanobind_DIR)
+- find_package(nanobind CONFIG REQUIRED)
+- 
+- # Compile this source file seperately. Nanobind suggests to optimize bindings code for size, but
+-diff --git a/pyproject.toml b/pyproject.toml
+-index 11fae7d..d2078b1 100644
+---- a/pyproject.toml
+-+++ b/pyproject.toml
+-@@ -44,7 +44,7 @@ provider = "scikit_build_core.metadata.regex"
+- input = "python/xgrammar/version.py"
+- 
+- [build-system]
+--requires = ["scikit-build-core>=0.10.0", "nanobind==2.5.0"]
+-+requires = ["scikit-build-core>=0.10.0", "nanobind>=2.5.0"]
+- build-backend = "scikit_build_core.build"
+- 
+- [tool.scikit-build]
+--- 
+-2.49.0
+-
+diff --git a/pkgs/development/python-modules/xgrammar/default.nix b/pkgs/development/python-modules/xgrammar/default.nix
+index 4392bd88bbca..3e43208908e2 100644
+--- a/pkgs/development/python-modules/xgrammar/default.nix
++++ b/pkgs/development/python-modules/xgrammar/default.nix
+@@ -5,9 +5,9 @@
+   fetchFromGitHub,
+ 
+   # build-system
++  apache-tvm-ffi,
+   cmake,
+   ninja,
+-  nanobind,
+   scikit-build-core,
+ 
+   # dependencies
+@@ -25,27 +25,23 @@
+   writableTmpDirAsHomeHook,
+ }:
+ 
+-buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-+  pname = "tokenspeed-triton";
-+  version = "3.7.10.post20260531";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "lightseekorg";
-+    repo = "triton";
+   pname = "xgrammar";
+-  version = "0.1.33";
++  version = "0.2.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mlc-ai";
+     repo = "xgrammar";
+-    tag = "v${version}";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-xsV63z2NtB5BM0rF0J+cnMH2RYzoWkpsSXHQI2nIEdQ=";
-+  };
-+
-+  patches = [
-+    ./no-git.patch
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "TRITON_VERSION = " "TRITON_VERSION = \"${finalAttrs.version}\" # "
-+  ''
-+  +
-+    # Allow CMake 4
-+    # Upstream issue: https://github.com/triton-lang/triton/issues/8245
-+    ''
-+      substituteInPlace pyproject.toml \
-+        --replace-fail "cmake>=3.20,<4.0" "cmake>=3.20" \
-+        --replace-fail "nanobind==2.10.2" "nanobind>=2.10.2"
-+    '';
-+
-+  build-system = [
-+    nanobind
-+    numpy
-+    setuptools
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+
-+    # Upstream's setup.py tries to write cache somewhere in ~/
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  buildInputs = [
-+    zlib
-+  ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  env = {
-+    TRITON_BUILD_PROTON = false;
-+    TRITON_OFFLINE_BUILD = true;
-+    LLVM_SYSPATH = llvm;
-+    JSON_SYSPATH = nlohmann_json;
-+  };
-+
-+  meta = {
-+    description = "Language and compiler for writing highly efficient custom Deep-Learning primitives";
-+    homepage = "https://github.com/lightseekorg/triton";
-+    downloadPage = "https://github.com/lightseekorg/triton/releases";
-+    changelog = "https://github.com/lightseekorg/triton/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ prince213 ];
-+    platforms = lib.platforms.linux;
-+  };
+     fetchSubmodules = true;
+-    hash = "sha256-mliAmFBY3eLnUP+2HCRGX36KPUjaxn0Eb+2aKyDwdaM=";
++    hash = "sha256-h9ovM/HbbkrxHGlJNn8eEisD5fnfRGCwoSOwc6HgpVQ=";
+   };
+ 
+-  patches = [
+-    ./0001-fix-find-nanobind-from-python-module.patch
+-  ];
+-
+   build-system = [
++    apache-tvm-ffi
+     cmake
+     ninja
+-    nanobind
+     scikit-build-core
+   ];
+   dontUseCmakeConfigure = true;
+@@ -99,7 +95,6 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     # Requires internet access
+     "tests/python/test_structural_tag_converter.py"
+-    "tests/python/test_structural_tag_for_model.py"
+   ];
+ 
+   pythonImportsCheck = [ "xgrammar" ];
+@@ -107,7 +102,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Efficient, Flexible and Portable Structured Generation";
+     homepage = "https://xgrammar.mlc.ai";
+-    changelog = "https://github.com/mlc-ai/xgrammar/releases/tag/${src.tag}";
++    changelog = "https://github.com/mlc-ai/xgrammar/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+   };
+-}
 +})
-diff --git a/pkgs/development/python-modules/tokenspeed-triton/no-git.patch b/pkgs/development/python-modules/tokenspeed-triton/no-git.patch
-new file mode 100644
-index 000000000000..f2dd1bcb739f
---- /dev/null
-+++ b/pkgs/development/python-modules/tokenspeed-triton/no-git.patch
-@@ -0,0 +1,10 @@
-+--- a/setup.py
-++++ b/setup.py
-+@@ -42,6 +42,7 @@
-+ 
-+ def is_git_repo() -> bool:
-+     """Return True if this file resides at the root of a git repository."""
-++    return False
-+     expected_toplevel = Path(__file__).parent.resolve()
-+ 
-+     try:
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2812a2b0b102..4d13b7ba9adb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19792,6 +19792,10 @@ self: super: with self; {
- 
-   tokenlib = callPackage ../development/python-modules/tokenlib { };
- 
-+  tokenspeed-triton = callPackage ../development/python-modules/tokenspeed-triton {
-+    llvm = pkgs.tokenspeed-triton-llvm;
-+  };
-+
-   tokentrim = callPackage ../development/python-modules/tokentrim { };
- 
-   tololib = callPackage ../development/python-modules/tololib { };
