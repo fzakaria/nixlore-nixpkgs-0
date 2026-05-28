@@ -1,15 +1,15 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easytier: 2.6.0 -> 2.6.4
-Date: Thu, 28 May 2026 18:45:55 +0000
-Message-ID: <524858.reopened.1779993955@nixpkgs.nixlore.dev>
-In-Reply-To: <524858@nixpkgs.nixlore.dev>
-References: <524858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] project-graph: init at 3.0.7
+Date: Thu, 28 May 2026 18:55:00 +0000
+Message-ID: <524799.c4567268836@nixpkgs.nixlore.dev>
+In-Reply-To: <524799@nixpkgs.nixlore.dev>
+References: <524799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524858
-X-GitHub-Login: L-Trump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524799#issuecomment-4567268836
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Thank you!
