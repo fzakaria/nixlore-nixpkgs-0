@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] various: set meta.donationPage
-Date: Thu, 28 May 2026 14:08:28 +0000
-Message-ID: <525053.merged.1779977308@nixpkgs.nixlore.dev>
-In-Reply-To: <525053@nixpkgs.nixlore.dev>
-References: <525053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: 260.1 -> 260.2
+Date: Thu, 28 May 2026 14:12:15 +0000
+Message-ID: <524791.c4564881313@nixpkgs.nixlore.dev>
+In-Reply-To: <524791@nixpkgs.nixlore.dev>
+References: <524791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525053
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524791#issuecomment-4564881313
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33190a18c2f81f344dc7998c6fb770346cb91b55.
+We need to remove the patch that was recently added https://github.com/NixOS/nixpkgs/pull/523026
+
+It's included in 260.2
