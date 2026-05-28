@@ -1,50 +1,46 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rapidraw: remove darwin onnxruntime workarounds
-Date: Thu, 28 May 2026 13:57:21 +0000
-Message-ID: <525218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rapidraw: remove darwin onnxruntime workarounds
+Date: Thu, 28 May 2026 13:57:22 +0000
+Message-ID: <525218.patch.cb1c327a34f3@nixpkgs.nixlore.dev>
+In-Reply-To: <525218@nixpkgs.nixlore.dev>
+References: <525218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525218/commits/cb1c327a34f36426e3f51d7a25ccdddeddaa461e
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rpath of onnxruntime was fixed in #525092 so these workarounds using install_name_tool and DYLD_* variables are no longer needed.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The rpath of onnxruntime was fixed in 43348a3ea307 so these
+workarounds using install_name_tool and DYLD_* variables
+are no longer needed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525218
-base-commit: b48c387a1a1a4dc3e1a8c0e1999e241619754b67
+ pkgs/by-name/ra/rapidraw/package.nix | 7 -------
+ 1 file changed, 7 deletions(-)
+
+diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+index 256017b9acaa..7ea1c09446cb 100644
+--- a/pkgs/by-name/ra/rapidraw/package.nix
++++ b/pkgs/by-name/ra/rapidraw/package.nix
+@@ -118,11 +118,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail 'if !is_valid' 'if false'
+   '';
+ 
+-  # Fix dyld error about onnxruntime not being loaded on darwin during cargo test
+-  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    export DYLD_LIBRARY_PATH="${onnxruntime}/lib:$DYLD_LIBRARY_PATH"
+-  '';
+-
+   dontWrapGApps = true;
+ 
+   env = {
+@@ -141,8 +136,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       ln -sf ${onnxruntime}/lib/libonnxruntime.so $out/lib/RapidRAW/resources/libonnxruntime.so
+     ''
+     + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      # The binary links against @rpath/libonnxruntime.*.dylib but has no LC_RPATH entries
+-      install_name_tool -add_rpath "${onnxruntime}/lib" "$out/Applications/RapidRAW.app/Contents/MacOS/rapidraw"
+       # The app also dlopen()s libonnxruntime.dylib at a hardcoded path inside the bundle
+       mkdir -p "$out/Applications/RapidRAW.app/Contents/Resources/resources"
+       ln -sf ${onnxruntime}/lib/libonnxruntime.dylib "$out/Applications/RapidRAW.app/Contents/Resources/resources/libonnxruntime.dylib"
