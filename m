@@ -1,8 +1,8 @@
 From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ghr-cli: init at 0.8.1
-Date: Thu, 28 May 2026 11:14:10 +0000
-Message-ID: <525169.closed.1779966850@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2026 11:14:16 +0000
+Message-ID: <525169.reopened.1779966856@nixpkgs.nixlore.dev>
 In-Reply-To: <525169@nixpkgs.nixlore.dev>
 References: <525169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
