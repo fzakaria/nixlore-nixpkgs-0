@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blender: 5.1.1 -> 5.1.2
-Date: Thu, 28 May 2026 17:45:15 +0000
-Message-ID: <525266.patch.b82f9c4f6295@nixpkgs.nixlore.dev>
-In-Reply-To: <525266@nixpkgs.nixlore.dev>
-References: <525266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] penpot-desktop: 0.23.0 -> 0.23.1
+Date: Thu, 28 May 2026 17:48:09 +0000
+Message-ID: <525162.c4566763636@nixpkgs.nixlore.dev>
+In-Reply-To: <525162@nixpkgs.nixlore.dev>
+References: <525162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525266/commits/b82f9c4f6295e05099340ea35b098955baa1cc31
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525162#issuecomment-4566763636
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blender/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@NTBBloodbath wants to merge this PR.
 
-diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
-index b4ee49c517aa..db6861b8c26d 100644
---- a/pkgs/by-name/bl/blender/package.nix
-+++ b/pkgs/by-name/bl/blender/package.nix
-@@ -116,12 +116,12 @@ in
- 
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "blender";
--  version = "5.1.1";
-+  version = "5.1.2";
- 
-   src = fetchzip {
-     name = "source";
-     url = "https://download.blender.org/source/blender-${finalAttrs.version}.tar.xz";
--    hash = "sha256-iJolR8iS2go0doO96ibyseCeMunFL+XPoQ25NbX6oOA=";
-+    hash = "sha256-FnReSNsP8U1/4jSgZN3cMQV2qkP7OZPh0f/9JA1lAxs=";
-   };
- 
-   patches = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: NTBBloodbath is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: NTBBloodbath is a maintainer of all touched packages on the release-26.05 branch.
+
+:x: Pull Request could not be merged (#305350)
