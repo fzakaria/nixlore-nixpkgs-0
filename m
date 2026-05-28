@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Matthias J. Kannwischer" <matthias@zerorisc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] slothy: init at 0.2.0
-Date: Thu, 28 May 2026 10:14:49 +0000
-Message-ID: <525159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] or-tools: fix darwin install_name
+Date: Thu, 28 May 2026 10:14:50 +0000
+Message-ID: <525159.patch.8d4a938401fa@nixpkgs.nixlore.dev>
+In-Reply-To: <525159@nixpkgs.nixlore.dev>
+References: <525159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525159/commits/8d4a938401fad6904057b0cc9216920342f1f8f4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #518986.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ca06979777e83eafe49af098ead51006b0698b9e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525159
-base-commit: 84e58587289ef29644f51f74d99f03e990e9b8fd
+ pkgs/by-name/or/or-tools/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/or/or-tools/package.nix b/pkgs/by-name/or/or-tools/package.nix
+index 90754354a478..eb312fbff8cc 100644
+--- a/pkgs/by-name/or/or-tools/package.nix
++++ b/pkgs/by-name/or/or-tools/package.nix
+@@ -137,6 +137,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     (lib.cmakeBool "CMAKE_MACOSX_RPATH" false)
++    (lib.cmakeFeature "CMAKE_INSTALL_NAME_DIR" "${placeholder "out"}/lib")
++    (lib.cmakeBool "CMAKE_BUILD_WITH_INSTALL_NAME_DIR" true)
+   ];
+ 
+   strictDeps = true;
