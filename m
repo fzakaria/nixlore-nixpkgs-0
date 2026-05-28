@@ -1,27 +1,27 @@
-From: "angelodlfrtr" <angelodlfrtr@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mustang-cli: init at 2.23.1
-Date: Thu, 28 May 2026 08:09:13 +0000
-Message-ID: <518374.c4561979691@nixpkgs.nixlore.dev>
-In-Reply-To: <518374@nixpkgs.nixlore.dev>
-References: <518374@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2026 08:21:12 +0000
+Message-ID: <518374.rc3316337139@nixpkgs.nixlore.dev>
+In-Reply-To: <518374.patch.ec29e2cd792f@nixpkgs.nixlore.dev>
+References: <518374@nixpkgs.nixlore.dev> <518374.patch.ec29e2cd792f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518374#issuecomment-4561979691
-X-GitHub-Login: angelodlfrtr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518374#discussion_r3316337139
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/mu/mustang-cli/package.nix b/pkgs/by-name/mu/mustang-cli/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  jre_minimal,
+> +  jdk_headless,
+> +  makeWrapper,
+> +  stripJavaArchivesHook,
+> +}:
+> +let
+> +  # Upstream hardcodes an incorrect version string in the generated JAR filename.
+> +  # Remove mismatchedVersion once fixed.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 518374`
-Commit: `efd58465a6277f8f83ca4b49bd32a15efff11698`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mustang-cli
+if there is an upstream issue, we could add a link here. If there isn't, we could create one and a link
