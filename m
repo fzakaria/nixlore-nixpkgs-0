@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nanokoala" <nanokoala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore: 4.7.0 -> 4.7.2
-Date: Thu, 28 May 2026 10:14:25 +0000
-Message-ID: <524503.merged.1779963265@nixpkgs.nixlore.dev>
-In-Reply-To: <524503@nixpkgs.nixlore.dev>
-References: <524503@nixpkgs.nixlore.dev>
+Subject: Re: awesome: build fails - lgi load_enum crashes
+Date: Thu, 28 May 2026 12:05:46 +0000
+Message-ID: <524540.c4563807026@nixpkgs.nixlore.dev>
+In-Reply-To: <524540@nixpkgs.nixlore.dev>
+References: <524540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524503
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524540#issuecomment-4563807026
+X-GitHub-Login: nanokoala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5f78f0e6d0a7e18d8aaaf0a9488706cb43b231f.
+> If you need a workaround: [commit 854b7d7](https://github.com/MarmaladeSky/nix-config/commit/854b7d7f7fa5104ce1cd1bb8e320a8be7e55fa9d) A patch on top of another patch.
+
+thanks. this worked
