@@ -1,31 +1,19 @@
-From: "Mario" <191101255+wariuccio@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/boinc: update documentation link
-Date: Thu, 28 May 2026 18:11:17 +0000
-Message-ID: <525305.patch.e1a6d8580241@nixpkgs.nixlore.dev>
-In-Reply-To: <525305@nixpkgs.nixlore.dev>
-References: <525305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yalexs: 9.2.0 -> 9.2.2
+Date: Thu, 28 May 2026 18:12:06 +0000
+Message-ID: <525189.r4383535154@nixpkgs.nixlore.dev>
+In-Reply-To: <525189@nixpkgs.nixlore.dev>
+References: <525189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525305/commits/e1a6d85802413bc6991b0699f892b0c76fed2e47
-X-GitHub-Login: wariuccio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525189#pullrequestreview-4383535154
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/computing/boinc/client.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
-index a0d244337be8..a91beca21ec5 100644
---- a/nixos/modules/services/computing/boinc/client.nix
-+++ b/nixos/modules/services/computing/boinc/client.nix
-@@ -50,7 +50,7 @@ in
-         only the hosts listed in {var}`dataDir`/remote_hosts.cfg will be allowed to
-         connect.
- 
--        See also: <https://boinc.berkeley.edu/wiki/Controlling_BOINC_remotely#Remote_access>
-+        See also: <https://github.com/BOINC/boinc/wiki/Controlling_BOINC_remotely#remote-access>
-       '';
-     };
- 
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
