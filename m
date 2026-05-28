@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "srfsh" <srfsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_11: 11.3.0 -> 11.4.0
-Date: Thu, 28 May 2026 15:28:39 +0000
-Message-ID: <524867.c4565655754@nixpkgs.nixlore.dev>
-In-Reply-To: <524867@nixpkgs.nixlore.dev>
-References: <524867@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop: does not honor system theme preference anymore
+Date: Thu, 28 May 2026 15:53:05 +0000
+Message-ID: <524852.c4565870987@nixpkgs.nixlore.dev>
+In-Reply-To: <524852@nixpkgs.nixlore.dev>
+References: <524852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524867#issuecomment-4565655754
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524852#issuecomment-4565870987
+X-GitHub-Login: srfsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> Does it work on the current stable branch? It has the same version as beta so it shouldn't make a difference unless you were using `-bin` variant before.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-524867-to-release-26.05 origin/release-26.05
-cd .worktree/backport-524867-to-release-26.05
-git switch --create backport-524867-to-release-26.05
-git cherry-pick -x 679376812677c9fe8c9e5d7c436e408d69609f28
-```
+I was indeed using the -bin variant, but I have tested the individual version bump commits and the commit I linked causes the issue I described. I tried to track down the issue within signal, but things got pretty messy. As far as I can tell, there had some changed within both of signal and electron that could trigger this (possibly chromium too). I didn't have much more time to tackle the issue any further (exam week).
