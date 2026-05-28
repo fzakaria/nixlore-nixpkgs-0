@@ -1,16 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_verapdf_1.28.2_=E2=86=92_1.31.72?=
-Date: Thu, 28 May 2026 01:16:57 +0000
-Message-ID: <525080.c4560024397@nixpkgs.nixlore.dev>
-In-Reply-To: <525080@nixpkgs.nixlore.dev>
-References: <525080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bstone: 1.3.3 -> 1.3.4
+Date: Thu, 28 May 2026 01:18:13 +0000
+Message-ID: <525075.c4560029259@nixpkgs.nixlore.dev>
+In-Reply-To: <525075@nixpkgs.nixlore.dev>
+References: <525075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525080#issuecomment-4560024397
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525075#issuecomment-4560029259
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out the update to 1.30.1 works just fine, maybe 1.31 is a development version?
-The reason I checked is that 1.30.1 is the latest version listed on https://github.com/veraPDF/veraPDF-library/blob/integration/RELEASENOTES.md.
+@keenanweaver wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: keenanweaver is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: keenanweaver is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
