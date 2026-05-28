@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "DaGenix" <DaGenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-experimental: 0.4.1 -> 0.4.2
-Date: Thu, 28 May 2026 03:41:30 +0000
-Message-ID: <525043.closed.1779939690@nixpkgs.nixlore.dev>
-In-Reply-To: <525043@nixpkgs.nixlore.dev>
-References: <525043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directx-shader-compiler: Fix on Darwin
+Date: Thu, 28 May 2026 03:46:34 +0000
+Message-ID: <524614.c4560678206@nixpkgs.nixlore.dev>
+In-Reply-To: <524614@nixpkgs.nixlore.dev>
+References: <524614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525043
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524614#issuecomment-4560678206
+X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks, @Flakebi, thanks for noticing! I have updating the commit with the change!
