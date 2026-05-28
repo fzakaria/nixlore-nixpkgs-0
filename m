@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmenu: set strictDeps, structuredAttrs
-Date: Thu, 28 May 2026 17:37:10 +0000
-Message-ID: <520763.merged.1779989830@nixpkgs.nixlore.dev>
-In-Reply-To: <520763@nixpkgs.nixlore.dev>
-References: <520763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTest.gitlab.runner: improvements and refactor
+Date: Thu, 28 May 2026 21:17:31 +0000
+Message-ID: <520953.c4568381402@nixpkgs.nixlore.dev>
+In-Reply-To: <520953@nixpkgs.nixlore.dev>
+References: <520953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520763
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520953#issuecomment-4568381402
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d42fcda39d5438aa3e9c36f0e1e5ac57f582778.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/docker-nix-from-nixos-nix-registers-roots/77844/7
