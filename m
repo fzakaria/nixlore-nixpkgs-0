@@ -1,34 +1,18 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lazyspotify: init at 0.5.1
-Date: Thu, 28 May 2026 20:14:41 +0000
-Message-ID: <524059.rc3320380632@nixpkgs.nixlore.dev>
-In-Reply-To: <524059.patch.134397760f23@nixpkgs.nixlore.dev>
-References: <524059@nixpkgs.nixlore.dev> <524059.patch.134397760f23@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pierrejo: init at 0-unstable-2026-05-25
+Date: Thu, 28 May 2026 20:14:53 +0000
+Message-ID: <524378.c4567840030@nixpkgs.nixlore.dev>
+In-Reply-To: <524378@nixpkgs.nixlore.dev>
+References: <524378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524059#discussion_r3320380632
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524378#issuecomment-4567840030
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lazyspotify/package.nix b/pkgs/by-name/la/lazyspotify/package.nix
-> @@ -0,0 +1,49 @@
-> +{
-> +  buildGoModule,
-> +  callPackage,
-> +  fetchFromGitHub,
-> +  lib,
-> +  versionCheckHook,
-> +}:
+This package does not meet the Nixpkgs packaging guidelines. Please review the guidelines here:
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package
 
-```suggestion
-{
-  buildGoModule,
-  callPackage,
-  fetchFromGitHub,
-  lib,
-  versionCheckHook,
-  go-librespot ? callPackage ./go-librespot.nix { },
-}:
-```
+I recommend either merging a default.nix file upstream, or add this package to your NUR.
