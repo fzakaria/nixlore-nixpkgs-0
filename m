@@ -1,61 +1,50 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-prefetch-git: disable maintenance mode via environment variables
-Date: Thu, 28 May 2026 16:48:43 +0000
-Message-ID: <525255.patch.88cfc54552d5@nixpkgs.nixlore.dev>
-In-Reply-To: <525255@nixpkgs.nixlore.dev>
-References: <525255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zluda: add helper binaries and trace libraries
+Date: Thu, 28 May 2026 16:50:22 +0000
+Message-ID: <525256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525255/commits/88cfc54552d5678f27d292fd75df963aecd3b357
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525256
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit 011471c7f249 ("fetchgit: disable git maintenance") disabled
-git's maintenance mode, but that does not affect git repositories with
-submodules.
+This adds the zluda helper binaries (`zluda_ld` and `zluda_precompile`) as well as the instrumented `trace` libraries. Both are mentioned in the zluda docs for troubleshooting/ speeding up binaries so we probably should also include them in the package outputs too.
 
-Switch to using the GIT_CONFIG_* environment variables. This is done in
-a way to make the approach more generic, but also kinda not the best
-("insane") so that it works with any future change, even with
-`impureEnvVars`.
+## Things done
 
-Maybe `git -c maintenance.auto=false` can work but I cannot figure out
-how to use that here. I would prefer disabling maintenance mode in Git's
-derivation itself but did not find any build-time knob to toggle that.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/build-support/fetchgit/nix-prefetch-git | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-index f2d36f54a2d5..5e78dcc72b84 100755
---- a/pkgs/build-support/fetchgit/nix-prefetch-git
-+++ b/pkgs/build-support/fetchgit/nix-prefetch-git
-@@ -123,10 +123,6 @@ fi
- init_remote(){
-     local url=$1
-     clean_git init --initial-branch=master
--    # Disable maintenance: it's not useful for a short-lived clone, and
--    # background maintenance causes non-deterministic builds.
--    # https://github.com/NixOS/nixpkgs/issues/524215
--    clean_git config maintenance.auto false
-     clean_git remote add origin "$url"
-     if [ -n "$sparseCheckout" ]; then
-         git config remote.origin.partialclonefilter "blob:none"
-@@ -518,6 +514,15 @@ HOME="$tmpHomePath"
- unset XDG_CONFIG_HOME
- export GIT_CONFIG_NOSYSTEM=1
- 
-+
-+# Disable maintenance: it's not useful for a short-lived clone, and
-+# background maintenance causes non-deterministic builds.
-+# https://github.com/NixOS/nixpkgs/issues/524215
-+export GIT_CONFIG_COUNT=$(( ${GIT_CONFIG_COUNT:-0} + 1 ))
-+# Not the best but generic enough that it will work with `impureEnvVars`
-+export "GIT_CONFIG_KEY_$(( GIT_CONFIG_COUNT - 1 ))=maintenance.auto"
-+export "GIT_CONFIG_VALUE_$(( GIT_CONFIG_COUNT - 1 ))=false"
-+
- if test -n "$builder"; then
-     test -n "$out" -a -n "$url" -a -n "$rev" || usage
-     if test -n "$rootDir"; then
+GitHub: https://github.com/NixOS/nixpkgs/pull/525256
+base-commit: 3024fbac7b2d03d0763d25f986a2629bc001b459
