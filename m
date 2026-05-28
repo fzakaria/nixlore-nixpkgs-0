@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "programmerlexi" <programmerlexi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vllm: mark insecure
-Date: Thu, 28 May 2026 09:14:13 +0000
-Message-ID: <523800.c4562471589@nixpkgs.nixlore.dev>
-In-Reply-To: <523800@nixpkgs.nixlore.dev>
-References: <523800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] limine: 12.3.1 -> 12.3.2
+Date: Thu, 28 May 2026 13:55:59 +0000
+Message-ID: <523768.r4381572244@nixpkgs.nixlore.dev>
+In-Reply-To: <523768@nixpkgs.nixlore.dev>
+References: <523768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523800#issuecomment-4562471589
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523768#pullrequestreview-4381572244
+X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #525146
+Approved.
+
+Reviewed-by: programmerlexi <programmerlexi@users.noreply.github.com>
