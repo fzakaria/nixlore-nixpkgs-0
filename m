@@ -1,42 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kwinz" <kwinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virter: 1.0.0 -> 1.1.0
-Date: Thu, 28 May 2026 12:47:28 +0000
-Message-ID: <525206.patch.f82557723e11@nixpkgs.nixlore.dev>
-In-Reply-To: <525206@nixpkgs.nixlore.dev>
-References: <525206@nixpkgs.nixlore.dev>
+Subject: Re: nut: race condition on boot apparent regression from 25.11 to 26.05
+Date: Thu, 28 May 2026 12:55:14 +0000
+Message-ID: <525205.c4564165160@nixpkgs.nixlore.dev>
+In-Reply-To: <525205@nixpkgs.nixlore.dev>
+References: <525205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525206/commits/f82557723e117202490b3002313c5f33038fbedd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525205#issuecomment-4564165160
+X-GitHub-Login: kwinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/virter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Those systemd overrides in my `flake.nix` seem to fix or at least work around the problem. But I would rather it get fixed upstream in NixOS directly:
 
-diff --git a/pkgs/by-name/vi/virter/package.nix b/pkgs/by-name/vi/virter/package.nix
-index 09fec2fee961..84e25a1cf210 100644
---- a/pkgs/by-name/vi/virter/package.nix
-+++ b/pkgs/by-name/vi/virter/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "virter";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "LINBIT";
-     repo = "virter";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-EL6yBIeZx2WN6Svo8j1tL4VID5eQJcj8OtDrlHhUTbw=";
-+    hash = "sha256-Kjk/kLDWwFDgr+PnwBNgsZEP/C4YS8/i1l1lTndpS8Q=";
-   };
- 
--  vendorHash = "sha256-fOs+PKSIyCYzjvHOjqL5r3C4IXNsnOAJy2y3crqchHg=";
-+  vendorHash = "sha256-h/4yQmSPoeAm0p7bYv7xQVk316zl7PB1IcRQlOEDHVQ=";
- 
-   ldflags = [
-     "-s"
+```
+  # to prevent usb/network races
+  systemd.services.upsdrv = {
+    after = pkgs.lib.mkForce [
+      "systemd-udev-settle.service"
+      "local-fs.target"
+    ];
+
+    wants = [
+      "systemd-udev-settle.service"
+    ];
+
+    serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = "10s";
+      StartLimitIntervalSec = "2min";
+      StartLimitBurst = 20;
+    };
+  };
+
+  systemd.services.upsd = {
+    after = pkgs.lib.mkForce [
+      "network-online.target"
+      "upsdrv.service"
+    ];
+
+    wants = [
+      "network-online.target"
+      "upsdrv.service"
+    ];
+
+    # Do not require upsdrv hard, or one early USB failure
+    # can permanently fail upsd during boot.
+    requires = pkgs.lib.mkForce [ ];
+
+    serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = "10s";
+      StartLimitIntervalSec = "2min";
+      StartLimitBurst = 20;
+    };
+  };
+
+  systemd.services.upsmon = {
+    after = pkgs.lib.mkForce [
+      "upsd.service"
+    ];
+
+    wants = [
+      "upsd.service"
+    ];
+
+    serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = "10s";
+      StartLimitIntervalSec = "2min";
+      StartLimitBurst = 20;
+    };
+  };
+```
