@@ -1,8 +1,8 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] redis: 8.6.3 -> 8.8.0
-Date: Thu, 28 May 2026 21:57:12 +0000
-Message-ID: <524824.closed.1780005432@nixpkgs.nixlore.dev>
+Date: Thu, 28 May 2026 21:57:17 +0000
+Message-ID: <524824.reopened.1780005437@nixpkgs.nixlore.dev>
 In-Reply-To: <524824@nixpkgs.nixlore.dev>
 References: <524824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
