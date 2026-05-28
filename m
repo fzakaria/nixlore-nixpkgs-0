@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SDL_compat: rename to it's real name, remove underscore, remove capitals
-Date: Thu, 28 May 2026 16:25:26 +0000
-Message-ID: <522006.r4382798981@nixpkgs.nixlore.dev>
-In-Reply-To: <522006@nixpkgs.nixlore.dev>
-References: <522006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tree-sitter: fix webUISupport build for 0.26.x
+Date: Thu, 28 May 2026 20:32:01 +0000
+Message-ID: <521961.c4567958821@nixpkgs.nixlore.dev>
+In-Reply-To: <521961@nixpkgs.nixlore.dev>
+References: <521961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522006#pullrequestreview-4382798981
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521961#issuecomment-4567958821
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Can you help me understand where the relevant source code in https://github.com/tree-sitter/tree-sitter lies that [`98a9ae0` (this PR)](https://github.com/NixOS/nixpkgs/pull/521961/commits/98a9ae0b5a716b3ce1c26c641271df0370bfa27d) fixes?
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+This seems to work but I'd appreciate a review from someone who is more well versed in `wrapProgram` and adding prefixes and such to make sure it is done correctly.
