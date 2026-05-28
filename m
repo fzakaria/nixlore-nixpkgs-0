@@ -1,29 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vi-mongo: 0.1.30 -> 0.2.2
-Date: Thu, 28 May 2026 15:14:54 +0000
-Message-ID: <522905.rc3318808423@nixpkgs.nixlore.dev>
-In-Reply-To: <522905.patch.189afba2569f@nixpkgs.nixlore.dev>
-References: <522905@nixpkgs.nixlore.dev> <522905.patch.189afba2569f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gn: 0-unstable-2026-03-05 -> 0-unstable-2026-04-01
+Date: Thu, 28 May 2026 15:27:24 +0000
+Message-ID: <522707.r4382344787@nixpkgs.nixlore.dev>
+In-Reply-To: <522707@nixpkgs.nixlore.dev>
+References: <522707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522905#discussion_r3318808423
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522707#pullrequestreview-4382344787
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vi-mongo/package.nix b/pkgs/by-name/vi/vi-mongo/package.nix
-> @@ -2,29 +2,31 @@
-> [...]
->    };
->  
-> -  vendorHash = "sha256-QoYjNzWWNrEDS4Xq1NF77iqX5WTNxnVV1UJiYq2slhw=";
-> +  vendorHash = "sha256-CuFoH6crS6BOsSj2hNGw7loi4RixHbyJGySfxglUUmg=";
->  
->    ldflags = [
->      "-s"
->      "-w"
+Approved.
 
-```suggestion
-```
--w is redundant: https://tip.golang.org/doc/go1.22#linker
+Tested that `signal-desktop` builds on aarch64-linux.
+
+Log: https://gn.googlesource.com/gn/+log/d8c2f07d653520568da7cace755a87dad241b72d..6e8dcdebbadf4f8aa75e6a4b6e0bdf89dce1513a?pretty=fuller
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
