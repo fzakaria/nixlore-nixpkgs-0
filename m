@@ -1,48 +1,38 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Sherlock: Command Injection via pull_request_target in validate_modified_targets.yml
-Date: Thu, 28 May 2026 18:09:58 +0000
-Message-ID: <525288@nixpkgs.nixlore.dev>
+Subject: IO::Uncompress::Unzip versions before 2.215 for Perl propagate uncaught exception when parsing zip header with malformed DOS date
+Date: Thu, 28 May 2026 18:09:59 +0000
+Message-ID: <525289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525289
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-44590](https://nvd.nist.gov/vuln/detail/CVE-2026-44590)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1752)
-- affected package maintainers: cc @applePrincess
+- [CVE-2025-15649](https://nvd.nist.gov/vuln/detail/CVE-2025-15649)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1753)
 
 ## Description
 
-Sherlock hunts down social media accounts by username across social networks. Prior to 0.16.1, the GitHub Actions workflow validate_modified_targets.yml is vulnerable to command injection via the pull_request_target trigger. Any GitHub user can execute arbitrary commands on the CI runner and exfiltrate the GITHUB_TOKEN by opening a pull request. No approval, review, or merge is required. This vulnerability is fixed in 0.16.1.
+IO::Uncompress::Unzip versions before 2.215 for Perl propagate uncaught exception when parsing zip header with malformed DOS date.
+
+_dosToUnixTime() decodes the local-file-header last-modification date field and calls Time::Local::timelocal() without an eval guard. A header whose date field decodes to an out-of-range month, day, or hour causes timelocal() to die.
+
+The exception propagates out of IO::Uncompress::Unzip->new($file) where callers expect undef plus $UnzipError.
 
 ## References
 
-- [https://github.com/sherlock-project/sherlock/security/advisories/GHSA-v6wr-ccr4-x8g9](https://github.com/sherlock-project/sherlock/security/advisories/GHSA-v6wr-ccr4-x8g9) (`x_refsource_CONFIRM`)
-
-**9.3 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:H/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Changed (C)
-- Confidentiality (C): Low (L)
-- Integrity (I): High (H)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): Low (L)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): None (N)
+- https://github.com/pmqs/IO-Compress/commit/fd28c1d2374eee9811f6d0c5bddc0957abdf1da8.patch (`patch`)
+- https://github.com/pmqs/IO-Compress/issues/65 (`issue-tracking`)
+- https://metacpan.org/release/PMQS/IO-Compress-2.215/changes (`release-notes`)
+- http://www.openwall.com/lists/oss-security/2026/05/27/1
 
 Affected packages
-- `sherlock` (0.15.0@nixos-25.11, 0.16.0@nixos-unstable)
+- `perlPackages.IOCompress` (2.206@nixos-25.11, 2.206@nixos-unstable)
+- `perl5Packages.IOCompress` (2.206@nixos-unstable)
+- `perl538Packages.IOCompress` (2.206@nixos-25.11)
+- `perl540Packages.IOCompress` (2.206@nixos-25.11)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/525288
+GitHub: https://github.com/NixOS/nixpkgs/issues/525289
