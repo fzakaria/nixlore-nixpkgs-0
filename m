@@ -1,74 +1,58 @@
-From: "Jean-Baptiste Giraudeau" <jean-baptiste.giraudeau@ubicast.eu>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/nginx: add read-only option for configFile
-Date: Thu, 28 May 2026 13:42:46 +0000
-Message-ID: <525211.patch.7768c6141dac@nixpkgs.nixlore.dev>
-In-Reply-To: <525211@nixpkgs.nixlore.dev>
-References: <525211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.amazonka: fix build
+Date: Thu, 28 May 2026 13:44:48 +0000
+Message-ID: <525212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525211/commits/7768c6141dacdac72b2ff6745f147fee0d45a7d2
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525212
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-which can be useful for inspection and reuse purposes.
----
- .../services/web-servers/nginx/default.nix       | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+Fixes `amazonka` for https://github.com/NixOS/nixpkgs/pull/521260 by updating to a newer upstream snapshot and adding the new `tasty` / `tasty-hunit` test dependencies required by that snapshot.
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index dee1f0f71244..417c1ec255e5 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -320,7 +320,7 @@ let
-         ${cfg.appendConfig}
-       '';
- 
--  configPath = if cfg.enableReload then "/etc/nginx/nginx.conf" else configFile;
-+  configPath = if cfg.enableReload then "/etc/nginx/nginx.conf" else cfg.configFile;
- 
-   execCommand = "${cfg.package}/bin/nginx -c '${configPath}'";
- 
-@@ -863,6 +863,14 @@ in
-         '';
-       };
- 
-+      configFile = mkOption {
-+        type = types.path;
-+        readOnly = true;
-+        description = ''
-+          Path to the nginx configuration file.
-+        '';
-+      };
-+
-       prependConfig = mkOption {
-         type = types.lines;
-         default = "";
-@@ -1479,6 +1487,8 @@ in
-         }
-       ) vhostCertNames;
- 
-+    services.nginx.configFile = configFile;
-+
-     services.nginx.additionalModules =
-       optional cfg.recommendedBrotliSettings pkgs.nginxModules.brotli
-       ++ lib.optional cfg.experimentalZstdSettings pkgs.nginxModules.zstd;
-@@ -1624,7 +1634,7 @@ in
-           wantedBy = [ "multi-user.target" ] ++ optionals cfg.enableReload sslServices;
-           after = optionals cfg.enableReload sslServices;
-           before = optionals cfg.enableReload sslOrderRenewServices;
--          restartTriggers = optionals cfg.enableReload [ configFile ];
-+          restartTriggers = optionals cfg.enableReload [ cfg.configFile ];
-           # Block reloading if not all certs exist yet.
-           # Happens when config changes add new vhosts/certs.
-           unitConfig = {
-@@ -1665,7 +1675,7 @@ in
-     );
- 
-     environment.etc."nginx/nginx.conf" = mkIf cfg.enableReload {
--      source = configFile;
-+      source = cfg.configFile;
-     };
- 
-     security.acme.certs =
+(done with codex gpt-5)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+Additional validation:
+
+- `git diff --check`
+- `nix shell nixpkgs#nixfmt -c nixfmt --check pkgs/development/haskell-modules/configuration-common.nix`
+- `nix build -L --show-trace .#haskell.packages.ghc912.amazonka --no-link` on `claude-netcup` using cached `/nix/store/1spad6fbf6xbnnxvba9676zi7vf91d25-ghc-9.12.3`
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525212
+base-commit: b8880df8ac8f6a4fb1132d88e277ac96469a4bd2
