@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] verapdf: 1.28.2 -> 1.30.1
-Date: Thu, 28 May 2026 06:22:26 +0000
-Message-ID: <525083.c4561329537@nixpkgs.nixlore.dev>
-In-Reply-To: <525083@nixpkgs.nixlore.dev>
-References: <525083@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sage
+Date: Thu, 28 May 2026 06:33:43 +0000
+Message-ID: <525085.c4561386125@nixpkgs.nixlore.dev>
+In-Reply-To: <525085@nixpkgs.nixlore.dev>
+References: <525085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525083#issuecomment-4561329537
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525085#issuecomment-4561386125
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we split CLI and GUI into separate packages? What would they be called?
-
-@kilianar Any comment on this?
+Seems like this was fixed on master by #524260, so it also should reach the unstable channel soon
