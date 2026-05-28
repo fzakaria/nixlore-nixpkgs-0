@@ -1,27 +1,29 @@
-From: "LukeCarrier" <LukeCarrier@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox/wrapper: better way to disable update checks
-Date: Thu, 28 May 2026 09:32:12 +0000
-Message-ID: <524793.c4562620850@nixpkgs.nixlore.dev>
-In-Reply-To: <524793@nixpkgs.nixlore.dev>
-References: <524793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psysh: 0.12.22 -> 0.12.23
+Date: Thu, 28 May 2026 09:33:33 +0000
+Message-ID: <524940.c4562632505@nixpkgs.nixlore.dev>
+In-Reply-To: <524940@nixpkgs.nixlore.dev>
+References: <524940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524793#issuecomment-4562620850
-X-GitHub-Login: LukeCarrier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524940#issuecomment-4562632505
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 I think this change has broken installation of native messaging hosts, such as `firefoxpwa`:
+@piotrkwiecinski wants to merge this PR.
 
-```console
-❯ nix log /nix/store/s84ma0gdbsk27lhvd6hbkprvibw891ld-firefoxpwa-2.18.2.drv
-structuredAttrs is enabled
-touch: cannot touch '/nix/store/s9w01m2aprzm7df5syxh3hkakcy0w7rp-firefoxpwa-2.18.2/lib/firefoxpwa/is-packaged-app': No such file or directory
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: piotrkwiecinski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: piotrkwiecinski is a maintainer of all touched packages on the master branch.
 
-Maybe because they appear to get linked into wrapped Firefox packages:
-
-https://github.com/NixOS/nixpkgs/blob/97ae3d51bc94cebb7171637c5a3b4aae8eb505b3/pkgs/applications/networking/browsers/firefox/wrapper.nix#L519-L524
-
-I'll try and debug this in more detail later.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
