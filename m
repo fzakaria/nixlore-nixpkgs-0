@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "aorith" <aorith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blesh: 0.4.0-devel3 -> 0.4.0-devel3-unstable-2026-03-10
-Date: Thu, 28 May 2026 07:38:43 +0000
-Message-ID: <521218.c4561775462@nixpkgs.nixlore.dev>
-In-Reply-To: <521218@nixpkgs.nixlore.dev>
-References: <521218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silverbullet: build from source
+Date: Thu, 28 May 2026 08:00:27 +0000
+Message-ID: <521289.r4379026746@nixpkgs.nixlore.dev>
+In-Reply-To: <521289@nixpkgs.nixlore.dev>
+References: <521289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521218#issuecomment-4561775462
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521289#pullrequestreview-4379026746
+X-GitHub-Login: aorith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: aorith <aorith@users.noreply.github.com>
