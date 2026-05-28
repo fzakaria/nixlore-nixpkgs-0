@@ -1,19 +1,17 @@
-From: "zinzilulo" <zinzilulo@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-26.05] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
-Date: Thu, 28 May 2026 15:42:03 +0000
-Message-ID: <525192.c4565777691@nixpkgs.nixlore.dev>
-In-Reply-To: <525192@nixpkgs.nixlore.dev>
-References: <525192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_13_2: 13.2.0 -> 13.2.1
+Date: Thu, 28 May 2026 15:42:13 +0000
+Message-ID: <525132.r4382460207@nixpkgs.nixlore.dev>
+In-Reply-To: <525132@nixpkgs.nixlore.dev>
+References: <525132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525192#issuecomment-4565777691
-X-GitHub-Login: zinzilulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525132#pullrequestreview-4382460207
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Ah, I just noted a regression with this patchset, gnat13 fails to build on linux platforms. The patch added to fix the trampoline abi for gnat13 only applies atop the iains darwin patches, not cleanly to the linux patchset. Will post a PR soon with these changes, but we likely can't merge this until that is merged into staging
-> 
-> Sorry about the oversight. I’ve added a commit to check the target platform.
+Approved.
 
-Since I don’t have access to x86_64 machines, could you help confirm that there are no other regressions on Linux and Darwin platforms?
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
