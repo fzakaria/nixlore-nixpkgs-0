@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium,chromedriver: 148.0.7778.178 -> 148.0.7778.216
-Date: Thu, 28 May 2026 14:59:46 +0000
-Message-ID: <525221.c4565388910@nixpkgs.nixlore.dev>
-In-Reply-To: <525221@nixpkgs.nixlore.dev>
-References: <525221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.15.14 -> 0.15.15
+Date: Thu, 28 May 2026 15:01:07 +0000
+Message-ID: <525232.r4382126496@nixpkgs.nixlore.dev>
+In-Reply-To: <525232@nixpkgs.nixlore.dev>
+References: <525232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525221#issuecomment-4565388910
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525232#pullrequestreview-4382126496
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #525234
+Changes requested.
+
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+Since this PR also causes 770 rebuilds, it may also be considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably either `staging-nixos` or `staging`).
