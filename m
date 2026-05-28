@@ -1,15 +1,15 @@
-From: "zinzilulo" <zinzilulo@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-26.05] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
-Date: Thu, 28 May 2026 15:30:11 +0000
-Message-ID: <525192.reopened.1779982211@nixpkgs.nixlore.dev>
-In-Reply-To: <525192@nixpkgs.nixlore.dev>
-References: <525192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnat13: fix patch evaluation
+Date: Thu, 28 May 2026 15:31:01 +0000
+Message-ID: <525243.c4565677130@nixpkgs.nixlore.dev>
+In-Reply-To: <525243@nixpkgs.nixlore.dev>
+References: <525243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525192
-X-GitHub-Login: zinzilulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525243#issuecomment-4565677130
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@reckenrode @zinzilulo Just a quick little thing. Noticed this while building #525156
