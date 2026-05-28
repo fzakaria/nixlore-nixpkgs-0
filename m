@@ -1,83 +1,48 @@
-From: "qrzbing" <qrzbing@foxmail.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aionui-web: init at 2.1.5
-Date: Thu, 28 May 2026 06:09:29 +0000
-Message-ID: <525116.patch.377c07ec380b@nixpkgs.nixlore.dev>
-In-Reply-To: <525116@nixpkgs.nixlore.dev>
-References: <525116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.paddle2onnx: modernize; 2.0.1 -> 2.1.0; add update script
+Date: Thu, 28 May 2026 06:11:57 +0000
+Message-ID: <525117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525116/commits/377c07ec380b66a82e3a22959a1bdd9640faa113
-X-GitHub-Login: qrzbing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525117
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex:gpt-5.5
----
- pkgs/by-name/ai/aionui-web/package.nix | 57 ++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/ai/aionui-web/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ai/aionui-web/package.nix b/pkgs/by-name/ai/aionui-web/package.nix
-new file mode 100644
-index 000000000000..e0860e21cd4f
---- /dev/null
-+++ b/pkgs/by-name/ai/aionui-web/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  autoPatchelfHook,
-+  xz,
-+  zlib,
-+  gcc-unwrapped,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "aionui-web";
-+  version = "2.1.5";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchurl {
-+    url = "https://github.com/iOfficeAI/AionUi/releases/download/v${finalAttrs.version}/aionui-web-${finalAttrs.version}-linux-x86_64.tar.gz";
-+    hash = "sha256-QPNgXZhprIfYP+phIlLFsyY+PjRctOeAN7kaUAp1PQw=";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+  ];
-+
-+  buildInputs = [
-+    xz
-+    zlib
-+    gcc-unwrapped.lib
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/aionui-web $out/bin
-+    cp -r ./. "$out/share/aionui-web/"
-+    chmod +x "$out/share/aionui-web/aionui-web"
-+    ln -s "$out/share/aionui-web/aionui-web" "$out/bin/aionui-web"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Cowork with AI agents through a Web UI";
-+    homepage = "https://github.com/iOfficeAI/AionUi";
-+    changelog = "https://github.com/iOfficeAI/AionUi/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    mainProgram = "aionui-web";
-+    maintainers = with lib.maintainers; [ qrzbing ];
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525117
+base-commit: ae1e8c5d397662d57821f3e916c628e9f2425812
