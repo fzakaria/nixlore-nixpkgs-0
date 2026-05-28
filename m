@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deadbeefPlugins.vgmstream: 2026-05-09.1 -> 2026-05-24
-Date: Thu, 28 May 2026 07:55:13 +0000
-Message-ID: <525134.patch.25c556af6f0d@nixpkgs.nixlore.dev>
-In-Reply-To: <525134@nixpkgs.nixlore.dev>
-References: <525134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "systemd: drop 0001-Start-device-units-for-uninitialised-encrypted-devic.patch"
+Date: Thu, 28 May 2026 07:56:42 +0000
+Message-ID: <525118.c4561899351@nixpkgs.nixlore.dev>
+In-Reply-To: <525118@nixpkgs.nixlore.dev>
+References: <525118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525134/commits/25c556af6f0d547ac1a56bf2bcf23cb967e5be72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525118#issuecomment-4561899351
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/deadbeef/plugins/vgmstream.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+You should be able to fix this by:
 
-diff --git a/pkgs/applications/audio/deadbeef/plugins/vgmstream.nix b/pkgs/applications/audio/deadbeef/plugins/vgmstream.nix
-index a1f12f970a93..665b685932f9 100644
---- a/pkgs/applications/audio/deadbeef/plugins/vgmstream.nix
-+++ b/pkgs/applications/audio/deadbeef/plugins/vgmstream.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "deadbeef-vgmstream-plugin";
--  version = "2026-05-09.1";
-+  version = "2026-05-24";
- 
-   src = fetchFromGitHub {
-     owner = "jchv";
-     repo = "deadbeef-vgmstream";
-     rev = finalAttrs.version;
--    hash = "sha256-dR1TEx61jnprEQokHRX/mi3WvbS+CVp4VIMlutX6uS8=";
-+    hash = "sha256-wuyqAAcNQZH7HeDve4ZXXK5q28lFfSYracCVuGjxfbw=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Before doing anything I suggest you to enroll a password into a new keyslot of all of your LUKS volumes that you can use to recover via `systemd-cryptenroll`.
+
+(1) On a booted system write they keyfile to a backup location on your rootfs (something like `cat /dev/mapper/cryptkey > /backup.key`.
+(2) Either put an fs on /dev/mapper/cryptkey via `mkfs.ext4 /dev/mapper/cryptkey` and copy the keyfile to this new fs (`cp /backup.key /dev/mapper/cryptkey/key`) OR just leave the key on your rootfs and add a password via systemd-cryptenroll to your root volume.
+(3) Adjust your config to either pick up the key from they newly formatted /dev/mapper/cryptkey (`initrd.luks.devices.swap.keyFile = "/dev/mapper/cryptkey/key"`) or directly from the rootfs (e.g. `swap.keyFile = "/sysroot/backup.key"`)
+
+Re-adding this patch doesn't make sense as this is not a particularly useful use-case and violates our patch policy. The "normal" way (for which we also have a test) to unlock something like a swap partition without typing multiple passwords or relying on password re-use by systemd-cryptsetup is to store keyfiles on your rootfs. There is no need to go via this indirection of a separate LUKS volume just for the key. What you're doing wouldn't have worked on any other distro. 
+
+Additionally, re-adding this patch would only land in unstable in around a month as that's our typical staging cycle right now.
