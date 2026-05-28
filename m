@@ -1,16 +1,15 @@
-From: "Kreevoz" <Kreevoz@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_ocenaudio_3.15.3_=E2=86=92_3.18.2?=
-Date: Thu, 28 May 2026 00:11:00 +0000
-Message-ID: <507683.c4559720654@nixpkgs.nixlore.dev>
-In-Reply-To: <507683@nixpkgs.nixlore.dev>
-References: <507683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kuma{,-experimental,ctl,-cp,-dp}: migrate to by-name, preserve override behavior
+Date: Thu, 28 May 2026 21:48:22 +0000
+Message-ID: <507629.merged.1780004902@nixpkgs.nixlore.dev>
+In-Reply-To: <507629@nixpkgs.nixlore.dev>
+References: <507629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507683#issuecomment-4559720654
-X-GitHub-Login: Kreevoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507629
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Edited update request. Latest upstream version is now 3.18.2 , was 3.17.3 when this issue was created.
-Issue remains unchanged, package needs updating. Pinging maintainer @onny . Can you help?
+Merged into master as 2e34f53bf38340adacc3e7ba85ee5ea7ba1aa4a2.
