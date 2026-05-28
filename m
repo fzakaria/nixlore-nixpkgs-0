@@ -1,91 +1,86 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.pylookyloo: init at 1.39.1
-Date: Thu, 28 May 2026 20:07:09 +0000
-Message-ID: <525330.patch.87e802b6d8ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.pyfaup-rs: init at 0.4.9
+Date: Thu, 28 May 2026 20:07:10 +0000
+Message-ID: <525330.patch.94f32b7b1581@nixpkgs.nixlore.dev>
 In-Reply-To: <525330@nixpkgs.nixlore.dev>
 References: <525330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525330/commits/87e802b6d8ef50bd06b305a1afc121ba1f8f9bbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525330/commits/94f32b7b1581ce9633651442f75930b3eaba7a6f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python CLI and module for Lookyloo
+Url parsing library
 
-https://github.com/Lookyloo/PyLookyloo
+https://github.com/ail-project/faup-rs
 ---
- .../python-modules/pylookyloo/default.nix     | 49 +++++++++++++++++++
+ .../python-modules/pyfaup-rs/default.nix      | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylookyloo/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyfaup-rs/default.nix
 
-diff --git a/pkgs/development/python-modules/pylookyloo/default.nix b/pkgs/development/python-modules/pylookyloo/default.nix
+diff --git a/pkgs/development/python-modules/pyfaup-rs/default.nix b/pkgs/development/python-modules/pyfaup-rs/default.nix
 new file mode 100644
-index 000000000000..f3f2a37b478d
+index 000000000000..9d1290619ceb
 --- /dev/null
-+++ b/pkgs/development/python-modules/pylookyloo/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/pyfaup-rs/default.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  poetry-core,
-+  lookyloo-models,
-+  pydantic,
-+  requests,
-+  urllib3,
++  pytestCheckHook,
++  rustPlatform,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pylookyloo";
-+  version = "1.39.1";
++  pname = "pyfaup-rs";
++  version = "0.4.9";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Lookyloo";
-+    repo = "PyLookyloo";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-3bdVc2OvYJ9gH44PuTKPLg9e3psyBKqRs0jzrBYwRas=";
++    owner = "ail-project";
++    repo = "faup-rs";
++    tag = "pyfaup-rs-v${finalAttrs.version}";
++    hash = "sha256-eL03QC2UINONXUyWwgiL4WYsq3/pXYffK5LcK9qVo0w=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-Wv1dT3TmZ8Dviv/FXdHa5ptM/ZleoUGSJTuPLhMfBVw=";
++  };
 +
-+  dependencies = [
-+    lookyloo-models
-+    pydantic
-+    requests
-+    urllib3
++  buildAndTestSubdir = "python";
++
++  nativeBuildInputs = with rustPlatform; [
++    cargoSetupHook
++    maturinBuildHook
 +  ];
 +
-+  # Tests are outdated
-+  doCheck = false;
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "pylookyloo" ];
++  pythonImportsCheck = [ "pyfaup" ];
 +
 +  meta = {
-+    description = "Python CLI and module for Lookyloo";
-+    homepage = "https://github.com/Lookyloo/PyLookyloo";
-+    changelog = "https://github.com/Lookyloo/PyLookyloo/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      bsd3
-+      gpl2Plus
-+    ];
++    description = "Url parsing library";
++    homepage = "https://github.com/ail-project/faup-rs";
++    changelog = "https://github.com/ail-project/faup-rs/releases/tag/pyfaup-rs-${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "lookyloo";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 981690e3b778..27d9c6d5db61 100644
+index 27d9c6d5db61..efbf1334e33e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14417,6 +14417,8 @@ self: super: with self; {
+@@ -13995,6 +13995,8 @@ self: super: with self; {
  
-   pyloggermanager = callPackage ../development/python-modules/pyloggermanager { };
+   pyfatfs = callPackage ../development/python-modules/pyfatfs { };
  
-+  pylookyloo = callPackage ../development/python-modules/pylookyloo { };
++  pyfaup-rs = callPackage ../development/python-modules/pyfaup-rs { };
 +
-   pylpsd = callPackage ../development/python-modules/pylpsd { };
+   pyfcm = callPackage ../development/python-modules/pyfcm { };
  
-   pylru = callPackage ../development/python-modules/pylru { };
+   pyfdt = callPackage ../development/python-modules/pyfdt { };
