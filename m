@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiobroadlink: migrate to pyproject
-Date: Thu, 28 May 2026 07:04:19 +0000
-Message-ID: <525018.c4561558312@nixpkgs.nixlore.dev>
-In-Reply-To: <525018@nixpkgs.nixlore.dev>
-References: <525018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] poezio: 0.16 -> 0.18
+Date: Thu, 28 May 2026 07:05:19 +0000
+Message-ID: <524894.c4561564665@nixpkgs.nixlore.dev>
+In-Reply-To: <524894@nixpkgs.nixlore.dev>
+References: <524894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525018#issuecomment-4561558312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524894#issuecomment-4561564665
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,23 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 525018`
-Commit: `aa143f7ddaedd6c680ad13f52e66fe2cbd2dbc38`
+Command: `nixpkgs-review pr 524894`
+Commit: `3ed300907a6b5ccd3d963cea89d98c4fd4317025`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 12 packages built:
 
-- python313Packages.aiobroadlink
-- python314Packages.aiobroadlink
+- errbot
+- poezio
+- prometheus-xmpp-alerts
+- python313Packages.aioharmony
+- python313Packages.gekitchen
+- python313Packages.slixmpp
+- python313Packages.slixmpp-omemo
+- python314Packages.aioharmony
+- python314Packages.gekitchen
+- python314Packages.slixmpp
+- python314Packages.slixmpp-omemo
+- tests.home-assistant-components.harmony
