@@ -1,17 +1,27 @@
-From: "srfsh" <srfsh@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: does not honor system theme preference anymore
-Date: Thu, 28 May 2026 15:53:05 +0000
-Message-ID: <524852.c4565870987@nixpkgs.nixlore.dev>
-In-Reply-To: <524852@nixpkgs.nixlore.dev>
-References: <524852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] zellijPlugins: add more plugins
+Date: Thu, 28 May 2026 15:59:26 +0000
+Message-ID: <524984.rc3319079657@nixpkgs.nixlore.dev>
+In-Reply-To: <524984.r4382587805@nixpkgs.nixlore.dev>
+References: <524984@nixpkgs.nixlore.dev> <524984.r4382587805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524852#issuecomment-4565870987
-X-GitHub-Login: srfsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524984#discussion_r3319079657
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it work on the current stable branch? It has the same version as beta so it shouldn't make a difference unless you were using `-bin` variant before.
+> diff --git a/pkgs/by-name/ze/zellij/plugins/rust/zj-docker.nix b/pkgs/by-name/ze/zellij/plugins/rust/zj-docker.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "zj-docker";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-xuypRhYDXAvYgvCusxa+ut8ITIuZxYkUa3fdu1eLSdA=";
+> +  };
+> +
+> +  cargoHash = "sha256-xqm+qKEIg+agrqx+5OtEnHotwCcDMCoJ2f33syfBKek=";
+> +
+> +  # NOTE: this actually depends on docker CLI, but user may want to use podman
 
-I was indeed using the -bin variant, but I have tested the individual version bump commits and the commit I linked causes the issue I described. I tried to track down the issue within signal, but things got pretty messy. As far as I can tell, there had some changed within both of signal and electron that could trigger this (possibly chromium too). I didn't have much more time to tackle the issue any further (exam week).
+I think making this overridable is preferred (prob with docker the default)we don't want to ship a nontrivially broken package
