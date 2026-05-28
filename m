@@ -1,24 +1,27 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: remove lib.warnIf from most critical functions
-Date: Thu, 28 May 2026 08:40:53 +0000
-Message-ID: <524541.r4379320212@nixpkgs.nixlore.dev>
-In-Reply-To: <524541@nixpkgs.nixlore.dev>
-References: <524541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tana: enable PipeWire audio capture
+Date: Thu, 28 May 2026 08:46:04 +0000
+Message-ID: <524548.c4562260667@nixpkgs.nixlore.dev>
+In-Reply-To: <524548@nixpkgs.nixlore.dev>
+References: <524548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524541#pullrequestreview-4379320212
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524548#issuecomment-4562260667
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Side thought: you've landed **a lot** of small but high-impact performance improvements by now. :rocket: 
-Would you be up for writing a performance cheatsheet in doc/? People tend to cargo-cult existing patterns for consistency, even when those patterns are bad for performance
+Command: `nixpkgs-review pr 524548`
+Commit: `a438f36b61d0f4a0b5ab074bad8cd25b3bd70041`
 
-Having a reference could help break these cycles, deeply anchor your improvements and spread the word.
+---
+### `x86_64-linux`
 
-Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
+  :white_check_mark: 1 package built:
+
+- tana
