@@ -1,15 +1,38 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit_gnome: allow XDG autostart in non-GNOME environments
-Date: Thu, 28 May 2026 08:36:09 +0000
-Message-ID: <520057.merged.1779957369@nixpkgs.nixlore.dev>
-In-Reply-To: <520057@nixpkgs.nixlore.dev>
-References: <520057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-25.11] warpgate: 0.18.0 -> 0.23.4
+Date: Thu, 28 May 2026 22:32:11 +0000
+Message-ID: <520399.r4385244825@nixpkgs.nixlore.dev>
+In-Reply-To: <520399@nixpkgs.nixlore.dev>
+References: <520399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520057
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520399#pullrequestreview-4385244825
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9aba5d2621c8bcd293101aefae146a879831912f.
+Approved.
+
+Seems reasonable.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520399`
+Commit: `0494f347f0133e86da8bd54bc845f46b5296eb41`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- warpgate
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
