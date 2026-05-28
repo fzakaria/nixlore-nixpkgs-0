@@ -1,22 +1,26 @@
-From: "zinzilulo" <zinzilulo@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
-Date: Thu, 28 May 2026 12:51:35 +0000
-Message-ID: <522847.c4564139264@nixpkgs.nixlore.dev>
-In-Reply-To: <522847@nixpkgs.nixlore.dev>
-References: <522847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkcal: 0.7.32 -> 0.7.33
+Date: Thu, 28 May 2026 12:59:47 +0000
+Message-ID: <522919.c4564198024@nixpkgs.nixlore.dev>
+In-Reply-To: <522919@nixpkgs.nixlore.dev>
+References: <522919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#issuecomment-4564139264
-X-GitHub-Login: zinzilulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522919#issuecomment-4564198024
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > @zinzilulo would you like to make a backport, or would you like me too? Just so we can get these changes in the new 26.05 release.
-> > 
-> > 
-> > Hi, I’ve already created [the backport branch](https://github.com/zinzilulo/nixpkgs/tree/backport-522847-to-staging-26.05), but I’m not very familiar with the backport process yet. I don’t have write access to the repository, so I’m unable to push the branch upstream. It would be great if you could help with the final steps to get the changes into the 26.05 staging branch. If still possible, I’d also like these changes to be backported to 25.11.
-> 
-> Sure thing! Creating a backport is just another pull request. You branch off from the `staging-26.05` (or `staging-25.11`), and then cherry pick the commits as the nixpkgs-ci bot said above, and then just push to your copy of the repo and open a pull request against that same branch. Here's one I did a bit back for an example #505938. Then it's just approved in much the same name as a normal PR. That make sense?
+Qt6 build would need to be a separate package. Lomiri DE (Qt5 w/ some Qt6-ported apps) -> `lomiri-calendar-app` (Qt5) -> `qtorganizer-mkcal` (Qt5) -> `mkcal`. `qtorganizer-mkcal` has not been ported to Qt6 yet, and I'm not sure if mixing different KDE CalendarCore versions would go well… Don't have the energy to really mess with that right now.
 
-Hi, that’s very helpful. I’ve now created the backport PRs: #525192 and #525200. Thanks everyone for the input and assistance!
+Also, a Qt6 build fails on this tag:
+
+```
+mkcal> /build/source/src/alarmhandler.cpp:187:39: error: 'class QDateTime' has no member named 'toTime_t'
+mkcal>   187 |         e.setTicker(alarmTime.toUTC().toTime_t());
+```
+
+Can be fixed with a [patch](https://github.com/sailfishos/mkcal/commit/defb0bdb3071f4ccad329159d061eedf8f3d5e29), but there are further commits fixing things on Qt6. Might be nicer to attempt this on the next release, or the one after.
+
+Edit: There's also `qtpim` in the `buildInputs` here, where the Qt6 port is… I think technically *done*, but there's uncertainty about where to submit it to for continued maintenance. IDR why it's in the `buildInputs` here though, so it might not be necessary for *this* package… But `qtorganizer-mkcal` definitely needs it.
