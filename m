@@ -1,78 +1,29 @@
-From: "yaya" <github@uwu.is>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc: Update stable channel in upgrading chapter
-Date: Thu, 28 May 2026 13:45:35 +0000
-Message-ID: <525213.patch.88d8d2c5d51a@nixpkgs.nixlore.dev>
-In-Reply-To: <525213@nixpkgs.nixlore.dev>
-References: <525213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] git-absorb: install nushell completion
+Date: Thu, 28 May 2026 13:46:17 +0000
+Message-ID: <525196.c4564618290@nixpkgs.nixlore.dev>
+In-Reply-To: <525196@nixpkgs.nixlore.dev>
+References: <525196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525213/commits/88d8d2c5d51ad950dc8b6f3dfae50424186cea99
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525196#issuecomment-4564618290
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../doc/manual/installation/upgrading.chapter.md | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/nixos/doc/manual/installation/upgrading.chapter.md b/nixos/doc/manual/installation/upgrading.chapter.md
-index 52bfd8ecd886..fbe2eff75958 100644
---- a/nixos/doc/manual/installation/upgrading.chapter.md
-+++ b/nixos/doc/manual/installation/upgrading.chapter.md
-@@ -8,7 +8,7 @@ passed and a selection of packages has been built successfully
- (see `nixos/release-combined.nix` and `nixos/release-small.nix`).
- These channels are:
- 
---   *Stable channels*, such as [`nixos-25.11`](https://channels.nixos.org/nixos-25.11).
-+-   *Stable channels*, such as [`nixos-26.05`](https://channels.nixos.org/nixos-26.05).
-     These only get conservative bug fixes and package upgrades. For
-     instance, a channel update may cause the Linux kernel on your system
-     to be upgraded from 4.19.34 to 4.19.38 (a minor bug fix), but not
-@@ -21,7 +21,7 @@ These channels are:
-     radical changes between channel updates. It's not recommended for
-     production systems.
- 
---   *Small channels*, such as [`nixos-25.11-small`](https://channels.nixos.org/nixos-25.11-small)
-+-   *Small channels*, such as [`nixos-26.05-small`](https://channels.nixos.org/nixos-26.05-small)
-     or [`nixos-unstable-small`](https://channels.nixos.org/nixos-unstable-small).
-     These are identical to the stable and unstable channels described above,
-     except that they contain fewer binary packages. This means they get updated
-@@ -40,8 +40,8 @@ supported stable release.
- 
- When you first install NixOS, you're automatically subscribed to the
- NixOS channel that corresponds to your installation source. For
--instance, if you installed from a 25.11 ISO, you will be subscribed to
--the `nixos-25.11` channel. To see which NixOS channel you're subscribed
-+instance, if you installed from a 26.05 ISO, you will be subscribed to
-+the `nixos-26.05` channel. To see which NixOS channel you're subscribed
- to, run the following as root:
- 
- ```ShellSession
-@@ -56,16 +56,16 @@ To switch to a different NixOS channel, do
- ```
- 
- (Be sure to include the `nixos` parameter at the end.) For instance, to
--use the NixOS 25.11 stable channel:
-+use the NixOS 26.05 stable channel:
- 
- ```ShellSession
--# nix-channel --add https://channels.nixos.org/nixos-25.11 nixos
-+# nix-channel --add https://channels.nixos.org/nixos-26.05 nixos
- ```
- 
- If you have a server, you may want to use the "small" channel instead:
- 
- ```ShellSession
--# nix-channel --add https://channels.nixos.org/nixos-25.11-small nixos
-+# nix-channel --add https://channels.nixos.org/nixos-26.05-small nixos
- ```
- 
- And if you want to live on the bleeding edge:
-@@ -118,5 +118,5 @@ the new generation contains a different kernel, initrd or kernel
- modules. You can also specify a channel explicitly, e.g.
- 
- ```nix
--{ system.autoUpgrade.channel = "https://channels.nixos.org/nixos-25.11"; }
-+{ system.autoUpgrade.channel = "https://channels.nixos.org/nixos-26.05"; }
- ```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
