@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reframe: 1.15.1 -> 1.15.2
-Date: Thu, 28 May 2026 13:32:04 +0000
-Message-ID: <525207.patch.583a2167fd00@nixpkgs.nixlore.dev>
-In-Reply-To: <525207@nixpkgs.nixlore.dev>
-References: <525207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashunit: 0.26.0 -> 0.36.0
+Date: Thu, 28 May 2026 13:33:25 +0000
+Message-ID: <525151.c4564476754@nixpkgs.nixlore.dev>
+In-Reply-To: <525151@nixpkgs.nixlore.dev>
+References: <525151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525207/commits/583a2167fd0081a46ee6b412c932c52d76974efb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525151#issuecomment-4564476754
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reframe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/reframe/package.nix b/pkgs/by-name/re/reframe/package.nix
-index 04c49bd6953d..7ce80f88692e 100644
---- a/pkgs/by-name/re/reframe/package.nix
-+++ b/pkgs/by-name/re/reframe/package.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "reframe";
--  version = "1.15.1";
-+  version = "1.15.2";
- 
-   src = fetchFromGitHub {
-     owner = "AlynxZhou";
-     repo = "reframe";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3ZCLnmu5Idn4RsypJr+JNqIhT13/pq1Xi4wTidUgCqQ=";
-+    hash = "sha256-R0l/sXRT+B3mb1SMoX9DLUbFP4lcTK2dVJox8OWwY6Y=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 525151`
+Commit: [`ac4c3a0427232d8f60a85ab3f6032ecde7b41e0f`](https://github.com/NixOS/nixpkgs/commit/ac4c3a0427232d8f60a85ab3f6032ecde7b41e0f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac4c3a0427232d8f60a85ab3f6032ecde7b41e0f..pull/525151/head))
+Merge: [`12bbddb186c43561033e33976d19c81149b8b79c`](https://github.com/NixOS/nixpkgs/commit/12bbddb186c43561033e33976d19c81149b8b79c)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/26575962765
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bashunit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bashunit
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bashunit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bashunit
