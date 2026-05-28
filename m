@@ -1,49 +1,52 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: BentoML: Dockerfile command injection via docker.base_image
-Date: Thu, 28 May 2026 18:10:06 +0000
-Message-ID: <525292@nixpkgs.nixlore.dev>
+Subject: NULL Pointer Dereference in Wireshark
+Date: Thu, 28 May 2026 18:10:09 +0000
+Message-ID: <525293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525293
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-44345](https://nvd.nist.gov/vuln/detail/CVE-2026-44345)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1756)
-- affected package maintainers: cc @happysalada, @natsukium
+- [CVE-2026-9759](https://nvd.nist.gov/vuln/detail/CVE-2026-9759)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1757)
+- affected package maintainers: cc @fpletz, @bjornfor
 
 ## Description
 
-BentoML is a Python library for building online serving systems optimized for AI apps and model inference. Prior to 1.4.39, src/bentoml/_internal/container/frontend/dockerfile/templates/base_v2.j2 interpolates docker.base_image raw with no escaping, newline filtering, or validation. A malicious bento.yaml with a multi-line docker.base_image value smuggles arbitrary Dockerfile directives into the generated Dockerfile, and bentoml containerize then runs docker build which executes the injected RUN directives on the victim host. This vulnerability is fixed in 1.4.39.
+ROHC protocol dissector crash in Wireshark 4.6.0 to 4.6.5 and 4.4.0 to 4.4.15 allows denial of service
 
 ## References
 
-- [https://github.com/bentoml/BentoML/security/advisories/GHSA-78f9-r8mh-4xm2](https://github.com/bentoml/BentoML/security/advisories/GHSA-78f9-r8mh-4xm2) (`x_refsource_CONFIRM`, `exploit`)
+- https://www.wireshark.org/security/wnpa-sec-2026-51.html
+- https://gitlab.com/wireshark/wireshark/-/work_items/21243
 
-**8.8 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
 - Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
+- Modified Confidentiality (MC): None (N)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
+- Modified Integrity (MI): None (N)
 - Modified Availability (MA): High (H)
 
 Affected packages
-- `python312Packages.bentoml` (1.4.29@nixos-25.11)
-- `python313Packages.bentoml` (1.4.29@nixos-25.11, 1.4.33@nixos-unstable)
+- `tshark` (4.6.5@nixos-25.11, 4.6.5@nixos-unstable)
+- `wireshark` (4.6.5@nixos-25.11, 4.6.5@nixos-unstable)
+- `wireshark-qt` (4.6.5@nixos-25.11, 4.6.5@nixos-unstable)
+- `wireshark-cli` (4.6.5@nixos-25.11, 4.6.5@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/525292
+GitHub: https://github.com/NixOS/nixpkgs/issues/525293
