@@ -1,19 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merge bot refuses to merge backport PR containing a new package
-Date: Thu, 28 May 2026 09:31:21 +0000
-Message-ID: <525129.c4562612872@nixpkgs.nixlore.dev>
-In-Reply-To: <525129@nixpkgs.nixlore.dev>
-References: <525129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] thelounge: 4.4.3 -> 4.5.0
+Date: Thu, 28 May 2026 09:31:24 +0000
+Message-ID: <525148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525129#issuecomment-4562612872
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525148
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about we mention the "existing package" part in the merge-bot-generated comment?
+Bot-based backport to `release-26.05`, triggered by a label in #523351.
 
-> is a maintainer of all touched packages on the release-26.05 branch.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-It does say packages on the release-26.05 branch not packages in this PR?
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525148
+base-commit: 84e58587289ef29644f51f74d99f03e990e9b8fd
