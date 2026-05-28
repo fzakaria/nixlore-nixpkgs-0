@@ -1,15 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ty: 0.0.38 -> 0.0.40; add ddogfoodd to maintainers
-Date: Thu, 28 May 2026 23:11:00 +0000
-Message-ID: <523288.r4385408079@nixpkgs.nixlore.dev>
-In-Reply-To: <523288@nixpkgs.nixlore.dev>
-References: <523288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] distribution: 3.0.0 -> 3.1.0
+Date: Thu, 28 May 2026 23:17:05 +0000
+Message-ID: <523325.merged.1780010225@nixpkgs.nixlore.dev>
+In-Reply-To: <523325@nixpkgs.nixlore.dev>
+References: <523325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523288#pullrequestreview-4385408079
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523325
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During rebase, make sure to squash the version bump commits into one, staying atop of the maintainership commit.
+Merged into release-25.11 as 260f6d34299a571a155f3767327f1a1092862d8c.
