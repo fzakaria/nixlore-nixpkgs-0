@@ -1,34 +1,24 @@
-From: "Matthias J. Kannwischer" <matthias@zerorisc.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] slothy: init at 0.2.0
-Date: Thu, 28 May 2026 10:14:53 +0000
-Message-ID: <525159.patch.d3c64ecbb5d6@nixpkgs.nixlore.dev>
-In-Reply-To: <525159@nixpkgs.nixlore.dev>
-References: <525159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] coqPackages.equations: 1.3.1 -> 1.3.2
+Date: Thu, 28 May 2026 10:16:00 +0000
+Message-ID: <525160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525159/commits/d3c64ecbb5d6b458f3ddc0866146655e469ccea4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525160
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ecf8d2a7499e007122ad5d65c952c23a13bee2a9)
----
- pkgs/by-name/sl/slothy/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
- create mode 100644 pkgs/by-name/sl/slothy/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #523969.
 
-diff --git a/pkgs/by-name/sl/slothy/package.nix b/pkgs/by-name/sl/slothy/package.nix
-new file mode 100644
-index 000000000000..a07c0bb41594
---- /dev/null
-+++ b/pkgs/by-name/sl/slothy/package.nix
-@@ -0,0 +1,8 @@
-+{ python3Packages }:
-+
-+(python3Packages.toPythonApplication python3Packages.slothy).overrideAttrs (old: {
-+  __structuredAttrs = true;
-+  meta = old.meta // {
-+    mainProgram = "slothy-cli";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525160
+base-commit: 84e58587289ef29644f51f74d99f03e990e9b8fd
