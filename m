@@ -1,25 +1,15 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashunit: 0.26.0 -> 0.36.0
-Date: Thu, 28 May 2026 12:39:03 +0000
-Message-ID: <525151.rc3317807773@nixpkgs.nixlore.dev>
-In-Reply-To: <525151.rc3317071641@nixpkgs.nixlore.dev>
-References: <525151@nixpkgs.nixlore.dev> <525151.rc3317071641@nixpkgs.nixlore.dev>
+Subject: Re: balena-cli: has empty `@balena/compose-parser/bin/`, breaking `balena push`
+Date: Thu, 28 May 2026 12:41:08 +0000
+Message-ID: <525202.c4564062398@nixpkgs.nixlore.dev>
+In-Reply-To: <525202@nixpkgs.nixlore.dev>
+References: <525202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525151#discussion_r3317807773
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525202#issuecomment-4564062398
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/bashunit/package.nix b/pkgs/by-name/ba/bashunit/package.nix
-> @@ -61,7 +72,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->    '';
->  
->    nativeInstallCheckInputs = [ versionCheckHook ];
-> -  doInstallCheck = true;
-> +  # TODO: Investigate why this is no longer working.
-> +  # It happened in 0.34.1 (https://github.com/TypedDevs/bashunit/compare/0.34.0...0.34.1)
-> +  doInstallCheck = false;
-
-only thing i would do is enable __structuredAttrs because it's the default and enforced for new packages but that's more of a nitpick
+Why do you think this is a Nixpkgs specific issue? Seems more like an upstream bug.
