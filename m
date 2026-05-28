@@ -1,34 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vllm: mark insecure
-Date: Thu, 28 May 2026 09:13:46 +0000
-Message-ID: <525145.patch.67b1d435f324@nixpkgs.nixlore.dev>
-In-Reply-To: <525145@nixpkgs.nixlore.dev>
-References: <525145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.vllm: mark insecure
+Date: Thu, 28 May 2026 09:14:09 +0000
+Message-ID: <525146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525145/commits/67b1d435f324270ea9f6022234086c23dc47e953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525146
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1d8573f85ce60fcbd715f66d63b8f1a95ca8ebd2)
----
- pkgs/development/python-modules/vllm/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #523800.
 
-diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index fb030ed2665b..e248fc4806df 100644
---- a/pkgs/development/python-modules/vllm/default.nix
-+++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -536,5 +536,10 @@ buildPythonPackage rec {
-       # find_isa
-       "x86_64-darwin"
-     ];
-+    knownVulnerabilities = [
-+      "CVE-2026-27893"
-+      "CVE-2026-44222"
-+      "CVE-2026-44223"
-+    ];
-   };
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525146
+base-commit: 84e58587289ef29644f51f74d99f03e990e9b8fd
