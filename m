@@ -1,43 +1,50 @@
-From: "blokyk" <courvoisier.zoe@gmail.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picoshare: 1.5.1 -> 1.5.2
-Date: Thu, 28 May 2026 21:42:22 +0000
-Message-ID: <525362.patch.0a5c99add2bd@nixpkgs.nixlore.dev>
-In-Reply-To: <525362@nixpkgs.nixlore.dev>
-References: <525362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/forgejo: allow extra arguments to service commands
+Date: Thu, 28 May 2026 21:42:28 +0000
+Message-ID: <525363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525362/commits/0a5c99add2bd65dc83e500571fb4e3e715671e83
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525363
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 36f8a3d976108fe5451fcba677771a5cd28af270)
----
- pkgs/by-name/pi/picoshare/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+My usecase is passing `--skip-repo-archives --skip-package-data` to `forgejo dump` to reduce archive size. Added it to the `forgejo web` command for good measure.
 
-diff --git a/pkgs/by-name/pi/picoshare/package.nix b/pkgs/by-name/pi/picoshare/package.nix
-index b0663e81cf87..4edb8bc9cbfe 100644
---- a/pkgs/by-name/pi/picoshare/package.nix
-+++ b/pkgs/by-name/pi/picoshare/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "picoshare";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "mtlynch";
-     repo = "picoshare";
-     tag = finalAttrs.version;
--    hash = "sha256-8mgrwnY0Y1CggAtc7BrAqC32+Wu82FQNhoK0ijM1RKw=";
-+    hash = "sha256-iKLO0m9zPYGQB3aJxyYCs9sHSheihnKn8QWec4D+a4g=";
-   };
- 
--  vendorHash = "sha256-Wf0qKs/9XKnO2nx2KmTGPdqI0iFih30AGvOi94RPEjw=";
-+  vendorHash = "sha256-X2vrEhgEnKKNXRyLCtT+wBbunFHgkcyWZh6DMpQieQ0=";
- 
-   ldflags = [
-     # make sure build time is always set to 0 to make the build reproducible
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests]. (**On top of nixos-unstable at `64c08a7ca051951c8eae34e3e3cb1e202fe36786`** (no rebuild caused), on master the tests fail but they do even without this change)
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525363
+base-commit: 18b211eb4e94c105e49d96af4a00b9fcd1edca4b
