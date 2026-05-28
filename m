@@ -1,57 +1,74 @@
 From: "Jean-Baptiste Giraudeau" <jean-baptiste.giraudeau@ubicast.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/nginx: add daemon option to geenrate config with 'deamon on;'
-Date: Thu, 28 May 2026 13:42:45 +0000
-Message-ID: <525211.patch.7564611d6234@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/nginx: add read-only option for configFile
+Date: Thu, 28 May 2026 13:42:46 +0000
+Message-ID: <525211.patch.7768c6141dac@nixpkgs.nixlore.dev>
 In-Reply-To: <525211@nixpkgs.nixlore.dev>
 References: <525211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525211/commits/7564611d6234dc97b246bd025c2756be6b349928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525211/commits/7768c6141dacdac72b2ff6745f147fee0d45a7d2
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this allows for custom deployment of nginx, with, eg., support for
-non-stop upgrade (cf. https://www.digitalocean.com/community/tutorials/how-to-upgrade-nginx-in-place-without-dropping-client-connections).
+which can be useful for inspection and reuse purposes.
 ---
- nixos/modules/services/web-servers/nginx/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ .../services/web-servers/nginx/default.nix       | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 7f0b86e5127b..dee1f0f71244 100644
+index dee1f0f71244..417c1ec255e5 100644
 --- a/nixos/modules/services/web-servers/nginx/default.nix
 +++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -166,7 +166,7 @@ let
+@@ -320,7 +320,7 @@ let
+         ${cfg.appendConfig}
+       '';
  
-         pid ${cfg.pidFile};
-         error_log ${cfg.logError};
--        daemon off;
-+        daemon ${if cfg.daemon then "on" else "off"};
+-  configPath = if cfg.enableReload then "/etc/nginx/nginx.conf" else configFile;
++  configPath = if cfg.enableReload then "/etc/nginx/nginx.conf" else cfg.configFile;
  
-         ${optionalString cfg.enableQuicBPF ''
-           quic_bpf on;
-@@ -828,6 +828,15 @@ in
+   execCommand = "${cfg.package}/bin/nginx -c '${configPath}'";
+ 
+@@ -863,6 +863,14 @@ in
          '';
        };
  
-+      daemon = mkOption {
-+        default = false;
-+        type = types.bool;
++      configFile = mkOption {
++        type = types.path;
++        readOnly = true;
 +        description = ''
-+          Whether NGINX runs in the background (daemon mode) or in the foreground (default).
-+          Note that running nginx in daemon mode requires manual adjustments to the systemd service.
++          Path to the nginx configuration file.
 +        '';
 +      };
 +
-       preStart = mkOption {
+       prependConfig = mkOption {
          type = types.lines;
          default = "";
-@@ -847,6 +856,7 @@ in
-           - [](#opt-services.nginx.httpConfig)
-           - [](#opt-services.nginx.pidFile)
-           - [](#opt-services.nginx.logError)
-+          - [](#opt-services.nginx.daemon)
+@@ -1479,6 +1487,8 @@ in
+         }
+       ) vhostCertNames;
  
-           If additional verbatim config in addition to other options is needed,
-           [](#opt-services.nginx.appendConfig) should be used instead.
++    services.nginx.configFile = configFile;
++
+     services.nginx.additionalModules =
+       optional cfg.recommendedBrotliSettings pkgs.nginxModules.brotli
+       ++ lib.optional cfg.experimentalZstdSettings pkgs.nginxModules.zstd;
+@@ -1624,7 +1634,7 @@ in
+           wantedBy = [ "multi-user.target" ] ++ optionals cfg.enableReload sslServices;
+           after = optionals cfg.enableReload sslServices;
+           before = optionals cfg.enableReload sslOrderRenewServices;
+-          restartTriggers = optionals cfg.enableReload [ configFile ];
++          restartTriggers = optionals cfg.enableReload [ cfg.configFile ];
+           # Block reloading if not all certs exist yet.
+           # Happens when config changes add new vhosts/certs.
+           unitConfig = {
+@@ -1665,7 +1675,7 @@ in
+     );
+ 
+     environment.etc."nginx/nginx.conf" = mkIf cfg.enableReload {
+-      source = configFile;
++      source = cfg.configFile;
+     };
+ 
+     security.acme.certs =
