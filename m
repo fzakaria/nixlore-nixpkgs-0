@@ -1,31 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.pyfaup-rs: init at 0.4.9
-Date: Thu, 28 May 2026 20:07:10 +0000
-Message-ID: <525330.patch.94f32b7b1581@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.pure-magic-rs: init at 0.2.2
+Date: Thu, 28 May 2026 20:07:11 +0000
+Message-ID: <525330.patch.1e9fe3478fdb@nixpkgs.nixlore.dev>
 In-Reply-To: <525330@nixpkgs.nixlore.dev>
 References: <525330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525330/commits/94f32b7b1581ce9633651442f75930b3eaba7a6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525330/commits/1e9fe3478fdba037fdbb94f05401f3b8ac916f96
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Url parsing library
+Safe Rust implementation of libmagic
 
-https://github.com/ail-project/faup-rs
+https://github.com/qjerome/magic-rs
 ---
- .../python-modules/pyfaup-rs/default.nix      | 44 +++++++++++++++++++
+ .../python-modules/pure-magic-rs/default.nix  | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyfaup-rs/default.nix
+ create mode 100644 pkgs/development/python-modules/pure-magic-rs/default.nix
 
-diff --git a/pkgs/development/python-modules/pyfaup-rs/default.nix b/pkgs/development/python-modules/pyfaup-rs/default.nix
+diff --git a/pkgs/development/python-modules/pure-magic-rs/default.nix b/pkgs/development/python-modules/pure-magic-rs/default.nix
 new file mode 100644
-index 000000000000..9d1290619ceb
+index 000000000000..942eda4c7333
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyfaup-rs/default.nix
++++ b/pkgs/development/python-modules/pure-magic-rs/default.nix
 @@ -0,0 +1,44 @@
 +{
 +  lib,
@@ -36,20 +36,20 @@ index 000000000000..9d1290619ceb
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pyfaup-rs";
-+  version = "0.4.9";
++  pname = "pure-magic-rs";
++  version = "0.2.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "ail-project";
-+    repo = "faup-rs";
-+    tag = "pyfaup-rs-v${finalAttrs.version}";
-+    hash = "sha256-eL03QC2UINONXUyWwgiL4WYsq3/pXYffK5LcK9qVo0w=";
++    owner = "qjerome";
++    repo = "magic-rs";
++    tag = "pure-magic-v${finalAttrs.version}";
++    hash = "sha256-YF4XmRQhtmtCNaXGys0e2wmzXb2aWauX6WqKtMU4B4E=";
 +  };
 +
 +  cargoDeps = rustPlatform.fetchCargoVendor {
 +    inherit (finalAttrs) pname version src;
-+    hash = "sha256-Wv1dT3TmZ8Dviv/FXdHa5ptM/ZleoUGSJTuPLhMfBVw=";
++    hash = "sha256-VM2GtFBsixAtZNjBmfex4b7+Jt/dR9ZjUciUNd3gY/Y=";
 +  };
 +
 +  buildAndTestSubdir = "python";
@@ -61,26 +61,26 @@ index 000000000000..9d1290619ceb
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "pyfaup" ];
++  pythonImportsCheck = [ "pure_magic_rs" ];
 +
 +  meta = {
-+    description = "Url parsing library";
-+    homepage = "https://github.com/ail-project/faup-rs";
-+    changelog = "https://github.com/ail-project/faup-rs/releases/tag/pyfaup-rs-${finalAttrs.src.tag}";
++    description = "Safe Rust implementation of libmagic";
++    homepage = "https://github.com/qjerome/magic-rs";
 +    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "pure-magic-rs";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 27d9c6d5db61..efbf1334e33e 100644
+index efbf1334e33e..e5547b697ce5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13995,6 +13995,8 @@ self: super: with self; {
+@@ -13270,6 +13270,8 @@ self: super: with self; {
  
-   pyfatfs = callPackage ../development/python-modules/pyfatfs { };
+   pure-eval = callPackage ../development/python-modules/pure-eval { };
  
-+  pyfaup-rs = callPackage ../development/python-modules/pyfaup-rs { };
++  pure-magic-rs = callPackage ../development/python-modules/pure-magic-rs { };
 +
-   pyfcm = callPackage ../development/python-modules/pyfcm { };
+   pure-pcapy3 = callPackage ../development/python-modules/pure-pcapy3 { };
  
-   pyfdt = callPackage ../development/python-modules/pyfdt { };
+   pure-protobuf = callPackage ../development/python-modules/pure-protobuf { };
