@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: 260.1 -> 260.2
-Date: Thu, 28 May 2026 02:52:55 +0000
-Message-ID: <524791.c4560441731@nixpkgs.nixlore.dev>
-In-Reply-To: <524791@nixpkgs.nixlore.dev>
-References: <524791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] reaction: 2.3.1 -> 2.4.0
+Date: Thu, 28 May 2026 02:59:10 +0000
+Message-ID: <525050.c4560470337@nixpkgs.nixlore.dev>
+In-Reply-To: <525050@nixpkgs.nixlore.dev>
+References: <525050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524791#issuecomment-4560441731
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525050#issuecomment-4560470337
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added the systemd variants to the update bot skiplist: https://github.com/nix-community/nixpkgs-update/pull/545
+@NixOS/nixpkgs-merge-bot merge
