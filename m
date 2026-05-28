@@ -1,25 +1,102 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "grandjeanlab" <grandjeanlab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "systemd: drop 0001-Start-device-units-for-uninitialised-encrypted-devic.patch"
-Date: Thu, 28 May 2026 07:56:42 +0000
-Message-ID: <525118.c4561899351@nixpkgs.nixlore.dev>
-In-Reply-To: <525118@nixpkgs.nixlore.dev>
-References: <525118@nixpkgs.nixlore.dev>
+Subject: Build failure: python-fontconfig
+Date: Thu, 28 May 2026 07:59:19 +0000
+Message-ID: <525135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525118#issuecomment-4561899351
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525135
+X-GitHub-Login: grandjeanlab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should be able to fix this by:
+### Nixpkgs version
 
-Before doing anything I suggest you to enroll a password into a new keyslot of all of your LUKS volumes that you can use to recover via `systemd-cryptenroll`.
+- Stable (25.11)
 
-(1) On a booted system write they keyfile to a backup location on your rootfs (something like `cat /dev/mapper/cryptkey > /backup.key`.
-(2) Either put an fs on /dev/mapper/cryptkey via `mkfs.ext4 /dev/mapper/cryptkey` and copy the keyfile to this new fs (`cp /backup.key /dev/mapper/cryptkey/key`) OR just leave the key on your rootfs and add a password via systemd-cryptenroll to your root volume.
-(3) Adjust your config to either pick up the key from they newly formatted /dev/mapper/cryptkey (`initrd.luks.devices.swap.keyFile = "/dev/mapper/cryptkey/key"`) or directly from the rootfs (e.g. `swap.keyFile = "/sysroot/backup.key"`)
+### Steps to reproduce
 
-Re-adding this patch doesn't make sense as this is not a particularly useful use-case and violates our patch policy. The "normal" way (for which we also have a test) to unlock something like a swap partition without typing multiple passwords or relying on password re-use by systemd-cryptsetup is to store keyfiles on your rootfs. There is no need to go via this indirection of a separate LUKS volume just for the key. What you're doing wouldn't have worked on any other distro. 
+`nix shell nixpkgs#python313Packages.python-fontconfig` or 
+`nix-shell -p python313Packages.python-fontconfig`
 
-Additionally, re-adding this patch would only land in unstable in around a month as that's our typical staging cycle right now.
+the issue is both on 25.11 and 26.06
+
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/330526232
+
+### Relevant log output
+
+```console
+Running phase: installCheckPhase
+Have you installed DejaVu Serif font already?(y/n): .x.FF...
+======================================================================
+FAIL: test_opentype_weight (__main__.FcFontTestCase.test_opentype_weight)
+Test the opentype font weight
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/build/python_fontconfig-0.6.1/test/test.py", line 70, in test_opentype_weight
+    self.assertEqual(fc.opentype_weight, 400.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 700.0 != 400.0
+
+======================================================================
+FAIL: test_weight (__main__.FcFontTestCase.test_weight)
+Test the font weight
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/build/python_fontconfig-0.6.1/test/test.py", line 65, in test_weight
+    self.assertEqual(fc.weight, 80)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 200 != 80
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+FAILED (failures=2, expected failures=1)
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 7.0.10, NixOS, 26.05 (Yarara), 26.05.20260524.705e992`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - channels(root): `"nixos-24.05, nixos-unstable"`
+ - nixpkgs: `/nix/store/nmcl84605abyizaviws06rwzcvkgpn52-source`
+
+### Notify maintainers
+
+No current maintainers for the python package, but @jtojnar for the base fontconfig package. 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/525135
