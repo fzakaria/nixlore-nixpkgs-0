@@ -1,51 +1,27 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: fix the checks phase
-Date: Thu, 28 May 2026 21:39:13 +0000
-Message-ID: <525353.c4568567445@nixpkgs.nixlore.dev>
-In-Reply-To: <525353@nixpkgs.nixlore.dev>
-References: <525353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stdenv.mkDerivation: cache as much as possible in bootstrapping
+Date: Thu, 28 May 2026 21:40:55 +0000
+Message-ID: <525312.rc3320830872@nixpkgs.nixlore.dev>
+In-Reply-To: <525312.patch.c546655fb0fc@nixpkgs.nixlore.dev>
+References: <525312@nixpkgs.nixlore.dev> <525312.patch.c546655fb0fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525353#issuecomment-4568567445
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525312#discussion_r3320830872
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -52,17 +49,163 @@ let
+> [...]
+> +    "env"
+> +  ];
+> +
+> +  attrsToRemoveLast = [
+> +    # Fixed-output derivations may not reference other paths, which means that
+> +    # for a fixed-output derivation, the corresponding inputDerivation should
+> +    # *not* be fixed-output. To achieve this we simply delete the attributes that
+> +    # would make it fixed-output.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 525353`
-Commit: [`45185e91bf6bcad7d8cce4a07b63c65bc1339f3c`](https://github.com/NixOS/nixpkgs/commit/45185e91bf6bcad7d8cce4a07b63c65bc1339f3c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/45185e91bf6bcad7d8cce4a07b63c65bc1339f3c..pull/525353/head))
-Merge: [`430bf87d957f33ca22c2b2d84391ccb83c4deda0`](https://github.com/NixOS/nixpkgs/commit/430bf87d957f33ca22c2b2d84391ccb83c4deda0)
-
-Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/26602762540
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zotero
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zotero
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- zotero
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- zotero
+These should linewrap to 100, I think
