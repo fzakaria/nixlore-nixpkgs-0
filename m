@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.plopp: 26.4.2 -> 26.5.0
-Date: Thu, 28 May 2026 10:41:15 +0000
-Message-ID: <524831.merged.1779964875@nixpkgs.nixlore.dev>
-In-Reply-To: <524831@nixpkgs.nixlore.dev>
-References: <524831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] matrix-authentication-service: 1.16.0 -> 1.17.0
+Date: Thu, 28 May 2026 10:41:36 +0000
+Message-ID: <524994.r4380245705@nixpkgs.nixlore.dev>
+In-Reply-To: <524994@nixpkgs.nixlore.dev>
+References: <524994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524831
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524994#pullrequestreview-4380245705
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec0c722e017dfccbb2f66a8aafbe003320266d33.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
