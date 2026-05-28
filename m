@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: skip a problematic test on i686 already
-Date: Thu, 28 May 2026 12:34:18 +0000
-Message-ID: <525133.c4564014816@nixpkgs.nixlore.dev>
-In-Reply-To: <525133@nixpkgs.nixlore.dev>
-References: <525133@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: firefox-esr-140-unwrapped
+Date: Thu, 28 May 2026 12:37:06 +0000
+Message-ID: <525198.c4564034398@nixpkgs.nixlore.dev>
+In-Reply-To: <525198@nixpkgs.nixlore.dev>
+References: <525198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525133#issuecomment-4564014816
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525198#issuecomment-4564034398
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #525201
+This was self-inflicted by the darwin maintainers. Fixed in https://github.com/NixOS/nixpkgs/pull/524663
