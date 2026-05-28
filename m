@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-annex-remote-dbx: switch to pyproject
-Date: Thu, 28 May 2026 08:03:53 +0000
-Message-ID: <522850.c4561944936@nixpkgs.nixlore.dev>
-In-Reply-To: <522850@nixpkgs.nixlore.dev>
-References: <522850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nuclear: 0.6.48 -> 1.39.1
+Date: Thu, 28 May 2026 08:19:41 +0000
+Message-ID: <522744.r4379153169@nixpkgs.nixlore.dev>
+In-Reply-To: <522744@nixpkgs.nixlore.dev>
+References: <522744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522850#issuecomment-4561944936
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522744#pullrequestreview-4379153169
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+Changes requested.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Please drop me from maintainers. I'm no longer interested in Nuclear and its direction. I'd also rather you didn't add me as a maintainer to a test I had no part writing. That should be you.
 
-:x: Pull Request could not be merged (#305350)
+One note I'll leave is that this PR looks AI assisted. I may be wrong of course, but if that is the case you must disclose it as such in the PR  body and add the assisted-by trailer to your commit.
