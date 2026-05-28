@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "paraseba" <paraseba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zetui: init at 0.1.0
-Date: Thu, 28 May 2026 20:08:41 +0000
-Message-ID: <524673.closed.1779998921@nixpkgs.nixlore.dev>
-In-Reply-To: <524673@nixpkgs.nixlore.dev>
-References: <524673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scid-vs-pc: fix build with Tcl stubs default
+Date: Thu, 28 May 2026 20:16:22 +0000
+Message-ID: <524572.r4384424291@nixpkgs.nixlore.dev>
+In-Reply-To: <524572@nixpkgs.nixlore.dev>
+References: <524572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524673
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524572#pullrequestreview-4384424291
+X-GitHub-Login: paraseba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: paraseba <paraseba@users.noreply.github.com>
