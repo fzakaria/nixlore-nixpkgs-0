@@ -1,30 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "mhutter" <mhutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yarpgen: init at 0-unstable-2025-08-12
-Date: Fri, 29 May 2026 20:28:41 +0000
-Message-ID: <524615.rc3326758784@nixpkgs.nixlore.dev>
-In-Reply-To: <524615.patch.78c0d3ca4e97@nixpkgs.nixlore.dev>
-References: <524615@nixpkgs.nixlore.dev> <524615.patch.78c0d3ca4e97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnissa-horizon-client: 2512->2605
+Date: Fri, 29 May 2026 20:39:28 +0000
+Message-ID: <524662.c4579678901@nixpkgs.nixlore.dev>
+In-Reply-To: <524662@nixpkgs.nixlore.dev>
+References: <524662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524615#discussion_r3326758784
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524662#issuecomment-4579678901
+X-GitHub-Login: mhutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yarpgen/package.nix b/pkgs/by-name/ya/yarpgen/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  cmake,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "yarpgen";
-> +  version = "2.0";
-
-version 2.0 hasn't been tagged yet
-```suggestion
-  version = "0-unstable-2025-08-12";
-```
+@spartanxd31 the change has been backported. Thanks for your contribution!
