@@ -1,17 +1,28 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.05.03.05 -> 26.05.23.02
-Date: Fri, 29 May 2026 17:23:45 +0000
-Message-ID: <525626.r4391542228@nixpkgs.nixlore.dev>
-In-Reply-To: <525626@nixpkgs.nixlore.dev>
-References: <525626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-26.05] libheif: 1.21.2 -> 1.22.2
+Date: Fri, 29 May 2026 17:23:47 +0000
+Message-ID: <525621.c4577940489@nixpkgs.nixlore.dev>
+In-Reply-To: <525621@nixpkgs.nixlore.dev>
+References: <525621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525626#pullrequestreview-4391542228
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525621#issuecomment-4577940489
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@kuflierl wants to merge this PR.
 
-Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kuflierl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
