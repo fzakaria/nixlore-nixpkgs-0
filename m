@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] libvisio: 0.1.10 -> 0.1.11
-Date: Fri, 29 May 2026 10:45:32 +0000
-Message-ID: <525184.merged.1780051532@nixpkgs.nixlore.dev>
-In-Reply-To: <525184@nixpkgs.nixlore.dev>
-References: <525184@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.odoc:_3.1.0_=E2=86=92_3.2.1?=
+Date: Fri, 29 May 2026 10:47:14 +0000
+Message-ID: <525120.c4574069021@nixpkgs.nixlore.dev>
+In-Reply-To: <525120@nixpkgs.nixlore.dev>
+References: <525120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525184
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525120#issuecomment-4574069021
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e8e446a361172fe838243958325845d0b845c5e5.
+darwin build already failing on master
