@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spirit: 0.13.0 -> 0.14.0
-Date: Fri, 29 May 2026 15:29:40 +0000
-Message-ID: <525619.patch.625f98d0baee@nixpkgs.nixlore.dev>
-In-Reply-To: <525619@nixpkgs.nixlore.dev>
-References: <525619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/installer: fix ZFS tests
+Date: Fri, 29 May 2026 15:30:05 +0000
+Message-ID: <525613.r4390816544@nixpkgs.nixlore.dev>
+In-Reply-To: <525613@nixpkgs.nixlore.dev>
+References: <525613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525619/commits/625f98d0baee6565dccd10ffb791731e72f67b42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525613#pullrequestreview-4390816544
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spirit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sp/spirit/package.nix b/pkgs/by-name/sp/spirit/package.nix
-index 99261d5dc914..dde747f71462 100644
---- a/pkgs/by-name/sp/spirit/package.nix
-+++ b/pkgs/by-name/sp/spirit/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "spirit";
--  version = "0.13.0";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "block";
-     repo = "spirit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6hdsJ20nI85ngDC6trA+85mMPAq9hT9bgBvkRzdONlE=";
-+    hash = "sha256-a7URE8DViJxpgTrdmr9U84Y38GihWYCIGobeUwIb0ls=";
-   };
- 
--  vendorHash = "sha256-bJCwHmt8P6pnnIehYh8nBMHsB6Kff532c3mUTbtrogc=";
-+  vendorHash = "sha256-qQZOH7gIuPhScXF6Ux6jAvYe6U3UcbtvC3NdNF+zcPQ=";
- 
-   subPackages = [ "cmd/spirit" ];
- 
+settings hostId looks right to me.
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
