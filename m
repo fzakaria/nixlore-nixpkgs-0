@@ -1,15 +1,19 @@
-From: "mhutter" <mhutter@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] omnissa-horizon-client: 2512->2605
-Date: Fri, 29 May 2026 13:37:07 +0000
-Message-ID: <525347.c4575824428@nixpkgs.nixlore.dev>
-In-Reply-To: <525347@nixpkgs.nixlore.dev>
-References: <525347@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_chroma:_2.25.0_=E2=86=92_2.26.1?=
+Date: Fri, 29 May 2026 13:37:38 +0000
+Message-ID: <525103.r4389967706@nixpkgs.nixlore.dev>
+In-Reply-To: <525103@nixpkgs.nixlore.dev>
+References: <525103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525347#issuecomment-4575824428
-X-GitHub-Login: mhutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525103#pullrequestreview-4389967706
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Builds fine for me, Thanks!
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
