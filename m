@@ -1,15 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] glibc: 2.42-61 -> 2.42-67 / CVE-2026-5928 / CVE-2026-5450
-Date: Fri, 29 May 2026 19:54:32 +0000
-Message-ID: <523468.merged.1780084472@nixpkgs.nixlore.dev>
-In-Reply-To: <523468@nixpkgs.nixlore.dev>
-References: <523468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] budslink: init at 0.1.5
+Date: Fri, 29 May 2026 20:38:04 +0000
+Message-ID: <523393.rc3326802732@nixpkgs.nixlore.dev>
+In-Reply-To: <523393.patch.014b8de912cb@nixpkgs.nixlore.dev>
+References: <523393@nixpkgs.nixlore.dev> <523393.patch.014b8de912cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523468
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523393#discussion_r3326802732
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 4e83709f641c9740e83b5acfed09b64f4cbc69aa.
+> diff --git a/pkgs/by-name/bu/budslink/package.nix b/pkgs/by-name/bu/budslink/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "budslink";
+> +  version = "0.1.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "maniacx";
+> +    repo = "BudsLink";
+> +    rev = "v${finalAttrs.version}";
+
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
