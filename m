@@ -1,43 +1,33 @@
-From: "Adam Rizkalla" <ajarizzo@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] zenoh-backend-rocksdb: 1.4.0 -> 1.9.0
+Subject: [PATCH 1/7] python3Packages.mypy-boto3-appstream: 1.43.2 -> 1.43.17
 Date: Fri, 29 May 2026 07:12:04 +0000
-Message-ID: <525450.patch.40c1486de7cf@nixpkgs.nixlore.dev>
-In-Reply-To: <525450@nixpkgs.nixlore.dev>
-References: <525450@nixpkgs.nixlore.dev>
+Message-ID: <525451.patch.b3c96cd7f3ee@nixpkgs.nixlore.dev>
+In-Reply-To: <525451@nixpkgs.nixlore.dev>
+References: <525451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525450/commits/40c1486de7cf95944f3ed81072586a8200bd7693
-X-GitHub-Login: ARizzo35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525451/commits/b3c96cd7f3eecdcdf819edda52a9f94a6be91056
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Adam Rizkalla <ajarizzo@gmail.com>
 ---
- pkgs/by-name/ze/zenoh-backend-rocksdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zenoh-backend-rocksdb/package.nix b/pkgs/by-name/ze/zenoh-backend-rocksdb/package.nix
-index 1746fb0eb7b0..b3fbbdc69a0f 100644
---- a/pkgs/by-name/ze/zenoh-backend-rocksdb/package.nix
-+++ b/pkgs/by-name/ze/zenoh-backend-rocksdb/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 26ed8eeb2432..331cbe0825e0 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -127,8 +127,8 @@ in
+       "sha256-gJM0o+V8YnmwVkgnRzR+Peaz45JuRpE8Hs6LRwfTeUQ=";
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zenoh-backend-rocksdb";
--  version = "1.4.0"; # nixpkgs-update: no auto update
-+  version = "1.9.0"; # nixpkgs-update: no auto update
+   mypy-boto3-appstream =
+-    buildMypyBoto3Package "appstream" "1.43.2"
+-      "sha256-lNImOTgL0fRu5Kjv9w4j5eifxpv1qjhVRd1/4bIGfQY=";
++    buildMypyBoto3Package "appstream" "1.43.17"
++      "sha256-cs792cAqETR/V76EgDuwa8cnLJKfqBgCib6ah6c0Qfc=";
  
-   src = fetchFromGitHub {
-     owner = "eclipse-zenoh";
-     repo = "zenoh-backend-rocksdb";
-     tag = finalAttrs.version;
--    hash = "sha256-7IXBzrtab7NNskO6JkPkXGxqnAFmVyIe7dLqbYAKyLs=";
-+    hash = "sha256-D+gc29pje4cXfIXP++572iqvzkHDrF6JVdRkdHnEY4E=";
-   };
- 
--  cargoHash = "sha256-Lqrhu19Z++K7GIMxBHnFNyiBDfq0MxL4tUM2VDkezHw=";
-+  cargoHash = "sha256-IOdwGre7j5vyJ5Zut+Q3/548xAlXxbRTVePp9V5nssI=";
- 
-   nativeBuildInputs = [
-     pkg-config
+   mypy-boto3-appsync =
+     buildMypyBoto3Package "appsync" "1.43.0"
