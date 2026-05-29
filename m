@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twilio: fix tests on Python 3.14
-Date: Fri, 29 May 2026 07:42:57 +0000
-Message-ID: <524031.c4572177847@nixpkgs.nixlore.dev>
-In-Reply-To: <524031@nixpkgs.nixlore.dev>
-References: <524031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: ensure environment from display-manager.service is propagated
+Date: Fri, 29 May 2026 12:29:29 +0000
+Message-ID: <523948.c4574989195@nixpkgs.nixlore.dev>
+In-Reply-To: <523948@nixpkgs.nixlore.dev>
+References: <523948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524031#issuecomment-4572177847
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523948#issuecomment-4574989195
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 524031`
-Commit: `4030b9e48f85854d2531178c81bb4ac860b6d10e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- authentik
-- python313Packages.twilio
-- python314Packages.twilio
-- tests.home-assistant-components.twilio
+also works for me on gdm+niri.
