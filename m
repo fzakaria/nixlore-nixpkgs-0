@@ -1,43 +1,33 @@
-From: "Adam Rizkalla" <ajarizzo@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] zenoh-plugin-webserver: 1.4.0 -> 1.9.0
+Subject: [PATCH 4/7] python3Packages.mypy-boto3-iot-data: 1.43.0 -> 1.43.17
 Date: Fri, 29 May 2026 07:12:07 +0000
-Message-ID: <525450.patch.5c2fbb808a9c@nixpkgs.nixlore.dev>
-In-Reply-To: <525450@nixpkgs.nixlore.dev>
-References: <525450@nixpkgs.nixlore.dev>
+Message-ID: <525451.patch.2fe2546075fd@nixpkgs.nixlore.dev>
+In-Reply-To: <525451@nixpkgs.nixlore.dev>
+References: <525451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525450/commits/5c2fbb808a9c37da4dc0ae044d4dae23a0247536
-X-GitHub-Login: ARizzo35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525451/commits/2fe2546075fd31249f61b4f3aed3c567b7ebecf5
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Adam Rizkalla <ajarizzo@gmail.com>
 ---
- pkgs/by-name/ze/zenoh-plugin-webserver/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zenoh-plugin-webserver/package.nix b/pkgs/by-name/ze/zenoh-plugin-webserver/package.nix
-index a8cb522bb938..ea53f66d697e 100644
---- a/pkgs/by-name/ze/zenoh-plugin-webserver/package.nix
-+++ b/pkgs/by-name/ze/zenoh-plugin-webserver/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 0132ff2ac2d1..5d6dec6c9b23 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -634,8 +634,8 @@ in
+       "sha256-/hR8GtbwvoVnseF0BQTcb8Jv8JIXcR0atxIcElZv1K4=";
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zenoh-plugin-webserver";
--  version = "1.4.0"; # nixpkgs-update: no auto update
-+  version = "1.9.0"; # nixpkgs-update: no auto update
+   mypy-boto3-iot-data =
+-    buildMypyBoto3Package "iot-data" "1.43.0"
+-      "sha256-JqxgidIcq9qZ7CzFWIRYC+vWTpzbOs2n/0ZfYTPkfPg=";
++    buildMypyBoto3Package "iot-data" "1.43.17"
++      "sha256-ZFp6f51JV8wTk6CBNLdl4lNkEy4xA027zxfYQdCICa0=";
  
-   src = fetchFromGitHub {
-     owner = "eclipse-zenoh";
-     repo = "zenoh-plugin-webserver";
-     tag = finalAttrs.version;
--    hash = "sha256-R+MLM42m3UTBFHqCAGezU4jz0Hi1+X2W1Yje7+ctl6k=";
-+    hash = "sha256-U2xcx3TVPkEgea2gdSdbEa+jDI6h6vftLUi8AZPY3fU=";
-   };
- 
--  cargoHash = "sha256-/WVMdSGEawvAJ0viV/2eVhWGlvgaGUpe9ZHDCBUOc1I=";
-+  cargoHash = "sha256-PLmmOw2ZMPn/ODBJn1NBvWyeGEPOcKB+aepoDqhqzZc=";
- 
-   meta = {
-     description = "Implements an HTTP server mapping URLs to zenoh paths";
+   mypy-boto3-iot-jobs-data =
+     buildMypyBoto3Package "iot-jobs-data" "1.43.0"
