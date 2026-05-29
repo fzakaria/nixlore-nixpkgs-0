@@ -1,29 +1,24 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gharial: init at 0.2.1
-Date: Fri, 29 May 2026 20:20:55 +0000
-Message-ID: <525676.rc3326726553@nixpkgs.nixlore.dev>
-In-Reply-To: <525676.patch.03b7aacfcee1@nixpkgs.nixlore.dev>
-References: <525676@nixpkgs.nixlore.dev> <525676.patch.03b7aacfcee1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] spotiflac: fix desktop icon
+Date: Fri, 29 May 2026 20:25:16 +0000
+Message-ID: <525697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525676#discussion_r3326726553
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525697
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/gharial/package.nix b/pkgs/by-name/gh/gharial/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "gharial";
-> +  version = "0.2.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "gusahlg";
-> +    repo = "gharial";
-> +    rev = "v${version}";
+Bot-based backport to `release-26.05`, triggered by a label in #524976.
 
-```suggestion
-    tag = "v${version}";
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525697
+base-commit: 9b82faa938b36a8ad1a0748a7bd5fa94540078b8
