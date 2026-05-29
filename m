@@ -1,10 +1,12 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <git@tklk.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.jh2: 5.0.11 -> 5.0.13
-Date: Fri, 29 May 2026 10:04:43 +0000
-Message-ID: <525515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jh2: 5.0.11 -> 5.0.13
+Date: Fri, 29 May 2026 10:04:44 +0000
+Message-ID: <525515.patch.24c019a0565c@nixpkgs.nixlore.dev>
+In-Reply-To: <525515@nixpkgs.nixlore.dev>
+References: <525515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525515/commits/24c019a0565ccddbc9d9bbb0b5d47af920c778de
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,35 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/jawah/h2/compare/v5.0.11...v5.0.13
 
 Changelog: https://github.com/jawah/h2/blob/refs/tags/v5.0.13/CHANGELOG.rst
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525515
-base-commit: 4fca6fcd5eff299415dd8097e8032bb838306ba1
+ pkgs/development/python-modules/jh2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jh2/default.nix b/pkgs/development/python-modules/jh2/default.nix
+index 95a1eceb2ed9..499ed171c790 100644
+--- a/pkgs/development/python-modules/jh2/default.nix
++++ b/pkgs/development/python-modules/jh2/default.nix
+@@ -11,20 +11,20 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "jh2";
+-  version = "5.0.11";
++  version = "5.0.13";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jawah";
+     repo = "h2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-k69U8O0c7z1TJASOWcndZA/LYTsX7nVfelhaS6FlN5g=";
++    hash = "sha256-zlc0R+DeE9bd5daD7sUrGHXU3NR5tRiiFvBrccSKCTI=";
+     fetchSubmodules = true;
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-ELZD3CIAv70DGoCgdK8T2yVLtib9ylSvoZPFOge6nIQ=";
++    hash = "sha256-BPTgGc/qH101ZBlqiqwBe5KXXpnpDGe5K6GLqG99GSI=";
+   };
+ 
+   build-system = [
