@@ -1,48 +1,66 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] python3Packages.unittestCheckHook: add some structural flag support
-Date: Fri, 29 May 2026 05:29:01 +0000
-Message-ID: <525430@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] unittestCheckHook: reformat
+Date: Fri, 29 May 2026 05:29:02 +0000
+Message-ID: <525430.patch.a0959327c7ae@nixpkgs.nixlore.dev>
+In-Reply-To: <525430@nixpkgs.nixlore.dev>
+References: <525430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430/commits/a0959327c7ae489fe2d13bdf5aba8e33106e6007
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] ~x86_64-darwin~
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525430
-base-commit: 9b5a82b605446bfeec3057f674be38967fe59807
+ .../python/hooks/unittest-check-hook.sh       | 30 +++++++++----------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
+index 151ea81cf134..ba71a2f57f34 100644
+--- a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
+@@ -4,28 +4,28 @@
+ echo "Sourcing unittest-check-hook"
+ 
+ unittestCheckPhase() {
+-    echo "Executing unittestCheckPhase"
+-    runHook preCheck
++  echo "Executing unittestCheckPhase"
++  runHook preCheck
+ 
+-    local -a flagsArray=()
++  local -a flagsArray=()
+ 
+-    # Compatibility layer to the obsolete unittestFlagsArray
+-    if [[ -z "${dontUseUnittestDiscover-}" ]]; then
+-      flagsArray+=("discover")
+-    fi
++  # Compatibility layer to the obsolete unittestFlagsArray
++  if [[ -z "${dontUseUnittestDiscover-}" ]]; then
++    flagsArray+=("discover")
++  fi
+ 
+-    eval "flagsArray+=(${unittestFlagsArray[*]-})"
++  eval "flagsArray+=(${unittestFlagsArray[*]-})"
+ 
+-    concatTo flagsArray unittestFlags
++  concatTo flagsArray unittestFlags
+ 
+-    echoCmd 'unittest flags' "${flagsArray[@]}"
+-    @pythonCheckInterpreter@ -m unittest "${flagsArray[@]}"
++  echoCmd 'unittest flags' "${flagsArray[@]}"
++  @pythonCheckInterpreter@ -m unittest "${flagsArray[@]}"
+ 
+-    runHook postCheck
+-    echo "Finished executing unittestCheckPhase"
++  runHook postCheck
++  echo "Finished executing unittestCheckPhase"
+ }
+ 
+ if [[ -z "${dontUseUnittestCheck-}" ]] && [[ -z "${installCheckPhase-}" ]]; then
+-    echo "Using unittestCheckPhase"
+-    appendToVar preDistPhases unittestCheckPhase
++  echo "Using unittestCheckPhase"
++  appendToVar preDistPhases unittestCheckPhase
+ fi
