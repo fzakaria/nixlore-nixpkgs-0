@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: enable strictDeps
-Date: Fri, 29 May 2026 22:33:54 +0000
-Message-ID: <525750.r4393234533@nixpkgs.nixlore.dev>
-In-Reply-To: <525750@nixpkgs.nixlore.dev>
-References: <525750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped: 151.0.1 -> 151.0.2
+Date: Fri, 29 May 2026 22:34:25 +0000
+Message-ID: <525730.merged.1780094065@nixpkgs.nixlore.dev>
+In-Reply-To: <525730@nixpkgs.nixlore.dev>
+References: <525730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525750#pullrequestreview-4393234533
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525730
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 2766 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into release-25.11 as 542d69f82ddde9d17d6723637667aa02f583a871.
