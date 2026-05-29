@@ -1,23 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsncd: add --version-regex to updateScript
-Date: Fri, 29 May 2026 10:17:55 +0000
-Message-ID: <525177.rc3323671580@nixpkgs.nixlore.dev>
-In-Reply-To: <525177.rc3318295035@nixpkgs.nixlore.dev>
-References: <525177@nixpkgs.nixlore.dev> <525177.rc3318295035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune_3: 3.21.1 -> 3.24.0
+Date: Fri, 29 May 2026 10:23:04 +0000
+Message-ID: <525323.c4573843755@nixpkgs.nixlore.dev>
+In-Reply-To: <525323@nixpkgs.nixlore.dev>
+References: <525323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525177#discussion_r3323671580
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525323#issuecomment-4573843755
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ns/nsncd/package.nix b/pkgs/by-name/ns/nsncd/package.nix
-> @@ -56,6 +56,6 @@ rustPlatform.buildRustPackage {
->  
->    passthru = {
->      tests.nscd = nixosTests.nscd;
-> -    updateScript = nix-update-script { };
-> +    updateScript = nix-update-script { extraArgs = [ "--version-regex=^v([0-9][0-9.]+)$" ]; };
-
-I pushed the old version again.
+What will happen to projects building with Coq? Are Coq binaries still supported in the `rocq` lang mode or does it only support Rocq? Because if that's the latter, then we might have to keep an earlier version of Dune, such as 2.23.1, just for these projects (until we remove Coq support from nixpkgs).
