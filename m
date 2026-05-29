@@ -1,51 +1,17 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak-config-cli: 6.4.0 -> 6.5.1
-Date: Fri, 29 May 2026 21:24:12 +0000
-Message-ID: <525254.c4579993317@nixpkgs.nixlore.dev>
-In-Reply-To: <525254@nixpkgs.nixlore.dev>
-References: <525254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit-machines: 352 -> 353
+Date: Fri, 29 May 2026 21:54:35 +0000
+Message-ID: <525105.c4580177232@nixpkgs.nixlore.dev>
+In-Reply-To: <525105@nixpkgs.nixlore.dev>
+References: <525105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525254#issuecomment-4579993317
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525105#issuecomment-4580177232
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> `cockpit-zfs` still unrelated build failure on master, and NixOS test still flakey on slow machines
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 525254`
-Commit: [`75bb5030b82fad64a759965b115313a59726bf93`](https://github.com/NixOS/nixpkgs/commit/75bb5030b82fad64a759965b115313a59726bf93) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/75bb5030b82fad64a759965b115313a59726bf93..pull/525254/head))
-Merge: [`cb900dcecf1006d5ac12638f438f9abe8c1257c0`](https://github.com/NixOS/nixpkgs/commit/cb900dcecf1006d5ac12638f438f9abe8c1257c0)
-
-Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/26662587603
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- keycloak-config-cli
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- keycloak-config-cli
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- keycloak-config-cli
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- keycloak-config-cli
+Yeah the reason I didn't merge it myself is because the Nixos test wasn't working on my x86 when virtualizing aarch64 and on aarch64 it was flaky too
