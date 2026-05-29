@@ -1,15 +1,17 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "id3v1669" <id3v1669@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qui: serve config from the Nix store
-Date: Fri, 29 May 2026 06:23:59 +0000
-Message-ID: <525437.c4571475170@nixpkgs.nixlore.dev>
-In-Reply-To: <525437@nixpkgs.nixlore.dev>
-References: <525437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayshot: 1.4.6 -> 1.5.0
+Date: Fri, 29 May 2026 06:24:15 +0000
+Message-ID: <525175.r4387131811@nixpkgs.nixlore.dev>
+In-Reply-To: <525175@nixpkgs.nixlore.dev>
+References: <525175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525437#issuecomment-4571475170
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525175#pullrequestreview-4387131811
+X-GitHub-Login: id3v1669
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh no! I definitely screwed that up somehow with another PR I've been working on. Will fix in a minute here.
+Approved.
+
+Reviewed-by: id3v1669 <id3v1669@users.noreply.github.com>
