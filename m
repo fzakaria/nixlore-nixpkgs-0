@@ -1,57 +1,25 @@
-From: "Sandesh" <sandeshraj0410@gmail.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] drafting-mono: use installFonts hook
-Date: Fri, 29 May 2026 10:54:42 +0000
-Message-ID: <525524.patch.a1ccf58e341b@nixpkgs.nixlore.dev>
-In-Reply-To: <525524@nixpkgs.nixlore.dev>
-References: <525524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] biff: rename to bttf, init at 0.1.4
+Date: Fri, 29 May 2026 10:56:46 +0000
+Message-ID: <525261.r4388844069@nixpkgs.nixlore.dev>
+In-Reply-To: <525261@nixpkgs.nixlore.dev>
+References: <525261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525524/commits/a1ccf58e341b3ef0429f7d35780a5a622fd0abec
-X-GitHub-Login: Sandesh282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525261#pullrequestreview-4388844069
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/drafting-mono/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/dr/drafting-mono/package.nix b/pkgs/by-name/dr/drafting-mono/package.nix
-index a08f50c5eb13..39a2745cc21f 100644
---- a/pkgs/by-name/dr/drafting-mono/package.nix
-+++ b/pkgs/by-name/dr/drafting-mono/package.nix
-@@ -2,11 +2,18 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  installFonts,
- }:
-+
- stdenvNoCC.mkDerivation {
-   pname = "drafting-mono";
-   version = "1.1-unstable-2024-06-04";
- 
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
-+
-   src = fetchFromGitHub {
-     owner = "indestructible-type";
-     repo = "Drafting";
-@@ -14,14 +21,7 @@ stdenvNoCC.mkDerivation {
-     hash = "sha256-J64mmDOzTV4MRuZO3MB2SSX5agCRjLDjXAPXuDfdlOM=";
-   };
- 
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/share/fonts/truetype
--    cp fonts/*/*.otf $out/share/fonts/truetype
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     homepage = "https://indestructibletype.com/Drafting/";
+Small fix in case you want to go through with the current PR.
+
+As it's just renaming the package, wouldn't be better to just set an alias? in order to keep same derivation, maintainers.
+
+What does @kpbaks (maintainer of biff) think? 
+
+See the following discourse treads:
+https://discourse.nixos.org/t/renaming-a-package-in-nixpkgs-repository/67047
+https://discourse.nixos.org/t/nixpkgs-how-to-deal-with-renamed-packages/63402
