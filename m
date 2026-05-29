@@ -1,15 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] bambu-studio: make this package functional/usable again (various fixes)
-Date: Fri, 29 May 2026 22:33:29 +0000
-Message-ID: <524870.c4580361723@nixpkgs.nixlore.dev>
-In-Reply-To: <524870@nixpkgs.nixlore.dev>
-References: <524870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] switch-to-configuration-ng: harden user-unit migration second pass
+Date: Fri, 29 May 2026 22:37:18 +0000
+Message-ID: <524575.reopened.1780094238@nixpkgs.nixlore.dev>
+In-Reply-To: <524575@nixpkgs.nixlore.dev>
+References: <524575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524870#issuecomment-4580361723
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524575
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Reopened.
