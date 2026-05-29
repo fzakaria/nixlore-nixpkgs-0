@@ -1,29 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] alire: 2.1.0 -> 2.1.1
-Date: Fri, 29 May 2026 12:13:17 +0000
-Message-ID: <525546.c4574813250@nixpkgs.nixlore.dev>
-In-Reply-To: <525546@nixpkgs.nixlore.dev>
-References: <525546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npins: 0.4.1 -> 0.5.0
+Date: Fri, 29 May 2026 12:14:05 +0000
+Message-ID: <525541.r4389401354@nixpkgs.nixlore.dev>
+In-Reply-To: <525541@nixpkgs.nixlore.dev>
+References: <525541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525546#issuecomment-4574813250
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525541#pullrequestreview-4389401354
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@atalii wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: atalii is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: atalii is a maintainer of all touched packages on the release-25.11 branch.
+## `nixpkgs-review` result
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525541`
+Commit: `36f3feadb4213057898a4e78e1ea167026c09f07`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- npins
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
