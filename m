@@ -1,53 +1,43 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuxclocker: 1.5.1 -> 1.5.1-unstable-2026-08-19
+Subject: [PATCH 2/3] python3Packages.proxmoxer: migrate to finalAttrs
 Date: Fri, 29 May 2026 14:42:44 +0000
-Message-ID: <525599.c4576417840@nixpkgs.nixlore.dev>
-In-Reply-To: <525599@nixpkgs.nixlore.dev>
-References: <525599@nixpkgs.nixlore.dev>
+Message-ID: <525604.patch.efca1d2578a2@nixpkgs.nixlore.dev>
+In-Reply-To: <525604@nixpkgs.nixlore.dev>
+References: <525604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525599#issuecomment-4576417840
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525604/commits/efca1d2578a25dc72530a5292ecb00bc7e332c1d
+X-GitHub-Login: ikubetoomuzik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#525599](https://github.com/NixOS/nixpkgs/pull/525599)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 525599`
-Commit: [`31e70217ddbfc4f8ca2b226af165cd58e5647e42`](https://github.com/NixOS/nixpkgs/commit/31e70217ddbfc4f8ca2b226af165cd58e5647e42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31e70217ddbfc4f8ca2b226af165cd58e5647e42..pull/525599/head))
-Merge: [`23eebc0be7e11bc37341d49fa55a83100d74a2e0`](https://github.com/NixOS/nixpkgs/commit/23eebc0be7e11bc37341d49fa55a83100d74a2e0)
-
-Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/26643004607
-
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/proxmoxer/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-  :white_check_mark: 5 packages built:
-
-- tuxclocker
-- tuxclocker-nvidia-plugin
-- tuxclocker-plugins
-- tuxclocker-plugins-with-unfree
-- tuxclocker-without-unfree
-
----
-### `aarch64-linux`
-
-  :x: 5 packages failed to build:
-
-- tuxclocker
-- tuxclocker-nvidia-plugin
-- tuxclocker-plugins
-- tuxclocker-plugins-with-unfree
-- tuxclocker-without-unfree
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+diff --git a/pkgs/development/python-modules/proxmoxer/default.nix b/pkgs/development/python-modules/proxmoxer/default.nix
+index 5e790c93a691..dfeb0932b0c4 100644
+--- a/pkgs/development/python-modules/proxmoxer/default.nix
++++ b/pkgs/development/python-modules/proxmoxer/default.nix
+@@ -10,7 +10,7 @@
+   setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "proxmoxer";
+   version = "2.3.0";
+   pyproject = true;
+@@ -53,8 +53,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python wrapper for Proxmox API v2";
+     homepage = "https://github.com/proxmoxer/proxmoxer";
+-    changelog = "https://github.com/proxmoxer/proxmoxer/releases/tag/${version}";
+-    license = with lib.licenses; [ bsd3 ];
++    changelog = "https://github.com/proxmoxer/proxmoxer/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
