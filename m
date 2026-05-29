@@ -1,15 +1,15 @@
-From: "W1Z44RD" <W1Z44RD@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_steam:_Proton_11_(Wine_11)_DX12_games_fail_=E2=80=94_"Direc?= =?utf-8?q?tX_12_is_not_supported"?=
-Date: Fri, 29 May 2026 01:30:26 +0000
-Message-ID: <515660.closed.1780018226@nixpkgs.nixlore.dev>
-In-Reply-To: <515660@nixpkgs.nixlore.dev>
-References: <515660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.redisvl: init at 0.19.0
+Date: Fri, 29 May 2026 07:15:20 +0000
+Message-ID: <515745.c4571941105@nixpkgs.nixlore.dev>
+In-Reply-To: <515745@nixpkgs.nixlore.dev>
+References: <515745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515660
-X-GitHub-Login: W1Z44RD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515745#issuecomment-4571941105
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Version `v0.19.0` is out now :)
