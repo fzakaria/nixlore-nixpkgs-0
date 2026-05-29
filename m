@@ -1,17 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Borgvall" <Borgvall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.11] streamlink: 7.5.0 -> 8.4.0
-Date: Fri, 29 May 2026 09:57:02 +0000
-Message-ID: <519107.c4573540367@nixpkgs.nixlore.dev>
-In-Reply-To: <519107@nixpkgs.nixlore.dev>
-References: <519107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut2004: init at OldUnreal patch 3374-preview-23
+Date: Fri, 29 May 2026 13:35:58 +0000
+Message-ID: <519077.rc3324666992@nixpkgs.nixlore.dev>
+In-Reply-To: <519077.patch.e746bfdc57ff@nixpkgs.nixlore.dev>
+References: <519077@nixpkgs.nixlore.dev> <519077.patch.e746bfdc57ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519107#issuecomment-4573540367
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519077#discussion_r3324666992
+X-GitHub-Login: Borgvall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please backport the individual commits? That's why the bot in not happy :)
+> diff --git a/pkgs/by-name/ut/ut2004/package.nix b/pkgs/by-name/ut/ut2004/package.nix
+> @@ -0,0 +1,177 @@
+> [...]
+> +  openal,
+> +  sdl3,
+> +  stdenv,
+> +  unshield,
+> +}:
+> +
+> +let
+> +  iso = fetchurl {
 
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests
+Consider providing the `iso` as an attribute, so one can keep it in the nix-store to prevent it from redownloading. See this PR https://github.com/NixOS/nixpkgs/pull/525481
