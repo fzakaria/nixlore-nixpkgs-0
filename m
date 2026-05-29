@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.markitdown: 0.1.4 -> 0.1.6, fix passthru.updateScript
-Date: Fri, 29 May 2026 22:35:41 +0000
-Message-ID: <525661.r4393242400@nixpkgs.nixlore.dev>
-In-Reply-To: <525661@nixpkgs.nixlore.dev>
-References: <525661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] linux: add stable staging-nixos workflow
+Date: Fri, 29 May 2026 22:35:42 +0000
+Message-ID: <525744.merged.1780094142@nixpkgs.nixlore.dev>
+In-Reply-To: <525744@nixpkgs.nixlore.dev>
+References: <525744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525661#pullrequestreview-4393242400
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525744
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into release-25.11 as facbf606f2330fd29b8e5829dd6ca707abe109d1.
