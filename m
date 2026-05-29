@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oniux: 0.10.0 -> 0.12.0
-Date: Fri, 29 May 2026 11:28:28 +0000
-Message-ID: <525531.patch.c32fa56fd8d7@nixpkgs.nixlore.dev>
-In-Reply-To: <525531@nixpkgs.nixlore.dev>
-References: <525531@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_ocamlPackages.odoc:_3.?= =?utf-8?q?1.0_=E2=86=92_3.2.1?=
+Date: Fri, 29 May 2026 11:29:45 +0000
+Message-ID: <525522.merged.1780054185@nixpkgs.nixlore.dev>
+In-Reply-To: <525522@nixpkgs.nixlore.dev>
+References: <525522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525531/commits/c32fa56fd8d71cfd9f8816b0c04db2eb3530a179
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525522
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/on/oniux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/on/oniux/package.nix b/pkgs/by-name/on/oniux/package.nix
-index b7540163375b..45ea7b149cfe 100644
---- a/pkgs/by-name/on/oniux/package.nix
-+++ b/pkgs/by-name/on/oniux/package.nix
-@@ -7,17 +7,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oniux";
--  version = "0.10.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.torproject.org";
-     owner = "tpo/core";
-     repo = "oniux";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ys6RjLyfhoAIiIlf8pv971txPubobY627jhk84HZhsw=";
-+    hash = "sha256-04JywbJ//qgA56/5C4DZOliryZCnO0K3/0lyevFz7hk=";
-   };
- 
--  cargoHash = "sha256-4sXCZ2P4HFsW3g/CSIB2gwBMSddNXzdIav1tSWWOO9A=";
-+  cargoHash = "sha256-a0hV4q288IWFC1a1jTvgkXAVyKGm8OnsRHwShnQjywI=";
- 
-   nativeBuildInputs = [
-     perl
+Merged into release-26.05 as 8ab24dc53829c1d3f43c8536ef5885b1c7266baf.
