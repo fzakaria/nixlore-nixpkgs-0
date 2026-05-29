@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] stereotool: fix build
-Date: Fri, 29 May 2026 07:02:23 +0000
-Message-ID: <525448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stereotool: fix build
+Date: Fri, 29 May 2026 07:02:24 +0000
+Message-ID: <525448.patch.11bc4f0115ac@nixpkgs.nixlore.dev>
+In-Reply-To: <525448@nixpkgs.nixlore.dev>
+References: <525448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525448/commits/11bc4f0115ac19effb623b9fd6a0d0c59cec42f7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #524993.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9d4033cb3f0c37b3750463c6a9ae40089b512967)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525448
-base-commit: 7808e721117f19b0a0fb9fbd0c87d6161812330a
+ pkgs/by-name/st/stereotool/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/st/stereotool/package.nix b/pkgs/by-name/st/stereotool/package.nix
+index 1a5ccb1e7446..5b9f743539c1 100644
+--- a/pkgs/by-name/st/stereotool/package.nix
++++ b/pkgs/by-name/st/stereotool/package.nix
+@@ -10,6 +10,8 @@
+   zlib,
+   kdePackages,
+   libgcc,
++  libxfixes,
++  libjack2,
+   makeWrapper,
+   copyDesktopItems,
+   makeDesktopItem,
+@@ -156,6 +158,8 @@ stdenv.mkDerivation rec {
+     bzip2
+     zlib
+     libxpm
++    libxfixes
++    libjack2
+     libgcc
+   ];
+ 
