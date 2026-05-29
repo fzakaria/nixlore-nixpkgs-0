@@ -1,49 +1,17 @@
-From: "Lyna" <git@blooym.dev>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wivrn: wrap server with adb for wired functionality
-Date: Fri, 29 May 2026 06:16:20 +0000
-Message-ID: <525438.patch.168bfc104678@nixpkgs.nixlore.dev>
-In-Reply-To: <525438@nixpkgs.nixlore.dev>
-References: <525438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "systemd: drop 0001-Start-device-units-for-uninitialised-encrypted-devic.patch"
+Date: Fri, 29 May 2026 06:19:22 +0000
+Message-ID: <525118.c4571430601@nixpkgs.nixlore.dev>
+In-Reply-To: <525118@nixpkgs.nixlore.dev>
+References: <525118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525438/commits/168bfc10467813857931967a2050c7641d900f62
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525118#issuecomment-4571430601
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c1b7cc0456ef1b7a162c279fa0a15dec3bc3a436)
----
- pkgs/by-name/wi/wivrn/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Thanks for the detailed writeups on alternatives I can take. I'm going to triple check my backups and carefully rework my configs!
 
-diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
-index ac7eb2e8fcfa..7c4967bbd185 100644
---- a/pkgs/by-name/wi/wivrn/package.nix
-+++ b/pkgs/by-name/wi/wivrn/package.nix
-@@ -6,6 +6,7 @@
-   fetchFromGitLab,
-   applyPatches,
-   autoAddDriverRunpath,
-+  android-tools,
-   avahi,
-   boost,
-   cli11,
-@@ -108,6 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    android-tools
-     eigen
-     freetype
-     glm
-@@ -187,7 +189,8 @@ stdenv.mkDerivation (finalAttrs: {
-         ]
-       }
-     wrapQtApp "$out/bin/wivrn-dashboard" \
--      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ vulkan-loader ]}
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ vulkan-loader ]} \
-+      --prefix PATH : ${lib.makeBinPath [ android-tools ]}
-   '';
- 
-   desktopItems = lib.optionals (!clientLibOnly) [
+In the mean time I'm going to close this as its unlikely to get this landed back in nixpkgs. Will leave it to someone better versed to attempt at upstreaming this as well
