@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202605281 -> 0.1.202605291
-Date: Fri, 29 May 2026 07:29:26 +0000
-Message-ID: <525452.c4572051470@nixpkgs.nixlore.dev>
-In-Reply-To: <525452@nixpkgs.nixlore.dev>
-References: <525452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.mypy-boto3-*: updates
+Date: Fri, 29 May 2026 07:30:22 +0000
+Message-ID: <525451.c4572060113@nixpkgs.nixlore.dev>
+In-Reply-To: <525451@nixpkgs.nixlore.dev>
+References: <525451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525452#issuecomment-4572051470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525451#issuecomment-4572060113
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 525452`
-Commit: `3a99dd146b3aad6554f7b54965ddfbb23396256f`
+Command: `nixpkgs-review pr 525451`
+Commit: `c5c117033cd37ca1ee1c94167e4acb177cda9eb2`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 15 packages built:
 
-- prowler
-- python313Packages.iamdata
-- python313Packages.py-iam-expand
-- python314Packages.iamdata
-- python314Packages.py-iam-expand
+- aws-sam-cli
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-appstream
+- python313Packages.mypy-boto3-customer-profiles
+- python313Packages.mypy-boto3-iot
+- python313Packages.mypy-boto3-iot-data
+- python313Packages.mypy-boto3-opensearchserverless
+- python313Packages.mypy-boto3-s3control
+- python314Packages.boto3-stubs
+- python314Packages.mypy-boto3-appstream
+- python314Packages.mypy-boto3-customer-profiles
+- python314Packages.mypy-boto3-iot
+- python314Packages.mypy-boto3-iot-data
+- python314Packages.mypy-boto3-opensearchserverless
+- python314Packages.mypy-boto3-s3control
