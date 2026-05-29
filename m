@@ -1,49 +1,48 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "ARizzo35" <ARizzo35@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.redis: 7.4.0 -> 8.0.0
-Date: Fri, 29 May 2026 07:11:19 +0000
-Message-ID: <525406.r4387427909@nixpkgs.nixlore.dev>
-In-Reply-To: <525406@nixpkgs.nixlore.dev>
-References: <525406@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] zenoh packages: 1.4.0 -> 1.9.0
+Date: Fri, 29 May 2026 07:11:58 +0000
+Message-ID: <525450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525406#pullrequestreview-4387427909
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525450
+X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overall LGTM. Built and tested a few dependencies.
+## Things done
 
-> This currently breaks fakeredis.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Maybe something like this is a good patch to fix fakeredis? Part of it has already been added with https://github.com/cunla/fakeredis-py/commit/16e3fcae6b47de649b4b2953ad338ec0e831cd24.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-patch
-```patch
-diff --git a/fakeredis/commands_mixins/connection_mixin.py b/fakeredis/commands_mixins/connection_mixin.py
-index 973dfa8..6fafa52 100644
---- a/fakeredis/commands_mixins/connection_mixin.py
-+++ b/fakeredis/commands_mixins/connection_mixin.py
-@@ -96,7 +96,7 @@ class ConnectionCommandsMixin:
-             elif args[i] == b"AUTH" and i + 2 < len(args):
-                 user = args[i + 1]
-                 password = args[i + 2]
--                self._server._acl.get_user_acl(user).check_password(password)
-+                self._server.acl.get_user_acl(user).check_password(password)
-                 i += 3
-             else:
-                 raise SimpleError(msgs.SYNTAX_ERROR_MSG)
-diff --git a/test/test_internals/test_init_args.py b/test/test_internals/test_init_args.py
-index f1befc9..02ef99e 100644
---- a/test/test_internals/test_init_args.py
-+++ b/test/test_internals/test_init_args.py
-@@ -148,7 +148,7 @@ class TestInitArgs:
-         )
-         fake_conn = db.connection_pool.make_connection()
-         assert fake_conn.socket_connect_timeout == fake_conn.socket_timeout
--        assert fake_conn.socket_keepalive_options == {}
-+        assert fake_conn.socket_keepalive_options ==  {4: 30, 5: 5, 6: 3}
- 
-     def test_repr(self):
-         # repr is human-readable, so we only test that it doesn't crash,
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525450
+base-commit: d212778741ac46f60b3a21f15699c25febef8cde
