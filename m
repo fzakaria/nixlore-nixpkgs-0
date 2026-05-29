@@ -1,62 +1,49 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] incus-lts: backport 7.1 security fixes
-Date: Fri, 29 May 2026 07:39:58 +0000
-Message-ID: <525461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] incus-lts: backport 7.1 security fixes
+Date: Fri, 29 May 2026 07:39:59 +0000
+Message-ID: <525461.patch.312128277668@nixpkgs.nixlore.dev>
+In-Reply-To: <525461@nixpkgs.nixlore.dev>
+References: <525461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525461/commits/3121282776683db0082acb42aa4729d1fef8922b
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of the security patches from version 7.1 to our LTS package.
-
-This isn't something that has happened upstream yet.
-
-Hoewer, it's the same thing Debian did: https://salsa.debian.org/go-team/packages/incus/-/commit/acc2df6adf97018df26999195d4067222fdaa498 (which seems to have happened in cooperation with the incus project)
-
-Advisories:
-- https://github.com/lxc/incus/security/advisories/GHSA-8g7m-96c8-8wwc (Low)
-- https://github.com/lxc/incus/security/advisories/GHSA-xhqx-mgh3-3h7q (Low)
-- https://github.com/lxc/incus/security/advisories/GHSA-4xg6-52mh-fpw8 (Low)
-- https://github.com/lxc/incus/security/advisories/GHSA-ccjc-4qc3-jxqc (Critical)
-
-The 25.11 backport should instead happen to the incus package. I don't think we should bump that one beyond 7.0.x.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525461
-base-commit: 24c75e99f2a1196dac0902151fee42cabe9a930d
+ pkgs/by-name/in/incus/lts.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/pkgs/by-name/in/incus/lts.nix b/pkgs/by-name/in/incus/lts.nix
+index a69ea11df4c5..830273a7c26f 100644
+--- a/pkgs/by-name/in/incus/lts.nix
++++ b/pkgs/by-name/in/incus/lts.nix
+@@ -79,6 +79,26 @@ import ./generic.nix {
+       url = "https://github.com/lxc/incus/commit/5b29ecc164ef28239d2e2a874a7c871a2e419083.patch?full_index=1";
+       hash = "sha256-jpyJYjiZvRw/aOGsykEx8uotRBF7p1q5O08PVhyQtvk=";
+     })
++    (fetchpatch2 {
++      name = "incusd-storage_Fix-unsafe-access-to-backup-data.patch";
++      url = "https://github.com/lxc/incus/commit/d71c5053a4c8318e6eb07337a7a4a07a6608ef73.patch?full_index=1";
++      hash = "sha256-/mH0/KmX9sG8HZTcdk8MT+QZtNqZa934wcHptvdVtXM=";
++    })
++    (fetchpatch2 {
++      name = "incusd-storage_Guard-nil-ExpiresAt-in-CreateCustomVolumeFromBackup.patch";
++      url = "https://github.com/lxc/incus/commit/ab6b7dff0c770044875d9d26a6254a7075b4d00b.patch?full_index=1";
++      hash = "sha256-d7VUetQzUTBq3GLYM1JKy2KDbBxOW5Lg7Di1/JPNzSE=";
++    })
++    (fetchpatch2 {
++      name = "incusd-storage_Guard-nil-fields-in-createDependentVolumesFromBackup.patch";
++      url = "https://github.com/lxc/incus/commit/98e64f0a6fcfdc9676eea0246418d490c53297bf.patch?full_index=1";
++      hash = "sha256-+lB7eHsGZ/dW7aL4/wIWD4AF6t7s4QYfAld1bQOw2tQ=";
++    })
++    (fetchpatch2 {
++      name = "incusd-storage-s3_Confine-multipart-uploads-with-os.Root.patch";
++      url = "https://github.com/lxc/incus/commit/a6012422b45c86f3b1956788cff5d75c604ad838.patch?full_index=1";
++      hash = "sha256-u3NLKE8Rh8i6HMbJ0KNhH7gbuwIpJ1SPqiyVoiuw9Sc=";
++    })
+   ];
+   nixUpdateExtraArgs = [
+     "--version-regex=^v(7\\.0\\.[0-9]+)$"
