@@ -1,35 +1,24 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.adbutils: init at 2.12.0
-Date: Fri, 29 May 2026 20:10:38 +0000
-Message-ID: <525635.rc3326683334@nixpkgs.nixlore.dev>
-In-Reply-To: <525635.patch.9f49d219bfcd@nixpkgs.nixlore.dev>
-References: <525635@nixpkgs.nixlore.dev> <525635.patch.9f49d219bfcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mediawiki: do not clear session cache on every start
+Date: Fri, 29 May 2026 20:11:28 +0000
+Message-ID: <525692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525635#discussion_r3326683334
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525692
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/adbutils/default.nix b/pkgs/development/python-modules/adbutils/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  version = "2.12.0";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-> +    version = finalAttrs.version;
-> +    pname = finalAttrs.pname;
-> +    hash = "sha256-NlOo85c1YgvEWxXuLnoA5QLJ8aJZRS4fsru6PqWdDmg=";
-> +  };
+Bot-based backport to `release-26.05`, triggered by a label in #507422.
 
-If possible fetching from github is preferred, just to not depend on pypi
-```suggestion
-  src = fetchFromGithub {
-    owner = "openatx";
-    repo = "adbutils";
-    tag = finalAttrs.version;
-    hash = "sha256-zJz4fBekKOUeqBBfBPgGnHXVEKddelqReAQ2CEblObs=";
-  };
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525692
+base-commit: bb6e9ff99dd4a3995b0e098189139eed1974b896
