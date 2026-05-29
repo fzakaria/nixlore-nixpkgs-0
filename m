@@ -1,39 +1,40 @@
 From: "nelind" <nel.n.lindberg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] tranquil-pds: init at 0.6.3
-Date: Fri, 29 May 2026 17:37:16 +0000
-Message-ID: <525658.patch.2dcfdcea300d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] tranquil-pds-frontend: init at 0.6.3
+Date: Fri, 29 May 2026 17:37:17 +0000
+Message-ID: <525658.patch.6e51e9a041e6@nixpkgs.nixlore.dev>
 In-Reply-To: <525658@nixpkgs.nixlore.dev>
 References: <525658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525658/commits/2dcfdcea300dfa1aced06bda2c231ee5e4d21904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525658/commits/6e51e9a041e66d04bc01cae4f7df159f9a85d785
 X-GitHub-Login: nelind3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/tranquil-pds/package.nix | 44 ++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/tr/tranquil-pds/package.nix
+ .../tr/tranquil-pds-frontend/package.nix      | 61 +++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/tr/tranquil-pds-frontend/package.nix
 
-diff --git a/pkgs/by-name/tr/tranquil-pds/package.nix b/pkgs/by-name/tr/tranquil-pds/package.nix
+diff --git a/pkgs/by-name/tr/tranquil-pds-frontend/package.nix b/pkgs/by-name/tr/tranquil-pds-frontend/package.nix
 new file mode 100644
-index 000000000000..8832b2768c8c
+index 000000000000..ced153fb08dd
 --- /dev/null
-+++ b/pkgs/by-name/tr/tranquil-pds/package.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/tr/tranquil-pds-frontend/package.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
++  stdenvNoCC,
 +  fetchgit,
-+  rustPlatform,
-+  pkg-config,
-+  openssl,
-+  protobuf,
++  nodejs,
++  pnpm,
++  pnpmConfigHook,
++  fetchPnpmDeps,
 +}:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tranquil-pds";
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "tranquil-frontend";
 +  version = "0.6.3";
 +
 +  src = fetchgit {
@@ -41,29 +42,45 @@ index 000000000000..8832b2768c8c
 +    tag = "v${finalAttrs.version}";
 +    hash = "sha256-TORNOFPlbCt4QWNd+bmxkShTUvT/5ynOj+UBYITAhg8=";
 +  };
++  sourceRoot = "${finalAttrs.src.name}/frontend";
 +
-+  cargoHash = "sha256-tQk9WQZmaG2XEx5gocPhYd8fZ2cikvduhln5h/w+WZA=";
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      sourceRoot
++      ;
++    inherit pnpm;
++    fetcherVersion = 4;
++    hash = "sha256-qbmIAvE/3u/NB5x9bERCGQqwiDLkzjff3QchgR+ZDFs=";
++  };
 +
++  strictDeps = true;
 +  __structuredAttrs = true;
 +
 +  nativeBuildInputs = [
-+    pkg-config
-+    protobuf
++    pnpm
++    nodejs
++    pnpmConfigHook
 +  ];
 +
-+  buildInputs = [
-+    openssl
-+  ];
++  buildPhase = ''
++    runHook preBuild
++    pnpm build
++    runHook postBuild
++  '';
 +
-+  # the tranquil test suite has shown itself virtually impossible to complete on most hardware thus stopping reviews.
-+  # disable the check phase for now
-+  doCheck = false;
++  installPhase = ''
++    runHook preInstall
++    cp -r ./dist $out
++    runHook postInstall
++  '';
 +
 +  meta = {
-+    description = "Tranquil ATProto Personal Data Server implementation written in Rust";
++    description = "First party frontend for the Tranquil PDS implementation";
 +    homepage = "https://tangled.org/tranquil.farm/tranquil-pds";
 +    license = lib.licenses.agpl3Plus;
 +    maintainers = with lib.maintainers; [ nelind ];
-+    mainProgram = "tranquil-server";
 +  };
 +})
