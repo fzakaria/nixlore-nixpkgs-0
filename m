@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] colmap: cleanup, fix on aarch64-linux and darwin
-Date: Fri, 29 May 2026 12:48:39 +0000
-Message-ID: <524173.c4575201853@nixpkgs.nixlore.dev>
-In-Reply-To: <524173@nixpkgs.nixlore.dev>
-References: <524173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searchix: 0.4.7 -> 0.4.8
+Date: Fri, 29 May 2026 13:18:36 +0000
+Message-ID: <524425.r4389842479@nixpkgs.nixlore.dev>
+In-Reply-To: <524425@nixpkgs.nixlore.dev>
+References: <524425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524173#issuecomment-4575201853
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524425#pullrequestreview-4389842479
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, the one that fixes the poisson recon. We should make it only active on aarch64.
+Approved.
 
-The three patches are already conditioned by `aarch64-linux`, right?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
