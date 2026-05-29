@@ -1,21 +1,60 @@
-From: "Soupstraw" <Soupstraw@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-x11: missing egl_external_platform.d JSON files
-Date: Fri, 29 May 2026 09:17:14 +0000
-Message-ID: <525152.c4573075033@nixpkgs.nixlore.dev>
-In-Reply-To: <525152@nixpkgs.nixlore.dev>
-References: <525152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus-lts: backport 7.1 security fixes
+Date: Fri, 29 May 2026 09:18:38 +0000
+Message-ID: <525461.c4573091210@nixpkgs.nixlore.dev>
+In-Reply-To: <525461@nixpkgs.nixlore.dev>
+References: <525461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525152#issuecomment-4573075033
-X-GitHub-Login: Soupstraw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525461#issuecomment-4573091210
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't appear to be there, just these two:
-```
-[
-  «derivation /nix/store/7q6620841a7b4wawr2y44hcni3y1iiai-nvidia-x11-595.71.05.drv»
-  «derivation /nix/store/7pqmipgvps2d8wydysrbc6xjl0112hnn-nvidia-vaapi-driver-0.0.14.drv»
-]
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525461 --additional-package nixosTests.incus-lts`
+Commit: `3121282776683db0082acb42aa4729d1fef8922b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 tests built:
+
+- nixosTests.incus-lts.all
+- nixosTests.incus-lts.channel
+- nixosTests.incus-lts.container
+- nixosTests.incus-lts.lvm
+- nixosTests.incus-lts.openvswitch
+- nixosTests.incus-lts.ui
+- nixosTests.incus-lts.virtual-machine
+- nixosTests.incus-lts.zfs
+
+  :white_check_mark: 3 packages built:
+
+- incus-lts
+- incus-lts.agent_loader
+- incus-lts.doc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 tests built:
+
+- nixosTests.incus-lts.all
+- nixosTests.incus-lts.channel
+- nixosTests.incus-lts.container
+- nixosTests.incus-lts.lvm
+- nixosTests.incus-lts.openvswitch
+- nixosTests.incus-lts.ui
+- nixosTests.incus-lts.virtual-machine
+- nixosTests.incus-lts.zfs
+
+  :white_check_mark: 3 packages built:
+
+- incus-lts
+- incus-lts.agent_loader
+- incus-lts.doc
