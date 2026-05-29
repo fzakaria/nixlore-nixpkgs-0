@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Erin" <79354991+oati@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] fetchCrate: download crates from static.crates.io
-Date: Fri, 29 May 2026 09:16:23 +0000
-Message-ID: <525491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchCrate: download crates from static.crates.io
+Date: Fri, 29 May 2026 09:16:24 +0000
+Message-ID: <525491.patch.63f5f0cc5a2f@nixpkgs.nixlore.dev>
+In-Reply-To: <525491@nixpkgs.nixlore.dev>
+References: <525491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525491/commits/63f5f0cc5a2fb8d06c9845ccfb75c266cb28ef32
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #525067.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e37f43a408ef2968c97237b857fc7b3e7b8bdc18)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525491
-base-commit: 9b13fccc93ae2c2616956aaf7a2c27aa417455f0
+ pkgs/build-support/rust/fetchcrate.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/rust/fetchcrate.nix b/pkgs/build-support/rust/fetchcrate.nix
+index b34f0336691b..cd708f6a078c 100644
+--- a/pkgs/build-support/rust/fetchcrate.nix
++++ b/pkgs/build-support/rust/fetchcrate.nix
+@@ -9,7 +9,7 @@
+   pname ? null,
+   # The `dl` field of the registry's index configuration
+   # https://doc.rust-lang.org/cargo/reference/registry-index.html#index-configuration
+-  registryDl ? "https://crates.io/api/v1/crates",
++  registryDl ? "https://static.crates.io/crates",
+   version,
+   unpack ? true,
+   ...
