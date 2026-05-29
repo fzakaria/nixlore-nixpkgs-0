@@ -1,37 +1,27 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npins: 0.4.1 -> 0.5.0
-Date: Fri, 29 May 2026 12:00:03 +0000
-Message-ID: <525541.rc3324168156@nixpkgs.nixlore.dev>
-In-Reply-To: <525541.patch.36f3feadb421@nixpkgs.nixlore.dev>
-References: <525541@nixpkgs.nixlore.dev> <525541.patch.36f3feadb421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmify: init at 0.4.20
+Date: Fri, 29 May 2026 12:00:22 +0000
+Message-ID: <525507.rc3324169725@nixpkgs.nixlore.dev>
+In-Reply-To: <525507.rc3323768081@nixpkgs.nixlore.dev>
+References: <525507@nixpkgs.nixlore.dev> <525507.rc3323768081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525541#discussion_r3324168156
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525507#discussion_r3324169725
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/np/npins/package.nix b/pkgs/by-name/np/npins/package.nix
-> @@ -19,23 +20,40 @@ let
+> diff --git a/pkgs/by-name/he/helmify/package.nix b/pkgs/by-name/he/helmify/package.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> 
->    postFixup = ''
-> +    installShellCompletion --cmd npins \
-> +      --bash <($out/bin/npins-completions bash) \
-> +      --fish <(cat <($out/bin/npins-completions fish) $src/completions/pin-completions.fish) \
-> +      --zsh <($out/bin/npins-completions zsh)
 > +
-> +    rm $out/bin/npins-completions
+> +  meta = {
+> +    description = "Creates Helm chart from Kubernetes yaml";
+> +    homepage = "https://github.com/arttor/helmify";
+> +    changelog = "https://github.com/arttor/helmify/releases/tag/${finalAttrs.src.tag}";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ jlesquembre ];
+> +    mainProgram = "helmify";
 
-this surely will break cross
-```suggestion
-postFixup = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-    installShellCompletion --cmd npins \
-      --bash <($out/bin/npins-completions bash) \
-      --fish <(cat <($out/bin/npins-completions fish) $src/completions/pin-completions.fish) \
-      --zsh <($out/bin/npins-completions zsh)
-
-    rm $out/bin/npins-completions
-    '' +
-```
+Okay, then what do you suggest to do?
