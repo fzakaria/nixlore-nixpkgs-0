@@ -1,15 +1,22 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.11] streamlink: 7.5.0 -> 8.4.0
-Date: Fri, 29 May 2026 15:21:41 +0000
-Message-ID: <519107.c4576876342@nixpkgs.nixlore.dev>
-In-Reply-To: <519107@nixpkgs.nixlore.dev>
-References: <519107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] linuxPackages.nvidiaPackages: move the driver derivation into binaries.nix, find nvidia-settings data via XDG
+Date: Fri, 29 May 2026 17:06:05 +0000
+Message-ID: <519313.rc3325834752@nixpkgs.nixlore.dev>
+In-Reply-To: <519313.patch.f2b1c3efbf82@nixpkgs.nixlore.dev>
+References: <519313@nixpkgs.nixlore.dev> <519313.patch.f2b1c3efbf82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519107#issuecomment-4576876342
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#discussion_r3325834752
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it helps with traceability and to help ensuring we are actually backporting content that has already been tested/reviewed.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
+> @@ -8,23 +6,26 @@ nvidia_x11: sha256:
+>    zlib,
+>    glibc,
+>    versionCheckHook,
+> +  nvidia_x11,
+
+This is now only used for `meta.platforms`, but technically this can probably be compiled for more platforms than the driver supports. So we can remove it.
