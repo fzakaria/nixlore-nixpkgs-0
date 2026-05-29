@@ -1,15 +1,15 @@
-From: "Nishimara" <Nishimara@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia: modesetting doc fix
-Date: Thu, 28 May 2026 16:48:01 +0000
-Message-ID: <507144.closed.1779986881@nixpkgs.nixlore.dev>
-In-Reply-To: <507144@nixpkgs.nixlore.dev>
-References: <507144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawiki: do not clear session cache on every start
+Date: Fri, 29 May 2026 20:10:51 +0000
+Message-ID: <507422.merged.1780085451@nixpkgs.nixlore.dev>
+In-Reply-To: <507422@nixpkgs.nixlore.dev>
+References: <507422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507144
-X-GitHub-Login: Nishimara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507422
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 356661ef76655b553a2d86252ef45c67fa67f27f.
