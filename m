@@ -1,34 +1,24 @@
-From: "fmbearmf" <77757734+fmbearmf@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasticity: add bearfm to maintainers
-Date: Fri, 29 May 2026 02:39:26 +0000
-Message-ID: <525418.patch.84b9a749c809@nixpkgs.nixlore.dev>
-In-Reply-To: <525418@nixpkgs.nixlore.dev>
-References: <525418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnat13: fix patch evaluation
+Date: Fri, 29 May 2026 02:43:12 +0000
+Message-ID: <525243.rc3321829424@nixpkgs.nixlore.dev>
+In-Reply-To: <525243.rc3319103635@nixpkgs.nixlore.dev>
+References: <525243@nixpkgs.nixlore.dev> <525243.rc3319103635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525418/commits/84b9a749c809c009a5ad5a8b166bda72982b2f6d
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525243#discussion_r3321829424
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plasticity/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+> @@ -187,7 +187,9 @@ optionals noSysDirs (
+>    .${majorVersion} or [ ]
+>  )
+>  
+> -++ optional (langAda && is13) ./13/gnat13-aarch64-darwin-trampoline.patch
+> +++ optional (
+> +  langAda && is13 && canApplyIainsDarwinPatches
 
-diff --git a/pkgs/by-name/pl/plasticity/package.nix b/pkgs/by-name/pl/plasticity/package.nix
-index 75d04eac28d9..a76360c6bf8e 100644
---- a/pkgs/by-name/pl/plasticity/package.nix
-+++ b/pkgs/by-name/pl/plasticity/package.nix
-@@ -133,7 +133,10 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.unfree;
-     mainProgram = "Plasticity";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    maintainers = with lib.maintainers; [ imadnyc ];
-+    maintainers = with lib.maintainers; [
-+      imadnyc
-+      bearfm
-+    ];
-     platforms = [ "x86_64-linux" ];
-   };
- }
+I would rather keep it as-is and let https://github.com/NixOS/nixpkgs/pull/519065 add this change to its cleanup (assuming this merges first).
