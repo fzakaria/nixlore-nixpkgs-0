@@ -1,15 +1,27 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 148.0.3967.70 -> 148.0.3967.83
-Date: Fri, 29 May 2026 17:56:09 +0000
-Message-ID: <524818.c4578205235@nixpkgs.nixlore.dev>
-In-Reply-To: <524818@nixpkgs.nixlore.dev>
-References: <524818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotiflac: fix desktop icon
+Date: Fri, 29 May 2026 18:23:08 +0000
+Message-ID: <524976.c4578523154@nixpkgs.nixlore.dev>
+In-Reply-To: <524976@nixpkgs.nixlore.dev>
+References: <524976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524818#issuecomment-4578205235
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524976#issuecomment-4578523154
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524976`
+Commit: `a33e477fba769b94c410dea6390eeeb69728084d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spotiflac
