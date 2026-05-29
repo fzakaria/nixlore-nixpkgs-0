@@ -1,49 +1,70 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] zed-editor: factorize remote-server executable name
-Date: Fri, 29 May 2026 12:55:17 +0000
-Message-ID: <525560.patch.3231d0040569@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] zed-editor: 0.221.5 -> 0.223.3
+Date: Fri, 29 May 2026 12:55:18 +0000
+Message-ID: <525560.patch.1a210cb13569@nixpkgs.nixlore.dev>
 In-Reply-To: <525560@nixpkgs.nixlore.dev>
 References: <525560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525560/commits/3231d004056966f37c01ed82ce83e50931cbab92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525560/commits/1a210cb13569bcd7f9e54e92155760db8057232d
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b9ef190acb9ee86f6a5bed0b6793285d23d600a3)
+Changelogs:
+
+- https://github.com/zed-industries/zed/releases/tag/v0.222.2
+- https://github.com/zed-industries/zed/releases/tag/v0.222.3
+- https://github.com/zed-industries/zed/releases/tag/v0.222.4
+- https://github.com/zed-industries/zed/releases/tag/v0.222.5
+- https://github.com/zed-industries/zed/releases/tag/v0.223.2
+- https://github.com/zed-industries/zed/releases/tag/v0.223.3
+
+(cherry picked from commit a0cc538a36e5c1c60249302c5ad927e1b7b33a0e)
 ---
- pkgs/by-name/ze/zed-editor/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/ze/zed-editor/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 216feb57ae59..8cea285c48a9 100644
+index 8cea285c48a9..0a3e2eeee953 100644
 --- a/pkgs/by-name/ze/zed-editor/package.nix
 +++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -229,6 +229,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -107,7 +107,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zed-editor";
+-  version = "0.221.5";
++  version = "0.223.3";
  
-   useNextest = true;
+   outputs = [
+     "out"
+@@ -120,7 +120,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "zed-industries";
+     repo = "zed";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1q0nwNsPbckGivm9MAXvGX8/SC0ioQVEB93W7Zpobcs=";
++    hash = "sha256-BxSvMbZ5RrVxCmqIvpzgUCcFMmDQsYufDCz0igkwLkk=";
+   };
  
-+  remoteServerExecutableName = "zed-remote-server-${channel}-${finalAttrs.version}+${channel}";
-   installPhase = ''
-     runHook preInstall
+   postPatch = ''
+@@ -140,7 +140,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     rm -r $out/git/*/candle-book/
+   '';
  
-@@ -286,7 +287,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     )
-   ''
-   + lib.optionalString buildRemoteServer ''
--    install -Dm755 $release_target/remote_server $remote_server/bin/zed-remote-server-${channel}-$version+${channel}
-+    install -Dm755 $release_target/remote_server $remote_server/bin/${finalAttrs.remoteServerExecutableName}
-   ''
-   + ''
-     runHook postInstall
-@@ -321,7 +322,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     tests = {
-       remoteServerVersion = testers.testVersion {
-         package = finalAttrs.finalPackage.remote_server;
--        command = "zed-remote-server-${channel}-${finalAttrs.version}+${channel} version";
-+        command = "${finalAttrs.remoteServerExecutableName} version";
-       };
-     }
-     // lib.optionalAttrs stdenv.hostPlatform.isLinux {
+-  cargoHash = "sha256-vmG90W+MNUZ+3IiLltr5ok7h6fP7WfS7gwy3LloIAIw=";
++  cargoHash = "sha256-cGobyrF3upHZy2m1eDHibZzTkgdN5rUYXLV0zu6F6tk=";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -194,6 +194,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # proprietary Metal shader compiler.
+   buildFeatures = lib.optionals stdenv.hostPlatform.isDarwin [ "gpui/runtime_shaders" ];
+ 
++  # Some crates define extra types or enum values in test configuration which then lead
++  # to type checking errors in other crates unless this feature is enabled.
++  checkFeatures = [ "visual-tests" ];
++
+   env = {
+     ALLOW_MISSING_LICENSES = true;
+     ZSTD_SYS_USE_PKG_CONFIG = true;
