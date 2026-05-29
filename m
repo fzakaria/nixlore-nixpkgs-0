@@ -1,33 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Adam Rizkalla" <ajarizzo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.mypy-boto3-customer-profiles: 1.43.12 -> 1.43.17
-Date: Fri, 29 May 2026 07:12:05 +0000
-Message-ID: <525451.patch.78bb808f2da2@nixpkgs.nixlore.dev>
-In-Reply-To: <525451@nixpkgs.nixlore.dev>
-References: <525451@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] zenoh-plugin-mqtt: 1.4.0 -> 1.9.0
+Date: Fri, 29 May 2026 07:12:06 +0000
+Message-ID: <525450.patch.6241a5057408@nixpkgs.nixlore.dev>
+In-Reply-To: <525450@nixpkgs.nixlore.dev>
+References: <525450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525451/commits/78bb808f2da2d0ce2c77fc8c854d115206641d28
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525450/commits/6241a5057408c5ff0b9266ffa8dcc08862956652
+X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Adam Rizkalla <ajarizzo@gmail.com>
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ze/zenoh-plugin-mqtt/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 331cbe0825e0..1bfe7b0f3dc7 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -363,8 +363,8 @@ in
-       "sha256-pi0hMLpgYGrNU0/infONBg2WmES6NV0tfPgTjuRtWXk=";
+diff --git a/pkgs/by-name/ze/zenoh-plugin-mqtt/package.nix b/pkgs/by-name/ze/zenoh-plugin-mqtt/package.nix
+index ecb0ce0aacc9..0875b4f1e664 100644
+--- a/pkgs/by-name/ze/zenoh-plugin-mqtt/package.nix
++++ b/pkgs/by-name/ze/zenoh-plugin-mqtt/package.nix
+@@ -6,16 +6,16 @@
  
-   mypy-boto3-customer-profiles =
--    buildMypyBoto3Package "customer-profiles" "1.43.12"
--      "sha256-oOc34HWsr7PyUpweMBi3pjorIWKFbi5qNXDdPBF2VXA=";
-+    buildMypyBoto3Package "customer-profiles" "1.43.17"
-+      "sha256-+/r5ocaFv/4ZF0PpJMSoGeZtiE3nkqaMLzG+sECyNss=";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zenoh-plugin-mqtt";
+-  version = "1.4.0"; # nixpkgs-update: no auto update
++  version = "1.9.0"; # nixpkgs-update: no auto update
  
-   mypy-boto3-databrew =
-     buildMypyBoto3Package "databrew" "1.43.0"
+   src = fetchFromGitHub {
+     owner = "eclipse-zenoh";
+     repo = "zenoh-plugin-mqtt";
+     tag = finalAttrs.version;
+-    hash = "sha256-ijoKL8TReNER3a9dwsPeh56l1Ze2rz6jN6L9rYQLYRU=";
++    hash = "sha256-f5y9zCUTvNG/ubw0K+AwqfQlsfeLvoUL8gy3v9T0oQ4=";
+   };
+ 
+-  cargoHash = "sha256-ZKpyVVzXC+c7JzktSOMubWl610ujoZ3Vgo4tC0/1JHk=";
++  cargoHash = "sha256-vL5lZOH8juX8zaLJZnw1y8aDZsdFC3gELNvp5MPft2o=";
+ 
+   # Some test time out
+   doCheck = false;
