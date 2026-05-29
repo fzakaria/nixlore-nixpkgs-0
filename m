@@ -1,15 +1,21 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "laishulu" <laishulu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bintools-wrapper: use `tr` for uppercase
-Date: Fri, 29 May 2026 07:05:07 +0000
-Message-ID: <495212.merged.1780038307@nixpkgs.nixlore.dev>
-In-Reply-To: <495212@nixpkgs.nixlore.dev>
-References: <495212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hoptodesk: init at 1.46.90
+Date: Fri, 29 May 2026 08:10:39 +0000
+Message-ID: <495142.c4572441030@nixpkgs.nixlore.dev>
+In-Reply-To: <495142@nixpkgs.nixlore.dev>
+References: <495142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495212
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495142#issuecomment-4572441030
+X-GitHub-Login: laishulu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f3275a1555181d058080f241e22a143122fd9ecb.
+1 pending check
+
+[hoptodesk, hoptodesk.passthru.tests, maintainers, maintainers.passthru.tests on x86_64-darwin](https://github.com/NixOS/nixpkgs/pull/495142/checks?check_run_id=65523333032)
+
+OfBorg / hoptodesk, hoptodesk.passthru.tests, maintainers, maintainers.passthru.tests on x86_64-darwin Started 2mo 26d 23h 51m 20s ago 
+
+stuck for 3 months
