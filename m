@@ -1,15 +1,24 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.moonscript: dev-1-7b7899 -> dev-1-402be8
-Date: Fri, 29 May 2026 01:52:48 +0000
-Message-ID: <525276.merged.1780019568@nixpkgs.nixlore.dev>
-In-Reply-To: <525276@nixpkgs.nixlore.dev>
-References: <525276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] sub-store-frontend: 2.17.8 -> 2.17.19
+Date: Fri, 29 May 2026 01:58:08 +0000
+Message-ID: <525417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525276
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525417
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a96644ced5ffdc9ed96863667b9edb10ab6be9e.
+Bot-based backport to `release-26.05`, triggered by a label in #524916.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525417
+base-commit: 8f72f1dec8cd222c02145f98a77fbeb31eb20896
