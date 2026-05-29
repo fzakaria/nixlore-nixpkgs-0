@@ -1,27 +1,29 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotiflac: fix desktop icon
-Date: Fri, 29 May 2026 18:23:08 +0000
-Message-ID: <524976.c4578523154@nixpkgs.nixlore.dev>
-In-Reply-To: <524976@nixpkgs.nixlore.dev>
-References: <524976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 148.0.3967.70 -> 148.0.3967.83
+Date: Fri, 29 May 2026 18:23:36 +0000
+Message-ID: <524818.c4578527477@nixpkgs.nixlore.dev>
+In-Reply-To: <524818@nixpkgs.nixlore.dev>
+References: <524818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524976#issuecomment-4578523154
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524818#issuecomment-4578527477
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Daholli wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Daholli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Daholli is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 524976`
-Commit: `a33e477fba769b94c410dea6390eeeb69728084d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- spotiflac
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
