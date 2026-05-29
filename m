@@ -1,44 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] olympus-unwrapped: 26.05.03.05 -> 26.05.23.02
-Date: Fri, 29 May 2026 15:43:48 +0000
-Message-ID: <525626.patch.76d8fe405a52@nixpkgs.nixlore.dev>
-In-Reply-To: <525626@nixpkgs.nixlore.dev>
-References: <525626@nixpkgs.nixlore.dev>
+Subject: fetchPnpmDeps: pnpm 11 build spams logs on darwin and gets SIGKILL on GHA runners
+Date: Fri, 29 May 2026 15:45:02 +0000
+Message-ID: <525627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525626/commits/76d8fe405a52aa078b96013955ad4039f9e6e231
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525627
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/olympus-unwrapped/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ol/olympus-unwrapped/package.nix b/pkgs/by-name/ol/olympus-unwrapped/package.nix
-index 8dcaa67492ff..7be76b1d9849 100644
---- a/pkgs/by-name/ol/olympus-unwrapped/package.nix
-+++ b/pkgs/by-name/ol/olympus-unwrapped/package.nix
-@@ -22,9 +22,9 @@ let
- 
-   phome = "$out/lib/olympus";
-   # The following variables are to be updated by the update script.
--  version = "26.05.03.05";
--  buildId = "5598"; # IMPORTANT: This line is matched with regex in update.sh.
--  rev = "772103632c3f859c0bdb03033a0898e3760df8ca";
-+  version = "26.05.23.02";
-+  buildId = "5612"; # IMPORTANT: This line is matched with regex in update.sh.
-+  rev = "989853e83d30d5eebcd767341db401d647169bef";
- in
- buildDotnetModule {
-   pname = "olympus-unwrapped";
-@@ -37,7 +37,7 @@ buildDotnetModule {
-     owner = "EverestAPI";
-     repo = "Olympus";
-     fetchSubmodules = true; # Required. See upstream's README.
--    hash = "sha256-P7EcVhbsrznF+PkLo0L5B59VR7f3fRY5ZGHfKQg8/Wc=";
-+    hash = "sha256-63MeXtRxp7e9QAfhGrqozRwnhN2kk18lAx+gDWV2sRM=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (26.11)
+
+### Describe the bug
+
+When building a pnpm 11 package's `pnpmDeps` attribute, the log is spammed with:
+
+```console
+qui-web-pnpm-deps> (node:7511) Warning: File descriptor 46 opened in unmanaged mode twice
+qui-web-pnpm-deps> (node:7511) Warning: File descriptor 46 closed but not opened in unmanaged mode
+qui-web-pnpm-deps> (node:7511) Warning: File descriptor 46 opened in unmanaged mode twice
+qui-web-pnpm-deps> (node:7511) Warning: File descriptor 46 closed but not opened in unmanaged mode
+```
+
+When building multiple pnpm 11 packages on an aarch64-darwin GHA runner, after the same log messages the build will fail with:
+```console
+2026-05-29T09:59:09.4366700Z qui-web-pnpm-deps> /nix/store/0y3vzjqz42dmyasywgr6ipcfb0nwdzvy-stdenv-darwin/setup: line 1831:  7511 Killed: 9                  pnpm install --force --ignore-scripts --registry="$NIX_NPM_REGISTRY" --frozen-lockfile
+```
+
+
+
+### Steps to reproduce
+
+This should give you the problematic logs on an aarch64-darwin machine:
+```sh
+nix build github:NixOS/nixpkgs/64c08a7ca051951c8eae34e3e3cb1e202fe36786#autobrr.passthru.autobrr-web.pnpmDeps --rebuild
+```
+
+Reviewing pnpm 11 PRs with `nixpkgs-review-gha` will emit the aforementioned logs and likely fail, previous instances:
+- https://github.com/NixOS/nixpkgs/pull/524812#issuecomment-4573597486
+- https://github.com/NixOS/nixpkgs/pull/522703#issuecomment-4518210847
+
+### Expected behaviour
+
+No log spam, no SIGKILL
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+Partial logs shown above.
+Full logs for a failed GHA runner build: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/26630712578/job/78478560785
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+N/A
+
+### Notify maintainers
+
+@Scrumplex @gepbird 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/525627
