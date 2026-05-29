@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] raspberrypifw: 1.20250430 -> 1.20260521
-Date: Wed, 20 May 2026 17:15:06 +0000
-Message-ID: <446435.c4500804021@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2026 11:15:58 +0000
+Message-ID: <446435.c4574287635@nixpkgs.nixlore.dev>
 In-Reply-To: <446435@nixpkgs.nixlore.dev>
 References: <446435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446435#issuecomment-4500804021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446435#issuecomment-4574287635
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for raspberrypifw is: https://github.com/raspberrypi/firmware
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/raspberrypi/firmware/compare/1.20250430...1.20260513)
+- [Compare changes on GitHub](https://github.com/raspberrypi/firmware/compare/1.20250430...1.20260521)
 
 ###### Impact
 
@@ -33,7 +33,7 @@ meta.homepage for raspberrypifw is: https://github.com/raspberrypi/firmware
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 1.20260513 in filename of file in /nix/store/hy4j4ybrf4r001f7w40w9dw82pcxyh1q-raspberrypi-firmware-1.20260513
+- found 1.20260521 in filename of file in /nix/store/8k7w7i7m2gd2m0af9s9z1zynjy2ksxc2-raspberrypi-firmware-1.20260521
 
 ---
 
@@ -53,7 +53,7 @@ raspberrypifw
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/hy4j4ybrf4r001f7w40w9dw82pcxyh1q-raspberrypi-firmware-1.20260513 \
+nix-store -r /nix/store/8k7w7i7m2gd2m0af9s9z1zynjy2ksxc2-raspberrypi-firmware-1.20260521 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A raspberrypifw https://github.com/r-ryantm/nixpkgs/archive/1ac31d53ae745c18ad6461ace3bec2d4afc6b146.tar.gz
+nix-build -A raspberrypifw https://github.com/r-ryantm/nixpkgs/archive/b755813867a8bf91180c773d731c98754e4247ab.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/1ac31d53ae745c18ad6461ace3bec2d4afc6b146#raspberrypifw
+nix build github:r-ryantm/nixpkgs/b755813867a8bf91180c773d731c98754e4247ab#raspberrypifw
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/hy4j4ybrf4r001f7w40w9dw82pcxyh1q-raspberrypi-firmware-1.20260513
-ls -la /nix/store/hy4j4ybrf4r001f7w40w9dw82pcxyh1q-raspberrypi-firmware-1.20260513/bin
+ls -la /nix/store/8k7w7i7m2gd2m0af9s9z1zynjy2ksxc2-raspberrypi-firmware-1.20260521
+ls -la /nix/store/8k7w7i7m2gd2m0af9s9z1zynjy2ksxc2-raspberrypi-firmware-1.20260521/bin
 ```
 ---
 
@@ -92,7 +92,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `1ac31d53ae745c18ad6461ace3bec2d4afc6b146`
+Commit: `b755813867a8bf91180c773d731c98754e4247ab`
 
 ---
 ### `x86_64-linux`
