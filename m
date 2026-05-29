@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "R1n4eu" <R1n4eu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whisper-cpp-vulkan: 1.8.4 -> 1.8.5
-Date: Fri, 29 May 2026 13:09:28 +0000
-Message-ID: <525570.patch.25bdb504c576@nixpkgs.nixlore.dev>
-In-Reply-To: <525570@nixpkgs.nixlore.dev>
-References: <525570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] halloy: 2026.6 -> 2026.7
+Date: Fri, 29 May 2026 13:11:26 +0000
+Message-ID: <525571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525570/commits/25bdb504c576b9c313ba5275eabc4d71109b1094
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525571
+X-GitHub-Login: R1n4eu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/whisper-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/squidowl/halloy/blob/2026.7/CHANGELOG.md
 
-diff --git a/pkgs/by-name/wh/whisper-cpp/package.nix b/pkgs/by-name/wh/whisper-cpp/package.nix
-index 7d031fe3a93d..9684826bb140 100644
---- a/pkgs/by-name/wh/whisper-cpp/package.nix
-+++ b/pkgs/by-name/wh/whisper-cpp/package.nix
-@@ -81,13 +81,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "whisper-cpp";
--  version = "1.8.4";
-+  version = "1.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "ggml-org";
-     repo = "whisper.cpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YCuWKDKlrhbx+t3t2kDpAwuKt4rkipDsOXO6uqIU/W0=";
-+    hash = "sha256-wZYSk0IVCL8bt00HVo6iqXS31GZJ2C8Z2be6wiMs7l8=";
-   };
- 
-   # The upstream download script tries to download the models to the
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525571
+base-commit: dd73bc63956d6447f6fb8fc22904dfae4f61e560
