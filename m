@@ -1,41 +1,51 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stereotool: fix build
-Date: Fri, 29 May 2026 07:02:24 +0000
-Message-ID: <525448.patch.11bc4f0115ac@nixpkgs.nixlore.dev>
-In-Reply-To: <525448@nixpkgs.nixlore.dev>
-References: <525448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dutctl: init at 0-unstable-2026-05-21
+Date: Fri, 29 May 2026 07:05:05 +0000
+Message-ID: <525446.c4571833134@nixpkgs.nixlore.dev>
+In-Reply-To: <525446@nixpkgs.nixlore.dev>
+References: <525446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525448/commits/11bc4f0115ac19effb623b9fd6a0d0c59cec42f7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525446#issuecomment-4571833134
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9d4033cb3f0c37b3750463c6a9ae40089b512967)
----
- pkgs/by-name/st/stereotool/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result for [#525446](https://github.com/NixOS/nixpkgs/pull/525446)
 
-diff --git a/pkgs/by-name/st/stereotool/package.nix b/pkgs/by-name/st/stereotool/package.nix
-index 1a5ccb1e7446..5b9f743539c1 100644
---- a/pkgs/by-name/st/stereotool/package.nix
-+++ b/pkgs/by-name/st/stereotool/package.nix
-@@ -10,6 +10,8 @@
-   zlib,
-   kdePackages,
-   libgcc,
-+  libxfixes,
-+  libjack2,
-   makeWrapper,
-   copyDesktopItems,
-   makeDesktopItem,
-@@ -156,6 +158,8 @@ stdenv.mkDerivation rec {
-     bzip2
-     zlib
-     libxpm
-+    libxfixes
-+    libjack2
-     libgcc
-   ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 525446`
+Commit: [`6f145ad2218e0c921cf70aa9c87837d159408b4b`](https://github.com/NixOS/nixpkgs/commit/6f145ad2218e0c921cf70aa9c87837d159408b4b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f145ad2218e0c921cf70aa9c87837d159408b4b..pull/525446/head))
+Merge: [`bf8620b8a6442069097be154c570e9f92c23dde1`](https://github.com/NixOS/nixpkgs/commit/bf8620b8a6442069097be154c570e9f92c23dde1)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/26622995786
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dutctl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dutctl
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dutctl
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dutctl
