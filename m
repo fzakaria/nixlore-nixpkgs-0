@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwacom: 2.18.0 -> 2.19.0
-Date: Fri, 29 May 2026 11:04:41 +0000
-Message-ID: <525528.patch.ffcfaf97684d@nixpkgs.nixlore.dev>
-In-Reply-To: <525528@nixpkgs.nixlore.dev>
-References: <525528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3: Move hooks defenitions to python-packages.nix
+Date: Fri, 29 May 2026 11:05:29 +0000
+Message-ID: <525245.rc3323897161@nixpkgs.nixlore.dev>
+In-Reply-To: <525245.rc3323082835@nixpkgs.nixlore.dev>
+References: <525245@nixpkgs.nixlore.dev> <525245.rc3323082835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525528/commits/ffcfaf97684d508a9441a1ac7ee71426d9a97a94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525245#discussion_r3323897161
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libwacom/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/wrap-python.nix b/pkgs/development/interpreters/python/wrap-python.nix
+> @@ -11,7 +11,10 @@ makePythonHook {
+>    substitutions.sitePackages = python.sitePackages;
+>    substitutions.executable = python.interpreter;
+>    substitutions.python = python.pythonOnBuildForHost;
+> -  substitutions.pythonHost = python;
+> +  # TODO(@doronbehar) This should have been python.pythonOnHostForHost - the
+> +  # same way it works in ..//lua-5/wrap-lua.nix, but from some reason it
+> +  # doesn't work.
+> +  substitutions.pythonHost = python.pythonOnTargetForTarget;
 
-diff --git a/pkgs/by-name/li/libwacom/package.nix b/pkgs/by-name/li/libwacom/package.nix
-index 4eb9f7c18bce..c7a3a0677360 100644
---- a/pkgs/by-name/li/libwacom/package.nix
-+++ b/pkgs/by-name/li/libwacom/package.nix
-@@ -17,7 +17,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libwacom";
--  version = "2.18.0";
-+  version = "2.19.0";
- 
-   outputs = [
-     "bin"
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "linuxwacom";
-     repo = "libwacom";
-     rev = "libwacom-${finalAttrs.version}";
--    hash = "sha256-habbSnrOr9H6e/eRSQHugJaLRa252GXjZ8wHThpIydU=";
-+    hash = "sha256-0TlTt/9kN8NiWGDhvzMfvgJZnlzwcEFzAOCSzRowX8A=";
-   };
- 
-   postPatch = ''
+> Is this the cause of the mass rebuilds?
+
+I don't think so, IIRC it evaluates the same on regular non-cross builds.
