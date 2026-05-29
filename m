@@ -1,32 +1,33 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zabbix.server: add timescaledb support
-Date: Fri, 29 May 2026 09:56:46 +0000
-Message-ID: <525514.patch.0543a03846ff@nixpkgs.nixlore.dev>
-In-Reply-To: <525514@nixpkgs.nixlore.dev>
-References: <525514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] putty: 0.83 -> 0.84
+Date: Fri, 29 May 2026 09:59:41 +0000
+Message-ID: <525484.r4388553707@nixpkgs.nixlore.dev>
+In-Reply-To: <525484@nixpkgs.nixlore.dev>
+References: <525484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525514/commits/0543a03846ffda176e33ec2369e3a8e0a24e338d
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525484#pullrequestreview-4388553707
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/zabbix/server.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/servers/monitoring/zabbix/server.nix b/pkgs/servers/monitoring/zabbix/server.nix
-index 9a01605a6238..cd71fbcf3fbc 100644
---- a/pkgs/servers/monitoring/zabbix/server.nix
-+++ b/pkgs/servers/monitoring/zabbix/server.nix
-@@ -115,6 +115,9 @@ import ./versions.nix (
-     + optionalString postgresqlSupport ''
-       mkdir -p $out/share/zabbix/database/postgresql
-       cp -prvd database/postgresql/*.sql $out/share/zabbix/database/postgresql/
-+
-+      mkdir -p $out/share/zabbix/database/postgresql/timescaledb
-+      cp -prvd database/postgresql/timescaledb/schema.sql $out/share/zabbix/database/postgresql/timescaledb/schema.sql
-     '';
- 
-     meta = {
+A quick functional test shows no issues.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525484`
+Commit: `e4417221ade74900c09a222176405a6431f082fd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- putty
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
