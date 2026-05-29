@@ -1,54 +1,72 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "Andy Zhang" <zh4ng@noreply.codeberg.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beeper: harden postExtract for app.asar layout
-Date: Fri, 29 May 2026 07:58:21 +0000
-Message-ID: <525470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beeper: 4.2.808 -> 4.2.892
+Date: Fri, 29 May 2026 07:58:22 +0000
+Message-ID: <525470.patch.affa33b18f6d@nixpkgs.nixlore.dev>
+In-Reply-To: <525470@nixpkgs.nixlore.dev>
+References: <525470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525470/commits/affa33b18f6d9e9247d8180f9b5ed24cdf055133
 X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Beeper 4.2.876 changed the AppImage layout from an unpacked `resources/app` tree to `resources/app.asar`. The current `postExtract` assumes the old layout, so the next automated version bump fails while patching the extracted app.
-
-Related: #524665
+Recent Beeper releases moved the app code from resources/app into resources/app.asar. Extract the ASAR back into resources/app in postExtract, remove the packed ASAR, and apply the existing updater patches at the extracted paths.
 
 Assisted-by: OpenAI Codex (GPT-5)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525470
-base-commit: 88a50f76803ce52b8a0623fbed134f03d86a55be
+ pkgs/by-name/be/beeper/package.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
+index 506909de7980..099714c8de11 100644
+--- a/pkgs/by-name/be/beeper/package.nix
++++ b/pkgs/by-name/be/beeper/package.nix
+@@ -3,33 +3,39 @@
+   fetchurl,
+   appimageTools,
+   makeWrapper,
++  asar,
+   writeShellApplication,
+   curl,
+   common-updater-scripts,
+ }:
+ let
+   pname = "beeper";
+-  version = "4.2.808";
++  version = "4.2.892";
+   src = fetchurl {
+     url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}-x86_64.AppImage";
+-    hash = "sha256-ql5WkKVgQiKIHkNKd805xFezsvoW+8dqXx6MzfsxceM=";
++    hash = "sha256-kTX0VrfJb7UnQ6JVfRIgjLlIsDgzDVgTnx7twlYMf9k=";
+   };
+   appimageContents = appimageTools.extract {
+     inherit pname version src;
+ 
+     postExtract = ''
++      appRoot="$out/resources/app"
++      ${lib.getExe asar} extract "$out/resources/app.asar" "$appRoot"
++      rm "$out/resources/app.asar"
++
+       # disable creating a desktop file and icon in the home folder during runtime
+-      linuxConfigFilename=$out/resources/app/build/main/linux-*.mjs
++      linuxConfigFilename=$appRoot/build/main/linux-*.mjs
+       echo "export function registerLinuxConfig() {}" > $linuxConfigFilename
+ 
+       # disable auto update
+-      sed -i 's/auto_update_disabled:[^,}]*/auto_update_disabled:true/g' $out/resources/app/build/main/main-entry-*.mjs
++      sed -i 's/c=d??{},p=c.hw_acceleration??!0/c={...(d??{}),auto_update_disabled:true},p=c.hw_acceleration??!0/g' $appRoot/build/main/index-*.mjs
+ 
+       # prevent updates
+-      sed -i -E 's/executeDownload\([^)]+\)\{/executeDownload(){return;/g' $out/resources/app/build/main/main-entry-*.mjs
++      sed -i -E 's/executeDownload\([^)]+\)\{/executeDownload(){return;/g' $appRoot/build/main/main-entry-*.mjs
++
++      # hide version status element on about page otherwise an error message is shown
++      sed -i '$ a\.subview-prefs-about > div:nth-child(2) {display: none;}' $appRoot/build-browser/*.css
+ 
+-      # hide version status element on about page otherwise a error message is shown
+-      sed -i '$ a\.subview-prefs-about > div:nth-child(2) {display: none;}' $out/resources/app/build/renderer/*.css
+     '';
+   };
+ in
