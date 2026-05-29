@@ -1,27 +1,17 @@
 From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] helmify: init at 0.4.20
-Date: Fri, 29 May 2026 10:38:52 +0000
-Message-ID: <525507.rc3323768081@nixpkgs.nixlore.dev>
-In-Reply-To: <525507.patch.46b194ca0e7c@nixpkgs.nixlore.dev>
-References: <525507@nixpkgs.nixlore.dev> <525507.patch.46b194ca0e7c@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2026 10:39:16 +0000
+Message-ID: <525507.r4388779532@nixpkgs.nixlore.dev>
+In-Reply-To: <525507@nixpkgs.nixlore.dev>
+References: <525507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525507#discussion_r3323768081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525507#pullrequestreview-4388779532
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helmify/package.nix b/pkgs/by-name/he/helmify/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Creates Helm chart from Kubernetes yaml";
-> +    homepage = "https://github.com/arttor/helmify";
-> +    changelog = "https://github.com/arttor/helmify/releases/tag/${finalAttrs.src.tag}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ jlesquembre ];
-> +    mainProgram = "helmify";
+Changes requested.
 
-Shouldn't there be a platform?
+Looks really good to me. Two small changes.
