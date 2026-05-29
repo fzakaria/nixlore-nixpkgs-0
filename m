@@ -1,51 +1,29 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.aiolookin: use finalAttrs
-Date: Fri, 29 May 2026 21:50:48 +0000
-Message-ID: <525726.patch.6447d9194ca0@nixpkgs.nixlore.dev>
-In-Reply-To: <525726@nixpkgs.nixlore.dev>
-References: <525726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 151.0.1 -> 151.0.2
+Date: Fri, 29 May 2026 21:51:02 +0000
+Message-ID: <525701.c4580149017@nixpkgs.nixlore.dev>
+In-Reply-To: <525701@nixpkgs.nixlore.dev>
+References: <525701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525726/commits/6447d9194ca03334ec34c9bc02522f8328946f55
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525701#issuecomment-4580149017
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiolookin/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/aiolookin/default.nix b/pkgs/development/python-modules/aiolookin/default.nix
-index af73080aab20..362c3c016b96 100644
---- a/pkgs/development/python-modules/aiolookin/default.nix
-+++ b/pkgs/development/python-modules/aiolookin/default.nix
-@@ -10,7 +10,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "aiolookin";
-   version = "1.0.0";
-   pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ANMalko";
-     repo = "aiolookin";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-G3/lUgV60CMLskUo83TlvLLIfJtu5DEz+94mdVI4OrI=";
-   };
- 
-@@ -40,8 +40,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python client for interacting with LOOKin devices";
-     homepage = "https://github.com/ANMalko/aiolookin";
--    changelog = "https://github.com/ANMalko/aiolookin/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/ANMalko/aiolookin/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
