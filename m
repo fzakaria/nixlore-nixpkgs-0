@@ -1,17 +1,65 @@
-From: "skiinganchor" <skiinganchor@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stirling-pdf: 2.8.0 -> 2.10.1
-Date: Fri, 29 May 2026 14:21:07 +0000
-Message-ID: <524498.c4576202611@nixpkgs.nixlore.dev>
-In-Reply-To: <524498@nixpkgs.nixlore.dev>
-References: <524498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-switch: init at 3.15.0
+Date: Fri, 29 May 2026 15:07:55 +0000
+Message-ID: <524489.rc3325214601@nixpkgs.nixlore.dev>
+In-Reply-To: <524489.patch.9e7f02648690@nixpkgs.nixlore.dev>
+References: <524489@nixpkgs.nixlore.dev> <524489.patch.9e7f02648690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524498#issuecomment-4576202611
-X-GitHub-Login: skiinganchor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524489#discussion_r3325214601
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TomaSajt @staticdev I am actually testing my hosted stirling-pdf pointing to this PR. Current version 2.8.0 has some timeout issues since upgrade I hope they will get fixed. I will report here after my tests are done. So far it is working good:
+> diff --git a/pkgs/by-name/cc/cc-switch/package.nix b/pkgs/by-name/cc/cc-switch/package.nix
+> @@ -0,0 +1,136 @@
+> [...]
+> +    comment = finalAttrs.meta.description;
+> +    categories = [
+> +      "Development"
+> +      "Utility"
+> +    ];
+> +    mimeTypes = [ "x-scheme-handler/ccswitch" ];
+> +    startupWMClass = "cc-switch";
+> +  });
 
-https://github.com/user-attachments/assets/12359b4c-c5ba-4a55-ac8e-592254bc7f4c
+Non-linux platforms (at least the BSDs) also use desktop entry files. I'd suggest getting rid of the check for correctness reasons.
+
+```suggestion
+  desktopItems = [
+    (makeDesktopItem {
+      name = "cc-switch";
+      desktopName = "CC Switch";
+      exec = "cc-switch";
+      icon = "cc-switch";
+      comment = finalAttrs.meta.description;
+      categories = [
+        "Development"
+        "Utility"
+      ];
+      mimeTypes = [ "x-scheme-handler/ccswitch" ];
+      startupWMClass = "cc-switch";
+    })
+  ];
+```
+
+Also, if you're going to depend on the meta, you might as well also depend on `mainProgram`.
+
+```suggestion
+  desktopItems = [
+    (makeDesktopItem {
+      name = "cc-switch";
+      desktopName = "CC Switch";
+      exec = finalAttrs.meta.description;
+      icon = "cc-switch";
+      comment = finalAttrs.meta.mainProgram;
+      categories = [
+        "Development"
+        "Utility"
+      ];
+      mimeTypes = [ "x-scheme-handler/ccswitch" ];
+      startupWMClass = "cc-switch";
+    })
+  ];
+```
