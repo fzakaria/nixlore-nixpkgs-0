@@ -1,31 +1,27 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] npins: 0.4.1 -> 0.5.0
-Date: Fri, 29 May 2026 12:14:05 +0000
-Message-ID: <525541.r4389401354@nixpkgs.nixlore.dev>
-In-Reply-To: <525541@nixpkgs.nixlore.dev>
-References: <525541@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2026 12:17:29 +0000
+Message-ID: <525541.rc3324253951@nixpkgs.nixlore.dev>
+In-Reply-To: <525541.rc3324168156@nixpkgs.nixlore.dev>
+References: <525541@nixpkgs.nixlore.dev> <525541.rc3324168156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525541#pullrequestreview-4389401354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525541#discussion_r3324253951
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/np/npins/package.nix b/pkgs/by-name/np/npins/package.nix
+> @@ -19,23 +20,40 @@ let
+> [...]
+> 
+>    postFixup = ''
+> +    installShellCompletion --cmd npins \
+> +      --bash <($out/bin/npins-completions bash) \
+> +      --fish <(cat <($out/bin/npins-completions fish) $src/completions/pin-completions.fish) \
+> +      --zsh <($out/bin/npins-completions zsh)
+> +
+> +    rm $out/bin/npins-completions
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 525541`
-Commit: `36f3feadb4213057898a4e78e1ea167026c09f07`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- npins
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+its generally not recommended to use the emulator see https://github.com/NixOS/nixpkgs/pull/406310 and https://github.com/NixOS/nixpkgs/issues/308283
