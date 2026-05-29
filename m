@@ -1,44 +1,30 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.ajpy: use finalAttrs
-Date: Fri, 29 May 2026 22:01:41 +0000
-Message-ID: <525734.patch.0961172dcda9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packges.ajpy: fix license
+Date: Fri, 29 May 2026 22:01:42 +0000
+Message-ID: <525734.patch.871d42f4e29e@nixpkgs.nixlore.dev>
 In-Reply-To: <525734@nixpkgs.nixlore.dev>
 References: <525734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525734/commits/0961172dcda915a2bc405dead877db787bd81a90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525734/commits/871d42f4e29e53f1559a84dd1787219cb030de69
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ajpy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/ajpy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/ajpy/default.nix b/pkgs/development/python-modules/ajpy/default.nix
-index 51010f2c26a1..ecf43237c7d8 100644
+index ecf43237c7d8..9d0dc702882a 100644
 --- a/pkgs/development/python-modules/ajpy/default.nix
 +++ b/pkgs/development/python-modules/ajpy/default.nix
-@@ -5,13 +5,13 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "ajpy";
-   version = "0.0.5";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     sha256 = "173wm207zyi86m2ms7vscakdi4mmjqfxqsdx1gn0j9nn0gsf241h";
-   };
- 
-@@ -25,4 +25,4 @@ buildPythonPackage rec {
+@@ -23,6 +23,6 @@ buildPythonPackage (finalAttrs: {
+   meta = {
+     description = "AJP package crafting library";
      homepage = "https://github.com/hypn0s/AJPy/";
-     license = lib.licenses.lgpl2;
+-    license = lib.licenses.lgpl2;
++    license = lib.licenses.bsd3;
    };
--}
-+})
+ })
