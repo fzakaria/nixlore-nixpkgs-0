@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-switch: init at 3.15.0
-Date: Fri, 29 May 2026 06:53:11 +0000
-Message-ID: <524489.c4571727281@nixpkgs.nixlore.dev>
-In-Reply-To: <524489@nixpkgs.nixlore.dev>
-References: <524489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-cloud: 2.5.0 -> 2.7.0
+Date: Fri, 29 May 2026 07:21:14 +0000
+Message-ID: <524455.r4387486359@nixpkgs.nixlore.dev>
+In-Reply-To: <524455@nixpkgs.nixlore.dev>
+References: <524455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524489#issuecomment-4571727281
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524455#pullrequestreview-4387486359
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6977
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
