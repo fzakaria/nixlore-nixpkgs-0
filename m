@@ -1,32 +1,24 @@
-From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yubiswitch: edit description
-Date: Fri, 29 May 2026 12:45:22 +0000
-Message-ID: <525558.patch.b24aa576f9a9@nixpkgs.nixlore.dev>
-In-Reply-To: <525558@nixpkgs.nixlore.dev>
-References: <525558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] publicsuffix-list: 0-unstable-2026-03-26 -> 0-unstable-2026-05-13
+Date: Fri, 29 May 2026 12:47:43 +0000
+Message-ID: <525559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525558/commits/b24aa576f9a96d1552aceef047a7228a1de6382c
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525559
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
----
- pkgs/by-name/yu/yubiswitch/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #515549.
 
-diff --git a/pkgs/by-name/yu/yubiswitch/package.nix b/pkgs/by-name/yu/yubiswitch/package.nix
-index 2132f42e99d2..353ae10d06d0 100644
---- a/pkgs/by-name/yu/yubiswitch/package.nix
-+++ b/pkgs/by-name/yu/yubiswitch/package.nix
-@@ -28,7 +28,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   '';
- 
-   meta = {
--    description = "macOS status bar application to enable/disable a Yubikey Nano";
-+    description = "The macOS status bar application to enable/disable Yubikeys.";
-     homepage = "https://github.com/pallotron/yubiswitch";
-     changelog = "https://github.com/pallotron/yubiswitch/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl3Plus;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525559
+base-commit: 58c007d0de218a25645f3221fbe994303249f62b
