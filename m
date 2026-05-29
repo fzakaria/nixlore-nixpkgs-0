@@ -1,15 +1,16 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] switch-to-configuration-ng: harden user-unit migration second pass
-Date: Fri, 29 May 2026 22:37:18 +0000
-Message-ID: <524575.reopened.1780094238@nixpkgs.nixlore.dev>
-In-Reply-To: <524575@nixpkgs.nixlore.dev>
-References: <524575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 12.10.1 -> 12.10.2
+Date: Fri, 29 May 2026 22:42:46 +0000
+Message-ID: <524581.c4580406115@nixpkgs.nixlore.dev>
+In-Reply-To: <524581@nixpkgs.nixlore.dev>
+References: <524581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524575
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524581#issuecomment-4580406115
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Successfully created backport PR for `release-25.11`:
+- #525756
