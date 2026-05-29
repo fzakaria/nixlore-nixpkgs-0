@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] r2modman: 3.2.16 -> 3.2.17
-Date: Fri, 29 May 2026 18:59:33 +0000
-Message-ID: <523579.merged.1780081173@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2026 20:14:26 +0000
+Message-ID: <523579.c4579503170@nixpkgs.nixlore.dev>
 In-Reply-To: <523579@nixpkgs.nixlore.dev>
 References: <523579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523579
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523579#issuecomment-4579503170
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2e91c1e07eed70f8489ad744b2caf22dc517ed7.
+Successfully created backport PR for `release-26.05`:
+- #525694
