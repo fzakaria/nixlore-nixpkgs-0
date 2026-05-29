@@ -1,8 +1,8 @@
 From: "nekitdev" <nekitdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] happ: init at 2.15.0
-Date: Fri, 29 May 2026 18:31:04 +0000
-Message-ID: <523059.closed.1780079464@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2026 18:31:07 +0000
+Message-ID: <523059.reopened.1780079467@nixpkgs.nixlore.dev>
 In-Reply-To: <523059@nixpkgs.nixlore.dev>
 References: <523059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
