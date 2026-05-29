@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_ocamlPackages.odoc:_3.1.0_?= =?utf-8?q?=E2=86=92_3.2.1?=
-Date: Fri, 29 May 2026 10:53:38 +0000
-Message-ID: <525522@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.odoc:_3.1.0_=E2=86=92_3.2.1?=
+Date: Fri, 29 May 2026 10:53:39 +0000
+Message-ID: <525522.patch.2c26f9b9c9c2@nixpkgs.nixlore.dev>
+In-Reply-To: <525522@nixpkgs.nixlore.dev>
+References: <525522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525522/commits/2c26f9b9c9c2f12169e0ffc46561bf0cd84f2c85
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525120.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3300636ab312ef7b939bd3b5647ad01a001d4466)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525522
-base-commit: e8e446a361172fe838243958325845d0b845c5e5
+ pkgs/development/ocaml-modules/odoc-parser/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/odoc-parser/default.nix b/pkgs/development/ocaml-modules/odoc-parser/default.nix
+index 1e23649ac3b2..cac3a548369f 100644
+--- a/pkgs/development/ocaml-modules/odoc-parser/default.nix
++++ b/pkgs/development/ocaml-modules/odoc-parser/default.nix
+@@ -6,12 +6,15 @@
+   astring,
+   result,
+   camlp-streams,
+-  version ? if lib.versionAtLeast ocaml.version "4.08" then "3.1.0" else "2.4.4",
++  version ? "3.2.1",
+ }:
+ 
+ let
+   param =
+     {
++      "3.2.1" = {
++        sha256 = "sha256-1F6xJVFIOf2awncCu0k40bTztpeOmxarlnPqBnJFr/w=";
++      };
+       "3.1.0" = {
+         sha256 = "sha256-NVs8//STSQPLrti1HONeMz6GCZMtIwKUIAqfLUL/qRQ=";
+       };
