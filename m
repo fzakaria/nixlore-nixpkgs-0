@@ -1,34 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsyslog: flatten nested attribute set in passthru tests
-Date: Fri, 29 May 2026 10:06:23 +0000
-Message-ID: <525516.patch.7793abac87b8@nixpkgs.nixlore.dev>
-In-Reply-To: <525516@nixpkgs.nixlore.dev>
-References: <525516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] distribution: 3.1.0 -> 3.1.1
+Date: Fri, 29 May 2026 10:07:25 +0000
+Message-ID: <525517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525516/commits/7793abac87b8a3237d5234c1f5980406143e04c7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525517
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes build rsyslog.tests work.
----
- pkgs/by-name/rs/rsyslog/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #515679.
 
-diff --git a/pkgs/by-name/rs/rsyslog/package.nix b/pkgs/by-name/rs/rsyslog/package.nix
-index 7019ed63e8e2..e9f4f2d36c15 100644
---- a/pkgs/by-name/rs/rsyslog/package.nix
-+++ b/pkgs/by-name/rs/rsyslog/package.nix
-@@ -182,9 +182,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   env.NIX_CFLAGS_LINK = "-lz";
- 
--  passthru.tests = {
--    nixos-rsyslogd = nixosTests.rsyslogd;
--  };
-+  passthru.tests = nixosTests.rsyslogd;
- 
-   meta = {
-     homepage = "https://www.rsyslog.com/";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525517
+base-commit: 0f749800cd5f114e7b9358315539d287d07313de
