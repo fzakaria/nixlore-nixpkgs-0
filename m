@@ -1,47 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "IzuCha" <IzuCha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nezha: 2.0.11 -> 2.0.14
-Date: Fri, 29 May 2026 18:28:48 +0000
-Message-ID: <525668.patch.efb974c06391@nixpkgs.nixlore.dev>
-In-Reply-To: <525668@nixpkgs.nixlore.dev>
-References: <525668@nixpkgs.nixlore.dev>
+Subject: lib: typeOf returns `"set"` for functors
+Date: Fri, 29 May 2026 18:30:33 +0000
+Message-ID: <525669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525668/commits/efb974c06391dd92c1d708f70007b776748a46ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525669
+X-GitHub-Login: IzuCha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nezha/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+In `nix repl`:
 
-diff --git a/pkgs/by-name/ne/nezha/package.nix b/pkgs/by-name/ne/nezha/package.nix
-index 414f6ffd1322..c97bcf8f9141 100644
---- a/pkgs/by-name/ne/nezha/package.nix
-+++ b/pkgs/by-name/ne/nezha/package.nix
-@@ -48,13 +48,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "nezha";
--  version = "2.0.11";
-+  version = "2.0.14";
- 
-   src = fetchFromGitHub {
-     owner = "nezhahq";
-     repo = "nezha";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XZPyzIiqf2UG1gE6uHiYSVPCP6G/lrKK+Y3vRgkPk20=";
-+    hash = "sha256-dSFwU1p2lAI8CaNoQgdX/pkumIumZpdLgnn1XCkoeKU=";
-   };
- 
-   proxyVendor = true;
-@@ -94,7 +94,7 @@ buildGoModule (finalAttrs: {
-     GOROOT=''${GOROOT-$(go env GOROOT)} swag init --pd -d cmd/dashboard -g main.go -o cmd/dashboard/docs
-   '';
- 
--  vendorHash = "sha256-x347CkS4nw8hFUhmuewvrqNDE2a2lT3KmIQ1hc98NJE=";
-+  vendorHash = "sha256-y7XvvpLrmoaU1gLtaN38T9rsS3Rpi313XAKaVcia6Q4=";
- 
-   ldflags = [
-     "-s"
+```nix
+nix-repl> :lf github:nixos/nixpkgs?ref=2f6693b8e559782230e116f5262c7527a85259f4
+nix-repl> f = x: x
+nix-repl> g = lib.mirrorFunctionArgs f f
+```
+
+Both functions act the same when called:
+
+```nix
+nix-repl> f "test"
+"test"
+
+nix-repl> g "test"
+"test"
+```
+
+But `f` is a lambda and `g` is a [functor](https://noogle.dev/md/tutorials/functors/):
+
+```nix
+nix-repl> f
+«lambda @ «string»:1:2»
+
+nix-repl> g
+{
+  __functionArgs = { ... };
+  __functor = «lambda __functor @ /nix/store/0g1phlns5rn4nc8xixjvxhk4xpcz60hn-source/lib/trivial.nix:1183:19»;
+}
+```
+
+Which causes `lib.typeOf` to return `"set"` instead of `"lambda"` for `g`:
+
+```nix
+nix-repl> lib.typeOf f
+"lambda"
+
+nix-repl> lib.typeOf g
+"set"
+```
+
+**This can lead to hard to catch bugs.** For example, I had a function that worked as expected when called with a lambda, but it didn't work properly when called with a functor because it handled attribute sets differently. This is difficult to catch because lambdas and functors act similarly in most situations.
+
+I don't know what the fix should be, but it should probably be at least documented.
+
+---
+
+Relevant behavior from other functions:
+* `builtins.isFunction` returns `true` for lambdas and `false` for functors.
+* `lib.isAttrs` returns `false` for lambdas and `true` for functors (it might be a good idea for this to be documented as well).
+* `lib.isFunction` returns `true` for both, because it handles functors.
+https://github.com/NixOS/nixpkgs/blob/2f6693b8e559782230e116f5262c7527a85259f4/lib/trivial.nix#L1127-L1131
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/525669
