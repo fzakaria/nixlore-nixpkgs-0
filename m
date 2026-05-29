@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hash_extender: add Darwin to badPlatforms
-Date: Fri, 29 May 2026 01:06:20 +0000
-Message-ID: <521438.r4385836720@nixpkgs.nixlore.dev>
-In-Reply-To: <521438@nixpkgs.nixlore.dev>
-References: <521438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kuma: 2.12.3 -> 2.13.6
+Date: Fri, 29 May 2026 04:09:10 +0000
+Message-ID: <521224.closed.1780027750@nixpkgs.nixlore.dev>
+In-Reply-To: <521224@nixpkgs.nixlore.dev>
+References: <521224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521438#pullrequestreview-4385836720
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521224
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we can't backport this, because it's succeeding on Linux: https://hydra.nixos.org/build/329785652.
-
-Probably I'd drop on master and mark broken for darwin on stable?
+Closed without merging.
