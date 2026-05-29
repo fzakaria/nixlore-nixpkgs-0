@@ -1,15 +1,16 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xen: 4.20.4 -> 4.22.0
-Date: Thu, 28 May 2026 08:41:09 +0000
-Message-ID: <471250.c4562227089@nixpkgs.nixlore.dev>
-In-Reply-To: <471250@nixpkgs.nixlore.dev>
-References: <471250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 4.2.1 -> 4.2.2
+Date: Fri, 29 May 2026 09:51:31 +0000
+Message-ID: <471113.c4573475101@nixpkgs.nixlore.dev>
+In-Reply-To: <471113@nixpkgs.nixlore.dev>
+References: <471113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471250#issuecomment-4562227089
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471113#issuecomment-4573475101
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to 26.11. Should be good to go.
+Successfully created backport PR for `release-25.11`:
+- #525512
