@@ -1,31 +1,17 @@
-From: "mihakrumpestar" <70652456+mihakrumpestar@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] panix: fix linter error
-Date: Fri, 29 May 2026 09:12:37 +0000
-Message-ID: <525489.patch.2b12af3ed9e3@nixpkgs.nixlore.dev>
-In-Reply-To: <525489@nixpkgs.nixlore.dev>
-References: <525489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.43.0 -> 0.44.1
+Date: Fri, 29 May 2026 09:14:40 +0000
+Message-ID: <525473.c4573044272@nixpkgs.nixlore.dev>
+In-Reply-To: <525473@nixpkgs.nixlore.dev>
+References: <525473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525489/commits/2b12af3ed9e3aeb9aa97fa4b0e00b78fa142edb3
-X-GitHub-Login: mihakrumpestar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525473#issuecomment-4573044272
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/panix/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> Basic functionality seems to be working, although there is a banner now about Google retiring this CLI in favour of the Antigravity one. :sigh:
 
-diff --git a/pkgs/by-name/pa/panix/package.nix b/pkgs/by-name/pa/panix/package.nix
-index c89ad9e11dfb..51456c1f0216 100644
---- a/pkgs/by-name/pa/panix/package.nix
-+++ b/pkgs/by-name/pa/panix/package.nix
-@@ -8,6 +8,8 @@ buildGoModule rec {
-   pname = "panix";
-   version = "0.7.0";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "mihakrumpestar";
-     repo = "panix";
+Huh, I didn't see any :sweat_smile:
