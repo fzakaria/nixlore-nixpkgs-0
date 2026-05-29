@@ -1,43 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goarista: 0-unstable-2025-12-01 -> untagged-ac532b8620c4bd49962c-unstable-2026-09-27
-Date: Fri, 29 May 2026 15:06:54 +0000
-Message-ID: <525612.patch.58ea45c67b35@nixpkgs.nixlore.dev>
-In-Reply-To: <525612@nixpkgs.nixlore.dev>
-References: <525612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/installer: fix ZFS tests
+Date: Fri, 29 May 2026 15:08:12 +0000
+Message-ID: <525613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525612/commits/58ea45c67b3560f51734defde6c7ce19b0695565
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525613
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goarista/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+after a2e55e31d6b, `boot.zfs.forceImportRoot` defaults to false. This leads to the ZFS installer tests failing as they have differnt hostids in install and boot and the filesystem doesn't get exported properly.
+This change sets the hostid, so that an import without --force works.
 
-diff --git a/pkgs/by-name/go/goarista/package.nix b/pkgs/by-name/go/goarista/package.nix
-index a548cc334a10..8fab9564adc3 100644
---- a/pkgs/by-name/go/goarista/package.nix
-+++ b/pkgs/by-name/go/goarista/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule {
-   pname = "goarista";
--  version = "0-unstable-2025-12-01";
-+  version = "untagged-ac532b8620c4bd49962c-unstable-2026-09-27";
- 
-   src = fetchFromGitHub {
-     owner = "aristanetworks";
-     repo = "goarista";
--    rev = "a373d7c9f0d9de57f4e1fcfe9adc868c7104f9cd";
--    hash = "sha256-WxMo2cMYsorJ2aYNc2DAjxXYLh2CHJqbtGjJYtl2r68=";
-+    rev = "aaff1a13d702c35eba8df1cab3d7973ff828e139";
-+    hash = "sha256-x1X8mjZDGR/RwIITo56BrQO1qmI67t0aR1WTEJ0W3io=";
-   };
- 
--  vendorHash = "sha256-LS99/DKKh+KHtbI5n8/Dw47Le5qowRQYLuCA+Apwi8I=";
-+  vendorHash = "sha256-MN9npxcsvHOC1HokR9JxTZl5cxF2hyzxSiNoB5/jaJo=";
- 
-   passthru.updateScript = ./update.sh;
- 
+As test I built the `nixosTests.zfs` testsuite on x86_64-linux.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525613
+base-commit: 6dea6ade563c43fa092cb5eabb2d250f6a28e32a
