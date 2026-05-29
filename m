@@ -1,24 +1,66 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Taeer Bar-Yam" <taeer@bar-yam.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/nominatim: make UI optional
-Date: Fri, 29 May 2026 07:59:36 +0000
-Message-ID: <525471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nominatim: make UI optional
+Date: Fri, 29 May 2026 07:59:37 +0000
+Message-ID: <525471.patch.ba2260f4c7b9@nixpkgs.nixlore.dev>
+In-Reply-To: <525471@nixpkgs.nixlore.dev>
+References: <525471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525471/commits/ba2260f4c7b975208419a9c06404e43e1a1a65ef
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #524915.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a3d43e3230b80fe7b8213d5f91d484275fc35c98)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525471
-base-commit: 14b2626ea7802f8de89fe6c3587ad882f545ba0b
+ nixos/modules/services/search/nominatim.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/search/nominatim.nix b/nixos/modules/services/search/nominatim.nix
+index 419b09ed5e70..42c6d3d5441b 100644
+--- a/nixos/modules/services/search/nominatim.nix
++++ b/nixos/modules/services/search/nominatim.nix
+@@ -50,6 +50,10 @@ in
+     };
+ 
+     ui = {
++      enable = lib.mkEnableOption "Nominatim UI" // {
++        default = true;
++      };
++
+       package = lib.mkPackageOption pkgs "nominatim-ui" { };
+ 
+       config = lib.mkOption {
+@@ -277,7 +281,7 @@ in
+ 
+       services.nginx = {
+         enable = true;
+-        appendHttpConfig = ''
++        appendHttpConfig = lib.mkIf cfg.ui.enable ''
+           map $args $format {
+               default                  default;
+               ~(^|&)format=html(&|$)   html;
+@@ -304,19 +308,19 @@ in
+             enableACME = lib.mkDefault true;
+             locations = {
+               "= /" = {
+-                extraConfig = ''
++                extraConfig = lib.mkIf cfg.ui.enable ''
+                   return 301 $scheme://$http_host/ui/search.html;
+                 '';
+               };
+               "/" = {
+                 proxyPass = "http://nominatim";
+-                extraConfig = ''
++                extraConfig = lib.mkIf cfg.ui.enable ''
+                   if ($forward_to_ui) {
+                       rewrite ^(/[^/.]*) /ui$1.html redirect;
+                   }
+                 '';
+               };
+-              "/ui/" = {
++              "/ui/" = lib.mkIf cfg.ui.enable {
+                 alias = "${uiPackage}/";
+               };
+             };
