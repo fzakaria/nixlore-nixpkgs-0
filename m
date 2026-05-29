@@ -1,17 +1,17 @@
-From: "flupke" <flupke@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moon: 2.3.2 -> 2.4.6
-Date: Thu, 28 May 2026 15:00:56 +0000
-Message-ID: <512794.c4565399325@nixpkgs.nixlore.dev>
-In-Reply-To: <512794@nixpkgs.nixlore.dev>
-References: <512794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: 1.26.2 -> 1.27.2
+Date: Fri, 29 May 2026 00:57:55 +0000
+Message-ID: <512826.r4385784486@nixpkgs.nixlore.dev>
+In-Reply-To: <512826@nixpkgs.nixlore.dev>
+References: <512826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512794#issuecomment-4565399325
-X-GitHub-Login: flupke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512826#pullrequestreview-4385784486
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Given the recent issues with `crates.io` endpoints fixed by #525067, #524985, and probably other PRs, it'd be nice for this PR to be rebased on top of the latest master.
+Approved.
 
-Done
+Reviewed-by: booxter <booxter@users.noreply.github.com>
