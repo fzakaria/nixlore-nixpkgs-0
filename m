@@ -1,43 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.proxmoxer: migrate to finalAttrs
-Date: Fri, 29 May 2026 14:42:44 +0000
-Message-ID: <525604.patch.efca1d2578a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.proxmoxer: use tag
+Date: Fri, 29 May 2026 14:42:45 +0000
+Message-ID: <525604.patch.3f1a5df48089@nixpkgs.nixlore.dev>
 In-Reply-To: <525604@nixpkgs.nixlore.dev>
 References: <525604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525604/commits/efca1d2578a25dc72530a5292ecb00bc7e332c1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525604/commits/3f1a5df48089c0840b222fd732113cd16e51deaf
 X-GitHub-Login: ikubetoomuzik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/proxmoxer/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/proxmoxer/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/proxmoxer/default.nix b/pkgs/development/python-modules/proxmoxer/default.nix
-index 5e790c93a691..dfeb0932b0c4 100644
+index dfeb0932b0c4..a41d79a32489 100644
 --- a/pkgs/development/python-modules/proxmoxer/default.nix
 +++ b/pkgs/development/python-modules/proxmoxer/default.nix
-@@ -10,7 +10,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "proxmoxer";
-   version = "2.3.0";
-   pyproject = true;
-@@ -53,8 +53,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python wrapper for Proxmox API v2";
-     homepage = "https://github.com/proxmoxer/proxmoxer";
--    changelog = "https://github.com/proxmoxer/proxmoxer/releases/tag/${version}";
--    license = with lib.licenses; [ bsd3 ];
-+    changelog = "https://github.com/proxmoxer/proxmoxer/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ fab ];
+@@ -18,7 +18,7 @@ buildPythonPackage (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "proxmoxer";
+     repo = "proxmoxer";
+-    rev = "99fe9814d6212c614a944ce7b3d907e05042c4fa";
++    tag = finalAttrs.version;
+     hash = "sha256-v/QqNCzkcYk2pqr9tTeyvEEeXt4nzqooHAQEIiJitZ4=";
    };
--}
-+})
+ 
