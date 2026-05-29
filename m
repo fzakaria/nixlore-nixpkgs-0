@@ -1,50 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jingles" <45833444+Jingles52@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/21] zed-editor: 0.221.4 -> 0.221.5
-Date: Fri, 29 May 2026 12:55:15 +0000
-Message-ID: <525560.patch.3b2fcb84404f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/21] zed-editor: fix remote binary name
+Date: Fri, 29 May 2026 12:55:16 +0000
+Message-ID: <525560.patch.421f2b6fd680@nixpkgs.nixlore.dev>
 In-Reply-To: <525560@nixpkgs.nixlore.dev>
 References: <525560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525560/commits/3b2fcb84404f68a6a2fa96ed5866ff3ccddf6e30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525560/commits/421f2b6fd68057fd9b3f0ccde395ac92d2f1b457
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f9caedf52c801cee232d372279725b741ce18552)
+(cherry picked from commit 1d647e7aaf541358b2297b1fcac9d9819009d48e)
 ---
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ze/zed-editor/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 47e69f61f647..2ac0e583f325 100644
+index 2ac0e583f325..216feb57ae59 100644
 --- a/pkgs/by-name/ze/zed-editor/package.nix
 +++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -106,7 +106,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "0.221.4";
-+  version = "0.221.5";
+@@ -49,6 +49,7 @@
+ assert withGLES -> stdenv.hostPlatform.isLinux;
  
-   outputs = [
-     "out"
-@@ -119,7 +119,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Uiwfs80eCjbd/rnXkOmv85NY05XeY9Qu0vf8I+cDElo=";
-+    hash = "sha256-1q0nwNsPbckGivm9MAXvGX8/SC0ioQVEB93W7Zpobcs=";
-   };
- 
-   postPatch = ''
-@@ -139,7 +139,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rm -r $out/git/*/candle-book/
-   '';
- 
--  cargoHash = "sha256-kwV6tejCUwkFLdBCClm/AOxTieSUXnE/dP2UERlLv7U=";
-+  cargoHash = "sha256-vmG90W+MNUZ+3IiLltr5ok7h6fP7WfS7gwy3LloIAIw=";
- 
-   nativeBuildInputs = [
-     cmake
+ let
++  channel = "stable";
+   executableName = "zeditor";
+   # Based on vscode.fhs
+   # Zed allows for users to download and use extensions
+@@ -285,7 +286,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     )
+   ''
+   + lib.optionalString buildRemoteServer ''
+-    install -Dm755 $release_target/remote_server $remote_server/bin/zed-remote-server-stable-$version
++    install -Dm755 $release_target/remote_server $remote_server/bin/zed-remote-server-${channel}-$version+${channel}
+   ''
+   + ''
+     runHook postInstall
+@@ -320,7 +321,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     tests = {
+       remoteServerVersion = testers.testVersion {
+         package = finalAttrs.finalPackage.remote_server;
+-        command = "zed-remote-server-stable-${finalAttrs.version} version";
++        command = "zed-remote-server-${channel}-${finalAttrs.version}+${channel} version";
+       };
+     }
+     // lib.optionalAttrs stdenv.hostPlatform.isLinux {
