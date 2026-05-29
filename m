@@ -1,15 +1,15 @@
-From: "alain-san" <alain-san@users.noreply.github.com>
+From: "Superredstone" <Superredstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: immich: plugin wasmPath persists a Nix store path in the DB, breaking immich-core after upgrade
-Date: Fri, 29 May 2026 18:28:20 +0000
-Message-ID: <524881.c4578565026@nixpkgs.nixlore.dev>
-In-Reply-To: <524881@nixpkgs.nixlore.dev>
-References: <524881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotiflac: fix desktop icon
+Date: Fri, 29 May 2026 18:43:40 +0000
+Message-ID: <524976.c4578697616@nixpkgs.nixlore.dev>
+In-Reply-To: <524976@nixpkgs.nixlore.dev>
+References: <524976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524881#issuecomment-4578565026
-X-GitHub-Login: alain-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524976#issuecomment-4578697616
+X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hope some pro will listen :)
+Why did the checks fail? :confused:
