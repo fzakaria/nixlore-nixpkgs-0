@@ -1,52 +1,34 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefoxpwa: fix build failure with wrapper
-Date: Fri, 29 May 2026 21:35:23 +0000
-Message-ID: <525720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefoxpwa: fix build failure with wrapper
+Date: Fri, 29 May 2026 21:35:24 +0000
+Message-ID: <525720.patch.cac08fcd4b5d@nixpkgs.nixlore.dev>
+In-Reply-To: <525720@nixpkgs.nixlore.dev>
+References: <525720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525720/commits/cac08fcd4b5d9cff0497c555612333b93c5a1ac6
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #525683
-
-Commit 1da3ca73732263dc0473f0d64ccdfa810eaa1fac introduced a better way to disable the automatic update checker by writing to `$out/${libDir}/is-packaged-app` this directory isn't present for `firefoxpwa` this PR simply creates this empty directory so the file creating won't fail.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525720
-base-commit: 27c732a56b9410f49b0a43c00612610f0847523b
+ pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
+index 522bbde6d57e..a49f5b73a0da 100644
+--- a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
++++ b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
+@@ -83,6 +83,11 @@ rustPlatform.buildRustPackage rec {
+ 
+     wrapProgram $out/bin/firefoxpwa-connector \
+       --prefix FFPWA_SYSDATA : "$out/share/firefoxpwa"
++
++    # Create empty `lib/firefoxpwa` directory so the Firefox wrapper won't fail
++    # trying to disable the update checks. It will try to write to
++    # `$out/lib/firefoxpwa/is-packaged-app`, which doesn't exist by default.
++    # mkdir $out/lib/firefoxpwa
+   '';
+ 
+   passthru = {
