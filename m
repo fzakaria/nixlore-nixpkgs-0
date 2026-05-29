@@ -1,26 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3: Move hooks defenitions to python-packages.nix
-Date: Fri, 29 May 2026 08:21:49 +0000
-Message-ID: <525245.rc3323082835@nixpkgs.nixlore.dev>
-In-Reply-To: <525245@nixpkgs.nixlore.dev>
-References: <525245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] zenoh packages: 1.4.0 -> 1.9.0
+Date: Fri, 29 May 2026 08:24:22 +0000
+Message-ID: <525450.merged.1780043062@nixpkgs.nixlore.dev>
+In-Reply-To: <525450@nixpkgs.nixlore.dev>
+References: <525450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525245#discussion_r3323082835
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525450
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/wrap-python.nix b/pkgs/development/interpreters/python/wrap-python.nix
-> @@ -11,7 +11,10 @@ makePythonHook {
->    substitutions.sitePackages = python.sitePackages;
->    substitutions.executable = python.interpreter;
->    substitutions.python = python.pythonOnBuildForHost;
-> -  substitutions.pythonHost = python;
-> +  # TODO(@doronbehar) This should have been python.pythonOnHostForHost - the
-> +  # same way it works in ..//lua-5/wrap-lua.nix, but from some reason it
-> +  # doesn't work.
-> +  substitutions.pythonHost = python.pythonOnTargetForTarget;
-
-Is this the cause of the mass rebuilds?
+Merged into master as d1889b0b33862cd066019cf78420cfceefe2bae8.
