@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] filezilla: 3.69.6 -> 3.70.5
-Date: Fri, 29 May 2026 20:45:06 +0000
-Message-ID: <524601.merged.1780087506@nixpkgs.nixlore.dev>
-In-Reply-To: <524601@nixpkgs.nixlore.dev>
-References: <524601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.cable_modem_monitor: 3.14.0-beta.6 -> 3.14.0-beta.10
+Date: Fri, 29 May 2026 20:51:48 +0000
+Message-ID: <524828.r4392788316@nixpkgs.nixlore.dev>
+In-Reply-To: <524828@nixpkgs.nixlore.dev>
+References: <524828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524601
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524828#pullrequestreview-4392788316
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2ce3ff95492b2ed7684883a683b437fe9d4b613.
+Approved.
+
+Reviewed-by: RoGreat <RoGreat@users.noreply.github.com>
