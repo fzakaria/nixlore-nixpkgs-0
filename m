@@ -1,34 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tinygrad: skip failing GPU tests
-Date: Fri, 29 May 2026 22:07:22 +0000
-Message-ID: <525736.patch.6315ac38289e@nixpkgs.nixlore.dev>
-In-Reply-To: <525736@nixpkgs.nixlore.dev>
-References: <525736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] atheme, libbmowgli: fast-forward to unstable commits
+Date: Fri, 29 May 2026 22:07:37 +0000
+Message-ID: <525737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525736/commits/6315ac38289edd841d7330f00b68142c6821beb3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525737
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tinygrad/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Atheme/libmowgli are not doing release any more.
 
-diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
-index 910f54ac14c1..a1a0f06aa2ed 100644
---- a/pkgs/development/python-modules/tinygrad/default.nix
-+++ b/pkgs/development/python-modules/tinygrad/default.nix
-@@ -314,7 +314,11 @@ buildPythonPackage (finalAttrs: {
-         "test_hevc_decode"
- 
-         # AssertionError: Not equal to tolerance
-+        "test_fp8e5m2"
-         "test_svd_general"
-+
-+        # TypeError: unsupported operand type(s) for //: 'method' and 'int'
-+        "TestFP8Linear"
-       ];
- 
-       pytestFlags = (old.pytestFlags or [ ]) ++ [
+Part of #356387
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525737
+base-commit: 49cd214b6729cd93b1f525c0f97e4d887a076ef0
