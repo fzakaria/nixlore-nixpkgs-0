@@ -1,48 +1,51 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiolookin: migrate to pyproject
-Date: Fri, 29 May 2026 21:50:47 +0000
-Message-ID: <525726.patch.ccff74d3dd0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aiolookin: use finalAttrs
+Date: Fri, 29 May 2026 21:50:48 +0000
+Message-ID: <525726.patch.6447d9194ca0@nixpkgs.nixlore.dev>
 In-Reply-To: <525726@nixpkgs.nixlore.dev>
 References: <525726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525726/commits/ccff74d3dd0c278190e0bc7fa764b823dc011e37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525726/commits/6447d9194ca03334ec34c9bc02522f8328946f55
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiolookin/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiolookin/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiolookin/default.nix b/pkgs/development/python-modules/aiolookin/default.nix
-index 8a59fd24fbec..af73080aab20 100644
+index af73080aab20..362c3c016b96 100644
 --- a/pkgs/development/python-modules/aiolookin/default.nix
 +++ b/pkgs/development/python-modules/aiolookin/default.nix
-@@ -7,12 +7,13 @@
-   pytest-aiohttp,
-   pytest-mock,
-   pytestCheckHook,
-+  setuptools,
+@@ -10,7 +10,7 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "aiolookin";
    version = "1.0.0";
--  format = "setuptools";
-+  pyproject = true;
- 
+   pyproject = true;
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "ANMalko";
-@@ -21,7 +22,9 @@ buildPythonPackage rec {
+     repo = "aiolookin";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
      hash = "sha256-G3/lUgV60CMLskUo83TlvLLIfJtu5DEz+94mdVI4OrI=";
    };
  
--  propagatedBuildInputs = [ aiohttp ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ aiohttp ];
- 
-   doCheck = false; # all tests are async and no async plugin is configured
- 
+@@ -40,8 +40,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python client for interacting with LOOKin devices";
+     homepage = "https://github.com/ANMalko/aiolookin";
+-    changelog = "https://github.com/ANMalko/aiolookin/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/ANMalko/aiolookin/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = with lib.licenses; [ mit ];
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
