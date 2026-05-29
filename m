@@ -1,29 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hygg: 0.1.19 -> 0.1.20
-Date: Fri, 29 May 2026 17:23:33 +0000
-Message-ID: <524603.c4577938779@nixpkgs.nixlore.dev>
-In-Reply-To: <524603@nixpkgs.nixlore.dev>
-References: <524603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oci-cli: 3.82.0 -> 3.84.0
+Date: Fri, 29 May 2026 17:24:26 +0000
+Message-ID: <524819.c4577944710@nixpkgs.nixlore.dev>
+In-Reply-To: <524819@nixpkgs.nixlore.dev>
+References: <524819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524603#issuecomment-4577938779
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524819#issuecomment-4577944710
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FKouhai wants to merge this PR.
+## `nixpkgs-review` result for [#524819](https://github.com/NixOS/nixpkgs/pull/524819)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: FKouhai is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: FKouhai is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 524819`
+Commit: [`988d9fa64b3170598d0cb60d0df7cb58cb735d77`](https://github.com/NixOS/nixpkgs/commit/988d9fa64b3170598d0cb60d0df7cb58cb735d77) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/988d9fa64b3170598d0cb60d0df7cb58cb735d77..pull/524819/head))
+Merge: [`b373bd5b7728520e508e9017be4c0f47a6c9106e`](https://github.com/NixOS/nixpkgs/commit/b373bd5b7728520e508e9017be4c0f47a6c9106e)
+
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/26651033771
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oci-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oci-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- oci-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- oci-cli
