@@ -1,59 +1,56 @@
 From: "wxlyyy" <1556588440@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/nvidia: set default for prime.offload.enable properly
-Date: Fri, 29 May 2026 08:10:24 +0000
-Message-ID: <525475.patch.7752628bc46d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/nvidia: remove kernel parameters that are already set by default
+Date: Fri, 29 May 2026 08:10:25 +0000
+Message-ID: <525475.patch.21b3d93562d4@nixpkgs.nixlore.dev>
 In-Reply-To: <525475@nixpkgs.nixlore.dev>
 References: <525475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525475/commits/7752628bc46d8b0d25e2a28bd0a7cb709bfbe91b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525475/commits/21b3d93562d4a0aa9b33c4774bd773547b196936
 X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/video/nvidia.nix | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ nixos/modules/hardware/video/nvidia.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
 diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 6fa802bfa911..0fc17fe761c8 100644
+index 0fc17fe761c8..834fed90c6b2 100644
 --- a/nixos/modules/hardware/video/nvidia.nix
 +++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -208,14 +208,19 @@ in
-         configuring X to allow external NVIDIA GPUs when using Prime [Reverse] sync optimus
-       '';
+@@ -774,20 +774,26 @@ in
+               "L+ /run/nvidia-docker/extras/bin/nvidia-persistenced - - - - ${cfg.package.persistenced}/origBin/nvidia-persistenced";
  
--      prime.offload.enable = lib.mkEnableOption ''
--        render offload support using the NVIDIA proprietary driver via PRIME.
-+      prime.offload.enable =
-+        lib.mkEnableOption ''
-+          render offload support using the NVIDIA proprietary driver via PRIME.
+           hardware.nvidia.moduleParams = lib.mkMerge (
+-            lib.optional (offloadCfg.enable || cfg.modesetting.enable) { nvidia-drm.modeset = 1; }
++            lib.optional (cfg.modesetting.enable && lib.versionOlder cfg.package.version "595") {
++              nvidia-drm.modeset = 1;
++            }
+             ++ lib.optional (
+-              (offloadCfg.enable || cfg.modesetting.enable) && lib.versionAtLeast cfg.package.version "545"
++              cfg.modesetting.enable
++              && lib.versionAtLeast cfg.package.version "545"
++              && lib.versionOlder cfg.package.version "570"
+             ) { nvidia-drm.fbdev = 1; }
+-            ++ lib.optional (cfg.powerManagement.enable && cfg.powerManagement.kernelSuspendNotifier) {
+-              nvidia.NVreg_UseKernelSuspendNotifiers = 1;
+-            }
+-            ++ lib.optional cfg.powerManagement.enable { nvidia.NVreg_PreserveVideoMemoryAllocations = 1; }
++            ++ lib.optional cfg.powerManagement.enable (
++              if cfg.powerManagement.kernelSuspendNotifier then
++                { nvidia.NVreg_UseKernelSuspendNotifiers = 1; }
++              else
++                { nvidia.NVreg_PreserveVideoMemoryAllocations = 1; }
++            )
+             ++ lib.optional (
+               useOpenModules
+               && lib.versionAtLeast cfg.package.version "515.43.04"
+               && lib.versionOlder cfg.package.version "545.23.06"
+             ) { nvidia.NVreg_OpenRmEnableUnsupportedGpus = 1; }
+-            ++ lib.optional cfg.powerManagement.finegrained { nvidia.NVreg_DynamicPowerManagement = "0x02"; }
++            ++ lib.optional cfg.powerManagement.finegrained { nvidia.NVreg_DynamicPowerManagement = 2; }
+           );
  
--        If this is enabled, then the bus IDs of the NVIDIA and Intel/AMD GPUs have to
--        be specified ({option}`hardware.nvidia.prime.nvidiaBusId` and
--        {option}`hardware.nvidia.prime.intelBusId` or
--        {option}`hardware.nvidia.prime.amdgpuBusId`)
--      '';
-+          If this is enabled, then the bus IDs of the NVIDIA and Intel/AMD GPUs have to
-+          be specified ({option}`hardware.nvidia.prime.nvidiaBusId` and
-+          {option}`hardware.nvidia.prime.intelBusId` or
-+          {option}`hardware.nvidia.prime.amdgpuBusId`)
-+        ''
-+        // {
-+          default = reverseSyncCfg.enable;
-+          defaultText = lib.literalExpression "config.hardware.nvidia.prime.reverseSync.enable";
-+        };
- 
-       prime.offload.enableOffloadCmd = lib.mkEnableOption ''
-         adding a `nvidia-offload` convenience script to {option}`environment.systemPackages`
-@@ -596,9 +601,6 @@ in
-           # - Configure the display manager to run specific `xrandr` commands which will
-           #   configure/enable displays connected to the Intel iGPU / AMD APU.
- 
--          # reverse sync implies offloading
--          hardware.nvidia.prime.offload.enable = lib.mkDefault reverseSyncCfg.enable;
--
-           services.xserver.drivers =
-             lib.optional primeEnabled {
-               name = igpuDriver;
+           boot = {
