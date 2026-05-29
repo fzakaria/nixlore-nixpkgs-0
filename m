@@ -1,42 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud32: 32.0.9 -> 32.0.10, nextcloud33: 33.0.3 -> 33.0.4
-Date: Fri, 29 May 2026 03:20:01 +0000
-Message-ID: <525420.c4570160785@nixpkgs.nixlore.dev>
-In-Reply-To: <525420@nixpkgs.nixlore.dev>
-References: <525420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ffmpeg_6: 6.1.4 -> 6.1.5
+Date: Fri, 29 May 2026 03:28:43 +0000
+Message-ID: <525422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525420#issuecomment-4570160785
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525422
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #524591.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 525420 --additional-package nextcloud32.tests --additional-package nextcloud33.tests`
-Commit: `0aabcea9df3345fb2d762adc7528d73b1fcbdc86`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- nextcloud32
-- nextcloud32.tests.basic32
-- nextcloud32.tests.with-declarative-redis-and-secrets32
-- nextcloud32.tests.with-mail32
-- nextcloud32.tests.with-mysql-and-memcached32
-- nextcloud32.tests.with-objectstore32
-- nextcloud32.tests.with-postgresql-and-redis32
-- nextcloud32.tests.without-admin-user32
-- nextcloud33
-- nextcloud33.tests.basic33
-- nextcloud33.tests.with-declarative-redis-and-secrets33
-- nextcloud33.tests.with-mail33
-- nextcloud33.tests.with-mysql-and-memcached33
-- nextcloud33.tests.with-objectstore33
-- nextcloud33.tests.with-postgresql-and-redis33
-- nextcloud33.tests.without-admin-user33
+GitHub: https://github.com/NixOS/nixpkgs/pull/525422
+base-commit: c85dc29a9bcafa665b8ce0654ca019cdb05e63c6
