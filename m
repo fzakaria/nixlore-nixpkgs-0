@@ -1,27 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmify: init at 0.4.20
-Date: Fri, 29 May 2026 14:30:31 +0000
-Message-ID: <525507.rc3324986732@nixpkgs.nixlore.dev>
-In-Reply-To: <525507.rc3323768081@nixpkgs.nixlore.dev>
-References: <525507@nixpkgs.nixlore.dev> <525507.rc3323768081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tgeraser: 1.5.4 -> 1.6.0
+Date: Fri, 29 May 2026 14:31:54 +0000
+Message-ID: <525419.merged.1780065114@nixpkgs.nixlore.dev>
+In-Reply-To: <525419@nixpkgs.nixlore.dev>
+References: <525419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525507#discussion_r3324986732
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525419
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helmify/package.nix b/pkgs/by-name/he/helmify/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Creates Helm chart from Kubernetes yaml";
-> +    homepage = "https://github.com/arttor/helmify";
-> +    changelog = "https://github.com/arttor/helmify/releases/tag/${finalAttrs.src.tag}";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ jlesquembre ];
-> +    mainProgram = "helmify";
-
-Updated to use `lib.platforms.unix`
+Merged into master as 62a6c093f4cae4dd0b2dd17c87e8b7e97642d1e5.
