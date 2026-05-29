@@ -1,17 +1,24 @@
-From: "ARizzo35" <ARizzo35@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] zenoh packages: 1.4.0 -> 1.9.0
-Date: Fri, 29 May 2026 08:39:48 +0000
-Message-ID: <525450.c4572696088@nixpkgs.nixlore.dev>
-In-Reply-To: <525450@nixpkgs.nixlore.dev>
-References: <525450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] putty: 0.83 -> 0.84
+Date: Fri, 29 May 2026 08:41:51 +0000
+Message-ID: <525480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525450#issuecomment-4572696088
-X-GitHub-Login: ARizzo35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525480
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please hold off for now. The test is currently broken and the python module also needs to be updated. 
+Bot-based backport to `release-26.05`, triggered by a label in #524426.
 
-Ok @markuskowa I'll look more tomorrow thanks
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525480
+base-commit: 14b2626ea7802f8de89fe6c3587ad882f545ba0b
