@@ -1,45 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] colmap: cleanup, fix on aarch64-linux and darwin
-Date: Fri, 29 May 2026 08:44:17 +0000
-Message-ID: <524173.c4572729454@nixpkgs.nixlore.dev>
-In-Reply-To: <524173@nixpkgs.nixlore.dev>
-References: <524173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matterjs-server: init at 0.7.1, nixos/matterjs-server: init
+Date: Fri, 29 May 2026 08:53:03 +0000
+Message-ID: <524144.r4388109498@nixpkgs.nixlore.dev>
+In-Reply-To: <524144@nixpkgs.nixlore.dev>
+References: <524144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524173#issuecomment-4572729454
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524144#pullrequestreview-4388109498
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+tested successfully
 
-Command: `nixpkgs-review pr 524173 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `120bc1941f20f0a9023a6a23db93ca8d8816ca63`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- sqlite-vss
-
-  :white_check_mark: 15 packages built:
-
-- colmap (colmapWithCuda)
-- faiss (faissWithCuda)
-- python313Packages.colbert-ai
-- python313Packages.faiss
-- python313Packages.llama-index-vector-stores-faiss
-- python313Packages.pyannote-audio
-- python313Packages.pytorch-metric-learning
-- whisperx (python313Packages.whisperx)
-- python314Packages.colbert-ai
-- python314Packages.faiss
-- python314Packages.pyannote-audio
-- python314Packages.pytorch-metric-learning
-- python314Packages.whisperx
-- turingdb
-- whisper-ctranslate2
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
