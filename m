@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rusty-diceware: 0.5.8 -> 0.5.10
-Date: Fri, 29 May 2026 19:44:33 +0000
-Message-ID: <522029.merged.1780083873@nixpkgs.nixlore.dev>
-In-Reply-To: <522029@nixpkgs.nixlore.dev>
-References: <522029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endcord: init at 1.4.2
+Date: Fri, 29 May 2026 20:01:20 +0000
+Message-ID: <521999.rc3326642105@nixpkgs.nixlore.dev>
+In-Reply-To: <521999.patch.8d89ab2e4df5@nixpkgs.nixlore.dev>
+References: <521999@nixpkgs.nixlore.dev> <521999.patch.8d89ab2e4df5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522029
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521999#discussion_r3326642105
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fb4dcfc6e00139cde4aa3aa9c2e64442dc72b75.
+> diff --git a/pkgs/by-name/en/endcord/package.nix b/pkgs/by-name/en/endcord/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +}:
+> +python313Packages.buildPythonApplication (finalAttrs: {
+> +  pname = "endcord";
+> +  version = "1.4.2";
+> +  src = fetchFromGitHub {
+> +    owner = "sparklost";
+> +    repo = "endcord";
+> +    tag = "${finalAttrs.version}";
+
+```suggestion
+    tag = finalAttrs.version;
+```
