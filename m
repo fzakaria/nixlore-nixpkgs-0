@@ -1,52 +1,38 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "DarkOnion0" <darkonion0@clapot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drawio: update license
-Date: Fri, 29 May 2026 16:52:51 +0000
-Message-ID: <525646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drawio: update license
+Date: Fri, 29 May 2026 16:52:52 +0000
+Message-ID: <525646.patch.2c4a507ec627@nixpkgs.nixlore.dev>
+In-Reply-To: <525646@nixpkgs.nixlore.dev>
+References: <525646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525646/commits/2c4a507ec6279bbcc3b3e09bf7988f7ab795a62e
 X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since [v29.3.5](https://github.com/jgraph/drawio/releases/tag/v29.3.5) drawio is again using an Apache-2.0 license.
-
-Resolves #525002
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/jgraph/drawio/commit/81a267568da862d3c99970758c09a8e768dea973
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525646
-base-commit: 0f69ec1866e79d2ccf7ef18ca2e894f93562051c
+ pkgs/by-name/dr/drawio/package.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/dr/drawio/package.nix b/pkgs/by-name/dr/drawio/package.nix
+index 218d2e4057aa..cb8bd92affac 100644
+--- a/pkgs/by-name/dr/drawio/package.nix
++++ b/pkgs/by-name/dr/drawio/package.nix
+@@ -127,13 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Desktop version of draw.io for creating diagrams";
+     homepage = "https://about.draw.io/";
+-    license = with lib.licenses; [
+-      # The LICENSE file of https://github.com/jgraph/drawio claims Apache License Version 2.0 again since https://github.com/jgraph/drawio/commit/5b2e73471e4fea83d681f0cec5d1aaf7c3884996
+-      asl20
+-      # But the README says:
+-      # The minified code authored by us in this repo is licensed under an Apache v2 license, but the sources to build those files are not in this repo. This is not an open source project.
+-      unfreeRedistributable
+-    ];
++    license = lib.licenses.asl20;
+     changelog = "https://github.com/jgraph/drawio-desktop/releases/tag/v${finalAttrs.version}";
+     maintainers = with lib.maintainers; [ darkonion0 ];
+     platforms = lib.platforms.darwin ++ lib.platforms.linux;
