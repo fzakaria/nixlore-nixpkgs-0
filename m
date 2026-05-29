@@ -1,50 +1,41 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/21] zed-editor: 0.228.0 -> 0.229.0
-Date: Fri, 29 May 2026 12:55:29 +0000
-Message-ID: <525560.patch.1fdb9d7afe95@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/21] zed-editor: build with Rust 1.94
+Date: Fri, 29 May 2026 12:55:30 +0000
+Message-ID: <525560.patch.0ed5630715e6@nixpkgs.nixlore.dev>
 In-Reply-To: <525560@nixpkgs.nixlore.dev>
 References: <525560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525560/commits/1fdb9d7afe958cbe2b6e51ac661ab0eeb6abe44a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525560/commits/0ed5630715e66332c024afa86516799af8444180
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6ea6b5881567ead0d610cdd60014d937220b5bbd)
+Required by recent Zed versions.
+
+Not-cherry-picked-because: master defaults to Rust 1.95
 ---
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ze/zed-editor/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index f9808b782bc4..7b115422f4f3 100644
+index 7b115422f4f3..20a196349fa7 100644
 --- a/pkgs/by-name/ze/zed-editor/package.nix
 +++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -108,7 +108,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "0.228.0";
-+  version = "0.229.0";
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  rustPlatform,
++  rustPackages_1_94,
+   fetchFromGitHub,
+   cmake,
+   copyDesktopItems,
+@@ -50,6 +50,7 @@
+ assert withGLES -> stdenv.hostPlatform.isLinux;
  
-   outputs = [
-     "out"
-@@ -121,7 +121,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oQ3cW4cFBkyrO4elTXB3Etek6ilL0XkB45z/tuPwTJs=";
-+    hash = "sha256-ZO4HzzzTb5rlBbzVCpE14DEzLkE3a7v2IKdyzlCTpaA=";
-   };
- 
-   postPatch = ''
-@@ -147,7 +147,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rm -r $out/git/*/candle-book/
-   '';
- 
--  cargoHash = "sha256-K4lxI11fEuLYBWy6Z+o0MmtJFJYawwS4UUq0Jgue2hE=";
-+  cargoHash = "sha256-Q7sjd5u1jPIK6WogCByaXAVU7D6jcev1oRmfQ7y39i4=";
- 
-   nativeBuildInputs = [
-     cmake
+ let
++  inherit (rustPackages_1_94) rustPlatform;
+   channel = "stable";
+   executableName = "zeditor";
+   # Based on vscode.fhs
