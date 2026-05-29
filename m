@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fido2-hid-bridge: init at 0.1.0-unstable-2026-06-29
-Date: Fri, 29 May 2026 03:33:08 +0000
-Message-ID: <525407.c4570231364@nixpkgs.nixlore.dev>
-In-Reply-To: <525407@nixpkgs.nixlore.dev>
-References: <525407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_google-beta: 7.33.0 -> 7.34.0
+Date: Fri, 29 May 2026 03:38:20 +0000
+Message-ID: <525421.merged.1780025900@nixpkgs.nixlore.dev>
+In-Reply-To: <525421@nixpkgs.nixlore.dev>
+References: <525421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525407#issuecomment-4570231364
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525421
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6975
+Merged into master as eac6ff7ad2695b56dfe00ca1a47bec0ea5d39a7a.
