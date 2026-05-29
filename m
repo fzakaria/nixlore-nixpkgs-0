@@ -1,8 +1,8 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] krunkit: install missing firmware; krunkit: add boot regression test; podman-desktop: add krunkit to closure on darwin
-Date: Fri, 29 May 2026 00:18:05 +0000
-Message-ID: <525378.closed.1780013885@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2026 00:18:13 +0000
+Message-ID: <525378.reopened.1780013893@nixpkgs.nixlore.dev>
 In-Reply-To: <525378@nixpkgs.nixlore.dev>
 References: <525378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
