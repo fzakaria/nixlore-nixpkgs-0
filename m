@@ -1,15 +1,15 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] rabbitmq-server: 4.2.1 -> 4.2.4
-Date: Fri, 29 May 2026 10:50:53 +0000
-Message-ID: <525512.c4574097023@nixpkgs.nixlore.dev>
-In-Reply-To: <525512@nixpkgs.nixlore.dev>
-References: <525512@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.odoc:_3.1.0_=E2=86=92_3.2.1?=
+Date: Fri, 29 May 2026 10:52:53 +0000
+Message-ID: <525120.merged.1780051973@nixpkgs.nixlore.dev>
+In-Reply-To: <525120@nixpkgs.nixlore.dev>
+References: <525120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525512#issuecomment-4574097023
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525120
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 520069120952a5a2e6ffee74f5a083b385a40156.
