@@ -1,19 +1,19 @@
-From: "humemm" <humemm@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: restate: cargoHash produces different hashes on each build
-Date: Fri, 29 May 2026 19:56:38 +0000
-Message-ID: <525097.c4579370675@nixpkgs.nixlore.dev>
-In-Reply-To: <525097@nixpkgs.nixlore.dev>
-References: <525097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiftool: 13.58 -> 13.59
+Date: Fri, 29 May 2026 20:06:26 +0000
+Message-ID: <525534.c4579441468@nixpkgs.nixlore.dev>
+In-Reply-To: <525534@nixpkgs.nixlore.dev>
+References: <525534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525097#issuecomment-4579370675
-X-GitHub-Login: humemm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525534#issuecomment-4579441468
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#524430 only disabled maintenance for the main repo. Submodule clones still spawn background maintenance, which races with `rm -rf .git` and breaks hash determinism.
+> https://exiftool.org/history.html
+> May 27, 2026 - Version 13.59
+> - Security update 
 
-Workaround: `depsExtraArgs = { GIT_CONFIG_COUNT = "1"; GIT_CONFIG_KEY_0 = "maintenance.auto"; GIT_CONFIG_VALUE_0 = "false"; };` — this makes `cargoHash` stable again.
-
-Closing #525262. The real fix belongs in `nix-prefetch-git`.
+Might contain some security fixes?
