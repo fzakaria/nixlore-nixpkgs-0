@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.certbot: 5.4.0 -> 5.6.0
-Date: Fri, 29 May 2026 00:00:43 +0000
-Message-ID: <508197.merged.1780012843@nixpkgs.nixlore.dev>
-In-Reply-To: <508197@nixpkgs.nixlore.dev>
-References: <508197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: add passthru & improve installPhase
+Date: Fri, 29 May 2026 02:27:13 +0000
+Message-ID: <508532.c4569948850@nixpkgs.nixlore.dev>
+In-Reply-To: <508532@nixpkgs.nixlore.dev>
+References: <508532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508197
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508532#issuecomment-4569948850
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5d7b84945897925a58299d3d4393a372458eefda.
+@kaynetik is it on Linux? Could you please report a bug with details you collected so far?
