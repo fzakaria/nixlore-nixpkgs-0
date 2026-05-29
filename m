@@ -1,63 +1,61 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] doc/python: unittestCheckHook: document existing attributes
-Date: Fri, 29 May 2026 05:29:06 +0000
-Message-ID: <525430.patch.63b98f9f406f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] unittestCheckHook: take enabledTests
+Date: Fri, 29 May 2026 05:29:07 +0000
+Message-ID: <525430.patch.8e5df4ca1f43@nixpkgs.nixlore.dev>
 In-Reply-To: <525430@nixpkgs.nixlore.dev>
 References: <525430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430/commits/63b98f9f406f2ac66ee997ec5eaf2b5edeb9ec7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430/commits/8e5df4ca1f43118dd604d8a55a987cc9dfa0720a
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Document
-* dontUseUnittestCheck
-* dontUsePytestDiscover
-* unittestFlags.
+Take the `enabledTests` attribute for `-k` values
 ---
- doc/languages-frameworks/python.section.md | 16 ++++++++++++++++
- doc/release-notes/rl-2611.section.md       |  2 ++
- 2 files changed, 18 insertions(+)
+ doc/languages-frameworks/python.section.md            |  8 ++++++++
+ .../interpreters/python/hooks/unittest-check-hook.sh  | 11 +++++++++++
+ 2 files changed, 19 insertions(+)
 
 diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index eddaa56ccb41..ead226661fc1 100644
+index ead226661fc1..da39ccbc292c 100644
 --- a/doc/languages-frameworks/python.section.md
 +++ b/doc/languages-frameworks/python.section.md
-@@ -1631,6 +1631,22 @@ automatically add `pythonRelaxDepsHook` if either `pythonRelaxDeps` or
- }
- ```
+@@ -1643,6 +1643,14 @@ automatically add `pythonRelaxDepsHook` if either `pythonRelaxDeps` or
  
-+`unittestCheckHook` recognizes the following attributes:
-+
-+`dontUseUnittestCheck` (boolean, default to `false`)
-+
-+: Whether to opt out the default `unittestCheckPhase` execution.
-+
-+`dontUseUnittestDiscover` (boolean, default to `false`)
-+
-+: Whether to opt out the `unittest`'s test file discovery feature, i.e., invoke `python3 -m unittest path1 [path2 ...]` instead of `python3 -m unittest discover`.
-+
-+  Default to `false` as most projects uses `pytest discover`.
-+
-+`unittestFlags` (list, default to `[ ]`)
-+
-+: Additional flags to append to the `python3 -m unittest` command.
-+
- `pytest` supports test cases defined for `unittest`, making it possible to use `pytestCheckHook` instead of `unittestCheckHook` for additional features such as fine-grained test selection, but with the following caveats:
- - There are subtle difference between the behaviour of `pytest` and `unittest`.
-   For example, the default filename pattern for `unittest` is `test*.py`, while `pytest` defaults to `test_*.py` or `*_test.py`.
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index abb4eda40ee2..4f84ab38b9ad 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -387,6 +387,8 @@
+   Default to `false` as most projects uses `pytest discover`.
  
- - `quassel` (and by extension `quasselClient` and `quasselDaemon`) have been updated to the Qt6/KF6 migration branch.
- 
-+- `python3Packages.unittestCheckHook` recognises a new attribute  `dontUseUnittestDiscover` to opt out unittest's test file discovery.
++`enabledTests` (`null` or list of strings, default to `null`)
 +
- - `nextcloud35`: Added for the Nextcloud 35 major release.
++: White-listed patterns (sub-strings or globs) to match the tests.
++  Each specified pattern is passed via the `-k` flag,
++  and will be matched against the fully qualified test method name as imported by the test loader.
++
++  The default value `null` opts out from the white-listing.
++
+ `unittestFlags` (list, default to `[ ]`)
  
-   See https://nextcloud.com/blog/nextcloud-hub26-summer/ for more details on the new major version.
+ : Additional flags to append to the `python3 -m unittest` command.
+diff --git a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
+index 426932ba8b14..61c396ff841f 100644
+--- a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
+@@ -14,6 +14,17 @@ unittestCheckPhase() {
+     flagsArray+=("discover")
+   fi
+ 
++  if [[ -n "${enabledTests[*]-}" ]]; then
++    # Process enabledTests
++    local -a _patterns=()
++    concatTo _patterns enabledTests
++    local _pattern
++    for _pattern in "${_patterns[@]}"; do
++      flagsArray+=(-k"$_pattern")
++    done
++    unset _pattern _patterns
++  fi
++
+   # Compatibility layer to the obsolete unittestFlagsArray
+   eval "flagsArray+=(${unittestFlagsArray[*]-})"
+ 
