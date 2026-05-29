@@ -1,34 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildMozillaMach: establish MOZ_PKG_FORMAT forward compat
-Date: Fri, 29 May 2026 13:59:18 +0000
-Message-ID: <525586.patch.76575a23ce2b@nixpkgs.nixlore.dev>
-In-Reply-To: <525586@nixpkgs.nixlore.dev>
-References: <525586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/stalwart: Allow AF_UNIX address family for journal tracer
+Date: Fri, 29 May 2026 14:01:30 +0000
+Message-ID: <525587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525586/commits/76575a23ce2b4c6759857d4a06bb04b00e9e77a9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525587
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lowercae `tar` will throw a KeyError in future mach versions.
+Without this Stalwart doesn't log anything with `system.stateVersion = "26.05";`. This is broken since https://github.com/NixOS/nixpkgs/pull/489143.
 
-(cherry picked from commit cb9090f062a98ceb6279658ce5c93e1fa7efb7b2)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/build-support/build-mozilla-mach/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index 4b036b558c45..67312aa0e186 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -595,7 +595,7 @@ buildStdenv.mkDerivation {
- 
-   profilingPhase = lib.optionalString pgoSupport ''
-     # Avoid compressing the instrumented build with high levels of compression
--    export MOZ_PKG_FORMAT=tar
-+    export MOZ_PKG_FORMAT=TAR
- 
-     # Package up Firefox for profiling
-     ./mach package
+GitHub: https://github.com/NixOS/nixpkgs/pull/525587
+base-commit: 5eb2c38f9199d3b526d3d9fcb1bf51b4490f8a21
