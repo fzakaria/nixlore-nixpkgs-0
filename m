@@ -1,15 +1,27 @@
-From: "Bad3r" <Bad3r@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.markitdown: update to 0.1.5
-Date: Fri, 29 May 2026 18:55:54 +0000
-Message-ID: <523451.c4578816572@nixpkgs.nixlore.dev>
-In-Reply-To: <523451@nixpkgs.nixlore.dev>
-References: <523451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stellar-core: fix PostgreSQL check on Hydra
+Date: Fri, 29 May 2026 19:03:02 +0000
+Message-ID: <523224.c4578881717@nixpkgs.nixlore.dev>
+In-Reply-To: <523224@nixpkgs.nixlore.dev>
+References: <523224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523451#issuecomment-4578816572
-X-GitHub-Login: Bad3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523224#issuecomment-4578881717
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseeded by #525661
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523224`
+Commit: `8e41f7b8d79df8de66b994014d59930ffdfe1a2a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stellar-core
