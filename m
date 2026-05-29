@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tayga: 0.9.5 -> 0.9.6
-Date: Wed, 20 May 2026 21:44:50 +0000
-Message-ID: <476306.c4502896111@nixpkgs.nixlore.dev>
-In-Reply-To: <476306@nixpkgs.nixlore.dev>
-References: <476306@nixpkgs.nixlore.dev>
+Subject: Re: nixos/mediawiki: users systematically logged out when settings are updated
+Date: Fri, 29 May 2026 20:10:53 +0000
+Message-ID: <476338.closed.1780085453@nixpkgs.nixlore.dev>
+In-Reply-To: <476338@nixpkgs.nixlore.dev>
+References: <476338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476306#issuecomment-4502896111
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476338
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #484615.
+Closed.
