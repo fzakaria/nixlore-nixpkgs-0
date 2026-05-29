@@ -1,17 +1,35 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] haproxy: 3.2.9 -> 3.2.19
-Date: Fri, 29 May 2026 10:36:34 +0000
-Message-ID: <525518.r4388772001@nixpkgs.nixlore.dev>
-In-Reply-To: <525518@nixpkgs.nixlore.dev>
-References: <525518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmify: init at 0.4.20
+Date: Fri, 29 May 2026 10:37:44 +0000
+Message-ID: <525507.rc3323762308@nixpkgs.nixlore.dev>
+In-Reply-To: <525507.patch.46b194ca0e7c@nixpkgs.nixlore.dev>
+References: <525507@nixpkgs.nixlore.dev> <525507.patch.46b194ca0e7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525518#pullrequestreview-4388772001
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525507#discussion_r3323762308
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/he/helmify/package.nix b/pkgs/by-name/he/helmify/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-X main.version=${finalAttrs.version}"
+> +    "-X main.commit=${finalAttrs.src.tag}"
+> +    "-X main.date=19700101"
+> +  ];
+> +
 
-Reviewed-by: vifino <vifino@users.noreply.github.com>
+```suggestion
+
+  doCheck = true;
+
+  nativeCheckInputs = [ versionCheckHook ];
+```
+Checks would be nice.
+
+Just don't forget to add versionCheckHook as an input
