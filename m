@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alire: 2.1.0 -> 2.1.1
-Date: Fri, 29 May 2026 12:21:01 +0000
-Message-ID: <525547.patch.dd51397f22ed@nixpkgs.nixlore.dev>
-In-Reply-To: <525547@nixpkgs.nixlore.dev>
-References: <525547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] incus: 7.0.0 -> 7.1.0
+Date: Fri, 29 May 2026 12:21:05 +0000
+Message-ID: <525548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525547/commits/dd51397f22ed2507559febba695213cd1cdf3e31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525548
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d5255d6a012c271be03d05ad19c1da54a1b31c38)
----
- pkgs/by-name/al/alire/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #525456.
 
-diff --git a/pkgs/by-name/al/alire/package.nix b/pkgs/by-name/al/alire/package.nix
-index eab812c63c9f..19311fab482b 100644
---- a/pkgs/by-name/al/alire/package.nix
-+++ b/pkgs/by-name/al/alire/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "alire";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "alire-project";
-     repo = "alire";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DfzCQu9xOe9JgX6RTrYOGTIS6EcPimLnd5pfXMtfRss=";
-+    hash = "sha256-YOUFTKbqbFfdYNWcGCvtFCDCW2tH8E3YuRQrV522Px4=";
- 
-     fetchSubmodules = true;
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525548
+base-commit: bdb1bd6114299e0e8429847f77188ab6aef039ab
