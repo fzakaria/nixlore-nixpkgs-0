@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] colmap: cleanup, fix on aarch64-linux and darwin
-Date: Fri, 29 May 2026 09:17:54 +0000
-Message-ID: <524173.rc3323368565@nixpkgs.nixlore.dev>
-In-Reply-To: <524173.rc3323327093@nixpkgs.nixlore.dev>
-References: <524173@nixpkgs.nixlore.dev> <524173.rc3323327093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antigravity-hub: init at 2.12.2
+Date: Fri, 29 May 2026 09:27:05 +0000
+Message-ID: <524225.c4573186702@nixpkgs.nixlore.dev>
+In-Reply-To: <524225@nixpkgs.nixlore.dev>
+References: <524225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524173#discussion_r3323368565
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524225#issuecomment-4573186702
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/colmap/package.nix b/pkgs/by-name/co/colmap/package.nix
-> @@ -153,21 +175,43 @@ stdenv'.mkDerivation rec {
-> [...]
-> +        "FindRedundantPoints3D.VaryingCoverageGain"
-> +      ];
-> +    in
-> +    ''
-> +      export GTEST_FILTER='-${lib.concatStringsSep ":" disabledTestPatterns}'
-> +    ''
-> +    + ''
-> +      export HOME=$PWD
+Commits to `maintainer-list.nix` is usually preferred to be separate and titled something like `maintainers: add BohdanTkachenko`
 
-I tried but no. It needs to find files that are in the current directory. Otherwise it tries to remove them.
+Also squash the rest of the commits into just one commit called `antigravity-hub: init at 2.0.6`
