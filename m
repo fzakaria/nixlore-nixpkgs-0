@@ -1,33 +1,30 @@
-From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] playwright-mcp: fix readonly profile destination
-Date: Fri, 29 May 2026 20:18:56 +0000
-Message-ID: <525695.patch.e18cf3abea0e@nixpkgs.nixlore.dev>
-In-Reply-To: <525695@nixpkgs.nixlore.dev>
-References: <525695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tlparse: init at 0.4.8
+Date: Fri, 29 May 2026 20:19:47 +0000
+Message-ID: <525636.rc3326721741@nixpkgs.nixlore.dev>
+In-Reply-To: <525636.patch.2132ac177de5@nixpkgs.nixlore.dev>
+References: <525636@nixpkgs.nixlore.dev> <525636.patch.2132ac177de5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525695/commits/e18cf3abea0e0d1fa05ad451bbbd95f2f3028c7a
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525636#discussion_r3326721741
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenCode:claude-opus-4.6
----
- pkgs/by-name/pl/playwright-mcp/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/tlparse/default.nix b/pkgs/development/python-modules/tlparse/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  versionCheckHook,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "tlparse";
+> +  version = "0.4.8";
+> +  pyproject = true;
+> +
 
-diff --git a/pkgs/by-name/pl/playwright-mcp/package.nix b/pkgs/by-name/pl/playwright-mcp/package.nix
-index 2f045c3588bd..039c4ec0d3b1 100644
---- a/pkgs/by-name/pl/playwright-mcp/package.nix
-+++ b/pkgs/by-name/pl/playwright-mcp/package.nix
-@@ -38,7 +38,8 @@ buildNpmPackage rec {
- 
-     wrapProgram $out/bin/playwright-mcp \
-       --set PLAYWRIGHT_BROWSERS_PATH ${playwright-driver.browsers} \
--      --set-default PLAYWRIGHT_MCP_BROWSER chromium
-+      --set-default PLAYWRIGHT_MCP_BROWSER chromium \
-+      --run 'if [ -z "$PLAYWRIGHT_MCP_USER_DATA_DIR" ]; then export PLAYWRIGHT_MCP_ISOLATED=1; fi'
-   '';
- 
-   dontNpmBuild = true;
+```suggestion
+  __structuredAttrs = true;
+
+```
