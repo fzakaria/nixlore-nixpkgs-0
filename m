@@ -1,46 +1,15 @@
-From: "rharish101" <rharish101@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencloud: collaboration server wopi timeout
-Date: Fri, 29 May 2026 19:34:53 +0000
-Message-ID: <525684.c4579154761@nixpkgs.nixlore.dev>
-In-Reply-To: <525684@nixpkgs.nixlore.dev>
-References: <525684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-bin-unwrapped: 150.0.2-1 -> 151.0.1-2
+Date: Fri, 29 May 2026 19:42:14 +0000
+Message-ID: <525677.merged.1780083734@nixpkgs.nixlore.dev>
+In-Reply-To: <525677@nixpkgs.nixlore.dev>
+References: <525677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525684#issuecomment-4579154761
-X-GitHub-Login: rharish101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525677
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also see this error in the browser console, but I don't know if it's relevant:
-```
-Error parsing Collabora PostMessage SyntaxError: JSON.parse: unexpected character at line 1 column 2 of the JSON data
-    ze https://cloud.rharish.dev/js/web-app-external-DlF0tMos.mjs:1
-    setup https://cloud.rharish.dev/js/web-app-external-DlF0tMos.mjs:1
-    gs https://cloud.rharish.dev/js/chunks/design-system-components-BwTjgxr6.mjs:3
-    ma https://cloud.rharish.dev/js/chunks/design-system-components-BwTjgxr6.mjs:1
-    ha https://cloud.rharish.dev/js/chunks/design-system-components-BwTjgxr6.mjs:1
-    __weh https://cloud.rharish.dev/js/chunks/design-system-components-BwTjgxr6.mjs:3
-    ja https://cloud.rharish.dev/js/chunks/design-system-components-BwTjgxr6.mjs:1
-    Na https://cloud.rharish.dev/js/chunks/design-system-components-BwTjgxr6.mjs:1
-    promise callback*Oa https://cloud.rharish.dev/js/chunks/design-system-components-BwTjgxr6.mjs:1
-    Da https://cloud.rharish.dev/js/chunks/design-system-components-BwTjgxr6.mjs:1
-    scheduler https://cloud.rharish.dev/js/chunks/design-system-components-BwTjgxr6.mjs:3
-    trigger https://cloud.rharish.dev/js/chunks/design-system-components-BwTjgxr6.mjs:1
-    _r https://cloud.rharish.dev/js/chunks/design-system-components-BwTjgxr6.mjs:1
-    notify https://cloud.rharish.dev/js/chunks/design-system-components-BwTjgxr6.mjs:1
-    trigger https://cloud.rharish.dev/js/chunks/design-system-components-BwTjgxr6.mjs:1
-    set value https://cloud.rharish.dev/js/chunks/design-system-components-BwTjgxr6.mjs:1
-    X https://cloud.rharish.dev/js/chunks/src-D0Eb6RrM.mjs:1
-    e https://cloud.rharish.dev/js/chunks/composables-BWRDVzKT.mjs:2
-    Rd https://cloud.rharish.dev/js/chunks/composables-BWRDVzKT.mjs:2
-    kd https://cloud.rharish.dev/js/chunks/composables-BWRDVzKT.mjs:2
-    sf https://cloud.rharish.dev/js/chunks/composables-BWRDVzKT.mjs:2
-    _run https://cloud.rharish.dev/js/chunks/composables-BWRDVzKT.mjs:2
-    of https://cloud.rharish.dev/js/chunks/composables-BWRDVzKT.mjs:2
-    o https://cloud.rharish.dev/js/chunks/composables-BWRDVzKT.mjs:2
-    run https://cloud.rharish.dev/js/chunks/design-system-components-BwTjgxr6.mjs:1
-    perform https://cloud.rharish.dev/js/chunks/composables-BWRDVzKT.mjs:2
-    setup https://cloud.rharish.dev/js/chunks/src-D0Eb6RrM.mjs:1
-web-app-external-DlF0tMos.mjs:1:19577
-```
+Merged into release-25.11 as 23cbcb1ea69f257cb243aaf6242d1f0ae0dbefd9.
