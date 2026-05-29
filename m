@@ -1,37 +1,75 @@
-From: "bokicoder" <1556588440@qq.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixos/nvidia: merge same rules for different classes
+Subject: [PATCH 1/1] salt: 3007.13 -> 3008.0
 Date: Fri, 29 May 2026 08:10:21 +0000
-Message-ID: <525475.patch.740e0a4a68ea@nixpkgs.nixlore.dev>
-In-Reply-To: <525475@nixpkgs.nixlore.dev>
-References: <525475@nixpkgs.nixlore.dev>
+Message-ID: <525476.patch.23e29f2c81ca@nixpkgs.nixlore.dev>
+In-Reply-To: <525476@nixpkgs.nixlore.dev>
+References: <525476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525475/commits/740e0a4a68ea3cf464cbfa80c03e0f7953c19d08
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525476/commits/23e29f2c81ca30d7dfedca789b0fc065126cbda4
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://docs.saltproject.io/en/latest/topics/releases/3008.0.html
 ---
- nixos/modules/hardware/video/nvidia.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/sa/salt/package.nix | 20 +++++++-------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 885cca89c1b1..d1184d1dd14e 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -843,12 +843,10 @@ in
-             ''
-             + ''
-               # Enable runtime PM for NVIDIA VGA/3D controller devices on driver bind
--              ACTION=="bind", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030000", TEST=="power/control", ATTR{power/control}="auto"
--              ACTION=="bind", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", TEST=="power/control", ATTR{power/control}="auto"
-+              ACTION=="bind", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x03[0-9]*", TEST=="power/control", ATTR{power/control}="auto"
+diff --git a/pkgs/by-name/sa/salt/package.nix b/pkgs/by-name/sa/salt/package.nix
+index 7597b5f16ef1..481c2e370eea 100644
+--- a/pkgs/by-name/sa/salt/package.nix
++++ b/pkgs/by-name/sa/salt/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   python3,
+-  fetchpatch,
+   fetchPypi,
+   openssl,
+   # Many Salt modules require various Python modules to be installed,
+@@ -12,36 +11,31 @@
  
-               # Disable runtime PM for NVIDIA VGA/3D controller devices on driver unbind
--              ACTION=="unbind", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030000", TEST=="power/control", ATTR{power/control}="on"
--              ACTION=="unbind", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", TEST=="power/control", ATTR{power/control}="on"
-+              ACTION=="unbind", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x03[0-9]*", TEST=="power/control", ATTR{power/control}="on"
-             ''
-           );
-         })
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "salt";
+-  version = "3007.13";
++  version = "3008.0";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-xmOnOGy9R6/pSm2LCxrx/M3DUFnM7CuTMQ55IHBTRPs=";
++    hash = "sha256-az5PJTHJnD2wZtgds1KDnHdn3oRsk94/+UZRoX054tE=";
+   };
+ 
+   patches = [
+     ./fix-libcrypto-loading.patch
+-    (fetchpatch {
+-      name = "urllib.patch";
+-      url = "https://src.fedoraproject.org/rpms/salt/raw/1c6e7b7a88fb81902f5fcee32e04fa80713b81f8/f/urllib.patch";
+-      hash = "sha256-yldIurafduOAYpf2X0PcTQyyNjz5KKl/N7J2OTEF/c0=";
+-    })
+   ];
+ 
+   postPatch = ''
+     substituteInPlace "salt/utils/rsax931.py" \
+       --subst-var-by "libcrypto" "${lib.getLib openssl}/lib/libcrypto${stdenv.hostPlatform.extensions.sharedLibrary}"
+-    substituteInPlace requirements/base.txt \
+-      --replace contextvars ""
+ 
+     # Don't require optional dependencies on Darwin, let's use
+     # `extraInputs` like on any other platform
+     echo -n > "requirements/darwin.txt"
+ 
+-    # Remove windows-only requirement
+-    substituteInPlace "requirements/zeromq.txt" \
+-      --replace 'pyzmq==25.0.2 ; sys_platform == "win32"' ""
++    # Fix duplicated script in bin and scripts:
++    # FileExistsError: File already exists: /nix/store/...-salt-3008.0/bin/salt
++    # See https://github.com/pypa/installer/pull/170 and https://github.com/saltstack/salt/issues/65083
++    substituteInPlace "tools/pkg/salt_build_backend.py" \
++      --replace-fail 'get_scripts(dist=None):' $'get_scripts(dist=None):\n    return []'
+   '';
+ 
+   propagatedBuildInputs =
