@@ -1,15 +1,17 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: set Electron window class
-Date: Fri, 29 May 2026 00:10:06 +0000
-Message-ID: <523537.closed.1780013406@nixpkgs.nixlore.dev>
-In-Reply-To: <523537@nixpkgs.nixlore.dev>
-References: <523537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.httpx-auth: fix tests with pyjwt 2.11+
+Date: Fri, 29 May 2026 07:06:17 +0000
+Message-ID: <523521.r4387393693@nixpkgs.nixlore.dev>
+In-Reply-To: <523521@nixpkgs.nixlore.dev>
+References: <523521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523537
-X-GitHub-Login: colonelpanic8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523521#pullrequestreview-4387393693
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
