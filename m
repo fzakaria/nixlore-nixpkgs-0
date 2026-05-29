@@ -1,37 +1,35 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn3: 25 -> 27
-Date: Fri, 29 May 2026 22:42:42 +0000
-Message-ID: <503803.c4580405834@nixpkgs.nixlore.dev>
-In-Reply-To: <503803@nixpkgs.nixlore.dev>
-References: <503803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rpy2-rinterface: 3.6.4 -> 3.6.6
+Date: Fri, 29 May 2026 23:52:16 +0000
+Message-ID: <503853.c4580732731@nixpkgs.nixlore.dev>
+In-Reply-To: <503853@nixpkgs.nixlore.dev>
+References: <503853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503803#issuecomment-4580405834
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503853#issuecomment-4580732731
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 503803`
-Commit: [`4c6f13b25944ab8283e046d9f627b6b538b652ee`](https://github.com/NixOS/nixpkgs/commit/4c6f13b25944ab8283e046d9f627b6b538b652ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c6f13b25944ab8283e046d9f627b6b538b652ee..pull/503803/head))
-Merge: [`0fd1e1fd7b3f029f9a8af3242c2acaa5ac17340a`](https://github.com/NixOS/nixpkgs/commit/0fd1e1fd7b3f029f9a8af3242c2acaa5ac17340a)
-
-Logs: https://github.com/azban/nixpkgs-review-gha/actions/runs/26665737120
+Command: `nixpkgs-review pr 503853`
+Commit: `f74bf2ab3c9a4c41b2423a3c1fcc8909fa361df5`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 9 packages built:
 
-- openvpn3
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openvpn3
+- pyspread
+- python313Packages.rpy2
+- python313Packages.rpy2-rinterface
+- python313Packages.rpy2-robjects
+- python314Packages.rpy2
+- python314Packages.rpy2-rinterface
+- python314Packages.rpy2-robjects
+- sage
+- sageWithDoc
