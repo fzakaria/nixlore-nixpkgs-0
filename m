@@ -1,27 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] colmap: cleanup, fix on aarch64-linux and darwin
-Date: Fri, 29 May 2026 09:09:19 +0000
-Message-ID: <524173.rc3323327093@nixpkgs.nixlore.dev>
-In-Reply-To: <524173.patch.bcb2907c6261@nixpkgs.nixlore.dev>
-References: <524173@nixpkgs.nixlore.dev> <524173.patch.bcb2907c6261@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2026 09:10:22 +0000
+Message-ID: <524173.c4572996851@nixpkgs.nixlore.dev>
+In-Reply-To: <524173@nixpkgs.nixlore.dev>
+References: <524173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524173#discussion_r3323327093
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524173#issuecomment-4572996851
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/colmap/package.nix b/pkgs/by-name/co/colmap/package.nix
-> @@ -153,21 +175,43 @@ stdenv'.mkDerivation rec {
-> [...]
-> +        "FindRedundantPoints3D.VaryingCoverageGain"
-> +      ];
-> +    in
-> +    ''
-> +      export GTEST_FILTER='-${lib.concatStringsSep ":" disabledTestPatterns}'
-> +    ''
-> +    + ''
-> +      export HOME=$PWD
+> You mean, removing this one?
 
-Nit: Using `writableTmpDirAsHomeHook` could be an alternative here ?
+No, the one that fixes the poisson recon. We should make it only active on aarch64.
+
+```
+# Set SANITIZE_PR for PoissonRecon to fix data races on aarch64
+    # https://github.com/colmap/colmap/pull/4429
+    (fetchpatch {
+      url = "https://github.com/colmap/colmap/commit/e13294e43baae6cf7f4e3ec05a19060e0b230a72.patch";
+      hash = "sha256-hoIjWdrOlXeT78X+g3YCDWaWnmQMzHVQNkdpx5vXpGk=";
+    })
+```
