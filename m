@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vacuum-tube: 1.7.0 -> 1.7.1
-Date: Fri, 29 May 2026 11:32:58 +0000
-Message-ID: <525533.patch.2c429e37f135@nixpkgs.nixlore.dev>
-In-Reply-To: <525533@nixpkgs.nixlore.dev>
-References: <525533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aionui-web: init at 2.1.5
+Date: Fri, 29 May 2026 11:33:01 +0000
+Message-ID: <525116.c4574429880@nixpkgs.nixlore.dev>
+In-Reply-To: <525116@nixpkgs.nixlore.dev>
+References: <525116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525533/commits/2c429e37f135cda39c5b46af02542127e1d6d483
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525116#issuecomment-4574429880
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vacuum-tube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/va/vacuum-tube/package.nix b/pkgs/by-name/va/vacuum-tube/package.nix
-index 9919dc883dff..c9ade8f615be 100644
---- a/pkgs/by-name/va/vacuum-tube/package.nix
-+++ b/pkgs/by-name/va/vacuum-tube/package.nix
-@@ -10,16 +10,16 @@
- 
- buildNpmPackage rec {
-   pname = "vacuum-tube";
--  version = "1.7.0";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "shy1132";
-     repo = "VacuumTube";
-     tag = "v${version}";
--    hash = "sha256-aYGsTABymPRpKl//4BfoyQPyQnQ9SB+rbkmfJOh9TpQ=";
-+    hash = "sha256-ccxJ2ALWnU9D6OTKbP9IfV0uYGR2DnIEAckoIOWVt6Q=";
-   };
- 
--  npmDepsHash = "sha256-Cor0mlNcLOAceNv18V8stdDrJlUtB43qfblJfFI3kso=";
-+  npmDepsHash = "sha256-V0XlTsFX/TM7KwplYHCEdkj/KJDEUOleeM6KpL2vWHk=";
-   makeCacheWritable = true;
- 
-   env = {
+If you're not very good at nix, then you probably should spend more time learning it before you make yourself a maintainer. Especially if you're using llms to generate the nix code, since this means that you are not capable to properly review the generated code.
