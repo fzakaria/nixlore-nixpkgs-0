@@ -1,30 +1,24 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tlparse: init at 0.4.8
-Date: Fri, 29 May 2026 20:19:47 +0000
-Message-ID: <525636.rc3326721741@nixpkgs.nixlore.dev>
-In-Reply-To: <525636.patch.2132ac177de5@nixpkgs.nixlore.dev>
-References: <525636@nixpkgs.nixlore.dev> <525636.patch.2132ac177de5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] cargo-guppy: 0.17.25 -> 0.17.26
+Date: Fri, 29 May 2026 20:20:23 +0000
+Message-ID: <525696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525636#discussion_r3326721741
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525696
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tlparse/default.nix b/pkgs/development/python-modules/tlparse/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  versionCheckHook,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "tlparse";
-> +  version = "0.4.8";
-> +  pyproject = true;
-> +
+Bot-based backport to `release-26.05`, triggered by a label in #525360.
 
-```suggestion
-  __structuredAttrs = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-```
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525696
+base-commit: 9b82faa938b36a8ad1a0748a7bd5fa94540078b8
