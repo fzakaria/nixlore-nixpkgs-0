@@ -1,48 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMozillaMach: update MOZ_PKG_FORMAT value for forward compat
-Date: Fri, 29 May 2026 13:28:00 +0000
-Message-ID: <525409.c4575698573@nixpkgs.nixlore.dev>
-In-Reply-To: <525409@nixpkgs.nixlore.dev>
-References: <525409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] psysh: 0.12.22 -> 0.12.23
+Date: Fri, 29 May 2026 13:28:22 +0000
+Message-ID: <525149.c4575703867@nixpkgs.nixlore.dev>
+In-Reply-To: <525149@nixpkgs.nixlore.dev>
+References: <525149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525409#issuecomment-4575698573
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525149#issuecomment-4575703867
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@piotrkwiecinski wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: piotrkwiecinski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: piotrkwiecinski is a maintainer of all touched packages on the release-26.05 branch.
 
-Command: `nixpkgs-review pr 525409 --skip-package sitespeed-io`
-Commit: `cb9090f062a98ceb6279658ce5c93e1fa7efb7b2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- adoptopenjdk-icedtea-web
-- eyewitness
-- firefox-beta-unwrapped
-- firefox-beta-unwrapped.debug
-- firefox-beta-unwrapped.symbols
-- firefox-devedition-unwrapped
-- firefox-devedition-unwrapped.debug
-- firefox-devedition-unwrapped.symbols
-- firefox-esr-unwrapped (firefox-esr-140-unwrapped)
-- firefox-esr-unwrapped.debug (firefox-esr-140-unwrapped.debug)
-- firefox-esr-unwrapped.symbols (firefox-esr-140-unwrapped.symbols)
-- firefox-unwrapped
-- firefox-unwrapped.debug
-- firefox-unwrapped.symbols
-- firefoxpwa-unwrapped
-- librewolf-unwrapped
-- librewolf-unwrapped.debug
-- python313Packages.helium
-- python313Packages.helium.dist
-- python314Packages.helium
-- python314Packages.helium.dist
-- zotero
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
