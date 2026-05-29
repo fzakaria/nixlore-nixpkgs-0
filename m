@@ -1,98 +1,83 @@
 From: "shichirouji21" <shichirouji21@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] repoconductor: init at 1.4.0
-Date: Fri, 29 May 2026 13:58:07 +0000
-Message-ID: <525584.patch.070e6ca91e4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] himitsu-bako: init at 1.1.0
+Date: Fri, 29 May 2026 13:58:08 +0000
+Message-ID: <525584.patch.e042b95b1c19@nixpkgs.nixlore.dev>
 In-Reply-To: <525584@nixpkgs.nixlore.dev>
 References: <525584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525584/commits/070e6ca91e4bff2f5cb69160806965ae93556790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525584/commits/e042b95b1c196e4b403e837663b4e839c42dde8f
 X-GitHub-Login: shichirouji21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/repoconductor/package.nix | 73 +++++++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/re/repoconductor/package.nix
+ pkgs/by-name/hi/himitsu-bako/package.nix | 58 ++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/hi/himitsu-bako/package.nix
 
-diff --git a/pkgs/by-name/re/repoconductor/package.nix b/pkgs/by-name/re/repoconductor/package.nix
+diff --git a/pkgs/by-name/hi/himitsu-bako/package.nix b/pkgs/by-name/hi/himitsu-bako/package.nix
 new file mode 100644
-index 000000000000..1d4a43e6aea7
+index 000000000000..b05deeb2efe4
 --- /dev/null
-+++ b/pkgs/by-name/re/repoconductor/package.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/by-name/hi/himitsu-bako/package.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
-+  haskell,
-+  haskellPackages,
++  buildGoModule,
 +  fetchFromGitHub,
-+  installShellFiles,
++  fzf,
++  makeWrapper,
++  stdenv,
++  wl-clipboard,
++  xclip,
++  xsel,
 +}:
 +
-+let
-+  inherit (haskell.lib.compose) justStaticExecutables overrideCabal;
++buildGoModule (finalAttrs: {
++  pname = "himitsu-bako";
++  version = "1.1.0";
 +
-+  raw = haskellPackages.callPackage (
-+    {
-+      mkDerivation,
-+      async,
-+      base,
-+      containers,
-+      directory,
-+      filepath,
-+      mtl,
-+      optparse-applicative,
-+      process,
-+      stm,
-+      text,
-+      unix,
-+    }:
-+    mkDerivation {
-+      pname = "repoconductor";
-+      version = "1.4.0";
-+      src = fetchFromGitHub {
-+        owner = "shichirouji21";
-+        repo = "RepoConductor";
-+        rev = "v1.4.0";
-+        hash = "sha256-kUUxfscSwgd6xFFyWxVSzrkuyzXWIvyon6CRTZHclg8=";
-+      };
-+      isLibrary = false;
-+      isExecutable = true;
-+      executableHaskellDepends = [
-+        async
-+        base
-+        containers
-+        directory
-+        filepath
-+        mtl
-+        optparse-applicative
-+        process
-+        stm
-+        text
-+        unix
-+      ];
-+      license = lib.licenses.bsd2;
-+      maintainers = with lib.maintainers; [ shichirouji21 ];
-+      mainProgram = "repoconductor";
-+      description = "Terminal dashboard for managing multiple git repositories";
-+      homepage = "https://github.com/shichirouji21/RepoConductor";
-+      changelog = "https://github.com/shichirouji21/RepoConductor/blob/v1.4.0/CHANGELOG.md";
-+    }
-+  ) { };
++  src = fetchFromGitHub {
++    owner = "shichirouji21";
++    repo = "himitsu-bako";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-8wQ0n3Xy5nnouDGMUfeM5eCiz+nthKzHvYa/Z+L43Go=";
++  };
 +
-+  withCompletions = overrideCabal (drv: {
-+    buildTools = (drv.buildTools or [ ]) ++ [ installShellFiles ];
-+    postInstall = (drv.postInstall or "") + ''
-+      installShellCompletion --cmd repoconductor \
-+        --bash $src/completions/repoconductor.bash \
-+        --zsh  $src/completions/_repoconductor \
-+        --fish $src/completions/repoconductor.fish
-+    '';
-+  }) raw;
-+in
-+(justStaticExecutables withCompletions).overrideAttrs (_oldAttrs: {
-+  strictDeps = true;
++  vendorHash = "sha256-jwQvAIS8XCWjZtP9pKt1RRSaKBZ9dgDc2SD6q0K+sEs=";
++
 +  __structuredAttrs = true;
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    wrapProgram $out/bin/himitsu-bako \
++      --prefix PATH : ${
++        lib.makeBinPath (
++          [ fzf ]
++          ++ lib.optionals stdenv.hostPlatform.isLinux [
++            wl-clipboard
++            xclip
++            xsel
++          ]
++        )
++      }
++  '';
++
++  meta = {
++    description = "Encrypted clipboard-backed secret storage using age";
++    homepage = "https://github.com/shichirouji21/himitsu-bako";
++    changelog = "https://github.com/shichirouji21/himitsu-bako/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ shichirouji21 ];
++    mainProgram = "himitsu-bako";
++    platforms = lib.platforms.unix;
++  };
 +})
