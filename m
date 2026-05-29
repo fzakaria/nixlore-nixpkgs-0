@@ -1,89 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] atheme: 7.2.12 -> 7.2.12-unstable-2026-05-12
-Date: Fri, 29 May 2026 22:07:39 +0000
-Message-ID: <525737.patch.ecd7613dcdb7@nixpkgs.nixlore.dev>
-In-Reply-To: <525737@nixpkgs.nixlore.dev>
-References: <525737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/displayManager: replace ad-hoc type // { check } overrides
+Date: Fri, 29 May 2026 22:08:51 +0000
+Message-ID: <525738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525737/commits/ecd7613dcdb7ea21174d39f5e52c3d0ec55e8290
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525738
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comes with pcre2 and y2k38 support.
----
- pkgs/by-name/at/atheme/package.nix | 30 ++++++++++++++++++++++--------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+Replace ad-hoc `type // { check }` overrides, which are incompatible with the v2 merge mechanism (see #454964).
 
-diff --git a/pkgs/by-name/at/atheme/package.nix b/pkgs/by-name/at/atheme/package.nix
-index 9008c59ff772..d465ca95425e 100644
---- a/pkgs/by-name/at/atheme/package.nix
-+++ b/pkgs/by-name/at/atheme/package.nix
-@@ -1,26 +1,31 @@
- {
-   lib,
-   stdenv,
--  fetchgit,
-+  fetchFromGitHub,
-   libmowgli,
-   pkg-config,
-   git,
-   gettext,
--  pcre,
-+  pcre2,
-   libidn,
-   libxcrypt,
-   cracklib,
-   openssl,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "atheme";
--  version = "7.2.12";
-+  version = "7.2.12-unstable-2026-05-12";
- 
--  src = fetchgit {
--    url = "https://github.com/atheme/atheme.git";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-KAC1ZPNo4TqfVryKOYYef8cRWRgFmyEdvl1bgvpGNiM=";
-+  src = fetchFromGitHub {
-+    owner = "atheme";
-+    repo = "atheme";
-+    rev = "23071cdf2c7b20210799218b485f97f06311b41f";
-+    hash = "sha256-e7pD4ZXQ3irrpJJSDRuJu2pVMjxVe8AUzzVL5yCb9PA=";
-+    # for modules and pinned libmowgli
-+    fetchSubmodules = true;
-+    # configure checks for git tree
-     leaveDotGit = true;
-   };
- 
-@@ -29,9 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
-     git
-     gettext
-   ];
-+
-   buildInputs = [
-     libmowgli
--    pcre
-+    pcre2
-     libidn
-     libxcrypt
-     cracklib
-@@ -47,6 +53,14 @@ stdenv.mkDerivation (finalAttrs: {
-     "--enable-reproducible-builds"
-   ];
- 
-+  enableParallelBuilding = true;
-+
-+  doCheck = true;
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch" ];
-+  };
-+
-   meta = {
-     description = "Set of services for IRC networks";
-     homepage = "https://atheme.github.io/";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525738
+base-commit: 5ce40dbee2428f2c552abdf0aa7e0d3ce67230fc
