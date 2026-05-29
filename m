@@ -1,28 +1,31 @@
-From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apachetomcatscanner: Remove urllib3 DEFAULT_CIPHERS to support urllib3 2.x & Fix mainProgram executable
-Date: Fri, 22 May 2026 05:29:19 +0000
-Message-ID: <483857.c4515304264@nixpkgs.nixlore.dev>
-In-Reply-To: <483857@nixpkgs.nixlore.dev>
-References: <483857@nixpkgs.nixlore.dev>
+Subject: Re: prometheus-libvirt-exporter: missing meta.mainProgram attribute causes failure to start on NixOS
+Date: Fri, 29 May 2026 21:56:13 +0000
+Message-ID: <483772.c4580189160@nixpkgs.nixlore.dev>
+In-Reply-To: <483772@nixpkgs.nixlore.dev>
+References: <483772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483857#issuecomment-4515304264
-X-GitHub-Login: Mag1cByt3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483772#issuecomment-4580189160
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hello,
+I think this is resolved by https://github.com/NixOS/nixpkgs/commit/a641c717ae4a35500368af8b7f6da7bea0bc4b20 in https://github.com/NixOS/nixpkgs/pull/478425
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+In nixos v25.11 you can use this overlay as a workaround:
 
-Command: `nixpkgs-review pr 483857`
-Commit: `6e9f4a791720316df307ead3c5017dadc460ea14`
+```
+nixpkgs.overlays = [
+  (_final: prev: {
+    prometheus-libvirt-exporter = prev.prometheus-libvirt-exporter.overrideAttrs (old: {
+      meta = old.meta // {
+        mainProgram = "libvirt-exporter";
+      };
+    });
+  })
+];
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- apachetomcatscanner
-- apachetomcatscanner.dist
+```
