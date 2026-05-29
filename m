@@ -1,34 +1,27 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefoxpwa: fix build failure with wrapper
-Date: Fri, 29 May 2026 21:35:24 +0000
-Message-ID: <525720.patch.cac08fcd4b5d@nixpkgs.nixlore.dev>
-In-Reply-To: <525720@nixpkgs.nixlore.dev>
-References: <525720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] spotiflac: fix desktop icon
+Date: Fri, 29 May 2026 21:35:52 +0000
+Message-ID: <525697.c4580055864@nixpkgs.nixlore.dev>
+In-Reply-To: <525697@nixpkgs.nixlore.dev>
+References: <525697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525720/commits/cac08fcd4b5d9cff0497c555612333b93c5a1ac6
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525697#issuecomment-4580055864
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-index 522bbde6d57e..a49f5b73a0da 100644
---- a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-+++ b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-@@ -83,6 +83,11 @@ rustPlatform.buildRustPackage rec {
- 
-     wrapProgram $out/bin/firefoxpwa-connector \
-       --prefix FFPWA_SYSDATA : "$out/share/firefoxpwa"
-+
-+    # Create empty `lib/firefoxpwa` directory so the Firefox wrapper won't fail
-+    # trying to disable the update checks. It will try to write to
-+    # `$out/lib/firefoxpwa/is-packaged-app`, which doesn't exist by default.
-+    # mkdir $out/lib/firefoxpwa
-   '';
- 
-   passthru = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525697`
+Commit: `489041ceea08b2bf2981fccd641597a7c7302c68`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spotiflac
