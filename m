@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux: use correct strip program when stripping vmlinux
-Date: Fri, 29 May 2026 16:29:42 +0000
-Message-ID: <525642.closed.1780072182@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2026 16:29:44 +0000
+Message-ID: <525642.reopened.1780072184@nixpkgs.nixlore.dev>
 In-Reply-To: <525642@nixpkgs.nixlore.dev>
 References: <525642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
