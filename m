@@ -1,15 +1,24 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.5.12 -> 2026.5.15
-Date: Fri, 29 May 2026 06:15:33 +0000
-Message-ID: <525248.c4571393374@nixpkgs.nixlore.dev>
-In-Reply-To: <525248@nixpkgs.nixlore.dev>
-References: <525248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] wivrn: wrap dashboard with adb for wired functions
+Date: Fri, 29 May 2026 06:16:19 +0000
+Message-ID: <525438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525248#issuecomment-4571393374
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525438
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.11`, triggered by a label in #509067.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525438
+base-commit: 5fc22307fffac3c08250083d43377e1e9f27d470
