@@ -1,60 +1,52 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "EdgarPost" <EdgarPost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus: 7.0.0 -> 7.1.0
-Date: Fri, 29 May 2026 08:01:19 +0000
-Message-ID: <525456.c4572344218@nixpkgs.nixlore.dev>
-In-Reply-To: <525456@nixpkgs.nixlore.dev>
-References: <525456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] roon-bridge: 1.8-1125 -> 2.60.1501
+Date: Fri, 29 May 2026 08:01:46 +0000
+Message-ID: <525472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525456#issuecomment-4572344218
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525472
+X-GitHub-Login: EdgarPost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+roon-bridge: 1.8-1125 -> 2.60.1501, add update script
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Addresses the concerns raised in #521024, which proposes dropping this package
+because the `updates/stable` download URL stopped working and the package was
+unmaintained. This PR instead:
 
-Command: `nixpkgs-review pr 525456 --additional-package nixosTests.incus`
-Commit: `dd25e365776f018fe0bcda8fadd14bf862a0e10d`
+- Migrates the download URL from the defunct `updates/stable` path to
+  `updates/production` (consistent with roon-server)
+- Adopts the same version format as roon-server (e.g. `2.60.1501`)
+- Adds an `update.py` script for future updates, fetching hashes for both
+  `x86_64-linux` and `aarch64-linux` from the Roon Labs update API and patching
+  `package.nix` directly
+- Adds me (@EdgarPost) as maintainer
+
+Changelog: https://community.roonlabs.com/c/roon/software-release-notes/18
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 tests built:
-
-- nixosTests.incus.all
-- nixosTests.incus.channel
-- nixosTests.incus.container
-- nixosTests.incus.lvm
-- nixosTests.incus.openvswitch
-- nixosTests.incus.ui
-- nixosTests.incus.virtual-machine
-- nixosTests.incus.zfs
-
-  :white_check_mark: 3 packages built:
-
-- incus
-- incus.agent_loader
-- incus.doc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 tests built:
-
-- nixosTests.incus.all
-- nixosTests.incus.channel
-- nixosTests.incus.container
-- nixosTests.incus.lvm
-- nixosTests.incus.openvswitch
-- nixosTests.incus.ui
-- nixosTests.incus.virtual-machine
-- nixosTests.incus.zfs
-
-  :white_check_mark: 3 packages built:
-
-- incus
-- incus.agent_loader
-- incus.doc
+GitHub: https://github.com/NixOS/nixpkgs/pull/525472
+base-commit: 24c75e99f2a1196dac0902151fee42cabe9a930d
