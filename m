@@ -1,19 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.types.nullOr: implement v2 check & merge
-Date: Fri, 29 May 2026 15:54:57 +0000
-Message-ID: <525519.c4577212104@nixpkgs.nixlore.dev>
-In-Reply-To: <525519@nixpkgs.nixlore.dev>
-References: <525519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.dramatiq-abort: fix tests with dramatiq 2.0
+Date: Fri, 29 May 2026 15:59:01 +0000
+Message-ID: <525454.c4577252092@nixpkgs.nixlore.dev>
+In-Reply-To: <525454@nixpkgs.nixlore.dev>
+References: <525454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525519#issuecomment-4577212104
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525454#issuecomment-4577252092
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the partition way might be slower, judging by the stats diff - let me take a look at a speedup.
+@tebriel wants to merge this PR.
 
-[Interesting](https://github.com/NixOS/nixpkgs/actions/runs/26632178768?pr=525519#summary-78484027316). I don't see why a `partition` would be any different to a `filter`? The same predicate is evaluated against every definition 🤔 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-(I was actually assuming that `nulls.wrong == []` would be faster than the original `length nulls == length defs`, as we don't need to count lengths)
+:x: Pull Request could not be merged (#305350)
