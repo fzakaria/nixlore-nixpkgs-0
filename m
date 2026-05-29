@@ -1,16 +1,14 @@
-From: "GirardR1006" <GirardR1006@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] ocamlPackages.odep: add (0.2.2)
+Subject: [PATCH 0/1] brave: 1.90.124 -> 1.90.128
 Date: Fri, 29 May 2026 15:40:17 +0000
-Message-ID: <525624@nixpkgs.nixlore.dev>
+Message-ID: <525625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525624
-X-GitHub-Login: GirardR1006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525625
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Add odep, a dependency graphs generator for OCaml modules, libraries and packages .
 
 ## Things done
 
@@ -23,14 +21,14 @@ Add odep, a dependency graphs generator for OCaml modules, libraries and package
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -46,5 +44,5 @@ Add odep, a dependency graphs generator for OCaml modules, libraries and package
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525624
-base-commit: ccb290815e1ac8a11990ae28b19aeda83b6d1506
+GitHub: https://github.com/NixOS/nixpkgs/pull/525625
+base-commit: d544d3b80abcdac33716c85d9df4408db33cef99
