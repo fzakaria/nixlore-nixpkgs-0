@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] buildMozillaMach: update MOZ_PKG_FORMAT value for forward compat
-Date: Fri, 29 May 2026 13:59:17 +0000
-Message-ID: <525586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildMozillaMach: establish MOZ_PKG_FORMAT forward compat
+Date: Fri, 29 May 2026 13:59:18 +0000
+Message-ID: <525586.patch.76575a23ce2b@nixpkgs.nixlore.dev>
+In-Reply-To: <525586@nixpkgs.nixlore.dev>
+References: <525586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525586/commits/76575a23ce2b4c6759857d4a06bb04b00e9e77a9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525409.
+Lowercae `tar` will throw a KeyError in future mach versions.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cb9090f062a98ceb6279658ce5c93e1fa7efb7b2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525586
-base-commit: 0dd3d966237a5dbb5b5b0826d181d20517d4a0c7
+ pkgs/build-support/build-mozilla-mach/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+index 4b036b558c45..67312aa0e186 100644
+--- a/pkgs/build-support/build-mozilla-mach/default.nix
++++ b/pkgs/build-support/build-mozilla-mach/default.nix
+@@ -595,7 +595,7 @@ buildStdenv.mkDerivation {
+ 
+   profilingPhase = lib.optionalString pgoSupport ''
+     # Avoid compressing the instrumented build with high levels of compression
+-    export MOZ_PKG_FORMAT=tar
++    export MOZ_PKG_FORMAT=TAR
+ 
+     # Package up Firefox for profiling
+     ./mach package
