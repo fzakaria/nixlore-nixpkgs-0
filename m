@@ -1,93 +1,52 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchPnpmDeps: pnpm 11 build spams logs on darwin and gets SIGKILL on GHA runners
-Date: Fri, 29 May 2026 15:45:02 +0000
-Message-ID: <525627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dev86: 1.0.1-unstable-2025-02-12 -> 1.0.1-unstable-2026-05-15
+Date: Fri, 29 May 2026 15:46:40 +0000
+Message-ID: <525628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525627
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525628
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Git log: https://codeberg.org/jbruchon/dev86/commits/branch/master
 
-- Unstable (26.11)
+The patch originally introduced in https://github.com/NixOS/nixpkgs/commit/036187d0a49977c6fb6177b9af579980a994a675 for C23 compatibility as well as several other fixes from the Debian package have been merged, so we update to grab those fixes.
 
-### Describe the bug
+## Things done
 
-When building a pnpm 11 package's `pnpmDeps` attribute, the log is spammed with:
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-```console
-qui-web-pnpm-deps> (node:7511) Warning: File descriptor 46 opened in unmanaged mode twice
-qui-web-pnpm-deps> (node:7511) Warning: File descriptor 46 closed but not opened in unmanaged mode
-qui-web-pnpm-deps> (node:7511) Warning: File descriptor 46 opened in unmanaged mode twice
-qui-web-pnpm-deps> (node:7511) Warning: File descriptor 46 closed but not opened in unmanaged mode
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-When building multiple pnpm 11 packages on an aarch64-darwin GHA runner, after the same log messages the build will fail with:
-```console
-2026-05-29T09:59:09.4366700Z qui-web-pnpm-deps> /nix/store/0y3vzjqz42dmyasywgr6ipcfb0nwdzvy-stdenv-darwin/setup: line 1831:  7511 Killed: 9                  pnpm install --force --ignore-scripts --registry="$NIX_NPM_REGISTRY" --frozen-lockfile
-```
-
-
-
-### Steps to reproduce
-
-This should give you the problematic logs on an aarch64-darwin machine:
-```sh
-nix build github:NixOS/nixpkgs/64c08a7ca051951c8eae34e3e3cb1e202fe36786#autobrr.passthru.autobrr-web.pnpmDeps --rebuild
-```
-
-Reviewing pnpm 11 PRs with `nixpkgs-review-gha` will emit the aforementioned logs and likely fail, previous instances:
-- https://github.com/NixOS/nixpkgs/pull/524812#issuecomment-4573597486
-- https://github.com/NixOS/nixpkgs/pull/522703#issuecomment-4518210847
-
-### Expected behaviour
-
-No log spam, no SIGKILL
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-Partial logs shown above.
-Full logs for a failed GHA runner build: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/26630712578/job/78478560785
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-N/A
-
-### Notify maintainers
-
-@Scrumplex @gepbird 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/525627
+GitHub: https://github.com/NixOS/nixpkgs/pull/525628
+base-commit: d544d3b80abcdac33716c85d9df4408db33cef99
