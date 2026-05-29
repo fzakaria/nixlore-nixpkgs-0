@@ -1,27 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.types.nullOr: implement v2 check & merge
-Date: Fri, 29 May 2026 13:29:43 +0000
-Message-ID: <525519.rc3324632427@nixpkgs.nixlore.dev>
-In-Reply-To: <525519.rc3323947176@nixpkgs.nixlore.dev>
-References: <525519@nixpkgs.nixlore.dev> <525519.rc3323947176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] psysh: 0.12.22 -> 0.12.23
+Date: Fri, 29 May 2026 13:33:21 +0000
+Message-ID: <525149.merged.1780061601@nixpkgs.nixlore.dev>
+In-Reply-To: <525149@nixpkgs.nixlore.dev>
+References: <525149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525519#discussion_r3324632427
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525149
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -1261,18 +1262,52 @@ rec {
-> [...]
-> +          else
-> +            {
-> +              headError =
-> +                if nulls.wrong == [ ] then
-> +                  null
-> +                else
-> +                  {
-> +                    message = "The option `${showOption loc}` is defined both null and not null, in ${showFiles (getFiles defs)}.";
-
-Like this looks more correct. Concat would be like showing two errors at the same time, which is a new concept.
+Merged into release-26.05 as 0ad1c043464b45a1ed6a6002865cb268e8cb1927.
