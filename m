@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stirling-pdf: Proprietary features and login seem to be enabled
-Date: Fri, 29 May 2026 22:06:44 +0000
-Message-ID: <515792.c4580240647@nixpkgs.nixlore.dev>
-In-Reply-To: <515792@nixpkgs.nixlore.dev>
-References: <515792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fulcrum: 1.12.0.1 -> 2.1.0
+Date: Fri, 29 May 2026 23:27:08 +0000
+Message-ID: <516032.merged.1780097228@nixpkgs.nixlore.dev>
+In-Reply-To: <516032@nixpkgs.nixlore.dev>
+References: <516032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515792#issuecomment-4580240647
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516032
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/NixOS/nixpkgs/pull/525735
+Merged into master as 27ac479f103acfd70925b4a1e5fb1ea61887a66a.
