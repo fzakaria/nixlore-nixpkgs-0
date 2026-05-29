@@ -1,15 +1,28 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] *mt32emu*: Add passthru.updateScript
-Date: Thu, 28 May 2026 23:55:12 +0000
-Message-ID: <521302.merged.1780012512@nixpkgs.nixlore.dev>
-In-Reply-To: <521302@nixpkgs.nixlore.dev>
-References: <521302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-displays: 0.4.1 -> 0.4.3
+Date: Fri, 29 May 2026 00:12:00 +0000
+Message-ID: <521410.c4569338754@nixpkgs.nixlore.dev>
+In-Reply-To: <521410@nixpkgs.nixlore.dev>
+References: <521410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521302
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521410#issuecomment-4569338754
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f392034018bc7b3ebec41b3dcc97ffc3fdfd701.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521410`
+Commit: `c3ecc9e9250f26f21b1e42ab38efd72c166feb9e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nwg-displays
+- nwg-displays.dist
