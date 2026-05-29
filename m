@@ -1,33 +1,17 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpm_11: 11.4.0 -> 11.5.1
-Date: Fri, 29 May 2026 22:33:50 +0000
-Message-ID: <525754.patch.4d8d33c68859@nixpkgs.nixlore.dev>
-In-Reply-To: <525754@nixpkgs.nixlore.dev>
-References: <525754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: enable strictDeps
+Date: Fri, 29 May 2026 22:33:54 +0000
+Message-ID: <525750.r4393234533@nixpkgs.nixlore.dev>
+In-Reply-To: <525750@nixpkgs.nixlore.dev>
+References: <525750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525754/commits/4d8d33c688594be9e42ce571b533cffc621aa2d0
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525750#pullrequestreview-4393234533
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pnpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index fa7c4bd0e3a3..2de2451a1244 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -26,8 +26,8 @@ let
-       hash = "sha256-jnDdxmSbGLw9iVzzqQjAKR6kw4A5rYcixH4Bja8enPw=";
-     };
-     "11" = {
--      version = "11.4.0";
--      hash = "sha256-50EGpaDrJWn0WDUEQg6tX8HCY+QXoyFsqxy+DM3LTq4=";
-+      version = "11.5.1";
-+      hash = "sha256-3npcG+2DAYBRg6h5l/4XIM1crvtXvoOFNaS/xKFZaVk=";
-     };
-   };
- 
+The PR's base branch is set to `master`, but this PR causes 2766 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
