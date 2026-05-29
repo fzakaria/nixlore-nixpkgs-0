@@ -1,15 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl{,Minimal}: patch shebang of wcurl script with host runtimeShell
-Date: Fri, 29 May 2026 11:36:51 +0000
-Message-ID: <493004.reopened.1780054611@nixpkgs.nixlore.dev>
-In-Reply-To: <493004@nixpkgs.nixlore.dev>
-References: <493004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kraft-invoicing: init at 2.0.0
+Date: Fri, 29 May 2026 20:07:14 +0000
+Message-ID: <492567.c4579449697@nixpkgs.nixlore.dev>
+In-Reply-To: <492567@nixpkgs.nixlore.dev>
+References: <492567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493004
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492567#issuecomment-4579449697
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 492567`
+Commit: [`bbbb426292db5fc35ec80d49406130c01bc27269`](https://github.com/NixOS/nixpkgs/commit/bbbb426292db5fc35ec80d49406130c01bc27269) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bbbb426292db5fc35ec80d49406130c01bc27269..pull/492567/head))
+Merge: [`e3216f61f4643b9e34c39973714054b9e19ece1c`](https://github.com/NixOS/nixpkgs/commit/e3216f61f4643b9e34c39973714054b9e19ece1c)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/26659239628
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kraft-invoicing
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kraft-invoicing
