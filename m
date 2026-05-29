@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] beamPackages.ex_doc: 0.40.1 -> 0.40.3
-Date: Fri, 29 May 2026 21:32:15 +0000
-Message-ID: <525717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beamPackages.ex_doc: 0.40.1 -> 0.40.3
+Date: Fri, 29 May 2026 21:32:16 +0000
+Message-ID: <525717.patch.f4f0ce85113b@nixpkgs.nixlore.dev>
+In-Reply-To: <525717@nixpkgs.nixlore.dev>
+References: <525717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525717/commits/f4f0ce85113b7d95558694b1bacf093ed631b2d2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525594.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f1f14a5dc19490a3bc0ad7789b10402063344b06)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525717
-base-commit: 257de32294e74ce9f3693e34a360401ccaa11011
+ pkgs/development/beam-modules/ex_doc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/beam-modules/ex_doc/default.nix b/pkgs/development/beam-modules/ex_doc/default.nix
+index b7dd0afd2da1..8dc542f203dd 100644
+--- a/pkgs/development/beam-modules/ex_doc/default.nix
++++ b/pkgs/development/beam-modules/ex_doc/default.nix
+@@ -14,12 +14,12 @@
+ 
+ let
+   pname = "ex_doc";
+-  version = "0.40.1";
++  version = "0.40.3";
+   src = fetchFromGitHub {
+     owner = "elixir-lang";
+     repo = "${pname}";
+     rev = "v${version}";
+-    hash = "sha256-ZhsN2XI5WVy04ilNR/7NJo+C7F10lijsP+n3BGBNEkQ=";
++    hash = "sha256-xGZCBnjYr+0x6JNcf0XZVdaKaUB8V72GuZI3lEunzic=";
+   };
+ in
+ mixRelease {
+@@ -37,7 +37,7 @@ mixRelease {
+   mixFodDeps = fetchMixDeps {
+     pname = "mix-deps-${pname}";
+     inherit src version elixir;
+-    hash = "sha256-pMIm0lVMqkuiprp0XeVB+x4VTh+hQR3t8dk5OBmnIqA=";
++    hash = "sha256-FSLAQhFk7NCUXRMfNr6E9XvndrviapjcKZDisHbB87Y=";
+   };
+ 
+   passthru = {
