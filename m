@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woodpecker-{agent,cli,server}: 3.14.1 -> 3.15.0
-Date: Fri, 29 May 2026 16:53:54 +0000
-Message-ID: <525634.merged.1780073634@nixpkgs.nixlore.dev>
-In-Reply-To: <525634@nixpkgs.nixlore.dev>
-References: <525634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: never treat warnings as fatal
+Date: Fri, 29 May 2026 16:55:04 +0000
+Message-ID: <525603.c4577719342@nixpkgs.nixlore.dev>
+In-Reply-To: <525603@nixpkgs.nixlore.dev>
+References: <525603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525634
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525603#issuecomment-4577719342
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb5f6e9595d9cb35c5695a42764485d17ad96290.
+Also ran into this when building firefox on staging. With this patch onnxruntime builds on x86_64-linux for me.
