@@ -1,29 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] poco: 1.15.2 -> 1.15.3
-Date: Fri, 29 May 2026 23:02:45 +0000
-Message-ID: <525709.c4580524692@nixpkgs.nixlore.dev>
-In-Reply-To: <525709@nixpkgs.nixlore.dev>
-References: <525709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/displayManager: replace ad-hoc type // { check } overrides
+Date: Fri, 29 May 2026 23:04:13 +0000
+Message-ID: <525738.rc3327323507@nixpkgs.nixlore.dev>
+In-Reply-To: <525738.rc3327167693@nixpkgs.nixlore.dev>
+References: <525738@nixpkgs.nixlore.dev> <525738.rc3327167693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525709#issuecomment-4580524692
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525738#discussion_r3327323507
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera wants to merge this PR.
+> diff --git a/nixos/modules/services/display-managers/default.nix b/nixos/modules/services/display-managers/default.nix
+> @@ -101,16 +101,7 @@ in
+>        };
+>  
+>        defaultSession = lib.mkOption {
+> -        type = lib.types.nullOr lib.types.str // {
+> -          description = "session name";
+> -          check =
+> -            d:
+> -            lib.assertMsg (d != null -> (lib.types.str.check d && lib.elem d cfg.sessionData.sessionNames)) ''
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+I agree this makes more sense as an assertion than a type check. The fact that `.check` throws (instead of returning `false`) was a bit of a hint in that direction too.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+The only thing worth checking is that (now the assertion is lazier) does it still trip in time to prevent unhandled errors? E.g. if `cfg.defaultSession` is invalid, could it error on attempts to read a missing attr or something, long before we check the `config.assertions` option?
+
+If so, `lib.mkAssert` could be a potential workaround. If not, what you have already is ideal.
