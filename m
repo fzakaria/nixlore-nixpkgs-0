@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: 151.0.1 -> 151.0.2
-Date: Fri, 29 May 2026 21:57:19 +0000
-Message-ID: <525732.patch.5c10ee7158e9@nixpkgs.nixlore.dev>
-In-Reply-To: <525732@nixpkgs.nixlore.dev>
-References: <525732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] threema-desktop: 1.2.49 -> 1.2.50
+Date: Fri, 29 May 2026 21:57:21 +0000
+Message-ID: <525568.merged.1780091841@nixpkgs.nixlore.dev>
+In-Reply-To: <525568@nixpkgs.nixlore.dev>
+References: <525568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525732/commits/5c10ee7158e92f67de2d892a495318504b82a31b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525568
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ce872a603b0a841f465974325046d213a64a3967)
----
- pkgs/by-name/li/librewolf-unwrapped/src.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.json b/pkgs/by-name/li/librewolf-unwrapped/src.json
-index afde3b780190..95aac1a7ef29 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/src.json
-+++ b/pkgs/by-name/li/librewolf-unwrapped/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "151.0.1-2",
-+  "packageVersion": "151.0.2-1",
-   "source": {
--    "rev": "151.0.1-2",
--    "hash": "sha256-6C048VV6NECGTcdGla4qIa88z677ZTjORf5FM0a4xMM="
-+    "rev": "151.0.2-1",
-+    "hash": "sha256-Iq6Jf8Cw2AgkI5zehV5TJQBFHCGANtj4e13cy+ANoTo="
-   },
-   "firefox": {
--    "version": "151.0.1",
--    "hash": "sha512-hJKhu5VrODcxU5OL0YsOGOOkrQ0qvCAXtF4CvCdoyPRo1cBjKaMkhaA6Z7ucIhAuar/x5zCAx3dkc11DDcdydw=="
-+    "version": "151.0.2",
-+    "hash": "sha512-hzCJU+01SieZqaRb5AAzv5/42A+iIPA0qs+9bnVHFpAdQWTDf6VgMsZZslkRZgPguitWbB82UaucwINdUCzXOQ=="
-   }
- }
+Merged into release-26.05 as 47f525d427a3a41db55e4fc2729287cc52d7dd97.
