@@ -1,15 +1,19 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] distribution: 3.1.0 -> 3.1.1
-Date: Fri, 29 May 2026 10:34:20 +0000
-Message-ID: <525517.merged.1780050860@nixpkgs.nixlore.dev>
-In-Reply-To: <525517@nixpkgs.nixlore.dev>
-References: <525517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] rabbitmq-server: 4.2.1 -> 4.2.4
+Date: Fri, 29 May 2026 10:36:31 +0000
+Message-ID: <525512.c4573965726@nixpkgs.nixlore.dev>
+In-Reply-To: <525512@nixpkgs.nixlore.dev>
+References: <525512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525517
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525512#issuecomment-4573965726
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 14c5d82a6656365a7eeb9347d1825afe52f85ee7.
+The backport bot can only handle 1 PR at the time.
+
+To backport multiple at once you need to do it manually. I will handle it for this one :) 
+
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests
