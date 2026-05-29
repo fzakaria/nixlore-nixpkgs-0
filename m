@@ -1,33 +1,26 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.43.0 -> 0.44.1
-Date: Fri, 29 May 2026 08:20:15 +0000
-Message-ID: <525473.c4572519690@nixpkgs.nixlore.dev>
-In-Reply-To: <525473@nixpkgs.nixlore.dev>
-References: <525473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3: Move hooks defenitions to python-packages.nix
+Date: Fri, 29 May 2026 08:21:49 +0000
+Message-ID: <525245.rc3323082835@nixpkgs.nixlore.dev>
+In-Reply-To: <525245@nixpkgs.nixlore.dev>
+References: <525245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525473#issuecomment-4572519690
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525245#discussion_r3323082835
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Google's antygravity generated the following diff in my case, you may find it useful (vscode plugin builds fine with it on my side)
-```
-@@ -54,9 +54,14 @@ buildNpmPackage (finalAttrs: {
-     # Remove node-pty dependency from packages/core/package.json
-     ${jq}/bin/jq 'del(.optionalDependencies."node-pty")' packages/core/package.json > packages/core/package.json.tmp && mv packages/core/package.json.tmp packages/core/package.json
- 
--    # Fix ripgrep path for SearchText; ensureRgPath() on its own may return the path to a dynamically-linked ripgrep binary without required libraries
-+    # Trust the Nix store path by adding it to standard system prefixes
-+    substituteInPlace packages/core/src/utils/paths.ts \
-+      --replace-fail "'/sbin'," "'/sbin', '/nix/store',"
-+
-+    # Fix ripgrep path for SearchText
-     substituteInPlace packages/core/src/tools/ripGrep.ts \
--      --replace-fail "await ensureRgPath();" "'${lib.getExe ripgrep}';"
-+      --replace-fail 'export async function resolveRipgrepPath(): Promise<string | null> {' \
-+        'export async function resolveRipgrepPath(): Promise<string | null> { if (true as boolean) return "${lib.getExe ripgrep}";'
-```
-Also run `nix fmt pkgs/by-name/ge/gemini-cli/package.nix` to make CI happy.
-And last checkbox in the PR message is now necessary AFAIK (about automation/AI policy).
+> diff --git a/pkgs/development/interpreters/python/wrap-python.nix b/pkgs/development/interpreters/python/wrap-python.nix
+> @@ -11,7 +11,10 @@ makePythonHook {
+>    substitutions.sitePackages = python.sitePackages;
+>    substitutions.executable = python.interpreter;
+>    substitutions.python = python.pythonOnBuildForHost;
+> -  substitutions.pythonHost = python;
+> +  # TODO(@doronbehar) This should have been python.pythonOnHostForHost - the
+> +  # same way it works in ..//lua-5/wrap-lua.nix, but from some reason it
+> +  # doesn't work.
+> +  substitutions.pythonHost = python.pythonOnTargetForTarget;
+
+Is this the cause of the mass rebuilds?
