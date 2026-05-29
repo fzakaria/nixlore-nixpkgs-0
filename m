@@ -1,43 +1,33 @@
-From: "Adam Rizkalla" <ajarizzo@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] zenoh-plugin-mqtt: 1.4.0 -> 1.9.0
+Subject: [PATCH 3/7] python3Packages.mypy-boto3-iot: 1.43.2 -> 1.43.17
 Date: Fri, 29 May 2026 07:12:06 +0000
-Message-ID: <525450.patch.6241a5057408@nixpkgs.nixlore.dev>
-In-Reply-To: <525450@nixpkgs.nixlore.dev>
-References: <525450@nixpkgs.nixlore.dev>
+Message-ID: <525451.patch.1f32a8bd7497@nixpkgs.nixlore.dev>
+In-Reply-To: <525451@nixpkgs.nixlore.dev>
+References: <525451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525450/commits/6241a5057408c5ff0b9266ffa8dcc08862956652
-X-GitHub-Login: ARizzo35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525451/commits/1f32a8bd7497f23c0ce3a7b2b74bab074ef19a64
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Adam Rizkalla <ajarizzo@gmail.com>
 ---
- pkgs/by-name/ze/zenoh-plugin-mqtt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zenoh-plugin-mqtt/package.nix b/pkgs/by-name/ze/zenoh-plugin-mqtt/package.nix
-index ecb0ce0aacc9..0875b4f1e664 100644
---- a/pkgs/by-name/ze/zenoh-plugin-mqtt/package.nix
-+++ b/pkgs/by-name/ze/zenoh-plugin-mqtt/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 1bfe7b0f3dc7..0132ff2ac2d1 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -630,8 +630,8 @@ in
+       "sha256-F+4rmr2/nI1TQCFnMY0dPxAXlgN3IBSfiQaDGup5HSw=";
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zenoh-plugin-mqtt";
--  version = "1.4.0"; # nixpkgs-update: no auto update
-+  version = "1.9.0"; # nixpkgs-update: no auto update
+   mypy-boto3-iot =
+-    buildMypyBoto3Package "iot" "1.43.2"
+-      "sha256-4/pzyGy3MPDZiezsGyNskYyMZ7tR/Z8wvRWdH2GY8s8=";
++    buildMypyBoto3Package "iot" "1.43.17"
++      "sha256-/hR8GtbwvoVnseF0BQTcb8Jv8JIXcR0atxIcElZv1K4=";
  
-   src = fetchFromGitHub {
-     owner = "eclipse-zenoh";
-     repo = "zenoh-plugin-mqtt";
-     tag = finalAttrs.version;
--    hash = "sha256-ijoKL8TReNER3a9dwsPeh56l1Ze2rz6jN6L9rYQLYRU=";
-+    hash = "sha256-f5y9zCUTvNG/ubw0K+AwqfQlsfeLvoUL8gy3v9T0oQ4=";
-   };
- 
--  cargoHash = "sha256-ZKpyVVzXC+c7JzktSOMubWl610ujoZ3Vgo4tC0/1JHk=";
-+  cargoHash = "sha256-vL5lZOH8juX8zaLJZnw1y8aDZsdFC3gELNvp5MPft2o=";
- 
-   # Some test time out
-   doCheck = false;
+   mypy-boto3-iot-data =
+     buildMypyBoto3Package "iot-data" "1.43.0"
