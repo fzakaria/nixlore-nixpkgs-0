@@ -1,27 +1,15 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
-Date: Fri, 29 May 2026 14:56:15 +0000
-Message-ID: <490985.rc3325144032@nixpkgs.nixlore.dev>
-In-Reply-To: <490985.rc3228025902@nixpkgs.nixlore.dev>
-References: <490985@nixpkgs.nixlore.dev> <490985.rc3228025902@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2026 15:40:16 +0000
+Message-ID: <490985.c4577087440@nixpkgs.nixlore.dev>
+In-Reply-To: <490985@nixpkgs.nixlore.dev>
+References: <490985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#discussion_r3325144032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#issuecomment-4577087440
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-> @@ -1,168 +1,551 @@
-> [...]
-> +        "services"
-> +        "traefik"
-> +        "staticConfigFile"
-> +      ]
-> +      [
-> +        "services"
-> +        "traefik"
-> +        "static"
-
-good one
+@ofborg test pangolin traefik
