@@ -1,16 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stirling-pdf: 2.8.0 -> 2.10.1
-Date: Fri, 29 May 2026 19:10:18 +0000
-Message-ID: <524498.c4578931575@nixpkgs.nixlore.dev>
-In-Reply-To: <524498@nixpkgs.nixlore.dev>
-References: <524498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Split kate into kate & kwrite
+Date: Fri, 29 May 2026 19:10:33 +0000
+Message-ID: <524536.c4578933372@nixpkgs.nixlore.dev>
+In-Reply-To: <524536@nixpkgs.nixlore.dev>
+References: <524536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524498#issuecomment-4578931575
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524536#issuecomment-4578933372
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #525682
+
+
+
+
+May I then suggest to rename kate to kate_n_kwrite this way the package name does exactly it says : install kate AND kwrite.
+
+
+
+
+But why? And again, what problem does it solve? We sometimes split packages if there a strong reason like cli and a gui variants where you might not want the full gui dependencies on a server, but I still don’t get what problem it is that you see.
+
+
+
+If anything, I would say you could argue that we should have an alias so we could use kdePackages.kwrite in addition to kdePackages.kate.
+
+
+
+You want this split to happen, then petition KDE to split the packages on their side. Then we will follow.
