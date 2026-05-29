@@ -1,20 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.narwhals: 2.16.0 -> 2.20.0, python3Packages.mkdocstrings-python: 2.0.2 -> 2.0.3, python3Packages.griffe: 1.15.0 -> 2.0.2
-Date: Thu, 28 May 2026 20:37:39 +0000
-Message-ID: <516361.r4384560753@nixpkgs.nixlore.dev>
-In-Reply-To: <516361@nixpkgs.nixlore.dev>
-References: <516361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven_4: init at 4.0.0-rc5
+Date: Fri, 29 May 2026 00:32:15 +0000
+Message-ID: <516100.r4385670213@nixpkgs.nixlore.dev>
+In-Reply-To: <516100@nixpkgs.nixlore.dev>
+References: <516100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516361#pullrequestreview-4384560753
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516100#pullrequestreview-4385670213
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The PR's base branch is set to `master`, and this PR causes 704 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
