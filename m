@@ -1,17 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "ARizzo35" <ARizzo35@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/nominatim: make UI optional
-Date: Fri, 29 May 2026 08:31:27 +0000
-Message-ID: <525471.r4387970331@nixpkgs.nixlore.dev>
-In-Reply-To: <525471@nixpkgs.nixlore.dev>
-References: <525471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] zenoh packages: 1.4.0 -> 1.9.0
+Date: Fri, 29 May 2026 08:31:39 +0000
+Message-ID: <525450.c4572621761@nixpkgs.nixlore.dev>
+In-Reply-To: <525450@nixpkgs.nixlore.dev>
+References: <525450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525471#pullrequestreview-4387970331
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525450#issuecomment-4572621761
+X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+Thanks @ck3d. Can we also add this to backport release-26.05?
