@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nsncd: add --version-regex to updateScript
-Date: Fri, 29 May 2026 06:50:37 +0000
-Message-ID: <525177.rc3322626772@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2026 06:51:15 +0000
+Message-ID: <525177.rc3322629741@nixpkgs.nixlore.dev>
 In-Reply-To: <525177.rc3318295035@nixpkgs.nixlore.dev>
 References: <525177@nixpkgs.nixlore.dev> <525177.rc3318295035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525177#discussion_r3322626772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525177#discussion_r3322629741
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    updateScript = nix-update-script { };
 > +    updateScript = nix-update-script { extraArgs = [ "--version-regex=^v([0-9][0-9.]+)$" ]; };
 
-The second `[]` does include the dot, but sure, happy to also update to your second suggestion.
+done
