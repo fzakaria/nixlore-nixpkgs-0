@@ -1,33 +1,38 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "jadeezomg" <jadeezomg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ty: 0.0.38 -> 0.0.40; add ddogfoodd to maintainers
-Date: Thu, 28 May 2026 23:27:43 +0000
-Message-ID: <523288.c4569152708@nixpkgs.nixlore.dev>
-In-Reply-To: <523288@nixpkgs.nixlore.dev>
-References: <523288@nixpkgs.nixlore.dev>
+Subject: Re: nixos/services.displayManager.gdm: GDM shows black screen after updating to 50.0
+Date: Fri, 29 May 2026 00:24:10 +0000
+Message-ID: <523332.c4569391420@nixpkgs.nixlore.dev>
+In-Reply-To: <523332@nixpkgs.nixlore.dev>
+References: <523332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523288#issuecomment-4569152708
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523332#issuecomment-4569391420
+X-GitHub-Login: jadeezomg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+same problem with niri + GDM + full GNOME enabled
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Reproduced on my hardware, with `services.desktopManager.gnome.enable = true` (full GNOME installed as a fallback DE), niri as the primary session, NVIDIA (open) driver, GDM as the login manager.
 
-Command: `nixpkgs-review pr 523288`
-Commit: `50b6b5669a3ac06897ae17bea3c5d70da64bce4b`
+- system: `x86_64-linux`
+- NixOS 26.05 (Yarara), `gdm-50.0` (store path `gb332vacsfns7j6jwbmjc6lmc0f721xv-gdm-50.0`, same as the OP)
+- `services.displayManager.gdm.enable = true`, `services.desktopManager.gnome.enable = true`, `programs.niri.enable = true`
 
----
-### `aarch64-darwin`
+Same failure as reported:
 
-  :white_check_mark: 7 packages built:
+```
+gdm-wayland-session[4878]: Gdm: Running wayland session 
+gdm-wayland-session[4878]: Gdm: could not start session: Failed to execute child process “gnome-session” (No such file or directory) 
+gdm-wayland-session[4878]: Unable to run session 
+gdm[4815]: Gdm: GdmDisplay: Greeter exited: 70 
+gdm[4815]: Gdm: GdmDisplay: Session never registered, failing 
+gdm[4815]: Gdm: GdmLocalDisplayFactory: maximum number of display failures reached. Giving up.
+```
 
-- nixos-test-driver
-- nixos-test-driver.dist
-- python313Packages.ty
-- python313Packages.ty.dist
-- python314Packages.ty
-- python314Packages.ty.dist
-- ty
+`GdmSessionWorker` logs the PAM environment it hands the greeter:
+
+```
+Gdm: GdmSessionWorker: Set PAM environment variable: 'PATH=/nix/store/…-gdm-50.0/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin'
+```
