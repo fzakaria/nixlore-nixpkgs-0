@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.11] rabbitmq-server: 4.2.1 -> 4.2.4
-Date: Fri, 29 May 2026 09:51:29 +0000
-Message-ID: <525512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] rabbitmq-server: 4.2.1 -> 4.2.2
+Date: Fri, 29 May 2026 09:51:30 +0000
+Message-ID: <525512.patch.28bb283f0ca7@nixpkgs.nixlore.dev>
+In-Reply-To: <525512@nixpkgs.nixlore.dev>
+References: <525512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525512/commits/28bb283f0ca7468d98ca10197ec39e200274bb4e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #471113.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8b7c2c79a8da4a29d56dee7c86a2381c0b251755)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525512
-base-commit: 9b13fccc93ae2c2616956aaf7a2c27aa417455f0
+ pkgs/by-name/ra/rabbitmq-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ra/rabbitmq-server/package.nix b/pkgs/by-name/ra/rabbitmq-server/package.nix
+index 5ae8cd54b76f..e5cb7e1d13b3 100644
+--- a/pkgs/by-name/ra/rabbitmq-server/package.nix
++++ b/pkgs/by-name/ra/rabbitmq-server/package.nix
+@@ -43,12 +43,12 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rabbitmq-server";
+-  version = "4.2.1";
++  version = "4.2.2";
+ 
+   # when updating, consider bumping elixir version in all-packages.nix
+   src = fetchurl {
+     url = "https://github.com/rabbitmq/rabbitmq-server/releases/download/v${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-loZsktSiUexsQQsMxDL4WVdtVsoXp3mEllNzkwglPgM=";
++    hash = "sha256-jLsBn3TxlFZYNYLkOtCdWvzf/SY1RqYwfJObbhXeyVI=";
+   };
+ 
+   nativeBuildInputs = [
