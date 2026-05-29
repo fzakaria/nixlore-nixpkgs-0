@@ -1,57 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elvis-erlang: 5.0.3 -> 5.0.4
-Date: Fri, 29 May 2026 12:37:29 +0000
-Message-ID: <525555.patch.f0ed87f7d85d@nixpkgs.nixlore.dev>
-In-Reply-To: <525555@nixpkgs.nixlore.dev>
-References: <525555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmify: init at 0.4.20
+Date: Fri, 29 May 2026 12:39:57 +0000
+Message-ID: <525507.rc3324365518@nixpkgs.nixlore.dev>
+In-Reply-To: <525507.rc3323768081@nixpkgs.nixlore.dev>
+References: <525507@nixpkgs.nixlore.dev> <525507.rc3323768081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525555/commits/f0ed87f7d85df97b995f572c49d7d8ebcbfa49ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525507#discussion_r3324365518
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/elvis-erlang/default.nix    | 4 ++--
- pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/he/helmify/package.nix b/pkgs/by-name/he/helmify/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Creates Helm chart from Kubernetes yaml";
+> +    homepage = "https://github.com/arttor/helmify";
+> +    changelog = "https://github.com/arttor/helmify/releases/tag/${finalAttrs.src.tag}";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ jlesquembre ];
+> +    mainProgram = "helmify";
 
-diff --git a/pkgs/development/beam-modules/elvis-erlang/default.nix b/pkgs/development/beam-modules/elvis-erlang/default.nix
-index c1f8d4d4d3a9..35d814fa075e 100644
---- a/pkgs/development/beam-modules/elvis-erlang/default.nix
-+++ b/pkgs/development/beam-modules/elvis-erlang/default.nix
-@@ -11,12 +11,12 @@
- rebar3Relx rec {
-   releaseType = "escript";
-   pname = "elvis-erlang";
--  version = "5.0.3";
-+  version = "5.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "inaka";
-     repo = "elvis";
--    hash = "sha256-4fr44qTMSc5X12aMSAOUk2gfZcJZsaCCoBMoOg6l7zE=";
-+    hash = "sha256-T1LRumm3mP6Vfv3vEiCBm7XnkcY3GvDbe0nYcaxlrGg=";
-     tag = version;
-   };
- 
-diff --git a/pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix b/pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix
-index 2dfe5d698303..ba469b8248fc 100644
---- a/pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix
-+++ b/pkgs/development/beam-modules/elvis-erlang/rebar-deps.nix
-@@ -34,11 +34,11 @@ let
-     };
-     elvis_core = builder {
-       name = "elvis_core";
--      version = "5.0.3";
-+      version = "5.0.4";
-       src = fetchHex {
-         pkg = "elvis_core";
--        version = "5.0.3";
--        sha256 = "sha256-nGWgQqVCYwB0K4mueG9ynWshjyFFyzYLi7x807Powmw=";
-+        version = "5.0.4";
-+        sha256 = "sha256-fgzg0yNrG1afDvE5jrJzIf2GNnJy4LFPOJDQQTrMPpo=";
-       };
-       beamDeps = [ katana_code ];
-     };
+I think I would use `lib.platforms.all` or `lib.platforms.unix`
