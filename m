@@ -1,19 +1,29 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiobroadlink: migrate to pyproject
-Date: Fri, 29 May 2026 07:15:33 +0000
-Message-ID: <525018.r4387454332@nixpkgs.nixlore.dev>
-In-Reply-To: <525018@nixpkgs.nixlore.dev>
-References: <525018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioemonitor: migrate to pyproject
+Date: Fri, 29 May 2026 07:16:27 +0000
+Message-ID: <525020.c4571951621@nixpkgs.nixlore.dev>
+In-Reply-To: <525020@nixpkgs.nixlore.dev>
+References: <525020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525018#pullrequestreview-4387454332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525020#issuecomment-4571951621
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 525020`
+Commit: `e71f61f001e944b7d72cda59016f72bd2b05674e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.aioemonitor
+- python314Packages.aioemonitor
+- tests.home-assistant-components.emonitor
