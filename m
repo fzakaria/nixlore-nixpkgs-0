@@ -1,17 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mfaktc: 0.24.0 -> 0.24.1
-Date: Fri, 29 May 2026 13:59:16 +0000
-Message-ID: <525153.r4390127494@nixpkgs.nixlore.dev>
-In-Reply-To: <525153@nixpkgs.nixlore.dev>
-References: <525153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMozillaMach: update MOZ_PKG_FORMAT value for forward compat
+Date: Fri, 29 May 2026 13:59:20 +0000
+Message-ID: <525409.c4576022493@nixpkgs.nixlore.dev>
+In-Reply-To: <525409@nixpkgs.nixlore.dev>
+References: <525409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525153#pullrequestreview-4390127494
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525409#issuecomment-4576022493
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #525586
