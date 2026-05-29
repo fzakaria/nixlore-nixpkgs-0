@@ -1,58 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.apex: rename local lerp to avoid ambiguity with std::lerp
-Date: Fri, 29 May 2026 09:32:12 +0000
-Message-ID: <525504.patch.68b325de92b5@nixpkgs.nixlore.dev>
-In-Reply-To: <525504@nixpkgs.nixlore.dev>
-References: <525504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit-machines: 352 -> 353
+Date: Fri, 29 May 2026 09:33:00 +0000
+Message-ID: <525105.merged.1780047180@nixpkgs.nixlore.dev>
+In-Reply-To: <525105@nixpkgs.nixlore.dev>
+References: <525105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525504/commits/68b325de92b55b9c7c9ae392d25bccc442b0df98
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525105
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/apex/default.nix           | 29 ++++++++++++-------
- 1 file changed, 19 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/python-modules/apex/default.nix b/pkgs/development/python-modules/apex/default.nix
-index cabaffcd23a3..75dc021a58f1 100644
---- a/pkgs/development/python-modules/apex/default.nix
-+++ b/pkgs/development/python-modules/apex/default.nix
-@@ -57,16 +57,25 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-     ./fix-cuda-capabilities-selection.patch
-   ];
- 
--  # Don't use git submodules for cuda dependencies
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace-fail \
--        'subprocess.run(["git", "submodule", "update", "--init", "apex/contrib/csrc/multihead_attn/cutlass"])' \
--        "" \
--      --replace-fail \
--        'subprocess.run(["git", "submodule", "update", "--init", "apex/contrib/csrc/cudnn-frontend/"])' \
--        ""
--  '';
-+  postPatch =
-+    # Don't use git submodules for cuda dependencies
-+    ''
-+      substituteInPlace setup.py \
-+        --replace-fail \
-+          'subprocess.run(["git", "submodule", "update", "--init", "apex/contrib/csrc/multihead_attn/cutlass"])' \
-+          "" \
-+        --replace-fail \
-+          'subprocess.run(["git", "submodule", "update", "--init", "apex/contrib/csrc/cudnn-frontend/"])' \
-+          ""
-+    ''
-+    # Disambiguate apex's local `lerp` from `std::lerp`, which is now reachable through ATen/torch
-+    # headers with CUDA 13's C++20 standard and gcc 15's <cmath>.
-+    + ''
-+      substituteInPlace apex/contrib/csrc/optimizers/multi_tensor_distopt_adam_kernel.cu \
-+        --replace-fail \
-+          "lerp(" \
-+          "apex_lerp("
-+    '';
- 
-   env = {
-     APEX_CPP_EXT = 1;
+Merged into master as 782876b9c821c61ab100d17042c76f86d54cb8eb.
