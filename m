@@ -1,19 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dawarich: 1.7.5 -> 1.7.11
-Date: Fri, 29 May 2026 09:55:54 +0000
-Message-ID: <518517.r4388529048@nixpkgs.nixlore.dev>
-In-Reply-To: <518517@nixpkgs.nixlore.dev>
-References: <518517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: enable tlsdesc on i686, x86_64 linux
+Date: Fri, 29 May 2026 21:28:26 +0000
+Message-ID: <518519.c4580014689@nixpkgs.nixlore.dev>
+In-Reply-To: <518519@nixpkgs.nixlore.dev>
+References: <518519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518517#pullrequestreview-4388529048
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518519#issuecomment-4580014689
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: hesiod <hesiod@users.noreply.github.com>
+@alyssais, @emilazy shall we merge this for the next staging cycle? I've built quite a bit of stuff locally and I couldn't find any more issues.
