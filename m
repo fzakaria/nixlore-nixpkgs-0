@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-lts: 26.3.10.62-lts -> 26.3.12.3-lts
-Date: Fri, 29 May 2026 17:28:29 +0000
-Message-ID: <525325.merged.1780075709@nixpkgs.nixlore.dev>
-In-Reply-To: <525325@nixpkgs.nixlore.dev>
-References: <525325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ycwd: 0-unstable-2025-07-09 -> 0-unstable-2026-05-10
+Date: Fri, 29 May 2026 17:41:56 +0000
+Message-ID: <525310.c4578095152@nixpkgs.nixlore.dev>
+In-Reply-To: <525310@nixpkgs.nixlore.dev>
+References: <525310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525325
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525310#issuecomment-4578095152
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2623a0c343065d6272f93ed0f66bcc461da53c9c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525310`
+Commit: `57461046801b27ca95be2e47b3f5a08173ca49b3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ycwd
