@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] polymc: init at 8.2-unstable-2026-10-29
-Date: Fri, 29 May 2026 19:53:51 +0000
-Message-ID: <461881.rc3326608064@nixpkgs.nixlore.dev>
+Date: Fri, 29 May 2026 20:04:18 +0000
+Message-ID: <461881.rc3326654396@nixpkgs.nixlore.dev>
 In-Reply-To: <461881.patch.b7d430b168d4@nixpkgs.nixlore.dev>
 References: <461881@nixpkgs.nixlore.dev> <461881.patch.b7d430b168d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461881#discussion_r3326608064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461881#discussion_r3326654396
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,46 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/po/polymc-unwrapped/package.nix b/pkgs/by-name/po/polymc-unwrapped/package.nix
 > @@ -0,0 +1,130 @@
 > [...]
-> +          if (finalAttrs.src.rev or null) != null then finalAttrs.src.rev else "@Launcher_GIT_COMMIT@"
-> +        } \
-> +        --replace-fail "@Launcher_GIT_TAG@" ${
-> +          if (finalAttrs.src.tag or null) != null then finalAttrs.src.tag else "@Launcher_GIT_TAG@"
-> +        } \
-> +        --replace-fail "@Launcher_GIT_REFSPEC@" ${
-> +          if (finalAttrs.src.ref or null) != null then finalAttrs.src.ref else "@Launcher_GIT_REFSPEC@"
-> +        } \
+> +    It's set to true by default to avoid any piracy-related discussion.
+> +*/
+> +
+> +# REMINDER: If you ever bump polymc to a release tag don't forget to adjust the changelog.
+> +
+> +assert lib.assertMsg (
+> +  gamemodeSupport -> stdenv.hostPlatform.isLinux
+> +) "gamemodeSupport is only available on Linux.";
 
-Sorry, I missed in my first review that we should be handling shell argument syntax if directly interpolating overridable values:
+We can get away with this because of `gamemodeSupport`'s default value, but these kinda strict assertions are generally discouraged.
 
-E.g. `lib.escapeShellArg (if (finalAttrs.src.rev or null) != null then finalAttrs.src.rev else "@Launcher_GIT_COMMIT@")`
+Typically we prefer lazier assertions that get evaluated on instantiation, allowing users to inspect things like `passthru` and `meta` attrs without tripping the assertion.
 
-However, it also feels like there's a more elegant way to do this, e.g. leveraging `__structuredAttrs` to create an `args` bash array. I'd personally do something like:
+I believe as of https://github.com/NixOS/nixpkgs/pull/478539, `meta.problems` is currently best practice. However, I suspect https://github.com/NixOS/nixpkgs/issues/523712 blocks using it?
 
-```nix
-substituteBuildConfigCppFlags = [
-  "--replace-fail"
-  "return vstr;"
-  "return vstr + \"-NixOS\";"
-]
-++ lib.optionals ((finalAttrs.src.rev or null) != null) [
-  "--replace-fail"
-  "@Launcher_GIT_COMMIT@"
-  finalAttrs.src.rev
-]
-++ lib.optionals ((finalAttrs.src.tag or null) != null) [
-  "--replace-fail"
-  "@Launcher_GIT_TAG@"
-  finalAttrs.src.tag
-]
-++ lib.optionals ((finalAttrs.src.ref or null) != null) [
-  "--replace-fail"
-  "@Launcher_GIT_REFSPEC@"
-  finalAttrs.src.ref
-];
-
-postPatch = ''
-  if [ ''${#substituteBuildConfigCppFlags[@]} -gt 0 ]; then
-    substituteInPlace buildconfig/BuildConfig.cpp.in "''${substituteBuildConfigCppFlags[@]}"
-  fi
-'';
-```
+I'm mainly just commenting this to raise awareness of best practices (strict vs lazy). We already have similar assertions, e.g. [in prismlauncher](https://github.com/NixOS/nixpkgs/blob/541e3213745b4b7548ec89a472a7fa93f4b34456/pkgs/by-name/pr/prismlauncher/package.nix#L46-L52) so I don't consider this feedback blocking.
