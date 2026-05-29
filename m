@@ -1,17 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-tool: drop leonas maintainership
-Date: Fri, 29 May 2026 18:46:34 +0000
-Message-ID: <525618.r4392042377@nixpkgs.nixlore.dev>
-In-Reply-To: <525618@nixpkgs.nixlore.dev>
-References: <525618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 148.0.3967.70 -> 148.0.3967.83
+Date: Fri, 29 May 2026 18:46:55 +0000
+Message-ID: <525674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525618#pullrequestreview-4392042377
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525674
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #524818.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525674
+base-commit: 6e5a848ad84a00b2d337769be23e99ea2b6247a6
