@@ -1,27 +1,17 @@
-From: "colepearson27" <colepearson27@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pathplanner: init at 2026.1.2
-Date: Mon, 25 May 2026 22:07:35 +0000
-Message-ID: <499329.rc3300116641@nixpkgs.nixlore.dev>
-In-Reply-To: <499329.rc3300048297@nixpkgs.nixlore.dev>
-References: <499329@nixpkgs.nixlore.dev> <499329.rc3300048297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitbutler: 0.18.8 -> 0.19.7
+Date: Fri, 29 May 2026 09:49:12 +0000
+Message-ID: <499189.c4573447390@nixpkgs.nixlore.dev>
+In-Reply-To: <499189@nixpkgs.nixlore.dev>
+References: <499189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499329#discussion_r3300116641
-X-GitHub-Login: colepearson27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499189#issuecomment-4573447390
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pathplanner/package.nix b/pkgs/by-name/pa/pathplanner/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  buildInputs = [
-> +    pkgs.util-linux # For libblkid
-> +    pkgs.xz # For liblzma
-> +  ];
-> +
-> +  configurePhase = ''
-> +    runHook postConfigure
-> +  '';
+Fixes https://github.com/NixOS/nixpkgs/issues/525511 / [CVE-2026-45261](https://nvd.nist.gov/vuln/detail/CVE-2026-45261)
 
-Is there a specific reason, you want me to remove these lines? They are intentional, the package does not build without it, I can go into detail if you want.
+Would be nice if we could backport the upgrades to 25.11 (currently at 0.15.10).
