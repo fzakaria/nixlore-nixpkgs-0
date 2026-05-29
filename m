@@ -1,43 +1,33 @@
-From: "Adam Rizkalla" <ajarizzo@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] zenoh-plugin-dds: 1.4.0 -> 1.9.0
+Subject: [PATCH 2/7] python3Packages.mypy-boto3-customer-profiles: 1.43.12 -> 1.43.17
 Date: Fri, 29 May 2026 07:12:05 +0000
-Message-ID: <525450.patch.92d16f8c0ecc@nixpkgs.nixlore.dev>
-In-Reply-To: <525450@nixpkgs.nixlore.dev>
-References: <525450@nixpkgs.nixlore.dev>
+Message-ID: <525451.patch.78bb808f2da2@nixpkgs.nixlore.dev>
+In-Reply-To: <525451@nixpkgs.nixlore.dev>
+References: <525451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525450/commits/92d16f8c0ecc5eec1d41ca5e7b2f05cb3d81c515
-X-GitHub-Login: ARizzo35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525451/commits/78bb808f2da2d0ce2c77fc8c854d115206641d28
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Adam Rizkalla <ajarizzo@gmail.com>
 ---
- pkgs/by-name/ze/zenoh-plugin-dds/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zenoh-plugin-dds/package.nix b/pkgs/by-name/ze/zenoh-plugin-dds/package.nix
-index 41b098d50c8c..cde62b41c266 100644
---- a/pkgs/by-name/ze/zenoh-plugin-dds/package.nix
-+++ b/pkgs/by-name/ze/zenoh-plugin-dds/package.nix
-@@ -6,16 +6,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zenoh-plugin-dds";
--  version = "1.4.0"; # nixpkgs-update: no auto update
-+  version = "1.9.0"; # nixpkgs-update: no auto update
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 331cbe0825e0..1bfe7b0f3dc7 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -363,8 +363,8 @@ in
+       "sha256-pi0hMLpgYGrNU0/infONBg2WmES6NV0tfPgTjuRtWXk=";
  
-   src = fetchFromGitHub {
-     owner = "eclipse-zenoh";
-     repo = "zenoh-plugin-dds";
-     tag = finalAttrs.version;
--    hash = "sha256-vSFgxSSbLEwpwPznvy+m66Z5grgmxZiIom/I4p0xris=";
-+    hash = "sha256-MOZmyZGaMJieWISZnnSTU+3+ER4FcGhg3YCTlmuWmuE=";
-   };
+   mypy-boto3-customer-profiles =
+-    buildMypyBoto3Package "customer-profiles" "1.43.12"
+-      "sha256-oOc34HWsr7PyUpweMBi3pjorIWKFbi5qNXDdPBF2VXA=";
++    buildMypyBoto3Package "customer-profiles" "1.43.17"
++      "sha256-+/r5ocaFv/4ZF0PpJMSoGeZtiE3nkqaMLzG+sECyNss=";
  
--  cargoHash = "sha256-oMmO4N1EqqpWcujbm8sPPwEzNC1Gy2UdCCRqcgyQqdI=";
-+  cargoHash = "sha256-O7OrgEPPkWMYCtmtdgYIcE8YUa+YpHWttwW0Gu5BLJA=";
- 
-   nativeBuildInputs = [
-     cmake
+   mypy-boto3-databrew =
+     buildMypyBoto3Package "databrew" "1.43.0"
