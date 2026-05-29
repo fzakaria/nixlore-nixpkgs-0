@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Coca162" <Coca162@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bootdev-cli: 1.29.4 -> 1.29.5
-Date: Fri, 29 May 2026 12:02:39 +0000
-Message-ID: <525544.patch.fc078bc5a041@nixpkgs.nixlore.dev>
-In-Reply-To: <525544@nixpkgs.nixlore.dev>
-References: <525544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npins: 0.4.1 -> 0.5.0
+Date: Fri, 29 May 2026 12:04:56 +0000
+Message-ID: <525541.rc3324193674@nixpkgs.nixlore.dev>
+In-Reply-To: <525541.rc3324168156@nixpkgs.nixlore.dev>
+References: <525541@nixpkgs.nixlore.dev> <525541.rc3324168156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525544/commits/fc078bc5a041ba89929cebfc31d5f727ac64f821
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525541#discussion_r3324193674
+X-GitHub-Login: Coca162
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bootdev-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/np/npins/package.nix b/pkgs/by-name/np/npins/package.nix
+> @@ -19,23 +20,40 @@ let
+> [...]
+> 
+>    postFixup = ''
+> +    installShellCompletion --cmd npins \
+> +      --bash <($out/bin/npins-completions bash) \
+> +      --fish <(cat <($out/bin/npins-completions fish) $src/completions/pin-completions.fish) \
+> +      --zsh <($out/bin/npins-completions zsh)
+> +
+> +    rm $out/bin/npins-completions
 
-diff --git a/pkgs/by-name/bo/bootdev-cli/package.nix b/pkgs/by-name/bo/bootdev-cli/package.nix
-index bb4b00aaf762..e64cd3be00fb 100644
---- a/pkgs/by-name/bo/bootdev-cli/package.nix
-+++ b/pkgs/by-name/bo/bootdev-cli/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "bootdev-cli";
--  version = "1.29.4";
-+  version = "1.29.5";
- 
-   src = fetchFromGitHub {
-     owner = "bootdotdev";
-     repo = "bootdev";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BU43XyK+5/YTI+61UGZSUPHmeWUIlal7sW6vgR5KCPg=";
-+    hash = "sha256-nfgmlKIXtQqiharS1ezES5dFa6IE7Q2TvIhh/qiIB2Q=";
-   };
- 
-   vendorHash = "sha256-ZDioEU5uPCkd+kC83cLlpgzyOsnpj2S7N+lQgsQb8uY=";
+argh, that's rather unfortunate
