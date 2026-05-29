@@ -1,13 +1,13 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silo: init at 2026-06-18T00-00-00Z
-Date: Fri, 29 May 2026 23:38:23 +0000
-Message-ID: <525650.c4580671601@nixpkgs.nixlore.dev>
-In-Reply-To: <525650@nixpkgs.nixlore.dev>
-References: <525650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: fix internal PDF viewer on Electron 40
+Date: Fri, 29 May 2026 23:39:56 +0000
+Message-ID: <525772.c4580678661@nixpkgs.nixlore.dev>
+In-Reply-To: <525772@nixpkgs.nixlore.dev>
+References: <525772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525650#issuecomment-4580671601
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525772#issuecomment-4580678661
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,30 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 525650`
-Commit: [`2c97d73ab18f9c98692157ec7a83677a65c73cc3`](https://github.com/NixOS/nixpkgs/commit/2c97d73ab18f9c98692157ec7a83677a65c73cc3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c97d73ab18f9c98692157ec7a83677a65c73cc3..pull/525650/head))
-Merge: [`b8b4a6fb910ad38117f616ad374ad9425eff7b0a`](https://github.com/NixOS/nixpkgs/commit/b8b4a6fb910ad38117f616ad374ad9425eff7b0a)
+Command: `nixpkgs-review pr 525772`
+Commit: [`c1b5cd0e587375291cb905b8cc3ecca36344515f`](https://github.com/NixOS/nixpkgs/commit/c1b5cd0e587375291cb905b8cc3ecca36344515f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c1b5cd0e587375291cb905b8cc3ecca36344515f..pull/525772/head))
+Merge: [`ce8cb0439d16720738847b591053e6fb8cc136e7`](https://github.com/NixOS/nixpkgs/commit/ce8cb0439d16720738847b591053e6fb8cc136e7)
 
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/26667257990
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/26667617910
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- silo
+- obsidian
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- silo
+- obsidian
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- silo
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- silo
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
