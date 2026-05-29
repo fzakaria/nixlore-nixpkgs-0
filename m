@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_stirling-pdf_2.8.0_=E2=86=92_2.11.0?=
-Date: Fri, 29 May 2026 19:09:31 +0000
-Message-ID: <523283.closed.1780081771@nixpkgs.nixlore.dev>
-In-Reply-To: <523283@nixpkgs.nixlore.dev>
-References: <523283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rgx: 0.12.1 -> 0.12.3
+Date: Fri, 29 May 2026 19:16:39 +0000
+Message-ID: <523388.merged.1780082199@nixpkgs.nixlore.dev>
+In-Reply-To: <523388@nixpkgs.nixlore.dev>
+References: <523388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523283
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523388
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 82dc9284ef63f0254be46e4903b1d21d90db88ca.
