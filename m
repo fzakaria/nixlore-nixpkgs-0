@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpm: 11.1.0 -> 11.1.1
-Date: Thu, 28 May 2026 16:23:51 +0000
-Message-ID: <519536.c4566120391@nixpkgs.nixlore.dev>
-In-Reply-To: <519536@nixpkgs.nixlore.dev>
-References: <519536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 150.0.2-1 -> 151.0.1-2
+Date: Fri, 29 May 2026 18:57:21 +0000
+Message-ID: <519526.merged.1780081041@nixpkgs.nixlore.dev>
+In-Reply-To: <519526@nixpkgs.nixlore.dev>
+References: <519526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519536#issuecomment-4566120391
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519526
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the ping due to the failed backport, I forgot this got into 26.05.
+Merged into master as 2f02b66aeb48d25dc992bf5e2a5f5a6089fb8cdb.
