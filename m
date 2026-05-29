@@ -1,48 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vimPlugins.blink-pairs: 0.4.1 -> 0.5.0
-Date: Fri, 29 May 2026 14:24:54 +0000
-Message-ID: <525582.c4576238222@nixpkgs.nixlore.dev>
-In-Reply-To: <525582@nixpkgs.nixlore.dev>
-References: <525582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] halloy: 2026.6 -> 2026.7
+Date: Fri, 29 May 2026 14:25:22 +0000
+Message-ID: <525597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525582#issuecomment-4576238222
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525597
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #525571.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 525582`
-Commit: `278f82a5d026f75c991cae2786b65b3c2467fd24`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.blink-pairs
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.blink-pairs
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.blink-pairs
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.blink-pairs
+GitHub: https://github.com/NixOS/nixpkgs/pull/525597
+base-commit: 5148ff353b4dc27288aba6658f8dd72d9c6d4a00
