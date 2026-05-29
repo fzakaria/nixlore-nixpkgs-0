@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.notifications-python-client: 10.0.1 -> 12.1.0
-Date: Fri, 29 May 2026 05:46:22 +0000
-Message-ID: <525374.r4386939242@nixpkgs.nixlore.dev>
-In-Reply-To: <525374@nixpkgs.nixlore.dev>
-References: <525374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waydroid-nftables: 1.6.2 -> 1.6.3
+Date: Fri, 29 May 2026 05:48:26 +0000
+Message-ID: <525364.merged.1780033706@nixpkgs.nixlore.dev>
+In-Reply-To: <525364@nixpkgs.nixlore.dev>
+References: <525364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525374#pullrequestreview-4386939242
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525364
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as ff8b31fbd6163b6771b7b985c012888b62761463.
