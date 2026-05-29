@@ -1,49 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GirardR1006" <GirardR1006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-swap: 224 -> 230
-Date: Fri, 29 May 2026 15:37:49 +0000
-Message-ID: <525623.patch.16d911366d9b@nixpkgs.nixlore.dev>
-In-Reply-To: <525623@nixpkgs.nixlore.dev>
-References: <525623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] ocamlPackages.odep: add (0.2.2)
+Date: Fri, 29 May 2026 15:40:17 +0000
+Message-ID: <525624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525623/commits/16d911366d9b157780de19aaf8527a6c506de230
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525624
+X-GitHub-Login: GirardR1006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-swap/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add odep, a dependency graphs generator for OCaml modules, libraries and packages .
 
-diff --git a/pkgs/by-name/ll/llama-swap/package.nix b/pkgs/by-name/ll/llama-swap/package.nix
-index 94762b624033..ba96ee488965 100644
---- a/pkgs/by-name/ll/llama-swap/package.nix
-+++ b/pkgs/by-name/ll/llama-swap/package.nix
-@@ -19,7 +19,7 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "llama-swap";
--  version = "224";
-+  version = "230";
- 
-   outputs = [
-     "out"
-@@ -30,7 +30,7 @@ buildGoModule (finalAttrs: {
-     owner = "mostlygeek";
-     repo = "llama-swap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IblAaM9FBdI2Y9rg36SWpclQ0jV6Y93RC+N+cXWEO94=";
-+    hash = "sha256-IoA7YMxOtrAeyVBSRVjUx64lPxBLNEzu5J5HAl2vr98=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -43,7 +43,7 @@ buildGoModule (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-b+RreafBMCWT/jbWTlXaiDRzA4DRe76WaCEbrfRxV/4=";
-+  vendorHash = "sha256-is8pm5g27in/LraLVJUzsa7EPqs+C3qzY8OQ/DXe98A=";
- 
-   passthru.ui = callPackage ./ui.nix { llama-swap = finalAttrs.finalPackage; };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525624
+base-commit: ccb290815e1ac8a11990ae28b19aeda83b6d1506
