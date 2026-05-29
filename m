@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] incus: 7.0.0 -> 7.1.0
-Date: Fri, 29 May 2026 13:28:38 +0000
-Message-ID: <525548.c4575708006@nixpkgs.nixlore.dev>
-In-Reply-To: <525548@nixpkgs.nixlore.dev>
-References: <525548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.types.nullOr: implement v2 check & merge
+Date: Fri, 29 May 2026 13:29:43 +0000
+Message-ID: <525519.rc3324632427@nixpkgs.nixlore.dev>
+In-Reply-To: <525519.rc3323947176@nixpkgs.nixlore.dev>
+References: <525519@nixpkgs.nixlore.dev> <525519.rc3323947176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525548#issuecomment-4575708006
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525519#discussion_r3324632427
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@herbetom wants to merge this PR.
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -1261,18 +1262,52 @@ rec {
+> [...]
+> +          else
+> +            {
+> +              headError =
+> +                if nulls.wrong == [ ] then
+> +                  null
+> +                else
+> +                  {
+> +                    message = "The option `${showOption loc}` is defined both null and not null, in ${showFiles (getFiles defs)}.";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: herbetom is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: herbetom is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Like this looks more correct. Concat would be like showing two errors at the same time, which is a new concept.
