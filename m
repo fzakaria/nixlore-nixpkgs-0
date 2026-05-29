@@ -1,15 +1,17 @@
-From: "nyxar77" <nyxar77@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Nocturne: 1.1.1 -> 1.2.1
-Date: Fri, 29 May 2026 14:57:03 +0000
-Message-ID: <525332.closed.1780066623@nixpkgs.nixlore.dev>
-In-Reply-To: <525332@nixpkgs.nixlore.dev>
-References: <525332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gpgsmartcards: some tlc and adoption
+Date: Fri, 29 May 2026 15:02:36 +0000
+Message-ID: <525479.c4576632064@nixpkgs.nixlore.dev>
+In-Reply-To: <525479@nixpkgs.nixlore.dev>
+References: <525479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525332
-X-GitHub-Login: nyxar77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525479#issuecomment-4576632064
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6978
