@@ -1,136 +1,112 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] unittestCheckHook: take enabledTestPaths when dontUseUnittestDiscover == true
-Date: Fri, 29 May 2026 05:29:08 +0000
-Message-ID: <525430.patch.5708e472ef5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] unittestCheckHook: take structured attributes for discover flags
+Date: Fri, 29 May 2026 05:29:09 +0000
+Message-ID: <525430.patch.8c47241fd026@nixpkgs.nixlore.dev>
 In-Reply-To: <525430@nixpkgs.nixlore.dev>
 References: <525430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430/commits/5708e472ef5c970eaaf96f577f1ce067abbe00e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430/commits/8c47241fd02695cf807b4eaf3069b0da00b2cbaa
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: claude-code: claude-opus-5.5, claude-sonnet-5 (for debugging)
+When `dostUseUnittestDiscover == false`,
+take the following attributes for the corresponding flags:
+- `unittestStartDir` for `--start-directory` value
+- `unittestFilePattern` for `--file-pattern` value
+- `unittestTopDir` for `--top-level-directory` value
 ---
- doc/languages-frameworks/python.section.md    | 34 ++++++++++++++++++-
- doc/release-notes/rl-2611.section.md          |  4 +++
- .../python/hooks/unittest-check-hook.sh       | 30 ++++++++++++++++
- 3 files changed, 67 insertions(+), 1 deletion(-)
+ doc/languages-frameworks/python.section.md    | 24 +++++++++++++++++--
+ doc/release-notes/rl-2611.section.md          |  6 +++++
+ .../python/hooks/unittest-check-hook.sh       | 13 ++++++++++
+ 3 files changed, 41 insertions(+), 2 deletions(-)
 
 diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index da39ccbc292c..187b0c6dddb0 100644
+index 187b0c6dddb0..06060901af2d 100644
 --- a/doc/languages-frameworks/python.section.md
 +++ b/doc/languages-frameworks/python.section.md
-@@ -1617,7 +1617,7 @@ automatically add `pythonRelaxDepsHook` if either `pythonRelaxDeps` or
- 
- #### Using unittestCheckHook {#using-unittestcheckhook}
- 
--`unittestCheckHook` is a hook which will set up (or configure) a [`checkPhase`](#ssec-check-phase) to run `python -m unittest discover`:
-+`unittestCheckHook` is a hook which will set up (or configure) a [`checkPhase`](#ssec-check-phase) to run either `python -m unittest discover` or `python -m unittest`:
- 
- ```nix
+@@ -1623,9 +1623,9 @@ automatically add `pythonRelaxDepsHook` if either `pythonRelaxDeps` or
  {
-@@ -1631,6 +1631,27 @@ automatically add `pythonRelaxDepsHook` if either `pythonRelaxDeps` or
+   nativeCheckInputs = [ unittestCheckHook ];
+ 
++  unittestStartDir = "tests";
++
+   unittestFlags = [
+-    "-s"
+-    "tests"
+     "-v"
+   ];
  }
- ```
- 
-+```nix
-+{
-+  nativeCheckInputs = [ unittestCheckHook ];
-+
-+  dontUseUnittestDiscover = true;
-+
-+  enabledTestPaths = [
-+    "tests/test_a1.py"
-+    "tests/test_b*.py"
-+    "tests.test_c1"
-+    "tests.test_c2.TestClass1"
-+    "tests.test_c2.TestClass2.test_method1"
-+    "tests.test_d1.test_function1"
-+  ];
-+
-+  unittestFlags = [
-+    "-v"
-+  ];
-+}
-+```
-+
- `unittestCheckHook` recognizes the following attributes:
- 
- `dontUseUnittestCheck` (boolean, default to `false`)
-@@ -1655,6 +1676,17 @@ automatically add `pythonRelaxDepsHook` if either `pythonRelaxDeps` or
+@@ -1676,6 +1676,26 @@ automatically add `pythonRelaxDepsHook` if either `pythonRelaxDeps` or
  
  : Additional flags to append to the `python3 -m unittest` command.
  
-+Without `unittest discover`:
++With `unittest discover`:
 +
-+`enabledTestPaths` (non-empty list of strings, required)
++`unittestStartDir` (string)
 +
-+: A list of paths, path globs or importable module/function/class/method identifiers to discover tests in.
++: Directory to start test discovery.
 +
-+  Path globs will be expanded before appending to the `python3 -m unittest` command.
-+  A path glob that matches no paths results in build failure.
++  The value will pass via `--start-directory` if specified non-empty, or `unittest` falls back to the current working directory (`.`).
 +
-+  `enabledTestPaths` must be a non-empty list when `dontUseUnittestDiscover == true`, as plain `python3 -m unittest` is equivalent to `python3 -m unittest discover`.
++`unittestFilePattern` (string)
 +
- `pytest` supports test cases defined for `unittest`, making it possible to use `pytestCheckHook` instead of `unittestCheckHook` for additional features such as fine-grained test selection, but with the following caveats:
- - There are subtle difference between the behaviour of `pytest` and `unittest`.
-   For example, the default filename pattern for `unittest` is `test*.py`, while `pytest` defaults to `test_*.py` or `*_test.py`.
++: Glob pattern to match test files.
++
++  The value will pass via `--pattern` if specified non-empty, or `unittest` falls back to `test*.py`.
++
++`unittestTopDir` (string)
++
++: Top-level directory of the package to be tested.
++
++  The value will pass via `--top-level-directory` if specified non-empty.
++
+ Without `unittest discover`:
+ 
+ `enabledTestPaths` (non-empty list of strings, required)
 diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 4f84ab38b9ad..a88dd6677735 100644
+index a88dd6677735..3a877902998c 100644
 --- a/doc/release-notes/rl-2611.section.md
 +++ b/doc/release-notes/rl-2611.section.md
-@@ -389,6 +389,10 @@
- 
+@@ -390,6 +390,12 @@
  - `python3Packages.unittestCheckHook` recognises a new attribute  `dontUseUnittestDiscover` to opt out unittest's test file discovery.
  
-+- `python3Packages.unittestCheckHook` recognises the following new attributes for structural flags specification:
-+  - When `dontUseUnittestDiscover == true`:
-+    - `enabledTestPaths` (required)
-+
- - `nextcloud35`: Added for the Nextcloud 35 major release.
+ - `python3Packages.unittestCheckHook` recognises the following new attributes for structural flags specification:
++  - When `dontUseUnittestDiscover == false`:
++    - `unittestStartDir`
++    - `unittestFilePattern`
++    - `unittestTopDir`
++    - `enabledTests`
++    - `disabledTests`
+   - When `dontUseUnittestDiscover == true`:
+     - `enabledTestPaths` (required)
  
-   See https://nextcloud.com/blog/nextcloud-hub26-summer/ for more details on the new major version.
 diff --git a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
-index 61c396ff841f..617fe123e672 100644
+index 617fe123e672..c9939f0313be 100644
 --- a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
 +++ b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
-@@ -12,6 +12,36 @@ unittestCheckPhase() {
+@@ -10,9 +10,22 @@ unittestCheckPhase() {
+   local -a flagsArray=()
+ 
    if [[ -z "${dontUseUnittestDiscover-}" ]]; then
++
      # The `discover` sub-command must precede any other command-line argument.
      flagsArray+=("discover")
-+
-+  else
-+
-+    # Process enabledTestPaths
-+    if [[ -z "${enabledTestPaths[*]-}" ]]; then
-+      echo "ERROR: unittestCheckHook: expect non-empty enabledTestPaths when dontUseUnittestDiscover == true" >&2
-+      return 1
-+    fi
-+    local _enabledTestPaths_Array=() _enabledTestPaths_Expanded
-+    concatTo _enabledTestPaths_Array enabledTestPaths
-+    _enabledTestPaths_Expanded=$(
-+      @pythonCheckInterpreter@ - "${_enabledTestPaths_Array[@]}" <<EOF
-+import glob
-+import sys
-+for path_glob in sys.argv[1:]:
-+    if not len(path_glob):
-+        sys.exit("ERROR: unittestCheckHook: enabledTestPaths: got an empty element.")
-+    if not any(c in path_glob for c in ("*", "?", "[", "]")):
-+        print(path_glob)
-+        continue
-+    path_expanded = sorted(glob.glob(path_glob))
-+    if not len(path_expanded):
-+        sys.exit("ERROR: unittestCheckHook: enabledTestPaths: glob '{}' matches no paths.".format(path_glob))
-+    for path in path_expanded:
-+        print(path)
-+EOF
-+    ) || return 1
-+    readarray -t -O"${#flagsArray[@]}" flagsArray <<< "$_enabledTestPaths_Expanded"
-+    unset _enabledTestPaths_Expanded _enabledTestPaths_Array
-+
-   fi
  
-   if [[ -n "${enabledTests[*]-}" ]]; then
++    if [[ -n "${unittestStartDir-}" ]]; then
++      flagsArray+=(--start-directory="$unittestStartDir")
++    fi
++
++    if [[ -n "${unittestFilePattern-}" ]]; then
++      flagsArray+=(--pattern="$unittestFilePattern")
++    fi
++
++    if [[ -n "${unittestTopDir-}" ]]; then
++      flagsArray+=(--top-level-directory="$unittestTopDir")
++    fi
++
+   else
+ 
+     # Process enabledTestPaths
