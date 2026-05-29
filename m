@@ -1,28 +1,48 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dev86: 1.0.1-unstable-2025-02-12 -> 1.0.1-unstable-2026-05-15
+Subject: [PATCH 0/1] mautrix-discord: make registration file owned by mautrix-discord
 Date: Fri, 29 May 2026 15:46:40 +0000
-Message-ID: <525628@nixpkgs.nixlore.dev>
+Message-ID: <525629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525628
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525629
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git log: https://codeberg.org/jbruchon/dev86/commits/branch/master
+instead of mautrix-discord-registration
 
-The patch originally introduced in https://github.com/NixOS/nixpkgs/commit/036187d0a49977c6fb6177b9af579980a994a675 for C23 compatibility as well as several other fixes from the Debian package have been merged, so we update to grab those fixes.
+The directory containing the registration file
+(/var/lib/mautrix-discord) is declared as StateDirectory for a systemd service with User=mautrix-discord and Group=mautrix-discord. It seems that this causes systemd to occasionnaly changing the perms of /var/lib/mautrix-discord (just the directory, not necessarily its content) to 750 mautrix-discord:mautrix-discord. As a result, if synapse is only in the mautrix-discord-registration group, it cannot traverse the directory to the registration file and fails to start.
+
+I have experienced this issue about once a month, every time when nixos-rebuild switch restarts the service. (I have daily upgrades). I am quite surprised that most of the time, the current module works, but occasionnaly it breaks as I describe above. The documentation is quite clear that it cannot work:
+
+         Except  in  case  of  ConfigurationDirectory=, the innermost specified directories will be
+         owned by the user and group specified in User= and Group=. If  the  specified  directories
+         already  exist  and their owning user or group do not match the configured ones, all files
+         and directories below the specified directories as well as the directories themselves will
+         have their file ownership recursively changed to match what is configured. As an optimiza‐
+         tion, if the specified directories are already owned by the right user  and  group,  files
+         and directories below of them are left as-is, even if they do not match what is requested.
+         The  innermost  specified  directories will have their access mode adjusted to the what is
+         specified in RuntimeDirectoryMode=, StateDirectoryMode=, CacheDirectoryMode=, LogsDirecto‐
+         ryMode= and ConfigurationDirectoryMode=.
+
+It might use to work sometimes because of the "as an optimization" part.
+
+This commit changes the registration file to be owned by mautrix-discord instead of mautrix-discord-registration and synapse to be in the mautrix-discord group. For backward compat with people who already have a mautrix-discord-registration owned registration file, the mautrix-discord-registration group is kept and synapse is still in this group as well.
+
+cc @Mistyttm
 
 ## Things done
 
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -32,8 +52,8 @@ The patch originally introduced in https://github.com/NixOS/nixpkgs/commit/03618
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -48,5 +68,5 @@ The patch originally introduced in https://github.com/NixOS/nixpkgs/commit/03618
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525628
-base-commit: d544d3b80abcdac33716c85d9df4408db33cef99
+GitHub: https://github.com/NixOS/nixpkgs/pull/525629
+base-commit: 2646489de890b18a6a2ca0173a6dd47993cc2501
