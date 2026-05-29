@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.redisvl: init at 0.19.0
-Date: Fri, 29 May 2026 12:22:58 +0000
-Message-ID: <515745.merged.1780057378@nixpkgs.nixlore.dev>
-In-Reply-To: <515745@nixpkgs.nixlore.dev>
-References: <515745@nixpkgs.nixlore.dev>
+Subject: Re: stirling-pdf: Proprietary features and login seem to be enabled
+Date: Fri, 29 May 2026 21:15:49 +0000
+Message-ID: <515792.c4579947185@nixpkgs.nixlore.dev>
+In-Reply-To: <515792@nixpkgs.nixlore.dev>
+References: <515792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515745
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515792#issuecomment-4579947185
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8acf733410d3a3bd0f2a6a8583c52d32d8e50d54.
+In https://github.com/NixOS/nixpkgs/pull/524498 I seem to have been able to use DISABLE_ADDITIONAL_FEATURES, but I set it as an environment variable.
+So now no login is needed.
+
+I don't know if people actually depend on the proprietary security parts, so I don't know how much of an effect this will have on people's deployments.
+
+Should I re-enable it and figure out the details later? I mean, not having the login thingy is a breaking change.
