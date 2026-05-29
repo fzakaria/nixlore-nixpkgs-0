@@ -1,19 +1,38 @@
-From: "SMC17" <SMC17@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ydotool: autoload uinput kernel module
-Date: Fri, 29 May 2026 00:54:25 +0000
-Message-ID: <522053.c4569522377@nixpkgs.nixlore.dev>
-In-Reply-To: <522053@nixpkgs.nixlore.dev>
-References: <522053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [25.11] coredns: 1.13.2 -> 1.14.3
+Date: Fri, 29 May 2026 08:57:42 +0000
+Message-ID: <521975.r4388143500@nixpkgs.nixlore.dev>
+In-Reply-To: <521975@nixpkgs.nixlore.dev>
+References: <521975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522053#issuecomment-4569522377
-X-GitHub-Login: SMC17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521975#pullrequestreview-4388143500
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# nixpkgs#522053 reply draft — bokicoder uinput suggestion
+Approved.
 
-Thanks, applied. `hardware.uinput.enable = true` is the right call here. It brings in the `uinput` group and the `static_node=uinput` udev rule on top of the `boot.kernelModules` line, which is what the other consumers (`keyd`, `kanata`, `kmonad`, `xppen`, `weylus`, `evremap`, `sunshine`, `crossmacro`) already do via the same module. Dropped the now-redundant `ProtectKernelModules` explainer comment since the canonical-idiom call site does not need it.
+Looks good, checked the changelogs it seems fine for a backport.
 
-Pushed in `6a6bd42`. Local `nix-instantiate --eval` against a synthetic `programs.ydotool.enable = true` config confirms the change is a strict superset (adds the `uinput` group + the `static_node=uinput` udev rule; preserves the `boot.kernelModules` entry and the existing `ydotool` group). ofborg will re-run on the new revision.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521975 --additional-package coredns.tests`
+Commit: `e4daa0d7be238d3214faa3d9f8979982d80459e3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- coredns
+- coredns.tests.coredns-external-plugins
+- coredns.tests.kubernetes-multi-node
+- coredns.tests.kubernetes-single-node
+- kuma
+- kuma-experimental
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
