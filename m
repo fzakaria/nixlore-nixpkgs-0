@@ -1,177 +1,52 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-skk: migrate to pkgs/by-name
-Date: Fri, 29 May 2026 09:40:16 +0000
-Message-ID: <525508.patch.3cc2ded7e26a@nixpkgs.nixlore.dev>
-In-Reply-To: <525508@nixpkgs.nixlore.dev>
-References: <525508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liblognorm: 2.0.9 -> 2.1.0
+Date: Fri, 29 May 2026 09:42:14 +0000
+Message-ID: <525509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525508/commits/3cc2ded7e26a377c9cf15df30df15735ac89bd5b
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525509
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fc/fcitx5-skk/package.nix        | 58 +++++++++++++++++++
- pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix | 58 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- pkgs/top-level/qt6-packages.nix               |  2 +-
- 4 files changed, 59 insertions(+), 61 deletions(-)
- create mode 100644 pkgs/by-name/fc/fcitx5-skk/package.nix
- delete mode 100644 pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
+https://github.com/rsyslog/liblognorm/blob/v2.1.0/ChangeLog
 
-diff --git a/pkgs/by-name/fc/fcitx5-skk/package.nix b/pkgs/by-name/fc/fcitx5-skk/package.nix
-new file mode 100644
-index 000000000000..32b7c95e56e3
---- /dev/null
-+++ b/pkgs/by-name/fc/fcitx5-skk/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  cmake,
-+  kdePackages,
-+  gettext,
-+  fcitx5,
-+  libskk,
-+  qt6,
-+  qt6Packages,
-+  skkDictionaries,
-+  enableQt ? false,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "fcitx5-skk";
-+  version = "5.1.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "fcitx";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-4ApXom3SDwlT55lj0q3u5wBmKRGAzJCvpx1H30z3Ubo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    kdePackages.extra-cmake-modules
-+    gettext
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    fcitx5
-+    libskk
-+  ]
-+  ++ lib.optionals enableQt [
-+    qt6Packages.fcitx5-qt
-+    qt6.qtbase
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "ENABLE_QT" enableQt)
-+    "-DSKK_PATH=${skkDictionaries.l}/share/skk"
-+  ];
-+
-+  dontWrapQtApps = true;
-+
-+  meta = {
-+    description = "Input method engine for Fcitx5, which uses libskk as its backend";
-+    homepage = "https://github.com/fcitx/fcitx5-skk";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ wattmto ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
-deleted file mode 100644
-index 0bf72df3c504..000000000000
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
-+++ /dev/null
-@@ -1,58 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  pkg-config,
--  cmake,
--  kdePackages,
--  gettext,
--  fcitx5,
--  fcitx5-qt,
--  libskk,
--  qtbase,
--  skkDictionaries,
--  enableQt ? false,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "fcitx5-skk";
--  version = "5.1.10";
--
--  src = fetchFromGitHub {
--    owner = "fcitx";
--    repo = pname;
--    rev = version;
--    hash = "sha256-4ApXom3SDwlT55lj0q3u5wBmKRGAzJCvpx1H30z3Ubo=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    kdePackages.extra-cmake-modules
--    gettext
--    pkg-config
--  ];
--
--  buildInputs = [
--    fcitx5
--    libskk
--  ]
--  ++ lib.optionals enableQt [
--    fcitx5-qt
--    qtbase
--  ];
--
--  cmakeFlags = [
--    (lib.cmakeBool "ENABLE_QT" enableQt)
--    "-DSKK_PATH=${skkDictionaries.l}/share/skk"
--  ];
--
--  dontWrapQtApps = true;
--
--  meta = {
--    description = "Input method engine for Fcitx5, which uses libskk as its backend";
--    homepage = "https://github.com/fcitx/fcitx5-skk";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ wattmto ];
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8d0e11e21108..50e5fab8162c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2217,8 +2217,6 @@ with pkgs;
- 
-   Fabric = with python3Packages; toPythonApplication fabric;
- 
--  fcitx5-skk = qt6Packages.callPackage ../tools/inputmethods/fcitx5/fcitx5-skk.nix { };
--
-   fcitx5-lua = callPackage ../tools/inputmethods/fcitx5/fcitx5-lua.nix { lua = lua5_3; };
- 
-   flannel = callPackage ../tools/networking/flannel { };
-diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
-index d17adae73183..85e7bc2b9d16 100644
---- a/pkgs/top-level/qt6-packages.nix
-+++ b/pkgs/top-level/qt6-packages.nix
-@@ -53,7 +53,7 @@ makeScopeWithSplicing' {
- 
-       fcitx5-qt = callPackage ../tools/inputmethods/fcitx5/fcitx5-qt.nix { };
- 
--      fcitx5-skk-qt = callPackage ../tools/inputmethods/fcitx5/fcitx5-skk.nix { enableQt = true; };
-+      fcitx5-skk-qt = pkgs.fcitx5-skk.override { enableQt = true; };
- 
-       fcitx5-unikey = callPackage ../tools/inputmethods/fcitx5/fcitx5-unikey.nix { };
- 
+Part of #356387
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525509
+base-commit: 31b4daa00e5742a49fbd6d74570a14b8ca8b8e4f
