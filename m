@@ -1,48 +1,63 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/pcscd: expose package as option; pcsclite: enable structuredAttrs, separateDebugInfo, strictDeps
-Date: Fri, 29 May 2026 08:51:49 +0000
-Message-ID: <525482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/pcscd: expose package as option
+Date: Fri, 29 May 2026 08:51:50 +0000
+Message-ID: <525482.patch.1a817546620f@nixpkgs.nixlore.dev>
+In-Reply-To: <525482@nixpkgs.nixlore.dev>
+References: <525482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525482/commits/1a817546620f1988b2330765f94db19f96b76210
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525482
-base-commit: eda09a0827956ed175104af57dafcdb48b7b3f09
+ nixos/modules/services/hardware/pcscd.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/hardware/pcscd.nix b/nixos/modules/services/hardware/pcscd.nix
+index f7e23df84f01..0b9aae8e2bbd 100644
+--- a/nixos/modules/services/hardware/pcscd.nix
++++ b/nixos/modules/services/hardware/pcscd.nix
+@@ -10,8 +10,6 @@ let
+     builtins.concatStringsSep "\n\n" config.services.pcscd.readerConfigs
+   );
+ 
+-  package = if config.security.polkit.enable then pkgs.pcscliteWithPolkit else pkgs.pcsclite;
+-
+   pluginEnv = pkgs.buildEnv {
+     name = "pcscd-plugins";
+     paths = map (p: "${p}/pcsc/drivers") config.services.pcscd.plugins;
+@@ -36,6 +34,11 @@ in
+   options.services.pcscd = {
+     enable = lib.mkEnableOption "PCSC-Lite daemon, to access smart cards using SCard API (PC/SC)";
+ 
++    package = (lib.mkPackageOption pkgs "pcsclite" { }) // {
++      default = if config.security.polkit.enable then pkgs.pcscliteWithPolkit else pkgs.pcsclite;
++      defaultText = lib.literalExpression "if config.security.polkit.enable then pkgs.pcscliteWithPolkit else pkgs.pcsclite";
++    };
++
+     plugins = lib.mkOption {
+       type = lib.types.listOf lib.types.package;
+       defaultText = lib.literalExpression "[ pkgs.ccid ]";
+@@ -101,8 +104,8 @@ in
+   config = lib.mkIf config.services.pcscd.enable {
+     environment.etc."reader.conf".source = cfgFile;
+ 
+-    environment.systemPackages = [ package ];
+-    systemd.packages = [ package ];
++    environment.systemPackages = [ cfg.package ];
++    systemd.packages = [ cfg.package ];
+ 
+     services.pcscd.plugins = [ pkgs.ccid ];
+ 
+@@ -133,7 +136,7 @@ in
+       # https://github.com/NixOS/nixpkgs/issues/121088
+       serviceConfig.ExecStart = [
+         ""
+-        "${lib.getExe package} -f -x -c ${cfgFile} ${lib.escapeShellArgs cfg.extraArgs}"
++        "${lib.getExe cfg.package} -f -x -c ${cfgFile} ${lib.escapeShellArgs cfg.extraArgs}"
+       ];
+     };
+ 
