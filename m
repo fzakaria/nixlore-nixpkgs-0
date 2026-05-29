@@ -1,23 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-pairs: 0.4.1 -> 0.5.0
-Date: Fri, 29 May 2026 14:27:27 +0000
-Message-ID: <523577.c4576271601@nixpkgs.nixlore.dev>
-In-Reply-To: <523577@nixpkgs.nixlore.dev>
-References: <523577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osmium: 0.0.19-alpha -> 0.0.26-alpha
+Date: Fri, 29 May 2026 17:56:23 +0000
+Message-ID: <523626.c4578207938@nixpkgs.nixlore.dev>
+In-Reply-To: <523626@nixpkgs.nixlore.dev>
+References: <523626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523577#issuecomment-4576271601
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523626#issuecomment-4578207938
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~cc `@NixOS/nixpkgs-ci` not sure why we ended up with _two_ backport PRs here?~~
-- https://github.com/NixOS/nixpkgs/pull/525581
-- https://github.com/NixOS/nixpkgs/pull/525582
+## `nixpkgs-review` result
 
-~~The workflow ran twice because there were two "labeling" events (one adding two backport labels, the other removing one of them).~~
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-~~Ideally, the backport job would recognize that a backport was already open.~~
+Command: `nixpkgs-review pr 523626`
+Commit: `d345fce5e1d9ef17ef35391ae73be2ab160c11ac`
 
-EDIT: I'm blind. They were targeting different channels. I didn't spot that because the error in https://github.com/NixOS/nixpkgs/pull/523577#issuecomment-4575935707 made me think this commit wouldn't apply to `release-25.11`.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- osmium
