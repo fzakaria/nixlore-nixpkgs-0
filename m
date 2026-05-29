@@ -1,27 +1,27 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmify: init at 0.4.20
-Date: Fri, 29 May 2026 11:16:02 +0000
-Message-ID: <525507.rc3323944924@nixpkgs.nixlore.dev>
-In-Reply-To: <525507.rc3323762308@nixpkgs.nixlore.dev>
-References: <525507@nixpkgs.nixlore.dev> <525507.rc3323762308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.types.nullOr: implement v2 check & merge
+Date: Fri, 29 May 2026 11:16:32 +0000
+Message-ID: <525519.rc3323947176@nixpkgs.nixlore.dev>
+In-Reply-To: <525519.patch.9eccc1e26999@nixpkgs.nixlore.dev>
+References: <525519@nixpkgs.nixlore.dev> <525519.patch.9eccc1e26999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525507#discussion_r3323944924
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525519#discussion_r3323947176
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helmify/package.nix b/pkgs/by-name/he/helmify/package.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -1261,18 +1262,52 @@ rec {
 > [...]
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-X main.version=${finalAttrs.version}"
-> +    "-X main.commit=${finalAttrs.src.tag}"
-> +    "-X main.date=19700101"
-> +  ];
-> +
+> +          else
+> +            {
+> +              headError =
+> +                if nulls.wrong == [ ] then
+> +                  null
+> +                else
+> +                  {
+> +                    message = "The option `${showOption loc}` is defined both null and not null, in ${showFiles (getFiles defs)}.";
 
-:+1: Done!
+Should we concatenate with `checkedAndMerged.headError.message or ""` here? Or is it fine for `headError` to not show elem-type errors when there is an outer-type error?
