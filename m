@@ -1,18 +1,23 @@
-From: "RohanHart" <RohanHart@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 2025.0.5296 -> 2025.1.5524-1
-Date: Fri, 29 May 2026 08:16:26 +0000
-Message-ID: <525435.c4572489098@nixpkgs.nixlore.dev>
-In-Reply-To: <525435@nixpkgs.nixlore.dev>
-References: <525435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] losslesscut: build against electron_42
+Date: Fri, 29 May 2026 08:17:48 +0000
+Message-ID: <525383.rc3323060632@nixpkgs.nixlore.dev>
+In-Reply-To: <525383.rc3322559627@nixpkgs.nixlore.dev>
+References: <525383@nixpkgs.nixlore.dev> <525383.rc3322559627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525435#issuecomment-4572489098
-X-GitHub-Login: RohanHart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525383#discussion_r3323060632
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the library dependencies of `dcvviewer` and its `.so` it seems they're now using GTK 4 instead of 3, added libepoxy, libwayland-client, libxcb, libxcb-dri3, libXi and
-removed EGL, libva-x11. Doesn't look to be any differences between the Noble and Jammy versions so latest seems reasonable, ie., Noble.
+> diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
+> @@ -4,7 +4,7 @@
+>    stdenv,
+>    yarn-berry_4,
+>    nodejs_24,
+> -  electron_39,
+> +  electron_42,
 
-Not sure when I'll be able to do more.
+How about using `electron` directly?
