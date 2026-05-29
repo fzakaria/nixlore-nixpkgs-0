@@ -1,35 +1,15 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmify: init at 0.4.20
-Date: Fri, 29 May 2026 10:37:44 +0000
-Message-ID: <525507.rc3323762308@nixpkgs.nixlore.dev>
-In-Reply-To: <525507.patch.46b194ca0e7c@nixpkgs.nixlore.dev>
-References: <525507@nixpkgs.nixlore.dev> <525507.patch.46b194ca0e7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.vllm: mark insecure
+Date: Fri, 29 May 2026 10:38:31 +0000
+Message-ID: <525146.merged.1780051111@nixpkgs.nixlore.dev>
+In-Reply-To: <525146@nixpkgs.nixlore.dev>
+References: <525146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525507#discussion_r3323762308
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525146
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helmify/package.nix b/pkgs/by-name/he/helmify/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-X main.version=${finalAttrs.version}"
-> +    "-X main.commit=${finalAttrs.src.tag}"
-> +    "-X main.date=19700101"
-> +  ];
-> +
-
-```suggestion
-
-  doCheck = true;
-
-  nativeCheckInputs = [ versionCheckHook ];
-```
-Checks would be nice.
-
-Just don't forget to add versionCheckHook as an input
+Merged into release-26.05 as 9c57e8dde2547a20f9e126babe187e73d51de127.
