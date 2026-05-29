@@ -1,51 +1,17 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qui: update pnpmDeps' fetcherVersion from 3 to 4
-Date: Fri, 29 May 2026 10:02:00 +0000
-Message-ID: <524812.c4573597486@nixpkgs.nixlore.dev>
-In-Reply-To: <524812@nixpkgs.nixlore.dev>
-References: <524812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: 3.3.9 -> 3.3.10
+Date: Fri, 29 May 2026 10:37:29 +0000
+Message-ID: <525030.r4388777836@nixpkgs.nixlore.dev>
+In-Reply-To: <525030@nixpkgs.nixlore.dev>
+References: <525030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524812#issuecomment-4573597486
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525030#pullrequestreview-4388777836
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 524812`
-Commit: [`3141dfe178a7b41a89c8ddd0e66bf52947d2ab53`](https://github.com/NixOS/nixpkgs/commit/3141dfe178a7b41a89c8ddd0e66bf52947d2ab53) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3141dfe178a7b41a89c8ddd0e66bf52947d2ab53..pull/524812/head))
-Merge: [`0a4ab226deb43c1648a9aa5acbeb90313267a5c8`](https://github.com/NixOS/nixpkgs/commit/0a4ab226deb43c1648a9aa5acbeb90313267a5c8)
-
-Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/26630712578
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qui
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- qui
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- qui
+Reviewed-by: vifino <vifino@users.noreply.github.com>
