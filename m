@@ -1,15 +1,24 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] forgejo-runner: 12.10.1 -> 12.10.2
+Subject: [PATCH 0/1] [Backport release-26.05] stirling-pdf: re-enable additional features, but make them toggleable
 Date: Fri, 29 May 2026 23:01:14 +0000
-Message-ID: <525756.merged.1780095674@nixpkgs.nixlore.dev>
-In-Reply-To: <525756@nixpkgs.nixlore.dev>
-References: <525756@nixpkgs.nixlore.dev>
+Message-ID: <525762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525756
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525762
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 4ae4ff0d4b3d2eb903bcc7f7d295de1905402749.
+Bot-based backport to `release-26.05`, triggered by a label in #525735.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525762
+base-commit: abc6505905212ab1b644d85ddf119513abb4f969
