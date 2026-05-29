@@ -1,18 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stirling-pdf: 2.8.0 -> 2.10.1
-Date: Thu, 28 May 2026 22:25:57 +0000
-Message-ID: <524498.c4568837824@nixpkgs.nixlore.dev>
-In-Reply-To: <524498@nixpkgs.nixlore.dev>
-References: <524498@nixpkgs.nixlore.dev>
+Subject: Re: awesome: build fails - lgi load_enum crashes
+Date: Fri, 29 May 2026 03:24:11 +0000
+Message-ID: <524540.c4570181731@nixpkgs.nixlore.dev>
+In-Reply-To: <524540@nixpkgs.nixlore.dev>
+References: <524540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524498#issuecomment-4568837824
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524540#issuecomment-4570181731
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@staticdev I pushed changes that should be ready to use.
+Is this a duplicate of #523345/#523825?
 
-How exactly were you testing the changes you made? The build failed for many reasons.
-Did you even run `nix-build -A stirling-pdf` when updating the package?
+If so then the patch for 26.05 is already on *nixos-26.05*, [the patch for unstable is still going through the CI](https://nixpk.gs/pr-tracker.html?pr=523825).
