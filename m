@@ -1,50 +1,46 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiopylgtv: migrate to pyproject
-Date: Fri, 29 May 2026 21:58:59 +0000
-Message-ID: <525733.patch.08df72918de3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aiopylgtv: use finalAttrs
+Date: Fri, 29 May 2026 21:59:00 +0000
+Message-ID: <525733.patch.93124525da61@nixpkgs.nixlore.dev>
 In-Reply-To: <525733@nixpkgs.nixlore.dev>
 References: <525733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525733/commits/08df72918de3198b2ffb94c3caf4c261213045b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525733/commits/93124525da6139f1d5387f9110db7f7de6ac8593
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiopylgtv/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiopylgtv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiopylgtv/default.nix b/pkgs/development/python-modules/aiopylgtv/default.nix
-index 15e2b8707774..af2cea1c4765 100644
+index af2cea1c4765..f5103948c5e5 100644
 --- a/pkgs/development/python-modules/aiopylgtv/default.nix
 +++ b/pkgs/development/python-modules/aiopylgtv/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   numpy,
-+  setuptools,
-   sqlitedict,
+@@ -8,7 +8,7 @@
    websockets,
  }:
-@@ -10,7 +11,7 @@
- buildPythonPackage rec {
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "aiopylgtv";
    version = "0.4.1";
--  format = "setuptools";
-+  pyproject = true;
- 
+   pyproject = true;
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "bendavid";
-@@ -19,7 +20,9 @@ buildPythonPackage rec {
+     repo = "aiopylgtv";
+-    rev = version;
++    tag = finalAttrs.version;
      hash = "sha256-NkWJGy5QUrhpbARoscrXy/ilCjAz01YxeVTH0I+IjNM=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     numpy
-     sqlitedict
-     websockets
+@@ -39,4 +39,4 @@ buildPythonPackage rec {
+     license = with lib.licenses; [ mit ];
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
