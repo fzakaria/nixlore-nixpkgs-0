@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mycelium: 0.7.8 -> 0.7.9
-Date: Fri, 29 May 2026 13:55:57 +0000
-Message-ID: <525550.merged.1780062957@nixpkgs.nixlore.dev>
-In-Reply-To: <525550@nixpkgs.nixlore.dev>
-References: <525550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elan: 4.2.1 -> 4.2.2
+Date: Fri, 29 May 2026 13:55:58 +0000
+Message-ID: <525246.r4390101570@nixpkgs.nixlore.dev>
+In-Reply-To: <525246@nixpkgs.nixlore.dev>
+References: <525246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525550
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525246#pullrequestreview-4390101570
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 0dd3d966237a5dbb5b5b0826d181d20517d4a0c7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
