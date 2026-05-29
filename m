@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.redis: 7.4.0 -> 8.0.0
-Date: Fri, 29 May 2026 01:04:21 +0000
-Message-ID: <525406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.redis: 7.4.0 -> 8.0.0
+Date: Fri, 29 May 2026 01:04:22 +0000
+Message-ID: <525406.patch.ca0496384864@nixpkgs.nixlore.dev>
+In-Reply-To: <525406@nixpkgs.nixlore.dev>
+References: <525406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525406/commits/ca04963848648973a36563cbe75246df5451361e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,53 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/redis/redis-py/compare/v7.4.0...v8.0.0
 
 Changelog: https://github.com/redis/redis-py/releases/tag/v8.0.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525406
-base-commit: afcb4734bf54508621a3d7b469b9451c4a0bb803
+ .../python-modules/redis/default.nix           | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/redis/default.nix b/pkgs/development/python-modules/redis/default.nix
+index 66f7a75717a5..0271f7d5c5ed 100644
+--- a/pkgs/development/python-modules/redis/default.nix
++++ b/pkgs/development/python-modules/redis/default.nix
+@@ -23,18 +23,26 @@
+   cryptography,
+   pyopenssl,
+   requests,
++
++  # extras: otel
++  opentelemetry-api,
++  opentelemetry-exporter-otlp-proto-http,
++  opentelemetry-sdk,
++
++  # extras: xxhash
++  xxhash,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "redis";
+-  version = "7.4.0";
++  version = "8.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "redis";
+     repo = "redis-py";
+     tag = "v${version}";
+-    hash = "sha256-alrfAYzjvoYsaA2NYVgI56f3R+5ed4CsA35ZmvXnk6k=";
++    hash = "sha256-ze9Q8IfSWDAEH0sR+ql0tOu7ajeXF78AKYD6SHpZqRU=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -52,6 +60,12 @@ buildPythonPackage rec {
+       pyopenssl
+       requests
+     ];
++    otel = [
++      opentelemetry-api
++      opentelemetry-exporter-otlp-proto-http
++      opentelemetry-sdk
++    ];
++    xxhash = [ xxhash ];
+   };
+ 
+   pythonImportsCheck = [
