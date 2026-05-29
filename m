@@ -1,29 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uncharles: init at 0.1.0
-Date: Fri, 29 May 2026 20:41:11 +0000
-Message-ID: <521315.rc3326816589@nixpkgs.nixlore.dev>
-In-Reply-To: <521315.patch.a0d2b652520a@nixpkgs.nixlore.dev>
-References: <521315@nixpkgs.nixlore.dev> <521315.patch.a0d2b652520a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mt32emu-*: Bump
+Date: Fri, 29 May 2026 22:01:27 +0000
+Message-ID: <521309.merged.1780092087@nixpkgs.nixlore.dev>
+In-Reply-To: <521309@nixpkgs.nixlore.dev>
+References: <521309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521315#discussion_r3326816589
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521309
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/uncharles/package.nix b/pkgs/by-name/un/uncharles/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "uncharles";
-> +  version = "0.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "leopepe";
-> +    repo = "automata-atelier";
-> +    rev = "uncharles-v${version}";
-
-```suggestion
-    tag = "uncharles-v${version}";
-```
+Merged into master as 49cd214b6729cd93b1f525c0f97e4d887a076ef0.
