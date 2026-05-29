@@ -1,27 +1,18 @@
-From: "Sandesh282" <Sandesh282@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rhodium-libre, vt323, ostrich-sans, zilla-slab, drafting-mono: use installFonts hook
-Date: Fri, 29 May 2026 11:55:19 +0000
-Message-ID: <525524.rc3324145196@nixpkgs.nixlore.dev>
-In-Reply-To: <525524.rc3323996326@nixpkgs.nixlore.dev>
-References: <525524@nixpkgs.nixlore.dev> <525524.rc3323996326@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_docker_29.5.1_=E2=86=92_29.5.2?=
+Date: Fri, 29 May 2026 11:55:54 +0000
+Message-ID: <525536.c4574666810@nixpkgs.nixlore.dev>
+In-Reply-To: <525536@nixpkgs.nixlore.dev>
+References: <525536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525524#discussion_r3324145196
-X-GitHub-Login: Sandesh282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525536#issuecomment-4574666810
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/drafting-mono/package.nix b/pkgs/by-name/dr/drafting-mono/package.nix
-> @@ -14,11 +16,12 @@ stdenvNoCC.mkDerivation {
-> [...]
-> +  nativeBuildInputs = [ installFonts ];
-> +
->    installPhase = ''
->      runHook preInstall
->  
-> -    mkdir -p $out/share/fonts/truetype
-> -    cp fonts/*/*.otf $out/share/fonts/truetype
-> +    installFonts fonts/*/*.otf
+Please search [closed pull requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+docker+is%3Aclosed) before opening issues.
+https://github.com/NixOS/nixpkgs/pull/525258
 
-Done.
+You can track progress of the update here: https://nixpk.gs/pr-tracker.html?pr=525321
