@@ -1,48 +1,29 @@
-From: "Colin" <colin@uninsane.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsync: enable strictDeps
-Date: Fri, 29 May 2026 22:29:17 +0000
-Message-ID: <525750.patch.0524a6c5bbd4@nixpkgs.nixlore.dev>
-In-Reply-To: <525750@nixpkgs.nixlore.dev>
-References: <525750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped: 151.0.1 -> 151.0.2
+Date: Fri, 29 May 2026 22:29:52 +0000
+Message-ID: <525730.c4580342319@nixpkgs.nixlore.dev>
+In-Reply-To: <525730@nixpkgs.nixlore.dev>
+References: <525730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525750/commits/0524a6c5bbd4d88b1f85fcb4ead061918b0aae26
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525730#issuecomment-4580342319
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-build -A rsync` on x86_64-linux is bit-for-bit identical
-before and after this change. same with `pkgsMusl.rsync`.
----
- pkgs/by-name/rs/rsync/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/by-name/rs/rsync/package.nix b/pkgs/by-name/rs/rsync/package.nix
-index a39a47765b4d..7d29c5995e63 100644
---- a/pkgs/by-name/rs/rsync/package.nix
-+++ b/pkgs/by-name/rs/rsync/package.nix
-@@ -5,6 +5,7 @@
-   fetchpatch,
- 
-   updateAutotoolsGnuConfigScriptsHook,
-+  bashNonInteractive,
-   perl,
-   python3,
-   libiconv,
-@@ -58,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    bashNonInteractive
-     libiconv
-     zlib
-     popt
-@@ -109,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   doCheck = true;
-+  strictDeps = true;
- 
-   __darwinAllowLocalNetworking = true;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
