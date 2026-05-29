@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] putty: 0.83 -> 0.84
-Date: Fri, 29 May 2026 08:59:14 +0000
-Message-ID: <524426.c4572865440@nixpkgs.nixlore.dev>
-In-Reply-To: <524426@nixpkgs.nixlore.dev>
-References: <524426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] colmap: cleanup, fix on aarch64-linux and darwin
+Date: Fri, 29 May 2026 09:09:19 +0000
+Message-ID: <524173.rc3323327093@nixpkgs.nixlore.dev>
+In-Reply-To: <524173.patch.bcb2907c6261@nixpkgs.nixlore.dev>
+References: <524173@nixpkgs.nixlore.dev> <524173.patch.bcb2907c6261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524426#issuecomment-4572865440
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524173#discussion_r3323327093
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #525484
+> diff --git a/pkgs/by-name/co/colmap/package.nix b/pkgs/by-name/co/colmap/package.nix
+> @@ -153,21 +175,43 @@ stdenv'.mkDerivation rec {
+> [...]
+> +        "FindRedundantPoints3D.VaryingCoverageGain"
+> +      ];
+> +    in
+> +    ''
+> +      export GTEST_FILTER='-${lib.concatStringsSep ":" disabledTestPatterns}'
+> +    ''
+> +    + ''
+> +      export HOME=$PWD
+
+Nit: Using `writableTmpDirAsHomeHook` could be an alternative here ?
