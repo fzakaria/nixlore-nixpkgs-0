@@ -1,31 +1,40 @@
-From: "Jan Christoph Ebersbach" <jan-christoph.ebersbach@identinet.io>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sope: 5.12.8 -> 5.12.9
-Date: Fri, 29 May 2026 06:35:50 +0000
-Message-ID: <525441.patch.3c5295265ae2@nixpkgs.nixlore.dev>
-In-Reply-To: <525441@nixpkgs.nixlore.dev>
-References: <525441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mqttmultimeter: 1.8.2.272 -> 1.10.0.318
+Date: Fri, 29 May 2026 06:36:08 +0000
+Message-ID: <525442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525441/commits/3c5295265ae2c0791ad40442dfe2dd240b95d276
-X-GitHub-Login: jceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525442
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sope/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Update to 1.10.0.137
 
-diff --git a/pkgs/by-name/so/sope/package.nix b/pkgs/by-name/so/sope/package.nix
-index 1178a10b7563..652003a12876 100644
---- a/pkgs/by-name/so/sope/package.nix
-+++ b/pkgs/by-name/so/sope/package.nix
-@@ -14,7 +14,7 @@
- 
- clangStdenv.mkDerivation rec {
-   pname = "sope";
--  version = "5.12.8";
-+  version = "5.12.9";
- 
-   src = fetchFromGitHub {
-     owner = "Alinto";
+Update dotnet runtime and deps.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525442
+base-commit: 0363321cb9af6e3681eb25fba217d067b4c580fc
