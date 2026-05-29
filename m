@@ -1,26 +1,27 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "c6rg0" <c6rg0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/displayManager: replace ad-hoc type // { check } overrides
-Date: Fri, 29 May 2026 22:17:50 +0000
-Message-ID: <525738.rc3327167693@nixpkgs.nixlore.dev>
-In-Reply-To: <525738.patch.e26bb57b735d@nixpkgs.nixlore.dev>
-References: <525738@nixpkgs.nixlore.dev> <525738.patch.e26bb57b735d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.10.0 -> 2.11.1
+Date: Fri, 29 May 2026 22:18:48 +0000
+Message-ID: <525741.c4580293743@nixpkgs.nixlore.dev>
+In-Reply-To: <525741@nixpkgs.nixlore.dev>
+References: <525741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525738#discussion_r3327167693
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525741#issuecomment-4580293743
+X-GitHub-Login: c6rg0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/display-managers/default.nix b/nixos/modules/services/display-managers/default.nix
-> @@ -101,16 +101,7 @@ in
->        };
->  
->        defaultSession = lib.mkOption {
-> -        type = lib.types.nullOr lib.types.str // {
-> -          description = "session name";
-> -          check =
-> -            d:
-> -            lib.assertMsg (d != null -> (lib.types.str.check d && lib.elem d cfg.sessionData.sessionNames)) ''
+## `nixpkgs-review` result
 
-Reference to `cfg` could be an argument for making this an assertion. Its not a pure property about the value.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525741`
+Commit: `666ed30fee59d3aa5dd71c746219d1d40b314a13`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
