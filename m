@@ -1,23 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/lib/make-options-doc: use structuredAttrs instead of passAsFile
-Date: Thu, 28 May 2026 20:24:42 +0000
-Message-ID: <498932.rc3320421586@nixpkgs.nixlore.dev>
-In-Reply-To: <498932.rc3094576518@nixpkgs.nixlore.dev>
-References: <498932@nixpkgs.nixlore.dev> <498932.rc3094576518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.libagent: 0.15.0 -> 0.16.1, hardcode pinentry path
+Date: Fri, 29 May 2026 21:59:21 +0000
+Message-ID: <499027.r4393105881@nixpkgs.nixlore.dev>
+In-Reply-To: <499027@nixpkgs.nixlore.dev>
+References: <499027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498932#discussion_r3320421586
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499027#pullrequestreview-4393105881
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
-> @@ -214,22 +214,24 @@ rec {
->            pkgs.brotli
->            pkgs.python3
->          ];
-> -        passAsFile = [ "options" ];
->          options = builtins.unsafeDiscardStringContext (builtins.toJSON optionsNix);
+Approved.
 
-Thanks for looking into it - I still have limited time for nixpkgs at the moment, so feel free to pick it up if you want to, or I'll try to get back to it soonish.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
