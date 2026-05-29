@@ -1,16 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] putty: 0.83 -> 0.84
-Date: Fri, 29 May 2026 08:41:54 +0000
-Message-ID: <524426.c4572710403@nixpkgs.nixlore.dev>
-In-Reply-To: <524426@nixpkgs.nixlore.dev>
-References: <524426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] colmap: cleanup, fix on aarch64-linux and darwin
+Date: Fri, 29 May 2026 08:44:17 +0000
+Message-ID: <524173.c4572729454@nixpkgs.nixlore.dev>
+In-Reply-To: <524173@nixpkgs.nixlore.dev>
+References: <524173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524426#issuecomment-4572710403
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524173#issuecomment-4572729454
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #525480
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524173 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `120bc1941f20f0a9023a6a23db93ca8d8816ca63`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- sqlite-vss
+
+  :white_check_mark: 15 packages built:
+
+- colmap (colmapWithCuda)
+- faiss (faissWithCuda)
+- python313Packages.colbert-ai
+- python313Packages.faiss
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.pyannote-audio
+- python313Packages.pytorch-metric-learning
+- whisperx (python313Packages.whisperx)
+- python314Packages.colbert-ai
+- python314Packages.faiss
+- python314Packages.pyannote-audio
+- python314Packages.pytorch-metric-learning
+- python314Packages.whisperx
+- turingdb
+- whisper-ctranslate2
