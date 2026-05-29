@@ -1,32 +1,24 @@
-From: "MonsieurMachine" <ulysse.cura@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-desktop: fix startupWMClass value
-Date: Fri, 29 May 2026 21:41:49 +0000
-Message-ID: <525722.patch.ccbe725a2741@nixpkgs.nixlore.dev>
-In-Reply-To: <525722@nixpkgs.nixlore.dev>
-References: <525722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.itables: 2.7.3 -> 2.8.0
+Date: Fri, 29 May 2026 21:43:51 +0000
+Message-ID: <525723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525722/commits/ccbe725a2741a43a2543308442d1583820534d61
-X-GitHub-Login: Monsieur-Machine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525723
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed startupWMClass from "Element" to "element"
----
- pkgs/by-name/el/element-desktop/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #523737.
 
-diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
-index c4e70b9ab233..e005632a6c81 100644
---- a/pkgs/by-name/el/element-desktop/package.nix
-+++ b/pkgs/by-name/el/element-desktop/package.nix
-@@ -163,7 +163,7 @@ stdenv.mkDerivation (finalAttrs: {
-         "InstantMessaging"
-         "Chat"
-       ];
--      startupWMClass = "Element";
-+      startupWMClass = "element";
-       mimeTypes = [
-         "x-scheme-handler/element"
-         "x-scheme-handler/io.element.desktop"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525723
+base-commit: 627e056b6d2c834faccc38079dcc522ffd9cf5f5
