@@ -1,35 +1,60 @@
-From: "nyxar77" <nyxar77@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Nocturne: 1.1.1 -> 1.2.1
-Date: Fri, 29 May 2026 12:54:26 +0000
-Message-ID: <525332.rc3324440193@nixpkgs.nixlore.dev>
-In-Reply-To: <525332.rc3321390606@nixpkgs.nixlore.dev>
-References: <525332@nixpkgs.nixlore.dev> <525332.rc3321390606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] incus: 7.0.0 -> 7.1.0
+Date: Fri, 29 May 2026 13:00:37 +0000
+Message-ID: <525548.c4575327776@nixpkgs.nixlore.dev>
+In-Reply-To: <525548@nixpkgs.nixlore.dev>
+References: <525548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525332#discussion_r3324440193
-X-GitHub-Login: nyxar77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525548#issuecomment-4575327776
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nocturne/package.nix b/pkgs/by-name/no/nocturne/package.nix
-> @@ -2,94 +2,110 @@
-> [...]
->      python3Packages.syncedlyrics
-> -    python3Packages.pycairo
->      python3Packages.colorthief
-> -    python3Packages.favicon
-> -    python3Packages.mpris-server
-> -    python3Packages.pillow
-> +    mpris-server
->    ];
+## `nixpkgs-review` result
 
-- `favicon` was not being used:
-`grep -r "favicon" result/share/nocturne/nocturne/` no instance where it was imported
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- `pycairo`
-`grep -r "import cairo" result/share/nocturne/nocturne/ --include="*.py" -l` same thing empty list
+Command: `nixpkgs-review pr 525548 --additional-package nixosTests.incus`
+Commit: `ba2269222852453c7c1dee50926b9eb3756912e6`
 
-- `mpris-server` yeah that was a mistake, i didn't know they added it back, so i packaged the mpris_server fork from `jeffser`
+---
+### `x86_64-linux`
 
-- `pillow` was just moved, i didn't remove it at all
+  :white_check_mark: 8 tests built:
+
+- nixosTests.incus.all
+- nixosTests.incus.channel
+- nixosTests.incus.container
+- nixosTests.incus.lvm
+- nixosTests.incus.openvswitch
+- nixosTests.incus.ui
+- nixosTests.incus.virtual-machine
+- nixosTests.incus.zfs
+
+  :white_check_mark: 3 packages built:
+
+- incus
+- incus.agent_loader
+- incus.doc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 tests built:
+
+- nixosTests.incus.all
+- nixosTests.incus.channel
+- nixosTests.incus.container
+- nixosTests.incus.lvm
+- nixosTests.incus.openvswitch
+- nixosTests.incus.ui
+- nixosTests.incus.virtual-machine
+- nixosTests.incus.zfs
+
+  :white_check_mark: 3 packages built:
+
+- incus
+- incus.agent_loader
+- incus.doc
