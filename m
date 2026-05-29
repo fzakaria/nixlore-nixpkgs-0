@@ -1,15 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stirling-pdf: 2.8.0 -> 2.10.1
-Date: Fri, 29 May 2026 06:23:26 +0000
-Message-ID: <524498.c4571470865@nixpkgs.nixlore.dev>
-In-Reply-To: <524498@nixpkgs.nixlore.dev>
-References: <524498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-switch: init at 3.15.0
+Date: Fri, 29 May 2026 06:53:11 +0000
+Message-ID: <524489.c4571727281@nixpkgs.nixlore.dev>
+In-Reply-To: <524489@nixpkgs.nixlore.dev>
+References: <524489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524498#issuecomment-4571470865
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524489#issuecomment-4571727281
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really have much experience using the module, so I am waiting for people to check if the module is still working fine.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6977
