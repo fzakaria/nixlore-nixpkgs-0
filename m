@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ucsmsdk: 0.9.25 -> 0.9.26
-Date: Fri, 29 May 2026 21:26:39 +0000
-Message-ID: <525715.patch.23089890e230@nixpkgs.nixlore.dev>
-In-Reply-To: <525715@nixpkgs.nixlore.dev>
-References: <525715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proton-pass-cli: 2.1.0 -> 2.1.2
+Date: Fri, 29 May 2026 21:28:03 +0000
+Message-ID: <525714.c4580012936@nixpkgs.nixlore.dev>
+In-Reply-To: <525714@nixpkgs.nixlore.dev>
+References: <525714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525715/commits/23089890e230ae8fc0fbbce0e68c38d1d206e8b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525714#issuecomment-4580012936
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ucsmsdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ucsmsdk/default.nix b/pkgs/development/python-modules/ucsmsdk/default.nix
-index da4d16f8a7c9..e41d77193973 100644
---- a/pkgs/development/python-modules/ucsmsdk/default.nix
-+++ b/pkgs/development/python-modules/ucsmsdk/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "ucsmsdk";
--  version = "0.9.25";
-+  version = "0.9.26";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "CiscoUcs";
-     repo = "ucsmsdk";
-     tag = "v${version}";
--    hash = "sha256-hpGWaBlzfb5rcmgnmVQFGGH5T/EJRdilIH4Q83Ml8XQ=";
-+    hash = "sha256-PX9SoUhFp0XlEXaKKEh1TA7+gNCUj+t0jOR5hgosu9c=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 525714`
+Commit: [`aa98d2b0d4eb9723bedcb6e965a07dae67fc8683`](https://github.com/NixOS/nixpkgs/commit/aa98d2b0d4eb9723bedcb6e965a07dae67fc8683) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aa98d2b0d4eb9723bedcb6e965a07dae67fc8683..pull/525714/head))
+Merge: [`4fa2fc89b83c88999169299b0523b9792809c82a`](https://github.com/NixOS/nixpkgs/commit/4fa2fc89b83c88999169299b0523b9792809c82a)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/26662882003
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
