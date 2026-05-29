@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libheif: 1.21.2 -> 1.22.2
-Date: Thu, 28 May 2026 23:57:38 +0000
-Message-ID: <522835.r4385559672@nixpkgs.nixlore.dev>
-In-Reply-To: <522835@nixpkgs.nixlore.dev>
-References: <522835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apko: 1.2.4 -> 1.2.13
+Date: Fri, 29 May 2026 00:19:27 +0000
+Message-ID: <522778.merged.1780013967@nixpkgs.nixlore.dev>
+In-Reply-To: <522778@nixpkgs.nixlore.dev>
+References: <522778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522835#pullrequestreview-4385559672
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522778
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The second commit message should start with `python3Packages.pillow-heif`.
+Merged into master as 8ce5f8e08e6af845b201f4fce7e74597e39fe1a4.
