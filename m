@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootdev-cli: 1.29.4 -> 1.29.5
-Date: Fri, 29 May 2026 14:41:53 +0000
-Message-ID: <525544.merged.1780065713@nixpkgs.nixlore.dev>
-In-Reply-To: <525544@nixpkgs.nixlore.dev>
-References: <525544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] fosrl-pangolin: 1.18.3 -> 1.18.4
+Date: Fri, 29 May 2026 14:41:56 +0000
+Message-ID: <525545.c4576411781@nixpkgs.nixlore.dev>
+In-Reply-To: <525545@nixpkgs.nixlore.dev>
+References: <525545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525544
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525545#issuecomment-4576411781
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f62b20ce01cbc000ce365ec571bede710986d45.
+thank you nixpkgs merge bot :)
