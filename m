@@ -1,19 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gradio: 6.9.0 -> 6.19.0
-Date: Fri, 29 May 2026 00:50:29 +0000
-Message-ID: <525155.c4569503550@nixpkgs.nixlore.dev>
-In-Reply-To: <525155@nixpkgs.nixlore.dev>
-References: <525155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: Write all pam.d config in a single derivation
+Date: Fri, 29 May 2026 00:52:03 +0000
+Message-ID: <525102.c4569510979@nixpkgs.nixlore.dev>
+In-Reply-To: <525102@nixpkgs.nixlore.dev>
+References: <525102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525155#issuecomment-4569503550
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525102#issuecomment-4569510979
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmmm
-
-```
-npm error request to https://registry.npmjs.org/http-proxy failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org
-```
+What evidence do we have that using `environment.etc` for PAM is causing a significant performance problem? This change reduces readability and adds complexity to an already complex module, so I think it should be well justified.
