@@ -1,17 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silver-searcher: drop
-Date: Fri, 29 May 2026 23:51:51 +0000
-Message-ID: <525743.c4580730950@nixpkgs.nixlore.dev>
-In-Reply-To: <525743@nixpkgs.nixlore.dev>
-References: <525743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] miniflux: 2.3.0 -> 2.3.1
+Date: Fri, 29 May 2026 23:52:01 +0000
+Message-ID: <525778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525743#issuecomment-4580730950
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525778
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, lol. Brain.
+Bot-based backport to `release-25.11`, triggered by a label in #525713.
 
-Will fix in a few minutes.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525778
+base-commit: 4ae4ff0d4b3d2eb903bcc7f7d295de1905402749
