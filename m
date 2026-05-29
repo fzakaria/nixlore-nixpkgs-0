@@ -1,15 +1,15 @@
-From: "blokyk" <blokyk@users.noreply.github.com>
+From: "flashonfire" <flashonfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] picoshare: 1.5.1 -> 1.5.2
-Date: Fri, 29 May 2026 07:55:46 +0000
-Message-ID: <525362.c4572292259@nixpkgs.nixlore.dev>
-In-Reply-To: <525362@nixpkgs.nixlore.dev>
-References: <525362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxicloud: 0.5.6 -> 0.6.0
+Date: Fri, 29 May 2026 07:56:42 +0000
+Message-ID: <525385.c4572300759@nixpkgs.nixlore.dev>
+In-Reply-To: <525385@nixpkgs.nixlore.dev>
+References: <525385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525362#issuecomment-4572292259
-X-GitHub-Login: blokyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525385#issuecomment-4572300759
+X-GitHub-Login: flashonfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+No apparent regressions after testing of basic functionalities
