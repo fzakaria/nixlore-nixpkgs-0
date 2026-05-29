@@ -1,34 +1,53 @@
-From: "Curtis Jones" <mail@curtisjones.ca>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.proxmoxer: 2.3.0 correct revision & hash
-Date: Fri, 29 May 2026 14:42:43 +0000
-Message-ID: <525604.patch.74afbd0efcba@nixpkgs.nixlore.dev>
-In-Reply-To: <525604@nixpkgs.nixlore.dev>
-References: <525604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuxclocker: 1.5.1 -> 1.5.1-unstable-2026-08-19
+Date: Fri, 29 May 2026 14:42:44 +0000
+Message-ID: <525599.c4576417840@nixpkgs.nixlore.dev>
+In-Reply-To: <525599@nixpkgs.nixlore.dev>
+References: <525599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525604/commits/74afbd0efcbaf261b8deef712d1025a15a41375f
-X-GitHub-Login: ikubetoomuzik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525599#issuecomment-4576417840
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 3dee50b updated the nix metadata not source information.
----
- pkgs/development/python-modules/proxmoxer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#525599](https://github.com/NixOS/nixpkgs/pull/525599)
 
-diff --git a/pkgs/development/python-modules/proxmoxer/default.nix b/pkgs/development/python-modules/proxmoxer/default.nix
-index a18670d33498..5e790c93a691 100644
---- a/pkgs/development/python-modules/proxmoxer/default.nix
-+++ b/pkgs/development/python-modules/proxmoxer/default.nix
-@@ -18,8 +18,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "proxmoxer";
-     repo = "proxmoxer";
--    rev = "cf1bcde696537c74ef00d8e71fb86735fb4c2c79";
--    hash = "sha256-h5Sla7/4XiZSGwKstyiqs/T2Qgi13jI9YMVPqDcF3sA=";
-+    rev = "99fe9814d6212c614a944ce7b3d907e05042c4fa";
-+    hash = "sha256-v/QqNCzkcYk2pqr9tTeyvEEeXt4nzqooHAQEIiJitZ4=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 525599`
+Commit: [`31e70217ddbfc4f8ca2b226af165cd58e5647e42`](https://github.com/NixOS/nixpkgs/commit/31e70217ddbfc4f8ca2b226af165cd58e5647e42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31e70217ddbfc4f8ca2b226af165cd58e5647e42..pull/525599/head))
+Merge: [`23eebc0be7e11bc37341d49fa55a83100d74a2e0`](https://github.com/NixOS/nixpkgs/commit/23eebc0be7e11bc37341d49fa55a83100d74a2e0)
+
+Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/26643004607
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- tuxclocker
+- tuxclocker-nvidia-plugin
+- tuxclocker-plugins
+- tuxclocker-plugins-with-unfree
+- tuxclocker-without-unfree
+
+---
+### `aarch64-linux`
+
+  :x: 5 packages failed to build:
+
+- tuxclocker
+- tuxclocker-nvidia-plugin
+- tuxclocker-plugins
+- tuxclocker-plugins-with-unfree
+- tuxclocker-without-unfree
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
