@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rabbitmq-server: 4.2.2 -> 4.2.3
-Date: Fri, 29 May 2026 09:51:31 +0000
-Message-ID: <525512.patch.1a0997010cdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] rabbitmq-server: move overrides to package.nix
+Date: Fri, 29 May 2026 09:51:32 +0000
+Message-ID: <525512.patch.51fe9dbe193f@nixpkgs.nixlore.dev>
 In-Reply-To: <525512@nixpkgs.nixlore.dev>
 References: <525512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525512/commits/1a0997010cdc9dcab759b0e5eb2567814bd3ab38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525512/commits/51fe9dbe193fd5ca1c31da902715c3edb5c7d672
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a400e16a717dfb9fc32b86eba4ce1da8d732a4ed)
+(cherry picked from commit 0b78ec0f7b52d70bd0f9cf766fdd35993d6e7d6f)
 ---
- pkgs/by-name/ra/rabbitmq-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ra/rabbitmq-server/package.nix | 5 ++++-
+ pkgs/top-level/all-packages.nix             | 4 ----
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/ra/rabbitmq-server/package.nix b/pkgs/by-name/ra/rabbitmq-server/package.nix
-index e5cb7e1d13b3..bebbcfa61ec6 100644
+index bebbcfa61ec6..3873771025ce 100644
 --- a/pkgs/by-name/ra/rabbitmq-server/package.nix
 +++ b/pkgs/by-name/ra/rabbitmq-server/package.nix
-@@ -43,12 +43,12 @@ in
+@@ -1,6 +1,7 @@
+ {
+   lib,
+-  beamPackages,
++  beam27Packages,
++  elixir_1_18,
+   stdenv,
+   fetchurl,
+   python3,
+@@ -39,6 +40,8 @@ let
+       systemd # for systemd unit activation check
+     ]
+   );
++
++  beamPackages = beam27Packages.extend (self: super: { elixir = elixir_1_18; });
+ in
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rabbitmq-server";
--  version = "4.2.2";
-+  version = "4.2.3";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 94d9832346d3..a7fa1982fa54 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9669,10 +9669,6 @@ with pkgs;
  
-   # when updating, consider bumping elixir version in all-packages.nix
-   src = fetchurl {
-     url = "https://github.com/rabbitmq/rabbitmq-server/releases/download/v${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
--    hash = "sha256-jLsBn3TxlFZYNYLkOtCdWvzf/SY1RqYwfJObbhXeyVI=";
-+    hash = "sha256-R1PtbkZs0aaJYUN8vZnJHG9Z+2SPOIRiaFOTz703LcA=";
-   };
+   qremotecontrol-server = libsForQt5.callPackage ../servers/misc/qremotecontrol-server { };
  
-   nativeBuildInputs = [
+-  rabbitmq-server = callPackage ../by-name/ra/rabbitmq-server/package.nix {
+-    beamPackages = beam27Packages.extend (self: super: { elixir = elixir_1_18; });
+-  };
+-
+   rethinkdb = callPackage ../servers/nosql/rethinkdb {
+     stdenv = clangStdenv;
+     libtool = cctools;
