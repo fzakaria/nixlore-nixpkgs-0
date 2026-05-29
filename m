@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clifm: 1.27.1 -> 1.28
-Date: Fri, 29 May 2026 16:04:46 +0000
-Message-ID: <525572.merged.1780070686@nixpkgs.nixlore.dev>
-In-Reply-To: <525572@nixpkgs.nixlore.dev>
-References: <525572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctx7: 0.4.2 -> 0.4.4
+Date: Fri, 29 May 2026 16:06:56 +0000
+Message-ID: <525579.merged.1780070816@nixpkgs.nixlore.dev>
+In-Reply-To: <525579@nixpkgs.nixlore.dev>
+References: <525579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525579
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21c16007144672646fbedf640b7ca53e447bf690.
+Merged into master as e89b1d65550dcfdd3c631f3f6c1eb17ca0e0330b.
