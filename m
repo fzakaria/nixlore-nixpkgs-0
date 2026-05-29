@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] vacuum-tube: 1.7.0 -> 1.7.1
-Date: Fri, 29 May 2026 11:44:10 +0000
-Message-ID: <525540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: 1.7.0 -> 1.7.1
+Date: Fri, 29 May 2026 11:44:11 +0000
+Message-ID: <525533.c4574543945@nixpkgs.nixlore.dev>
+In-Reply-To: <525533@nixpkgs.nixlore.dev>
+References: <525533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525533#issuecomment-4574543945
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525533.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/525540
-base-commit: 8ab24dc53829c1d3f43c8536ef5885b1c7266baf
+Successfully created backport PR for `release-26.05`:
+- #525540
