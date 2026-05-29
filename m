@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgbinder: 1.1.45 -> 1.1.56
-Date: Fri, 29 May 2026 12:42:11 +0000
-Message-ID: <525556.patch.7eb3b92e9675@nixpkgs.nixlore.dev>
-In-Reply-To: <525556@nixpkgs.nixlore.dev>
-References: <525556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] audiobookshelf: 2.35.0 -> 2.35.1
+Date: Fri, 29 May 2026 12:44:18 +0000
+Message-ID: <525557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525556/commits/7eb3b92e9675425954b84397c0a79b35f292e667
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525557
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libgbinder/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #525423.
 
-diff --git a/pkgs/by-name/li/libgbinder/package.nix b/pkgs/by-name/li/libgbinder/package.nix
-index 1bc1286f9da6..e4d33e341b54 100644
---- a/pkgs/by-name/li/libgbinder/package.nix
-+++ b/pkgs/by-name/li/libgbinder/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libgbinder";
--  version = "1.1.45";
-+  version = "1.1.56";
- 
-   src = fetchFromGitHub {
-     owner = "mer-hybris";
-     repo = "libgbinder";
-     rev = finalAttrs.version;
--    sha256 = "sha256-YOkId2FlLSc+UZ+q8X8E2RwE3QlqBJOS7sjVviwwKJM=";
-+    sha256 = "sha256-BvmXKD/XSiFXyMj63Ec8Q3u6hnsMA+3n0PLihbpG30U=";
-   };
- 
-   outputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525557
+base-commit: 9f3fbdebc9623cbcddb786cd05cb4d1a5c72a819
