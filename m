@@ -1,30 +1,37 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] unittestCheckHook: comment noting the discover subcommand position
-Date: Fri, 29 May 2026 05:29:04 +0000
-Message-ID: <525430.patch.a90804c84acb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] doc/python: note caveats when substituting pytestCheckHook for unittestCheckHook
+Date: Fri, 29 May 2026 05:29:05 +0000
+Message-ID: <525430.patch.c83389c21395@nixpkgs.nixlore.dev>
 In-Reply-To: <525430@nixpkgs.nixlore.dev>
 References: <525430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430/commits/a90804c84acb31334c63c6b67b2839cb2b5354e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430/commits/c83389c213951566a4653e72c4bd0aabe2f596e1
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/interpreters/python/hooks/unittest-check-hook.sh | 1 +
- 1 file changed, 1 insertion(+)
+ doc/languages-frameworks/python.section.md | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
-index c0d01f4d955f..426932ba8b14 100644
---- a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
-@@ -10,6 +10,7 @@ unittestCheckPhase() {
-   local -a flagsArray=()
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 3ad93703b9b7..eddaa56ccb41 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -1631,7 +1631,13 @@ automatically add `pythonRelaxDepsHook` if either `pythonRelaxDeps` or
+ }
+ ```
  
-   if [[ -z "${dontUseUnittestDiscover-}" ]]; then
-+    # The `discover` sub-command must precede any other command-line argument.
-     flagsArray+=("discover")
-   fi
+-`pytest` is compatible with `unittest`, so in most cases you can use `pytestCheckHook` instead.
++`pytest` supports test cases defined for `unittest`, making it possible to use `pytestCheckHook` instead of `unittestCheckHook` for additional features such as fine-grained test selection, but with the following caveats:
++- There are subtle difference between the behaviour of `pytest` and `unittest`.
++  For example, the default filename pattern for `unittest` is `test*.py`, while `pytest` defaults to `test_*.py` or `*_test.py`.
++- `pytest` and `unittest` has different command-line interface.
++  Upstream-provided flags for `unittest` needs manual translation.
++- `pytest` is a third-party Python package that depends on other Python packages, while `unittest` is part of the Python standard library.
++  Beware of circular dependencies.
+ 
+ #### Using sphinxHook {#using-sphinxhook}
  
