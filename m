@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_ocamlPackages.odoc:_3.?= =?utf-8?q?1.0_=E2=86=92_3.2.1?=
-Date: Fri, 29 May 2026 11:29:45 +0000
-Message-ID: <525522.merged.1780054185@nixpkgs.nixlore.dev>
-In-Reply-To: <525522@nixpkgs.nixlore.dev>
-References: <525522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qalculate-gtk: fix build by removing already applied patch
+Date: Fri, 29 May 2026 11:30:17 +0000
+Message-ID: <525322.merged.1780054217@nixpkgs.nixlore.dev>
+In-Reply-To: <525322@nixpkgs.nixlore.dev>
+References: <525322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525522
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525322
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8ab24dc53829c1d3f43c8536ef5885b1c7266baf.
+Merged into master as e79de488d0c3e3aa7ec7b644bb3382cd33e98171.
