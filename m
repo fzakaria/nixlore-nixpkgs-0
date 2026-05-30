@@ -1,32 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cseelhoff" <cseelhoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ethercat: add myself as maintainer, fix license, add kernel modules
-Date: Sat, 30 May 2026 14:29:24 +0000
-Message-ID: <522126.c4583097906@nixpkgs.nixlore.dev>
-In-Reply-To: <522126@nixpkgs.nixlore.dev>
-References: <522126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] partydeck: init at 0.8.6
+Date: Sat, 30 May 2026 18:52:07 +0000
+Message-ID: <522351.c4583886433@nixpkgs.nixlore.dev>
+In-Reply-To: <522351@nixpkgs.nixlore.dev>
+References: <522351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522126#issuecomment-4583097906
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522351#issuecomment-4583886433
+X-GitHub-Login: cseelhoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ninelore wants to merge this PR.
+Left For Dead 2 worked just fine for me. I had to enable gamepad in the L4D2 settings, hosted a coop local server and it invite. It auto pulled in the 2nd player. Here is the handler. If you need the instructions I used for my build let me know. But I think you may have that already.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ninelore is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - stv0g
-
-:x: Pull Request could not be merged (#305350)
+{
+  "name": "Left 4 Dead 2",
+  "author": "partydeck",
+  "version": "1",
+  "info": "",
+  "spec_ver": 3,
+  "path_gameroot": "",
+  "runtime": "",
+  "exec": "left4dead2.exe",
+  "args": "-novid -game left4dead2 -w $WIDTH -h $HEIGHT -windowed -nojoy +sv_lan 1",
+  "env": "",
+  "sdl2_override": "No",
+  "pause_between_starts": null,
+  "use_goldberg": true,
+  "steam_appid": 550,
+  "game_null_paths": []
+}
