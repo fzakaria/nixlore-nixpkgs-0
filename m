@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antora: 3.1.14 -> 3.1.15
-Date: Sat, 30 May 2026 06:14:51 +0000
-Message-ID: <525850.patch.5dcc3bbf9b47@nixpkgs.nixlore.dev>
-In-Reply-To: <525850@nixpkgs.nixlore.dev>
-References: <525850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n98-magerun2: 9.4.0 -> 9.5.1
+Date: Sat, 30 May 2026 06:16:10 +0000
+Message-ID: <525614.c4581932919@nixpkgs.nixlore.dev>
+In-Reply-To: <525614@nixpkgs.nixlore.dev>
+References: <525614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525850/commits/5dcc3bbf9b47c82698dac0a8661e6634a8a4e3d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525614#issuecomment-4581932919
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/antora/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@piotrkwiecinski wants to merge this PR.
 
-diff --git a/pkgs/by-name/an/antora/package.nix b/pkgs/by-name/an/antora/package.nix
-index 176befb9f513..a62917a491be 100644
---- a/pkgs/by-name/an/antora/package.nix
-+++ b/pkgs/by-name/an/antora/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "antora";
--  version = "3.1.14";
-+  version = "3.1.15";
- 
-   src = fetchFromGitLab {
-     owner = "antora";
-     repo = "antora";
-     tag = "v${version}";
--    hash = "sha256-9x80aBm2ZBj389kX2wioe7BtaNjR7p9aEZg7o49v0vY=";
-+    hash = "sha256-Ok9KuDiyKEY8ggo1TnlME91zj4zvv4CWR1hldDheVgs=";
-   };
- 
--  npmDepsHash = "sha256-s/f6/PxvSIlhFsCbsD25MPrk67vKXrnDqbfbW72Tr4I=";
-+  npmDepsHash = "sha256-AuYEi2T+yLtJyJIJIzTol+cs+9Terqe3bQalVnq2XR4=";
- 
-   # This is to stop tests from being ran, as some of them fail due to trying to query remote repositories
-   # Also disable the postbuild lint step which tries to download @biomejs/biome at build time
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: piotrkwiecinski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: piotrkwiecinski is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
