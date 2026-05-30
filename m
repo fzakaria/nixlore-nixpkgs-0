@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file: Apply patches to fix GUID parsing on big-endian
-Date: Sat, 30 May 2026 19:21:03 +0000
-Message-ID: <526004.c4584079638@nixpkgs.nixlore.dev>
-In-Reply-To: <526004@nixpkgs.nixlore.dev>
-References: <526004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: follow some GitHub redirects for `fetchFromGitHub`
+Date: Sat, 30 May 2026 19:24:01 +0000
+Message-ID: <526007.r4395832359@nixpkgs.nixlore.dev>
+In-Reply-To: <526007@nixpkgs.nixlore.dev>
+References: <526007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526004#issuecomment-4584079638
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526007#pullrequestreview-4395832359
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR makes me regret once more the last version bump... At least upstream seems to be aware of the breakages.
+Approved.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
