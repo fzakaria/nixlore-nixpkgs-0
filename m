@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gelly: 1.3.0 -> 1.4.0
-Date: Sat, 30 May 2026 09:57:08 +0000
-Message-ID: <525896.patch.72fd08b93f4b@nixpkgs.nixlore.dev>
-In-Reply-To: <525896@nixpkgs.nixlore.dev>
-References: <525896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskellPackages.haskell-language-server: fix or bump deps
+Date: Sat, 30 May 2026 09:57:23 +0000
+Message-ID: <525752.rc3328537260@nixpkgs.nixlore.dev>
+In-Reply-To: <525752.patch.f213d6af36ee@nixpkgs.nixlore.dev>
+References: <525752@nixpkgs.nixlore.dev> <525752.patch.f213d6af36ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525896/commits/72fd08b93f4bbc953a5645d9365dfef756498513
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525752#discussion_r3328537260
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f04f96a2c2d985aff39a85e9b01c7c38d21563fd)
----
- pkgs/by-name/ge/gelly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -169,25 +169,20 @@ with haskellLib;
+> [...]
+> -            lsp-types = self.lsp-types_2_4_0_0;
+> -          }
+> -        );
+> -    lsp-types = self.lsp-types_2_4_0_0;
+> -  };
+> +  hie-bios = self.hie-bios_0_19_0;
+> +
+> +  lsp = self.lsp_2_8_0_0;
 
-diff --git a/pkgs/by-name/ge/gelly/package.nix b/pkgs/by-name/ge/gelly/package.nix
-index a043039552d0..360988c2c887 100644
---- a/pkgs/by-name/ge/gelly/package.nix
-+++ b/pkgs/by-name/ge/gelly/package.nix
-@@ -18,16 +18,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gelly";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "Fingel";
-     repo = "gelly";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BnBfz9gE3pz6cL7uAnzSEdI0h7rXCcsFZ8oB5uw5zjY=";
-+    hash = "sha256-3RXAipo8QzRu8OVJqrh2AHVXgvgbEYC7GJ4ho4rbNnI=";
-   };
- 
--  cargoHash = "sha256-2gkW+GJQ5TjOP4Me/g3le4/bxLgOoFlHOl/cVk/2lpM=";
-+  cargoHash = "sha256-yiW0neFnNPb9go7Yef+DLoUCZ32E3DLe1a0onbte+Xc=";
- 
-   nativeBuildInputs = [
-     pkg-config
+For comparison: https://github.com/commercialhaskell/stackage/blob/455ffd40692d2dd35eb4e824a4d91b367abbe374/build-constraints.yaml#L7808-L7811
