@@ -1,255 +1,187 @@
 From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] doc/rl-2605: Move entries from nixos to nixpkgs doc
-Date: Sat, 30 May 2026 09:32:42 +0000
-Message-ID: <525890.patch.0f48c24eb5dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] doc/rl-2605: Move entries from nixpkgs to nixos doc
+Date: Sat, 30 May 2026 09:32:43 +0000
+Message-ID: <525890.patch.97bc04fb44ef@nixpkgs.nixlore.dev>
 In-Reply-To: <525890@nixpkgs.nixlore.dev>
 References: <525890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525890/commits/0f48c24eb5ddefb7c6891867b1265dc213d9ec45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525890/commits/97bc04fb44ef38e17eb501f8a591f2eb7de103cf
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2605.section.md          | 70 +++++++++++++++++++
- .../manual/release-notes/rl-2605.section.md   | 68 ------------------
- 2 files changed, 70 insertions(+), 68 deletions(-)
+ doc/release-notes/rl-2605.section.md          | 31 -------------------
+ .../manual/release-notes/rl-2605.section.md   | 29 +++++++++++++++++
+ 2 files changed, 29 insertions(+), 31 deletions(-)
 
 diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-index 183c56a9dec8..8b87ba62598f 100644
+index 8b87ba62598f..ce1ca0ee30df 100644
 --- a/doc/release-notes/rl-2605.section.md
 +++ b/doc/release-notes/rl-2605.section.md
-@@ -6,6 +6,44 @@
- - GCC has been updated from GCC 14 to GCC 15.
-   This introduces some backwards incompatible changes; Refer to the [upstream porting guide](https://gcc.gnu.org/gcc-15/porting_to.html) for details.
+@@ -183,8 +183,6 @@
+ - `kanata` now requires `karabiner-dk` version 6.0+ or later.
+   The package has been updated to use the new `karabiner-dk` package and the `darwinDriver` output stays at the version defined in the package.
  
-+- `glibc` has been updated to version 2.42.
-+
-+  This version no longer makes the stack executable when a shared library requires this. A symptom
-+  is an error like
-+
-+  > cannot enable executable stack as shared object requires: Invalid argument
-+
-+  This is usually a bug. Please consider reporting it to the software maintainers.
-+
-+  In a lot of cases, the library requires the execstack by mistake only. The following workarounds exist:
-+
-+  * When building the shared library in question from source, use the following linker flags to force turning off the
-+    executable flag:
-+
-+    ```nix
-+    mkDerivation {
-+      # …
-+
-+      env.NIX_LDFLAGS = "-z,noexecstack";
-+    }
-+    ```
-+
-+  * If the sources are not available, the execstack-flag can be cleared with `patchelf`:
-+
-+    ```
-+    patchelf --clear-execstack binary-only.so
-+    ```
-+
-+  * If the shared library to be loaded actually requires an executable stack and it isn't turned
-+    on by the application loading it, you may force allowing that behavior by setting the
-+    following environment variable:
-+
-+    ```
-+    GLIBC_TUNABLES=glibc.rtld.execstack=2
-+    ```
-+
-+    **Do not set this globally!** This makes your setup inherently less secure.
-+
- - Node.js default version has been updated from 22 LTS to 24 LTS.
-   This introduces some breaking changes; Refer to the [upstream migration article](https://nodejs.org/en/blog/migrations/v22-to-v24) for details.
+-- Reloading or restarting systemd units from the NixOS activation script is deprecated, and will be removed in NixOS 26.11. This deprecation is part of a bigger effort to deprecate activation scripts altogether, which will take place over several releases. There are no in-tree usages of the now-deprecated reload/restart functionality.
+-
+ - Keycloak has been updated to 26.6.X, bringing a lot of new features like federated client authentication, JWT authorization grants, workflows and the ability to do
+   zero-downtime patch releases. Read more about [all the exciting new capabilities in keycloak 26.6 here](https://github.com/keycloak/keycloak/releases/tag/26.6.0)
+   and [consult the migration guide to 26.6](https://www.keycloak.org/docs/latest/upgrading/index.html#migrating-to-26-6-0) to find out whether this is a breaking
+@@ -271,23 +269,12 @@
+ - `jetbrains.plugins.addPlugins` no longer supports plugin names or ID strings.
+   You can still use `addPlugins` with plugin derivations, such as plugins packaged outside of Nixpkgs.
  
-@@ -74,6 +112,8 @@
+-- The `programs.captive-browser` module no longer falls back on a setcap wrapper around udhcpc to discover your network's DNS server due to [GHSA-wc3r-c66x-8xmc](https://github.com/NixOS/nixpkgs/security/advisories/GHSA-wc3r-c66x-8xmc) (CVE-2026-25740). If you're using this module, you must either configure `programs.captive-browser.dhcp-dns` manually or enable one of NetworkManager, dhcpcd, or systemd-networkd.
+-
+ - NetBox was updated to `>= 4.5.5`. Have a look at the breaking changes
+   of the [4.5 release](https://github.com/netbox-community/netbox/releases/tag/v4.5.0),
+   make the required changes to your database, if needed, then upgrade by setting `services.netbox.package = pkgs.netbox_4_5;` in your configuration.
+ 
+-- The `services.yggdrasil` module has been refactored with the following breaking changes:
+-  - The `services.yggdrasil.configFile` option has been removed. Configuration should now be specified directly via `services.yggdrasil.settings`.
+-  - The `services.yggdrasil.persistentKeys` option has been removed. To maintain persistent keys and IPv6 addresses across reboots, use `services.yggdrasil.settings.PrivateKeyPath` to securely load your private key from a file via systemd credentials. The private key must be in PEM format (PKCS #8).
+-  - Storing `PrivateKey` directly in `settings` is now explicitly forbidden to prevent keys from being stored world-readable in the Nix store.
+-  - If you previously used `configFile`, migrate your configuration to the `settings` option and extract the private key to a separate file referenced by `PrivateKeyPath`.
+-  - If you previously used `persistentKeys`, convert your keys to PEM format and store them in a secure location accessible only to root, then reference them via `PrivateKeyPath`.
+-
+ - `pocket-id` has been updated to version 2 that contains [breaking changes](https://pocket-id.org/docs/setup/major-releases/migrate-v2).
+ 
+-- `services.xserver` will now throw an error if an X11 driver specified in  `videoDriver(s)` cannot be found. Previously, unknown drivers would be silently ignored.
+-
+ - `asio` (standalone version of `boost::asio`) has been updated from 1.24.0 to 1.36.0. Some breaking changes were introduced between these
+   two versions, and the one affected most was the removal of `asio::io_service` in favor of `asio::io_context` in 1.33.0. `asio_1_32_0` is
+   retained for packages that have not completed migration. `asio_1_10` has been removed as no packages depend on it anymore.
+@@ -310,8 +297,6 @@
+ 
+ - Ethercalc and its associated module have been removed, as the package is unmaintained and cannot be installed from source with npm now.
+ 
+-- The `services.avahi.wideArea` option now defaults to `false` as a mitigation against [`CVE-2024-52615`/`GHSA-x6vp-f33h-h32g`](https://github.com/avahi/avahi/security/advisories/GHSA-x6vp-f33h-h32g).
+-
+ - `coreth` has been removed, as upstream has moved it into `avalanchego`.
+ 
+ - `nodePackages.prebuild-install` was removed because it appeared to be unmaintained upstream.
+@@ -341,8 +326,6 @@
+ 
+ - `shisho` has been removed because it's archived. `semgrep`, `opengrep`, and `ast-grep` provide similar functionality.
+ 
+-- `services.openssh.settings.AcceptEnv` is now explicitly defined as an option that takes a list of strings, to facilitate option merging. Setting it to a string value is no longer supported.
+-
+ - All Xfce packages have been moved to top level (e.g. if you previously added `pkgs.xfce.xfce4-whiskermenu-plugin` to `environment.systemPackages`, you will need to change it to `pkgs.xfce4-whiskermenu-plugin`). The `xfce` scope will be removed in NixOS 26.11.
+ 
+ - The Dovecot IMAP server has been updated to version 2.4, with the `dovecot` attribute now referring to this backwards-incompatible version. The attribute `dovecot_2_3` refers to the previous version. The Pigeonhole plugin has been similarly updated to 2.4, with the version compatible with Dovecot 2.3 being at `dovecot_pigeonhole_0_5`. See <https://doc.dovecot.org/latest/installation/upgrade/2.3-to-2.4.html> for more information on how to upgrade.
+@@ -353,12 +336,8 @@
+ 
+ - `vimPlugins.nvim-treesitter` has been updated to `main` branch, which is a full and incompatible rewrite. If you can't or don't want to update, you should use `vimPlugins.nvim-treesitter-legacy`.
+ 
+-- `services.taskchampion-sync-server` module has had an option `services.taskchampion-sync-server.dynamicUser` added to use systemd's DynamicUser feature. This is enabled by default when stateVersion is at least 26.05, and disabled otherwise. If you need this feature, you need to set `services.taskchampion-sync-server.dynamicUser` to `true` and migrate `/var/lib/taskchampion-sync-server` to `/var/lib/private/taskchampion-sync-server`.
+-
+ - Package `jellyseerr` has been renamed to `seerr` following the upstream rename.
+ 
+-- The default packages in `services.jenkins.packages` have been dropped, since not every Jenkins installation needs any package at all. It's more reasonable to leave it empty and let users configure what they need.
+-
+ - The `pie` hardening flag has been removed and will now error, after being deprecated in 25.11. Compilers are expected to enable PIE by default, as has been common practice since 2016 outside of Nixpkgs. If a package needs `pie` disabled pass `-no-pie` in `CFLAGS`. It is unlikely this will be necessary in many cases; due to the prevalence of default PIE toolchains, most packages incompatible with PIE already pass `-no-pie`.
+ 
+ - `pqos-wrapper` was removed as it has been unmaintained since 2022 and not widely used.
+@@ -395,14 +374,10 @@
+ 
+ - The packages `ibtool`, `actool` and `re-plistbuddy` have been added, providing reimplementations of the corresponding proprietary Apple tools. They are more compatible with the originals than the previously existing `xcbuild` package, and should enable more darwin software to be built from source.
+ 
+-- Switch inhibitors were introduced, which add a pre-switch check that compares a list of strings between the previous and the new generation, and refuses to switch into the new generation when there is a difference between the two lists. This allows avoiding switching into a system when for instance the systemd version changed by adding `config.systemd.package.version` to the switch inhibitors for your system. You can still forcefully switch into any generation by setting `NIXOS_NO_CHECK=1`.
+-
+ - GNU Taler has been updated to version 1.3.
+   This release focuses on getting everything ready for a deployment of GNU Taler by Magnet bank.
+   For more details, see the [upstream release notes](https://www.taler.net/en/news/2025-13.html).
+ 
+-- The `services.nextcloud-spreed-signaling` NixOS module has been added to facilitate declarative management of a standalone Spreed signaling server ("High Performance Backend" for Nextcloud Talk).
+-
+ - `collabora-desktop` The desktop version of Collabora Office is now available, package version `25.05.9.2-2`.
+ 
+ - `fetchPnpmDeps` and `pnpmConfigHook` were added as top-level attributes, replacing the now deprecated `pnpm.fetchDeps` and `pnpm.configHook` attributes.
+@@ -437,8 +412,6 @@
+ 
+ - Updated `gonic` to 0.21.0. A full ("slow") scan is recommended after upgrading to v0.21.0 to pick up the newly scanned fields (contributors, ISRCs, record labels, per-track years, ARTIST_CREDIT).
+ 
+-- the `autossh-ng` NixOS module was introduced as a simpler alternative to the existing `autossh` module.
+-
+ - Added `haskell.packages.microhs`, a set of Haskell packages built with MicroHs.
+ 
+ - `gnuradio`: Overriding the `.pkgs` package set is now possible with a `packageOverrides` function, like with `python.pkgs` and other language-specific package sets.
+@@ -457,8 +430,6 @@ gnuradioMinimal.override {
+ }
+ ```
+ 
+-- Added `headplane` and `headplane-agent` packages, and `services.headplane` service.
+-
+ ## Nixpkgs Library {#sec-nixpkgs-release-26.05-lib}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+@@ -491,5 +462,3 @@ gnuradioMinimal.override {
+ 
+ - The builder `php.buildComposerProject2` for PHP applications has been improved for better reliability and stability.
+ 
+-- The `services.drupal` module has a few improvements aimed at making it better for installing custom Drupal instances, namely a new `webRoot` option for identifying custom webroots in source code, a new `configRoot` option for identifying and synchronizing config yamls onto NixOS, and some new settings for managing variable content and filepaths.
+-
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index 25f3ba63d902..8c80dfad5d98 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -60,6 +60,10 @@
  
  <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-+- `mdbook-linkcheck` has been removed as it is unmaintained and incompatible with the latest version of `mdbook`. Users can instead migrate to `mdbook-linkcheck2`.
++- [](#opt-services.autossh-ng.sessions) NixOS module was introduced as a simpler alternative to the existing [](#opt-services.autossh.sessions) module.
 +
- - The `nodePackages` package set has been removed entirely from nixpkgs. This package set was created to ease the maintenance burden of maintaining lots of
-   NodeJS-based packages within nixpkgs, but became a burden itself. Over the past several releases, there has been a focus on removing it in favor of the more modern nixpkgs packaging strategies.
-   After a long time, this package set has been deprecated and removed. If you are using its package set in your own config, please use the top-level packages instead.(i.e `pkgs.package-name` instead of `pkgs.nodePackages.package-name`).
-@@ -111,6 +151,23 @@
- 
- - `nodePackages.wavedrom-cli` has been removed, as it was unmaintained within nixpkgs.
- 
-+- MATE packages have been moved to top level (e.g. if you previously added `pkgs.mate.caja` to `environment.systemPackages`, you will need to change it to `pkgs.caja`).
++- [services.nextcloud-spreed-signaling](#opt-services.nextcloud-spreed-signaling.enable) NixOS module has been added to facilitate declarative management of a standalone Spreed signaling server ("High Performance Backend" for Nextcloud Talk).
 +
-+- `kratos` has been updated from 1.3.1 to [25.4.0](https://github.com/ory/kratos/releases/tag/v25.4.0). Upstream switched to a new versioning scheme (year.major.minor). Notable breaking changes:
+ - [OpenThread Border Router](https://openthread.io/), a Thread border router for POSIX-based platforms that bridges Thread mesh networks to IP networks. Available as [services.openthread-border-router](#opt-services.openthread-border-router.enable).
+ 
+ - [Atuin](https://atuin.sh), magical shell history — sync, search and backup your terminal history. Available as [programs.atuin](#opt-programs.atuin.enable).
+@@ -169,6 +173,25 @@
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
++- [](#opt-services.openssh.settings.AcceptEnv) is now explicitly defined as an option that takes a list of strings, to facilitate option merging. Setting it to a string value is no longer supported.
 +
-+  - The `migrate sql` CLI command is now `migrate sql up`
-+  - OIDC registration validation errors are now placed in the `default` node group instead of `oidc`
-+  - Failed OIDC account linking returns HTTP 400 instead of 200
++- The default packages in [](#opt-services.jenkins.packages) have been dropped, since not every Jenkins installation needs any package at all. It's more reasonable to leave it empty and let users configure what they need.
 +
-+- `pdns` has been updated to version [v5.0.x](https://doc.powerdns.com/authoritative/changelog/5.0.html), which introduces breaking changes. Check out the [Upgrade Notes](https://doc.powerdns.com/authoritative/upgrading.html#to-5-0-0) for details.
++- [services.taskchampion-sync-server](#opt-services.taskchampion-sync-server.enable) module has had an option [](#opt-services.taskchampion-sync-server.dynamicUser) added to use systemd's DynamicUser feature. This is enabled by default when stateVersion is at least 26.05, and disabled otherwise. If you need this feature, you need to set `services.taskchampion-sync-server.dynamicUser` to `true` and migrate `/var/lib/taskchampion-sync-server` to `/var/lib/private/taskchampion-sync-server`.
 +
-+- `geph` package's built-in GUI `geph5-client-gui` has been [removed](https://github.com/geph-official/geph5/commit/f2221fb8386312daf2cef05483ebb353ff48bdb4) by the upstream. All users who wish to continue using the GUI should install the `gephgui-wry`, which is consistent with the official release version.
++- The [programs.captive-browser](#opt-programs.captive-browser.enable) module no longer falls back on a setcap wrapper around udhcpc to discover your network's DNS server due to [GHSA-wc3r-c66x-8xmc](https://github.com/NixOS/nixpkgs/security/advisories/GHSA-wc3r-c66x-8xmc) (CVE-2026-25740). If you're using this module, you must either configure [](#opt-programs.captive-browser.dhcp-dns) manually or enable one of NetworkManager, dhcpcd, or systemd-networkd.
 +
-+- `xfsprogs` was updated to version 6.18.0, which enables parent pointers and exchange-range by default. Upstream recommends not to use these features with kernels older than 6.18.
-+   GRUB2 is likely unable to boot from filesystems with these features enabled.
++- The [services.yggdrasil](#opt-services.yggdrasil.enable) module has been refactored with the following breaking changes:
++  - The `services.yggdrasil.configFile` option has been removed. Configuration should now be specified directly via [](#opt-services.yggdrasil.settings).
++  - The `services.yggdrasil.persistentKeys` option has been removed. To maintain persistent keys and IPv6 addresses across reboots, use [](#opt-services.yggdrasil.settings.PrivateKeyPath) to securely load your private key from a file via systemd credentials. The private key must be in PEM format (PKCS #8).
++  - Storing `PrivateKey` directly in `settings` is now explicitly forbidden to prevent keys from being stored world-readable in the Nix store.
++  - If you previously used `configFile`, migrate your configuration to the `settings` option and extract the private key to a separate file referenced by `PrivateKeyPath`.
++  - If you previously used `persistentKeys`, convert your keys to PEM format and store them in a secure location accessible only to root, then reference them via `PrivateKeyPath`.
 +
-+- `lunarvim` package has been removed, as it was abandoned upstream and relied on an old version of `neovim` to work properly.
++- [services.xserver](#opt-services.xserver.enable) will now throw an error if an X11 driver specified in  `videoDriver(s)` cannot be found. Previously, unknown drivers would be silently ignored.
 +
- - `requireFile` now treats any `message` or `url` argument as a literal string, rather than subjecting it to Bash here-doc expansion.  This allows including strings like `$PWD` in the message without needing to know about and handle the undocumented Bash expansion.
- 
- - `nodePackages.browserify` has been removed, as it was unmaintained within nixpkgs.
-@@ -314,6 +371,8 @@
- 
- - `linuxPackages.nvidiaPackages` now follows NVIDIA's official release branches by exposing `production`, `new_feature`, and `beta`. The convenience aliases `latest` (newer of `production` and `new_feature`) and `bleeding_edge` (newer of `latest` and `beta`) are provided; note that `beta` now refers strictly to the beta branch.
- 
-+- `stestrCheckHook` was added: This test hook runs `stestr run`. You can disable tests with `disabledTests` and `disabledTestsRegex`.
++- The [](#opt-services.avahi.wideArea) option now defaults to `false` as a mitigation against [`CVE-2024-52615`/`GHSA-x6vp-f33h-h32g`](https://github.com/avahi/avahi/security/advisories/GHSA-x6vp-f33h-h32g).
 +
- - `balatro` now supports the Google Play and Xbox PC versions of the game.  Pass the `apk` or `Assets.zip` as `balatro.override { src = "…" }`.
+ - `systemd.coredump.extraConfig` has been removed in favor of the structured [](#opt-systemd.coredump.settings.Coredump) option. Use `systemd.coredump.settings.Coredump` to set any `coredump.conf(5)` option directly. For example, replace `systemd.coredump.extraConfig = "Storage=journal";` with `systemd.coredump.settings.Coredump.Storage = "journal";`.
  
- - `uptime-kuma` has been updated to v2, which requires an automated migration that can take a few hours. **A backup is highly recommended.**
-@@ -324,6 +383,16 @@
+ - `services.home-assistant.config.lovelace.mode` has been renamed to `lovelace.dashboards` and `lovelace.resource_mode` to match the [configuration format](https://www.home-assistant.io/dashboards/dashboards/) required by Home Assistant 2026.8. Users who explicitly set `lovelace.mode` should remove it; the module generates the correct entries automatically.
+@@ -386,6 +409,10 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
  
- - The `libcxxhardeningextensive` hardening flag has been **disabled** by default. Enabling it by default in 25.11 was unintentional and may have had a negative effect on performance in some cases. `libcxxhardeningfast` remains enabled by default.
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-+- Wine has been updated to the 11.0 branch. Please check the [upstream announcement](https://gitlab.winehq.org/wine/wine/-/releases/wine-11.0) for more details.
++- Reloading or restarting systemd units from the NixOS activation script is deprecated, and will be removed in NixOS 26.11. This deprecation is part of a bigger effort to deprecate activation scripts altogether, which will take place over several releases. There are no in-tree usages of the now-deprecated reload/restart functionality.
 +
-+- Cinnamon has been updated to 6.6, please check the [upstream announcement](https://www.linuxmint.com/rel_zena_whatsnew.php) for more details.
++- Switch inhibitors were introduced, which add a pre-switch check that compares a list of strings between the previous and the new generation, and refuses to switch into the new generation when there is a difference between the two lists. This allows avoiding switching into a system when for instance the systemd version changed by adding `config.systemd.package.version` to the switch inhibitors for your system. You can still forcefully switch into any generation by setting `NIXOS_NO_CHECK=1`.
 +
-+- `rspamd` has been updated to 4.0. Please check the upstream [migration](https://docs.rspamd.com/tutorials/migration/#migration-to-rspamd-400) documentation, especially if you run a sharded Redis deployment.
+ - `switch-to-configuration` now reloads a service instead of restarting it when the only change to its unit is `ExecReload=`, and takes no action when `ExecReload=` is removed. Previously both cases triggered a restart.
+ 
+ - [`hardware.nvidia.branch`](#opt-hardware.nvidia.branch) was added to select the NVIDIA driver branch; setting [`hardware.nvidia.package`](#opt-hardware.nvidia.package) overrides this.
+@@ -427,6 +454,8 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
+ 
+ - [](#opt-networking.resolvconf.enable) now defaults to `true` unconditionally instead of `!(config.environment.etc ? "resolv.conf")`. If you set `environment.etc."resolv.conf"` yourself, then you should also set `networking.resolvconf.enable = false`.
+ 
++- The [services.drupal](#opt-services.drupal.enable) module has a few improvements aimed at making it better for installing custom Drupal instances, namely a new `webRoot` option for identifying custom webroots in source code, a new `configRoot` option for identifying and synchronizing config yamls onto NixOS, and some new settings for managing variable content and filepaths.
 +
-+- `hyphen` now supports over 40 language variants through `hyphenDicts` and now allows to enable all supported languages through `hyphenDicts.all`.
-+
-+- `budgie` has been updated to 10.10, please check the [upstream announcement](https://buddiesofbudgie.org/blog/budgie-10-10-released) for more details.
-+
- - The packages `ibtool`, `actool` and `re-plistbuddy` have been added, providing reimplementations of the corresponding proprietary Apple tools. They are more compatible with the originals than the previously existing `xcbuild` package, and should enable more darwin software to be built from source.
+ - [services.openssh](#opt-services.openssh.enable) now supports generating host SSH keys by setting `services.openssh.generateHostKeys = true` while leaving [](#opt-services.openssh.enable) disabled.  This is particularly useful for systems that have no need of an SSH daemon but want SSH host keys for other purposes such as using agenix or sops-nix.
  
- - Switch inhibitors were introduced, which add a pre-switch check that compares a list of strings between the previous and the new generation, and refuses to switch into the new generation when there is a difference between the two lists. This allows avoiding switching into a system when for instance the systemd version changed by adding `config.systemd.package.version` to the switch inhibitors for your system. You can still forcefully switch into any generation by setting `NIXOS_NO_CHECK=1`.
-@@ -423,3 +492,4 @@ gnuradioMinimal.override {
- - The builder `php.buildComposerProject2` for PHP applications has been improved for better reliability and stability.
- 
- - The `services.drupal` module has a few improvements aimed at making it better for installing custom Drupal instances, namely a new `webRoot` option for identifying custom webroots in source code, a new `configRoot` option for identifying and synchronizing config yamls onto NixOS, and some new settings for managing variable content and filepaths.
-+
-diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-index 53107e23efcc..25f3ba63d902 100644
---- a/nixos/doc/manual/release-notes/rl-2605.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2605.section.md
-@@ -302,8 +302,6 @@ of pulling the upstream container image from Docker Hub. If you want the old beh
- 
- - [services.desktopManager.gnome](#opt-services.desktopManager.gnome.enable) no longer installs the Geary e-mail client since it is not part of the GNOME [core applications](https://apps.gnome.org/) list. Geary's position in the default favorite apps section has been replaced by GNOME Text Editor. To keep it installed, add `programs.geary.enable = true;` to your configuration.
- 
--- MATE packages have been moved to top level (e.g. if you previously added `pkgs.mate.caja` to `environment.systemPackages`, you will need to change it to `pkgs.caja`).
--
- - `walker` has been updated to 2.0.0+, which is a complete rewrite in rust.
- 
-   It now requires a running `elephant` application launcher backend service, which can be enabled using the new `services.elephant.enable`.
-@@ -350,14 +348,6 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
-   - In both "networkd" and "scripted" backends, the configuration of name servers is now part of `network-local-commands.service` (fixes issue [#445496](https://github.com/NixOS/nixpkgs/issues/445496)).
-   - The issue that resulted in a completely unconfigured network if both `resolvconf` was disabled and no default gateway configured, has also been fixed.
- 
--- `kratos` has been updated from 1.3.1 to [25.4.0](https://github.com/ory/kratos/releases/tag/v25.4.0). Upstream switched to a new versioning scheme (year.major.minor). Notable breaking changes:
--
--  - The `migrate sql` CLI command is now `migrate sql up`
--  - OIDC registration validation errors are now placed in the `default` node group instead of `oidc`
--  - Failed OIDC account linking returns HTTP 400 instead of 200
--
--- `pdns` has been updated to version [v5.0.x](https://doc.powerdns.com/authoritative/changelog/5.0.html), which introduces breaking changes. Check out the [Upgrade Notes](https://doc.powerdns.com/authoritative/upgrading.html#to-5-0-0) for details.
--
- - In the PowerDNS Recursor module, following the deprecation period started with NixOS 25.05, the option {option}`services.pdns-recursor.old-settings` has been removed and {option}`services.pdns-recursor.yaml-settings` consequently renamed to [](#opt-services.pdns-recursor.settings).
- 
- - [services.angrr](#opt-services.angrr.enable) now uses TOML for configuration. Define policies with [](#opt-services.angrr.settings) (generate TOML file) or point to a file using [](#opt-services.angrr.configFile). The legacy options `services.angrr.period`, `services.angrr.ownedOnly`, and `services.angrr.removeRoot` have been removed. See `man 5 angrr` and the description of [](#opt-services.angrr.settings) options for examples and details.
-@@ -366,8 +356,6 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
- 
- - `services.pingvin-share` has been removed as the `pingvin-share.backend` package was broken and the project was archived upstream.
- 
--- `geph` package's built-in GUI `geph5-client-gui` has been [removed](https://github.com/geph-official/geph5/commit/f2221fb8386312daf2cef05483ebb353ff48bdb4) by the upstream. All users who wish to continue using the GUI should install the `gephgui-wry`, which is consistent with the official release version.
--
- - `services.jellyseerr` has been renamed to [services.seerr](#opt-services.seerr.enable) following the upstream changes. Notable breaking changes:
-   - systemd service name changed accordingly.
-   - Default config directory moved from `/var/lib/jellyseerr/config` to `/var/lib/seerr/`.
-@@ -384,13 +372,8 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
-   - SQLite paths are now relative to `service.rootpath` unless absolute. Startup now validates file
-     storage and OAuth providers.
- 
--- `xfsprogs` was updated to version 6.18.0, which enables parent pointers and exchange-range by default. Upstream recommends not to use these features with kernels older than 6.18.
--   GRUB2 is likely unable to boot from filesystems with these features enabled.
--
- - `services.xtreemfs` has been removed as the `xtreemfs` package was broken and unmaintained upstream.
- 
--- `lunarvim` package has been removed, as it was abandoned upstream and relied on an old version of `neovim` to work properly.
--
- - `opengfw` package and `services.opengfw` module have been removed as the upstream GitHub repository and website have been shut down.
- 
- - [services.esphome](#opt-services.esphome.enable) no longer uses `DynamicUser`. The service now runs as a static `esphome` system user. systemd handles the migration from `/var/lib/private/esphome` automatically, but users with [impermanence](https://github.com/nix-community/impermanence) setups should ensure `/var/lib/esphome` is persisted.
-@@ -415,8 +398,6 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
- 
- - [hardware.xpadneo](#opt-hardware.xpadneo.enable) now supports configuring kernel module parameters via a freeform [settings](#opt-hardware.xpadneo.settings) option, with convenience options for [rumble attenuation](#opt-hardware.xpadneo.rumbleAttenuation) and [controller quirks](#opt-hardware.xpadneo.quirks).
- 
--- Wine has been updated to the 11.0 branch. Please check the [upstream announcement](https://gitlab.winehq.org/wine/wine/-/releases/wine-11.0) for more details.
--
- - `security.acme` now defaults to a dynamic renewal duration, if
-   [security.acme.defaults.validMinDays](#opt-security.acme.defaults.validMinDays)
-   remains unset. This accommodates certificates with different ACME profile:
-@@ -430,17 +411,8 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
- 
-   Also see the list of available settings for [Dovecot 2.3](https://doc.dovecot.org/2.3/settings/core/) or [2.4](https://doc.dovecot.org/2.4.2/core/summaries/settings.html).
- 
--- Cinnamon has been updated to 6.6, please check the [upstream announcement](https://www.linuxmint.com/rel_zena_whatsnew.php) for more details.
--
--- Rspamd has been updated to 4.0. Please check the upstream [migration](https://docs.rspamd.com/tutorials/migration/#migration-to-rspamd-400) documentation, especially if you run a sharded Redis deployment.
--
--- Budgie has been updated to 10.10, please check the [upstream announcement](https://buddiesofbudgie.org/blog/budgie-10-10-released) for more details.
--
- - [](#opt-fonts.fontconfig.useEmbeddedBitmaps) is now set to `true` by default.
- 
--- `stestrCheckHook` was added: This test hook runs `stestr run`. You can disable tests with `disabledTests` and `disabledTestsRegex`.
--
--- `hyphen` now supports over 40 language variants through `hyphenDicts` and now allows to enable all supported languages through `hyphenDicts.all`.
- - [services.frp](#opt-services.frp.instances) now supports multiple instances through [](#opt-services.frp.instances) to make it possible to run multiple frp clients or servers at the same time.
- 
- - [services.resolved](#opt-services.resolved.enable) module was converted to RFC42-style settings. The moved options have also been renamed to match the upstream names. Aliases mean current configs will continue to function, but users should move to the new options as convenient.
-@@ -491,44 +463,4 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
-   `component.settings`. The unix module now supports using SSH keys from Kanidm via
-   `services.kanidm.unix.sshIntegration = true`.
- 
--- `mdbook-linkcheck` has been removed as it is unmaintained and incompatible with the latest version of `mdbook`. Users can instead migrate to `mdbook-linkcheck2`.
--
--- `glibc` has been updated to version 2.42.
--
--  This version no longer makes the stack executable when a shared library requires this. A symptom
--  is an error like
--
--  > cannot enable executable stack as shared object requires: Invalid argument
--
--  This is usually a bug. Please consider reporting it to the software maintainers.
--
--  In a lot of cases, the library requires the execstack by mistake only. The following workarounds exist:
--
--  * When building the shared library in question from source, use the following linker flags to force turning off the
--    executable flag:
--
--    ```nix
--    mkDerivation {
--      # …
--
--      env.NIX_LDFLAGS = "-z,noexecstack";
--    }
--    ```
--
--  * If the sources are not available, the execstack-flag can be cleared with `patchelf`:
--
--    ```
--    patchelf --clear-execstack binary-only.so
--    ```
--
--  * If the shared library to be loaded actually requires an executable stack and it isn't turned
--    on by the application loading it, you may force allowing that behavior by setting the
--    following environment variable:
--
--    ```
--    GLIBC_TUNABLES=glibc.rtld.execstack=2
--    ```
--
--    **Do not set this globally!** This makes your setup inherently less secure.
--
- - [services.radicle](#opt-services.radicle.enable) now supports importing the private key and passphrase as systemd creds.
+ - [](#opt-services.openssh.enableRecommendedAlgorithms) has been added to allow users to opt out of NixOS's curated set of recommended algorithms. This set to true by default, and thus is not a breaking change. Users may want to set this to false if they prefer upstream's default algorithms. See <https://github.com/NixOS/nixpkgs/pull/471330>.
