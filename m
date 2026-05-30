@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_aws: 6.46.0 -> 6.47.0
-Date: Sat, 30 May 2026 06:59:57 +0000
-Message-ID: <525856.merged.1780124397@nixpkgs.nixlore.dev>
-In-Reply-To: <525856@nixpkgs.nixlore.dev>
-References: <525856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] thunderbird-esr-bin-unwrapped: 140.11.0esr -> 140.11.1esr
+Date: Sat, 30 May 2026 07:03:29 +0000
+Message-ID: <525858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525856
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525858
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50d55c8a5ce7e05a42403d586ee3ef2539f334af.
+Bot-based backport to `release-25.11`, triggered by a label in #525433.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525858
+base-commit: d0b60833130d2d77d15cfe248810c14c55a16b3a
