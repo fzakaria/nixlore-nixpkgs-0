@@ -1,199 +1,58 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x2gokdriveclient: migrate to pkgs/by-name
-Date: Sat, 30 May 2026 14:11:12 +0000
-Message-ID: <525967.patch.fef158bc4224@nixpkgs.nixlore.dev>
-In-Reply-To: <525967@nixpkgs.nixlore.dev>
-References: <525967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gdm: use previous (25.11) UIDs for gdm-greeter-N users
+Date: Sat, 30 May 2026 14:12:21 +0000
+Message-ID: <525968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525967/commits/fef158bc4224b13d873482bd98ca9a331a558ab9
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525968
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../remote/x2gokdriveclient/default.nix       | 78 -------------------
- pkgs/by-name/x2/x2gokdriveclient/package.nix  | 74 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 74 insertions(+), 80 deletions(-)
- delete mode 100644 pkgs/applications/networking/remote/x2gokdriveclient/default.nix
- create mode 100644 pkgs/by-name/x2/x2gokdriveclient/package.nix
+the previous change led to users seeing
+```
+warning: not applying UID change of user ‘gdm-greeter-2’ (60580 -> 60579) in /etc/passwd
+warning: not applying UID change of user ‘gdm-greeter-3’ (60581 -> 60580) in /etc/passwd
+warning: not applying UID change of user ‘gdm-greeter-4’ (60582 -> 60581) in /etc/passwd
+```
+when rebuilding with an existing GDM setup, which I didn't encounter because I wasn't using `update-users-groups.pl`.
 
-diff --git a/pkgs/applications/networking/remote/x2gokdriveclient/default.nix b/pkgs/applications/networking/remote/x2gokdriveclient/default.nix
-deleted file mode 100644
-index 162f0fe8c8b7..000000000000
---- a/pkgs/applications/networking/remote/x2gokdriveclient/default.nix
-+++ /dev/null
-@@ -1,78 +0,0 @@
--{
--  stdenv,
--  lib,
--  fetchgit,
--  qt5,
--  qtbase,
--  qtx11extras,
--  qttools,
--  zlib,
--  gnumake,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "x2gokdriveclient";
--  version = "0.0.0.1-unstable-2024-09-10";
--
--  src = fetchgit {
--    #url = "https://code.x2go.org/git/x2gokdriveclient.git";
--
--    # in reference to https://github.com/NixOS/nixpkgs/tree/master/pkgs#sources
--    # I am aware that this is bad practice. The HTTPS url above responds with a 500 and is hopelessly
--    # overloaded. the X2Go project doesn't seem to maintain a good and healthy code repository on github
--    # either.
--    url = "git://code.x2go.org/x2gokdriveclient.git";
--    rev = "ed53784a236ef4fe00adce726be492c4bf227d73";
--    hash = "sha256-hWPM0bye4I34T7y2ipZOULY2+ehVanmTj4V80+lc+iw=";
--  };
--
--  buildInputs = [
--    qtbase
--    qtx11extras
--    qttools
--    zlib
--  ];
--
--  nativeBuildInputs = [
--    qt5.wrapQtAppsHook
--  ];
--
--  postPatch = ''
--    substituteInPlace Makefile \
--      --replace-fail "SHELL=/bin/bash" "SHELL=$SHELL" \
--      --replace-fail "MAKEOVERRIDES" "NOMAKEOVERRIDES " \
--      --replace-fail ".MAKEFLAGS" ".NOFLAGS " \
--      --replace-fail "qmake" "${qtbase.dev}/bin/qmake" \
--      --replace-fail "-o root -g root" ""
--    substituteInPlace \
--      VERSION.x2gokdriveclient \
--      x2gokdriveclient.spec \
--      man/man1/x2gokdriveclient.1 \
--      --replace-fail "0.0.0.2" "${finalAttrs.version}"
--  '';
--
--  makeFlags = [
--    "PREFIX=$(out)"
--    "ETCDIR=$(out)/etc"
--    "build_client"
--    "build_man"
--  ];
--
--  installTargets = [
--    "install_client"
--    "install_man"
--  ];
--
--  qtWrapperArgs = [
--    "--set QT_QPA_PLATFORM xcb"
--  ];
--
--  meta = {
--    description = "Graphical NoMachine NX3 remote desktop client (KDrive client)";
--    mainProgram = "x2gokdriveclient";
--    homepage = "https://x2go.org/";
--    maintainers = with lib.maintainers; [ juliabru ];
--    license = lib.licenses.gpl3;
--    platforms = lib.platforms.linux;
--  };
--})
-diff --git a/pkgs/by-name/x2/x2gokdriveclient/package.nix b/pkgs/by-name/x2/x2gokdriveclient/package.nix
-new file mode 100644
-index 000000000000..e339c39a3a21
---- /dev/null
-+++ b/pkgs/by-name/x2/x2gokdriveclient/package.nix
-@@ -0,0 +1,74 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchgit,
-+  qt5,
-+  zlib,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "x2gokdriveclient";
-+  version = "0.0.0.1-unstable-2024-09-10";
-+
-+  src = fetchgit {
-+    #url = "https://code.x2go.org/git/x2gokdriveclient.git";
-+
-+    # in reference to https://github.com/NixOS/nixpkgs/tree/master/pkgs#sources
-+    # I am aware that this is bad practice. The HTTPS url above responds with a 500 and is hopelessly
-+    # overloaded. the X2Go project doesn't seem to maintain a good and healthy code repository on github
-+    # either.
-+    url = "git://code.x2go.org/x2gokdriveclient.git";
-+    rev = "ed53784a236ef4fe00adce726be492c4bf227d73";
-+    hash = "sha256-hWPM0bye4I34T7y2ipZOULY2+ehVanmTj4V80+lc+iw=";
-+  };
-+
-+  buildInputs = [
-+    qt5.qtbase
-+    qt5.qtx11extras
-+    qt5.qttools
-+    zlib
-+  ];
-+
-+  nativeBuildInputs = [
-+    qt5.wrapQtAppsHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace-fail "SHELL=/bin/bash" "SHELL=$SHELL" \
-+      --replace-fail "MAKEOVERRIDES" "NOMAKEOVERRIDES " \
-+      --replace-fail ".MAKEFLAGS" ".NOFLAGS " \
-+      --replace-fail "qmake" "${qt5.qtbase.dev}/bin/qmake" \
-+      --replace-fail "-o root -g root" ""
-+    substituteInPlace \
-+      VERSION.x2gokdriveclient \
-+      x2gokdriveclient.spec \
-+      man/man1/x2gokdriveclient.1 \
-+      --replace-fail "0.0.0.2" "${finalAttrs.version}"
-+  '';
-+
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "ETCDIR=$(out)/etc"
-+    "build_client"
-+    "build_man"
-+  ];
-+
-+  installTargets = [
-+    "install_client"
-+    "install_man"
-+  ];
-+
-+  qtWrapperArgs = [
-+    "--set QT_QPA_PLATFORM xcb"
-+  ];
-+
-+  meta = {
-+    description = "Graphical NoMachine NX3 remote desktop client (KDrive client)";
-+    mainProgram = "x2gokdriveclient";
-+    homepage = "https://x2go.org/";
-+    maintainers = with lib.maintainers; [ juliabru ];
-+    license = lib.licenses.gpl3;
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8d0e11e21108..89e71edf7bca 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10340,8 +10340,6 @@ with pkgs;
- 
-   wrapThunderbird = callPackage ../applications/networking/mailreaders/thunderbird/wrapper.nix { };
- 
--  x2gokdriveclient = libsForQt5.callPackage ../applications/networking/remote/x2gokdriveclient { };
--
-   x32edit = callPackage ../applications/audio/midas/x32edit.nix { };
- 
-   kodiPackages = recurseIntoAttrs (kodi.packages);
+Closes #525919. Sorry for the super unfortunate timing of this only coming up on release day :sweat:
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525968
+base-commit: 9c3eac093106434e6118d46d18c1bcfa6551cdca
