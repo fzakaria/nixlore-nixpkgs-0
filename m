@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] timeular: 6.9.1 -> 6.9.5, rename to early
-Date: Sat, 30 May 2026 18:04:14 +0000
-Message-ID: <525187.c4583634519@nixpkgs.nixlore.dev>
-In-Reply-To: <525187@nixpkgs.nixlore.dev>
-References: <525187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] biff: rename to bttf, init at 0.1.4
+Date: Sat, 30 May 2026 18:18:26 +0000
+Message-ID: <525261.c4583674749@nixpkgs.nixlore.dev>
+In-Reply-To: <525261@nixpkgs.nixlore.dev>
+References: <525261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525187#issuecomment-4583634519
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525261#issuecomment-4583674749
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6986
+Dropping `biff` for `unstable` shouldn't be an issue, since it's basically still the same package.
