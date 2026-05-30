@@ -1,17 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.btrfs: modernize and migrate to pyproject
-Date: Sat, 30 May 2026 17:01:48 +0000
-Message-ID: <523001.r4395670183@nixpkgs.nixlore.dev>
-In-Reply-To: <523001@nixpkgs.nixlore.dev>
-References: <523001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtualbox: fix short-path-literals
+Date: Sat, 30 May 2026 17:37:48 +0000
+Message-ID: <522696.r4395702049@nixpkgs.nixlore.dev>
+In-Reply-To: <522696@nixpkgs.nixlore.dev>
+References: <522696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523001#pullrequestreview-4395670183
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522696#pullrequestreview-4395702049
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
