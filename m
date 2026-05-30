@@ -1,50 +1,103 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uhttpmock: drop 0.0 abi, rename 1.0 abi from uhttpmock_1_0
-Date: Sat, 30 May 2026 18:07:35 +0000
-Message-ID: <526054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uhttpmock: drop 0.0 abi
+Date: Sat, 30 May 2026 18:07:36 +0000
+Message-ID: <526054.patch.d0ba6ac7267f@nixpkgs.nixlore.dev>
+In-Reply-To: <526054@nixpkgs.nixlore.dev>
+References: <526054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526054/commits/d0ba6ac7267f9283de024dc9d3a859805e3b6607
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current `uhttpmock` package refers to the 0.5.x release series/0.0 ABI. This is outdated, relies on the insecure libsoup 2.4 (#360897), and has no in-tree dependents (#525685 dropped the last). Thus, we drop it. We also take `uhttpmock_1_0`, which has the 0.11.x release/1.0 ABI and rename it to `uhttpmock` for clarity. This should not cause any silent breakage as the pkg-config (`libuhttpmock-0.0.pc` vs. `libuhttpmock-1.0.pc`) and shared library (`libuhttpmock-0.0.so` vs. `libuhttpmock-1.0.so`) names are different.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The current uhttpmock package refers to the 0.5.x release series/0.0
+ABI. This is outdated, relies on the insecure libsoup 2.4, and has no
+in-tree dependents. Thus, we drop it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526054
-base-commit: 100a11640768c90cef653add3daa573914dd3b3f
+ doc/release-notes/rl-2611.section.md  |  2 +
+ pkgs/by-name/uh/uhttpmock/package.nix | 61 ---------------------------
+ 2 files changed, 2 insertions(+), 61 deletions(-)
+ delete mode 100644 pkgs/by-name/uh/uhttpmock/package.nix
+
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 8a6f62892387..2dabcfb3f3d6 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -15,6 +15,8 @@
+ 
+ - `libgdata` has been removed, as it was archived upstream and relied on the insecure libsoup 2.4.
+ 
++- `uhttpmock` providing 0.0 ABI was removed.
++
+ - `requireFile` now sets `meta.license = lib.licenses.unfree` by default. Users of `requireFile`-based derivations that preserve this default will need to explicitly allow their evaluation as described in [](#sec-allow-unfree).
+ 
+ ## Other Notable Changes {#sec-nixpkgs-release-26.11-notable-changes}
+diff --git a/pkgs/by-name/uh/uhttpmock/package.nix b/pkgs/by-name/uh/uhttpmock/package.nix
+deleted file mode 100644
+index d52050bb6cdc..000000000000
+--- a/pkgs/by-name/uh/uhttpmock/package.nix
++++ /dev/null
+@@ -1,61 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchFromGitLab,
+-  meson,
+-  mesonEmulatorHook,
+-  ninja,
+-  pkg-config,
+-  gobject-introspection,
+-  vala,
+-  gtk-doc,
+-  docbook-xsl-nons,
+-  glib,
+-  libsoup_2_4,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "uhttpmock";
+-  version = "0.5.5";
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-    "devdoc"
+-  ];
+-
+-  src = fetchFromGitLab {
+-    domain = "gitlab.freedesktop.org";
+-    owner = "pwithnall";
+-    repo = "uhttpmock";
+-    rev = version;
+-    sha256 = "NuxiVVowZ8ilP9rcgapCe9OzFCpoOfZxZiSyjTeOrts=";
+-  };
+-
+-  strictDeps = true;
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    gobject-introspection
+-    vala
+-    gtk-doc
+-    docbook-xsl-nons
+-  ]
+-  ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+-    mesonEmulatorHook
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    libsoup_2_4
+-  ];
+-
+-  meta = {
+-    description = "Project for mocking web service APIs which use HTTP or HTTPS";
+-    homepage = "https://gitlab.freedesktop.org/pwithnall/uhttpmock/";
+-    license = lib.licenses.lgpl21Plus;
+-    maintainers = [ ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
