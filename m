@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dshatz" <dshatz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-socketio: 5.16.1 -> 5.16.2
-Date: Sat, 30 May 2026 10:06:58 +0000
-Message-ID: <525898.patch.e883a034bf45@nixpkgs.nixlore.dev>
-In-Reply-To: <525898@nixpkgs.nixlore.dev>
-References: <525898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.adbutils: init at 2.12.0
+Date: Sat, 30 May 2026 10:07:37 +0000
+Message-ID: <525635.c4582496315@nixpkgs.nixlore.dev>
+In-Reply-To: <525635@nixpkgs.nixlore.dev>
+References: <525635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525898/commits/e883a034bf45e7ca4ff5292922ce0e62f7367804
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525635#issuecomment-4582496315
+X-GitHub-Login: dshatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-socketio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> ## `nixpkgs-review` result
+> 
+> Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> 
+> Command: `nixpkgs-review pr 525635` Commit: [`2d1a981e4aed2bd9c2ce5de8f3e6e301f760a09c`](https://github.com/NixOS/nixpkgs/commit/2d1a981e4aed2bd9c2ce5de8f3e6e301f760a09c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d1a981e4aed2bd9c2ce5de8f3e6e301f760a09c..pull/525635/head)) Merge: [`87df02722aa492a600273b2754abe87b8b0652ec`](https://github.com/NixOS/nixpkgs/commit/87df02722aa492a600273b2754abe87b8b0652ec)
+> 
+> Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/26666915251
+> ### `x86_64-linux`
+> ✅ 2 packages built:
+> 
+> 
+> ### `aarch64-linux`
+> ✅ 2 packages built:
+> 
+> 
+> ### `x86_64-darwin` (sandbox = relaxed)
+> ❌ 2 packages failed to build:
+> 
+> 
+> python313Packages.adbutils
+> 
+> python314Packages.adbutils
+> 
+> ### `aarch64-darwin` (sandbox = relaxed)
+> ❌ 2 packages failed to build:
+> 
+> 
+> python313Packages.adbutils
+> 
+> python314Packages.adbutils
 
-diff --git a/pkgs/development/python-modules/python-socketio/default.nix b/pkgs/development/python-modules/python-socketio/default.nix
-index 205d7963d500..6ef8bd15fd87 100644
---- a/pkgs/development/python-modules/python-socketio/default.nix
-+++ b/pkgs/development/python-modules/python-socketio/default.nix
-@@ -29,14 +29,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-socketio";
--  version = "5.16.1";
-+  version = "5.16.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "miguelgrinberg";
-     repo = "python-socketio";
-     tag = "v${version}";
--    hash = "sha256-fUxwQHbtr8skjxYC/KfqLkhPMs/D7LNkFCyvRmUxFmw=";
-+    hash = "sha256-YZuNXaO+zvdKWe3A+G4nhEuYlUKf/3EAy0GyG/UkuIg=";
-   };
- 
-   build-system = [ setuptools ];
+I tried building on my x64 Mac and it succeeded. Is it possible this is a stale result?
