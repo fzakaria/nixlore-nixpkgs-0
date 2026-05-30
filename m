@@ -1,86 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fluddsskark" <fluddsskark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.synchronicity: cleanup
-Date: Sat, 30 May 2026 08:03:36 +0000
-Message-ID: <525867.patch.148b4d78c276@nixpkgs.nixlore.dev>
-In-Reply-To: <525867@nixpkgs.nixlore.dev>
-References: <525867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update package.nix
+Date: Sat, 30 May 2026 08:04:51 +0000
+Message-ID: <525868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525867/commits/148b4d78c2763b90287de479f8a3bc36d7065484
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525868
+X-GitHub-Login: fluddsskark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/synchronicity/default.nix  | 33 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 8 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/synchronicity/default.nix b/pkgs/development/python-modules/synchronicity/default.nix
-index 5ce1539f0da4..4b5a0f5c8f22 100644
---- a/pkgs/development/python-modules/synchronicity/default.nix
-+++ b/pkgs/development/python-modules/synchronicity/default.nix
-@@ -3,38 +3,55 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  gevent,
-+
-+  # build-system
-   hatchling,
-+
-+  # dependencies
-+  typing-extensions,
-+
-+  # optional-dependencies
-+  sigtools,
-+
-+  # tests
-   mypy,
-   pytest-asyncio,
-   pytest-markdown-docs,
-   pytestCheckHook,
-   pythonOlder,
--  sigtools,
--  typing-extensions,
-+  gevent,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "synchronicity";
-   version = "0.12.3";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "modal-labs";
-     repo = "synchronicity";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-zqZaW/CX7PELh+PzC/2ofNUiWP2Enm/kg2uELQUSmk0=";
-   };
- 
--  build-system = [ hatchling ];
--  dependencies = [ typing-extensions ];
--  optional-dependencies.compile = [ sigtools ];
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    typing-extensions
-+  ];
-+
-+  optional-dependencies = {
-+    compile = [ sigtools ];
-+  };
- 
-   nativeCheckInputs = [
-     mypy
--    pytestCheckHook
-     pytest-asyncio
-     pytest-markdown-docs
-+    pytestCheckHook
-     sigtools
-   ]
-   ++ lib.optionals (pythonOlder "3.13") [
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525868
+base-commit: dfbb64f9a345489bc1d122b0513826e230b7fd03
