@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] gnupatch: disable flaky test
-Date: Sat, 30 May 2026 14:24:24 +0000
-Message-ID: <525973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnupatch: disable flaky test
+Date: Sat, 30 May 2026 14:24:25 +0000
+Message-ID: <525973.patch.cebcbaab7a6e@nixpkgs.nixlore.dev>
+In-Reply-To: <525973@nixpkgs.nixlore.dev>
+References: <525973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525973/commits/cebcbaab7a6e5fc72132855f96f3f81ebd567df5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #525807.
+Fixes #525260
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 64ae7d0e374a774bb78520e6b0f320e804317d70)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525973
-base-commit: 54bed9bb6c69a6483baafa6a859337afc1b9b6c5
+ pkgs/tools/text/gnupatch/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/gnupatch/default.nix b/pkgs/tools/text/gnupatch/default.nix
+index 99a801c4cc8e..188ac323543f 100644
+--- a/pkgs/tools/text/gnupatch/default.nix
++++ b/pkgs/tools/text/gnupatch/default.nix
+@@ -15,8 +15,10 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-+Hzuae7CtPy/YKOWsDCtaqNBXxkqpffuhMrV4R9/WuM=";
+   };
+ 
+-  # This test is filesystem-dependent - observed failing on ZFS
+-  postPatch = lib.optionalString stdenv.hostPlatform.isFreeBSD ''
++  # This test is filesystem-dependent - observed failing on ZFS.
++  # It is also just plain flaky: it has been observed failing about 10%
++  # of the time on btrfs and ext4 too.
++  postPatch = ''
+     sed -E -i -e '/bad-filenames/d' tests/Makefile.am
+   '';
+ 
