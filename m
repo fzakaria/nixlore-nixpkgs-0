@@ -1,50 +1,67 @@
-From: "fluddsskark" <fluddsskark@users.noreply.github.com>
+From: "fluddsskark" <129863335+fluddsskark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] notblood: init at 1.0.0
-Date: Sat, 30 May 2026 08:12:10 +0000
-Message-ID: <525870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] notblood: init at 0.9.0
+Date: Sat, 30 May 2026 08:12:11 +0000
+Message-ID: <525870.patch.48088abcc26b@nixpkgs.nixlore.dev>
+In-Reply-To: <525870@nixpkgs.nixlore.dev>
+References: <525870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525870/commits/48088abcc26bbeca798a25a79c5f2d594cec5e65
 X-GitHub-Login: fluddsskark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Add derivation for NotBlood game with necessary build inputs and metadata.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525870
-base-commit: 5a9c869fdc1537a0d6e6e81e62ba288778ae1c39
+ pkgs/by-name/no/notblood/package.nix | 41 ++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/no/notblood/package.nix
+
+diff --git a/pkgs/by-name/no/notblood/package.nix b/pkgs/by-name/no/notblood/package.nix
+new file mode 100644
+index 000000000000..9b5f9cce6a5a
+--- /dev/null
++++ b/pkgs/by-name/no/notblood/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  SDL2,
++  perl,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dethrace";
++  version = "0.9.0";
++
++  src = fetchFromGitHub {
++    owner = "clipmove";
++    repo = "NotBlood";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+e7019a60afc17898f55ad781d619e562173e7fc7=";
++    fetchSubmodules = true;
++  };
++
++  buildInputs = [ SDL2 ];
++  nativeBuildInputs = [
++    cmake
++    perl
++    libflac
++  ];
++
++  installPhase = ''
++    install -Dm755 dethrace $out/bin/dethrace
++  '';
++
++  meta = {
++    homepage = "https://github.com/clipmove/NotBlood";
++    description = "Gameplay Mod of NBlood";
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ fluddsskark ];
++    mainProgram = "notblood";
++  };
++})
