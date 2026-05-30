@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] exiftags: fix build
-Date: Sat, 30 May 2026 22:20:20 +0000
-Message-ID: <525797.merged.1780179620@nixpkgs.nixlore.dev>
-In-Reply-To: <525797@nixpkgs.nixlore.dev>
-References: <525797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.yandex-cloud_yandex: 0.204.0 -> 0.206.0
+Date: Sat, 30 May 2026 22:23:04 +0000
+Message-ID: <526053.merged.1780179784@nixpkgs.nixlore.dev>
+In-Reply-To: <526053@nixpkgs.nixlore.dev>
+References: <526053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525797
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526053
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5d1ce5088b22baf9aa7d800fbea2b8229a93e92d.
+Merged into master as 22337ca974ce130b0bbe82a34b5948021e2f3e7e.
