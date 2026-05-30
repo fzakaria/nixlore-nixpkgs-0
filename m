@@ -1,19 +1,30 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.adbutils: init at 2.12.0
-Date: Sat, 30 May 2026 22:32:17 +0000
-Message-ID: <525635.r4396081702@nixpkgs.nixlore.dev>
-In-Reply-To: <525635@nixpkgs.nixlore.dev>
-References: <525635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskellPackages.haskell-language-server: fix or bump deps
+Date: Sat, 30 May 2026 22:42:10 +0000
+Message-ID: <525752.rc3329418445@nixpkgs.nixlore.dev>
+In-Reply-To: <525752.rc3328537260@nixpkgs.nixlore.dev>
+References: <525752@nixpkgs.nixlore.dev> <525752.rc3328537260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525635#pullrequestreview-4396081702
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525752#discussion_r3329418445
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -169,25 +169,20 @@ with haskellLib;
+> [...]
+> -            lsp-types = self.lsp-types_2_4_0_0;
+> -          }
+> -        );
+> -    lsp-types = self.lsp-types_2_4_0_0;
+> -  };
+> +  hie-bios = self.hie-bios_0_19_0;
+> +
+> +  lsp = self.lsp_2_8_0_0;
 
-I'm happy; Let's see if the real maintainers (with permission to merge) are 😁
+> It'd be better to ignore them in the stackage update script
 
-Reviewed-by: felbinger <felbinger@users.noreply.github.com>
+Huuuh
+https://github.com/NixOS/nixpkgs/blob/d342db28d1cf3ba66b678bb370adc08113662642/maintainers/scripts/haskell/update-stackage.sh#L94-L97
