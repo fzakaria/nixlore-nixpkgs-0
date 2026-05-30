@@ -1,157 +1,31 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/25] logstash: 7.17.27 -> 8.19.25
-Date: Sat, 30 May 2026 12:43:27 +0000
-Message-ID: <525946.patch.b20aa36cb5cc@nixpkgs.nixlore.dev>
-In-Reply-To: <525946@nixpkgs.nixlore.dev>
-References: <525946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbget: 26.0 -> 26.1
+Date: Sat, 30 May 2026 12:43:28 +0000
+Message-ID: <525931.c4582856541@nixpkgs.nixlore.dev>
+In-Reply-To: <525931@nixpkgs.nixlore.dev>
+References: <525931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946/commits/b20aa36cb5cc4d8b38f22ed086c4724f3c36cf5c
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525931#issuecomment-4582856541
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: cinereal <cinereal@riseup.net>
-Assisted-by: Claude:claude-opus-5-5
-Claude-Session: https://claude.ai/code/session_017HyDVPqU9bvNVjMiv6yPnV
----
- pkgs/by-name/lo/logstash8/package.nix |  7 +++
- pkgs/tools/misc/logstash/7.x.nix      | 80 ---------------------------
- pkgs/top-level/all-packages.nix       | 11 +---
- 3 files changed, 8 insertions(+), 90 deletions(-)
- delete mode 100644 pkgs/tools/misc/logstash/7.x.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lo/logstash8/package.nix b/pkgs/by-name/lo/logstash8/package.nix
-index 6568bdfee052..7e262a05d22a 100644
---- a/pkgs/by-name/lo/logstash8/package.nix
-+++ b/pkgs/by-name/lo/logstash8/package.nix
-@@ -6,6 +6,7 @@
-   bash,
-   coreutils,
-   gnused,
-+  nixosTests,
-   jre_headless,
-   versionCheckHook,
- }:
-@@ -77,6 +78,12 @@ stdenv.mkDerivation (finalAttrs: {
-   versionCheckProgramArg = "--version";
-   doInstallCheck = true;
- 
-+  passthru = {
-+    tests = {
-+      elk = nixosTests.elk.ELK-8;
-+    };
-+  };
-+
-   meta = {
-     description = "Data pipeline that helps you process logs and other event data from a variety of systems";
-     homepage = "https://www.elastic.co/products/logstash";
-diff --git a/pkgs/tools/misc/logstash/7.x.nix b/pkgs/tools/misc/logstash/7.x.nix
-deleted file mode 100644
-index c7475a74f9c9..000000000000
---- a/pkgs/tools/misc/logstash/7.x.nix
-+++ /dev/null
-@@ -1,80 +0,0 @@
--{
--  elk7Version,
--  enableUnfree ? true,
--  lib,
--  stdenv,
--  fetchurl,
--  makeWrapper,
--  jre,
--}:
--
--let
--  info = lib.splitString "-" stdenv.hostPlatform.system;
--  arch = lib.elemAt info 0;
--  plat = lib.elemAt info 1;
--  hashes =
--    if enableUnfree then
--      {
--        x86_64-linux = "sha512-9JzopnY43Osoy4/0G9gxJYlbCl1a9Qy2pL4GL1uyjJ3uSNoOskEBhhsqLp9BhtJXOaquuRDgbJnXhbBrlE0rKg==";
--        aarch64-linux = "sha512-V2Nt/lup4ofgoMqpAH3OHF8Fp0PvC1M8nl6sCKmTf+ZXQYHNjAJkJwGJwHeQQ0L/348JHyCkeWL43dS7Jr6ZJQ==";
--      }
--    else
--      {
--        x86_64-linux = "sha512-L11ZUdXC8VDiSEVDBMous2OaMlAFgvkQ+eDbmbA9r/sDIXY8W7dx3jgPNXoorDtatTemwy8aXw1XJGaVmj4T3Q==";
--        aarch64-linux = "sha512-iVft0kZYhvFJ1NKCfdePhRxDljPTwV+3G7wV94iykYISgLTVoehzDTMdxUyfK/mmQhu3hmmHbVpw1jXjTrS7ng==";
--      };
--  this = stdenv.mkDerivation rec {
--    version = elk7Version;
--    pname = "logstash${lib.optionalString (!enableUnfree) "-oss"}";
--
--    src = fetchurl {
--      url = "https://artifacts.elastic.co/downloads/logstash/${pname}-${version}-${plat}-${arch}.tar.gz";
--      hash = hashes.${stdenv.hostPlatform.system} or (throw "Unknown architecture");
--    };
--
--    dontBuild = true;
--    dontPatchELF = true;
--    dontStrip = true;
--    dontPatchShebangs = true;
--
--    nativeBuildInputs = [
--      makeWrapper
--    ];
--
--    buildInputs = [
--      jre
--    ];
--
--    installPhase = ''
--      runHook preInstall
--      mkdir -p $out
--      cp -r {Gemfile*,modules,vendor,lib,bin,config,data,logstash-core,logstash-core-plugin-api} $out
--
--      patchShebangs $out/bin/logstash
--      patchShebangs $out/bin/logstash-plugin
--
--      wrapProgram $out/bin/logstash \
--         --set JAVA_HOME "${jre}"
--
--      wrapProgram $out/bin/logstash-plugin \
--         --set JAVA_HOME "${jre}"
--      runHook postInstall
--    '';
--
--    meta = {
--      description = "Logstash is a data pipeline that helps you process logs and other event data from a variety of systems";
--      homepage = "https://www.elastic.co/products/logstash";
--      sourceProvenance = with lib.sourceTypes; [
--        fromSource
--        binaryBytecode # source bundles dependencies as jars
--        binaryNativeCode # bundled jruby includes native code
--      ];
--      license = if enableUnfree then lib.licenses.elastic20 else lib.licenses.asl20;
--      platforms = lib.platforms.unix;
--      maintainers = with lib.maintainers; [
--        basvandijk
--      ];
--    };
--  };
--in
--this
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f38ff7099562..53dd0610df20 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2162,16 +2162,7 @@ with pkgs;
- 
-   limine-full = limine.override { enableAll = true; };
- 
--  logstash7 = callPackage ../tools/misc/logstash/7.x.nix {
--    # https://www.elastic.co/support/matrix#logstash-and-jvm
--    jre = jdk11_headless;
--  };
--  logstash7-oss = callPackage ../tools/misc/logstash/7.x.nix {
--    enableUnfree = false;
--    # https://www.elastic.co/support/matrix#logstash-and-jvm
--    jre = jdk11_headless;
--  };
--  logstash = logstash7;
-+  logstash = logstash8;
- 
-   lagrange-tui = lagrange.override { enableTUI = true; };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525931 --package nixosTests.nzbget --package nzbget`
+Commit: `60804040e8bebb9affcffb10bb5bcedbc18016f1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.nzbget
+
+  :white_check_mark: 1 package built:
+
+- nzbget
