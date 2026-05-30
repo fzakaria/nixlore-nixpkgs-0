@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.remarshal: fix source, use finalAttrs
-Date: Sat, 30 May 2026 18:26:28 +0000
-Message-ID: <525972.merged.1780165588@nixpkgs.nixlore.dev>
-In-Reply-To: <525972@nixpkgs.nixlore.dev>
-References: <525972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.reactive-nvim: init at unstable-2026-05-30
+Date: Sat, 30 May 2026 18:27:05 +0000
+Message-ID: <526045.rc3329129367@nixpkgs.nixlore.dev>
+In-Reply-To: <526045.rc3329078486@nixpkgs.nixlore.dev>
+References: <526045@nixpkgs.nixlore.dev> <526045.rc3329078486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525972
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526045#discussion_r3329129367
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 899ee0a3e85a044f1c1a6b9e44299edcb3ac08ba.
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/reactive-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/reactive-nvim/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    hash = "sha256-F2H1hH4MxNUFMKDtkrTbF8PwZW6SzXsbQidVWX/2N+M=";
+> +  };
+> +
+> +  meta = {
+> +    description = "Neovim plugin for applying highlights dynamically based on modes and window states";
+> +    homepage = "https://github.com/rasulomaroff/reactive.nvim";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ ];
+
+That is not true, all Vim plugins are actively maintained by the @NixOS/neovim team
