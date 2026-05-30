@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nmatavka" <nmatavka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/9]_lib/systems_cleanup,_drop_legacy_U=E2=80=90Boot?= =?utf-8?q?_image_format,_drop_uImage_support?=
-Date: Sat, 30 May 2026 07:13:39 +0000
-Message-ID: <525860.reopened.1780125219@nixpkgs.nixlore.dev>
-In-Reply-To: <525860@nixpkgs.nixlore.dev>
-References: <525860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: publish nix packaging for 7.0
+Date: Sat, 30 May 2026 07:16:33 +0000
+Message-ID: <525857.c4582057423@nixpkgs.nixlore.dev>
+In-Reply-To: <525857@nixpkgs.nixlore.dev>
+References: <525857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525860
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525857#issuecomment-4582057423
+X-GitHub-Login: nmatavka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@zowoq @Aleksanaa This isn't agentic at all, it was pushed by an Elixir script because making eleventy million types of Linux pull requests is a major PITA. If there's something wrong over and above that, please write to me. I don't know where I went wrong in the Nix submission guide.
