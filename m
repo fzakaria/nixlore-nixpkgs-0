@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "a1994sc" <a1994sc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-skyline: 0.1.8 -> 0.1.9
-Date: Sat, 30 May 2026 11:57:13 +0000
-Message-ID: <525917.merged.1780142233@nixpkgs.nixlore.dev>
-In-Reply-To: <525917@nixpkgs.nixlore.dev>
-References: <525917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-dt: 0.7.1 -> 0.8.0
+Date: Sat, 30 May 2026 11:57:22 +0000
+Message-ID: <525595.r4395332905@nixpkgs.nixlore.dev>
+In-Reply-To: <525595@nixpkgs.nixlore.dev>
+References: <525595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525917
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525595#pullrequestreview-4395332905
+X-GitHub-Login: a1994sc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce0fb89e80f7351c5054e00edca2e617f0866714.
+Approved.
+
+Reviewed-by: a1994sc <a1994sc@users.noreply.github.com>
