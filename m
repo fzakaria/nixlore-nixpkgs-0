@@ -1,22 +1,17 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xdg-desktop-portal: move to by-name
-Date: Sat, 30 May 2026 16:31:14 +0000
-Message-ID: <525991.rc3329009067@nixpkgs.nixlore.dev>
-In-Reply-To: <525991.r4395641103@nixpkgs.nixlore.dev>
-References: <525991@nixpkgs.nixlore.dev> <525991.r4395641103@nixpkgs.nixlore.dev>
+Date: Sat, 30 May 2026 16:31:25 +0000
+Message-ID: <525991.r4395641103@nixpkgs.nixlore.dev>
+In-Reply-To: <525991@nixpkgs.nixlore.dev>
+References: <525991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525991#discussion_r3329009067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525991#pullrequestreview-4395641103
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zy/zynaddsubfx/package.nix b/pkgs/by-name/zy/zynaddsubfx/package.nix
-> @@ -186,6 +186,7 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    passthru = {
->      inherit mruby-zest;
-> +    logo = ./ZynLogo.svg;
+Approved.
 
-I wonder if we should just add our own svg, this feels like a hack going against the nature of by-name.
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
