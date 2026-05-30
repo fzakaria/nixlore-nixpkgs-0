@@ -1,54 +1,121 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mplayer: enable strictDeps and structuredAttrs, add versionCheckHook
-Date: Sat, 30 May 2026 17:38:28 +0000
-Message-ID: <526049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mplayer: fix build with structuredAttrs
+Date: Sat, 30 May 2026 17:38:29 +0000
+Message-ID: <526049.patch.95aad17dc93e@nixpkgs.nixlore.dev>
+In-Reply-To: <526049@nixpkgs.nixlore.dev>
+References: <526049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526049/commits/95aad17dc93eb4c30fdb0104312c59facfd13cc3
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Entries in `configureFlags` should be single flags, not multiple space separated flags per string.
-
-During the configure phase `caca-config` is run so we need `libcaca` in `nativeBuildInputs` as well.
-
-The version is taken from a VERSION file by version.sh , if it exists.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Entries in configureFlags should be single flags, not multiple space separated flags per string.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526049
-base-commit: 183cfa71568e398c8b419f9a763442344b352eda
+ pkgs/applications/video/mplayer/default.nix | 79 +++++++++++++++++----
+ 1 file changed, 64 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/video/mplayer/default.nix b/pkgs/applications/video/mplayer/default.nix
+index b087115ccf6d..1c7381df80f7 100644
+--- a/pkgs/applications/video/mplayer/default.nix
++++ b/pkgs/applications/video/mplayer/default.nix
+@@ -180,7 +180,20 @@ stdenv.mkDerivation {
+   configureFlags = [
+     "--enable-freetype"
+     (if fontconfigSupport then "--enable-fontconfig" else "--disable-fontconfig")
+-    (if x11Support then "--enable-x11 --enable-gl" else "--disable-x11 --disable-gl")
++  ]
++  ++ (
++    if x11Support then
++      [
++        "--enable-x11"
++        "--enable-gl"
++      ]
++    else
++      [
++        "--disable-x11"
++        "--disable-gl"
++      ]
++  )
++  ++ [
+     (if xineramaSupport then "--enable-xinerama" else "--disable-xinerama")
+     (if xvSupport then "--enable-xv" else "--disable-xv")
+     (if alsaSupport then "--enable-alsa" else "--disable-alsa")
+@@ -191,25 +204,61 @@ stdenv.mkDerivation {
+     (if bluraySupport then "--enable-bluray" else "--disable-bluray")
+     (if amrSupport then "--enable-libopencore_amrnb" else "--disable-libopencore_amrnb")
+     (if cacaSupport then "--enable-caca" else "--disable-caca")
+-    (
+-      if lameSupport then
+-        "--enable-mp3lame --disable-mp3lame-lavc"
+-      else
+-        "--disable-mp3lame --enable-mp3lame-lavc"
+-    )
++  ]
++  ++ (
++    if lameSupport then
++      [
++        "--enable-mp3lame"
++        "--disable-mp3lame-lavc"
++      ]
++    else
++      [
++        "--disable-mp3lame"
++        "--enable-mp3lame-lavc"
++      ]
++  )
++  ++ [
+     (if speexSupport then "--enable-speex" else "--disable-speex")
+     (if theoraSupport then "--enable-theora" else "--disable-theora")
+-    (if x264Support then "--enable-x264 --disable-x264-lavc" else "--disable-x264 --enable-x264-lavc")
++  ]
++  ++ (
++    if x264Support then
++      [
++        "--enable-x264"
++        "--disable-x264-lavc"
++      ]
++    else
++      [
++        "--disable-x264"
++        "--enable-x264-lavc"
++      ]
++  )
++  ++ [
+     (if jackaudioSupport then "" else "--disable-jack")
+     (if pulseSupport then "--enable-pulse" else "--disable-pulse")
+-    (
+-      if v4lSupport then
+-        "--enable-v4l2 --enable-tv-v4l2 --enable-radio --enable-radio-v4l2 --enable-radio-capture"
+-      else
+-        "--disable-v4l2 --disable-tv-v4l2 --disable-radio --disable-radio-v4l2 --disable-radio-capture"
+-    )
++  ]
++  ++ (
++    if v4lSupport then
++      [
++        "--enable-v4l2"
++        "--enable-tv-v4l2"
++        "--enable-radio"
++        "--enable-radio-v4l2"
++        "--enable-radio-capture"
++      ]
++    else
++      [
++        "--disable-v4l2"
++        "--disable-tv-v4l2"
++        "--disable-radio"
++        "--disable-radio-v4l2"
++        "--disable-radio-capture"
++      ]
++  )
++  ++ [
+     "--disable-xanim"
+-    "--disable-xvid --disable-xvid-lavc"
++    "--disable-xvid"
++    "--disable-xvid-lavc"
+     "--disable-ossaudio"
+     "--disable-ffmpeg_a"
+     "--yasm=${buildPackages.yasm}/bin/yasm"
