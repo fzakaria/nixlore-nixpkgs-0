@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nmatavka" <nmatavka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qpageview: 1.0.4 -> 1.0.5
-Date: Sat, 30 May 2026 08:31:08 +0000
-Message-ID: <525879.patch.0643b566e8b3@nixpkgs.nixlore.dev>
-In-Reply-To: <525879@nixpkgs.nixlore.dev>
-References: <525879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hermes-wireshare: a gnutella/torrent servent and edonkey client in java - version 7.0
+Date: Sat, 30 May 2026 08:34:58 +0000
+Message-ID: <525871.c4582287956@nixpkgs.nixlore.dev>
+In-Reply-To: <525871@nixpkgs.nixlore.dev>
+References: <525871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525879/commits/0643b566e8b3f420abcc2abd876953368790b50c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525871#issuecomment-4582287956
+X-GitHub-Login: nmatavka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qpageview/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/qpageview/default.nix b/pkgs/development/python-modules/qpageview/default.nix
-index ebe6aef0af6c..715701dbbde3 100644
---- a/pkgs/development/python-modules/qpageview/default.nix
-+++ b/pkgs/development/python-modules/qpageview/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "qpageview";
--  version = "1.0.4";
-+  version = "1.0.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "frescobaldi";
-     repo = "qpageview";
-     tag = "v${version}";
--    hash = "sha256-PqoYxSYOsR/tsV3NZmxCtK1fKQuo8WUJZVBSNRjVNLw=";
-+    hash = "sha256-oXZr35ZD+cFEgRNojpiW14xceGC9taMNTFvXHmyyeFg=";
-   };
- 
-   build-system = [ hatchling ];
+Oh. Son of a bitch. I got it.
