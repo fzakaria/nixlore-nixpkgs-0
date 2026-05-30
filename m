@@ -1,33 +1,38 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] validator-nu: 25.12.12 -> 26.11.9.2
-Date: Sat, 30 May 2026 06:05:57 +0000
-Message-ID: <522875.rc3328280168@nixpkgs.nixlore.dev>
-In-Reply-To: <522875.patch.a7642116e832@nixpkgs.nixlore.dev>
-References: <522875@nixpkgs.nixlore.dev> <522875.patch.a7642116e832@nixpkgs.nixlore.dev>
+Subject: Re: fuse-python depends on fuse2
+Date: Sat, 30 May 2026 07:49:48 +0000
+Message-ID: <522986.c4582154385@nixpkgs.nixlore.dev>
+In-Reply-To: <522986@nixpkgs.nixlore.dev>
+References: <522986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522875#discussion_r3328280168
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522986#issuecomment-4582154385
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/validator-nu/package.nix b/pkgs/by-name/va/validator-nu/package.nix
-> @@ -45,16 +47,40 @@ let
-> [...]
-> +      if [ -d "$PWD/.m2" ]; then
-> +        cp -r "$PWD/.m2" "$out/"
-> +      fi
->      '';
-> 
->      outputHashMode = "recursive";
-> -    outputHash = "sha256-8cMoLeOnKNqisezkVS2UeVW11gtkGmhvQWrbSVuqbb8=";
-> +    outputHash = "sha256-aoap7AlxbK+2+izbRvN2PvkjpxvcdILKxiLlscRXTxc=";
+It's used directly only by acme-tiny and bup. These are all the affected packages (computed with nixpkgs-review):
 
-This hash must be either wrong or nondeterministic.
+- bup
+- datalad
+- datalad-gooey-unstable
+- git-annex
+- git-annex-metadata-gui
+- python3.13-acme-tiny
+- python3.13-datalad
+- python3.13-datalad-gooey-unstable
+- python3.13-datalad-next
+- python3.13-git-annex-adapter
+- python3.13-heudiconv
+- python3.14-acme-tiny
+- python3.14-datalad
+- python3.14-datalad-gooey-unstable
+- python3.14-datalad-next
+- python314Packages.fuse
+- python3.14-git-annex-adapter
+- python3.14-heudiconv
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/0cr3bc0v6asm5jzf1gx17r34qnkz650c-validator-nu-deps-26.5.21.drv':
-         specified: sha256-aoap7AlxbK+2+izbRvN2PvkjpxvcdILKxiLlscRXTxc=
-            got:    sha256-aS8M/OZ3kgu+NYgdHfGqWzLJbl3foIWQly4sZceQ6y0=
-```
+In bup it's an optional dependency, so it can be removed.
+
+That said, from a user perspective, you're taking away functionality for no real benefit. Yes, it's unmaintained, but it has been so for years with no particular issues. If there are no known security issues, I would al least try to contact upstream to see if they can switch to fuse3 before dropping the package.
