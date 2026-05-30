@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/modemmanager: new systemd-networkd integration
-Date: Sat, 30 May 2026 14:38:06 +0000
-Message-ID: <516073.c4583117545@nixpkgs.nixlore.dev>
-In-Reply-To: <516073@nixpkgs.nixlore.dev>
-References: <516073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python2: remove from top level, isolate to resholve
+Date: Sat, 30 May 2026 19:04:58 +0000
+Message-ID: <516241.c4583984673@nixpkgs.nixlore.dev>
+In-Reply-To: <516241@nixpkgs.nixlore.dev>
+References: <516241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516073#issuecomment-4583117545
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516241#issuecomment-4583984673
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-26-05-released/77930/4
+Changes LGTM, but there are small merge conflicts so I think we can merge this after they are fixed.
