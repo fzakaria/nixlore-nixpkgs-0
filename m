@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] teams/python: drop natsukium
-Date: Sat, 30 May 2026 10:03:55 +0000
-Message-ID: <525897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] teams/python: drop natsukium
+Date: Sat, 30 May 2026 10:03:56 +0000
+Message-ID: <525897.patch.cc683f249d23@nixpkgs.nixlore.dev>
+In-Reply-To: <525897@nixpkgs.nixlore.dev>
+References: <525897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525897/commits/cc683f249d23b2f3fac4fcb443d7481b24d2781a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523402.
+No active interpreter or core package set maintenance for over a year.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2687ff42d8ed3d75de623f8c65e27df14fe37da2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525897
-base-commit: a061b460d3e3ab040966172ada4d149805727bdd
+ maintainers/team-list.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index a62d6279a230..d48fc406b57a 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -662,7 +662,6 @@ with lib.maintainers;
+   python = {
+     members = [
+       hexa
+-      natsukium
+     ];
+     scope = "Maintain the Python interpreter and related packages.";
+     shortName = "Python";
