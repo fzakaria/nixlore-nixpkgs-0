@@ -1,15 +1,27 @@
-From: "SirYwell" <SirYwell@users.noreply.github.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temurin-{,jre-}bin-26: init at 26.0.1
-Date: Sat, 30 May 2026 07:33:42 +0000
-Message-ID: <506356.c4582105649@nixpkgs.nixlore.dev>
-In-Reply-To: <506356@nixpkgs.nixlore.dev>
-References: <506356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sure: init at 0.7.1
+Date: Sat, 30 May 2026 07:35:55 +0000
+Message-ID: <506299.c4582112276@nixpkgs.nixlore.dev>
+In-Reply-To: <506299@nixpkgs.nixlore.dev>
+References: <506299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506356#issuecomment-4582105649
-X-GitHub-Login: SirYwell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506299#issuecomment-4582112276
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something like that @jerith666?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506299`
+Commit: `01a9c5e5d786b8d5c3b62a01d8f38a7e35488402`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sure
