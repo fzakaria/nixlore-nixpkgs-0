@@ -1,32 +1,40 @@
-From: "MCSeekeri" <mcseekeri@outlook.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/wmii: switch to pkgs.wmii
-Date: Sat, 30 May 2026 20:09:54 +0000
-Message-ID: <526110.patch.cea5d1619487@nixpkgs.nixlore.dev>
-In-Reply-To: <526110@nixpkgs.nixlore.dev>
-References: <526110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texmacs: migrate to by-name, refactor
+Date: Sat, 30 May 2026 20:11:41 +0000
+Message-ID: <526105.c4584449166@nixpkgs.nixlore.dev>
+In-Reply-To: <526105@nixpkgs.nixlore.dev>
+References: <526105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526110/commits/cea5d1619487da940efc4e43e2fc69d3344b5c68
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526105#issuecomment-4584449166
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3dac931e5c0a759527af6882e90b9f479b45bffa)
----
- nixos/modules/services/x11/window-managers/wmii.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/x11/window-managers/wmii.nix b/nixos/modules/services/x11/window-managers/wmii.nix
-index a2363eee6056..8ca65f0e6543 100644
---- a/nixos/modules/services/x11/window-managers/wmii.nix
-+++ b/nixos/modules/services/x11/window-managers/wmii.nix
-@@ -8,7 +8,7 @@
- with lib;
- let
-   cfg = config.services.xserver.windowManager.wmii;
--  wmii = pkgs.wmii_hg;
-+  wmii = pkgs.wmii;
- in
- {
-   options = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 526105`
+Commit: [`373e4b62d93697c37e8aeba8d7cfa01803b1cb96`](https://github.com/NixOS/nixpkgs/commit/373e4b62d93697c37e8aeba8d7cfa01803b1cb96) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/373e4b62d93697c37e8aeba8d7cfa01803b1cb96..pull/526105/head))
+Merge: [`43b65a1d3cac9e9d36b450faf05c2d9bc79ac08d`](https://github.com/NixOS/nixpkgs/commit/43b65a1d3cac9e9d36b450faf05c2d9bc79ac08d)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26693676519
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
