@@ -1,49 +1,45 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_tootik:_0.20.2_=E2=86=92_0.23.3?=
-Date: Sat, 30 May 2026 17:23:22 +0000
-Message-ID: <526042@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_tootik:_0.20.2_=E2=86=92_0.23.3?=
+Date: Sat, 30 May 2026 17:23:23 +0000
+Message-ID: <526042.patch.db56115a4bd9@nixpkgs.nixlore.dev>
+In-Reply-To: <526042@nixpkgs.nixlore.dev>
+References: <526042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526042/commits/db56115a4bd94f89e5afb6129caffbbdb6811ec1
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dimkr/tootik/releases
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526042
-base-commit: 7d48cc922d9eff063b2f238e254b2436c17bbd58
+ pkgs/by-name/to/tootik/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/to/tootik/package.nix b/pkgs/by-name/to/tootik/package.nix
+index bdef72ed0628..479ad86e7b32 100644
+--- a/pkgs/by-name/to/tootik/package.nix
++++ b/pkgs/by-name/to/tootik/package.nix
+@@ -8,16 +8,19 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "tootik";
+-  version = "0.20.2";
++  version = "0.23.3";
+ 
+   src = fetchFromGitHub {
+     owner = "dimkr";
+     repo = "tootik";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-zkKkHzgIBHg0FH07KNr7jGNZU4QUbl6udoD7hLaDOL0=";
++    hash = "sha256-YcpRt17X9EHTCDhyFRnUriin4Y5vllLItKPGbrzUr8Y=";
+   };
+ 
+-  vendorHash = "sha256-UZQw63KPs7GzOv5Ls69DLqJqc/taWwC5UCYdNlq9fXc=";
++  proxyVendor = true;
++  vendorHash = "sha256-VeMTiOL4JQGzDN4Nan6nZbujDnX2Ksby2W+AK7kAs+M=";
++
++  subPackages = [ "cmd/tootik" ];
+ 
+   nativeBuildInputs = [ openssl ];
+ 
