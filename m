@@ -1,17 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-edit: 0.13.10 -> 0.13.11
-Date: Sat, 30 May 2026 13:52:39 +0000
-Message-ID: <525925.r4395467988@nixpkgs.nixlore.dev>
-In-Reply-To: <525925@nixpkgs.nixlore.dev>
-References: <525925@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gdm: UID mismatch of gdm-greeter-* users due to update
+Date: Sat, 30 May 2026 13:52:41 +0000
+Message-ID: <525919.c4583015530@nixpkgs.nixlore.dev>
+In-Reply-To: <525919@nixpkgs.nixlore.dev>
+References: <525919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525925#pullrequestreview-4395467988
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525919#issuecomment-4583015530
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It will show up on every rebuild, because the uid gets set in the NixOS config (when it wasn't before), and the UID isn't getting changed (as the warning notes).
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Also, 2-5 is 4 users, btw 🙂
