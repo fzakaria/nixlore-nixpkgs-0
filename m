@@ -1,32 +1,23 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nyxar77" <nyxar77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mplayer: enable strictDeps and structuredAttrs, add versionCheckHook
-Date: Sat, 30 May 2026 18:38:48 +0000
-Message-ID: <526049.c4583791360@nixpkgs.nixlore.dev>
-In-Reply-To: <526049@nixpkgs.nixlore.dev>
-References: <526049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.reactive-nvim: init at unstable-2026-05-30
+Date: Sat, 30 May 2026 18:41:03 +0000
+Message-ID: <526045.c4583815854@nixpkgs.nixlore.dev>
+In-Reply-To: <526045@nixpkgs.nixlore.dev>
+References: <526045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526049#issuecomment-4583791360
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526045#issuecomment-4583815854
+X-GitHub-Login: nyxar77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> This is a simple plugin that should be added to the `generated.nix`, please consult https://nixos.org/manual/nixpkgs/unstable/#adding-new-plugins-to-nixpkgs or just run
+> 
+> ```shell
+> git reset --hard HEAD~1
+> nix-build -A vimPluginsUpdater
+> ./result/bin/vim-plugins-updater add 'https://github.com/rasulomaroff/reactive.nvim'
+> ```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 526049`
-Commit: `1ae5cde88a78ec4f92802450a521965285ae1f48`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- devede
-- gopro
-- haskellPackages.mplayer-spot
-- hollywood
-- mplayer
-- vcs
+oh i didn't know that, well good to know alr, i am on it then
