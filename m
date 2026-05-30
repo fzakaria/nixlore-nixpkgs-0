@@ -1,38 +1,22 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luastatus: drop pcre
-Date: Sat, 30 May 2026 12:28:48 +0000
-Message-ID: <525938.patch.443a0b89d552@nixpkgs.nixlore.dev>
-In-Reply-To: <525938@nixpkgs.nixlore.dev>
-References: <525938@nixpkgs.nixlore.dev>
+Subject: tracking: migrate renderdoc from PCRE to PCRE2
+Date: Sat, 30 May 2026 12:30:12 +0000
+Message-ID: <525939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525938/commits/443a0b89d552c38f6b118175e4ac56759524b408
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525939
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/luastatus/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+part of https://github.com/NixOS/nixpkgs/issues/356387
 
-diff --git a/pkgs/by-name/lu/luastatus/package.nix b/pkgs/by-name/lu/luastatus/package.nix
-index 1c64f5602cf3..b92aaa6a742f 100644
---- a/pkgs/by-name/lu/luastatus/package.nix
-+++ b/pkgs/by-name/lu/luastatus/package.nix
-@@ -16,7 +16,6 @@
-   libxau,
-   libxdmcp,
-   pcre2,
--  pcre,
-   util-linux,
-   libselinux,
-   libsepol,
-@@ -61,7 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
-     glib
-     udev
-     pcre2
--    pcre
-     util-linux
-     lua5
-     docutils
+cc @ShyAssassin ref https://github.com/NixOS/nixpkgs/issues/356387#issuecomment-4582587551
+
+> renderdoc is a pretty important application for graphics dev would be a shame to remove it, i will try send patches upstream or apply them for nixpkgs itself so it doesnt need to be removed, [@pbsds](https://github.com/pbsds) would you mind giving me a hand with this?
+
+sure, couldn't find your matrix so a made this
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/525939
