@@ -1,41 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anystyle-cli: move to by-name
-Date: Sat, 30 May 2026 16:12:15 +0000
-Message-ID: <526012.c4583385769@nixpkgs.nixlore.dev>
-In-Reply-To: <526012@nixpkgs.nixlore.dev>
-References: <526012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] {johnny-reborn,johnny-reborn-engine}: move to by-name
+Date: Sat, 30 May 2026 16:13:23 +0000
+Message-ID: <526019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526012#issuecomment-4583385769
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526019
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #525979.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 526012`
-Commit: `b45dd5a392d51f2a7bd58bf4175c6c6655365985`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- anystyle-cli
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- anystyle-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- anystyle-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/526019
+base-commit: 5d55e337ff1ab749076b4b25513df0742a43423d
