@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 4.2.3 -> 4.2.4
-Date: Fri, 29 May 2026 09:51:58 +0000
-Message-ID: <491246.c4573480344@nixpkgs.nixlore.dev>
-In-Reply-To: <491246@nixpkgs.nixlore.dev>
-References: <491246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fatrop: 0.0.4 -> 1.1.0
+Date: Sat, 30 May 2026 13:16:03 +0000
+Message-ID: <491103.c4582928733@nixpkgs.nixlore.dev>
+In-Reply-To: <491103@nixpkgs.nixlore.dev>
+References: <491103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491246#issuecomment-4573480344
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491103#issuecomment-4582928733
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-491246-to-release-25.11 origin/release-25.11
-cd .worktree/backport-491246-to-release-25.11
-git switch --create backport-491246-to-release-25.11
-git cherry-pick -x ec0d467e95331b1f2068c825c691b59ba34c9f58
-```
+Sorry, this got lost in my notification backlog. Overally LGTM on `linux`. Test `LUFactorizationTest.transposedLUFactorization` currently fails on `darwin` (logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26684623714).
