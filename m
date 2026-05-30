@@ -1,50 +1,64 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pygobject3: add option to build without cairo; networkd-dispatcher: use pygobject3 without cairo
-Date: Sat, 30 May 2026 21:41:33 +0000
-Message-ID: <526138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pygobject3: add option to build without cairo
+Date: Sat, 30 May 2026 21:41:34 +0000
+Message-ID: <526138.patch.e1fef8d0991b@nixpkgs.nixlore.dev>
+In-Reply-To: <526138@nixpkgs.nixlore.dev>
+References: <526138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526138/commits/e1fef8d0991be7a9047b2976699a9997e64f0d89
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This avoids a bunch of graphical dependencies on headless servers that use networkd-dispatcher.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+See https://gitlab.gnome.org/GNOME/pygobject/-/blob/3.54.5/meson_options.txt?ref_type=tags#L2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526138
-base-commit: ef0d78f46db5b949929cac5f3b6a3b4013891fdc
+ pkgs/development/python-modules/pygobject/3.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
+index b912d6b04bb8..bd188603d0dd 100644
+--- a/pkgs/development/python-modules/pygobject/3.nix
++++ b/pkgs/development/python-modules/pygobject/3.nix
+@@ -13,6 +13,8 @@
+   ninja,
+   gnome,
+   python,
++
++  withCairo ? true,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -41,14 +43,18 @@ buildPythonPackage rec {
+   ];
+ 
+   buildInputs = [
+-    cairo
+     glib
+   ]
++  ++ lib.optionals withCairo [
++    cairo
++  ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ ncurses ];
+ 
+   propagatedBuildInputs = [
+-    pycairo
+     gobject-introspection # e.g. try building: python3Packages.urwid python3Packages.pydbus
++  ]
++  ++ lib.optionals withCairo [
++    pycairo
+   ];
+ 
+   # Fixes https://github.com/NixOS/nixpkgs/issues/378447
+@@ -61,7 +67,9 @@ buildPythonPackage rec {
+     # This is only used for figuring out what version of Python is in
+     # use, and related stuff like figuring out what the install prefix
+     # should be, but it does need to be able to execute Python code.
+-    "-Dpython=${python.pythonOnBuildForHost.interpreter}"
++    (lib.mesonOption "python" python.pythonOnBuildForHost.interpreter)
++
++    (lib.mesonEnable "pycairo" withCairo)
+   ];
+ 
+   passthru = {
