@@ -1,33 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] teams/python: drop natsukium
-Date: Sat, 30 May 2026 10:03:56 +0000
-Message-ID: <525897.patch.cc683f249d23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ci/OWNERS: drop natsukium for top-level python files
+Date: Sat, 30 May 2026 10:03:57 +0000
+Message-ID: <525897.patch.a9a2f5721354@nixpkgs.nixlore.dev>
 In-Reply-To: <525897@nixpkgs.nixlore.dev>
 References: <525897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525897/commits/cc683f249d23b2f3fac4fcb443d7481b24d2781a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525897/commits/a9a2f57213541778101168fe8781060327ac9154
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No active interpreter or core package set maintenance for over a year.
+No active package set maintenance for over a year.
 
-(cherry picked from commit 2687ff42d8ed3d75de623f8c65e27df14fe37da2)
+(cherry picked from commit cf8d099cdcef8e95158a4b0ccade55b41dfc50c1)
 ---
- maintainers/team-list.nix | 1 -
- 1 file changed, 1 deletion(-)
+ ci/OWNERS | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index a62d6279a230..d48fc406b57a 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -662,7 +662,6 @@ with lib.maintainers;
-   python = {
-     members = [
-       hexa
--      natsukium
-     ];
-     scope = "Maintain the Python interpreter and related packages.";
-     shortName = "Python";
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 66055144f662..6b53ab4c3c9c 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -188,8 +188,6 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @Artturin @Ericson2314 @lo
+ /maintainers/scripts/update-python-libraries  @mweinelt @natsukium
+ /pkgs/by-name/up/update-python-libraries      @mweinelt @natsukium
+ /pkgs/development/interpreters/python         @mweinelt @natsukium
+-/pkgs/top-level/python-packages.nix                     @natsukium
+-/pkgs/top-level/release-python.nix                      @natsukium
+ 
+ # CUDA
+ /pkgs/top-level/cuda-packages.nix             @NixOS/cuda-maintainers
