@@ -1,27 +1,24 @@
-From: "BohdanTkachenko" <BohdanTkachenko@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-with-extensions: use the editor's iconName for the desktop icon
-Date: Sat, 30 May 2026 18:41:13 +0000
-Message-ID: <526069.c4583817480@nixpkgs.nixlore.dev>
-In-Reply-To: <526069@nixpkgs.nixlore.dev>
-References: <526069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nezha: 2.0.11 -> 2.0.14
+Date: Sat, 30 May 2026 18:42:43 +0000
+Message-ID: <526073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526069#issuecomment-4583817480
-X-GitHub-Login: BohdanTkachenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526073
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #525668.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 526069`
-Commit: `ed755b09ed1044777cd8e3f06d373149e28c6d6a`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vscode-with-extensions
+GitHub: https://github.com/NixOS/nixpkgs/pull/526073
+base-commit: b2e36346f77796390a35b6b0aa67f0c3fe92e0f6
