@@ -1,70 +1,93 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oniux: 0.10.0 -> 0.12.0
-Date: Sat, 30 May 2026 11:36:06 +0000
-Message-ID: <525531.c4582704099@nixpkgs.nixlore.dev>
-In-Reply-To: <525531@nixpkgs.nixlore.dev>
-References: <525531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rich-click: 1.9.7 -> 1.9.8
+Date: Sat, 30 May 2026 11:40:13 +0000
+Message-ID: <525498.c4582716836@nixpkgs.nixlore.dev>
+In-Reply-To: <525498@nixpkgs.nixlore.dev>
+References: <525498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525531#issuecomment-4582704099
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525498#issuecomment-4582716836
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review sets `$TMPDIR` and `$TMP` to a custom directory under /tmp
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-525531-1]$ echo $TMPDIR
-/tmp/nix-shell-1167128-1069373099
-[nix-shell:~/.cache/nixpkgs-review/pr-525531-1]$ echo $TMP
-/tmp/nix-shell-1167128-1069373099
-```
-oniux uses [tempfile::NamedTempFile](https://docs.rs/tempfile/latest/tempfile/struct.NamedTempFile.html) which uses [tempfile::env::temp_dir](https://docs.rs/tempfile/latest/tempfile/env/fn.temp_dir.html) which asks in std. And std honors the environment variables mentioned above. It is broken for `TMPDIR`s under `/tmp`.
+## `nixpkgs-review` result
 
-To reproduce the problem:
-```
-mkdir /tmp/foobar
-export TMPDIR=/tmp/foobar
-oniux curl -sSf https://check.torproject.org/api/ip
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525498`
+Commit: `89e323404a06d2a51f2c9a088d8cde0746977c31`
+
 ---
+### `x86_64-linux`
 
-I patched it locally.
-Because processes inside the sandbox may also rely on `TMPDIR`, the variable needs to be removed or replaced. (e.g. using `mktemp` inside a shell spawned with `oniux bash`)
-```diff
-diff --git a/src/main.rs b/src/main.rs
-index c203ce2..a7767bb 100644
---- a/src/main.rs
-+++ b/src/main.rs
-@@ -79,11 +79,13 @@ fn gen_stack() -> Vec<u8> {
- }
- 
- fn isolation(parent: UnixDatagram, uid: Uid, gid: Gid, args: &Args) -> Result<ExitStatus> {
-+    let tmp = PathBuf::from("/tmp");
-     // Initialize the mount namespace properly.
-     mount::init_namespace()?;
-     mount::procfs(&PathBuf::from("/proc"))?;
-     if !args.no_private_tmp {
--        mount::tmpfs(&PathBuf::from("/tmp"))?;
-+        mount::tmpfs(&tmp)?;
-+        tempfile::env::override_temp_dir(&tmp).map_err(|_| anyhow!("cannot override temp_dir twice"))?;
-     }
-     debug!("finished mount namespace setup");
- 
-@@ -172,6 +174,9 @@ fn isolation(parent: UnixDatagram, uid: Uid, gid: Gid, args: &Args) -> Result<Ex
-             format!("socks5h://localhost:{}", args.socks_port),
-         );
-     }
-+    if !args.no_private_tmp {
-+        command.env("TMPDIR", tmp);
-+    }
-     let mut child = command.spawn().context("failed to spawn command")?;
-     Ok(child.wait()?)
- }
+  :fast_forward: 1 package marked as broken and skipped:
 
-```
-This worked for my testcase, but:
-- The `override_temp_dir` docs say you should only use it, if really really neccessary.
-- What about `TMP`? Is anything using that?
+- netbox_4_4
 
-CC: @cvengler
+  :white_check_mark: 63 packages built:
+
+- apache-airflow
+- apm-cli
+- browsr
+- bump-my-version (python313Packages.bump-my-version)
+- esphome
+- esptool
+- harlequin
+- isponsorblocktv
+- leanblueprint (python313Packages.leanblueprint)
+- litestar (python313Packages.litestar)
+- makejinja
+- meshtasticd
+- multiqc
+- netbox (netbox_4_5)
+- netboxPlugins.netbox-attachments (python313Packages.netbox-attachments)
+- netboxPlugins.netbox-bgp (python313Packages.netbox-bgp)
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-contract (python313Packages.netbox-contract)
+- netboxPlugins.netbox-custom-objects
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-documents (python313Packages.netbox-documents)
+- netboxPlugins.netbox-floorplan-plugin (python313Packages.netbox-floorplan-plugin)
+- netboxPlugins.netbox-interface-synchronization (python313Packages.netbox-interface-synchronization)
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-napalm-plugin (python313Packages.netbox-napalm-plugin)
+- netboxPlugins.netbox-plugin-prometheus-sd (python313Packages.netbox-plugin-prometheus-sd)
+- netboxPlugins.netbox-qrcode (python313Packages.netbox-qrcode)
+- netboxPlugins.netbox-reorder-rack (python313Packages.netbox-reorder-rack)
+- netboxPlugins.netbox-routing (python313Packages.netbox-routing)
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-security
+- netboxPlugins.netbox-topology-views (python313Packages.netbox-topology-views)
+- platformio (platformio-chrootenv)
+- platformio-core
+- python313Packages.cross-web
+- python313Packages.cyclonedds-python
+- python313Packages.lxmf
+- python313Packages.nomadnet
+- python313Packages.rich-click
+- rns (python313Packages.rns)
+- python313Packages.strawberry-django
+- python313Packages.strawberry-graphql
+- python313Packages.typed-settings
+- python313Packages.weaviate-client
+- python314Packages.bump-my-version
+- python314Packages.leanblueprint
+- python314Packages.litestar
+- python314Packages.lxmf
+- python314Packages.netbox-bgp
+- python314Packages.netbox-documents
+- python314Packages.netbox-interface-synchronization
+- python314Packages.netbox-plugin-prometheus-sd
+- python314Packages.netbox-qrcode
+- python314Packages.netbox-reorder-rack
+- python314Packages.netbox-routing
+- python314Packages.nomadnet
+- python314Packages.rich-click
+- python314Packages.rns
+- python314Packages.typed-settings
+- python314Packages.weaviate-client
+- robotframework-tidy
