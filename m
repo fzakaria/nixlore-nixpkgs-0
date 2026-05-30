@@ -1,19 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: use correct strip program when stripping vmlinux
-Date: Sat, 30 May 2026 16:45:51 +0000
-Message-ID: <525642.r4395654605@nixpkgs.nixlore.dev>
-In-Reply-To: <525642@nixpkgs.nixlore.dev>
-References: <525642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librest: drop unused 0.8 release, rename from librest_1_0
+Date: Sat, 30 May 2026 16:47:00 +0000
+Message-ID: <525816.merged.1780159620@nixpkgs.nixlore.dev>
+In-Reply-To: <525816@nixpkgs.nixlore.dev>
+References: <525816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525642#pullrequestreview-4395654605
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525816
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I don't use cross for my powerpc64-linux endeavours, but change makes sense to me.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Merged into master as 74225d2ddebaad03ba842bbef7478c0f54732553.
