@@ -1,17 +1,23 @@
-From: "futile" <futile@users.noreply.github.com>
+From: "EternallyAries" <EternallyAries@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serena: init at 0.1.4
-Date: Fri, 29 May 2026 23:38:33 +0000
-Message-ID: <506300.c4580672238@nixpkgs.nixlore.dev>
-In-Reply-To: <506300@nixpkgs.nixlore.dev>
-References: <506300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: add Krisp patcher
+Date: Sat, 30 May 2026 04:26:02 +0000
+Message-ID: <506089.c4581643307@nixpkgs.nixlore.dev>
+In-Reply-To: <506089@nixpkgs.nixlore.dev>
+References: <506089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506300#issuecomment-4580672238
-X-GitHub-Login: futile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506089#issuecomment-4581643307
+X-GitHub-Login: EternallyAries
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, I was looking for this! I can give this a spin and do a review (am not committer though), but since the version is quite outdated, do you want to try bumping to current release https://github.com/oraios/serena/releases/tag/v1.5.3? Would be awesome, otherwise I might nag my AI of choice to take a look at the package in this PR and see if it's possible/straight forward to update :)
+Hello, so I am still learning NixOS and want to enable Krisp. How does one go about doing this?
 
-Thanks a lot for taking the initiative on this!
+Currently opt in using unstable packages. But to enable Krisp is definitely something I have little to no idea how to implement this.
+
+I saw on the wiki there a python script, but not sure if that's the same thing as your patcher.
+
+Would appreciate a small guide on how to do this.
+
+Thank you.
