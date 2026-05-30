@@ -1,22 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gcc: clean up Darwin patches
-Date: Sat, 30 May 2026 04:18:48 +0000
-Message-ID: <519065.rc3328045573@nixpkgs.nixlore.dev>
-In-Reply-To: <519065@nixpkgs.nixlore.dev>
-References: <519065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dxmt: init at 0.80
+Date: Sat, 30 May 2026 04:25:05 +0000
+Message-ID: <519111.c4581641220@nixpkgs.nixlore.dev>
+In-Reply-To: <519111@nixpkgs.nixlore.dev>
+References: <519111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519065#discussion_r3328045573
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519111#issuecomment-4581641220
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/meta.nix b/pkgs/development/compilers/gcc/common/meta.nix
-> @@ -27,6 +27,7 @@ in
->    '';
->  
->    platforms = platforms.unix;
-> +  badPlatforms = lib.optionals (lib.versions.major version == "13") platforms.darwin;
-
-This should no longer be required, now that #522847 is in staging.
+@reckenrode, anything I can do to help move this along?
