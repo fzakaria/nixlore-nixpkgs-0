@@ -1,32 +1,23 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "rayhem" <rayhem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] networkd-dispatcher: use pygobject3 without cairo
-Date: Sat, 30 May 2026 21:41:35 +0000
-Message-ID: <526138.patch.8268a14c5c16@nixpkgs.nixlore.dev>
-In-Reply-To: <526138@nixpkgs.nixlore.dev>
-References: <526138@nixpkgs.nixlore.dev>
+Subject: Re: omnissa-horizon-client: crashes with GLIBC_ABI_DT_X86_64_PLT not found when launched from GNOME desktop (regression in 26.05)
+Date: Sat, 30 May 2026 21:41:49 +0000
+Message-ID: <526135.c4584938603@nixpkgs.nixlore.dev>
+In-Reply-To: <526135@nixpkgs.nixlore.dev>
+References: <526135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526138/commits/8268a14c5c1610213af1eb84c1a46fd253184c49
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526135#issuecomment-4584938603
+X-GitHub-Login: rayhem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This avoids GUI runtime dependencies
----
- pkgs/by-name/ne/networkd-dispatcher/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+# (Claude-)suggested fix
 
-diff --git a/pkgs/by-name/ne/networkd-dispatcher/package.nix b/pkgs/by-name/ne/networkd-dispatcher/package.nix
-index c7a8df5b73c3..d09a7561bd28 100644
---- a/pkgs/by-name/ne/networkd-dispatcher/package.nix
-+++ b/pkgs/by-name/ne/networkd-dispatcher/package.nix
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     (python3.withPackages (ps: [
-       ps.dbus-python
--      ps.pygobject3
-+      (ps.pygobject3.override { withCairo = false; })
-     ]))
-   ];
- 
+The generated horizon-client.desktop (or the FHS wrapper script itself) should clear `LD_LIBRARY_PATH` before invoking the chroot. The minimal change to the desktop file:
+
+```
+Exec=env -u LD_LIBRARY_PATH %HORIZON_CLIENT_BIN% %u
+```
+
+Alternatively, `buildFHSEnv` could unset `LD_LIBRARY_PATH` in the wrapper it generates before entering the chroot environment, which would fix this class of issue for all FHS-wrapped packages. Whether that broader change is appropriate is a separate design question, but it would prevent recurrence any time the Nix session environment carries glibc-versioned paths.
