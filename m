@@ -1,12 +1,12 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] swtpm: 0.10.1 -> 0.10.1-unstable-2026-05-21
-Date: Sat, 30 May 2026 06:50:43 +0000
-Message-ID: <524592.rc3328334066@nixpkgs.nixlore.dev>
-In-Reply-To: <524592@nixpkgs.nixlore.dev>
-References: <524592@nixpkgs.nixlore.dev>
+Date: Sat, 30 May 2026 06:52:07 +0000
+Message-ID: <524592.rc3328335191@nixpkgs.nixlore.dev>
+In-Reply-To: <524592.rc3328334066@nixpkgs.nixlore.dev>
+References: <524592@nixpkgs.nixlore.dev> <524592.rc3328334066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524592#discussion_r3328334066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524592#discussion_r3328335191
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    })
 >    ]
 
-Uh, What happened here? Is this just git weirdness or what is going on? Doesn't look swtpm related
+Basically a dupe of https://github.com/NixOS/nixpkgs/pull/523026, i have no idea how/why that got in here...
