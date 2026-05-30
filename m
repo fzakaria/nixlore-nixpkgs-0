@@ -1,21 +1,27 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive.withPackages: treat texsource containers as regular outputs
-Date: Sat, 30 May 2026 13:54:44 +0000
-Message-ID: <525956.r4395469773@nixpkgs.nixlore.dev>
-In-Reply-To: <525956@nixpkgs.nixlore.dev>
-References: <525956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] niks3: 1.4.0 -> 1.6.0
+Date: Sat, 30 May 2026 13:56:31 +0000
+Message-ID: <525961.c4583023886@nixpkgs.nixlore.dev>
+In-Reply-To: <525961@nixpkgs.nixlore.dev>
+References: <525961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525956#pullrequestreview-4395469773
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525961#issuecomment-4583023886
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Good catch! But I suppose we can solve the problem at the source:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/blob/e2eca55f2cd8e526577a968a818015d07e5fa32c/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix#L104-L113
+Command: `nixpkgs-review pr 525961`
+Commit: `d7a96f83e4ae8e0231feaf54a2c4d1dc27fb6d11`
 
-The reason for hiding texsource was that I didn't want Hydra to build the source containers. However, Hydra doesn't build the `texlivePackages` subtree anyway because of `hydraPlatforms = [ ]`, so we can just declare texsource as output and be done with it.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- niks3
