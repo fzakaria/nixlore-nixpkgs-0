@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gpgsmartcards: some tlc and adoption
-Date: Sat, 30 May 2026 00:08:34 +0000
-Message-ID: <525479.rc3327530704@nixpkgs.nixlore.dev>
-In-Reply-To: <525479.patch.9a4dd05bb9d0@nixpkgs.nixlore.dev>
-References: <525479@nixpkgs.nixlore.dev> <525479.patch.9a4dd05bb9d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: drop imadnyc from maintainers
+Date: Sat, 30 May 2026 00:27:54 +0000
+Message-ID: <525324.merged.1780100874@nixpkgs.nixlore.dev>
+In-Reply-To: <525324@nixpkgs.nixlore.dev>
+References: <525324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525479#discussion_r3327530704
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525324
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scdaemon-udev-rules-debian/package.nix b/pkgs/by-name/sc/scdaemon-udev-rules-debian/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  src = fetchFromGitLab {
-> +    domain = "salsa.debian.org";
-> +    owner = "debian";
-> +    repo = "gnupg2";
-> +    rev = "36b6978e8858ad72d0d61b59a936fd389dbee226";
-> +    hash = "sha256-IgRPYRzIN3FGpuNWSy7zfF6tyj0rPq0CWAX31+i5bZY=";
-> +  };
-
-Should we disable updates for this package to not receive frequent updates?
+Merged into master as 073b43c812d8f86820d327b5d56f0548fb30054e.
