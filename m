@@ -1,27 +1,51 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox/wrapper: quote is-packaged-app path
-Date: Sat, 30 May 2026 16:09:22 +0000
-Message-ID: <525999.rc3328981253@nixpkgs.nixlore.dev>
-In-Reply-To: <525999.patch.a2e905224c8d@nixpkgs.nixlore.dev>
-References: <525999@nixpkgs.nixlore.dev> <525999.patch.a2e905224c8d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vimPlugins.blink-pairs: 0.4.1 -> 0.5.0
+Date: Sat, 30 May 2026 16:09:30 +0000
+Message-ID: <525581.c4583379518@nixpkgs.nixlore.dev>
+In-Reply-To: <525581@nixpkgs.nixlore.dev>
+References: <525581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525999#discussion_r3328981253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525581#issuecomment-4583379518
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -413,7 +413,7 @@ let
->            done
->  
->            # Disable update checks
-> -          touch $out/${libDir}/is-packaged-app
-> +          touch "$out/${libDir}/is-packaged-app"
+## `nixpkgs-review` result
 
-It'd be even more robust to do
-```suggestion
-          touch "$out"/${lib.escapeShellArg libDir}/is-packaged-app
-```
-in case `libDir` ever contained other shell-syntax (like escape sequences, variable de-reference, or `` ` ` ``/`$( )` command substitution)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 525581`
+Commit: [`b34d933630e75905f4b8bfd3b3895adc58ec37cb`](https://github.com/NixOS/nixpkgs/commit/b34d933630e75905f4b8bfd3b3895adc58ec37cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b34d933630e75905f4b8bfd3b3895adc58ec37cb..pull/525581/head))
+Merge: [`9b8ac2e08074a12caf0638559f4281087f87422d`](https://github.com/NixOS/nixpkgs/commit/9b8ac2e08074a12caf0638559f4281087f87422d)
+
+Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/26688435006
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- vimPlugins.blink-pairs
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- vimPlugins.blink-pairs
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- vimPlugins.blink-pairs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- vimPlugins.blink-pairs
