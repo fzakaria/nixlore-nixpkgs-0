@@ -1,22 +1,26 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bintools-wrapper: add bare ld symlink for pseudo-cross builds
-Date: Sat, 30 May 2026 20:35:36 +0000
-Message-ID: <526112.r4395939002@nixpkgs.nixlore.dev>
-In-Reply-To: <526112@nixpkgs.nixlore.dev>
-References: <526112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dovecot: place globals first in rendered config
+Date: Sat, 30 May 2026 20:38:04 +0000
+Message-ID: <526068.rc3329278176@nixpkgs.nixlore.dev>
+In-Reply-To: <526068.patch.baf28478fc0b@nixpkgs.nixlore.dev>
+References: <526068@nixpkgs.nixlore.dev> <526068.patch.baf28478fc0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526112#pullrequestreview-4395939002
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526068#discussion_r3329278176
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 32 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 1946344e9001f608ce0797e5cf1f59853d1d3f01 5e4e63c9159e6f67ebea334c182cda8183286a3c
-  git push --force-with-lease
-  ```
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -98,6 +98,17 @@ let
+>      i: n: v:
+>      "${i}${toString n} = ${v}";
+>  
+> +  isPrimitiveValue = v: v == null || isInt v || isBool v || isString v || isPath v || isDerivation v;
+
+Anything against this?
+
+```suggestion
+  isPrimitiveValue = v: !isAttrs v || isDerivation v;
+```
