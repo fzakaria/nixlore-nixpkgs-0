@@ -1,27 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aionui-web: init at 2.1.5
-Date: Sat, 30 May 2026 16:33:45 +0000
-Message-ID: <525116.rc3329011646@nixpkgs.nixlore.dev>
-In-Reply-To: <525116.patch.377c07ec380b@nixpkgs.nixlore.dev>
-References: <525116@nixpkgs.nixlore.dev> <525116.patch.377c07ec380b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apktool: 2.2.1 -> 3.0.2
+Date: Sat, 30 May 2026 16:40:27 +0000
+Message-ID: <525249.rc3329018777@nixpkgs.nixlore.dev>
+In-Reply-To: <525249.rc3321248201@nixpkgs.nixlore.dev>
+References: <525249@nixpkgs.nixlore.dev> <525249.rc3321248201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525116#discussion_r3329011646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525249#discussion_r3329018777
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ai/aionui-web/package.nix b/pkgs/by-name/ai/aionui-web/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  fetchurl,
-> +  autoPatchelfHook,
-> +  xz,
-> +  zlib,
-> +  gcc-unwrapped,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/ap/apktool/package.nix b/pkgs/by-name/ap/apktool/package.nix
+> @@ -39,18 +38,22 @@ stdenv.mkDerivation (finalAttrs: {
+>      install -D ${finalAttrs.src} "$out/libexec/apktool/apktool.jar"
+>      mkdir -p "$out/bin"
+>      makeWrapper "${jre}/bin/java" "$out/bin/apktool" \
+> -        --add-flags "-jar $out/libexec/apktool/apktool.jar" \
+> -        --prefix PATH : ${lib.getBin aapt}
+> +      --add-flags "-Xmx1024M" \
+> +      --add-flags "-Dfile.encoding=utf-8" \
+> +      --add-flags "-Djdk.util.zip.disableZip64ExtraFieldValidation=true" \
 
-Perhaps `stdenvNoCC` would be preferable, as you do not really need a compiler for the package? I also suggest adding `dontConfigure = true` and `dontBuild = true` in this case.
+Could you add a comment to the derivation explaining where these flags come from?
