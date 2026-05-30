@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sunsetr: 0.12.2 -> 0.12.3
-Date: Sat, 30 May 2026 20:46:31 +0000
-Message-ID: <526121.patch.db098ec66c6d@nixpkgs.nixlore.dev>
-In-Reply-To: <526121@nixpkgs.nixlore.dev>
-References: <526121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dovecot: place globals first in rendered config
+Date: Sat, 30 May 2026 20:49:14 +0000
+Message-ID: <526068.r4395941502@nixpkgs.nixlore.dev>
+In-Reply-To: <526068@nixpkgs.nixlore.dev>
+References: <526068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526121/commits/db098ec66c6d82d8fa107d19f29b171b373e05f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526068#pullrequestreview-4395941502
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/sunsetr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+FWIW as you have it implemented right now I believe lists of k=v are ordered incorrectly, and with my suggestion (which treats lists as primitive values), lists of sections will be ordered incorrectly.
 
-diff --git a/pkgs/by-name/su/sunsetr/package.nix b/pkgs/by-name/su/sunsetr/package.nix
-index 030c3fa3bfc8..8ed957040af3 100644
---- a/pkgs/by-name/su/sunsetr/package.nix
-+++ b/pkgs/by-name/su/sunsetr/package.nix
-@@ -6,16 +6,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sunsetr";
--  version = "0.12.2";
-+  version = "0.12.3";
- 
-   src = fetchFromGitHub {
-     owner = "psi4j";
-     repo = "sunsetr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-M91eW8FKJDlR8pdvXcKte3OL3uJlpapShTUNpnA/Jvo=";
-+    hash = "sha256-hbr7NpJCi2dulzgN2JVtUJewoo7s4rr1zGt+KpKYTWE=";
-   };
- 
--  cargoHash = "sha256-fFk/JPB6MGmYnwARMuKF1/fVZOf+W1C+YqQvuG/ub60=";
-+  cargoHash = "sha256-yOU96xWnpMKzvBo64ewhzktRHLzSBn4ZXdSFrhrejZE=";
- 
-   checkFlags = [
-     "--skip=config::tests::test_geo_toml_exists_before_config_creation"
+That we have to deal with lists here is the problem, because we do not 1:1 translate lists into the config syntax. A Nix list value, which is what you're checking in isPrimitiveValue via formatAttrsOrdered, might represent a single k=v line (for strings), or a list of k=v lines, or a list of {} blocks, or a mix (!) of k=v lines or {} blocks. In the latter case you can't decide at all whether it is a primitive value or not. You want your logic to decide on what is actually emitted in the config and not what the Nix value abstraction is.
+
+I would drop formatAttrsOrdered because it won't handle lists correctly, and instead add a parameter to formatKeyValue that toggles between only printing primitive values or {} blocks. Then when you're handling a list value you just pass it through (or if the lists represents a k=value1 value2 ... list of strings, then only output it in primitives mode, while when handling attrs you run formatKeyValue over everything twice, once with it only outputting primitive values, once only outputting {} blocks.
