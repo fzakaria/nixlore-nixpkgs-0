@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] n64recomp: 0-unstable-2026-05-17 -> 0-unstable-2026-05-27
-Date: Sat, 30 May 2026 23:45:40 +0000
-Message-ID: <526162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] n64recomp: 0-unstable-2026-05-17 -> 0-unstable-2026-05-27
+Date: Sat, 30 May 2026 23:45:41 +0000
+Message-ID: <526162.patch.4a93c1c9d0fd@nixpkgs.nixlore.dev>
+In-Reply-To: <526162@nixpkgs.nixlore.dev>
+References: <526162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526162/commits/4a93c1c9d0fd88593e0be8b7a5e04c49263d0a51
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526156.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 278c713e17aef5af422f8dfb42036d9b8aacc878)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526162
-base-commit: 9396caa0b59af6a17cac62008a72255b25e1e9a8
+ pkgs/by-name/n6/n64recomp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/n6/n64recomp/package.nix b/pkgs/by-name/n6/n64recomp/package.nix
+index 73f99962aa96..f8f8a39cbf1c 100644
+--- a/pkgs/by-name/n6/n64recomp/package.nix
++++ b/pkgs/by-name/n6/n64recomp/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "n64recomp";
+-  version = "0-unstable-2026-05-17";
++  version = "0-unstable-2026-05-27";
+ 
+   src = fetchFromGitHub {
+     owner = "N64Recomp";
+     repo = "N64Recomp";
+-    rev = "70a894aad8d3491ca0fccee1f94dae8190845686";
+-    hash = "sha256-4y1Cb2lmVZi+IoIBY9AZuWa+XPoBejdd1rL/uTjM07E=";
++    rev = "ffb39cdad1da5de07eaaa48bd1db4a89a7986771";
++    hash = "sha256-/MmRvLWxh/uaFXp0eiNdrnMKrrYQvjxmw/+/o5lXyFU=";
+     fetchSubmodules = true;
+   };
+ 
