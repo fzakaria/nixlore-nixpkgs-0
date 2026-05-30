@@ -1,17 +1,24 @@
-From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim-unwrapped-2_2: drop pcre
-Date: Sat, 30 May 2026 20:46:55 +0000
-Message-ID: <525960.c4584649338@nixpkgs.nixlore.dev>
-In-Reply-To: <525960@nixpkgs.nixlore.dev>
-References: <525960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-cli: fix command sandbox on Linux
+Date: Sat, 30 May 2026 20:50:33 +0000
+Message-ID: <526033.rc3329303729@nixpkgs.nixlore.dev>
+In-Reply-To: <526033.patch.0338e9e3c71d@nixpkgs.nixlore.dev>
+References: <526033@nixpkgs.nixlore.dev> <526033.patch.0338e9e3c71d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525960#issuecomment-4584649338
-X-GitHub-Login: daylinmorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526033#discussion_r3329303729
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we add a patch to std/pcre with something like {.fatal: "NixOS no longer supports pcre1".}.
+> diff --git a/pkgs/by-name/an/antigravity-cli/package.nix b/pkgs/by-name/an/antigravity-cli/package.nix
+> @@ -3,6 +3,7 @@
+>    stdenv,
+>    fetchzip,
+>    autoPatchelfHook,
+> +  makeWrapper,
 
-Although if it is still technically feasible through nix for an end-user to add their own `pcre` derivation maybe it would be better to use `{.warn.}`?
+```suggestion
+  makeBinaryWrapper,
+```
