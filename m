@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nmatavka" <nmatavka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] talosctl: 1.13.2 -> 1.13.3
-Date: Sat, 30 May 2026 07:23:41 +0000
-Message-ID: <525854.c4582072856@nixpkgs.nixlore.dev>
-In-Reply-To: <525854@nixpkgs.nixlore.dev>
-References: <525854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: publish nix packaging for 7.0
+Date: Sat, 30 May 2026 07:24:44 +0000
+Message-ID: <525862.c4582075671@nixpkgs.nixlore.dev>
+In-Reply-To: <525862@nixpkgs.nixlore.dev>
+References: <525862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525854#issuecomment-4582072856
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525862#issuecomment-4582075671
+X-GitHub-Login: nmatavka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@johanot wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: johanot is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: johanot is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Hi all, just in case someone thinks this was done by an agent, it wasn't, I use a script for opening pull requests; the script is written in Elixir and is located in the repo itself. If there are any technical problems, please ping me. I'm new to this (Linux package maintenance).
