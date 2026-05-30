@@ -1,15 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwuzla: 0.9.0 -> 0.9.1
-Date: Sat, 30 May 2026 19:02:05 +0000
-Message-ID: <526041.merged.1780167725@nixpkgs.nixlore.dev>
-In-Reply-To: <526041@nixpkgs.nixlore.dev>
-References: <526041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-pgrx: expose generic helper as separate file & use versionCheckHook
+Date: Sat, 30 May 2026 19:05:22 +0000
+Message-ID: <526051.rc3329172217@nixpkgs.nixlore.dev>
+In-Reply-To: <526051.patch.61cc899a5433@nixpkgs.nixlore.dev>
+References: <526051@nixpkgs.nixlore.dev> <526051.patch.61cc899a5433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526041
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526051#discussion_r3329172217
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9a34b02429e08ad69c8329d35e87101705e45fd.
+> diff --git a/pkgs/development/tools/rust/cargo-pgrx/generic.nix b/pkgs/development/tools/rust/cargo-pgrx/generic.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +  rustPlatform,
+> +  fetchCrate,
+> +  pkg-config,
+> +  openssl,
+> +  versionCheckHook,
+> +}:
+> +
+> +lib.extendMkDerivation {
+
+Does it make sense to use `lib.extendMkDerivation` in this case?
