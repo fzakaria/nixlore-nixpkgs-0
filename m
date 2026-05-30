@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uhttpmock: drop 0.0 abi, rename 1.0 abi from uhttpmock_1_0
-Date: Sat, 30 May 2026 20:14:42 +0000
-Message-ID: <526054.merged.1780172082@nixpkgs.nixlore.dev>
-In-Reply-To: <526054@nixpkgs.nixlore.dev>
-References: <526054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.161.1 -> 0.162.1
+Date: Sat, 30 May 2026 20:18:38 +0000
+Message-ID: <525922.merged.1780172318@nixpkgs.nixlore.dev>
+In-Reply-To: <525922@nixpkgs.nixlore.dev>
+References: <525922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526054
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525922
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7b09dd994c6449248b5a7c90ebee14073bcd945.
+Merged into master as 6d9bd3707a7ab708f9822588ba95efbc75eab12a.
