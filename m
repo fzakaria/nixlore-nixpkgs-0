@@ -1,25 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libr3: migrate to pcre2 and modernize
-Date: Sat, 30 May 2026 22:15:48 +0000
-Message-ID: <526145.rc3329392949@nixpkgs.nixlore.dev>
-In-Reply-To: <526145.rc3329390768@nixpkgs.nixlore.dev>
-References: <526145@nixpkgs.nixlore.dev> <526145.rc3329390768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgdog: 0.1.41 -> 0.1.42
+Date: Sat, 30 May 2026 22:16:29 +0000
+Message-ID: <526129.merged.1780179389@nixpkgs.nixlore.dev>
+In-Reply-To: <526129@nixpkgs.nixlore.dev>
+References: <526129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526145#discussion_r3329392949
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526129
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libr3/package.nix b/pkgs/by-name/li/libr3/package.nix
-> @@ -25,14 +29,17 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    buildInputs = [ check ];
-> -  propagatedBuildInputs = [ pcre ];
-> +  propagatedBuildInputs = [ pcre2 ];
-
-This package actually doesn't have any consumers inside of Nixpkgs... which made me consider dropping it
-
-But I can try buildInputs yes and see if it still builds or if the pkg-config check breaks
+Merged into master as 46f67fd6ee9fe840b9825bf8fdcd8bdd21da6ac2.
