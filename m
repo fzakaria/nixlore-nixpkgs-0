@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yaramod: 4.6.0 -> 4.7.1
-Date: Sat, 30 May 2026 22:24:30 +0000
-Message-ID: <526151.patch.e4697cadc969@nixpkgs.nixlore.dev>
-In-Reply-To: <526151@nixpkgs.nixlore.dev>
-References: <526151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libr3: migrate to pcre2 and modernize
+Date: Sat, 30 May 2026 22:25:19 +0000
+Message-ID: <526145.rc3329401808@nixpkgs.nixlore.dev>
+In-Reply-To: <526145.rc3329390768@nixpkgs.nixlore.dev>
+References: <526145@nixpkgs.nixlore.dev> <526145.rc3329390768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526151/commits/e4697cadc969f8cb38dcb843a0862c8b029b9007
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526145#discussion_r3329401808
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yaramod/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/libr3/package.nix b/pkgs/by-name/li/libr3/package.nix
+> @@ -25,14 +29,17 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    buildInputs = [ check ];
+> -  propagatedBuildInputs = [ pcre ];
+> +  propagatedBuildInputs = [ pcre2 ];
 
-diff --git a/pkgs/development/python-modules/yaramod/default.nix b/pkgs/development/python-modules/yaramod/default.nix
-index d3f18e1213d4..ba357ec21545 100644
---- a/pkgs/development/python-modules/yaramod/default.nix
-+++ b/pkgs/development/python-modules/yaramod/default.nix
-@@ -21,14 +21,14 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "yaramod";
--  version = "4.6.0";
-+  version = "4.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "avast";
-     repo = "yaramod";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2XI7lGfoMHimtuQ29I1cFtV4OgfvR3Qcvh/FhA0yeBw=";
-+    hash = "sha256-AtRHwJGaEnvOMno8/LjoSg8wCRxd1oyYKgmklW0jp5o=";
-   };
- 
-   postPatch = ''
+Propagation means it will appear in buildInputs of its consumers. I don't think that makes sense.
