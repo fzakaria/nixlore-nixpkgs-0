@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.proxmoxer: 2.3.0 correct revision & hash
-Date: Sat, 30 May 2026 21:05:47 +0000
-Message-ID: <525604.r4395998001@nixpkgs.nixlore.dev>
-In-Reply-To: <525604@nixpkgs.nixlore.dev>
-References: <525604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml-server: 1.2026.3 -> 1.2026.5
+Date: Sat, 30 May 2026 21:07:25 +0000
+Message-ID: <525837.merged.1780175245@nixpkgs.nixlore.dev>
+In-Reply-To: <525837@nixpkgs.nixlore.dev>
+References: <525837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525604#pullrequestreview-4395998001
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525837
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 2275b25eec45e2046ac321da77cab18c2822689e.
