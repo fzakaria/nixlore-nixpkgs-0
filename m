@@ -1,15 +1,25 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cheese-paper: init at 1.0.0-unstable-2026-08-16
-Date: Sat, 30 May 2026 22:41:11 +0000
-Message-ID: <526096.r4396090200@nixpkgs.nixlore.dev>
-In-Reply-To: <526096@nixpkgs.nixlore.dev>
-References: <526096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libr3: migrate to pcre2 and modernize
+Date: Sat, 30 May 2026 22:41:16 +0000
+Message-ID: <526145.rc3329417484@nixpkgs.nixlore.dev>
+In-Reply-To: <526145.rc3329390768@nixpkgs.nixlore.dev>
+References: <526145@nixpkgs.nixlore.dev> <526145.rc3329390768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526096#pullrequestreview-4396090200
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526145#discussion_r3329417484
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should work too
+> diff --git a/pkgs/by-name/li/libr3/package.nix b/pkgs/by-name/li/libr3/package.nix
+> @@ -25,14 +29,17 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    buildInputs = [ check ];
+> -  propagatedBuildInputs = [ pcre ];
+> +  propagatedBuildInputs = [ pcre2 ];
+
+https://github.com/nixos/nixpkgs/commit/1f7b8c71a9fbdfaf087e8a55b0179a0b2803e142
+
+That's why commit message bodys are so highly relevant.
