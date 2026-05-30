@@ -1,17 +1,19 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-pgrx: expose generic helper as separate file & use versionCheckHook
-Date: Sat, 30 May 2026 19:31:24 +0000
-Message-ID: <526051.c4584141245@nixpkgs.nixlore.dev>
-In-Reply-To: <526051@nixpkgs.nixlore.dev>
-References: <526051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hermes-wireshare: a gnutella/torrent servent and edonkey client in java - version 7.0
+Date: Sat, 30 May 2026 19:32:04 +0000
+Message-ID: <525871.r4395841315@nixpkgs.nixlore.dev>
+In-Reply-To: <525871@nixpkgs.nixlore.dev>
+References: <525871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526051#issuecomment-4584141245
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525871#pullrequestreview-4395841315
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What does this allow you to do, that you can't do with `cargo-pgrx.overrideAttrs`?
+Changes requested.
 
-Not have to also call `fetchCrate` and `fetchCargoVendor` (because `overrideAttrs` doesnt support setting `cargoHash`) again and probably other stuff, this is makes it easier for me to maintain many more cargo-pgrx versions not in nixpkgs and there is no downside to this change afaik.
+See my comment above
+
+Also, the package seems to be added without a maintainer. I don't remember what the exact policy on accepting new packages in `nixpkgs` is at the moment, but I doubt maintainerless packages are accepted. You will either have to add yourself as a maintainer (the contributing docs do describe the procedure, I believe), or not add this to nixpkgs and instead provide a nix build recipe in the package's upstream.
