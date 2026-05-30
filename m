@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ares: 147 -> 148
-Date: Sat, 30 May 2026 19:47:51 +0000
-Message-ID: <526084.merged.1780170471@nixpkgs.nixlore.dev>
-In-Reply-To: <526084@nixpkgs.nixlore.dev>
-References: <526084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] deezer-desktop: 7.1.200 -> 7.1.220
+Date: Sat, 30 May 2026 19:48:37 +0000
+Message-ID: <526099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526099
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0aaa7072f00baf13199ba0edd66284efd626cbb.
+Bot-based backport to `release-25.11`, triggered by a label in #525819.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526099
+base-commit: 3be2e83ad998f09d8ef72b79261556fcf8c57207
