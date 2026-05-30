@@ -1,51 +1,35 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] gtk-server: 2.4.6 -> 2.4.7, use GTK4, modernize
-Date: Sat, 30 May 2026 19:34:59 +0000
-Message-ID: <526095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] gtk-server: remove unused configurationOptions
+Date: Sat, 30 May 2026 19:35:00 +0000
+Message-ID: <526095.patch.574ab12c16e1@nixpkgs.nixlore.dev>
+In-Reply-To: <526095@nixpkgs.nixlore.dev>
+References: <526095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526095/commits/574ab12c16e1d653f55f035d41f9a1565c0f5c7c
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note, I'm not familiar with the package and only stumbled upon it because of the `configureOptions`.
-I did verify that `gtk-server -help` runs and I wanted to add it as a version check, but it seems to require a display.
+This looks like a typo for `configureFlags` and was never used?
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+After removing it the build still reports `Use GTK 3.x backend: YES`,
+so I suppose it would just pick up whichever version of gtk we provided anyway.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526095
-base-commit: adbcc70828e2a6f74b7952ab1ece9e5c1ed2b457
+ pkgs/by-name/gt/gtk-server/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/by-name/gt/gtk-server/package.nix b/pkgs/by-name/gt/gtk-server/package.nix
+index 1c45fa07bbc1..1071eef1a5d7 100644
+--- a/pkgs/by-name/gt/gtk-server/package.nix
++++ b/pkgs/by-name/gt/gtk-server/package.nix
+@@ -32,8 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
+     gtk3
+   ];
+ 
+-  configureOptions = [ "--with-gtk3" ];
+-
+   meta = {
+     homepage = "http://www.gtk-server.org/";
+     description = "Gtk-server for interpreted GUI programming";
