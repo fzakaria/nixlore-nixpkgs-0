@@ -1,19 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.95.0 -> 1.96.0
-Date: Sat, 30 May 2026 10:34:11 +0000
-Message-ID: <525279.r4395155686@nixpkgs.nixlore.dev>
-In-Reply-To: <525279@nixpkgs.nixlore.dev>
-References: <525279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smpmgr: 0.18.0 -> 0.18.1
+Date: Sat, 30 May 2026 10:46:54 +0000
+Message-ID: <525543.merged.1780138014@nixpkgs.nixlore.dev>
+In-Reply-To: <525543@nixpkgs.nixlore.dev>
+References: <525543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525279#pullrequestreview-4395155686
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525543
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built on `x86_64-linux`, `aarch64-linux` and `x86_64-darwin` + a few dependencies. Changes LGTM.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Merged into master as 2b8383565c8532ccb96128807bbfb3390e6ebf41.
