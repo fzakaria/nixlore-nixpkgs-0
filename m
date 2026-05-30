@@ -1,17 +1,19 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] netboxPlugins: set structuredAttrs
-Date: Sat, 30 May 2026 07:36:55 +0000
-Message-ID: <525645.r4394929274@nixpkgs.nixlore.dev>
-In-Reply-To: <525645@nixpkgs.nixlore.dev>
-References: <525645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-agent-acp: 0.36.1 -> 0.39.0
+Date: Sat, 30 May 2026 07:37:59 +0000
+Message-ID: <525693.r4394932335@nixpkgs.nixlore.dev>
+In-Reply-To: <525693@nixpkgs.nixlore.dev>
+References: <525693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525645#pullrequestreview-4394929274
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525693#pullrequestreview-4394932335
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: transcaffeine <transcaffeine@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: amadejkastelic <amadejkastelic@users.noreply.github.com>
