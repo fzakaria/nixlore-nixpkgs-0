@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] pdudaemon: init at 1.1.1
-Date: Fri, 29 May 2026 22:09:10 +0000
-Message-ID: <514361.merged.1780092550@nixpkgs.nixlore.dev>
-In-Reply-To: <514361@nixpkgs.nixlore.dev>
-References: <514361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfdump: 1.7.7 -> 1.7.8
+Date: Sat, 30 May 2026 17:27:14 +0000
+Message-ID: <514450.merged.1780162034@nixpkgs.nixlore.dev>
+In-Reply-To: <514450@nixpkgs.nixlore.dev>
+References: <514450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514361
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514450
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 9b896f2069c3cd84394bce00284c1f26fcec51f2.
+Merged into master as 9c9482c2aaf76c5b20592b9d65c51a3482cb2939.
