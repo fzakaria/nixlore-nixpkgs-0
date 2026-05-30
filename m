@@ -1,50 +1,29 @@
-From: "Nick Matavka" <teamhermes@gmx.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux: publish nix packaging for 7.0
-Date: Sat, 30 May 2026 08:16:14 +0000
-Message-ID: <525871.patch.f2e68ba1047b@nixpkgs.nixlore.dev>
-In-Reply-To: <525871@nixpkgs.nixlore.dev>
-References: <525871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-agent-acp: 0.36.1 -> 0.39.0
+Date: Sat, 30 May 2026 08:17:31 +0000
+Message-ID: <525693.c4582241889@nixpkgs.nixlore.dev>
+In-Reply-To: <525693@nixpkgs.nixlore.dev>
+References: <525693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525871/commits/f2e68ba1047bdc54aad5f5c4852405525eac05c7
-X-GitHub-Login: nmatavka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525693#issuecomment-4582241889
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wireshare/package.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+@amadejkastelic wants to merge this PR.
 
-diff --git a/pkgs/by-name/wi/wireshare/package.nix b/pkgs/by-name/wi/wireshare/package.nix
-index ac4470602d4b..509dd588e51a 100644
---- a/pkgs/by-name/wi/wireshare/package.nix
-+++ b/pkgs/by-name/wi/wireshare/package.nix
-@@ -1,8 +1,9 @@
--{ lib
--, stdenv
--, fetchurl
--, jdk21
--, gradle
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  jdk21,
-+  gradle,
- }:
- 
- let
-@@ -55,9 +56,11 @@ let
-     data = ./deps.json;
-   };
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "wireshare";
-   version = "7.0";
-+  strictDeps = true;
-+  __structuredAttrs = true;
- 
-   src = fetchurl {
-     url = "https://github.com/nmatavka/hermes-wireshare/releases/download/release/7.0/WireShare-7.0-source.tar.gz";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: amadejkastelic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: amadejkastelic is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
