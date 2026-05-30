@@ -1,53 +1,59 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {teams-for-linux,winboat}: factor out electron pin
-Date: Sat, 30 May 2026 16:41:37 +0000
-Message-ID: <526025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] teams-for-linux: factor out electron pin
+Date: Sat, 30 May 2026 16:41:38 +0000
+Message-ID: <526025.patch.c9c32344ae6d@nixpkgs.nixlore.dev>
+In-Reply-To: <526025@nixpkgs.nixlore.dev>
+References: <526025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526025/commits/c9c32344ae6db87bf26a494db3a9c7be1b48980a
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reduces the burden of bumping the electron version.
-These are the last two packages where a pinned electron is being used multiple times without an alias.
-
-This should cause 0 rebuilds
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526025
-base-commit: 595a6e31b3b7c020ac17cd9263a3d49076eefae9
+ pkgs/by-name/te/teams-for-linux/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
+index c22e64e47c21..d6c919d4c068 100644
+--- a/pkgs/by-name/te/teams-for-linux/package.nix
++++ b/pkgs/by-name/te/teams-for-linux/package.nix
+@@ -13,6 +13,9 @@
+   which,
+ }:
+ 
++let
++  electron = electron_41;
++in
+ buildNpmPackage rec {
+   pname = "teams-for-linux";
+   version = "2.11.1";
+@@ -46,7 +49,7 @@ buildNpmPackage rec {
+     runHook preBuild
+ 
+     electron_dist="$(mktemp -d)"
+-    cp -r ${electron_41.dist}/. "$electron_dist"
++    cp -r ${electron.dist}/. "$electron_dist"
+     chmod -R u+w "$electron_dist"
+ 
+     npm exec electron-builder -- \
+@@ -54,7 +57,7 @@ buildNpmPackage rec {
+         -c.npmRebuild=true \
+         -c.asarUnpack="**/*.node" \
+         -c.electronDist="$electron_dist" \
+-        -c.electronVersion=${electron_41.version} \
++        -c.electronVersion=${electron.version} \
+         -c.mac.identity=null
+ 
+     runHook postBuild
+@@ -76,7 +79,7 @@ buildNpmPackage rec {
+     popd
+ 
+     # Linux needs 'aplay' for notification sounds
+-    makeWrapper '${lib.getExe electron_41}' "$out/bin/teams-for-linux" \
++    makeWrapper '${lib.getExe electron}' "$out/bin/teams-for-linux" \
+       --prefix PATH : ${
+         lib.makeBinPath [
+           alsa-utils
