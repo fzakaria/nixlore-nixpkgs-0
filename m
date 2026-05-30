@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] wireless-regdb: 2026.02.04 -> 2026.05.30
-Date: Sat, 30 May 2026 19:29:08 +0000
-Message-ID: <526090.merged.1780169348@nixpkgs.nixlore.dev>
-In-Reply-To: <526090@nixpkgs.nixlore.dev>
-References: <526090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] anystyle-cli: move to by-name
+Date: Sat, 30 May 2026 19:31:14 +0000
+Message-ID: <526093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526090
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526093
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as ca7e102b83615b36005482f442562214945adfbc.
+Bot-based backport to `release-26.05`, triggered by a label in #526012.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526093
+base-commit: ca7e102b83615b36005482f442562214945adfbc
