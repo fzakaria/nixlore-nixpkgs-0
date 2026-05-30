@@ -1,27 +1,49 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.reactive-nvim: init at unstable-2026-05-30
-Date: Sat, 30 May 2026 18:27:05 +0000
-Message-ID: <526045.rc3329129367@nixpkgs.nixlore.dev>
-In-Reply-To: <526045.rc3329078486@nixpkgs.nixlore.dev>
-References: <526045@nixpkgs.nixlore.dev> <526045.rc3329078486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libkrunfw: fix build with structuredAttrs, use --replace-fail
+Date: Sat, 30 May 2026 18:27:11 +0000
+Message-ID: <526026.c4583715852@nixpkgs.nixlore.dev>
+In-Reply-To: <526026@nixpkgs.nixlore.dev>
+References: <526026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526045#discussion_r3329129367
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526026#issuecomment-4583715852
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/reactive-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/reactive-nvim/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    hash = "sha256-F2H1hH4MxNUFMKDtkrTbF8PwZW6SzXsbQidVWX/2N+M=";
-> +  };
-> +
-> +  meta = {
-> +    description = "Neovim plugin for applying highlights dynamically based on modes and window states";
-> +    homepage = "https://github.com/rasulomaroff/reactive.nvim";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ ];
+## `nixpkgs-review` result
 
-That is not true, all Vim plugins are actively maintained by the @NixOS/neovim team
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526026`
+Commit: `2ebf6c55e6b3e42e152510b541a3463b3cbb6870`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 23 packages built:
+
+- ansible-builder (python313Packages.ansible-builder)
+- ansible-navigator
+- apx
+- apx-gui
+- buildah
+- cri-o
+- crun
+- glances
+- hci
+- hercules-ci-agent
+- krunvm
+- libkrun
+- libkrun-sev
+- libkrun-tdx
+- libkrunfw
+- muvm
+- out-of-tree
+- podman
+- podman-desktop
+- python314Packages.ansible-builder
+- ramalama
+- sh4d0wup
+- snouty
