@@ -1,17 +1,35 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/forgejo.runner: initialize module
-Date: Fri, 29 May 2026 15:10:24 +0000
-Message-ID: <496325.c4576729339@nixpkgs.nixlore.dev>
-In-Reply-To: <496325@nixpkgs.nixlore.dev>
-References: <496325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.caldav: 2.2.6 -> 3.2.1
+Date: Sat, 30 May 2026 21:16:51 +0000
+Message-ID: <496405.c4584870047@nixpkgs.nixlore.dev>
+In-Reply-To: <496405@nixpkgs.nixlore.dev>
+References: <496405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496325#issuecomment-4576729339
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496405#issuecomment-4584870047
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR supports both registration token (yes, deprecated) and the newer pre-registered `settings.server.connections` capability. I'd call the newer method "static runner token" while the former allows for dynamic registration.
+## `nixpkgs-review` result
 
-Upstream does not have a timeline for removal of registration token, but it won't be while v15 LTS is supported.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 496405`
+Commit: `9f8581edf1cb23f7bc11013c03eab04acb938886`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- calendar-cli
+- errands
+- gtg
+- open-web-calendar
+- python313Packages.caldav
+- python313Packages.caldav_2
+- python314Packages.caldav
+- python314Packages.caldav_2
+- tests.home-assistant-components.caldav
