@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lifx-async: 5.4.8 -> 5.4.9
-Date: Sat, 30 May 2026 01:31:55 +0000
-Message-ID: <525803.patch.1dcccc09c474@nixpkgs.nixlore.dev>
-In-Reply-To: <525803@nixpkgs.nixlore.dev>
-References: <525803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] scion-apps: disable url-parse tests on go 1.26, fix sandboxed Darwin build
+Date: Sat, 30 May 2026 01:32:21 +0000
+Message-ID: <525804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525803/commits/1dcccc09c474281350857afe49f6658206b8a1c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525804
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lifx-async/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #523278.
 
-diff --git a/pkgs/development/python-modules/lifx-async/default.nix b/pkgs/development/python-modules/lifx-async/default.nix
-index 7a0d8cef2351..fa473159c113 100644
---- a/pkgs/development/python-modules/lifx-async/default.nix
-+++ b/pkgs/development/python-modules/lifx-async/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lifx-async";
--  version = "5.4.8";
-+  version = "5.4.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Djelibeybi";
-     repo = "lifx-async";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-392gHHekZ+rfZzR21ISUqdFiLGFoQSkJeyn3oRSs3+g=";
-+    hash = "sha256-DWclqWrCoUfFC2gu1CbrqHxx4BFP1jV597c4llq2B5A=";
-   };
- 
-   build-system = [ hatchling ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525804
+base-commit: 6002ccf98283ce972101d42c7d2ea5fdadd6dcbe
