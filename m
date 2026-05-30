@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "korken89" <korken89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talosctl: 1.13.2 -> 1.13.3
-Date: Sat, 30 May 2026 06:16:11 +0000
-Message-ID: <525808.c4581932966@nixpkgs.nixlore.dev>
-In-Reply-To: <525808@nixpkgs.nixlore.dev>
-References: <525808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad-testing-small: 10.0-2026-05-12 -> 10.0-2026-05-30
+Date: Sat, 30 May 2026 06:16:12 +0000
+Message-ID: <525825.r4394810487@nixpkgs.nixlore.dev>
+In-Reply-To: <525825@nixpkgs.nixlore.dev>
+References: <525825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525808#issuecomment-4581932966
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525825#pullrequestreview-4394810487
+X-GitHub-Login: korken89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@johanot wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: johanot is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: johanot is a maintainer of all touched packages on the master branch.
+@NixOS/nixpkgs-merge-bot merge
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: korken89 <korken89@users.noreply.github.com>
