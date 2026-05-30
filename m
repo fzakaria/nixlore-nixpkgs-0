@@ -1,19 +1,16 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {esbuild,esbuild_netlify}: move to by-name
-Date: Sat, 30 May 2026 21:20:32 +0000
-Message-ID: <526005.r4396013764@nixpkgs.nixlore.dev>
-In-Reply-To: <526005@nixpkgs.nixlore.dev>
-References: <526005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fflogs: 9.3.17 -> 9.3.61
+Date: Sat, 30 May 2026 21:20:38 +0000
+Message-ID: <525748.c4584882275@nixpkgs.nixlore.dev>
+In-Reply-To: <525748@nixpkgs.nixlore.dev>
+References: <525748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526005#pullrequestreview-4396013764
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525748#issuecomment-4584882275
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #526131
