@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] exiftags: fix build
-Date: Sat, 30 May 2026 01:21:28 +0000
-Message-ID: <525797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exiftags: fix build
+Date: Sat, 30 May 2026 01:21:29 +0000
+Message-ID: <525797.patch.03590db012a5@nixpkgs.nixlore.dev>
+In-Reply-To: <525797@nixpkgs.nixlore.dev>
+References: <525797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525797/commits/03590db012a5020adb1574d5321c7615f2da5d6a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525004.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 82a80bcbf511afbe1b1d07093ab00bd6424190c5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525797
-base-commit: 545f264912c04937a96eae489f4853fdad4883f8
+ pkgs/by-name/ex/exiftags/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ex/exiftags/package.nix b/pkgs/by-name/ex/exiftags/package.nix
+index 6479cfd3356f..4e454eec54bf 100644
+--- a/pkgs/by-name/ex/exiftags/package.nix
++++ b/pkgs/by-name/ex/exiftags/package.nix
+@@ -15,6 +15,12 @@ stdenv.mkDerivation rec {
+ 
+   patchPhase = ''
+     sed -i -e s@/usr/local@$out@ Makefile
++
++    substituteInPlace makers.h \
++      --replace-fail "void (*propfun)();" "void (*propfun)(struct exifprop *, struct exiftags *);" \
++      --replace-fail "struct ifd *(*ifdfun)();" "struct ifd *(*ifdfun)(u_int32_t, struct tiffmeta *);"
++    substituteInPlace canon.c \
++      --replace-fail "int (*valfun)()" "int (*valfun)(struct exifprop *, struct exifprop *, unsigned char *, struct exiftags *)"
+   '';
+ 
+   preInstall = ''
