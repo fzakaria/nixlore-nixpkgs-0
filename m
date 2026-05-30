@@ -1,180 +1,139 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [Backport release-26.05] electron_{40,41,42}: updates
-Date: Sat, 30 May 2026 18:25:56 +0000
-Message-ID: <525317.c4583709663@nixpkgs.nixlore.dev>
-In-Reply-To: <525317@nixpkgs.nixlore.dev>
-References: <525317@nixpkgs.nixlore.dev>
+Subject: Re: nixos/dovecot: warning asking to move global settings before `local_name` settings
+Date: Sat, 30 May 2026 18:30:36 +0000
+Message-ID: <525365.c4583730883@nixpkgs.nixlore.dev>
+In-Reply-To: <525365@nixpkgs.nixlore.dev>
+References: <525365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525317#issuecomment-4583709663
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525365#issuecomment-4583730883
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+rendering my config with #526068 results in the following:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 525317`
-Commit: `4c3102c6887d696eabb628cfe106825e3b16d1e3`
+```
+dovecot_config_version = 2.4.2
+dovecot_storage_version = 2.4.2
+base_dir = /run/dovecot2
+default_internal_group = dovecot2
+default_internal_user = dovecot2
+haproxy_trusted_networks = 10.100.0.0/24
+lmtp_proxy = yes
+login_proxy_max_disconnect_delay = 30 secs
+login_trusted_networks = 10.100.0.0/24
+mail_driver = maildir
+mail_gid = dovemail
+mail_home = /var/vmail/%{user | domain}/%{user | username}
+mail_path = ~/maildir
+mail_plugin_dir = /run/current-system/sw/lib/dovecot/modules
 
----
-### `x86_64-linux`
+mail_prefetch_count = 32
+mail_uid = dovemail
+mailbox_list_utf8 = yes
+maildir_copy_with_hardlinks = yes
 
-  :fast_forward: 1 package marked as broken and skipped:
 
-- redisinsight
+sendmail_path = /run/wrappers/bin/sendmail
 
-  :x: 3 packages failed to build:
 
-- ddm
-- silverfort-client
-- voicevox
 
-  :white_check_mark: 144 packages built:
+sieve_script_bin_path = /tmp/dovecot-%{user|username|lower}
+ssl = required
+ssl_cipher_list = EECDH+AESGCM:EDH+AESGCM
+ssl_min_protocol = TLSv1.3
+ssl_server_cert_file = /var/lib/acme/jappie.dev/fullchain.pem
+ssl_server_key_file = /var/lib/acme/jappie.dev/key.pem
+ssl_server_prefer_ciphers = server
 
-- affine
-- affine-bin
-- antares
-- antimatter-dimensions
-- anytype
-- aonsoku
-- appium-inspector
-- awakened-poe-trade
-- bilibili
-- bitwarden-directory-connector
-- blockbench
-- breitbandmessung
-- bruno
-- bs-manager
-- camunda-modeler
-- caprine
-- chatd
-- cheating-daddy
-- cherry-studio
-- deezer-desktop
-- deltachat-desktop
-- drawio
-- drawio-headless
-- electron (electron_41)
-- electron-bin (electron_41-bin)
-- electron-chromedriver (electron-chromedriver_41)
-- electron-chromedriver_40
-- electron-chromedriver_42
-- electron-fiddle
-- electron_40
-- electron_40-bin
-- electron_42
-- electron_42-bin
-- element-desktop
-- ente-desktop
-- equibop
-- expresslrs-configurator
-- fastmail-desktop
-- fcast-receiver
-- feishin
-- figma-linux
-- filen-desktop
-- flaci
-- folo
-- freetube
-- gdlauncher-carbon
-- github-desktop
-- gitify
-- goofcord
-- google-chat-linux
-- graphest
-- gridtracker2
-- headlamp
-- headset
-- heroic
-- heroic-unwrapped
-- httptoolkit
-- inav-configurator
-- isabelle
-- isabelle-components.isabelle-linter
-- itch
-- ivette
-- ivpn-ui
-- jitsi-meet-electron
-- joplin-desktop
-- kando
-- koodo-reader
-- kopia-ui
-- kuro
-- legcord
-- lx-music-desktop
-- marktext
-- mattermost-desktop
-- morgen
-- mqtt-explorer
-- musicfree-desktop
-- netron
-- nix-tour
-- obsidian
-- opencode-desktop
-- openfortivpn-webview
-- openscreen
-- pandoc-drawio-filter
-- pear-desktop
-- penpot-desktop
-- picgo
-- pocket-casts
-- podman-desktop
-- pritunl-client
-- proton-pass
-- protonmail-desktop
-- pvzge
-- python313Packages.mkdocs-drawio-exporter
-- python314Packages.mkdocs-drawio-exporter
-- r2modman
-- repath-studio
-- revolt-desktop
-- ride
-- rocketchat-desktop
-- rstudio
-- rstudioWrapper
-- session-desktop
-- sharedown
-- shogihome
-- sieve-editor-gui
-- signal-desktop
-- siyuan
-- slacky
-- solidtime-desktop
-- sparkle
-- standardnotes
-- stretchly
-- super-productivity
-- sylk
-- t3code
-- teams-for-linux
-- terra-station
-- tetrio-desktop
-- thorium-reader
-- threema-desktop
-- tlaps
-- trilium-desktop
-- twinejs
-- uhk-agent
-- uhk-udev-rules
-- uivonim
-- unofficial-homestuck-collection
-- vacuum-tube
-- vesktop
-- vikunja-desktop
-- vrcx
-- webcord
-- webcord-vencord
-- webeep-sync
-- webtorrent_desktop
-- whatsapp-electron
-- winboat
-- wire-desktop
-- yandex-music
-- ytdownloader
-- ytmdesktop
-- z-library-desktop
-- zap-chip-gui
-- zepp-simulator
+auth_mechanisms = plain login
+namespace inbox {
+  inbox = yes
+  mailbox All {
+    auto = create
+    special_use = \All
+  }
+  mailbox Archive {
+    auto = create
+    special_use = \Archive
+  }
+  mailbox Drafts {
+    auto = create
+    special_use = \Drafts
+  }
+  mailbox Flagged {
+    auto = create
+    special_use = \Flagged
+  }
+  mailbox Junk {
+    auto = create
+    special_use = \Junk
+  }
+  mailbox Sent {
+    auto = create
+    special_use = \Sent
+  }
+  mailbox Trash {
+    auto = create
+    special_use = \Trash
+  }
+}
+passdb auth {
+  driver = passwd-file
+  passwd_file_path = /run/agenix/dovecot-passwd
+}
+protocol lmtp {
+  hostname = jappie.dev
+  postmaster_address = postmaster@jappie.dev
+  mail_plugins {
+    sieve = yes
+  }
+}
+protocols = imap lmtp
+service lmtp {
+  user = dovemail
+  unix_listener lmtp-postfix {
+    group = postfix
+    mode = 0660
+    user = postfix
+  }
+}
+service auth {
+  unix_listener auth-sasl-postfix {
+    group = postfix
+    mode = 0660
+    user = postfix
+  }
+  unix_listener auth-userdb {
+    group = dovemail
+    mode = 0660
+    user = dovemail
+  }
+}
+service anvil {
+  unix_listener anvil {
+    group = dovemail
+    mode = 0660
+  }
+}
+service imap-login {
+  restart_request_count = 1
+  inet_listener imap {
+    port = 0
+  }
+  inet_listener imaps {
+    haproxy = yes
+    name = imap
+    port = 993
+    ssl = yes
+  }
+}
+sieve_script after {
+  path = /nix/store/6d6885cg16pwlbwizpijlkn5ra2pyvvk-after.sieve
+}
+```
+
+@ju1m could you check if this solution works for you too?
