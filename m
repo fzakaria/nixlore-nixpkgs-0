@@ -1,24 +1,52 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cmfcmf" <cmfcmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librest: drop unused 0.8 release, rename from librest_1_0
-Date: Sat, 30 May 2026 09:23:21 +0000
-Message-ID: <525816.rc3328508002@nixpkgs.nixlore.dev>
-In-Reply-To: <525816.patch.cb65c8cae2ed@nixpkgs.nixlore.dev>
-References: <525816@nixpkgs.nixlore.dev> <525816.patch.cb65c8cae2ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/opensnitch: link network_aliases.json to /etc/opensnitchd
+Date: Sat, 30 May 2026 09:23:40 +0000
+Message-ID: <525887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525816#discussion_r3328508002
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525887
+X-GitHub-Login: cmfcmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-> @@ -15,6 +15,8 @@
->  
->  - `requireFile` now sets `meta.license = lib.licenses.unfree` by default. Users of `requireFile`-based derivations that preserve this default will need to explicitly allow their evaluation as described in [](#sec-allow-unfree).
->  
-> +- `librest` has been upgraded from 0.8 to 0.10, and `librest_1_0` is now an alias for it.
+Without this file present, the built in "LAN" and "MULTICAST" network options provided in the UI do not work.
 
-This makes it sound too much like we only had 0.8, maybe something like
+Fixes: #445086
 
-> `librest` providing 0.7 ABI was removed. `librest_1_0` providing 1.0 ABI was renamed to `librest` and `librest_1_0` was kept as an alias.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525887
+base-commit: d591cf3617da5759efe0f4166236f9224d328263
