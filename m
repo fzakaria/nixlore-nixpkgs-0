@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox/wrapper: quote is-packaged-app path
-Date: Sat, 30 May 2026 15:57:27 +0000
-Message-ID: <525999.c4583350584@nixpkgs.nixlore.dev>
-In-Reply-To: <525999@nixpkgs.nixlore.dev>
-References: <525999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {johnny-reborn,johnny-reborn-engine}: move to by-name
+Date: Sat, 30 May 2026 15:58:00 +0000
+Message-ID: <525979.merged.1780156680@nixpkgs.nixlore.dev>
+In-Reply-To: <525979@nixpkgs.nixlore.dev>
+References: <525979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525999#issuecomment-4583350584
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525979
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #526011
+Merged into master as 595a6e31b3b7c020ac17cd9263a3d49076eefae9.
