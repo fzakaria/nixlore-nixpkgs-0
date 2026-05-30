@@ -1,89 +1,34 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geobug: init at 0.9.1
-Date: Sat, 30 May 2026 15:41:53 +0000
-Message-ID: <526001.patch.87784a4f09d3@nixpkgs.nixlore.dev>
-In-Reply-To: <526001@nixpkgs.nixlore.dev>
-References: <526001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {arduino-core,arduino-core-unwrapped}: move to by-name
+Date: Sat, 30 May 2026 15:42:23 +0000
+Message-ID: <526002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526001/commits/87784a4f09d39ff86ec1a833a352a7128155a18d
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526002
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/tpikonen/geobug
----
- pkgs/by-name/ge/geobug/package.nix | 63 ++++++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/ge/geobug/package.nix
 
-diff --git a/pkgs/by-name/ge/geobug/package.nix b/pkgs/by-name/ge/geobug/package.nix
-new file mode 100644
-index 000000000000..f211688b96d8
---- /dev/null
-+++ b/pkgs/by-name/ge/geobug/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromCodeberg,
-+  gobject-introspection,
-+  wrapGAppsHook4,
-+  geoclue2,
-+  libadwaita,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "geobug";
-+  version = "0.9.1";
-+  pyproject = true;
-+
-+  src = fetchFromCodeberg {
-+    owner = "tpikonen";
-+    repo = "geobug";
-+    tag = finalAttrs.version;
-+    hash = "sha256-u9+tCKE5zhX6PGl1IsYcqCT0Q1p/eP+V68N6ggAgDoQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    gobject-introspection
-+    wrapGAppsHook4
-+  ];
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
-+
-+  dependencies =
-+    (with python3Packages; [
-+      gpxpy
-+      pygobject3
-+    ])
-+    ++ [
-+      geoclue2
-+      libadwaita
-+    ];
-+
-+  pythonImportsCheck = [
-+    "geobug"
-+  ];
-+
-+  strictDeps = true;
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Adaptive GeoClue client";
-+    longDescription = ''
-+      Geobug is an adaptive client for GeoClue, the geolocation D-bus server from freedesktop.org. It can display your location information (coordinates, speed etc.) and save a track of your movements to a GPX-file.
-+    '';
-+    homepage = "https://codeberg.org/tpikonen/geobug";
-+    changelog = "https://codeberg.org/tpikonen/geobug/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [
-+      Luflosi
-+    ];
-+    mainProgram = "geobug";
-+  };
-+})
+## Things done
+
+- [x] 0 rebuilds.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526002
+base-commit: 0dc8058d4848e26f2307c14958f6c09e20448f85
