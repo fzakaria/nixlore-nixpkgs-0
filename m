@@ -1,50 +1,141 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] stump: init at 0.1.5, nixos/stump: init module, nixos/tests/stump: init tests
-Date: Sat, 30 May 2026 09:29:03 +0000
-Message-ID: <525889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] stump: init at 0.1.5
+Date: Sat, 30 May 2026 09:29:04 +0000
+Message-ID: <525889.patch.3b8f969af2c1@nixpkgs.nixlore.dev>
+In-Reply-To: <525889@nixpkgs.nixlore.dev>
+References: <525889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525889/commits/3b8f969af2c11261835930f381b89e63cb78709d
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stump is a server to manage and read books and comics: https://www.stumpapp.dev/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525889
-base-commit: 5602e56cf57c518a7c2516b87c95a4595ad89200
+ pkgs/by-name/st/stump/package.nix | 116 ++++++++++++++++++++++++++++++
+ 1 file changed, 116 insertions(+)
+ create mode 100644 pkgs/by-name/st/stump/package.nix
+
+diff --git a/pkgs/by-name/st/stump/package.nix b/pkgs/by-name/st/stump/package.nix
+new file mode 100644
+index 000000000000..7045bcb575d4
+--- /dev/null
++++ b/pkgs/by-name/st/stump/package.nix
+@@ -0,0 +1,116 @@
++{
++  lib,
++  stdenv,
++  nixosTests,
++  fetchFromGitHub,
++  fetchYarnDeps,
++  yarnConfigHook,
++  rustPlatform,
++  nodejs,
++  pdfium-binaries,
++  openssl,
++  dbus,
++  glib,
++  gtk3,
++  webkitgtk_4_1,
++  cacert,
++  pkg-config,
++  makeWrapper,
++}:
++let
++  version = "0.1.5";
++
++  src = fetchFromGitHub {
++    owner = "stumpapp";
++    repo = "stump";
++    tag = "v${version}";
++    hash = "sha256-kstMk4HJopLHW22ynVZF0itWUixwiDkbsMUpYMvw1Ag=";
++  };
++
++  frontend = stdenv.mkDerivation (finalAttrs: {
++    pname = "stump-frontend";
++    inherit src version;
++
++    yarnOfflineCache = fetchYarnDeps {
++      yarnLock = finalAttrs.src + "/yarn.lock";
++      hash = "sha256-Zh0GmxzDZ9YkUVK9i4cT4NKm83Rgcdi1qGmvA8RdDUM=";
++    };
++
++    nativeBuildInputs = [
++      yarnConfigHook
++      nodejs
++    ];
++
++    buildPhase = ''
++      runHook preBuild
++
++      pushd apps/web
++      node ./node_modules/.bin/vite build
++      popd
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      mv ./apps/web/dist $out
++    '';
++  });
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "stump";
++  inherit src version;
++
++  __structuredAttrs = true;
++
++  cargoHash = "sha256-ZFIoxlArbhD+kZfX8K1iWmIaFSPfk9DeO9mL9PUZCnI=";
++
++  cargoBuildFlags = [
++    "--package"
++    "stump_server"
++    "--bin"
++    "stump_server"
++  ];
++
++  env.GIT_REV = "v${version}";
++
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++  ];
++
++  nativeCheckInputs = [
++    cacert
++  ];
++
++  buildInputs = [
++    openssl
++    dbus
++    glib
++    gtk3
++    webkitgtk_4_1
++  ];
++
++  preCheck = ''
++    export HOME=$TMP
++  '';
++
++  postInstall = ''
++    wrapProgram $out/bin/stump_server \
++      --set-default STUMP_CONFIG_DIR /var/lib/stump/config \
++      --set-default STUMP_CLIENT_DIR ${frontend} \
++      --set-default STUMP_PORT 10001 \
++      --set-default STUMP_PROFILE release \
++      --set-default PDFIUM_PATH ${pdfium-binaries}/lib/libpdfium.so \
++      --set-default API_VERSION v1
++  '';
++
++  passthru.tests = nixosTests.stump;
++
++  meta = {
++    homepage = "https://stumpapp.dev/";
++    description = "A free and open source comics, manga and digital book server with OPDS support";
++    license = lib.licenses.mit;
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "stump_server";
++  };
++})
