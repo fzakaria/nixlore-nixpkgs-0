@@ -1,51 +1,42 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "6543" <6543@obermui.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] woodpecker-pipeline-transform: 0.3.0 -> 1.0.0
-Date: Sat, 30 May 2026 22:22:05 +0000
-Message-ID: <526150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] woodpecker-pipeline-transform: 0.3.0 -> 1.0.0
+Date: Sat, 30 May 2026 22:22:06 +0000
+Message-ID: <526150.patch.ad72ca16531a@nixpkgs.nixlore.dev>
+In-Reply-To: <526150@nixpkgs.nixlore.dev>
+References: <526150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526150/commits/ad72ca16531a1ba0aef89934283d7b2ba14e3a6e
 X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we finally got a https://codeberg.org/lafriks/woodpecker-pipeline-transform/releases/tag/v1.0.0
-we should use it!
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526150
-base-commit: 46f67fd6ee9fe840b9825bf8fdcd8bdd21da6ac2
+ pkgs/by-name/wo/woodpecker-pipeline-transform/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wo/woodpecker-pipeline-transform/package.nix b/pkgs/by-name/wo/woodpecker-pipeline-transform/package.nix
+index 674dcc547a1b..49c5d473eceb 100644
+--- a/pkgs/by-name/wo/woodpecker-pipeline-transform/package.nix
++++ b/pkgs/by-name/wo/woodpecker-pipeline-transform/package.nix
+@@ -5,16 +5,16 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "woodpecker-pipeline-transform";
+-  version = "0.3.0";
++  version = "1.0.0";
+ 
+   src = fetchFromCodeberg {
+     owner = "lafriks";
+     repo = "woodpecker-pipeline-transform";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-5bdNtVjk7TBoS0Z026th674ZXCRRc3DbtVOLl+acKhQ=";
++    hash = "sha256-UXQ+b3SI+MO0T993hslQaRVMdHdPt9RnjyhfmLtooAU=";
+   };
+ 
+-  vendorHash = "sha256-4JRSrkxH8/NlSwUk6KagC5+mx+UXSLvo1thSRciAewc=";
++  vendorHash = "sha256-NE4KUbYA19YJPQW9quSYgm0exj3lToj9Zkiv05TgyOI=";
+ 
+   meta = {
+     description = "Utility to convert different pipelines to Woodpecker CI pipelines";
