@@ -1,15 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mozillavpn: 2.36.0 -> 2.37.0
-Date: Sat, 30 May 2026 06:00:54 +0000
-Message-ID: <523585.c4581901056@nixpkgs.nixlore.dev>
-In-Reply-To: <523585@nixpkgs.nixlore.dev>
-References: <523585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] databricks-cli: 0.290.2 -> 1.0.0
+Date: Sat, 30 May 2026 06:08:54 +0000
+Message-ID: <523613.c4581918358@nixpkgs.nixlore.dev>
+In-Reply-To: <523613@nixpkgs.nixlore.dev>
+References: <523613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523585#issuecomment-4581901056
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523613#issuecomment-4581918358
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+There are new failing tests that should be handled somehow. Also I forgot that I prepared the PR with this update myself 😅 https://github.com/NixOS/nixpkgs/pull/519325
