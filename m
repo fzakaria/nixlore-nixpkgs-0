@@ -1,161 +1,105 @@
-From: "sterni" <sternenseemann@systemli.org>
+From: "Borgvall" <Borgvall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.haskell-ci: 0.18.1 -> 0.19.20260331
-Date: Sat, 30 May 2026 11:04:22 +0000
-Message-ID: <525918.patch.430963bdf181@nixpkgs.nixlore.dev>
-In-Reply-To: <525918@nixpkgs.nixlore.dev>
-References: <525918@nixpkgs.nixlore.dev>
+Subject: nixos/gdm: UID mismatch of gdm-greeter-* users due to update
+Date: Sat, 30 May 2026 11:04:51 +0000
+Message-ID: <525919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525918/commits/430963bdf1812d3f222dff9a741f001d41d92a40
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525919
+X-GitHub-Login: Borgvall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This plus a bunch of workarounds fixes the build of haskell-ci with
-Stackage Nightly.
----
- .../haskell-modules/configuration-common.nix  | 60 ++++++++++++-------
- .../configuration-hackage2nix/main.yaml       |  2 +-
- .../haskell-modules/configuration-nix.nix     |  4 ++
- .../haskell-modules/hackage-packages.nix      | 10 ++--
- 4 files changed, 47 insertions(+), 29 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index aa129b185456..82574aa07bab 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1335,10 +1335,6 @@ with haskellLib;
-   # Therefore we jailbreak it.
-   hakyll-contrib-hyphenation = doJailbreak super.hakyll-contrib-hyphenation;
- 
--  # The test suite depends on an impure cabal-install installation in
--  # $HOME, which we don't have in our build sandbox.
--  cabal-install-parsers = dontCheck super.cabal-install-parsers;
--
-   # Test suite requires database
-   persistent-mysql = dontCheck super.persistent-mysql;
- 
-@@ -1839,29 +1835,47 @@ with haskellLib;
-   # https://github.com/minimapletinytools/linear-tests/issues/1
-   linear-tests = dontCheck super.linear-tests;
- 
--  # 2023-04-09: haskell-ci needs Cabal-syntax 3.10
--  # 2024-03-21: pins specific version of ShellCheck
-   # 2025-03-10: jailbreak, https://github.com/haskell-CI/haskell-ci/issues/771
--  haskell-ci = doJailbreak (
--    super.haskell-ci.overrideScope (
--      self: super: {
--        Cabal-syntax = self.Cabal-syntax_3_10_3_0;
--        ShellCheck = self.ShellCheck_0_9_0;
-+  haskell-ci = lib.pipe super.haskell-ci [
-+    (warnAfterVersion "0.18.1")
-+    (overrideSrc {
-+      # ATTN: also update cabal-install-parsers version below
-+      version = "0.19.20260331-unstable-2026-04-15";
-+      src = pkgs.fetchFromGitHub {
-+        owner = "haskell-CI";
-+        repo = "haskell-ci";
-+        rev = "30692865b767dcab15086e63f2f4fd3d3d1fe8a5";
-+        hash = "sha256-t1urzATbWwdRWkpCygg2kLZ3i8/0qG9ZOjDsNpnUBt0=";
-+      };
-+    })
-+    (addBuildDepends [ self.tasty-hunit ])
-+    # https://github.com/haskell-CI/haskell-ci/issues/819
-+    doJailbreak
-+    (
-+      haskell-ci:
-+      haskell-ci.override {
-+        ShellCheck = self.ShellCheck_0_10_0;
-+        cabal-install-parsers = lib.pipe self.cabal-install-parsers [
-+          (warnAfterVersion "0.6.3")
-+          (overrideSrc {
-+            version = "0.6.4-unstable-2026-04-15";
-+            inherit (self.haskell-ci) src;
-+          })
-+          (overrideCabal {
-+            # Too strict bounds on tree-diff, tar
-+            # https://github.com/haskell-CI/haskell-ci/issues/807
-+            jailbreak = true;
-+            postUnpack = ''
-+              sourceRoot+="/cabal-install-parsers"
-+            '';
-+          })
-+        ];
-       }
-     )
--  );
-+  ];
- 
--  # ShellCheck < 0.10.0 needs to be adjusted for changes in fgl >= 5.8
--  # https://github.com/koalaman/shellcheck/issues/2677
--  ShellCheck_0_9_0 = doJailbreak (
--    appendPatches [
--      (fetchpatch {
--        name = "shellcheck-fgl-5.8.1.1.patch";
--        url = "https://github.com/koalaman/shellcheck/commit/c05380d518056189412e12128a8906b8ca6f6717.patch";
--        sha256 = "0gbx46x1a2sh5mvgpqxlx9xkqcw4wblpbgqdkqccxdzf7vy50xhm";
--      })
--    ] super.ShellCheck_0_9_0
--  );
-+  # Allow QuickCheck >= 2.16
-+  ShellCheck_0_10_0 = doDistribute (doJailbreak super.ShellCheck_0_10_0);
- 
-   # Too strict bound on hspec (<2.11)
-   utf8-light = doJailbreak super.utf8-light;
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 7a69978309bc..d3abd1f922b1 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -124,7 +124,7 @@ extra-packages:
-   - postgresql-binary < 0.14            # 2025-01-19: Needed for building postgrest
-   - semaphore-compat == 1.0.*           # 2026-05-27: Match GHC 9.2 / Stackage Nightly
-   - shake-cabal < 0.2.2.3               # 2023-07-01: last version to support Cabal 3.6.*
--  - ShellCheck == 0.9.0                 # 2024-03-21: pinned by haskell-ci
-+  - ShellCheck == 0.10.0                # 2026-05-30: pinned by haskell-ci
-   - simple-get-opt < 0.5                # 2025-05-01: for crux-0.7.2
-   - stylish-haskell == 0.14.5.0         # 2025-04-14: needed for hls with ghc-lib 9.6
-   - stylish-haskell == 0.14.6.0         # 2025-09-21: needed for hls with ghc-lib 9.8
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 865968f1077b..27a96fb93bbf 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -130,6 +130,10 @@ builtins.intersectAttrs super {
-   # Tests access homeless-shelter.
-   hie-bios = dontCheck super.hie-bios;
- 
-+  # The test suite depends on an impure cabal-install installation in
-+  # $HOME, which we don't have in our build sandbox.
-+  cabal-install-parsers = dontCheck super.cabal-install-parsers;
-+
-   ###########################################
-   ### END HASKELL-LANGUAGE-SERVER SECTION ###
-   ###########################################
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 76a5efc276c5..ced9c0fb8962 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -40602,7 +40602,7 @@ self: {
-     }
-   ) { };
- 
--  ShellCheck_0_9_0 = callPackage (
-+  ShellCheck_0_10_0 = callPackage (
-     {
-       mkDerivation,
-       aeson,
-@@ -40624,10 +40624,10 @@ self: {
-     }:
-     mkDerivation {
-       pname = "ShellCheck";
--      version = "0.9.0";
--      sha256 = "071k2gc8rzpg9lwq9g10c9xx0zm1wcgsf8v4n1csj9fm56vy7gmb";
--      revision = "2";
--      editedCabalFile = "1bc552vfv76jq1zmqywv7a2z322v9ncz3sc69xpj0w6qwb3sd224";
-+      version = "0.10.0";
-+      sha256 = "08bdjcdl457xz2vh8y2w29bcwh1k7sfzyvszln3498vm5m1xn22d";
-+      revision = "1";
-+      editedCabalFile = "1935jrzy1r3g9cc74b330fmxnz2i1j8hsdk9jnl557qgk6xjqzs7";
-       isLibrary = true;
-       isExecutable = true;
-       libraryHaskellDepends = [
+- Unstable (26.11)
+
+### Describe the bug
+
+I get a weird warning of not applying an UID change of the users `gdm-greeter-N`:
+
+```
+# nixos-rebuild test
+building the system configuration...
+Checking switch inhibitors... done
+stopping the following units: accounts-daemon.service, systemd-tmpfiles-resetup.service
+activating the configuration...
+warning: not applying UID change of user ‘gdm-greeter-2’ (60580 -> 60579) in /etc/passwd
+warning: not applying UID change of user ‘gdm-greeter-3’ (60581 -> 60580) in /etc/passwd
+warning: not applying UID change of user ‘gdm-greeter-4’ (60582 -> 60581) in /etc/passwd
+removing user ‘gdm-greeter-1’
+setting up /etc...
+reloading user units for johannes...
+reloading the following user units: dbus-broker.service
+restarting sysinit-reactivation.target
+reloading the following units: dbus-broker.service
+restarting the following units: polkit.service
+starting the following units: accounts-daemon.service, systemd-tmpfiles-resetup.service
+the following new units were started: NetworkManager-dispatcher.service
+Done. The new configuration is /nix/store/p2zz15dcghcx66s92rw064mdjmrl9bh7-nixos-system-johannes-pc-26.05.20260523.64c08a7
+```
+
+To track the warning down I have performed a `git bisect` of my configuration and the issue was introduced by [this bad 'nix flake update' commit](https://github.com/Borgvall/nixos/commit/09e706fdf85be936eebfe9308a674f0f8a9cde4b). 
+
+The bug was probably introduced by commit 3fb5cf873d8eab026954ca596e4e662fb96efbd8.
+
+### Steps to reproduce
+
+1. Switch to nixpkgs revision 29916453413845e54a65b8a1cf996842300cd299
+2. Enable GDM and run `nixos-rebuild`
+3. Switch to nixpkgs revision 64c08a7ca051951c8eae34e3e3cb1e202fe36786
+4. `nixos-rebuild` prints a warning about unapplied UID changes of gdm-greetrer-N users
+
+### Expected behaviour
+
+Updating shall not (try to) change the UID of users created by the GDM module.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.0.10, NixOS, 26.05 (Yarara), 26.05.20260523.64c08a7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/81sr43harc753claf8bzyv3mrnjzq652-source`
+
+### Notify maintainers
+
+
+@bobby285271 @dasj19 @hedning @jtojnar
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/525919
