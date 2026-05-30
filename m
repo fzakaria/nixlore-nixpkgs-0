@@ -1,45 +1,15 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vdrPlugins.epgsearch: use pcre2 instead of pcre
-Date: Sat, 30 May 2026 06:19:18 +0000
-Message-ID: <525851.patch.52afc653e40e@nixpkgs.nixlore.dev>
-In-Reply-To: <525851@nixpkgs.nixlore.dev>
-References: <525851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] asciinema-agg: 1.8.1 -> 1.9.0
+Date: Sat, 30 May 2026 06:21:11 +0000
+Message-ID: <525842.merged.1780122071@nixpkgs.nixlore.dev>
+In-Reply-To: <525842@nixpkgs.nixlore.dev>
+References: <525842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525851/commits/52afc653e40e60be71a0e51bc297fb4e1ead0b41
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525842
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/vdr/epgsearch/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/video/vdr/epgsearch/default.nix b/pkgs/applications/video/vdr/epgsearch/default.nix
-index c68bfffc1bca..33f029bdba3d 100644
---- a/pkgs/applications/video/vdr/epgsearch/default.nix
-+++ b/pkgs/applications/video/vdr/epgsearch/default.nix
-@@ -6,7 +6,7 @@
-   util-linux,
-   groff,
-   perl,
--  pcre,
-+  pcre2,
- }:
- stdenv.mkDerivation rec {
-   pname = "vdr-epgsearch";
-@@ -33,12 +33,11 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     vdr
--    pcre
-+    pcre2
-   ];
- 
-   buildFlags = [
-     "SENDMAIL="
--    "REGEXLIB=pcre"
-   ];
- 
-   installFlags = [
+Merged into release-25.11 as d0b60833130d2d77d15cfe248810c14c55a16b3a.
