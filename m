@@ -1,28 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiopylgtv: migrate to pyproject
-Date: Sat, 30 May 2026 21:03:16 +0000
-Message-ID: <525733.c4584833414@nixpkgs.nixlore.dev>
-In-Reply-To: <525733@nixpkgs.nixlore.dev>
-References: <525733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.coder.coder-remote: 1.14.5 -> 1.14.6
+Date: Sat, 30 May 2026 21:03:42 +0000
+Message-ID: <525820.c4584834615@nixpkgs.nixlore.dev>
+In-Reply-To: <525820@nixpkgs.nixlore.dev>
+References: <525820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525733#issuecomment-4584833414
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525820#issuecomment-4584834615
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 525733`
-Commit: `93124525da6139f1d5387f9110db7f7de6ac8593`
+Command: `nixpkgs-review pr 525820`
+Commit: [`017a7bbdc8b698ff67e145154f9f54fc1b8ad688`](https://github.com/NixOS/nixpkgs/commit/017a7bbdc8b698ff67e145154f9f54fc1b8ad688) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/017a7bbdc8b698ff67e145154f9f54fc1b8ad688..pull/525820/head))
+Merge: [`9f470ab01cc85d49478cebd8d07be180d66803e2`](https://github.com/NixOS/nixpkgs/commit/9f470ab01cc85d49478cebd8d07be180d66803e2)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/26694782099
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.aiopylgtv
-- python314Packages.aiopylgtv
+- vscode-extensions.coder.coder-remote
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.coder.coder-remote
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.coder.coder-remote
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.coder.coder-remote
