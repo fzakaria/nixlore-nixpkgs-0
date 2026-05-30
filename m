@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git: use finalAttrs for doInstallCheck config
-Date: Sat, 30 May 2026 15:55:24 +0000
-Message-ID: <526006.closed.1780156524@nixpkgs.nixlore.dev>
+Date: Sat, 30 May 2026 15:55:26 +0000
+Message-ID: <526006.reopened.1780156526@nixpkgs.nixlore.dev>
 In-Reply-To: <526006@nixpkgs.nixlore.dev>
 References: <526006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
