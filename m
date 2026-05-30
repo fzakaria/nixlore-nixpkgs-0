@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim-unwrapped-2_2: drop pcre
-Date: Sat, 30 May 2026 17:59:23 +0000
-Message-ID: <525960.c4583623736@nixpkgs.nixlore.dev>
-In-Reply-To: <525960@nixpkgs.nixlore.dev>
-References: <525960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {teams-for-linux,winboat}: factor out electron pin
+Date: Sat, 30 May 2026 18:00:27 +0000
+Message-ID: <526025.r4395723058@nixpkgs.nixlore.dev>
+In-Reply-To: <526025@nixpkgs.nixlore.dev>
+References: <526025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525960#issuecomment-4583623736
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526025#pullrequestreview-4395723058
+X-GitHub-Login: Rexcrazy804
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't realise nre2 was only in devel, fair enough. Yeah we'll have to point people elsewhere then.
+Approved.
+
+Reviewed-by: Rexcrazy804 <Rexcrazy804@users.noreply.github.com>
