@@ -1,33 +1,27 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "AdrielVelazquez" <AdrielVelazquez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fflogs: 9.3.17 -> 9.3.61
-Date: Sat, 30 May 2026 20:40:45 +0000
-Message-ID: <525748.r4395945776@nixpkgs.nixlore.dev>
-In-Reply-To: <525748@nixpkgs.nixlore.dev>
-References: <525748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fleet-{desktop,orbit}: init at 1.55.0
+Date: Sat, 30 May 2026 20:42:01 +0000
+Message-ID: <525702.rc3329286047@nixpkgs.nixlore.dev>
+In-Reply-To: <525702.rc3328796484@nixpkgs.nixlore.dev>
+References: <525702@nixpkgs.nixlore.dev> <525702.rc3328796484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525748#pullrequestreview-4395945776
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525702#discussion_r3329286047
+X-GitHub-Login: AdrielVelazquez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/monitoring/orbit.nix b/nixos/modules/services/monitoring/orbit.nix
+> @@ -0,0 +1,200 @@
+> [...]
+> +            enable = true;
+> +            fleetUrl = "https://fleet.example.com";
+> +            enrollSecretPath = "/etc/fleet/enroll-secret";
+> +
+> +            desktop.enable = true;
+> +          };
+> +        }
+> +        ```
 
-@NixOS/nixpkgs-merge-bot merge
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 525748`
-Commit: `3b4b79b2c195965ad644e826e25143b6fef42dd9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fflogs
-
-Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
+Example makes more sense than description. I've moved it over.
