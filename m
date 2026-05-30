@@ -1,17 +1,38 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update package.nix
-Date: Sat, 30 May 2026 08:05:12 +0000
-Message-ID: <525868.r4395000361@nixpkgs.nixlore.dev>
-In-Reply-To: <525868@nixpkgs.nixlore.dev>
-References: <525868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlcheck: fix build on darwin
+Date: Sat, 30 May 2026 08:06:13 +0000
+Message-ID: <525869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525868#pullrequestreview-4395000361
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525869
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+Fix build by ignoring character-conversion warning.
 
-Please target `master` instead.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525869
+base-commit: d3f84c1b9aadc7bf91fbeb206686afdbe6fe8969
