@@ -1,172 +1,143 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] ladspaPlugins: migrate to by-name
-Date: Sat, 30 May 2026 13:30:40 +0000
-Message-ID: <525957.patch.0b81b1a00abc@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] sail-riscv: migrate to by-name
+Date: Sat, 30 May 2026 13:30:41 +0000
+Message-ID: <525957.patch.f4229c6066ea@nixpkgs.nixlore.dev>
 In-Reply-To: <525957@nixpkgs.nixlore.dev>
 References: <525957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525957/commits/0b81b1a00abc57ae22788f1d72849d561f98ce52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525957/commits/f4229c6066eab4e9b17d50abb9386e50b586b8ed
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
-(cherry picked from commit 8fc99ff7a4ff7a01e8541358f8505b30b7d6652e)
+(cherry picked from commit b310447bfc91c12308f92176ec37a8fdd1dd9192)
 ---
- .../audio/ladspa-plugins/default.nix          | 60 ------------------
- pkgs/by-name/la/ladspaPlugins/package.nix     | 61 +++++++++++++++++++
+ .../virtualization/sail-riscv/default.nix     | 45 ------------------
+ pkgs/by-name/sa/sail-riscv/package.nix        | 47 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 61 insertions(+), 64 deletions(-)
- delete mode 100644 pkgs/applications/audio/ladspa-plugins/default.nix
- create mode 100644 pkgs/by-name/la/ladspaPlugins/package.nix
+ 3 files changed, 47 insertions(+), 49 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/sail-riscv/default.nix
+ create mode 100644 pkgs/by-name/sa/sail-riscv/package.nix
 
-diff --git a/pkgs/applications/audio/ladspa-plugins/default.nix b/pkgs/applications/audio/ladspa-plugins/default.nix
+diff --git a/pkgs/applications/virtualization/sail-riscv/default.nix b/pkgs/applications/virtualization/sail-riscv/default.nix
 deleted file mode 100644
-index 5f44a883a95a..000000000000
---- a/pkgs/applications/audio/ladspa-plugins/default.nix
+index c44d674fa7e4..000000000000
+--- a/pkgs/applications/virtualization/sail-riscv/default.nix
 +++ /dev/null
-@@ -1,60 +0,0 @@
+@@ -1,45 +0,0 @@
 -{
--  lib,
 -  stdenv,
 -  fetchFromGitHub,
--  autoreconfHook,
--  automake,
--  fftw,
--  ladspa-header,
--  libxml2,
+-  lib,
+-  cmake,
+-  gmp,
 -  pkg-config,
--  perlPackages,
+-  sail,
+-  ninja,
+-  z3,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "swh-plugins";
--  version = "0.4.17";
+-stdenv.mkDerivation rec {
+-  pname = "sail-riscv";
+-  version = "0.8";
 -
 -  src = fetchFromGitHub {
--    owner = "swh";
--    repo = "ladspa";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-eOtIhNcuItREUShI8JRlBVKfMfovpdfIYu+m37v4KLE=";
+-    owner = "riscv";
+-    repo = "sail-riscv";
+-    rev = version;
+-    hash = "sha256-50ATe3DQcdyNOqP85mEMyEwxzpBOplzRN9ulaJNo9zo=";
 -  };
--
--  preBuild = ''
--    shopt -s globstar
--    for f in **/Makefile; do
--      substituteInPlace "$f" \
--        --replace-quiet 'ranlib' '${stdenv.cc.targetPrefix}ranlib'
--    done
--    shopt -u globstar
--  '';
 -
 -  nativeBuildInputs = [
--    autoreconfHook
--    perlPackages.perl
--    perlPackages.XMLParser
+-    z3
+-    cmake
 -    pkg-config
--    perlPackages.perl
--    perlPackages.XMLParser
+-    ninja
+-    sail
 -  ];
 -  buildInputs = [
--    fftw
--    ladspa-header
--    libxml2
+-    gmp
 -  ];
+-  strictDeps = true;
 -
--  postPatch = ''
--    patchShebangs --build . ./metadata/ makestub.pl
--    cp ${automake}/share/automake-*/mkinstalldirs .
--  '';
+-  # sail-riscv 0.8 fails to install without compressed_changelog
+-  ninjaFlags = [ "compressed_changelog" ];
 -
 -  meta = {
--    homepage = "http://plugin.org.uk/";
--    description = "LADSPA format audio plugins";
--    license = lib.licenses.gpl2Only;
--    maintainers = [ lib.maintainers.magnetophon ];
--    platforms = lib.platforms.unix;
+-    homepage = "https://github.com/riscv/sail-riscv";
+-    description = "Formal specification of the RISC-V architecture, written in Sail";
+-    maintainers = [ ];
+-    license = lib.licenses.bsd2;
 -  };
--})
-diff --git a/pkgs/by-name/la/ladspaPlugins/package.nix b/pkgs/by-name/la/ladspaPlugins/package.nix
+-}
+diff --git a/pkgs/by-name/sa/sail-riscv/package.nix b/pkgs/by-name/sa/sail-riscv/package.nix
 new file mode 100644
-index 000000000000..4f61faacdab6
+index 000000000000..a27b9c4e0ca5
 --- /dev/null
-+++ b/pkgs/by-name/la/ladspaPlugins/package.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/by-name/sa/sail-riscv/package.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  autoreconfHook,
-+  automake,
-+  fftwSinglePrec,
-+  ladspa-header,
-+  libxml2,
++
++  z3,
++  cmake,
++  ninja,
 +  pkg-config,
-+  perlPackages,
++  ocamlPackages,
++
++  gmp,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "swh-plugins";
-+  version = "0.4.17";
++  pname = "sail-riscv";
++  version = "0.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "swh";
-+    repo = "ladspa";
-+    rev = "v${finalAttrs.version}";
-+    sha256 = "sha256-eOtIhNcuItREUShI8JRlBVKfMfovpdfIYu+m37v4KLE=";
++    owner = "riscv";
++    repo = "sail-riscv";
++    rev = finalAttrs.version;
++    hash = "sha256-50ATe3DQcdyNOqP85mEMyEwxzpBOplzRN9ulaJNo9zo=";
 +  };
 +
-+  preBuild = ''
-+    shopt -s globstar
-+    for f in **/Makefile; do
-+      substituteInPlace "$f" \
-+        --replace-quiet 'ranlib' '${stdenv.cc.targetPrefix}ranlib'
-+    done
-+    shopt -u globstar
-+  '';
-+
 +  nativeBuildInputs = [
-+    autoreconfHook
-+    perlPackages.perl
-+    perlPackages.XMLParser
++    z3
++    cmake
 +    pkg-config
-+    perlPackages.perl
-+    perlPackages.XMLParser
++    ninja
++    ocamlPackages.sail
 +  ];
-+
 +  buildInputs = [
-+    fftwSinglePrec
-+    ladspa-header
-+    libxml2
++    gmp
 +  ];
++  strictDeps = true;
 +
-+  postPatch = ''
-+    patchShebangs --build . ./metadata/ makestub.pl
-+    cp ${automake}/share/automake-*/mkinstalldirs .
-+  '';
++  # sail-riscv 0.8 fails to install without compressed_changelog
++  ninjaFlags = [ "compressed_changelog" ];
 +
 +  meta = {
-+    homepage = "http://plugin.org.uk/";
-+    description = "LADSPA format audio plugins";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = [ lib.maintainers.magnetophon ];
-+    platforms = lib.platforms.unix;
++    homepage = "https://github.com/riscv/sail-riscv";
++    description = "Formal specification of the RISC-V architecture, written in Sail";
++    maintainers = [ ];
++    license = lib.licenses.bsd2;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 675b7fde2c3d..d05a98f23b33 100644
+index d05a98f23b33..04ab9b18c12b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9525,10 +9525,6 @@ with pkgs;
-     callPackage ../applications/networking/cluster/helm/plugins { }
-   );
+@@ -11635,10 +11635,6 @@ with pkgs;
+     waylandSupport = true;
+   };
  
--  ladspaPlugins = callPackage ../applications/audio/ladspa-plugins {
--    fftw = fftwSinglePrec;
+-  sail-riscv = callPackage ../applications/virtualization/sail-riscv {
+-    inherit (ocamlPackages) sail;
 -  };
 -
-   lemonbar = callPackage ../applications/window-managers/lemonbar { };
+   mfcj470dwlpr = pkgsi686Linux.callPackage ../misc/cups/drivers/mfcj470dwlpr { };
  
-   lemonbar-xft = callPackage ../applications/window-managers/lemonbar/xft.nix { };
+   mfcj6510dwlpr = pkgsi686Linux.callPackage ../misc/cups/drivers/mfcj6510dwlpr { };
