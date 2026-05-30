@@ -1,15 +1,19 @@
-From: "MrQubo" <MrQubo@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_vsrocq-language-server:_2.3.4_=E2=86=92_2.4.3?=
-Date: Sat, 30 May 2026 14:05:00 +0000
-Message-ID: <523053.c4583044167@nixpkgs.nixlore.dev>
-In-Reply-To: <523053@nixpkgs.nixlore.dev>
-References: <523053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markitdown: refactor dependencies
+Date: Sat, 30 May 2026 15:17:08 +0000
+Message-ID: <522839.r4395553131@nixpkgs.nixlore.dev>
+In-Reply-To: <522839@nixpkgs.nixlore.dev>
+References: <522839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523053#issuecomment-4583044167
-X-GitHub-Login: MrQubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522839#pullrequestreview-4395553131
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using 2.4.3 for a few days and seems to work fine.
+Approved.
+
+LGTM
+
+Reviewed-by: malikwirin <malikwirin@users.noreply.github.com>
