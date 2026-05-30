@@ -1,24 +1,57 @@
 From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fleet-{desktop,orbit}: init at 1.55.0
-Date: Sat, 30 May 2026 21:32:05 +0000
-Message-ID: <525702.c4584912374@nixpkgs.nixlore.dev>
+Date: Sat, 30 May 2026 21:33:50 +0000
+Message-ID: <525702.c4584916897@nixpkgs.nixlore.dev>
 In-Reply-To: <525702@nixpkgs.nixlore.dev>
 References: <525702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525702#issuecomment-4584912374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525702#issuecomment-4584916897
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know how. I've only been using nix build and the nixpkgs-vet.
+## `nixpkgs-review` result
 
-Basically what nixpkgs-review does is
-* run some trivial checks
-* builds the package
-* In case other package depends on it, build them.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-You can use [nixpkgs-review](https://github.com/Mic92/nixpkgs-review) locally (from a nixpkgs cloned repo) and it will build and check on your system or you can use [nixpkgs-review-gha](https://github.com/Defelo/nixpkgs-review-gha) which uses Github actions and allows you to build on all architectures.
+Command: `nixpkgs-review pr 525702`
+Commit: [`354519568ae24733b3cbc33e18e9c832e1bf4cce`](https://github.com/NixOS/nixpkgs/commit/354519568ae24733b3cbc33e18e9c832e1bf4cce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/354519568ae24733b3cbc33e18e9c832e1bf4cce..pull/525702/head))
+Merge: [`5570bd8584d796d748c1b7bbcf5cca226b977d57`](https://github.com/NixOS/nixpkgs/commit/5570bd8584d796d748c1b7bbcf5cca226b977d57)
 
-If you are curious on how it looks, here is the run for this PR https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/26695377464
+Logs: https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/26695377464
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- fleet-desktop
+- fleet-orbit
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- fleet-desktop
+- fleet-orbit
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
