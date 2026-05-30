@@ -1,29 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fflogs: 9.3.17 -> 9.3.61
-Date: Sat, 30 May 2026 21:12:34 +0000
-Message-ID: <525748.c4584857079@nixpkgs.nixlore.dev>
-In-Reply-To: <525748@nixpkgs.nixlore.dev>
-References: <525748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.HTTPDaemon: 6.16 -> 6.17
+Date: Sat, 30 May 2026 21:14:49 +0000
+Message-ID: <525990.rc3329332634@nixpkgs.nixlore.dev>
+In-Reply-To: <525990.rc3329168473@nixpkgs.nixlore.dev>
+References: <525990@nixpkgs.nixlore.dev> <525990.rc3329168473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525748#issuecomment-4584857079
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525990#discussion_r3329332634
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@keysmashes wants to merge this PR.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -16652,7 +16652,7 @@ with self;
+>  
+>    HTTPDaemon = buildPerlPackage {
+>      pname = "HTTP-Daemon";
+> -    version = "6.16";
+> +    version = "6.17";
+>      src = fetchurl {
+>        url = "mirror://cpan/authors/id/O/OA/OALDERS/HTTP-Daemon-6.16.tar.gz";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: keysmashes is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: keysmashes is a maintainer of all touched packages on the master branch.
+updated, and switched to buildPerlModule to build with Module::Build as 6.17 no longer includes a Makefile.PL shim.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
+❯ nix-shell -I nixpkgs=. -p perl perlPackages.HTTPDaemon --run 'perl -MHTTP::Daemon\ 9999 -e1'                                  
+HTTP::Daemon version 9999 required--this is only version 6.17.
+```
