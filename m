@@ -1,38 +1,52 @@
-From: "Marc Bornand" <dev.mbornand@systemb.ch>
+From: "joachimschmidt557" <joachimschmidt557@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprpaper: remove pcre
-Date: Sat, 30 May 2026 16:02:30 +0000
-Message-ID: <526014.patch.47bdf7e849c1@nixpkgs.nixlore.dev>
-In-Reply-To: <526014@nixpkgs.nixlore.dev>
-References: <526014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nimmm: 0.4.0 -> 0.5.0
+Date: Sat, 30 May 2026 16:03:27 +0000
+Message-ID: <526015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526014/commits/47bdf7e849c1c0d60c7dfafe6fb5f20d138e618f
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526015
+X-GitHub-Login: joachimschmidt557
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprpaper/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+Updates nimmm to 0.5.0 following my upstream release: https://github.com/joachimschmidt557/nimmm/releases/tag/v0.5.0
 
-diff --git a/pkgs/by-name/hy/hyprpaper/package.nix b/pkgs/by-name/hy/hyprpaper/package.nix
-index b1d4bf5ed9c2..5ff9377d6f03 100644
---- a/pkgs/by-name/hy/hyprpaper/package.nix
-+++ b/pkgs/by-name/hy/hyprpaper/package.nix
-@@ -27,7 +27,6 @@
-   libwebp,
-   libxdmcp,
-   pango,
--  pcre,
-   pcre2,
-   wayland,
-   wayland-protocols,
-@@ -80,7 +79,6 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
-     libwebp
-     libxdmcp
-     pango
--    pcre
-     pcre2
-     wayland
-     wayland-protocols
+This removes the dependency on `pcre`, addressing #356387
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526015
+base-commit: 595a6e31b3b7c020ac17cd9263a3d49076eefae9
