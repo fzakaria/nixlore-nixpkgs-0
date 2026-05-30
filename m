@@ -1,74 +1,52 @@
-From: "F. ICE" <fyhb233@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] testlib: 0.9.41 -> 0.9.41-unstable-2026-02-06
-Date: Sat, 30 May 2026 18:44:36 +0000
-Message-ID: <526074.patch.a91a9a7d997b@nixpkgs.nixlore.dev>
-In-Reply-To: <526074@nixpkgs.nixlore.dev>
-References: <526074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grantlee: migrate to pkgs/by-name
+Date: Sat, 30 May 2026 18:44:54 +0000
+Message-ID: <526075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526074/commits/a91a9a7d997b341554969788602043cd5185714a
-X-GitHub-Login: fy-hb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526075
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has not tagged or released 0.9.45 yet, but master testlib.h
-already defines VERSION "0.9.45".
+It turns out that `grantlee` was packaged twice in Nixpkgs, once in pkgs/development/libraries/grantlee/5/default.nix and another in pkgs/development/libraries/grantlee/default.nix. This caused unexpected rebuilds in https://github.com/NixOS/nixpkgs/pull/522673.
 
-Update testlib to the current master snapshot at
-1e4e8a24c79c6bad3becbdb5a332ffc352b7d5dd and version it as
-0.9.41-unstable-2026-02-06, following the Nixpkgs convention for
-unreleased snapshots.
+In this PR, I moved the first expression to `pkgs/by-name` and dropped the second one.
 
-Also install only $out/include/testlib.h, dropping
-$out/include/testlib/testlib.h, so consumers can include <testlib.h>
-as recommended upstream.
+## Things done
 
-Update passthru.updateScript to track master and point meta.changelog
-to the compare view from 0.9.41 to the packaged snapshot.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Assisted-by: OpenAI GPT-5
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/te/testlib/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/te/testlib/package.nix b/pkgs/by-name/te/testlib/package.nix
-index 87106d90e51a..819184369ccd 100644
---- a/pkgs/by-name/te/testlib/package.nix
-+++ b/pkgs/by-name/te/testlib/package.nix
-@@ -7,27 +7,29 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "testlib";
--  version = "0.9.41";
-+  version = "0.9.41-unstable-2026-02-06";
- 
-   src = fetchFromGitHub {
-     owner = "MikeMirzayanov";
-     repo = "testlib";
--    tag = finalAttrs.version;
--    hash = "sha256-AttzDYLDlpfL3Zvds6yBR/m6W/3UZKR+1LVylqOTQcw=";
-+    rev = "1e4e8a24c79c6bad3becbdb5a332ffc352b7d5dd";
-+    hash = "sha256-+gTiv/3glv5KfT6Hitcuh7uReSvI2j0ii1Ufr1vGfms=";
-   };
- 
-   installPhase = ''
-     runHook preInstall
--    install -Dt $out/include/testlib testlib.h
-+    install -Dm644 testlib.h $out/include/testlib.h
-     runHook postInstall
-   '';
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch=master" ];
-+  };
- 
-   meta = {
-     description = "C++ library to develop competitive programming problems";
-     homepage = "https://github.com/MikeMirzayanov/testlib";
--    changelog = "https://github.com/MikeMirzayanov/testlib/releases/tag/${finalAttrs.version}";
-+    changelog = "https://github.com/MikeMirzayanov/testlib/compare/0.9.41...${finalAttrs.src.rev}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ bot-wxt1221 ];
-     platforms = lib.platforms.all;
+GitHub: https://github.com/NixOS/nixpkgs/pull/526075
+base-commit: 5fcbf3aafa7a8e8b799c469a1eb75ec530daaba5
