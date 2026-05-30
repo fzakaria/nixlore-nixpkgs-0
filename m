@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greenmask: 0.2.20 -> 0.2.21
-Date: Sat, 30 May 2026 20:54:22 +0000
-Message-ID: <525740.r4395980607@nixpkgs.nixlore.dev>
-In-Reply-To: <525740@nixpkgs.nixlore.dev>
-References: <525740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clementine, transmission_4, xournalpp: drop unused pcre dependency
+Date: Sat, 30 May 2026 20:56:24 +0000
+Message-ID: <525948.merged.1780174584@nixpkgs.nixlore.dev>
+In-Reply-To: <525948@nixpkgs.nixlore.dev>
+References: <525948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525740#pullrequestreview-4395980607
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525948
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as c4d3278fc3322aa3a2884bbc6f3e65249ec1885b.
