@@ -1,27 +1,61 @@
-From: "R0K0R" <R0K0R@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bintools-wrapper: add bare ld symlink for pseudo-cross builds
-Date: Sat, 30 May 2026 23:00:07 +0000
-Message-ID: <526112.c4585090611@nixpkgs.nixlore.dev>
-In-Reply-To: <526112@nixpkgs.nixlore.dev>
-References: <526112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libr3: migrate to pcre2 and modernize
+Date: Sat, 30 May 2026 23:01:07 +0000
+Message-ID: <526145.c4585092609@nixpkgs.nixlore.dev>
+In-Reply-To: <526145@nixpkgs.nixlore.dev>
+References: <526145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526112#issuecomment-4585090611
-X-GitHub-Login: R0K0R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526145#issuecomment-4585092609
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related issue (not fixed by this PR): depsBuildBuild gcc shadowing the cross cc-wrapper in PATH.
+@mweinelt I couldn't quite get this example to work but:
+```
+passthru.tests.consumer =
+  let
+    pname = "libr3-test";
+    inherit (finalAttrs) version;
+    src = ./test.c;
+  in
+    stdenv.mkDerivation {
+      inherit pname version src;
 
-In a pseudo-cross build, nixpkgs populates depsBuildBuild with native (no -march) tools that need to run on the build machine during the build. Because build and host share the same config string, the native gcc from depsBuildBuild ends up in PATH alongside the cross cc-wrapper (which has -march=meteorlake baked in).
+      dontUnpack = true;
 
-The problem: some build systems call bare gcc or cc directly instead of $CC. When they do, they hit the native depsBuildBuild gcc first — which produces generic x86_64 binaries instead of meteorlake ones, and more critically, doesn't have the right sysroot/glibc paths for the pseudo-cross target. Configure checks like C++ compiler cannot create executables fail as a result.
+      buildInputs = [ finalAttrs.finalPackage ];
 
-The local workaround is a setup-hook that prepends $NIX_CC/bin to PATH at the start of each build phase:
+      nativeBuildInputs = [ pkg-config ];
 
-_crossCcFront() { export PATH=$NIX_CC/bin:$PATH; }
-preConfigureHooks+=(_crossCcFront)
-preBuildHooks+=(_crossCcFront)
+      buildPhase = "cc $src -o test";
+      installPhase = "mkdir -p $out/bin; mv test $out/bin/";
+      checkPhase = "$out/bin/test";
+    };
+```
+with the src as https://github.com/c9s/r3/blob/2.0/examples/simple.c
 
-This is not included in the current PR because the right upstream fix is less clear — it likely belongs in cc-wrapper or the stdenv setup hooks with a similar targetPrefix != "" && config strings match condition, but needs broader discussion about where to anchor it.
+It wouldn't compile unless I added pcre2 to the `buildInputs`, so I though propagated was correct here...
+
+But when I compile I get these linking errors:
+```
+Running phase: buildPhase
+/nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: /build/ccWykxsx.o: in function `main':
+33gx9q8v6xsa2ysf9rq6gkqv5wlvq07x-test.c:(.text.startup+0x20): undefined reference to `r3_tree_create'
+/nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: 33gx9q8v6xsa2ysf9rq6gkqv5wlvq07x-test.c:(.text.startup+0x45): undefined reference to `r3_tree_insert_pathl_ex'
+/nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: 33gx9q8v6xsa2ysf9rq6gkqv5wlvq07x-test.c:(.text.startup+0x69): undefined reference to `r3_tree_insert_pathl_ex'
+/nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: 33gx9q8v6xsa2ysf9rq6gkqv5wlvq07x-test.c:(.text.startup+0x8d): undefined reference to `r3_tree_insert_pathl_ex'
+/nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: 33gx9q8v6xsa2ysf9rq6gkqv5wlvq07x-test.c:(.text.startup+0xb1): undefined reference to `r3_tree_insert_pathl_ex'
+/nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: 33gx9q8v6xsa2ysf9rq6gkqv5wlvq07x-test.c:(.text.startup+0xd5): undefined reference to `r3_tree_insert_pathl_ex'
+/nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: /build/ccWykxsx.o:33gx9q8v6xsa2ysf9rq6gkqv5wlvq07x-test.c:(.text.startup+0xf9): more undefined references to `r3_tree_insert_pathl_ex' follow
+/nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: /build/ccWykxsx.o: in function `main':
+33gx9q8v6xsa2ysf9rq6gkqv5wlvq07x-test.c:(.text.startup+0x371): undefined reference to `r3_tree_compile'
+/nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: 33gx9q8v6xsa2ysf9rq6gkqv5wlvq07x-test.c:(.text.startup+0x394): undefined reference to `r3_tree_matchl'
+/nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: 33gx9q8v6xsa2ysf9rq6gkqv5wlvq07x-test.c:(.text.startup+0x3a5): undefined reference to `match_entry_createl'
+/nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: 33gx9q8v6xsa2ysf9rq6gkqv5wlvq07x-test.c:(.text.startup+0x3ba): undefined reference to `r3_tree_matchl'
+/nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: 33gx9q8v6xsa2ysf9rq6gkqv5wlvq07x-test.c:(.text.startup+0x3de): undefined reference to `match_entry_free'
+/nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: 33gx9q8v6xsa2ysf9rq6gkqv5wlvq07x-test.c:(.text.startup+0x3e6): undefined reference to `r3_tree_free'
+```
+
+so I'm not confident that this package is actually being compiled correctly. You may have more insight into what's going on here
