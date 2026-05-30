@@ -1,27 +1,29 @@
 From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/hysteria: init
-Date: Sat, 30 May 2026 08:58:02 +0000
-Message-ID: <521877.rc3328486131@nixpkgs.nixlore.dev>
-In-Reply-To: <521877.patch.efb629e8c16d@nixpkgs.nixlore.dev>
-References: <521877@nixpkgs.nixlore.dev> <521877.patch.efb629e8c16d@nixpkgs.nixlore.dev>
+Date: Sat, 30 May 2026 08:58:34 +0000
+Message-ID: <521877.rc3328486577@nixpkgs.nixlore.dev>
+In-Reply-To: <521877.patch.02ce1b0dd607@nixpkgs.nixlore.dev>
+References: <521877@nixpkgs.nixlore.dev> <521877.patch.02ce1b0dd607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521877#discussion_r3328486131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521877#discussion_r3328486577
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3647,6 +3647,12 @@
+> diff --git a/nixos/modules/services/networking/hysteria.nix b/nixos/modules/services/networking/hysteria.nix
+> @@ -0,0 +1,108 @@
 > [...]
->      name = "Thomas Blank";
->    };
-> +  blaobla = {
-> +    email = "trilobitahalo@gmail.com";
-> +    github = "blaobla";
-> +    githubId = 35721724;
-> +    name = "Yang Kong";
+> +
+> +let
+> +  cfg = config.services.hysteria;
+> +in
+> +{
+> +  meta = with lib.maintainers; {
+> +    maintainers = [ blaobla ];
 > +  };
 
-should be in a separate commit with message: "maintainers: add blaobla"
+```suggestion
+  meta.maintainers = with lib.maintainers; [ blaobla ];
+```
