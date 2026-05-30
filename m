@@ -1,27 +1,29 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-pgrx: expose generic helper as separate file & use versionCheckHook
-Date: Sat, 30 May 2026 19:05:22 +0000
-Message-ID: <526051.rc3329172217@nixpkgs.nixlore.dev>
-In-Reply-To: <526051.patch.61cc899a5433@nixpkgs.nixlore.dev>
-References: <526051@nixpkgs.nixlore.dev> <526051.patch.61cc899a5433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 148.0.3967.70 -> 148.0.3967.83
+Date: Sat, 30 May 2026 19:06:02 +0000
+Message-ID: <525673.c4583989767@nixpkgs.nixlore.dev>
+In-Reply-To: <525673@nixpkgs.nixlore.dev>
+References: <525673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526051#discussion_r3329172217
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525673#issuecomment-4583989767
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-pgrx/generic.nix b/pkgs/development/tools/rust/cargo-pgrx/generic.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +  rustPlatform,
-> +  fetchCrate,
-> +  pkg-config,
-> +  openssl,
-> +  versionCheckHook,
-> +}:
-> +
-> +lib.extendMkDerivation {
+@Daholli wants to merge this PR.
 
-Does it make sense to use `lib.extendMkDerivation` in this case?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Daholli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Daholli is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
