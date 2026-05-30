@@ -1,17 +1,20 @@
-From: "breakds" <breakds@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gdown: 5.2.1 -> 6.1.0
-Date: Sat, 30 May 2026 13:06:53 +0000
-Message-ID: <509252.r4395400141@nixpkgs.nixlore.dev>
-In-Reply-To: <509252@nixpkgs.nixlore.dev>
-References: <509252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/seerr: use lib.mkStateRevisionOption
+Date: Sat, 30 May 2026 19:46:14 +0000
+Message-ID: <509450.c4584239409@nixpkgs.nixlore.dev>
+In-Reply-To: <509450@nixpkgs.nixlore.dev>
+References: <509450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509252#pullrequestreview-4395400141
-X-GitHub-Login: breakds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509450#issuecomment-4584239409
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Feedback addressed:
+ * I've waited for after the 26.05 release, per @emilazy's hesitant feeling in [this comment](https://github.com/NixOS/nixpkgs/pull/509450#pullrequestreview-4182758288).
+ * I've renamed the module-specific option from `stateVersion` to `stateRevision`, changing all related names accordingly, per @emilazy's concern in [this comment](https://github.com/NixOS/nixpkgs/pull/509450#discussion_r3148928213).
+ * I've rewritten the documentation to conform to @hsjobeki's suggestion in [this comment](https://github.com/NixOS/nixpkgs/pull/509450#discussion_r3122901253).
 
-Reviewed-by: breakds <breakds@users.noreply.github.com>
+I'm therefore reasserting the doöcracy principle and announcing that I plan to self-merge this PR in **two weeks** (June 13) if nobody has any more feedback for me before then. Let's get something done.
