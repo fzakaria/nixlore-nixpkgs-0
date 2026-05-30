@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: drop imadnyc from maintainers
-Date: Sat, 30 May 2026 00:27:54 +0000
-Message-ID: <525324.merged.1780100874@nixpkgs.nixlore.dev>
-In-Reply-To: <525324@nixpkgs.nixlore.dev>
-References: <525324@nixpkgs.nixlore.dev>
+Subject: Re: Build flake: gnupatch
+Date: Sat, 30 May 2026 00:46:19 +0000
+Message-ID: <525260.c4580972907@nixpkgs.nixlore.dev>
+In-Reply-To: <525260@nixpkgs.nixlore.dev>
+References: <525260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525324
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525260#issuecomment-4580972907
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 073b43c812d8f86820d327b5d56f0548fb30054e.
+> [@uninsane](https://github.com/uninsane) what filesystem are you using?
+
+i've observed this under both btrfs (NixOS; this is the machine where "System Metadata" in issue description comes from) and ext4 (a VM running Ubuntu 22.04 with nix (technically: lix 2.94.0) installed as a .deb).
