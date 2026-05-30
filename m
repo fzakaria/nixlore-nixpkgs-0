@@ -1,15 +1,64 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Release 26.05"
+Subject: [PATCH 15/25] filebeat8: build with journald support
 Date: Sat, 30 May 2026 12:43:36 +0000
-Message-ID: <525945.merged.1780145016@nixpkgs.nixlore.dev>
-In-Reply-To: <525945@nixpkgs.nixlore.dev>
-References: <525945@nixpkgs.nixlore.dev>
+Message-ID: <525946.patch.226cc4046c5a@nixpkgs.nixlore.dev>
+In-Reply-To: <525946@nixpkgs.nixlore.dev>
+References: <525946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525945
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946/commits/226cc4046c5a13b1c59df842010e26714df41abd
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9e9ec3a3ed8a47c1d4ac9936288be486e669648.
+The journald input of `services.filebeat` needs this. Journald support
+is only built where `systemdLibs` is available, so Darwin builds stay
+the same.
+
+Signed-off-by: cinereal <cinereal@riseup.net>
+Assisted-by: Claude:claude-opus-5-5
+Claude-Session: https://claude.ai/code/session_017HyDVPqU9bvNVjMiv6yPnV
+---
+ pkgs/by-name/fi/filebeat8/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/by-name/fi/filebeat8/package.nix b/pkgs/by-name/fi/filebeat8/package.nix
+index 4ba450bd33de..bd8c688d668f 100644
+--- a/pkgs/by-name/fi/filebeat8/package.nix
++++ b/pkgs/by-name/fi/filebeat8/package.nix
+@@ -1,15 +1,20 @@
+ {
+   lib,
++  stdenv,
+   buildGoModule,
+   fetchFromGitHub,
++  systemdLibs,
+   versionCheckHook,
+   nix-update-script,
++  withJournald ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "filebeat";
+   version = "8.19.24";
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "elastic";
+     repo = "beats";
+@@ -23,6 +28,13 @@ buildGoModule (finalAttrs: {
+ 
+   subPackages = [ "filebeat" ];
+ 
++  buildInputs = lib.optionals withJournald [ systemdLibs ];
++  tags = lib.optionals withJournald [ "withjournald" ];
++
++  postFixup = lib.optionalString withJournald ''
++    patchelf --set-rpath ${lib.makeLibraryPath [ (lib.getLib systemdLibs) ]} "$out/bin/filebeat"
++  '';
++
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
