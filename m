@@ -1,40 +1,25 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.reactive-nvim: init at unstable-2026-05-30
-Date: Sat, 30 May 2026 19:01:13 +0000
-Message-ID: <526045.c4583956985@nixpkgs.nixlore.dev>
-In-Reply-To: <526045@nixpkgs.nixlore.dev>
-References: <526045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.HTTPDaemon: 6.16 -> 6.17
+Date: Sat, 30 May 2026 19:01:33 +0000
+Message-ID: <525990.rc3329168473@nixpkgs.nixlore.dev>
+In-Reply-To: <525990.patch.6faf86656418@nixpkgs.nixlore.dev>
+References: <525990@nixpkgs.nixlore.dev> <525990.patch.6faf86656418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526045#issuecomment-4583956985
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525990#discussion_r3329168473
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -16652,7 +16652,7 @@ with self;
+>  
+>    HTTPDaemon = buildPerlPackage {
+>      pname = "HTTP-Daemon";
+> -    version = "6.16";
+> +    version = "6.17";
+>      src = fetchurl {
+>        url = "mirror://cpan/authors/id/O/OA/OALDERS/HTTP-Daemon-6.16.tar.gz";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 526045`
-Commit: [`dc9955b2159cdeae8fa2f8dfd3c60a98e2895aa8`](https://github.com/NixOS/nixpkgs/commit/dc9955b2159cdeae8fa2f8dfd3c60a98e2895aa8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc9955b2159cdeae8fa2f8dfd3c60a98e2895aa8..pull/526045/head))
-Merge: [`2de36ef0d65e91d4bb575e7b97d9a422bb87026d`](https://github.com/NixOS/nixpkgs/commit/2de36ef0d65e91d4bb575e7b97d9a422bb87026d)
-
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/26692207526
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+You'll need to update the URL and hash too.
