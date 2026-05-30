@@ -1,23 +1,44 @@
-From: "futile" <futile@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serena: init at 0.1.4
-Date: Sat, 30 May 2026 15:20:14 +0000
-Message-ID: <506300.c4583236930@nixpkgs.nixlore.dev>
-In-Reply-To: <506300@nixpkgs.nixlore.dev>
-References: <506300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] minizip-ng{-compat}: split compat, fixup cmake options, 4.1.0 -> 4.2.1, strictDeps, add kuflierl as maintainer
+Date: Sat, 30 May 2026 17:49:16 +0000
+Message-ID: <506086.rc3329091056@nixpkgs.nixlore.dev>
+In-Reply-To: <506086.patch.edcd4f4efbd6@nixpkgs.nixlore.dev>
+References: <506086@nixpkgs.nixlore.dev> <506086.patch.edcd4f4efbd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506300#issuecomment-4583236930
-X-GitHub-Login: futile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506086#discussion_r3329091056
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went ahead and created an updated derivation for up-to-date Serena here: https://github.com/futile/nixos-config/blob/27b3f6bd35537cf1dbb755cef9e2547b3f4f13d1/custom-packages/serena-custom.nix
+> diff --git a/pkgs/by-name/mi/minizip-ng/package.nix b/pkgs/by-name/mi/minizip-ng/package.nix
+> @@ -10,71 +10,64 @@
+>    xz,
+>    zstd,
+>    openssl,
+> +  enableCompat ? false,
+>  }:
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "minizip-ng";
 
-After that I noticed that Serena has its own `flake.nix` ( :upside_down_face: ), so now I'm using that instead. But the derivation I linked successfully built on my `x86_64-linux`.
+> should i add this?
+> 
+> ```diff
+> diff --git a/pkgs/by-name/mi/minizip-ng/package.nix b/pkgs/by-name/mi/minizip-ng/package.nix
+> index b400ae1a3fb2..c0c1ac2fd6bd 100644
+> --- a/pkgs/by-name/mi/minizip-ng/package.nix
+> +++ b/pkgs/by-name/mi/minizip-ng/package.nix
+> @@ -14,7 +14,7 @@
+>  }:
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+> -  pname = "minizip-ng";
+> +  pname = "minizip-ng" + lib.optionalString enableCompat "-compat";
+>    version = "4.1.0";
+>  
+>    src = fetchFromGitHub {
+> ```
 
-Note also these additional (aka, not in this PR) changes necessary to make an additional feature work under Linux/AppIndicator trays: https://github.com/oraios/serena/pull/1531
-
----
-
-Assisted-by: gpt-5.5
+Personally, I'd say yes.
