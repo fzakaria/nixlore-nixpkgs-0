@@ -1,12 +1,12 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] scalablevectorsearch: init at 0.4.0
-Date: Sat, 30 May 2026 19:16:43 +0000
-Message-ID: <526088.patch.fa67719a95c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vectorsimilarity: init at 8.6.0-unstable-2026-05-04
+Date: Sat, 30 May 2026 19:16:44 +0000
+Message-ID: <526088.patch.baca75a77c97@nixpkgs.nixlore.dev>
 In-Reply-To: <526088@nixpkgs.nixlore.dev>
 References: <526088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526088/commits/fa67719a95c443be9767f59b7f0a18eec2c954e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526088/commits/baca75a77c970d2ca3b890afa76548aa47ea0c32
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,217 +14,162 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Harinn <prinn.dev@pm.me>
 ---
- .../scalablevectorsearch/external-libs.patch  | 94 +++++++++++++++++++
- .../sc/scalablevectorsearch/package.nix       | 57 +++++++++++
- .../scalablevectorsearch/tomlplusplus.patch   | 37 ++++++++
- 3 files changed, 188 insertions(+)
- create mode 100644 pkgs/by-name/sc/scalablevectorsearch/external-libs.patch
- create mode 100644 pkgs/by-name/sc/scalablevectorsearch/package.nix
- create mode 100644 pkgs/by-name/sc/scalablevectorsearch/tomlplusplus.patch
+ .../ve/vectorsimilarity/external-libs.patch   | 42 ++++++++++++++++
+ .../by-name/ve/vectorsimilarity/install.patch | 15 ++++++
+ pkgs/by-name/ve/vectorsimilarity/package.nix  | 50 +++++++++++++++++++
+ .../vectorsimilarity/svs-find-package.patch   | 18 +++++++
+ 4 files changed, 125 insertions(+)
+ create mode 100644 pkgs/by-name/ve/vectorsimilarity/external-libs.patch
+ create mode 100644 pkgs/by-name/ve/vectorsimilarity/install.patch
+ create mode 100644 pkgs/by-name/ve/vectorsimilarity/package.nix
+ create mode 100644 pkgs/by-name/ve/vectorsimilarity/svs-find-package.patch
 
-diff --git a/pkgs/by-name/sc/scalablevectorsearch/external-libs.patch b/pkgs/by-name/sc/scalablevectorsearch/external-libs.patch
+diff --git a/pkgs/by-name/ve/vectorsimilarity/external-libs.patch b/pkgs/by-name/ve/vectorsimilarity/external-libs.patch
 new file mode 100644
-index 000000000000..744690fb73a7
+index 000000000000..09ac9a09a4ba
 --- /dev/null
-+++ b/pkgs/by-name/sc/scalablevectorsearch/external-libs.patch
-@@ -0,0 +1,94 @@
-+diff --git a/cmake/eve.cmake b/cmake/eve.cmake
-+index ae24bdd..39e88c6 100644
-+--- a/cmake/eve.cmake
-++++ b/cmake/eve.cmake
-+@@ -12,13 +12,7 @@
-+ # See the License for the specific language governing permissions and
-+ # limitations under the License.
++++ b/pkgs/by-name/ve/vectorsimilarity/external-libs.patch
+@@ -0,0 +1,42 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 3661cf7a..67fe6dc8 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -62,22 +62,13 @@ if(VECSIM_BUILD_TESTS)
++ 	set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_LINKER_FLAGS} ${LLVM_LD_FLAGS}")
++ 	set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_LINKER_FLAGS} ${LLVM_LD_FLAGS}")
 + 
-+-Include(FetchContent)
-+-FetchContent_Declare(
-+-    eve
-+-    GIT_REPOSITORY https://github.com/jfalcou/eve
-+-    GIT_TAG v2023.02.15
-+-)
-+ 
-++find_package(eve REQUIRED)
-+ set(EVE_BUILD_TEST OFF)
-+-FetchContent_MakeAvailable(eve)
-+ target_link_libraries(${SVS_LIB} INTERFACE eve::eve)
-+diff --git a/cmake/fmt.cmake b/cmake/fmt.cmake
-+index c6b6ba1..62688b4 100644
-+--- a/cmake/fmt.cmake
-++++ b/cmake/fmt.cmake
-+@@ -13,10 +13,5 @@
-+ 
-+ set(CMAKE_POSITION_INDEPENDENT_CODE YES)
-+ set(FMT_INSTALL YES)
-+-FetchContent_Declare(
-+-    fmt
-+-    GIT_REPOSITORY https://github.com/fmtlib/fmt
-+-    GIT_TAG 12.1.0
-+-)
-+-FetchContent_MakeAvailable(fmt)
-++find_package(fmt REQUIRED)
-+ target_link_libraries(${SVS_LIB} INTERFACE fmt::fmt)
-+diff --git a/cmake/robin-map.cmake b/cmake/robin-map.cmake
-+index 974f118..9fd880b 100644
-+--- a/cmake/robin-map.cmake
-++++ b/cmake/robin-map.cmake
-+@@ -12,14 +12,7 @@
-+ # See the License for the specific language governing permissions and
-+ # limitations under the License.
-+ 
-+-Include(FetchContent)
-+-FetchContent_Declare(
-+-    RobinMap
-+-    GIT_REPOSITORY https://github.com/Tessil/robin-map
-+-    GIT_TAG v1.4.0
-+-)
++-	FetchContent_Declare(
++-		googletest
++-		URL https://github.com/google/googletest/archive/refs/tags/v1.16.0.zip
++-	)
 +-
-++find_package(tsl-robin-map REQUIRED)
-+ set(TSL_ROBIN_MAP_ENABLE_INSTALL ON CACHE BOOL "Enable robin-map install logic" FORCE)
++ 	# For Windows: Prevent overriding the parent project's compiler/linker settings
++ 	set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
++-	FetchContent_MakeAvailable(googletest)
+++  find_package(GTest REQUIRED)
 + 
-+-FetchContent_MakeAvailable(RobinMap)
-+ target_link_libraries(${SVS_LIB} INTERFACE tsl::robin_map)
-+diff --git a/cmake/spdlog.cmake b/cmake/spdlog.cmake
-+index 263fcc8..030fd5b 100644
-+--- a/cmake/spdlog.cmake
-++++ b/cmake/spdlog.cmake
-+@@ -29,12 +29,7 @@ set(CMAKE_CXX_STANDARD ${SVS_CXX_STANDARD})
-+ set(SPDLOG_INSTALL YES CACHE BOOL "" FORCE)
-+ set(SPDLOG_FMT_EXTERNAL YES CACHE BOOL "" FORCE)
++ 	option(BENCHMARK_ENABLE_GTEST_TESTS "" OFF)
++ 	option(BENCHMARK_ENABLE_TESTING "" OFF)
++-	FetchContent_Declare(
++-		google_benchmark
++-		URL https://github.com/google/benchmark/archive/refs/tags/v1.8.0.zip
++-	)
++-	FetchContent_MakeAvailable(google_benchmark)
+++  find_package(benchmark REQUIRED)
 + 
-+-FetchContent_Declare(
-+-    spdlog
-+-    GIT_REPOSITORY https://github.com/gabime/spdlog
-+-    GIT_TAG v1.15.3
-+-)
-+-FetchContent_MakeAvailable(spdlog)
-++find_package(spdlog REQUIRED)
-+ target_link_libraries(${SVS_LIB} INTERFACE spdlog::spdlog)
-+ 
-+ set(CMAKE_CXX_STANDARD ${PRESET_CMAKE_CXX_STANDARD})
-+diff --git a/cmake/toml.cmake b/cmake/toml.cmake
-+index 626e221..aa42f21 100644
-+--- a/cmake/toml.cmake
-++++ b/cmake/toml.cmake
-+@@ -21,15 +21,8 @@ include(FetchContent)
-+ # This hopefully allows us to modify our CMake infrastructure after an
-+ # initial configuration without the patch being applied again and failing.
-+ set(TOML_PATCH "${CMAKE_CURRENT_LIST_DIR}/patches/tomlplusplus_v330.patch")
-+-FetchContent_Declare(
-+-    tomlplusplus
-+-    GIT_REPOSITORY https://github.com/marzer/tomlplusplus.git
-+-    GIT_TAG        v3.3.0
-+-    PATCH_COMMAND
-+-    ${CMAKE_CURRENT_LIST_DIR}/patches/apply_patch_toml.sh ${TOML_PATCH}
-+-)
-+ 
-++find_package(tomlplusplus REQUIRED)
-+ # Set the override variable to enable toml++ installation.
-+ set(TOMLPLUSPLUS_INSTALL ON)
-+-FetchContent_MakeAvailable(tomlplusplus)
-+ target_link_libraries(${SVS_LIB} INTERFACE tomlplusplus::tomlplusplus)
-diff --git a/pkgs/by-name/sc/scalablevectorsearch/package.nix b/pkgs/by-name/sc/scalablevectorsearch/package.nix
++ 	add_subdirectory(tests/unit unit_tests)
++ 	add_subdirectory(tests/module module_tests)
++diff --git a/cmake/cpu_features.cmake b/cmake/cpu_features.cmake
++index 07f09776..06d20142 100644
++--- a/cmake/cpu_features.cmake
+++++ b/cmake/cpu_features.cmake
++@@ -3,7 +3,6 @@ option(BUILD_TESTING "" OFF)
++ option(CMAKE_POSITION_INDEPENDENT_CODE "" ON)
++ FetchContent_Declare(
++ 	cpu_features
++-	GIT_REPOSITORY  https://github.com/google/cpu_features.git
++-	GIT_TAG         v0.10.1
+++  URL @cpu_features_src@
++ )
++ FetchContent_MakeAvailable(cpu_features)
+diff --git a/pkgs/by-name/ve/vectorsimilarity/install.patch b/pkgs/by-name/ve/vectorsimilarity/install.patch
 new file mode 100644
-index 000000000000..8f3e96a6871a
+index 000000000000..ae67d17c6284
 --- /dev/null
-+++ b/pkgs/by-name/sc/scalablevectorsearch/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/ve/vectorsimilarity/install.patch
+@@ -0,0 +1,15 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 3661cf7a..9695c765 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -90,8 +90,8 @@ endif()
++ add_subdirectory(src/VecSim)
++ 
++ # Needed for build as ExternalProject (like RediSearch does)
++-install(TARGETS VectorSimilarity DESTINATION ${CMAKE_INSTALL_PREFIX})
++-install(TARGETS VectorSimilaritySpaces DESTINATION ${CMAKE_INSTALL_PREFIX})
+++install(TARGETS VectorSimilarity LIBRARY DESTINATION ${CMAKE_INSTALL_PREFIX}/lib)
+++install(DIRECTORY src/VecSim DESTINATION ${CMAKE_INSTALL_PREFIX}/include FILES_MATCHING PATTERN "*.h")
++ 
++ # Print compiler flags (similar to RediSearch)
++ get_directory_property(COMPILE_DEFS COMPILE_DEFINITIONS)
+diff --git a/pkgs/by-name/ve/vectorsimilarity/package.nix b/pkgs/by-name/ve/vectorsimilarity/package.nix
+new file mode 100644
+index 000000000000..13aeb4c0c2bb
+--- /dev/null
++++ b/pkgs/by-name/ve/vectorsimilarity/package.nix
+@@ -0,0 +1,50 @@
 +{
 +  cmake,
-+  eve,
++  cpu_features,
 +  fetchFromGitHub,
-+  fmt,
 +  lib,
-+  robin-map,
-+  spdlog,
++  replaceVars,
++  scalablevectorsearch,
 +  stdenv,
-+  tomlplusplus,
 +}:
 +
-+let
-+  # ScalableVectorSearch requires a custom patched version of toml++.
-+  # https://github.com/intel/ScalableVectorSearch/blob/main/cmake/patches/tomlplusplus_v330.patch
-+  tomlplusplus' = (
-+    tomlplusplus.overrideAttrs (final: prev: { patches = prev.patches ++ [ ./tomlplusplus.patch ]; })
-+  );
-+in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "scalablevectorsearch";
-+  version = "0.4.0";
++  pname = "vectorsimilarity";
++  version = "8.6.0-unstable-2026-05-04";
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "intel";
-+    repo = "ScalableVectorSearch";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JoNUKOrFMDVz69/4WkEprL+EfTxcCF6sfwRk6Kf5x1E=";
++    owner = "RedisAI";
++    repo = "VectorSimilarity";
++    rev = "8c5791f3977701e178c64193ef865b9ca513decf";
++    hash = "sha256-y+dDWy4x5nuwRt5x6fq9mKeVoP2sXzM8tiH+d6BMHp0=";
 +  };
 +
-+  patches = [ ./external-libs.patch ];
++  patches = [
++    ./install.patch
++    ./svs-find-package.patch
++    (replaceVars ./external-libs.patch {
++      cpu_features_src = cpu_features.src;
++    })
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "VECSIM_BUILD_TESTS" false)
++    (lib.cmakeFeature "VECSIM_LIBTYPE" "SHARED")
++    (lib.cmakeBool "SVS_SHARED_LIB" false)
++  ];
 +
 +  nativeBuildInputs = [ cmake ];
 +
-+  propagatedBuildInputs = [
-+    eve
-+    fmt
-+    robin-map
-+    spdlog
-+    tomlplusplus'
-+  ];
++  buildInputs = [ scalablevectorsearch ];
 +
 +  meta = {
-+    changelog = "https://github.com/intel/ScalableVectorSearch/blob/${finalAttrs.src.tag}/NEWS.md";
-+    description = "Intel's Scalable Vector Search library";
-+    homepage = "https://github.com/intel/ScalableVectorSearch";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      hythera
-+      miniharinn
-+    ];
++    description = "Redis vector similarity search library";
++    homepage = "https://github.com/RedisAI/VectorSimilarity";
++    license = lib.licenses.agpl3Only;
 +    platforms = lib.platforms.all;
++    teams = [ lib.teams.redis ];
 +  };
 +})
-diff --git a/pkgs/by-name/sc/scalablevectorsearch/tomlplusplus.patch b/pkgs/by-name/sc/scalablevectorsearch/tomlplusplus.patch
+diff --git a/pkgs/by-name/ve/vectorsimilarity/svs-find-package.patch b/pkgs/by-name/ve/vectorsimilarity/svs-find-package.patch
 new file mode 100644
-index 000000000000..27466ef00b5d
+index 000000000000..2e2dde7b3779
 --- /dev/null
-+++ b/pkgs/by-name/sc/scalablevectorsearch/tomlplusplus.patch
-@@ -0,0 +1,37 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 1179d37..59cf878 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -31,7 +31,8 @@ target_include_directories(
-+ target_compile_features(tomlplusplus_tomlplusplus INTERFACE cxx_std_17)
-+
-+ # ---- Install rules and examples ----
-+-if(PROJECT_IS_TOP_LEVEL)
-++option(TOMLPLUSPLUS_INSTALL "Enable cmake installation" OFF)
-++if(TOMLPLUSPLUS_INSTALL OR PROJECT_IS_TOP_LEVEL)
-+   include(cmake/install-rules.cmake)
-+   option(BUILD_EXAMPLES "Build examples tree." OFF)
-+   if(BUILD_EXAMPLES)
-+diff --git a/include/toml++/impl/make_node.h b/include/toml++/impl/make_node.h
-+index 4b754b7..5ebc665 100644
-+--- a/include/toml++/impl/make_node.hpp
-++++ b/include/toml++/impl/make_node.hpp
-+@@ -134,6 +134,18 @@ TOML_IMPL_NAMESPACE_START
-+ 		return node_ptr{ make_node_impl(static_cast<T&&>(val), flags) };
-+ 	}
-+
-++	TOML_NODISCARD
-++	inline node_ptr make_node(node_ptr&& val, value_flags flags = preserve_source_value_flags)
-++	{
-++        return std::move(val);
-++	}
-++
-++	TOML_NODISCARD
-++	inline node_ptr make_node(const node_ptr& val, value_flags flags = preserve_source_value_flags)
-++	{
-++        return make_node(*val);
-++	}
-++
-+ 	template <typename... T>
-+ 	struct emplaced_type_of_
-+ 	{
++++ b/pkgs/by-name/ve/vectorsimilarity/svs-find-package.patch
+@@ -0,0 +1,18 @@
++--- a/cmake/svs.cmake
+++++ b/cmake/svs.cmake
++@@ -104,14 +104,7 @@
++         set(SVS_LVQ_HEADER "svs/extensions/vamana/lvq.h")
++         set(SVS_LEANVEC_HEADER "svs/extensions/vamana/leanvec.h")
++     else()
++-        # This file is included from both CMakeLists.txt and python_bindings/CMakeLists.txt
++-        # Set `root` relative to this file, regardless of where it is included from.
++-        get_filename_component(root ${CMAKE_CURRENT_LIST_DIR}/.. ABSOLUTE)
++-        set(SVS_EXPERIMENTAL_CHECK_BOUNDS OFF CACHE BOOL "Disable SVS bounds checking" FORCE)
++-        add_subdirectory(
++-            ${root}/deps/ScalableVectorSearch
++-            deps/ScalableVectorSearch
++-        )
+++        find_package(svs REQUIRED)
++         set(SVS_LVQ_HEADER "svs/quantization/lvq/impl/lvq_impl.h")
++         set(SVS_LEANVEC_HEADER "svs/leanvec/impl/leanvec_impl.h")
++     endif()
