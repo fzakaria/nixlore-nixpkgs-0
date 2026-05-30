@@ -1,16 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rsshub: fix config example to new variable name
-Date: Fri, 29 May 2026 23:11:00 +0000
-Message-ID: <517651.c4580562226@nixpkgs.nixlore.dev>
-In-Reply-To: <517651@nixpkgs.nixlore.dev>
-References: <517651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudachidict: 20260116 -> 20260428
+Date: Sat, 30 May 2026 08:16:00 +0000
+Message-ID: <517866.c4582236851@nixpkgs.nixlore.dev>
+In-Reply-To: <517866@nixpkgs.nixlore.dev>
+References: <517866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517651#issuecomment-4580562226
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517866#issuecomment-4582236851
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #525766
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517866`
+Commit: `c51f1aa0069aa41a7deb9b6c768814120c5dfe4d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sudachi-rs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sudachi-rs
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sudachi-rs
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sudachi-rs
