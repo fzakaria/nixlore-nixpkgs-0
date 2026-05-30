@@ -1,15 +1,15 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] talosctl: 1.13.2 -> 1.13.3
-Date: Sat, 30 May 2026 06:29:59 +0000
-Message-ID: <525854.c4581960121@nixpkgs.nixlore.dev>
-In-Reply-To: <525854@nixpkgs.nixlore.dev>
-References: <525854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdrPlugins.epgsearch: use pcre2 instead of pcre
+Date: Sat, 30 May 2026 06:33:48 +0000
+Message-ID: <525851.merged.1780122828@nixpkgs.nixlore.dev>
+In-Reply-To: <525851@nixpkgs.nixlore.dev>
+References: <525851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525854#issuecomment-4581960121
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525851
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 5c39febe58a3660e778bb0e36b29ad89f99b791e.
