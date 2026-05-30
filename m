@@ -1,19 +1,31 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tracking: migrate renderdoc from PCRE to PCRE2
-Date: Sat, 30 May 2026 12:50:14 +0000
-Message-ID: <525939.c4582870669@nixpkgs.nixlore.dev>
-In-Reply-To: <525939@nixpkgs.nixlore.dev>
-References: <525939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: remove pcre
+Date: Sat, 30 May 2026 12:51:17 +0000
+Message-ID: <525943.c4582872783@nixpkgs.nixlore.dev>
+In-Reply-To: <525943@nixpkgs.nixlore.dev>
+References: <525943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525939#issuecomment-4582870669
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525943#issuecomment-4582872783
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently exploring
+## `nixpkgs-review` result
 
-```patch
-    (lib.cmakeBool "QRENDERDOC_ENABLE_PYSIDE2" false)
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525943 --package sunshine --package nixosTests.sunshine`
+Commit: `c3cae566bffd5a653d9ca9cac8268fa38ffc2f1e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.sunshine
+
+  :white_check_mark: 1 package built:
+
+- sunshine
