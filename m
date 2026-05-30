@@ -1,12 +1,12 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vectorsimilarity: init at 8.6.0-unstable-2026-05-04
-Date: Sat, 30 May 2026 19:16:44 +0000
-Message-ID: <526088.patch.baca75a77c97@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] redisearch: init at 8.8.0
+Date: Sat, 30 May 2026 19:16:45 +0000
+Message-ID: <526088.patch.84b882e0c0f4@nixpkgs.nixlore.dev>
 In-Reply-To: <526088@nixpkgs.nixlore.dev>
 References: <526088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526088/commits/baca75a77c970d2ca3b890afa76548aa47ea0c32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526088/commits/84b882e0c0f42cf40d94c61cd2e0bd9f38f7ce1f
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,162 +14,209 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Harinn <prinn.dev@pm.me>
 ---
- .../ve/vectorsimilarity/external-libs.patch   | 42 ++++++++++++++++
- .../by-name/ve/vectorsimilarity/install.patch | 15 ++++++
- pkgs/by-name/ve/vectorsimilarity/package.nix  | 50 +++++++++++++++++++
- .../vectorsimilarity/svs-find-package.patch   | 18 +++++++
- 4 files changed, 125 insertions(+)
- create mode 100644 pkgs/by-name/ve/vectorsimilarity/external-libs.patch
- create mode 100644 pkgs/by-name/ve/vectorsimilarity/install.patch
- create mode 100644 pkgs/by-name/ve/vectorsimilarity/package.nix
- create mode 100644 pkgs/by-name/ve/vectorsimilarity/svs-find-package.patch
+ .../devendor-vectorsimilarity.patch           |  29 +++++
+ .../by-name/re/redisearch/external-libs.patch |  50 +++++++++
+ pkgs/by-name/re/redisearch/package.nix        | 101 ++++++++++++++++++
+ 3 files changed, 180 insertions(+)
+ create mode 100644 pkgs/by-name/re/redisearch/devendor-vectorsimilarity.patch
+ create mode 100644 pkgs/by-name/re/redisearch/external-libs.patch
+ create mode 100644 pkgs/by-name/re/redisearch/package.nix
 
-diff --git a/pkgs/by-name/ve/vectorsimilarity/external-libs.patch b/pkgs/by-name/ve/vectorsimilarity/external-libs.patch
+diff --git a/pkgs/by-name/re/redisearch/devendor-vectorsimilarity.patch b/pkgs/by-name/re/redisearch/devendor-vectorsimilarity.patch
 new file mode 100644
-index 000000000000..09ac9a09a4ba
+index 000000000000..75a0bc0c59bf
 --- /dev/null
-+++ b/pkgs/by-name/ve/vectorsimilarity/external-libs.patch
-@@ -0,0 +1,42 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 3661cf7a..67fe6dc8 100644
++++ b/pkgs/by-name/re/redisearch/devendor-vectorsimilarity.patch
+@@ -0,0 +1,29 @@
 +--- a/CMakeLists.txt
 ++++ b/CMakeLists.txt
-+@@ -62,22 +62,13 @@ if(VECSIM_BUILD_TESTS)
-+ 	set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_LINKER_FLAGS} ${LLVM_LD_FLAGS}")
-+ 	set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_LINKER_FLAGS} ${LLVM_LD_FLAGS}")
++@@ -307,7 +307,6 @@
++     ${root}/src/redisearch_rs/headers
++     ${root}/deps/libuv/include
++     ${root}/deps
++-    ${root}/deps/VectorSimilarity/src
++     ${root}/deps/rmalloc
++     ${root}/src/ttl_table
++     ${BOOST_DIR}
++--- a/src/CMakeLists.txt
+++++ b/src/CMakeLists.txt
++@@ -47,8 +47,6 @@
++     target_compile_options(uv_a PRIVATE $<$<COMPILE_LANGUAGE:C>:-Wno-error=incompatible-pointer-types-discards-qualifiers>)
++ endif()
 + 
-+-	FetchContent_Declare(
-+-		googletest
-+-		URL https://github.com/google/googletest/archive/refs/tags/v1.16.0.zip
-+-	)
-+-
-+ 	# For Windows: Prevent overriding the parent project's compiler/linker settings
-+ 	set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-+-	FetchContent_MakeAvailable(googletest)
-++  find_package(GTest REQUIRED)
++-option(VECSIM_BUILD_TESTS "Build vecsim tests" OFF)
++-add_subdirectory(${root}/deps/VectorSimilarity ${CMAKE_CURRENT_BINARY_DIR}/VectorSimilarity)
 + 
-+ 	option(BENCHMARK_ENABLE_GTEST_TESTS "" OFF)
-+ 	option(BENCHMARK_ENABLE_TESTING "" OFF)
-+-	FetchContent_Declare(
-+-		google_benchmark
-+-		URL https://github.com/google/benchmark/archive/refs/tags/v1.8.0.zip
-+-	)
-+-	FetchContent_MakeAvailable(google_benchmark)
-++  find_package(benchmark REQUIRED)
++ # Workaround: fmt 11.2.0 is missing <cstdlib> include, which is needed for clang 21+ on macOS
++ # This was fixed in fmt 12.0.0, but that requires patching several levels upstream.
++@@ -147,7 +145,6 @@
++     ttl_table
++     ${HIREDIS_LIBS})
 + 
-+ 	add_subdirectory(tests/unit unit_tests)
-+ 	add_subdirectory(tests/module module_tests)
-+diff --git a/cmake/cpu_features.cmake b/cmake/cpu_features.cmake
-+index 07f09776..06d20142 100644
-+--- a/cmake/cpu_features.cmake
-++++ b/cmake/cpu_features.cmake
-+@@ -3,7 +3,6 @@ option(BUILD_TESTING "" OFF)
-+ option(CMAKE_POSITION_INDEPENDENT_CODE "" ON)
-+ FetchContent_Declare(
-+ 	cpu_features
-+-	GIT_REPOSITORY  https://github.com/google/cpu_features.git
-+-	GIT_TAG         v0.10.1
-++  URL @cpu_features_src@
-+ )
-+ FetchContent_MakeAvailable(cpu_features)
-diff --git a/pkgs/by-name/ve/vectorsimilarity/install.patch b/pkgs/by-name/ve/vectorsimilarity/install.patch
++-add_dependencies(redisearch_c VectorSimilarity)
++ add_dependencies(redisearch_c generate_command_info)
++ 
++ #----------------------------------------------------------------------------------------------
+diff --git a/pkgs/by-name/re/redisearch/external-libs.patch b/pkgs/by-name/re/redisearch/external-libs.patch
 new file mode 100644
-index 000000000000..ae67d17c6284
+index 000000000000..9fcf22c859b9
 --- /dev/null
-+++ b/pkgs/by-name/ve/vectorsimilarity/install.patch
-@@ -0,0 +1,15 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 3661cf7a..9695c765 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -90,8 +90,8 @@ endif()
-+ add_subdirectory(src/VecSim)
-+ 
-+ # Needed for build as ExternalProject (like RediSearch does)
-+-install(TARGETS VectorSimilarity DESTINATION ${CMAKE_INSTALL_PREFIX})
-+-install(TARGETS VectorSimilaritySpaces DESTINATION ${CMAKE_INSTALL_PREFIX})
-++install(TARGETS VectorSimilarity LIBRARY DESTINATION ${CMAKE_INSTALL_PREFIX}/lib)
-++install(DIRECTORY src/VecSim DESTINATION ${CMAKE_INSTALL_PREFIX}/include FILES_MATCHING PATTERN "*.h")
-+ 
-+ # Print compiler flags (similar to RediSearch)
-+ get_directory_property(COMPILE_DEFS COMPILE_DEFINITIONS)
-diff --git a/pkgs/by-name/ve/vectorsimilarity/package.nix b/pkgs/by-name/ve/vectorsimilarity/package.nix
-new file mode 100644
-index 000000000000..13aeb4c0c2bb
---- /dev/null
-+++ b/pkgs/by-name/ve/vectorsimilarity/package.nix
++++ b/pkgs/by-name/re/redisearch/external-libs.patch
 @@ -0,0 +1,50 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index be6f2cb91..064f67879 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -289,9 +289,6 @@ if (NOT DEFINED BOOST_DIR)
++ endif()
++ 
++ include(${root}/build/boost/boost.cmake)
++-if (NOT IS_DIRECTORY ${BOOST_DIR})
++-    message(FATAL_ERROR "BOOST_DIR is not defined or does not point to a valid directory ${BOOST_DIR}")
++-endif()
++ 
++ message(STATUS "BOOST_DIR: ${BOOST_DIR}")
++ set(BOOST_ROOT ${BOOST_DIR})
++@@ -310,7 +307,6 @@ include_directories(
++     ${root}/deps/VectorSimilarity/src
++     ${root}/deps/rmalloc
++     ${root}/src/ttl_table
++-    ${BOOST_DIR}
++     ${root})
++ 
++ #----------------------------------------------------------------------------------------------
++diff --git a/build/boost/boost.cmake b/build/boost/boost.cmake
++index 1bee3ecef..85cc40f52 100644
++--- a/build/boost/boost.cmake
+++++ b/build/boost/boost.cmake
++@@ -13,22 +13,5 @@ else()
++     message(STATUS "BOOST_DIR '${BOOST_DIR}' is not a valid boost directory path")
++     set(BOOST_ENABLE_CMAKE ON)
++ 
++-    message(STATUS "fetching boost")
++-
++-    include(FetchContent)
++-    # we want to see the progress of the download, so we set FETCHCONTENT_QUIET to false
++-    Set(FETCHCONTENT_QUIET FALSE)
++-    FetchContent_Declare(
++-            Boost
++-            URL https://github.com/boostorg/boost/releases/download/boost-1.88.0/boost-1.88.0-b2-nodocs.tar.gz
++-            USES_TERMINAL_DOWNLOAD TRUE
++-            DOWNLOAD_NO_EXTRACT FALSE
++-            DOWNLOAD_EXTRACT_TIMESTAMP TRUE
++-    )
++-    FetchContent_MakeAvailable(Boost)
++-
++-    message(STATUS "boost fetched")
++-    message(STATUS "boost source dir: ${boost_SOURCE_DIR}")
++-    message(STATUS "boost binary dir: ${boost_BINARY_DIR}")
++-    set(BOOST_DIR ${boost_SOURCE_DIR})
+++    find_package(Boost REQUIRED)
++ endif()
+diff --git a/pkgs/by-name/re/redisearch/package.nix b/pkgs/by-name/re/redisearch/package.nix
+new file mode 100644
+index 000000000000..5ace8983182f
+--- /dev/null
++++ b/pkgs/by-name/re/redisearch/package.nix
+@@ -0,0 +1,101 @@
 +{
++  boost,
++  cargo,
++  cctools,
 +  cmake,
-+  cpu_features,
 +  fetchFromGitHub,
 +  lib,
-+  replaceVars,
-+  scalablevectorsearch,
++  libxcrypt,
++  nix-update-script,
++  openssl,
++  redis,
++  rustPlatform,
 +  stdenv,
++  vectorsimilarity,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "vectorsimilarity";
-+  version = "8.6.0-unstable-2026-05-04";
++  pname = "redisearch";
++  version = "8.8.0";
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "RedisAI";
-+    repo = "VectorSimilarity";
-+    rev = "8c5791f3977701e178c64193ef865b9ca513decf";
-+    hash = "sha256-y+dDWy4x5nuwRt5x6fq9mKeVoP2sXzM8tiH+d6BMHp0=";
++    owner = "RediSearch";
++    repo = "RediSearch";
++    tag = "v${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-Wc7KHCoK2LUXvH8kQkGhABfsZd+hw/Nq9aLDKD9gNjQ=";
++    leaveDotGit = true;
++    postFetch = ''
++      # Fetcher fails to remove the `.git/modules` directory due it
++      # not being empty after all submodules have been initialized.
++      rm -rf $out/.git
++
++      # Remove unused submodules for legal compliance.
++      rm -rf $out/deps/{googletest,VectorSimilarity}
++    '';
++  };
++
++  cargoRoot = "src/redisearch_rs";
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) cargoRoot src;
++    hash = "sha256-YnlIOHRRBSan6uPVR9oYs9epRSLWKDXsKl0GmMWsc2s=";
 +  };
 +
 +  patches = [
-+    ./install.patch
-+    ./svs-find-package.patch
-+    (replaceVars ./external-libs.patch {
-+      cpu_features_src = cpu_features.src;
-+    })
++    ./external-libs.patch
++    ./devendor-vectorsimilarity.patch
 +  ];
 +
-+  cmakeFlags = [
-+    (lib.cmakeBool "VECSIM_BUILD_TESTS" false)
-+    (lib.cmakeFeature "VECSIM_LIBTYPE" "SHARED")
-+    (lib.cmakeBool "SVS_SHARED_LIB" false)
++  makeFlags = [
++    "IGNORE_MISSING_DEPS=1"
 +  ];
 +
-+  nativeBuildInputs = [ cmake ];
++  dontUseCmakeConfigure = true;
 +
-+  buildInputs = [ scalablevectorsearch ];
++  postPatch = ''
++    # RediSearch needs a `.git` file to find the git root.
++    touch .git
++
++    patchShebangs build.sh
++  '';
++
++  nativeBuildInputs = [
++    cargo
++    cmake
++    rustPlatform.bindgenHook
++    rustPlatform.cargoSetupHook
++  ]
++  # Required for creating the combined library on darwin.
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools.libtool ];
++
++  buildInputs = [
++    boost
++    libxcrypt
++    openssl
++    vectorsimilarity
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib
++    cp bin/*/*/*.so $out/lib
++
++    runHook postInstall
++  '';
++
++  # Try to keep redis modules in sync with the version of redis.
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=${redis.version}" ];
++  };
 +
 +  meta = {
-+    description = "Redis vector similarity search library";
-+    homepage = "https://github.com/RedisAI/VectorSimilarity";
++    description = "Query and indexing engine for Redis";
 +    license = lib.licenses.agpl3Only;
 +    platforms = lib.platforms.all;
 +    teams = [ lib.teams.redis ];
 +  };
 +})
-diff --git a/pkgs/by-name/ve/vectorsimilarity/svs-find-package.patch b/pkgs/by-name/ve/vectorsimilarity/svs-find-package.patch
-new file mode 100644
-index 000000000000..2e2dde7b3779
---- /dev/null
-+++ b/pkgs/by-name/ve/vectorsimilarity/svs-find-package.patch
-@@ -0,0 +1,18 @@
-+--- a/cmake/svs.cmake
-++++ b/cmake/svs.cmake
-+@@ -104,14 +104,7 @@
-+         set(SVS_LVQ_HEADER "svs/extensions/vamana/lvq.h")
-+         set(SVS_LEANVEC_HEADER "svs/extensions/vamana/leanvec.h")
-+     else()
-+-        # This file is included from both CMakeLists.txt and python_bindings/CMakeLists.txt
-+-        # Set `root` relative to this file, regardless of where it is included from.
-+-        get_filename_component(root ${CMAKE_CURRENT_LIST_DIR}/.. ABSOLUTE)
-+-        set(SVS_EXPERIMENTAL_CHECK_BOUNDS OFF CACHE BOOL "Disable SVS bounds checking" FORCE)
-+-        add_subdirectory(
-+-            ${root}/deps/ScalableVectorSearch
-+-            deps/ScalableVectorSearch
-+-        )
-++        find_package(svs REQUIRED)
-+         set(SVS_LVQ_HEADER "svs/quantization/lvq/impl/lvq_impl.h")
-+         set(SVS_LEANVEC_HEADER "svs/leanvec/impl/leanvec_impl.h")
-+     endif()
