@@ -1,52 +1,92 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.psautohint: fix build
-Date: Sat, 30 May 2026 10:38:17 +0000
-Message-ID: <525906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.psautohint: fix build
+Date: Sat, 30 May 2026 10:38:18 +0000
+Message-ID: <525906.patch.7d288b00ad50@nixpkgs.nixlore.dev>
+In-Reply-To: <525906@nixpkgs.nixlore.dev>
+References: <525906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525906/commits/7d288b00ad501dfbfa0e37f17b3c29a50377173b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Prunes dependencies, migrates to finalAttrs and a PEP517 build.
-
-This broke on python314 due to the fs dependency. This also fixes noto-fonts-color-emoji.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525906
-base-commit: 9fbb46976ddc3ba71502ab33692f85421b3be3b0
+ .../python-modules/psautohint/default.nix     | 27 ++++++++++---------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/psautohint/default.nix b/pkgs/development/python-modules/psautohint/default.nix
+index ae962b95e978..3a00ad840176 100644
+--- a/pkgs/development/python-modules/psautohint/default.nix
++++ b/pkgs/development/python-modules/psautohint/default.nix
+@@ -2,10 +2,9 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fonttools,
+-  lxml,
+-  fs, # for fonttools extras
++  setuptools,
+   setuptools-scm,
++  fonttools,
+   pytestCheckHook,
+   pytest-cov-stub,
+   pytest-xdist,
+@@ -13,31 +12,32 @@
+   psautohint, # for passthru.tests
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "psautohint";
+   version = "2.4.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "adobe-type-tools";
+     repo = "psautohint";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     sha256 = "125nx7accvbk626qlfar90va1995kp9qfrz6a978q4kv2kk37xai";
+     fetchSubmodules = true; # data dir for tests
+   };
+ 
+   postPatch = ''
+-    echo '#define PSAUTOHINT_VERSION "${version}"' > libpsautohint/src/version.h
++    echo '#define PSAUTOHINT_VERSION "${finalAttrs.version}"' > libpsautohint/src/version.h
+     sed -i '/use_scm_version/,+3d' setup.py
+-    sed -i '/setup(/a \     version="${version}",' setup.py
++    sed -i '/setup(/a \     version="${finalAttrs.version}",' setup.py
+   '';
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     fonttools
+-    lxml
+-    fs
+   ];
+ 
+   nativeCheckInputs = [
+@@ -45,6 +45,7 @@ buildPythonPackage rec {
+     pytest-cov-stub
+     pytest-xdist
+   ];
++
+   disabledTests = lib.optionals (!runAllTests) [
+     # Slow tests, reduces test time from ~5 mins to ~30s
+     "test_mmufo"
+@@ -69,4 +70,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd3;
+     maintainers = [ lib.maintainers.sternenseemann ];
+   };
+-}
++})
