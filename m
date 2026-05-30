@@ -1,17 +1,19 @@
-From: "jmchapman" <jmchapman@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure zulip
-Date: Sat, 30 May 2026 03:02:28 +0000
-Message-ID: <525631.c4581429343@nixpkgs.nixlore.dev>
-In-Reply-To: <525631@nixpkgs.nixlore.dev>
-References: <525631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] qalculate-gtk: fix build by removing already applied patch
+Date: Sat, 30 May 2026 03:03:34 +0000
+Message-ID: <525822.c4581432342@nixpkgs.nixlore.dev>
+In-Reply-To: <525822@nixpkgs.nixlore.dev>
+References: <525822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525631#issuecomment-4581429343
-X-GitHub-Login: jmchapman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525822#issuecomment-4581432342
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It causes the build to fail and I couldn't rebuild my config without isolating it to zulip and disabling it. The workaround is to install an insecure version of electron which I for one don't want to do. 
+Closes #525815 
 
-Also, the error message doesn't tell you which package causes this so I didn't have a better way to debug it than turning on/off a bunch of packages I assume use electron until I narrowed it down to zulip.
+Edit: wait a minute... Do I have my wires crossed here?
+
+Edit edit: Yep, sorry, apologies for the noise.
