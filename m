@@ -1,15 +1,17 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wl-mirror: `wl-present` should not pull `kofi` in by default
-Date: Sat, 30 May 2026 18:02:43 +0000
-Message-ID: <525314.c4583631092@nixpkgs.nixlore.dev>
-In-Reply-To: <525314@nixpkgs.nixlore.dev>
-References: <525314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] timeular: 6.9.1 -> 6.9.5, rename to early
+Date: Sat, 30 May 2026 18:04:14 +0000
+Message-ID: <525187.c4583634519@nixpkgs.nixlore.dev>
+In-Reply-To: <525187@nixpkgs.nixlore.dev>
+References: <525187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525314#issuecomment-4583631092
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525187#issuecomment-4583634519
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My main use-case is the wl-present script 😅
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6986
