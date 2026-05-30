@@ -1,21 +1,28 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Reinstate boot counting
-Date: Fri, 29 May 2026 13:39:42 +0000
-Message-ID: <447173.r4389950200@nixpkgs.nixlore.dev>
-In-Reply-To: <447173@nixpkgs.nixlore.dev>
-References: <447173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oscgoesbrrr: init at 1.42.0
+Date: Sat, 30 May 2026 12:05:27 +0000
+Message-ID: <447061.rc3328717029@nixpkgs.nixlore.dev>
+In-Reply-To: <447061.patch.c0dc8b495e5d@nixpkgs.nixlore.dev>
+References: <447061@nixpkgs.nixlore.dev> <447061.patch.c0dc8b495e5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447173#pullrequestreview-4389950200
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447061#discussion_r3328717029
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/os/oscgoesbrrr/package.nix b/pkgs/by-name/os/oscgoesbrrr/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  env = {
+> +    ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+> +  };
+> +
+> +  postInstall = ''
+> +    makeWrapper ${lib.getExe electron} $out/bin/OscGoesBrrr \
+> +      --add-flags $out/lib/node_modules/OscGoesBrrr \
+> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
 
-Tested this on one machine; it reverted to an older generation, when testing a broken closure, correctly 🎉 
-
-26.05 has been branched-off. So if the fix for the ENOSPACE issue in  https://github.com/NixOS/nixpkgs/pull/447173#pullrequestreview-4193200039 is good (@ElvishJerricco?), this might be good for master?
-
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+```suggestion
+```
