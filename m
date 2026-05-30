@@ -1,15 +1,22 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gharial: init at 0.2.1
-Date: Sat, 30 May 2026 07:55:04 +0000
-Message-ID: <525676.c4582171919@nixpkgs.nixlore.dev>
-In-Reply-To: <525676@nixpkgs.nixlore.dev>
-References: <525676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-csp-collector: 0.0.17 -> 0.0.22
+Date: Sat, 30 May 2026 07:58:45 +0000
+Message-ID: <525812.rc3328427194@nixpkgs.nixlore.dev>
+In-Reply-To: <525812.patch.4e6803508679@nixpkgs.nixlore.dev>
+References: <525812@nixpkgs.nixlore.dev> <525812.patch.4e6803508679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525676#issuecomment-4582171919
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525812#discussion_r3328427194
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your maintainer entry has to be created in a separates commit (message: maintainers: add ...) before the init commit
+> diff --git a/pkgs/by-name/go/go-csp-collector/package.nix b/pkgs/by-name/go/go-csp-collector/package.nix
+> @@ -10,16 +10,16 @@
+>  
+>  buildGoModule.override { go = go_1_26; } (finalAttrs: {
+
+```suggestion
+buildGoModule (finalAttrs: {
+```
