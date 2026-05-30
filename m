@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t-lang: init at 0.3.1
-Date: Sat, 30 May 2026 12:55:10 +0000
-Message-ID: <522457.merged.1780145710@nixpkgs.nixlore.dev>
-In-Reply-To: <522457@nixpkgs.nixlore.dev>
-References: <522457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ethercat: add myself as maintainer, fix license, add kernel modules
+Date: Sat, 30 May 2026 14:25:43 +0000
+Message-ID: <522126.c4583090286@nixpkgs.nixlore.dev>
+In-Reply-To: <522126@nixpkgs.nixlore.dev>
+References: <522126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522457
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522126#issuecomment-4583090286
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b925f3c31896eeaecd3f1c019de183670d5a246d.
+@NixOS/nixpkgs-merge-bot merge
