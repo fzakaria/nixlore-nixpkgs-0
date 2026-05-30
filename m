@@ -1,45 +1,29 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] criu: enable strictDeps, add patch for new glibc, modernize
-Date: Sat, 30 May 2026 20:11:54 +0000
-Message-ID: <526097.c4584450695@nixpkgs.nixlore.dev>
-In-Reply-To: <526097@nixpkgs.nixlore.dev>
-References: <526097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.49.7 -> 1.49.8
+Date: Sat, 30 May 2026 20:13:44 +0000
+Message-ID: <526094.c4584468135@nixpkgs.nixlore.dev>
+In-Reply-To: <526094@nixpkgs.nixlore.dev>
+References: <526094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526097#issuecomment-4584450695
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526094#issuecomment-4584468135
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@iamanaws wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 526097`
-Commit: `383bd6b1c3f6c2ef0e1be3475906a06d0026e48e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 19 packages built:
-
-- ansible-builder (python313Packages.ansible-builder)
-- ansible-navigator
-- apx
-- apx-gui
-- buildah
-- cri-o
-- criu
-- crun
-- glances
-- hci
-- hercules-ci-agent
-- krunvm
-- out-of-tree
-- podman
-- podman-desktop
-- python314Packages.ansible-builder
-- ramalama
-- sh4d0wup
-- snouty
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
