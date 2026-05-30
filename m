@@ -1,65 +1,29 @@
-From: "nmatavka" <nematavka@teksavvy.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: publish nix packaging for 7.0
-Date: Sat, 30 May 2026 07:21:25 +0000
-Message-ID: <525862.patch.3695da9c66bc@nixpkgs.nixlore.dev>
-In-Reply-To: <525862@nixpkgs.nixlore.dev>
-References: <525862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garmindb: 3.7.0 -> 3.8.0
+Date: Sat, 30 May 2026 07:23:39 +0000
+Message-ID: <525799.c4582072753@nixpkgs.nixlore.dev>
+In-Reply-To: <525799@nixpkgs.nixlore.dev>
+References: <525799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525862/commits/3695da9c66bcb0ea82a110d134b37ba0afb55eed
-X-GitHub-Login: nmatavka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525799#issuecomment-4582072753
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wireshare/package.nix | 40 +++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/wi/wireshare/package.nix
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/wi/wireshare/package.nix b/pkgs/by-name/wi/wireshare/package.nix
-new file mode 100644
-index 000000000000..98ee4fd48682
---- /dev/null
-+++ b/pkgs/by-name/wi/wireshare/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, jdk21
-+, gradle
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "wireshare";
-+  version = "7.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/nmatavka/hermes-wireshare/releases/download/release/7.0/WireShare-7.0-source.tar.gz";
-+    sha256 = "19rgqx0i8csz8sadwhv3f7mc6gknbmw2n0xxv4dgymy1zwc7rjzk";
-+  };
-+
-+  nativeBuildInputs = [ gradle jdk21 ];
-+
-+  buildPhase = ''
-+    export JAVA_HOME=${jdk21}
-+    ./gradlew --no-daemon wireShareJar
-+  '';
-+
-+  installPhase = ''
-+    install -d $out/bin $out/share/wireshare
-+    install -m755 packaging/common/launchers/WireShare $out/bin/WireShare
-+    install -m644 WireShare.jar $out/share/wireshare/WireShare.jar
-+    install -Dm644 packaging/common/app/cx.hermes.WireShare.desktop $out/share/applications/cx.hermes.WireShare.desktop
-+    install -Dm644 packaging/common/app/cx.hermes.WireShare.metainfo.xml $out/share/metainfo/cx.hermes.WireShare.metainfo.xml
-+    cp -a packaging/common/icons $out/share/
-+  '';
-+
-+  meta = with lib; {
-+    description = "Peer-to-peer sharing for Gnutella, BitTorrent, magnet, and eD2k";
-+    homepage = "https://github.com/nmatavka/hermes-wireshare";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    mainProgram = "WireShare";
-+  };
-+}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
