@@ -1,41 +1,24 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 2.10.0 -> 2.11.1
-Date: Sat, 30 May 2026 00:36:45 +0000
-Message-ID: <525741.c4580931423@nixpkgs.nixlore.dev>
-In-Reply-To: <525741@nixpkgs.nixlore.dev>
-References: <525741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] vhd2vl: 0-unstable-2022-12-26 -> 0-unstable-2026-02-16
+Date: Sat, 30 May 2026 00:37:26 +0000
+Message-ID: <525786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525741#issuecomment-4580931423
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525786
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #519221.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 525741`
-Commit: `666ed30fee59d3aa5dd71c746219d1d40b314a13`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- teams-for-linux
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- teams-for-linux
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- teams-for-linux
+GitHub: https://github.com/NixOS/nixpkgs/pull/525786
+base-commit: 73b63a1840982e993914396d2d07b22b826250e0
