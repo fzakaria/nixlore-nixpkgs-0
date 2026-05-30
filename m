@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwuzla: 0.9.0 -> 0.9.1
-Date: Sat, 30 May 2026 17:22:29 +0000
-Message-ID: <526041.patch.70b00421a8a1@nixpkgs.nixlore.dev>
-In-Reply-To: <526041@nixpkgs.nixlore.dev>
-References: <526041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] {arduino-core,arduino-core-unwrapped}: move to by-name
+Date: Sat, 30 May 2026 17:23:13 +0000
+Message-ID: <526036.merged.1780161793@nixpkgs.nixlore.dev>
+In-Reply-To: <526036@nixpkgs.nixlore.dev>
+References: <526036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526041/commits/70b00421a8a150b8fd3c793a78d94bc231a0fcae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526036
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitwuzla/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bi/bitwuzla/package.nix b/pkgs/by-name/bi/bitwuzla/package.nix
-index 1645e8076947..0f4cdddd4fe9 100644
---- a/pkgs/by-name/bi/bitwuzla/package.nix
-+++ b/pkgs/by-name/bi/bitwuzla/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bitwuzla";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "bitwuzla";
-     repo = "bitwuzla";
-     tag = finalAttrs.version;
--    hash = "sha256-3ThDKoXzCqDtiX3JXshqRtwri8V7lOFxmr+4IqQbUAQ=";
-+    hash = "sha256-3uStLdDFhXVgqzremUPRbxPUcl0IqVg5MRLltgm8rCA=";
-   };
- 
-   strictDeps = true;
+Merged into release-26.05 as 4559cbbadcd2ee31608d9c4638b4875554e7dc71.
