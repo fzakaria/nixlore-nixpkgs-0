@@ -1,15 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greenmask: 0.2.20 -> 0.2.21
-Date: Sat, 30 May 2026 20:59:28 +0000
-Message-ID: <525740.merged.1780174768@nixpkgs.nixlore.dev>
-In-Reply-To: <525740@nixpkgs.nixlore.dev>
-References: <525740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.8.0 -> 0.8.4
+Date: Sat, 30 May 2026 21:01:05 +0000
+Message-ID: <526040.c4584813844@nixpkgs.nixlore.dev>
+In-Reply-To: <526040@nixpkgs.nixlore.dev>
+References: <526040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525740
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526040#issuecomment-4584813844
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d84925ed1ccd9e94a70bf7b7e1bc7bf93e6ec286.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526040`
+Commit: `cd58272f30b266692360a92a02acf2d7fde6d755`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- vimPlugins.fff-nvim
