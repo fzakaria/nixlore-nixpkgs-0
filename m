@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.pcsx2: 0-unstable-2026-05-13 -> 0-unstable-2026-05-30
-Date: Sat, 30 May 2026 11:47:09 +0000
-Message-ID: <525901.merged.1780141629@nixpkgs.nixlore.dev>
-In-Reply-To: <525901@nixpkgs.nixlore.dev>
-References: <525901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glaze: 7.7.0 -> 7.7.1
+Date: Sat, 30 May 2026 11:50:38 +0000
+Message-ID: <525924.c4582737636@nixpkgs.nixlore.dev>
+In-Reply-To: <525924@nixpkgs.nixlore.dev>
+References: <525924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525901
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525924#issuecomment-4582737636
+X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31a4d1d5da4519639d1b9ebd132395080c11f880.
+Also, if the package maintainers think it'd be simpler to let the bot handle this bump I'll close the PR, just saw it got an update and thought might as well.
