@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: add stable staging-nixos workflow
-Date: Sat, 30 May 2026 01:01:06 +0000
-Message-ID: <525070.c4581024587@nixpkgs.nixlore.dev>
-In-Reply-To: <525070@nixpkgs.nixlore.dev>
-References: <525070@nixpkgs.nixlore.dev>
+Subject: Re: Build flake: gnupatch
+Date: Sat, 30 May 2026 01:38:49 +0000
+Message-ID: <525260.c4581186860@nixpkgs.nixlore.dev>
+In-Reply-To: <525260@nixpkgs.nixlore.dev>
+References: <525260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525070#issuecomment-4581024587
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525260#issuecomment-4581186860
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I missed the `workflow backport` label: https://github.com/NixOS/nixpkgs/pull/525791
+Thanks for the info. That test was known to be broken on zfs, but sounds like it's just plain flaky too (although I can't reproduce it using your one-liner). I've made a PR to disable it: #525807. Please feel free to take a look/test.
