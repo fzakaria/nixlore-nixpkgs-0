@@ -1,21 +1,34 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.6.1 -> 1.7.0
-Date: Sat, 30 May 2026 14:41:22 +0000
-Message-ID: <525790.r4395516609@nixpkgs.nixlore.dev>
-In-Reply-To: <525790@nixpkgs.nixlore.dev>
-References: <525790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {johnny-reborn,johnny-reborn-engine}: move to by-name
+Date: Sat, 30 May 2026 14:41:36 +0000
+Message-ID: <525979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525790#pullrequestreview-4395516609
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525979
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Changes look good.  I deployed to my server and everything seems to be working (including the database migrations that were broken in 1.6.2).
+## Things done
 
-I'm going to backport this to 26.05 tomorrow.  I want to wait a day because I don't want to test whether backports work on release day.
+- [x] 0 rebuilds.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Reviewed-by: scvalex <scvalex@users.noreply.github.com>
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525979
+base-commit: d821a30f9a1a353a62e513432c12a7cca3e1f26f
