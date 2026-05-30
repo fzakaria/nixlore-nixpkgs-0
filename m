@@ -1,15 +1,15 @@
-From: "efficacy38" <efficacy38@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] nixos/kopia: init module
-Date: Fri, 29 May 2026 13:12:58 +0000
-Message-ID: <494870.c4575472800@nixpkgs.nixlore.dev>
-In-Reply-To: <494870@nixpkgs.nixlore.dev>
-References: <494870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] repath-studio: init at 0.4.12
+Date: Sat, 30 May 2026 10:46:14 +0000
+Message-ID: <494692.c4582572896@nixpkgs.nixlore.dev>
+In-Reply-To: <494692@nixpkgs.nixlore.dev>
+References: <494692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#issuecomment-4575472800
-X-GitHub-Login: efficacy38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494692#issuecomment-4582572896
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently tied up with some personal matters, which will likely keep me busy until June or July. @kilyanni, if you have the time, please feel free to push this forward in the meantime. :)
+We have 26.05 so closing this.
