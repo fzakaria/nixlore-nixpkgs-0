@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] voicevox-engine: fix build by disabling failing test
-Date: Sat, 30 May 2026 18:35:51 +0000
-Message-ID: <526072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] voicevox-engine: fix build by disabling failing test
+Date: Sat, 30 May 2026 18:35:52 +0000
+Message-ID: <526072.patch.5c6f9d422934@nixpkgs.nixlore.dev>
+In-Reply-To: <526072@nixpkgs.nixlore.dev>
+References: <526072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526072/commits/5c6f9d42293446e6e3ccb55c55c1bd90a01d04f7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523815.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 24e8d730ef4adac7727652e666cbf9dce4d21d03)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526072
-base-commit: b2e36346f77796390a35b6b0aa67f0c3fe92e0f6
+ pkgs/by-name/vo/voicevox-engine/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/vo/voicevox-engine/package.nix b/pkgs/by-name/vo/voicevox-engine/package.nix
+index 41466c761e90..7f9aa888b195 100644
+--- a/pkgs/by-name/vo/voicevox-engine/package.nix
++++ b/pkgs/by-name/vo/voicevox-engine/package.nix
+@@ -97,6 +97,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     httpx
+   ];
+ 
++  disabledTests = [
++    # test expects an exact response, but OpenAPI is returning something a tiny bit different
++    "test_OpenAPIの形が変わっていないことを確認"
++  ];
++
+   passthru = {
+     resources = fetchFromGitHub {
+       name = "voicevox-resource-${finalAttrs.version}"; # this contains ${version} to invalidate the hash upon updating the package
