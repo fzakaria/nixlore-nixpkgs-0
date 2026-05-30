@@ -1,50 +1,38 @@
-From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
+From: "Conor" <conorboyle07@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glaze: 7.7.0 -> 7.7.1
-Date: Sat, 30 May 2026 11:33:42 +0000
-Message-ID: <525924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glaze: 7.7.0 -> 7.7.1
+Date: Sat, 30 May 2026 11:33:43 +0000
+Message-ID: <525924.patch.03f15a1233ca@nixpkgs.nixlore.dev>
+In-Reply-To: <525924@nixpkgs.nixlore.dev>
+References: <525924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525924/commits/03f15a1233ca2ff3cccf4c0acc4aa08b2aab1f90
 X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps `glaze` to v7.7.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525924
-base-commit: 962b8dde2432481d853470fde474f25b19f7b6f2
+ pkgs/by-name/gl/glaze/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
+index ee8a4aba63ba..5bdb15fb4c67 100644
+--- a/pkgs/by-name/gl/glaze/package.nix
++++ b/pkgs/by-name/gl/glaze/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "glaze";
+-  version = "7.7.0";
++  version = "7.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "stephenberry";
+     repo = "glaze";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CxuNDOjdF6zYs0zRptqNJgfQondUSaN1AZanksG4U8s=";
++    hash = "sha256-CfN2mv1s+yv2HvRLBZhHUHBNfsgRzTT7USNYkkahh8M=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
