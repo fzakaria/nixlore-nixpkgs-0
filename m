@@ -1,15 +1,15 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] context7-mcp: 2.2.5 -> 3.0.0
-Date: Sat, 30 May 2026 11:44:28 +0000
-Message-ID: <525831.c4582725348@nixpkgs.nixlore.dev>
-In-Reply-To: <525831@nixpkgs.nixlore.dev>
-References: <525831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.pcsx2: 0-unstable-2026-05-13 -> 0-unstable-2026-05-30
+Date: Sat, 30 May 2026 11:47:09 +0000
+Message-ID: <525901.merged.1780141629@nixpkgs.nixlore.dev>
+In-Reply-To: <525901@nixpkgs.nixlore.dev>
+References: <525901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525831#issuecomment-4582725348
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525901
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 31a4d1d5da4519639d1b9ebd132395080c11f880.
