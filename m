@@ -1,15 +1,27 @@
-From: "nmatavka" <nmatavka@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hermes-wireshare: a gnutella/torrent servent and edonkey client in java - version 7.0
-Date: Sat, 30 May 2026 09:03:36 +0000
-Message-ID: <525871.c4582347830@nixpkgs.nixlore.dev>
-In-Reply-To: <525871@nixpkgs.nixlore.dev>
-References: <525871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] repoconductor, himitsu-bako: init
+Date: Sat, 30 May 2026 09:04:27 +0000
+Message-ID: <525584.rc3328491450@nixpkgs.nixlore.dev>
+In-Reply-To: <525584.patch.291dbc223704@nixpkgs.nixlore.dev>
+References: <525584@nixpkgs.nixlore.dev> <525584.patch.291dbc223704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525871#issuecomment-4582347830
-X-GitHub-Login: nmatavka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525584#discussion_r3328491450
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq @Aleksanaa is that better?
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -25283,6 +25143,12 @@
+> [...]
+>      githubId = 5584672;
+>    };
+> +  shichirouji21 = {
+> +    name = "shichirouji21";
+> +    email = "shichirouji21@proton.me";
+> +    github = "shichirouji21";
+> +    githubId = 189993052;
+> +  };
+
+should be in a separate commit with message: "maintainers: add shichirouji21"
