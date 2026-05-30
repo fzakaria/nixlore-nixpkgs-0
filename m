@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] asciinema-agg: 1.8.1 -> 1.9.0
-Date: Sat, 30 May 2026 06:16:12 +0000
-Message-ID: <525826.c4581932995@nixpkgs.nixlore.dev>
-In-Reply-To: <525826@nixpkgs.nixlore.dev>
-References: <525826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] asciinema-agg: 1.8.1 -> 1.9.0
+Date: Sat, 30 May 2026 06:16:15 +0000
+Message-ID: <525842.c4581933098@nixpkgs.nixlore.dev>
+In-Reply-To: <525842@nixpkgs.nixlore.dev>
+References: <525842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525826#issuecomment-4581932995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525842#issuecomment-4581933098
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-26.05 branch.
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-25.11 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
