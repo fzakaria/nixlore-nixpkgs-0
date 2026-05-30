@@ -1,49 +1,23 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkrunfw: fix build with structuredAttrs, use --replace-fail
-Date: Sat, 30 May 2026 18:27:11 +0000
-Message-ID: <526026.c4583715852@nixpkgs.nixlore.dev>
-In-Reply-To: <526026@nixpkgs.nixlore.dev>
-References: <526026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.reactive-nvim: init at unstable-2026-05-30
+Date: Sat, 30 May 2026 18:28:24 +0000
+Message-ID: <526045.r4395750443@nixpkgs.nixlore.dev>
+In-Reply-To: <526045@nixpkgs.nixlore.dev>
+References: <526045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526026#issuecomment-4583715852
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526045#pullrequestreview-4395750443
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is a simple plugin that should be added to the `generated.nix`, please consult https://nixos.org/manual/nixpkgs/unstable/#adding-new-plugins-to-nixpkgs or just run
 
-Command: `nixpkgs-review pr 526026`
-Commit: `2ebf6c55e6b3e42e152510b541a3463b3cbb6870`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 23 packages built:
-
-- ansible-builder (python313Packages.ansible-builder)
-- ansible-navigator
-- apx
-- apx-gui
-- buildah
-- cri-o
-- crun
-- glances
-- hci
-- hercules-ci-agent
-- krunvm
-- libkrun
-- libkrun-sev
-- libkrun-tdx
-- libkrunfw
-- muvm
-- out-of-tree
-- podman
-- podman-desktop
-- python314Packages.ansible-builder
-- ramalama
-- sh4d0wup
-- snouty
+```sh
+git reset --hard HEAD~1
+nix-build -A vimPluginsUpdater
+./result/bin/vim-plugins-updater add 'https://github.com/rasulomaroff/reactive.nvim'
+```
