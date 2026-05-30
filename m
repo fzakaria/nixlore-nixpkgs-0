@@ -1,35 +1,33 @@
 From: "Ian Mitchell" <mitchell.ian.2001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add pretentiousUsername
-Date: Sat, 30 May 2026 21:37:43 +0000
-Message-ID: <526133.patch.5c79652454f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] supercollider: add pretentiousUsername as maintainer
+Date: Sat, 30 May 2026 21:37:44 +0000
+Message-ID: <526133.patch.f23311b62d11@nixpkgs.nixlore.dev>
 In-Reply-To: <526133@nixpkgs.nixlore.dev>
 References: <526133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526133/commits/5c79652454f22e731bc5114ea31f72e118354c41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526133/commits/f23311b62d111d87006b0270a1f25cdf1d6619f0
 X-GitHub-Login: pretentiousUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/interpreters/supercollider/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3ba4d5a2bd35..a9e25ca89b70 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22147,6 +22147,12 @@
-     githubId = 246631;
-     keys = [ { fingerprint = "3E46 7EF1 54AA A1D0 C7DF  A694 E45C B17F 1940 CA52"; } ];
+diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
+index 24a047691af6..b1534f8c25aa 100644
+--- a/pkgs/development/interpreters/supercollider/default.nix
++++ b/pkgs/development/interpreters/supercollider/default.nix
+@@ -124,7 +124,9 @@ stdenv.mkDerivation rec {
+     description = "Programming language for real time audio synthesis";
+     homepage = "https://supercollider.github.io";
+     changelog = "https://github.com/supercollider/supercollider/blob/Version-${version}/CHANGELOG.md";
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [
++      pretentiousUsername
++    ];
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.linux;
    };
-+  pretentiousUsername = {
-+    name = "Ian Mitchell";
-+    email = "mitchell.ian.2001@gmail.com";
-+    github = "pretentiousUsername";
-+    githubId = 94192644;
-+  };
-   priegger = {
-     email = "philipp@riegger.name";
-     github = "priegger";
