@@ -1,27 +1,42 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "voidhartt" <voidhartt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] repoconductor, himitsu-bako: init
-Date: Sat, 30 May 2026 09:04:27 +0000
-Message-ID: <525584.rc3328491450@nixpkgs.nixlore.dev>
-In-Reply-To: <525584.patch.291dbc223704@nixpkgs.nixlore.dev>
-References: <525584@nixpkgs.nixlore.dev> <525584.patch.291dbc223704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixpeek: init at 0.1.0
+Date: Sat, 30 May 2026 09:05:33 +0000
+Message-ID: <525885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525584#discussion_r3328491450
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525885
+X-GitHub-Login: voidhartt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -25283,6 +25143,12 @@
-> [...]
->      githubId = 5584672;
->    };
-> +  shichirouji21 = {
-> +    name = "shichirouji21";
-> +    email = "shichirouji21@proton.me";
-> +    github = "shichirouji21";
-> +    githubId = 189993052;
-> +  };
+## Summary
 
-should be in a separate commit with message: "maintainers: add shichirouji21"
+Add `nixpeek`, a terminal UI for searching Nix packages with an attrPath-first workflow.
+
+## What changed
+
+- Added `pkgs/by-name/ni/nixpeek/package.nix`
+- Added maintainer entry `voidhartt` in `maintainers/maintainer-list.nix`
+- Package source points to upstream release tag `v0.1.0`
+
+## Source and version
+
+- Upstream repository: https://github.com/voidhartt/NixPeek
+- Upstream release: `v0.1.0`
+- Packaged version: `0.1.0`
+
+## Testing
+
+Validated package build with:
+```bash
+nix build --impure --expr 'let pkgs = import <nixpkgs> {}; in pkgs.callPackage ./pkgs/by-name/ni/nixpeek/package.nix {}' --no-link
+```
+And runtime smoke check:
+```bash
+result/bin/nixpeek --help
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525885
+base-commit: 12e9dc845f62465dd720ed6e3d6e102284e4073f
