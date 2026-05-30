@@ -1,29 +1,48 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] polymc: init at 8.2-unstable-2026-10-29
-Date: Sat, 30 May 2026 15:26:18 +0000
-Message-ID: <461881.rc3328934293@nixpkgs.nixlore.dev>
-In-Reply-To: <461881.patch.b7d430b168d4@nixpkgs.nixlore.dev>
-References: <461881@nixpkgs.nixlore.dev> <461881.patch.b7d430b168d4@nixpkgs.nixlore.dev>
+Date: Sat, 30 May 2026 15:32:31 +0000
+Message-ID: <461881.rc3328941014@nixpkgs.nixlore.dev>
+In-Reply-To: <461881.patch.197a42f8253f@nixpkgs.nixlore.dev>
+References: <461881@nixpkgs.nixlore.dev> <461881.patch.197a42f8253f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461881#discussion_r3328934293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461881#discussion_r3328941014
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/polymc-unwrapped/package.nix b/pkgs/by-name/po/polymc-unwrapped/package.nix
-> @@ -0,0 +1,143 @@
+> diff --git a/pkgs/by-name/po/polymc/package.nix b/pkgs/by-name/po/polymc/package.nix
+> @@ -0,0 +1,115 @@
 > [...]
+> +      gamemodeSupport
+> +      enableLTO
+> +      ;
 > +  };
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "PolyMC";
-> +    repo = "PolyMC";
-> +    rev = "49e06691c47b6ed55f0306771c2dada301733b79";
-> +    hash = "sha256-K70TMZet+y4qPu0c8HZZDwuQIEhENP6XDjRzBptAiQI=";
-> +  };
+> +in
+> +symlinkJoin {
+> +  name = "polymc";
+> +  inherit (polymc) version meta;
 
-Future work: we'll probably want an update script to update these inputs in-sync.
+Instead of inheriting all of `meta`, it's better practice to inherit the relevant attrs into a new `meta`.
 
-Feel free to reach out on matrix or a draft PR or whatever if you want some help.
+```nix
+meta = {
+  inherit (polymc.meta)
+    homepage
+    downloadPage
+    changelog
+    description
+    longDescription
+    platforms
+    license
+    maintainers
+    ;
+};
+```
+
+This avoids accidentally also inheriting `meta.position` (for example), which would result in [NixOS Search](https://search.nixos.org/) linking this wrapper package to the unwrapped package's source code.
+
+You may also consider the wrapper package defining its own `meta.platforms` list; I'm not sure if `symlinkJoin` works on windows, for example (I've never tested any nix packages on Windows, so I have no idea).
+
+(Sorry I didn't spot this earlier, I know multiple rounds of review fixing small details aren't fun)
