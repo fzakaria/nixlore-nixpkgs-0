@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-pgrx: expose generic helper as separate file & use versionCheckHook
-Date: Sat, 30 May 2026 19:24:28 +0000
-Message-ID: <526051.c4584110246@nixpkgs.nixlore.dev>
-In-Reply-To: <526051@nixpkgs.nixlore.dev>
-References: <526051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.reactive-nvim: init at unstable-2026-05-30
+Date: Sat, 30 May 2026 19:24:49 +0000
+Message-ID: <526045.merged.1780169089@nixpkgs.nixlore.dev>
+In-Reply-To: <526045@nixpkgs.nixlore.dev>
+References: <526045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526051#issuecomment-4584110246
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526045
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What does this allow you to do, that you can't do with `cargo-pgrx.overrideAttrs`?
+Merged into master as 4a50e96c9eb7eddd6e879ed60415a29d13501718.
