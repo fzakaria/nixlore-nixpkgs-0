@@ -1,15 +1,15 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.134.0 -> 0.135.0
-Date: Sat, 30 May 2026 14:34:29 +0000
-Message-ID: <525977.c4583109657@nixpkgs.nixlore.dev>
-In-Reply-To: <525977@nixpkgs.nixlore.dev>
-References: <525977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] perlPackages.CryptX: 0.088 -> 0.089
+Date: Sat, 30 May 2026 14:34:38 +0000
+Message-ID: <525970.merged.1780151678@nixpkgs.nixlore.dev>
+In-Reply-To: <525970@nixpkgs.nixlore.dev>
+References: <525970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525977#issuecomment-4583109657
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525970
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing as a duplicate of #525386, which already bumped codex to 0.135.0 (identical `src` hash and `cargoHash`) and has merged. Thanks @jeafleohj!
+Merged into release-25.11 as 2dd9907c64b70a0f0380ca2b435e327611f5bec1.
