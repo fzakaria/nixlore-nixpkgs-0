@@ -1,50 +1,40 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Bori?= <theobori@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] taterclient-ddnet: migrate to pcre2
-Date: Sat, 30 May 2026 09:36:59 +0000
-Message-ID: <525892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taterclient-ddnet: migrate to pcre2
+Date: Sat, 30 May 2026 09:37:00 +0000
+Message-ID: <525892.patch.a3c469a00809@nixpkgs.nixlore.dev>
+In-Reply-To: <525892@nixpkgs.nixlore.dev>
+References: <525892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525892/commits/a3c469a0080972282d32a1112723fe8a7885ea1a
 X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/356387
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525892
-base-commit: 005f5a6700f64f78798d99424587039e4861eb32
+ pkgs/by-name/ta/taterclient-ddnet/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ta/taterclient-ddnet/package.nix b/pkgs/by-name/ta/taterclient-ddnet/package.nix
+index bc9075ba6a13..8511b9b87269 100644
+--- a/pkgs/by-name/ta/taterclient-ddnet/package.nix
++++ b/pkgs/by-name/ta/taterclient-ddnet/package.nix
+@@ -15,7 +15,7 @@
+   libogg,
+   libx11,
+   opusfile,
+-  pcre,
++  pcre2,
+   python3,
+   SDL2,
+   sqlite,
+@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     curl
+     libnotify
+-    pcre
++    pcre2
+     sqlite
+     freetype
+     libGLU
