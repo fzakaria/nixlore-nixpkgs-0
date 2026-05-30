@@ -1,37 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: use structuredAttrs instead of passAsFile in writeNginxConfig
-Date: Sat, 30 May 2026 12:53:31 +0000
-Message-ID: <525952.patch.a95a506991b1@nixpkgs.nixlore.dev>
-In-Reply-To: <525952@nixpkgs.nixlore.dev>
-References: <525952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2026.3.1 -> 2026.5.0
+Date: Sat, 30 May 2026 12:55:08 +0000
+Message-ID: <525731.c4582882282@nixpkgs.nixlore.dev>
+In-Reply-To: <525731@nixpkgs.nixlore.dev>
+References: <525731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525952/commits/a95a506991b11447a02eb5298027d40634c9ac12
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525731#issuecomment-4582882282
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/writers/scripts.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> @dotlambda is it possible to bump the electron version? `electron_39` fails to build for me since it's marked as insecure now.
 
-diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-index 560681e4c4ae..01afb249d407 100644
---- a/pkgs/build-support/writers/scripts.nix
-+++ b/pkgs/build-support/writers/scripts.nix
-@@ -1100,12 +1100,11 @@ rec {
-     pkgs.runCommandLocal name
-       {
-         inherit text;
--        passAsFile = [ "text" ];
-+        __structuredAttrs = true;
-         nativeBuildInputs = [ gixy ];
-       } # sh
-       ''
--        cp "$textPath" $out
--        ${lib.getExe pkgs.nginx-config-formatter} --max-empty-lines 0 $out
-+        printf "%s" "$text" | ${lib.getExe pkgs.nginx-config-formatter} --max-empty-lines 0 - > $out
-         ${lib.getExe pkgs.gnused} -i 's/ ;/;/g' $out
-         gixy $out || (echo "\n\nThis can be caused by combining multiple incompatible services on the same hostname.\n\nFull merged config:\n\n"; cat $out; exit 1)
-       '';
+The binary variant should be used for the time.
