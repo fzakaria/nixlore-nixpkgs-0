@@ -1,57 +1,24 @@
-From: "fe2-Nyxar" <nyxar49@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.reactive-nvim: init at 1.2.1
-Date: Sat, 30 May 2026 17:31:01 +0000
-Message-ID: <526045.patch.dc9955b2159c@nixpkgs.nixlore.dev>
-In-Reply-To: <526045@nixpkgs.nixlore.dev>
-References: <526045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] {rxvt-unicode,rxvt-unicode-unwrapped}: move to by-name
+Date: Sat, 30 May 2026 17:31:09 +0000
+Message-ID: <526046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526045/commits/dc9955b2159cdeae8fa2f8dfd3c60a98e2895aa8
-X-GitHub-Login: nyxar77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526046
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rasulomaroff/reactive.nvim
----
- .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
- .../editors/vim/plugins/vim-plugin-names           |  1 +
- 2 files changed, 15 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #525981.
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index b28476267150..2aad4186b645 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -15358,6 +15358,20 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  reactive-nvim = buildVimPlugin {
-+    pname = "reactive.nvim";
-+    version = "1.2.1";
-+    src = fetchFromGitHub {
-+      owner = "rasulomaroff";
-+      repo = "reactive.nvim";
-+      tag = "v1.2.1";
-+      hash = "sha256-LZCCboM/fw+Kw6wVskrPs6nr4SFLoD0pi6EMxSIGelw=";
-+    };
-+    meta.homepage = "https://github.com/rasulomaroff/reactive.nvim/";
-+    meta.license = getLicenseFromSpdxId "Apache-2.0";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   readline-vim = buildVimPlugin {
-     pname = "readline.vim";
-     version = "0-unstable-2023-03-09";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index f09f6a5ef4c7..9d98d2d27261 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -1095,6 +1095,7 @@ https://github.com/winston0410/range-highlight.nvim/,,
- https://github.com/kelly-lin/ranger.nvim/,,
- https://github.com/rafaqz/ranger.vim/,,
- https://github.com/vim-scripts/rcshell.vim/,,
-+https://github.com/rasulomaroff/reactive.nvim/,,
- https://github.com/ryvnf/readline.vim/,,
- https://github.com/theprimeagen/refactoring.nvim/,,
- https://github.com/mawkler/refjump.nvim/,,
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526046
+base-commit: 15bb6a0a7668143d34f5b5972f4207925445ff59
