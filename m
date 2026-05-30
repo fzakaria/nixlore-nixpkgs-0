@@ -1,31 +1,31 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/README: fix wrong workflow reference
-Date: Sat, 30 May 2026 23:48:54 +0000
-Message-ID: <526164.patch.f173ec335533@nixpkgs.nixlore.dev>
-In-Reply-To: <526164@nixpkgs.nixlore.dev>
-References: <526164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsh-artisan: init at 0-unstable-2025-12-08
+Date: Sat, 30 May 2026 23:50:51 +0000
+Message-ID: <526144.rc3329476352@nixpkgs.nixlore.dev>
+In-Reply-To: <526144.patch.ff7e147c1877@nixpkgs.nixlore.dev>
+References: <526144@nixpkgs.nixlore.dev> <526144.patch.ff7e147c1877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526164/commits/f173ec335533331f371e4bf83e06e393c013a5d8
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526144#discussion_r3329476352
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/README.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/zs/zsh-artisan/package.nix b/pkgs/by-name/zs/zsh-artisan/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Laravel artisan plugin for zsh";
+> +    longDescription = ''
+> +      Laravel artisan plugin for zsh to help you to run artisan from anywhere in the project tree,
+> +      with auto-completion, and it can automatically open files created by artisan!
+> +    '';
+> +    homepage = "http://github.com/jessarcher/zsh-artisan";
 
-diff --git a/maintainers/README.md b/maintainers/README.md
-index 4c3e5cff9c2a..4959e6aa5892 100644
---- a/maintainers/README.md
-+++ b/maintainers/README.md
-@@ -160,7 +160,7 @@ Once approved, the team will have the right privileges to be pinged and requeste
- > [!TIP]
- > The team name should be as short as possible; because it is nested under the maintainers group, no -maintainers suffix is needed.
- 
--After the first [weekly team sync](../.github/workflows/team-sync.yml) with the new team, it's then also possible to link it to the entry in `team-list.nix` by setting its `github` field to the GitHub team name.
-+After the first [weekly team sync](../.github/workflows/teams.yml) with the new team, it's then also possible to link it to the entry in `team-list.nix` by setting its `github` field to the GitHub team name.
- 
- # Maintainer scripts
- 
+nit:
+
+```suggestion
+    homepage = "https://github.com/jessarcher/zsh-artisan";
+```
