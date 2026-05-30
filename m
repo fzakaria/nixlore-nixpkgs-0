@@ -1,29 +1,15 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fleet-{desktop,orbit}: init at 1.55.0
-Date: Sat, 30 May 2026 21:04:20 +0000
-Message-ID: <525702.rc3329321112@nixpkgs.nixlore.dev>
-In-Reply-To: <525702.rc3328812133@nixpkgs.nixlore.dev>
-References: <525702@nixpkgs.nixlore.dev> <525702.rc3328812133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.coder.coder-remote: 1.14.5 -> 1.14.6
+Date: Sat, 30 May 2026 21:04:29 +0000
+Message-ID: <525820.merged.1780175069@nixpkgs.nixlore.dev>
+In-Reply-To: <525820@nixpkgs.nixlore.dev>
+References: <525820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525702#discussion_r3329321112
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525820
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/fleet-orbit/package.nix b/pkgs/by-name/fl/fleet-orbit/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    inherit (nixosTests) orbit;
-> +  };
-> +
-> +  meta = {
-> +    description = "Fleet's lightweight osquery manager";
-> +    homepage = "https://github.com/fleetdm/fleet";
-> +    changelog = "https://github.com/fleetdm/fleet/releases/tag/orbit-v${version}";
-> +    license = lib.licenses.mit;
-
-The rule of thumb is adding in licenses.nix if it has a spdx label.
-
-And recheck the license file I linked before. It says that some code are under a CC license and what seems some kind of modified MIT license (MIT Expat? Never heard of it)
+Merged into master as a5056839d6d2128dcb57933e0e0a05c40db56122.
