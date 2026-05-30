@@ -1,17 +1,23 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "futile" <futile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temurin-{,jre-}bin-26: init at 26.0.1
-Date: Sat, 30 May 2026 11:40:49 +0000
-Message-ID: <506356.rc3328693783@nixpkgs.nixlore.dev>
-In-Reply-To: <506356.rc3328682667@nixpkgs.nixlore.dev>
-References: <506356@nixpkgs.nixlore.dev> <506356.rc3328682667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serena: init at 0.1.4
+Date: Sat, 30 May 2026 15:20:14 +0000
+Message-ID: <506300.c4583236930@nixpkgs.nixlore.dev>
+In-Reply-To: <506300@nixpkgs.nixlore.dev>
+References: <506300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506356#discussion_r3328693783
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506300#issuecomment-4583236930
+X-GitHub-Login: futile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/temurin-bin/jdk-darwin.nix b/pkgs/development/compilers/temurin-bin/jdk-darwin.nix
+I went ahead and created an updated derivation for up-to-date Serena here: https://github.com/futile/nixos-config/blob/27b3f6bd35537cf1dbb755cef9e2547b3f4f13d1/custom-packages/serena-custom.nix
 
-not sure why it's not showing the line I was commenting on, but I'm talking about renaming `version26Only` in case it's not clear.  :)
+After that I noticed that Serena has its own `flake.nix` ( :upside_down_face: ), so now I'm using that instead. But the derivation I linked successfully built on my `x86_64-linux`.
+
+Note also these additional (aka, not in this PR) changes necessary to make an additional feature work under Linux/AppIndicator trays: https://github.com/oraios/serena/pull/1531
+
+---
+
+Assisted-by: gpt-5.5
