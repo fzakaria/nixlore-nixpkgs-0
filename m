@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] betterleaks: 1.3.0 -> 1.3.1
-Date: Sat, 30 May 2026 15:36:17 +0000
-Message-ID: <525988.merged.1780155377@nixpkgs.nixlore.dev>
-In-Reply-To: <525988@nixpkgs.nixlore.dev>
-References: <525988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {johnny-reborn,johnny-reborn-engine}: move to by-name
+Date: Sat, 30 May 2026 15:37:43 +0000
+Message-ID: <525979.r4395574077@nixpkgs.nixlore.dev>
+In-Reply-To: <525979@nixpkgs.nixlore.dev>
+References: <525979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525988
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525979#pullrequestreview-4395574077
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 0406d310ea065cb3bc3213114791ece6d7e4ac68.
+Approved.
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
