@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] .github/labeler.yml: add staging-nixos to `workflow backport`
-Date: Sat, 30 May 2026 01:27:59 +0000
-Message-ID: <525801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/labeler.yml: add staging-nixos to `workflow backport`
+Date: Sat, 30 May 2026 01:28:00 +0000
+Message-ID: <525801.patch.d3b76b0e578f@nixpkgs.nixlore.dev>
+In-Reply-To: <525801@nixpkgs.nixlore.dev>
+References: <525801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525801/commits/d3b76b0e578fe90e244ba96066df377afb1fdec4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #525791.
+follow up from https://github.com/NixOS/nixpkgs/commit/10056dd40d9aed2d3c7ecbe1a728cae9fb36ac6a
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 420f10510b85c88fda8ca0f8bfd4572674864d95)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525801
-base-commit: 4ae4ff0d4b3d2eb903bcc7f7d295de1905402749
+ .github/labeler.yml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/.github/labeler.yml b/.github/labeler.yml
+index 25900e6d5d7a..045e2ef14435 100644
+--- a/.github/labeler.yml
++++ b/.github/labeler.yml
+@@ -9,6 +9,7 @@
+           - '^release-'
+           - '^staging-\d'
+           - '^staging-next-\d'
++          - '^staging-nixos-\d'
+ 
+ # NOTE: bsd, darwin and cross-compilation labels are handled by ofborg
+ "6.topic: agda":
