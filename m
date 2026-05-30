@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] olivetin-3k: 3000.12.0 -> 3000.13.0
-Date: Sat, 30 May 2026 10:56:15 +0000
-Message-ID: <525912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] olivetin-3k: 3000.12.0 -> 3000.13.0
+Date: Sat, 30 May 2026 10:56:16 +0000
+Message-ID: <525912.patch.9f154c7406ff@nixpkgs.nixlore.dev>
+In-Reply-To: <525912@nixpkgs.nixlore.dev>
+References: <525912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525912/commits/9f154c7406ffbd72346addf6be39953643238b15
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #525827.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2ca6de6084f85322e03bdc9aef4739c8705894ff)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525912
-base-commit: 255d527f84d258976428971b9c5ca816acf2d273
+ pkgs/by-name/ol/olivetin/3k.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ol/olivetin/3k.nix b/pkgs/by-name/ol/olivetin/3k.nix
+index d5a1112efc96..59622214c672 100644
+--- a/pkgs/by-name/ol/olivetin/3k.nix
++++ b/pkgs/by-name/ol/olivetin/3k.nix
+@@ -16,13 +16,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "olivetin";
+-  version = "3000.12.0";
++  version = "3000.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "OliveTin";
+     repo = "OliveTin";
+     tag = finalAttrs.version;
+-    hash = "sha256-xMtvxsDWt9Dpf01rzMxivAL76TVdl1QKs6sz03XeP70=";
++    hash = "sha256-WqqUOl42o8C6eAv0lZ44bolgt9jdZwOLmbzA174Nk8s=";
+   };
+ 
+   modRoot = "service";
