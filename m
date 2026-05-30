@@ -1,51 +1,56 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lnx: switch to finalAttrs
-Date: Sat, 30 May 2026 10:58:02 +0000
-Message-ID: <525914.patch.e93a273b1a60@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lnx: unstable-2022-06-25 -> 0.9.0-master
+Date: Sat, 30 May 2026 10:58:03 +0000
+Message-ID: <525914.patch.0565b9bdc5fb@nixpkgs.nixlore.dev>
 In-Reply-To: <525914@nixpkgs.nixlore.dev>
 References: <525914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525914/commits/e93a273b1a60cf9a9926fce6a7ec8a4178c8f578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525914/commits/0565b9bdc5fbe4f60f7aa4c577fd86dccb119066
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 69eecf184667d11d69fe0abefeb53028c4f6b098)
+(cherry picked from commit 61ccc33e3b73a96134a585180bd12839baec910a)
 ---
- pkgs/by-name/ln/lnx/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/by-name/ln/lnx/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ln/lnx/package.nix b/pkgs/by-name/ln/lnx/package.nix
-index 3bad721f2788..095c3b0fe60b 100644
+index 095c3b0fe60b..8a99971810b9 100644
 --- a/pkgs/by-name/ln/lnx/package.nix
 +++ b/pkgs/by-name/ln/lnx/package.nix
-@@ -6,17 +6,15 @@
+@@ -1,23 +1,26 @@
+ {
+   lib,
++  stdenv,
+   rustPlatform,
+   fetchFromGitHub,
+ }:
  
- # unstable was chosen because of an added Cargo.lock
- # revert to stable for the version after 0.9.0
--let
--  version = "unstable-2022-06-25";
--in
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage (finalAttrs: {
+-# unstable was chosen because of an added Cargo.lock
+-# revert to stable for the version after 0.9.0
+ rustPlatform.buildRustPackage (finalAttrs: {
    pname = "lnx";
--  inherit version;
-+  version = "unstable-2022-06-25";
-+  
+-  version = "unstable-2022-06-25";
+-  
++  version = "0.9.0-master";
++
    src = fetchFromGitHub {
      owner = "lnx-search";
      repo = "lnx";
-     rev = "2cb80f344c558bfe37f21ccfb83265bf351419d9";
--    sha256 = "sha256-iwoZ6xRzEDArmhWYxIrbIXRTQjOizyTsXCvMdnUrs2g=";
-+    hash = "sha256-iwoZ6xRzEDArmhWYxIrbIXRTQjOizyTsXCvMdnUrs2g=";
+-    rev = "2cb80f344c558bfe37f21ccfb83265bf351419d9";
+-    hash = "sha256-iwoZ6xRzEDArmhWYxIrbIXRTQjOizyTsXCvMdnUrs2g=";
++    tag = finalAttrs.version;
++    hash = "sha256-J2WP+/f6g1UsjpAdCvkdSpiAyDn9dyAXEbqNfWbNbHk=";
    };
  
    cargoHash = "sha256-9fro1Dx7P+P9NTsg0gtMfr0s4TEpkZA31EFAnObiNFo=";
-@@ -28,4 +26,4 @@ rustPlatform.buildRustPackage {
-     maintainers = with lib.maintainers; [ happysalada ];
-     platforms = lib.platforms.unix;
-   };
--}
-+})
++
++  # mimalloc uses ATOMIC_VAR_INIT which was removed in C23 (GCC 15 default)
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-std=c17";
++
+   meta = {
+     description = "Ultra-fast, adaptable deployment of the tantivy search engine via REST";
+     mainProgram = "lnx";
