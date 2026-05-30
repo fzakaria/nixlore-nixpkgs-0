@@ -1,34 +1,29 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/seerr: use lib.mkStateRevisionOption
-Date: Sat, 30 May 2026 21:03:21 +0000
-Message-ID: <509450.rc3329320126@nixpkgs.nixlore.dev>
-In-Reply-To: <509450.r4395966365@nixpkgs.nixlore.dev>
-References: <509450@nixpkgs.nixlore.dev> <509450.r4395966365@nixpkgs.nixlore.dev>
+Date: Sat, 30 May 2026 21:07:30 +0000
+Message-ID: <509450.rc3329324043@nixpkgs.nixlore.dev>
+In-Reply-To: <509450.patch.a102251d665d@nixpkgs.nixlore.dev>
+References: <509450@nixpkgs.nixlore.dev> <509450.patch.a102251d665d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509450#discussion_r3329320126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509450#discussion_r3329324043
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -375,6 +376,119 @@ rec {
+> diff --git a/nixos/doc/manual/development/state-revision.section.md b/nixos/doc/manual/development/state-revision.section.md
+> @@ -0,0 +1,49 @@
 > [...]
-> +        ) versions}
 > +
-> +        Note that you do **not** need to change {option}`system.stateVersion`
-> +        in order to update this option. {option}`system.stateVersion` only
-> +        determines the default value of this option. Most users should not
-> +        change {option}`system.stateVersion` at all.
-> +      '';
-> +      default = findFirstIndex (lib.versionOlder config.system.stateVersion) maxVal versions;
+> +(Note the name difference: the {option}`system.stateVersion` option, with a V,
+> +takes a value that looks like "YY.MM".
+> +A `stateRevision` option, with an R, takes a non-negative integer value.)
+> +
+> +Modules should also add the value of their `stateRevision` option to
+> +`system.moduleStateRevisions."your.module.stateRevision"`, when the module is
+> +enabled.
 
-This is a layer violation.
-Since this is the only NixOS-specific line, I'd much prefer this less convenient but more general and architecturally regular variant:
-
-```suggestion
-      default = findFirstIndex (lib.versionOlder stateVersion) maxVal versions;
-```
-
-Alternatively this could be *moved to* or wrapped by a function in NixOS `utils`, but then it won't be accessible to other module system applications that use the same/similar patterns.
+I like this, but having no consumer for this data is concerning.
+How should this be tested?
+Alternatively, could this be scoped to a followup PR, so that we can merge something with validated usage?
