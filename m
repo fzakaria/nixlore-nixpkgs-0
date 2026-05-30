@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook-plugins: 0.3.4 -> 1.0.1
-Date: Sat, 30 May 2026 03:00:46 +0000
-Message-ID: <525821.patch.ed6b641c563a@nixpkgs.nixlore.dev>
-In-Reply-To: <525821@nixpkgs.nixlore.dev>
-References: <525821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] qalculate-gtk: fix build by removing already applied patch
+Date: Sat, 30 May 2026 03:01:46 +0000
+Message-ID: <525822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525821/commits/ed6b641c563aad0235967ce523b0ec27bc231687
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525822
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdbook-plugins/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #525322.
 
-diff --git a/pkgs/by-name/md/mdbook-plugins/package.nix b/pkgs/by-name/md/mdbook-plugins/package.nix
-index 4946e953f372..226755d667eb 100644
---- a/pkgs/by-name/md/mdbook-plugins/package.nix
-+++ b/pkgs/by-name/md/mdbook-plugins/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mdbook-plugins";
--  version = "0.3.4";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "RustForWeb";
-     repo = "mdbook-plugins";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-28Olgft2IQvvJEQ9oqj5o96MT8rILUESQiTOtpc2xLw=";
-+    hash = "sha256-qV2ECcvhuLB4bvI7UYpnUr8MlOA0USyb1QrUxR+LXOM=";
-   };
- 
--  cargoHash = "sha256-5Mok7E85DKmo0NIdUZJhinLCWKk+G0tIBKcTy71kUxk=";
-+  cargoHash = "sha256-Fhk4dtdOES+72/OBvhe/9WRk5sNzEuw3np84u13pEQ0=";
- 
-   nativeBuildInputs = [
-     pkg-config
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525822
+base-commit: 6751dd683681e552aa8006324da99a95349189e4
