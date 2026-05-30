@@ -1,51 +1,55 @@
-From: "cbrxyz" <cbrxyz@users.noreply.github.com>
+From: "Cameron Brown" <me@cbrxyz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] garmindb: 3.7.0 -> 3.8.0
-Date: Sat, 30 May 2026 01:22:16 +0000
-Message-ID: <525799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] garmindb: 3.7.0 -> 3.8.0
+Date: Sat, 30 May 2026 01:22:17 +0000
+Message-ID: <525799.patch.bb39c04c8232@nixpkgs.nixlore.dev>
+In-Reply-To: <525799@nixpkgs.nixlore.dev>
+References: <525799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525799/commits/bb39c04c823267cc0135fa92bd730ae270b28576
 X-GitHub-Login: cbrxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/tcgoetz/GarminDB/releases/tag/v3.8.0
-Diff: https://github.com/tcgoetz/GarminDB/compare/v3.7.0...v3.8.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525799
-base-commit: c0610389934d399591fb72610b7fdc589e5e90f6
+ pkgs/by-name/ga/garmindb/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ga/garmindb/package.nix b/pkgs/by-name/ga/garmindb/package.nix
+index 2e4ffc4a2b4e..f03643b936df 100644
+--- a/pkgs/by-name/ga/garmindb/package.nix
++++ b/pkgs/by-name/ga/garmindb/package.nix
+@@ -7,20 +7,20 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "garmindb";
+-  version = "3.7.0";
++  version = "3.8.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tcgoetz";
+     repo = "garmindb";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-uM1bklCP/BWsc51LawDQPHzEgPHr8U4uVSoeF/C8oFY=";
++    hash = "sha256-iqZHm4C3MB4Qfkg8fBHu+fvt0tQ+2AyBziwrC5ZkcyU=";
+   };
+ 
+   pythonRelaxDeps = [
+     "sqlalchemy"
+     "cached-property"
+-    "garth"
++    "garminconnect"
+     "tqdm"
+     "fitfile"
+     "tcxfile"
+@@ -34,7 +34,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     python-dateutil
+     cached-property
+     tqdm
+-    garth
++    garminconnect
+     fitfile
+     tcxfile
+     idbutils
