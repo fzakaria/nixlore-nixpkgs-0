@@ -1,33 +1,52 @@
-From: "Ian Mitchell" <mitchell.ian.2001@gmail.com>
+From: "gimura2022" <gimura2022@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] supercollider: add pretentiousUsername as maintainer
-Date: Sat, 30 May 2026 21:37:44 +0000
-Message-ID: <526133.patch.f23311b62d11@nixpkgs.nixlore.dev>
-In-Reply-To: <526133@nixpkgs.nixlore.dev>
-References: <526133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] csol: init at 1.6.0
+Date: Sat, 30 May 2026 21:39:02 +0000
+Message-ID: <526134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526133/commits/f23311b62d111d87006b0270a1f25cdf1d6619f0
-X-GitHub-Login: pretentiousUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526134
+X-GitHub-Login: gimura2022
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/supercollider/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Description of changes
+Add one new package:
+- `csol` - small collection of solitaire/patience games from https://github.com/nielssp/csol/tree/master
 
-diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
-index 24a047691af6..b1534f8c25aa 100644
---- a/pkgs/development/interpreters/supercollider/default.nix
-+++ b/pkgs/development/interpreters/supercollider/default.nix
-@@ -124,7 +124,9 @@ stdenv.mkDerivation rec {
-     description = "Programming language for real time audio synthesis";
-     homepage = "https://supercollider.github.io";
-     changelog = "https://github.com/supercollider/supercollider/blob/Version-${version}/CHANGELOG.md";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      pretentiousUsername
-+    ];
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.linux;
-   };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526134
+base-commit: e2ca5599b4a23b112563c6dad47778330f3ba630
