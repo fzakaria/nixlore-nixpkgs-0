@@ -1,27 +1,29 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stump: init at 0.1.5, nixos/stump: init module, nixos/tests/stump: init tests
-Date: Sat, 30 May 2026 18:36:32 +0000
-Message-ID: <525889.rc3329139931@nixpkgs.nixlore.dev>
-In-Reply-To: <525889.rc3328822919@nixpkgs.nixlore.dev>
-References: <525889@nixpkgs.nixlore.dev> <525889.rc3328822919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha: 2.0.11 -> 2.0.14
+Date: Sat, 30 May 2026 18:37:05 +0000
+Message-ID: <525668.c4583773943@nixpkgs.nixlore.dev>
+In-Reply-To: <525668@nixpkgs.nixlore.dev>
+References: <525668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525889#discussion_r3329139931
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525668#issuecomment-4583773943
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/stump.nix b/nixos/modules/services/web-apps/stump.nix
-> @@ -0,0 +1,172 @@
-> [...]
-> +
-> +    configLocation = mkOption {
-> +      type = types.path;
-> +      default = "/var/lib/stump";
-> +      description = "Directory used to store the database and configuration files. If it is not the default, the directory has to be created manually such that the stump user is able to read and write to it.";
-> +    };
-> +
-> +    environment = mkOption {
+@Moraxyc wants to merge this PR.
 
-No, this would just be confusing, they are environment variables even if they happen to configure the software
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
