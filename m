@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireless-regdb: 2026.02.04 -> 2026.05.30
-Date: Sat, 30 May 2026 19:19:03 +0000
-Message-ID: <526024.c4584074049@nixpkgs.nixlore.dev>
-In-Reply-To: <526024@nixpkgs.nixlore.dev>
-References: <526024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.reactive-nvim: init at unstable-2026-05-30
+Date: Sat, 30 May 2026 19:19:23 +0000
+Message-ID: <526045.c4584074754@nixpkgs.nixlore.dev>
+In-Reply-To: <526045@nixpkgs.nixlore.dev>
+References: <526045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526024#issuecomment-4584074049
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526045#issuecomment-4584074754
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-526024-to-release-25.11 origin/release-25.11
-cd .worktree/backport-526024-to-release-25.11
-git switch --create backport-526024-to-release-25.11
-git cherry-pick -x dcd4d1e0d2bfe6cb13dadb5f1a9910e808a3d9d2
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526045 --package vimPlugins.reactive-nvim`
+Commit: `dc9955b2159cdeae8fa2f8dfd3c60a98e2895aa8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.reactive-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.reactive-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.reactive-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.reactive-nvim
