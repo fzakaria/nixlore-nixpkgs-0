@@ -1,51 +1,29 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] asciinema-agg: 1.8.1 -> 1.9.0
-Date: Sat, 30 May 2026 04:59:15 +0000
-Message-ID: <525826.c4581728504@nixpkgs.nixlore.dev>
-In-Reply-To: <525826@nixpkgs.nixlore.dev>
-References: <525826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpunit: 13.1.10 -> 13.1.13
+Date: Sat, 30 May 2026 04:59:18 +0000
+Message-ID: <525814.c4581728746@nixpkgs.nixlore.dev>
+In-Reply-To: <525814@nixpkgs.nixlore.dev>
+References: <525814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525826#issuecomment-4581728504
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525814#issuecomment-4581728746
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@patka-123 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 525826`
-Commit: [`b381e29a3c76e6940775b3143b9b81b3f46341e8`](https://github.com/NixOS/nixpkgs/commit/b381e29a3c76e6940775b3143b9b81b3f46341e8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b381e29a3c76e6940775b3143b9b81b3f46341e8..pull/525826/head))
-Merge: [`1c7121fef2ac0aaddec13a778adb6d47766a1383`](https://github.com/NixOS/nixpkgs/commit/1c7121fef2ac0aaddec13a778adb6d47766a1383)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/26674783793
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- asciinema-agg
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- asciinema-agg
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- asciinema-agg
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- asciinema-agg
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
