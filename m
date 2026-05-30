@@ -1,28 +1,33 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] incus-lts: backport 7.1 security fixes
-Date: Sat, 30 May 2026 13:26:02 +0000
-Message-ID: <525951.c4582951662@nixpkgs.nixlore.dev>
-In-Reply-To: <525951@nixpkgs.nixlore.dev>
-References: <525951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fleet-{desktop,orbit}: init at 1.55.0
+Date: Sat, 30 May 2026 13:26:15 +0000
+Message-ID: <525702.rc3328800819@nixpkgs.nixlore.dev>
+In-Reply-To: <525702.patch.7e52e1b78e19@nixpkgs.nixlore.dev>
+References: <525702@nixpkgs.nixlore.dev> <525702.patch.7e52e1b78e19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525951#issuecomment-4582951662
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525702#discussion_r3328800819
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/monitoring/orbit.nix b/nixos/modules/services/monitoring/orbit.nix
+> @@ -0,0 +1,200 @@
+> [...]
+> +      default = null;
+> +      description = "Whether to run Orbit in development mode.";
+> +    };
+> +
+> +    enableScripts = lib.mkOption {
+> +      type = lib.types.nullOr lib.types.bool;
+> +      default = null;
+> +      description = "Whether to enable Fleet script execution.";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+      description = "Enable Fleet script execution.";
+```
+I'm not a big fan of the description "Whether ...".
+This might just be my preference.
 
-Command: `nixpkgs-review pr 525951 --additional-package incus-lts.tests`
-Commit: `c14be55cba450bcc15c4686ec1430376c47661b9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- incus-lts
-- incus-lts.tests
+(I'm gonna mark this only for this one, but this applies to all the other "Whether ..."
