@@ -1,51 +1,38 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pmtiles:_1.30.0_=E2=86=92_1.30.3?=
-Date: Sat, 30 May 2026 20:28:19 +0000
-Message-ID: <526111.c4584564068@nixpkgs.nixlore.dev>
-In-Reply-To: <526111@nixpkgs.nixlore.dev>
-References: <526111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goldendict-ng: 26.3.0 -> 26.5.6
+Date: Sat, 30 May 2026 20:28:49 +0000
+Message-ID: <526114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526111#issuecomment-4584564068
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526114
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update to 26.5.6
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 526111`
-Commit: [`79d09bcbe48064bb30530fdca7cbb1bb6059b053`](https://github.com/NixOS/nixpkgs/commit/79d09bcbe48064bb30530fdca7cbb1bb6059b053) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/79d09bcbe48064bb30530fdca7cbb1bb6059b053..pull/526111/head))
-Merge: [`8ec6908d43c49d466bc55f8de2d166cd3dd609f0`](https://github.com/NixOS/nixpkgs/commit/8ec6908d43c49d466bc55f8de2d166cd3dd609f0)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/26693831680
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pmtiles
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pmtiles
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pmtiles
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pmtiles
+GitHub: https://github.com/NixOS/nixpkgs/pull/526114
+base-commit: 277ddb23b944b428de18d0ebf996d1dc463076ea
