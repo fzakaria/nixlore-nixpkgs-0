@@ -1,51 +1,29 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciinema-agg: 1.8.1 -> 1.9.0
-Date: Sat, 30 May 2026 02:15:38 +0000
-Message-ID: <525769.c4581319705@nixpkgs.nixlore.dev>
-In-Reply-To: <525769@nixpkgs.nixlore.dev>
-References: <525769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fiddler-everywhere: 7.7.3 -> 7.8.0
+Date: Sat, 30 May 2026 02:15:40 +0000
+Message-ID: <525795.c4581319814@nixpkgs.nixlore.dev>
+In-Reply-To: <525795@nixpkgs.nixlore.dev>
+References: <525795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525769#issuecomment-4581319705
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525795#issuecomment-4581319814
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@RoGreat wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RoGreat is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 525769`
-Commit: [`54bf6d7b30ba4babbb559eb10e9669a713fa4fef`](https://github.com/NixOS/nixpkgs/commit/54bf6d7b30ba4babbb559eb10e9669a713fa4fef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/54bf6d7b30ba4babbb559eb10e9669a713fa4fef..pull/525769/head))
-Merge: [`2a411c885fe24107ba82e8cfdc01833207794ed7`](https://github.com/NixOS/nixpkgs/commit/2a411c885fe24107ba82e8cfdc01833207794ed7)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/26671341586
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- asciinema-agg
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- asciinema-agg
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- asciinema-agg
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- asciinema-agg
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
