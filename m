@@ -1,27 +1,51 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silo: init at 2026-06-18T00-00-00Z
-Date: Sat, 30 May 2026 01:53:28 +0000
-Message-ID: <525650.rc3327820876@nixpkgs.nixlore.dev>
-In-Reply-To: <525650.patch.cc1c0d218984@nixpkgs.nixlore.dev>
-References: <525650@nixpkgs.nixlore.dev> <525650.patch.cc1c0d218984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] scion-apps: disable url-parse tests on go 1.26, fix sandboxed Darwin build
+Date: Sat, 30 May 2026 01:58:16 +0000
+Message-ID: <525804.c4581276476@nixpkgs.nixlore.dev>
+In-Reply-To: <525804@nixpkgs.nixlore.dev>
+References: <525804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525650#discussion_r3327820876
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525804#issuecomment-4581276476
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/silo/package.nix b/pkgs/by-name/si/silo/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +
-> +  # CopyrightYear will be printed to the CLI UI.
-> +  # Example:
-> +  #   versionToYear "2026-04-17T00-00-00Z"
-> +  #   => "2026"
-> +  versionToYear = version: builtins.elemAt (lib.splitString "-" version) 0;
-> +in
-> +buildGo126Module rec {
+## `nixpkgs-review` result for [#525804](https://github.com/NixOS/nixpkgs/pull/525804)
 
-think `finalAttrs` is idiomatic now, see [docs](https://github.com/NixOS/nixpkgs/blob/f794a160f7297c4070aa798be3e5ba27bf7069a3/doc/languages-frameworks/go.section.md?plain=1#L16)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 525804`
+Commit: [`3124f6c3d2bab93a0876ed18504cc0cbfb8500e8`](https://github.com/NixOS/nixpkgs/commit/3124f6c3d2bab93a0876ed18504cc0cbfb8500e8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3124f6c3d2bab93a0876ed18504cc0cbfb8500e8..pull/525804/head))
+Merge: [`e697deaa62357d72b0b264aa46d83dfa5d9ee3ec`](https://github.com/NixOS/nixpkgs/commit/e697deaa62357d72b0b264aa46d83dfa5d9ee3ec)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/26670967934
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scion-apps
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scion-apps
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- scion-apps
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- scion-apps
