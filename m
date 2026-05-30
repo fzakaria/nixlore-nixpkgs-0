@@ -1,31 +1,19 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunshine: remove pcre
-Date: Sat, 30 May 2026 12:51:17 +0000
-Message-ID: <525943.c4582872783@nixpkgs.nixlore.dev>
-In-Reply-To: <525943@nixpkgs.nixlore.dev>
-References: <525943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: fetchFromGitea -> fetchFromCodeberg
+Date: Sat, 30 May 2026 12:51:41 +0000
+Message-ID: <525942.r4395383105@nixpkgs.nixlore.dev>
+In-Reply-To: <525942@nixpkgs.nixlore.dev>
+References: <525942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525943#issuecomment-4582872783
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525942#pullrequestreview-4395383105
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Huh. I thought we had already migrated everything.
 
-Command: `nixpkgs-review pr 525943 --package sunshine --package nixosTests.sunshine`
-Commit: `c3cae566bffd5a653d9ca9cac8268fa38ffc2f1e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.sunshine
-
-  :white_check_mark: 1 package built:
-
-- sunshine
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
