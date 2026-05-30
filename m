@@ -1,19 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libchamplain: remove libsoup 2.4 variant
-Date: Sat, 30 May 2026 09:08:02 +0000
-Message-ID: <525672.c4582358652@nixpkgs.nixlore.dev>
-In-Reply-To: <525672@nixpkgs.nixlore.dev>
-References: <525672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schemat: 0.5.1 -> 0.5.2
+Date: Sat, 30 May 2026 09:08:49 +0000
+Message-ID: <525855.c4582360954@nixpkgs.nixlore.dev>
+In-Reply-To: <525855@nixpkgs.nixlore.dev>
+References: <525855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525672#issuecomment-4582358652
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525855#issuecomment-4582360954
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, the soname and pkg-config name are the same between `libchamplain_libsoup3` and `libchamplain` so for external consumers, this might cause a break only apparent at runtime.
+@bddvlpr wants to merge this PR.
 
-We might want to have a period of one NixOS release where libchamplain is replaced with `throw` to urge external dependents to migrate.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: bddvlpr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bddvlpr is a maintainer of all touched packages on the master branch.
 
-On the other hand, it has long been marked insecure so perhaps it does not warrant such caution. :woman_shrugging:
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
