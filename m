@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "chessai-ar" <chessai-ar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/test-driver: add utils to manipulate efi variables
-Date: Sat, 30 May 2026 01:52:16 +0000
-Message-ID: <456099.reopened.1780105936@nixpkgs.nixlore.dev>
-In-Reply-To: <456099@nixpkgs.nixlore.dev>
-References: <456099@nixpkgs.nixlore.dev>
+Date: Sat, 30 May 2026 16:20:42 +0000
+Message-ID: <456099.rc3328994644@nixpkgs.nixlore.dev>
+In-Reply-To: <456099.patch.956eb0479ae8@nixpkgs.nixlore.dev>
+References: <456099@nixpkgs.nixlore.dev> <456099.patch.956eb0479ae8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456099
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456099#discussion_r3328994644
+X-GitHub-Login: chessai-ar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/nixos/lib/test-driver/src/test_driver/efi.py b/nixos/lib/test-driver/src/test_driver/efi.py
+> @@ -0,0 +1,236 @@
+> [...]
+> +            variables = {}
+> +
+> +        for var in add:
+> +            k = resolveUUID(var.vendorUUID)
+> +            variables.setdefault(k, {})
+> +            variables[k][var.name] = var
+> +
+> +        print("=" * 80)
+
+are these prints leftover debug?
