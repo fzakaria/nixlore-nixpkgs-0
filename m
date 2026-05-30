@@ -1,124 +1,51 @@
-From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: 7.7.0 -> 7.7.1
-Date: Sat, 30 May 2026 12:16:11 +0000
-Message-ID: <525924.c4582789885@nixpkgs.nixlore.dev>
-In-Reply-To: <525924@nixpkgs.nixlore.dev>
-References: <525924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nzbget: 26.0 -> 26.1
+Date: Sat, 30 May 2026 12:16:41 +0000
+Message-ID: <525931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525924#issuecomment-4582789885
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525931
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/nzbgetcom/nzbget/compare/v26.0...v26.1
+- remove git usage from CMake for new vendored dependency `rapidyenc`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 525924`
-Commit: `03f15a1233ca2ff3cccf4c0acc4aa08b2aab1f90`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :x: 4 packages failed to build:
-
-- hyprlandPlugins.hypr-dynamic-cursors
-- hyprlandPlugins.hyprgrass
-- hyprlandPlugins.hyprsplit
-- hyprlandPlugins.imgborders
-
-  :white_check_mark: 21 packages built:
-
-- contour
-- glaze
-- grimblast
-- hdrop
-- hyprland
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hypr-darkwindow
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprfocus
-- hyprlandPlugins.hyprspace
-- hyprpanel
-- hyprshade
-- hyprshell
-- hyprshot
-- hyprshutdown
-- nwg-panel
-- termbench-pro
-- vicinae
-- xdg-desktop-portal-hyprland
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-Error logs: `x86_64-linux`
-
-hyprlandPlugins.hypr-dynamic-cursors
-<pre>      |       ^~~~~~~~~~~~~~~
-In file included from /nix/store/7ldsqpb3qhazribry5211c54bmmym8nb-hyprutils-0.13.1-dev/include/hyprutils/memory/WeakPtr.hpp:4:
-/nix/store/7ldsqpb3qhazribry5211c54bmmym8nb-hyprutils-0.13.1-dev/include/hyprutils/memory/UniquePtr.hpp: In instantiation of &#x27;Hyprutils::Memory::CUniquePointer&lt;T&gt; Hyprutils::Memory::makeUnique(Args&amp;&amp; ...) [with U = CCursorPassElement; Args = {CCursorPassElement::SRenderData&amp;}]&#x27;:
-src/cursor.cpp:148:69:   required from here
-  148 |     g_pHyprRenderer-&gt;m_renderPass.add(makeUnique&lt;CCursorPassElement&gt;(data));
-      |                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
-/nix/store/7ldsqpb3qhazribry5211c54bmmym8nb-hyprutils-0.13.1-dev/include/hyprutils/memory/UniquePtr.hpp:137:38: error: invalid new-expression of abstract class type &#x27;CCursorPassElement&#x27;
-  137 |             return CUniquePointer&lt;U&gt;(new U(std::forward&lt;Args&gt;(args)...));
-      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from src/cursor.cpp:31:
-src/render/CursorPassElement.hpp:10:7: note:   because the following virtual functions are pure within &#x27;CCursorPassElement&#x27;:
-   10 | class CCursorPassElement : public IPassElement {
-      |       ^~~~~~~~~~~~~~~~~~
-In file included from /nix/store/4k9kr5yb47ckaj4s1kgf95ph8nciq6dy-hyprland-0.55.2-dev/include/hyprland/src/render/pass/Pass.hpp:4,
-                 from /nix/store/4k9kr5yb47ckaj4s1kgf95ph8nciq6dy-hyprland-0.55.2-dev/include/hyprland/src/render/OpenGL.hpp:26,
-                 from src/cursor.cpp:16:
-/nix/store/4k9kr5yb47ckaj4s1kgf95ph8nciq6dy-hyprland-0.55.2-dev/include/hyprland/src/render/pass/PassElement.hpp:31:33: note:     &#x27;virtual ePassElementType IPassElement::type()&#x27;
-   31 |     virtual ePassElementType    type()                = 0;
-      |                                 ^~~~
-make: *** [Makefile:26: out/cursor.o] Error 1</pre>
-
-hyprlandPlugins.hyprsplit
-<pre>      |                                 ^~~~~~~~~~~~~~
-../src/main.cpp:506:32: warning: &#x27;bool HyprlandAPI::addConfigValue(void*, const std::string&amp;, const Hyprlang::CConfigValue&amp;)&#x27; is deprecated [-Wdeprecated-declarations]
-  506 |     HyprlandAPI::addConfigValue(PHANDLE, &quot;plugin:hyprsplit:persistent_workspaces&quot;, Hyprlang::INT{0});
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/nix/store/4k9kr5yb47ckaj4s1kgf95ph8nciq6dy-hyprland-0.55.2-dev/include/hyprland/src/plugins/PluginAPI.hpp:140:33: note: declared here
-  140 |     APICALL [[deprecated]] bool addConfigValue(HANDLE handle, const std::string&amp; name, const Hyprlang::CConfigValue&amp; value);
-      |                                 ^~~~~~~~~~~~~~
-../src/main.cpp: In function &#x27;void pluginExit()&#x27;:
-../src/main.cpp:539:23: error: &#x27;g_pConfigManager&#x27; was not declared in this scope; did you mean &#x27;g_pInputManager&#x27;?
-  539 |         std::erase_if(g_pConfigManager-&gt;m_workspaceRules, [](SWorkspaceRule const&amp; rule) { return rule.layoutopts.contains(&quot;hyprsplit&quot;); });
-      |                       ^~~~~~~~~~~~~~~~
-      |                       g_pInputManager
-../src/main.cpp: In lambda function:
-../src/main.cpp:539:99: error: invalid use of incomplete type &#x27;const struct SWorkspaceRule&#x27;
-  539 |         std::erase_if(g_pConfigManager-&gt;m_workspaceRules, [](SWorkspaceRule const&amp; rule) { return rule.layoutopts.contains(&quot;hyprsplit&quot;); });
-      |                                                                                                   ^~~~
-/nix/store/4k9kr5yb47ckaj4s1kgf95ph8nciq6dy-hyprland-0.55.2-dev/include/hyprland/src/Compositor.hpp:19:8: note: forward declaration of &#x27;struct SWorkspaceRule&#x27;
-   19 | struct SWorkspaceRule;
-      |        ^~~~~~~~~~~~~~
-ninja: build stopped: subcommand failed.</pre>
-
-hyprlandPlugins.imgborders
-<pre>                 from /nix/store/4k9kr5yb47ckaj4s1kgf95ph8nciq6dy-hyprland-0.55.2-dev/include/hyprland/src/plugins/PluginAPI.hpp:23:
-/nix/store/7ldsqpb3qhazribry5211c54bmmym8nb-hyprutils-0.13.1-dev/include/hyprutils/memory/UniquePtr.hpp: In instantiation of &#x27;Hyprutils::Memory::CUniquePointer&lt;T&gt; Hyprutils::Memory::makeUnique(Args&amp;&amp; ...) [with U = CImgBorderPassElement; Args = {CImgBorderPassElement::SData&amp;}]&#x27;:
-/build/source/ImgBorder.cpp:56:70:   required from here
-   56 |   g_pHyprRenderer-&gt;m_renderPass.add(makeUnique&lt;CImgBorderPassElement&gt;(data));
-      |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
-/nix/store/7ldsqpb3qhazribry5211c54bmmym8nb-hyprutils-0.13.1-dev/include/hyprutils/memory/UniquePtr.hpp:137:38: error: invalid new-expression of abstract class type &#x27;CImgBorderPassElement&#x27;
-  137 |             return CUniquePointer&lt;U&gt;(new U(std::forward&lt;Args&gt;(args)...));
-      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /build/source/ImgBorder.cpp:2:
-/build/source/ImgBorderPassElement.hpp:11:7: note:   because the following virtual functions are pure within &#x27;CImgBorderPassElement&#x27;:
-   11 | class CImgBorderPassElement : public IPassElement {
-      |       ^~~~~~~~~~~~~~~~~~~~~
-In file included from /build/source/ImgBorderPassElement.hpp:4:
-/nix/store/4k9kr5yb47ckaj4s1kgf95ph8nciq6dy-hyprland-0.55.2-dev/include/hyprland/src/render/pass/PassElement.hpp:31:33: note:     &#x27;virtual ePassElementType IPassElement::type()&#x27;
-   31 |     virtual ePassElementType    type()                = 0;
-      |                                 ^~~~
-make[2]: *** [CMakeFiles/imgborders.dir/build.make:79: CMakeFiles/imgborders.dir/ImgBorder.cpp.o] Error 1
-make[2]: *** [CMakeFiles/imgborders.dir/build.make:135: CMakeFiles/imgborders.dir/main.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/imgborders.dir/all] Error 2
-make: *** [Makefile:136: all] Error 2</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/525931
+base-commit: 27a92bfa2a1ce4fe73f2d5dc483be5c8e63e0bd9
