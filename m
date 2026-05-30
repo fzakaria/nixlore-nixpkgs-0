@@ -1,15 +1,24 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprpaper: remove pcre
-Date: Sat, 30 May 2026 17:24:59 +0000
-Message-ID: <526014.merged.1780161899@nixpkgs.nixlore.dev>
-In-Reply-To: <526014@nixpkgs.nixlore.dev>
-References: <526014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zapzap: 6.4.2 -> 6.5.0.0.1
+Date: Sat, 30 May 2026 17:26:06 +0000
+Message-ID: <526043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526014
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526043
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 309436616ac400f9e8468848fcba27d7660079a2.
+Bot-based backport to `release-26.05`, triggered by a label in #525878.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526043
+base-commit: 4559cbbadcd2ee31608d9c4638b4875554e7dc71
