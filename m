@@ -1,29 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neowall: 0.4.6 -> 0.4.7
-Date: Sat, 30 May 2026 14:29:51 +0000
-Message-ID: <525958.c4583099124@nixpkgs.nixlore.dev>
-In-Reply-To: <525958@nixpkgs.nixlore.dev>
-References: <525958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codex: 0.134.0 -> 0.135.0
+Date: Sat, 30 May 2026 14:31:37 +0000
+Message-ID: <525977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525958#issuecomment-4583099124
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525977
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lonerOrz wants to merge this PR.
+Update codex to 0.135.0 (latest stable `rust-v` release).
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: lonerOrz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lonerOrz is a maintainer of all touched packages on the master branch.
+https://github.com/openai/codex/blob/main/CHANGELOG.md
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+> [!NOTE]
+> Prepared with the assistance of Claude Code (Claude Opus 4.8). Version, `src` hash and `cargoHash` were produced by `nix-update`. Built and run on **aarch64-darwin** (`codex --version` -> `codex-cli 0.135.0`) and independently built from source and run on **aarch64-linux** (deployed to a personal NixOS host). The x86_64 variants were not built locally, so a maintainer running `nixpkgs-review` across all four arches before merge would be appreciated.
+
+## Things done
+
+- Built on platform(s):
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests).
+  - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. (Built the package directly on aarch64-darwin and aarch64-linux instead.)
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/` (`codex --version` -> `codex-cli 0.135.0`).
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525977
+base-commit: 0578ce5efe2122710777fd8bc27c51bdfa03eb3f
