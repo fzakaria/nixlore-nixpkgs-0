@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] python3: 3.13 -> 3.14
-Date: Sat, 30 May 2026 02:06:33 +0000
-Message-ID: <521373.merged.1780106793@nixpkgs.nixlore.dev>
-In-Reply-To: <521373@nixpkgs.nixlore.dev>
-References: <521373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemstash: 2.7.1 -> 2.8.2
+Date: Sat, 30 May 2026 02:29:59 +0000
+Message-ID: <521269.merged.1780108199@nixpkgs.nixlore.dev>
+In-Reply-To: <521269@nixpkgs.nixlore.dev>
+References: <521269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521269
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as aa06a0850ecbbf6a2a11f3b3be033b674f634929.
+Merged into master as 8cacf679f83d55f3bf15a014d7b800a567c40bdf.
