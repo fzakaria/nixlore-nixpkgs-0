@@ -1,122 +1,64 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/25] auditbeat8, heartbeat8, metricbeat8, packetbeat8: init at 8.19.25
-Date: Sat, 30 May 2026 12:43:24 +0000
-Message-ID: <525946.patch.f602a7dcb965@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/25] filebeat8: build with journald support
+Date: Sat, 30 May 2026 12:43:25 +0000
+Message-ID: <525946.patch.09fe1a6e205d@nixpkgs.nixlore.dev>
 In-Reply-To: <525946@nixpkgs.nixlore.dev>
 References: <525946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946/commits/f602a7dcb9654bcc1f83427b8657aabab87809d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946/commits/09fe1a6e205d000c097a4d88caedfa4980beda59
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The journald input of `services.filebeat` needs this. Journald support
+is only built where `systemdLibs` is available, so Darwin builds stay
+the same.
+
 Signed-off-by: cinereal <cinereal@riseup.net>
 Assisted-by: Claude:claude-opus-5-5
 Claude-Session: https://claude.ai/code/session_017HyDVPqU9bvNVjMiv6yPnV
 ---
- pkgs/misc/logging/beats/8.x.nix | 75 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  7 +++
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/misc/logging/beats/8.x.nix
+ pkgs/by-name/fi/filebeat8/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/misc/logging/beats/8.x.nix b/pkgs/misc/logging/beats/8.x.nix
-new file mode 100644
-index 000000000000..0fe3b43a6164
---- /dev/null
-+++ b/pkgs/misc/logging/beats/8.x.nix
-@@ -0,0 +1,75 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  libpcap,
-+}:
-+
-+let
-+  beat =
-+    package: extraArgs:
-+    buildGoModule (
-+      finalAttrs:
-+      {
-+        pname = package;
-+        version = "8.19.25";
-+
-+        __structuredAttrs = true;
-+
-+        src = fetchFromGitHub {
-+          owner = "elastic";
-+          repo = "beats";
-+          tag = "v${finalAttrs.version}";
-+          hash = "sha256-2wpagQ5/jbalZgsflf2gxsBNv3YOff04vx5eNboJC3Q=";
-+        };
-+
-+        vendorHash = "sha256-G4MmTHKUq87UkZQaFZviMixIsb0hKQignwqxhzMsUGQ=";
-+
-+        subPackages = [ package ];
-+
-+        meta = {
-+          homepage = "https://www.elastic.co/products/beats";
-+          license =
-+            with lib.licenses;
-+            OR [
-+              agpl3Only
-+              elastic20
-+              sspl
-+            ];
-+          maintainers = with lib.maintainers; [
-+            basvandijk
-+            dfithian
-+          ];
-+          platforms = lib.platforms.linux;
-+        }
-+        // (extraArgs.meta or { });
-+      }
-+      // removeAttrs extraArgs [
-+        "meta"
-+      ]
-+    );
-+in
-+{
-+  auditbeat8 = beat "auditbeat" {
-+    meta.description = "Lightweight shipper for audit data";
-+  };
-+  heartbeat8 = beat "heartbeat" {
-+    meta.description = "Lightweight shipper for uptime monitoring";
-+  };
-+  metricbeat8 = beat "metricbeat" {
-+    meta.description = "Lightweight shipper for metrics";
-+  };
-+  packetbeat8 = beat "packetbeat" {
-+    buildInputs = [ libpcap ];
-+    meta.description = "Network packet analyzer that ships data to Elasticsearch";
-+    meta.longDescription = ''
-+      Packetbeat is an open source network packet analyzer that ships the
-+      data to Elasticsearch.
-+
-+      Think of it like a distributed real-time Wireshark with a lot more
-+      analytics features. The Packetbeat shippers sniff the traffic between
-+      your application processes, parse on the fly protocols like HTTP, MySQL,
-+      PostgreSQL, Redis or Thrift and correlate the messages into transactions.
-+    '';
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 16f763fffbec..46b30ab0231d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1375,6 +1375,13 @@ with pkgs;
-     packetbeat7
-     ;
+diff --git a/pkgs/by-name/fi/filebeat8/package.nix b/pkgs/by-name/fi/filebeat8/package.nix
+index 4ba450bd33de..bd8c688d668f 100644
+--- a/pkgs/by-name/fi/filebeat8/package.nix
++++ b/pkgs/by-name/fi/filebeat8/package.nix
+@@ -1,15 +1,20 @@
+ {
+   lib,
++  stdenv,
+   buildGoModule,
+   fetchFromGitHub,
++  systemdLibs,
+   versionCheckHook,
+   nix-update-script,
++  withJournald ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+ }:
  
-+  inherit (callPackages ../misc/logging/beats/8.x.nix { })
-+    auditbeat8
-+    heartbeat8
-+    metricbeat8
-+    packetbeat8
-+    ;
+ buildGoModule (finalAttrs: {
+   pname = "filebeat";
+   version = "8.19.24";
+ 
++  __structuredAttrs = true;
 +
-   auditbeat = auditbeat7;
-   filebeat = filebeat7;
-   heartbeat = heartbeat7;
+   src = fetchFromGitHub {
+     owner = "elastic";
+     repo = "beats";
+@@ -23,6 +28,13 @@ buildGoModule (finalAttrs: {
+ 
+   subPackages = [ "filebeat" ];
+ 
++  buildInputs = lib.optionals withJournald [ systemdLibs ];
++  tags = lib.optionals withJournald [ "withjournald" ];
++
++  postFixup = lib.optionalString withJournald ''
++    patchelf --set-rpath ${lib.makeLibraryPath [ (lib.getLib systemdLibs) ]} "$out/bin/filebeat"
++  '';
++
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
