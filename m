@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vinicius Deolindo" <git@vini.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] folly: fix ASAN detection (unbreaks aarch64-darwin)
-Date: Sat, 30 May 2026 03:23:48 +0000
-Message-ID: <525824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] folly: fix ASAN detection
+Date: Sat, 30 May 2026 03:23:49 +0000
+Message-ID: <525824.patch.4273e28f4fc3@nixpkgs.nixlore.dev>
+In-Reply-To: <525824@nixpkgs.nixlore.dev>
+References: <525824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525824/commits/4273e28f4fc3c97d66ddd849d0ac4207089dbd52
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523139.
+Assisted-by: Codex, GPT-5.5 (Medium)
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
+(cherry picked from commit 08423771b0ffd39d3776891f2a63a40d642aa426)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525824
-base-commit: 6751dd683681e552aa8006324da99a95349189e4
+ pkgs/by-name/fo/folly/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
+index 9a956c41eeb0..196179c9e423 100644
+--- a/pkgs/by-name/fo/folly/package.nix
++++ b/pkgs/by-name/fo/folly/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+ 
+   fetchFromGitHub,
++  fetchpatch2,
+ 
+   cmake,
+   ninja,
+@@ -142,6 +143,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # https://github.com/facebook/folly/pull/2561
+     ./memset-memcpy-aarch64.patch
++
++    # Use feature detection directly instead of private standard library
++    # macros to detect the presence of ASAN and otherwise fallback to
++    # _not_ having ASAN.
++    (fetchpatch2 {
++      url = "https://github.com/facebook/folly/commit/fdde9bc360d525a1b2889b9ba89d671c3a13e72e.patch?full_index=1";
++      hash = "sha256-+1XJRAl4o9YubjqdIgQZpyrMmcb2imBfQUmiHNmFMRE=";
++    })
+   ];
+ 
+   # https://github.com/NixOS/nixpkgs/issues/144170
