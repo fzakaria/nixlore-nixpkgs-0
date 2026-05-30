@@ -1,19 +1,28 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-skyline: 0.1.8 -> 0.1.9
-Date: Sat, 30 May 2026 11:11:18 +0000
-Message-ID: <525917.r4395194928@nixpkgs.nixlore.dev>
-In-Reply-To: <525917@nixpkgs.nixlore.dev>
-References: <525917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginx-config-formatter: enable and fix strictDeps
+Date: Sat, 30 May 2026 11:13:47 +0000
+Message-ID: <525888.c4582628125@nixpkgs.nixlore.dev>
+In-Reply-To: <525888@nixpkgs.nixlore.dev>
+References: <525888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525917#pullrequestreview-4395194928
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525888#issuecomment-4582628125
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Command: `nixpkgs-review pr 525888`
+Commit: `07d5fb982050b69268f6140a3fbdefbd2c93ab97`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nginx-config-formatter
+- tests.testers.lycheeLinkCheck.network
