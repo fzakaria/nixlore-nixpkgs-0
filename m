@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] vimPlugins.blink-pairs: 0.4.1 -> 0.5.0
-Date: Sat, 30 May 2026 15:35:27 +0000
-Message-ID: <525581.c4583277457@nixpkgs.nixlore.dev>
-In-Reply-To: <525581@nixpkgs.nixlore.dev>
-References: <525581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.6.1 -> 1.7.0
+Date: Sat, 30 May 2026 15:35:51 +0000
+Message-ID: <525790.merged.1780155351@nixpkgs.nixlore.dev>
+In-Reply-To: <525790@nixpkgs.nixlore.dev>
+References: <525790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525581#issuecomment-4583277457
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525790
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i don't belive this will build it needed nightly features which is why it took about 1 month to update the package
+Merged into master as 0dc8058d4848e26f2307c14958f6c09e20448f85.
