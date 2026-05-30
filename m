@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.urllib3-future: 2.20.906 -> 2.21.900
-Date: Sat, 30 May 2026 22:53:41 +0000
-Message-ID: <525995.r4396101582@nixpkgs.nixlore.dev>
-In-Reply-To: <525995@nixpkgs.nixlore.dev>
-References: <525995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wakeonlan: 3.1.0 -> 3.3.0
+Date: Sat, 30 May 2026 22:56:10 +0000
+Message-ID: <525920.merged.1780181770@nixpkgs.nixlore.dev>
+In-Reply-To: <525920@nixpkgs.nixlore.dev>
+References: <525920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525995#pullrequestreview-4396101582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525920
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as ea04467f22a316e2f1a09cc0101137a99ace9365.
