@@ -1,44 +1,51 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] gtk-server: 2.4.6 -> 2.4.7
-Date: Sat, 30 May 2026 19:35:01 +0000
-Message-ID: <526095.patch.6b4232410f26@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] gtk-server: use gtk4
+Date: Sat, 30 May 2026 19:35:02 +0000
+Message-ID: <526095.patch.cbea254e5d16@nixpkgs.nixlore.dev>
 In-Reply-To: <526095@nixpkgs.nixlore.dev>
 References: <526095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526095/commits/6b4232410f26164bc9d88c3281b7c6cea2cb8b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526095/commits/cbea254e5d1624c8c223581d433b3d87321d37c8
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is now possible with then new 2.4.7 release
 ---
- pkgs/by-name/gt/gtk-server/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/gt/gtk-server/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/gt/gtk-server/package.nix b/pkgs/by-name/gt/gtk-server/package.nix
-index 1071eef1a5d7..ab8ccafcda25 100644
+index ab8ccafcda25..c9c247244ee7 100644
 --- a/pkgs/by-name/gt/gtk-server/package.nix
 +++ b/pkgs/by-name/gt/gtk-server/package.nix
-@@ -11,11 +11,11 @@
+@@ -3,10 +3,10 @@
+   stdenv,
+   fetchurl,
+   glib,
+-  gtk3,
++  gtk4,
+   libffcall,
+   pkg-config,
+-  wrapGAppsHook3,
++  wrapGAppsHook4,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gtk-server";
--  version = "2.4.6";
-+  version = "2.4.7";
+@@ -24,12 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
  
-   src = fetchurl {
-     url = "https://www.gtk-server.org/stable/gtk-server-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-sFL3y068oXDKgkEUcNnGVsNSPBdI1NzpsqdYJfmOQoA=";
-+    hash = "sha256-YRvnE4fH5jWITSiMUbtlaOJFKAW0/Alzo1YVDlm8CO8=";
-   };
+   nativeBuildInputs = [
+     pkg-config
+-    wrapGAppsHook3
++    wrapGAppsHook4
+   ];
+   buildInputs = [
+     libffcall
+     glib
+-    gtk3
++    gtk4
+   ];
  
-   preConfigure = ''
-@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
    meta = {
-     homepage = "http://www.gtk-server.org/";
-     description = "Gtk-server for interpreted GUI programming";
-+    changelog = "http://www.gtk-server.org/notes.txt";
-     license = lib.licenses.gpl2Plus;
-     maintainers = [ ];
-     platforms = lib.platforms.linux;
