@@ -1,55 +1,41 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulseview: remove unused pcre
-Date: Sat, 30 May 2026 08:56:24 +0000
-Message-ID: <525883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulseview: remove unused pcre
+Date: Sat, 30 May 2026 08:56:25 +0000
+Message-ID: <525883.patch.2b706611eb0a@nixpkgs.nixlore.dev>
+In-Reply-To: <525883@nixpkgs.nixlore.dev>
+References: <525883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525883/commits/2b706611eb0a685987397837a88122706c865c3e
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Remove unused pcre buildInput.
-
 pcre is EOL and there are no references to "pcre" in the source code.
 
 Ref. https://github.com/NixOS/nixpkgs/issues/356387.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525883
-base-commit: 3c8b62d1603c8f1252784f69804e489c382ae097
+ pkgs/by-name/pu/pulseview/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/by-name/pu/pulseview/package.nix b/pkgs/by-name/pu/pulseview/package.nix
+index eae130b779ee..86c2f3705a08 100644
+--- a/pkgs/by-name/pu/pulseview/package.nix
++++ b/pkgs/by-name/pu/pulseview/package.nix
+@@ -13,7 +13,6 @@
+   libftdi1,
+   hidapi,
+   glibmm,
+-  pcre,
+   python3,
+   bluez,
+   libsForQt5,
+@@ -49,7 +48,6 @@ stdenv.mkDerivation {
+     libftdi1
+     hidapi
+     glibmm
+-    pcre
+     python3
+     libsForQt5.qtsvg
+   ]
