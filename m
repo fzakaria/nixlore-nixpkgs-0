@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mame2010: 0-unstable-2026-04-20 -> 0-unstable-2026-05-23
-Date: Sat, 30 May 2026 10:49:50 +0000
-Message-ID: <525894.merged.1780138190@nixpkgs.nixlore.dev>
-In-Reply-To: <525894@nixpkgs.nixlore.dev>
-References: <525894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro: 0.12.200 -> 0.12.263
+Date: Sat, 30 May 2026 10:51:07 +0000
+Message-ID: <525780.merged.1780138267@nixpkgs.nixlore.dev>
+In-Reply-To: <525780@nixpkgs.nixlore.dev>
+References: <525780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525894
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525780
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2db6b2894a257cbe30adea5d5656e8796f93e53f.
+Merged into master as 525147fa35450882cd2f20ae896b347ec0c0b431.
