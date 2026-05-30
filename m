@@ -1,17 +1,29 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build flake: gnupatch
-Date: Sat, 30 May 2026 00:46:19 +0000
-Message-ID: <525260.c4580972907@nixpkgs.nixlore.dev>
-In-Reply-To: <525260@nixpkgs.nixlore.dev>
-References: <525260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gpgsmartcards: some tlc and adoption
+Date: Sat, 30 May 2026 00:57:00 +0000
+Message-ID: <525479.rc3327691869@nixpkgs.nixlore.dev>
+In-Reply-To: <525479.rc3327530704@nixpkgs.nixlore.dev>
+References: <525479@nixpkgs.nixlore.dev> <525479.rc3327530704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525260#issuecomment-4580972907
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525479#discussion_r3327691869
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@uninsane](https://github.com/uninsane) what filesystem are you using?
+> diff --git a/pkgs/by-name/sc/scdaemon-udev-rules-debian/package.nix b/pkgs/by-name/sc/scdaemon-udev-rules-debian/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "salsa.debian.org";
+> +    owner = "debian";
+> +    repo = "gnupg2";
+> +    rev = "36b6978e8858ad72d0d61b59a936fd389dbee226";
+> +    hash = "sha256-IgRPYRzIN3FGpuNWSy7zfF6tyj0rPq0CWAX31+i5bZY=";
+> +  };
 
-i've observed this under both btrfs (NixOS; this is the machine where "System Metadata" in issue description comes from) and ext4 (a VM running Ubuntu 22.04 with nix (technically: lix 2.94.0) installed as a .deb).
+The other option is to pin it to gnupg stable version bumps. I think I prefer that idea. What do you think?
+
+EDIT: Implemented this idea
