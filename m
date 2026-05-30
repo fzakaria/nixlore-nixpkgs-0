@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ryanfanchiotti" <ryanfanchiotti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiftags: fix build
-Date: Sat, 30 May 2026 01:21:30 +0000
-Message-ID: <525004.c4581106041@nixpkgs.nixlore.dev>
-In-Reply-To: <525004@nixpkgs.nixlore.dev>
-References: <525004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yarpgen: init at 0-unstable-2025-08-12
+Date: Sat, 30 May 2026 04:06:10 +0000
+Message-ID: <524615.rc3328021576@nixpkgs.nixlore.dev>
+In-Reply-To: <524615.rc3326758784@nixpkgs.nixlore.dev>
+References: <524615@nixpkgs.nixlore.dev> <524615.rc3326758784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525004#issuecomment-4581106041
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524615#discussion_r3328021576
+X-GitHub-Login: ryanfanchiotti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #525797
+> diff --git a/pkgs/by-name/ya/yarpgen/package.nix b/pkgs/by-name/ya/yarpgen/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  cmake,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "yarpgen";
+> +  version = "2.0";
+
+sounds good, i'll try to get the git tag in and leave it as is for now
