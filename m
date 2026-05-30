@@ -1,16 +1,15 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fleet-{desktop,orbit}: init at 1.55.0
-Date: Sat, 30 May 2026 13:40:54 +0000
-Message-ID: <525702.c4582986051@nixpkgs.nixlore.dev>
-In-Reply-To: <525702@nixpkgs.nixlore.dev>
-References: <525702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cohere: 6.1.0 -> 7.0.1
+Date: Sat, 30 May 2026 13:41:06 +0000
+Message-ID: <525574.merged.1780148466@nixpkgs.nixlore.dev>
+In-Reply-To: <525574@nixpkgs.nixlore.dev>
+References: <525574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525702#issuecomment-4582986051
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525574
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And the PR should be named:
-fleet-{desktop,orbit}: init at 1.55.0
+Merged into master as 4f3a648ff7ae6a6ad9e4fdc2689c67bc146e56cb.
