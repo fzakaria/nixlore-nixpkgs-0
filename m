@@ -1,29 +1,47 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] losslesscut: build against electron_42
-Date: Sat, 30 May 2026 01:43:23 +0000
-Message-ID: <525383.rc3327798054@nixpkgs.nixlore.dev>
-In-Reply-To: <525383.rc3322559627@nixpkgs.nixlore.dev>
-References: <525383@nixpkgs.nixlore.dev> <525383.rc3322559627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsodium: 1.0.22-unstable-2026-04-09 -> 1.0.22-unstable-2026-04-16
+Date: Sat, 30 May 2026 02:52:38 +0000
+Message-ID: <525147.c4581405854@nixpkgs.nixlore.dev>
+In-Reply-To: <525147@nixpkgs.nixlore.dev>
+References: <525147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525383#discussion_r3327798054
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525147#issuecomment-4581405854
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
-> @@ -4,7 +4,7 @@
->    stdenv,
->    yarn-berry_4,
->    nodejs_24,
-> -  electron_39,
-> +  electron_42,
+## `nixpkgs-review` result
 
-Unpinning electron would in theory also suggest that we should unpin nodejs: electron only officially supports one version of nodejs. Although electron_39 is supposed to be used with nodejs_22 yet worked fine.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I would really like a smoke test (make sure it runs, and exports a file) any time electron or nodejs major version changes, the best way to ensure that would seem to be pinning them. I don't think that will happen when the major version that `electron` points to is changed.
+Command: `nixpkgs-review pr 525147 --checkout commit --package libsodium --package python3Packages.pynacl --package libsodium.passthru.tests.pkg-config`
+Commit: `6787f46af71ab63b31f0d87110275c9a2d890ffd`
 
-The time period from an electron release to EOL is 24 weeks (~5.5months). Basically this will need a manual update every nixos release. That doesn't seem too bad, right?
+---
+### `x86_64-linux`
 
-Electron EOL info: https://endoflife.date/electron https://www.electronjs.org/blog/8-week-cadence
+  :white_check_mark: 3 packages built:
+
+- libsodium
+- libsodium.passthru.tests.pkg-config
+- python3Packages.pynacl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- libsodium
+- libsodium.passthru.tests.pkg-config
+- python3Packages.pynacl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- libsodium
+- libsodium.passthru.tests.pkg-config
+- python3Packages.pynacl
