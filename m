@@ -1,52 +1,74 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spice-up: drop unused libsoup 2.4 dependency, modernize
-Date: Sat, 30 May 2026 19:18:01 +0000
-Message-ID: <526089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spice-up: drop unused libsoup 2.4 dependency, modernize
+Date: Sat, 30 May 2026 19:18:02 +0000
+Message-ID: <526089.patch.362e335dbe46@nixpkgs.nixlore.dev>
+In-Reply-To: <526089@nixpkgs.nixlore.dev>
+References: <526089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526089/commits/362e335dbe4664ac1017566a26bf0d00ace79959
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream no longer actually uses libsoup 2.4, as reported in https://github.com/Philip-Scott/Spice-up/issues/328. Since this is the case, and libsoup 2.4 is likely to be removed soon due to having had known vulnerabilities for years (#360897), we drop the dependency to keep this package working.
-
-Tested by making a really basic presentation and trying to export it as PDF. Seems to work fine. 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Upstream no longer actually uses libsoup 2.4, as reported in
+https://github.com/Philip-Scott/Spice-up/issues/328. Since this is the
+case, and libsoup 2.4 is likely to be removed soon due to having had
+known vulnerabilities for years, we drop the dependency to keep this
+package working.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526089
-base-commit: f12b3df87983e846a0e74e4b47c8af9ae90f8ef2
+ pkgs/by-name/sp/spice-up/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/sp/spice-up/package.nix b/pkgs/by-name/sp/spice-up/package.nix
+index 52ae9f68a666..2b92548348c7 100644
+--- a/pkgs/by-name/sp/spice-up/package.nix
++++ b/pkgs/by-name/sp/spice-up/package.nix
+@@ -15,19 +15,18 @@
+   libevdev,
+   libgee,
+   libgudev,
+-  libsoup_2_4,
+   pantheon,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "spice-up";
+   version = "1.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Philip-Scott";
+     repo = "Spice-up";
+-    rev = version;
+-    sha256 = "sha256-FI6YMbqZfaU19k8pS2eoNCnX8O8F99SHHOxMwHC5fTc=";
++    tag = finalAttrs.version;
++    hash = "sha256-FI6YMbqZfaU19k8pS2eoNCnX8O8F99SHHOxMwHC5fTc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -46,11 +45,16 @@ stdenv.mkDerivation rec {
+     libevdev
+     libgee
+     libgudev
+-    libsoup_2_4
+     pantheon.granite
+   ];
+ 
++  # Drop dependency on libsoup 2.4, which is insecure. It's no longer actually
++  # used upstream, so this is harmless.
++  # https://github.com/Philip-Scott/Spice-up/issues/328
+   postPatch = ''
++    substituteInPlace meson.build --replace-fail "soup_dep = dependency('libsoup-2.4')" ""
++    substituteInPlace src/meson.build --replace-fail "soup_dep," ""
++
+     chmod +x meson/post_install.py
+     patchShebangs meson/post_install.py
+   '';
+@@ -72,4 +76,4 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "com.github.philip_scott.spice-up";
+   };
+-}
++})
