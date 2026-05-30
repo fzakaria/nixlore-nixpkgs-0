@@ -1,15 +1,15 @@
-From: "AdrielVelazquez" <AdrielVelazquez@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fleet-{desktop,orbit}: init at 1.55.0
-Date: Sat, 30 May 2026 21:27:10 +0000
-Message-ID: <525702.c4584900072@nixpkgs.nixlore.dev>
-In-Reply-To: <525702@nixpkgs.nixlore.dev>
-References: <525702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tinc{,_pre}: migrate to by-name, modernize derivation
+Date: Sat, 30 May 2026 21:28:00 +0000
+Message-ID: <525959.merged.1780176480@nixpkgs.nixlore.dev>
+In-Reply-To: <525959@nixpkgs.nixlore.dev>
+References: <525959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525702#issuecomment-4584900072
-X-GitHub-Login: AdrielVelazquez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525959
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know how. I've only been using nix build and the nixpkgs-vet.
+Merged into master as 5ff59663ff7ea20269c7692485af7f5e87fe2d19.
