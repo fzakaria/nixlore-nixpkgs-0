@@ -1,41 +1,38 @@
-From: "crertel" <chris@kedagital.com>
+From: "hadal84" <hadal84@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmstudio: 0.4.14.4 -> 0.4.15.2
-Date: Sat, 30 May 2026 19:04:43 +0000
-Message-ID: <526085.patch.2e57f864ab67@nixpkgs.nixlore.dev>
-In-Reply-To: <526085@nixpkgs.nixlore.dev>
-References: <526085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] clash-verge-rev: add aarch64-darwin support
+Date: Sat, 30 May 2026 19:05:23 +0000
+Message-ID: <526086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526085/commits/2e57f864ab678570c3dae7534c96248a4192ddb4
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526086
+X-GitHub-Login: hadal84
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Added Darwin build dependencies and modified post build hooks for Clash Verge Rev to enable compilation on macOS.
 
-diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
-index 39b4bd8c9719..aa5b2964ea8a 100644
---- a/pkgs/by-name/lm/lmstudio/package.nix
-+++ b/pkgs/by-name/lm/lmstudio/package.nix
-@@ -7,12 +7,12 @@
- let
-   pname = "lmstudio";
- 
--  version_aarch64-linux = "0.4.14-4";
--  hash_aarch64-linux = "sha256-mlPeSTPUVJ8C7zheuX7ZJnDFQtg9oTg/LBqXJrbPfMs=";
--  version_aarch64-darwin = "0.4.14-4";
--  hash_aarch64-darwin = "sha256-9Kcj+IA5DhJuxSetKCHCPJ5GECCpnjnZlYPXD9jafy0=";
--  version_x86_64-linux = "0.4.14-4";
--  hash_x86_64-linux = "sha256-oDPL/m1Ghutxmi3iumsy2/Hs6Bp8UDWsJeup1Vlu/i8=";
-+  version_aarch64-linux = "0.4.15-2";
-+  hash_aarch64-linux = "sha256-HnxdikjdUPoQkHMGLHC7TJylj5ad5UWnFMkyjj/8haU=";
-+  version_aarch64-darwin = "0.4.15-2";
-+  hash_aarch64-darwin = "sha256-Spe/d34X4V8LAheaLFQ68NvDo09FrshDrV0RLO+24sU=";
-+  version_x86_64-linux = "0.4.15-2";
-+  hash_x86_64-linux = "sha256-M7doFWVEyzcDJF4M+h4WKR+Q45yn3FZc2vZbzjYWBPE=";
- 
-   meta = {
-     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ x ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ x ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ x ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ x ] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526086
+base-commit: d9a34b02429e08ad69c8329d35e87101705e45fd
