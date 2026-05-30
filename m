@@ -1,43 +1,15 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "nmatavka" <nmatavka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulseview: change from pcre to pcre2
-Date: Sat, 30 May 2026 08:29:14 +0000
-Message-ID: <525877.patch.3e200d7d5431@nixpkgs.nixlore.dev>
-In-Reply-To: <525877@nixpkgs.nixlore.dev>
-References: <525877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hermes-wireshare: a gnutella/torrent servent and edonkey client in java - version 7.0
+Date: Sat, 30 May 2026 08:30:09 +0000
+Message-ID: <525871.c4582276084@nixpkgs.nixlore.dev>
+In-Reply-To: <525871@nixpkgs.nixlore.dev>
+References: <525871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525877/commits/3e200d7d5431cc27a3252be4dd93be1ff1800ef4
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525871#issuecomment-4582276084
+X-GitHub-Login: nmatavka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pcre is EOL.
-
-Ref. https://github.com/NixOS/nixpkgs/issues/356387.
----
- pkgs/by-name/pu/pulseview/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pu/pulseview/package.nix b/pkgs/by-name/pu/pulseview/package.nix
-index eae130b779ee..e0da9a989085 100644
---- a/pkgs/by-name/pu/pulseview/package.nix
-+++ b/pkgs/by-name/pu/pulseview/package.nix
-@@ -13,7 +13,7 @@
-   libftdi1,
-   hidapi,
-   glibmm,
--  pcre,
-+  pcre2,
-   python3,
-   bluez,
-   libsForQt5,
-@@ -49,7 +49,7 @@ stdenv.mkDerivation {
-     libftdi1
-     hidapi
-     glibmm
--    pcre
-+    pcre2
-     python3
-     libsForQt5.qtsvg
-   ]
+@zowoq I'm lost, then. I've made sure it doesn't fetch undeclared dependencies, no ./gradlew --no-daemon shortcuts, calling the standard hooks (runHook pre... and runHook post...). I've done all I could to ensure that it passes review. I don't want this to read as criticism (no, really—I don't), but I'd hoped that after actually developing something useful, it would be less of an uphill struggle to get it actually distributed as a package (or, in the Nix case, as a flake—I'm actually predominantly Nix+Haiku+MacOS)
