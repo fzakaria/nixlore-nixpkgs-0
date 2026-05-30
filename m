@@ -1,27 +1,17 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/logrotate: Fix the config file check phase regex for create/createolddir
-Date: Sat, 30 May 2026 12:41:23 +0000
-Message-ID: <525600.rc3328750316@nixpkgs.nixlore.dev>
-In-Reply-To: <525600.rc3325461961@nixpkgs.nixlore.dev>
-References: <525600@nixpkgs.nixlore.dev> <525600.rc3325461961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "Release 26.05"
+Date: Sat, 30 May 2026 12:43:13 +0000
+Message-ID: <525945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525600#discussion_r3328750316
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525945
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/logrotate.nix b/nixos/tests/logrotate.nix
-> @@ -66,8 +66,10 @@ in
->              checkConf = {
->                su = "root utmp";
->                createolddir = "0750 root utmp";
-> +              "createolddir " = "0750";
->                create = "root utmp";
->                "create " = "0750 root utmp";
-> +              "create  " = "0750";
+Reverts NixOS/nixpkgs#525937. We messed up the commit message. This is too embarrassing to leave it be. On a second thought, this commit message is even more embarrassing.
 
-Not sure what you mean - this only adds new test cases, it shouldn't remove any existing ones.
-
-All options for both directives are optional, but this isn't super clear from the man page tbh.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525945
+base-commit: 6caa4224c67cfaf501054e5e1c8d27fd1ca8ae57
