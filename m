@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "LisaScheers" <LisaScheers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop rht
-Date: Sat, 30 May 2026 23:00:07 +0000
-Message-ID: <523118.merged.1780182007@nixpkgs.nixlore.dev>
-In-Reply-To: <523118@nixpkgs.nixlore.dev>
-References: <523118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authentik: 2025.12.6 -> 2026.5.3
+Date: Sat, 30 May 2026 23:06:08 +0000
+Message-ID: <523484.rc3329439473@nixpkgs.nixlore.dev>
+In-Reply-To: <523484.rc3295021147@nixpkgs.nixlore.dev>
+References: <523484@nixpkgs.nixlore.dev> <523484.rc3295021147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523118
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523484#discussion_r3329439473
+X-GitHub-Login: LisaScheers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2045f8b988fc61c264ed5ac7eb07a8e50019a82.
+> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+> @@ -376,60 +375,37 @@ let
+> [...]
+> -          "test_shell_code_example_rendering"
+> -          "test_unique_together_condition"
+> -          "test_unique_together_with_source"
+> -        ];
+> -
+> -        pythonImportsCheck = [ "rest_framework" ];
+> -      };
+> +      # aiounittest is a test-only dependency of twilio and is not compatible with Python 3.14.
+
+solved via https://github.com/NixOS/nixpkgs/pull/524031
