@@ -1,16 +1,22 @@
-From: "mvitale1989" <mvitale1989@users.noreply.github.com>
+From: "nothingneko" <nothingneko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netplan: 0.106.1 -> 1.2.2
-Date: Sat, 30 May 2026 20:33:03 +0000
-Message-ID: <521006.c4584573788@nixpkgs.nixlore.dev>
-In-Reply-To: <521006@nixpkgs.nixlore.dev>
-References: <521006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] flatbuddy: init
+Date: Sat, 30 May 2026 22:05:20 +0000
+Message-ID: <520605.rc3329383061@nixpkgs.nixlore.dev>
+In-Reply-To: <520605.rc3328480089@nixpkgs.nixlore.dev>
+References: <520605@nixpkgs.nixlore.dev> <520605.rc3328480089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521006#issuecomment-4584573788
-X-GitHub-Login: mvitale1989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520605#discussion_r3329383061
+X-GitHub-Login: nothingneko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the chance to implement NixOS tests for this new netplan module, for both networkd and NetworkManager backends.
-Please let me know if there's more improvements to do, TIA! (gentle ping to notify of the new changes @mkg20001 @SuperSandro2000 )
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -18664,7 +18664,7 @@
+>      github = "msgilligan";
+>      githubId = 61612;
+>      name = "Sean Gilligan";
+> -    keys = [ { fingerprint = "3B66 ACFA D10F 02AA B1D5  2CB1 8DD0 D81D 7D1F C61A"; } ];
+
+prettier 😭
