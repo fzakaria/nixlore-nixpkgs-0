@@ -1,40 +1,50 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "fluddsskark" <fluddsskark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlcheck: fix build on darwin
-Date: Sat, 30 May 2026 08:06:14 +0000
-Message-ID: <525869.patch.b5f21d23bd41@nixpkgs.nixlore.dev>
-In-Reply-To: <525869@nixpkgs.nixlore.dev>
-References: <525869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] notblood: init at 1.0.0
+Date: Sat, 30 May 2026 08:12:10 +0000
+Message-ID: <525870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525869/commits/b5f21d23bd41fca5bc4a264a515d2018ae3c95c8
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525870
+X-GitHub-Login: fluddsskark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqlcheck/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Add derivation for NotBlood game with necessary build inputs and metadata.
 
-diff --git a/pkgs/by-name/sq/sqlcheck/package.nix b/pkgs/by-name/sq/sqlcheck/package.nix
-index 2018419145f8..4221c8e20c65 100644
---- a/pkgs/by-name/sq/sqlcheck/package.nix
-+++ b/pkgs/by-name/sq/sqlcheck/package.nix
-@@ -37,6 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-Wno-error=character-conversion";
-+  __darwinAllowLocalNetworking = true;
-+
-   doCheck = true;
- 
-   meta = {
-@@ -45,7 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "sqlcheck";
-     license = lib.licenses.asl20;
-     platforms = with lib.platforms; unix ++ windows;
--    broken = stdenv.hostPlatform.isDarwin;
-     maintainers = with lib.maintainers; [ h7x4 ];
-   };
- })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525870
+base-commit: 5a9c869fdc1537a0d6e6e81e62ba288778ae1c39
