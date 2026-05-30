@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "randoneering" <randoneering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hermes-wireshare: a gnutella/torrent servent and edonkey client in java - version 7.0
-Date: Sat, 30 May 2026 20:12:55 +0000
-Message-ID: <525871.c4584459953@nixpkgs.nixlore.dev>
-In-Reply-To: <525871@nixpkgs.nixlore.dev>
-References: <525871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silo: init at 2026-06-18T00-00-00Z
+Date: Sat, 30 May 2026 20:12:58 +0000
+Message-ID: <525650.c4584460547@nixpkgs.nixlore.dev>
+In-Reply-To: <525650@nixpkgs.nixlore.dev>
+References: <525650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525871#issuecomment-4584459953
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525650#issuecomment-4584460547
+X-GitHub-Login: randoneering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me just say this: if you truly have any respect to our workflow, even just a little, you won't deliberately try to override our PR template.
+@devusb thanks for the comments. I updated the buildGoModule with `finalAttrs` but left the buildGo126Module as is. If I have to go back and change it next time, that is fine.
