@@ -1,17 +1,40 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "mkannwischer" <mkannwischer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-05-20 -> 0-unstable-2026-05-29
-Date: Sat, 30 May 2026 14:34:13 +0000
-Message-ID: <525823.r4395507992@nixpkgs.nixlore.dev>
-In-Reply-To: <525823@nixpkgs.nixlore.dev>
-References: <525823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hol_light: build against the default OCaml (5.4)
+Date: Sat, 30 May 2026 14:34:14 +0000
+Message-ID: <525966.c4583109146@nixpkgs.nixlore.dev>
+In-Reply-To: <525966@nixpkgs.nixlore.dev>
+References: <525966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525823#pullrequestreview-4395507992
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525966#issuecomment-4583109146
+X-GitHub-Login: mkannwischer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525966`
+Commit: `7579aa29421e7fb5d2ed7da97040ed9448d1e10a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- haxe (haxe_4_3)
+- haxePackages.format
+- haxePackages.heaps
+- haxePackages.hlopenal
+- haxePackages.hlsdl
+- hxcpp (haxePackages.hxcpp)
+- haxePackages.hxcs
+- haxePackages.hxjava
+- haxePackages.hxnodejs_4
+- hol_light (ocamlPackages.hol_light, ocamlPackages_latest.hol_light)
+- ledit
+- ocamlPackages.camlp5 (ocamlPackages.camlp5_strict, ocamlPackages_latest.camlp5, ocamlPackages_latest.camlp5_strict)
+- orpie
+- prooftree
