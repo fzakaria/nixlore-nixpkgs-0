@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx-config-formatter: 1.3.0 -> 1.4.0
-Date: Thu, 28 May 2026 23:11:03 +0000
-Message-ID: <498423.merged.1780009863@nixpkgs.nixlore.dev>
-In-Reply-To: <498423@nixpkgs.nixlore.dev>
-References: <498423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvibrant: 1.1.0 -> 1.2.0-unstable-595.58.03
+Date: Sat, 30 May 2026 08:50:05 +0000
+Message-ID: <498407.c4582319091@nixpkgs.nixlore.dev>
+In-Reply-To: <498407@nixpkgs.nixlore.dev>
+References: <498407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498423
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498407#issuecomment-4582319091
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb9592ecc09ba0fe61f0debb7bfff4414bedcea8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6983
