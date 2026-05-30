@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] talosctl: 1.13.2 -> 1.13.3
-Date: Sat, 30 May 2026 07:28:52 +0000
-Message-ID: <525854.merged.1780126132@nixpkgs.nixlore.dev>
-In-Reply-To: <525854@nixpkgs.nixlore.dev>
-References: <525854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: publish nix packaging for 7.0
+Date: Sat, 30 May 2026 07:29:00 +0000
+Message-ID: <525862.c4582091060@nixpkgs.nixlore.dev>
+In-Reply-To: <525862@nixpkgs.nixlore.dev>
+References: <525862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525854
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525862#issuecomment-4582091060
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as cc8609d47cd9ddda67f70bd4729b0c1dfb2e7f21.
+> https://github.com/NixOS/nixpkgs/pull/522400#issuecomment-4508584753
+> read contribution guide. Test it properly.
+
+Seems you haven't actually read the contribution guide. We're not going to spend time here explaining to you what you need to do.
