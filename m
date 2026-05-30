@@ -1,26 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "xoconoch" <xoconoch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apktool: 2.2.1 -> 3.0.2
-Date: Sat, 30 May 2026 16:40:27 +0000
-Message-ID: <525249.rc3329018777@nixpkgs.nixlore.dev>
-In-Reply-To: <525249.rc3321248201@nixpkgs.nixlore.dev>
-References: <525249@nixpkgs.nixlore.dev> <525249.rc3321248201@nixpkgs.nixlore.dev>
+Subject: Re: nut: race condition on boot apparent regression from 25.11 to 26.05
+Date: Sat, 30 May 2026 17:04:47 +0000
+Message-ID: <525205.c4583504829@nixpkgs.nixlore.dev>
+In-Reply-To: <525205@nixpkgs.nixlore.dev>
+References: <525205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525249#discussion_r3329018777
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525205#issuecomment-4583504829
+X-GitHub-Login: xoconoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apktool/package.nix b/pkgs/by-name/ap/apktool/package.nix
-> @@ -39,18 +38,22 @@ stdenv.mkDerivation (finalAttrs: {
->      install -D ${finalAttrs.src} "$out/libexec/apktool/apktool.jar"
->      mkdir -p "$out/bin"
->      makeWrapper "${jre}/bin/java" "$out/bin/apktool" \
-> -        --add-flags "-jar $out/libexec/apktool/apktool.jar" \
-> -        --prefix PATH : ${lib.getBin aapt}
-> +      --add-flags "-Xmx1024M" \
-> +      --add-flags "-Dfile.encoding=utf-8" \
-> +      --add-flags "-Djdk.util.zip.disableZip64ExtraFieldValidation=true" \
-
-Could you add a comment to the derivation explaining where these flags come from?
+This happened to me on one of my machines using 25.11, I haven't tried to update yet. The fix was to add this:
+```
+systemd.services.upsdrv = {
+  after = [ "systemd-udev-settle.service" ];
+  wants = [ "systemd-udev-settle.service" ];
+};
+```
