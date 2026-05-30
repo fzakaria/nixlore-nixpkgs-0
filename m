@@ -1,35 +1,98 @@
 From: "holly" <oliviafloof@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add aquifolly
-Date: Sat, 30 May 2026 19:36:49 +0000
-Message-ID: <526096.patch.2c4f995c7d1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cheese-paper: init at 1.0.0-unstable-2026-08-16
+Date: Sat, 30 May 2026 19:36:50 +0000
+Message-ID: <526096.patch.661ea6e94893@nixpkgs.nixlore.dev>
 In-Reply-To: <526096@nixpkgs.nixlore.dev>
 References: <526096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526096/commits/2c4f995c7d1fa8f7fe7229c55531fbd1ef030961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526096/commits/661ea6e9489305523958f8744f6c503856f833ba
 X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ch/cheese-paper/package.nix | 73 ++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/ch/cheese-paper/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 15dfe49f21eb..0311de97d9fd 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2260,6 +2260,12 @@
-     githubId = 4923335;
-     name = "Alexey Orlenko";
-   };
-+  aquifolly = {
-+    email = "oliviafloof@disroot.org";
-+    github = "aquifolly";
-+    githubId = 35699052;
-+    name = "holly";
+diff --git a/pkgs/by-name/ch/cheese-paper/package.nix b/pkgs/by-name/ch/cheese-paper/package.nix
+new file mode 100644
+index 000000000000..2bb5355cf6e9
+--- /dev/null
++++ b/pkgs/by-name/ch/cheese-paper/package.nix
+@@ -0,0 +1,73 @@
++{
++  lib,
++  rustPlatform,
++  pkg-config,
++  libgit2,
++  libxkbcommon,
++  openssl,
++  vulkan-loader,
++  zlib,
++  stdenv,
++  wayland,
++  nix-update-script,
++  fetchFromCodeberg,
++  dbus,
++  makeWrapper,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cheese-paper";
++  version = "1.0.0-unstable-2026-08-16";
++
++  __structuredAttrs = true;
++
++  src = fetchFromCodeberg {
++    owner = "ByteOfBrie";
++    repo = "cheese-paper";
++    rev = "17ee1ee33077321bb0b04c2c9ede55f5a2acdb4d";
++    hash = "sha256-UiOpavy0N486NQ8yINKYRKWalZnPtBWPZgwFZThG2CY=";
++    fetchLFS = true;
 +  };
-   ar1a = {
-     email = "aria@ar1as.space";
-     github = "ar1a";
++  cargoHash = "sha256-LZCX40dq+NlD6EEaKD1JtKloUqudjO9IssAXOpmSWD8=";
++
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++  ];
++
++  buildInputs = [
++    libgit2
++    libxkbcommon
++    openssl
++    vulkan-loader
++    zlib
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    wayland
++  ];
++
++  # disable update checking
++  buildNoDefaultFeatures = true;
++
++  postFixup = ''
++    wrapProgram $out/bin/cheese-paper \
++      --prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          wayland
++          vulkan-loader
++          libxkbcommon
++          dbus
++        ]
++      }
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Organized writing tool with simple file format";
++    homepage = "https://codeberg.org/ByteOfBrie/cheese-paper";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ aquifolly ];
++    mainProgram = "cheese-paper";
++  };
++})
