@@ -1,43 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] elk: 7.x -> 8.19.16 (elasticsearch, logstash, beats); drop journalbeat
-Date: Sat, 30 May 2026 12:56:57 +0000
-Message-ID: <525946.c4582885806@nixpkgs.nixlore.dev>
-In-Reply-To: <525946@nixpkgs.nixlore.dev>
-References: <525946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: fetchFromGitea -> fetchFromCodeberg
+Date: Sat, 30 May 2026 12:57:11 +0000
+Message-ID: <525942.merged.1780145831@nixpkgs.nixlore.dev>
+In-Reply-To: <525942@nixpkgs.nixlore.dev>
+References: <525942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#issuecomment-4582885806
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525942
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 525946`
-Commit: `21efee06982972ca212f5842d57a25e0cc0bcf5e`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 12 packages built:
-
-- auditbeat (auditbeat8)
-- elasticsearch (elasticsearch8)
-- elasticsearchPlugins.analysis-icu
-- elasticsearchPlugins.analysis-kuromoji
-- elasticsearchPlugins.analysis-phonetic
-- elasticsearchPlugins.analysis-smartcn
-- elasticsearchPlugins.discovery-ec2
-- filebeat (filebeat8)
-- heartbeat (heartbeat8)
-- logstash (logstash8)
-- metricbeat (metricbeat8)
-- packetbeat (packetbeat8)
+Merged into master as 0d70eeaf2c36b56c9fd059e2b46dad36e5a01591.
