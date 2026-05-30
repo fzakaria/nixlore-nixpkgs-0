@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] cross-seed: 6.13.6 -> 6.13.7
-Date: Sat, 30 May 2026 20:05:03 +0000
-Message-ID: <526106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cross-seed: 6.13.6 -> 6.13.7
+Date: Sat, 30 May 2026 20:05:04 +0000
+Message-ID: <526106.patch.c2ef838111ce@nixpkgs.nixlore.dev>
+In-Reply-To: <526106@nixpkgs.nixlore.dev>
+References: <526106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526106/commits/c2ef838111ce4af5f01c470a9bd8ca30f55285b7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526078.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3fc2400dfa959ba3573bdb487c9f02b640faafa6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526106
-base-commit: d5916e6d7eedded2885624999acd441959c9c626
+ pkgs/by-name/cr/cross-seed/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cr/cross-seed/package.nix b/pkgs/by-name/cr/cross-seed/package.nix
+index 435a71191e64..d6410dc29279 100644
+--- a/pkgs/by-name/cr/cross-seed/package.nix
++++ b/pkgs/by-name/cr/cross-seed/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "cross-seed";
+-  version = "6.13.6";
++  version = "6.13.7";
+ 
+   src = fetchFromGitHub {
+     owner = "cross-seed";
+     repo = "cross-seed";
+     tag = "v${version}";
+-    hash = "sha256-E2tnlDU2/msNcSsoDXvwGWFhWpXEByloUmlVp2tckwo=";
++    hash = "sha256-+7A4UGIY75hvF0JvtIr6nGNdXkUE0XV9TFpEQz9OW+Y=";
+   };
+ 
+-  npmDepsHash = "sha256-tR7zPoIX6yjlRx8QbRSxskvueQ1BsP3gGAlonKHH0RY=";
++  npmDepsHash = "sha256-HoIiO7cj4JNY+sJEuH1v0AgagDuBTySJaoVo/4SsfIc=";
+ 
+   passthru = {
+     updateScript = nix-update-script { };
