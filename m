@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octavePackages.instrument-control: 0.10.0 -> 0.10.1
-Date: Sat, 30 May 2026 05:15:59 +0000
-Message-ID: <525845.patch.9317602c99c3@nixpkgs.nixlore.dev>
-In-Reply-To: <525845@nixpkgs.nixlore.dev>
-References: <525845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] asciinema-agg: 1.8.1 -> 1.9.0
+Date: Sat, 30 May 2026 05:21:37 +0000
+Message-ID: <525842.c4581791272@nixpkgs.nixlore.dev>
+In-Reply-To: <525842@nixpkgs.nixlore.dev>
+References: <525842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525845/commits/9317602c99c358799c04513e5683893c416ecd1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525842#issuecomment-4581791272
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/octave-modules/instrument-control/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/octave-modules/instrument-control/default.nix b/pkgs/development/octave-modules/instrument-control/default.nix
-index 907c8e6b771a..de7a6b18ba8d 100644
---- a/pkgs/development/octave-modules/instrument-control/default.nix
-+++ b/pkgs/development/octave-modules/instrument-control/default.nix
-@@ -7,13 +7,13 @@
- 
- buildOctavePackage rec {
-   pname = "instrument-control";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "gnu-octave";
-     repo = "instrument-control";
-     tag = "release-${version}";
--    sha256 = "sha256-eXlH7BFRh4Vq/2LiBsmTvZNhXm4IbeCHK+OsKMQI0tY=";
-+    sha256 = "sha256-oasZryYK/KgrIMZWU6j8g24MJMr5R6LwPvuqojAXbm4=";
-   };
- 
-   passthru.updateScript = nix-update-script {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 525842`
+Commit: [`03b8e77dc8a034328789df05b78dc554850e16e0`](https://github.com/NixOS/nixpkgs/commit/03b8e77dc8a034328789df05b78dc554850e16e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03b8e77dc8a034328789df05b78dc554850e16e0..pull/525842/head))
+Merge: [`c5da33dcc544fdf790c970227df8532dcf6c5680`](https://github.com/NixOS/nixpkgs/commit/c5da33dcc544fdf790c970227df8532dcf6c5680)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/26675255450
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- asciinema-agg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- asciinema-agg
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- asciinema-agg
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- asciinema-agg
