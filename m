@@ -1,19 +1,24 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fselect: 0.10.0 -> 0.10.1
-Date: Sat, 30 May 2026 21:29:02 +0000
-Message-ID: <525944.r4396020966@nixpkgs.nixlore.dev>
-In-Reply-To: <525944@nixpkgs.nixlore.dev>
-References: <525944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fleet-{desktop,orbit}: init at 1.55.0
+Date: Sat, 30 May 2026 21:32:05 +0000
+Message-ID: <525702.c4584912374@nixpkgs.nixlore.dev>
+In-Reply-To: <525702@nixpkgs.nixlore.dev>
+References: <525702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525944#pullrequestreview-4396020966
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525702#issuecomment-4584912374
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I don't know how. I've only been using nix build and the nixpkgs-vet.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Basically what nixpkgs-review does is
+* run some trivial checks
+* builds the package
+* In case other package depends on it, build them.
 
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+You can use [nixpkgs-review](https://github.com/Mic92/nixpkgs-review) locally (from a nixpkgs cloned repo) and it will build and check on your system or you can use [nixpkgs-review-gha](https://github.com/Defelo/nixpkgs-review-gha) which uses Github actions and allows you to build on all architectures.
+
+If you are curious on how it looks, here is the run for this PR https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/26695377464
