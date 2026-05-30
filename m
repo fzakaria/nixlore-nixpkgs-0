@@ -1,19 +1,27 @@
-From: "katjakwast" <katjakwast@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dssd: init at 0.3.3
-Date: Sat, 30 May 2026 14:31:46 +0000
-Message-ID: <525844.r4395505789@nixpkgs.nixlore.dev>
-In-Reply-To: <525844@nixpkgs.nixlore.dev>
-References: <525844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orcaslicer: drop unused pcre dependency
+Date: Sat, 30 May 2026 14:31:56 +0000
+Message-ID: <525941.c4583103975@nixpkgs.nixlore.dev>
+In-Reply-To: <525941@nixpkgs.nixlore.dev>
+References: <525941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525844#pullrequestreview-4395505789
-X-GitHub-Login: katjakwast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525941#issuecomment-4583103975
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Builds locally and looks fine to me!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: katjakwast <katjakwast@users.noreply.github.com>
+Command: `nixpkgs-review pr 525941`
+Commit: `9f9e5cecda8417f2ff603306b9d20d144c8e8e09`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- orca-slicer
