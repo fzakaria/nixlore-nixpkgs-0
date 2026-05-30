@@ -1,15 +1,22 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/displayManager: replace ad-hoc type // { check } overrides
-Date: Sat, 30 May 2026 16:26:14 +0000
-Message-ID: <525738.c4583419340@nixpkgs.nixlore.dev>
-In-Reply-To: <525738@nixpkgs.nixlore.dev>
-References: <525738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal: move to by-name
+Date: Sat, 30 May 2026 16:31:14 +0000
+Message-ID: <525991.rc3329009067@nixpkgs.nixlore.dev>
+In-Reply-To: <525991.r4395641103@nixpkgs.nixlore.dev>
+References: <525991@nixpkgs.nixlore.dev> <525991.r4395641103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525738#issuecomment-4583419340
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525991#discussion_r3329009067
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like `defaultSession` has used this pattern ever since it was added ~7 years ago: d25365c3c13f2fcc4e5574f01106c061c493e63e (#53843). So probably no one in-particular to ping for review.
+> diff --git a/pkgs/by-name/zy/zynaddsubfx/package.nix b/pkgs/by-name/zy/zynaddsubfx/package.nix
+> @@ -186,6 +186,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    passthru = {
+>      inherit mruby-zest;
+> +    logo = ./ZynLogo.svg;
+
+I wonder if we should just add our own svg, this feels like a hack going against the nature of by-name.
