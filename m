@@ -1,39 +1,24 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] texlive.withPackages: treat texsource containers as regular outputs
-Date: Sat, 30 May 2026 13:28:54 +0000
-Message-ID: <525956.patch.895c726b9468@nixpkgs.nixlore.dev>
-In-Reply-To: <525956@nixpkgs.nixlore.dev>
-References: <525956@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] [Backport release-26.05] various: migrate to by-name
+Date: Sat, 30 May 2026 13:30:33 +0000
+Message-ID: <525957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525956/commits/895c726b94685f4dde71e1fe7403d0ea516ee45c
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525957
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since Hydra no longer builds the texlivePackages subtree, texsource containers
-can now be treated as regular outputs in buildTeXLivePackage.
-This also enables the withSources argument of buildTeXEnv to work as intended.
----
- .../typesetting/tex/texlive/build-texlive-package.nix      | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #519079.
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-index 841fc76479d8..80f2051d0ba7 100644
---- a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-@@ -106,11 +106,8 @@ let
-     lib.optional hasBinfiles "out"
-     ++ lib.optional hasRunfiles "tex"
-     ++ lib.optional hasDocfiles "texdoc"
--    ++
--      # omit building sources, since as far as we know, installing them is not common
--      # the sources will still be available under drv.texsource
--      # lib.optional hasSource "texsource" ++
--      lib.optional hasTlpkg "tlpkg"
-+    ++ lib.optional hasSource "texsource"
-+    ++ lib.optional hasTlpkg "tlpkg"
-     ++ lib.optional hasManpages "man"
-     ++ lib.optional hasInfo "info";
-   outputDrvs = lib.getAttrs outputs containers;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525957
+base-commit: c4a0bbc185bf555a2ef513255ccf26ea2597cf97
