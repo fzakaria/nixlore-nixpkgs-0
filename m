@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.reactive-nvim: init at unstable-2026-05-30
-Date: Sat, 30 May 2026 19:24:49 +0000
-Message-ID: <526045.merged.1780169089@nixpkgs.nixlore.dev>
-In-Reply-To: <526045@nixpkgs.nixlore.dev>
-References: <526045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proton-pass-cli: 2.1.0 -> 2.1.2
+Date: Sat, 30 May 2026 19:25:49 +0000
+Message-ID: <525714.merged.1780169149@nixpkgs.nixlore.dev>
+In-Reply-To: <525714@nixpkgs.nixlore.dev>
+References: <525714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525714
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a50e96c9eb7eddd6e879ed60415a29d13501718.
+Merged into master as 7b31b7eed735ca315db7a890ff7748f21baaceff.
