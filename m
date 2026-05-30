@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werf: 2.68.2 -> 2.69.0
-Date: Sat, 30 May 2026 18:35:28 +0000
-Message-ID: <526071.patch.0f399ede86a8@nixpkgs.nixlore.dev>
-In-Reply-To: <526071@nixpkgs.nixlore.dev>
-References: <526071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] voicevox-engine: fix build by disabling failing test
+Date: Sat, 30 May 2026 18:35:51 +0000
+Message-ID: <526072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526071/commits/0f399ede86a879e7961d8dfa5c8480b9523054b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526072
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/werf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #523815.
 
-diff --git a/pkgs/by-name/we/werf/package.nix b/pkgs/by-name/we/werf/package.nix
-index 401835fcca72..eb20f23e352c 100644
---- a/pkgs/by-name/we/werf/package.nix
-+++ b/pkgs/by-name/we/werf/package.nix
-@@ -10,13 +10,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "werf";
--  version = "2.68.2";
-+  version = "2.69.0";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-961fPVffLh11QaJJYXIkXZiS+gNLqDKzImZw7DtFzgw=";
-+    hash = "sha256-pSWrHbstEHvN9Kzql6naZ7HVxuH76xM5v2UMDY5QZ74=";
-   };
- 
-   proxyVendor = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526072
+base-commit: b2e36346f77796390a35b6b0aa67f0c3fe92e0f6
