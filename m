@@ -1,19 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fselect: 0.10.0 -> 0.10.1
-Date: Sat, 30 May 2026 13:59:46 +0000
-Message-ID: <525944.r4395474725@nixpkgs.nixlore.dev>
-In-Reply-To: <525944@nixpkgs.nixlore.dev>
-References: <525944@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gdm: UID mismatch of gdm-greeter-* users due to update
+Date: Sat, 30 May 2026 14:01:04 +0000
+Message-ID: <525919.c4583034069@nixpkgs.nixlore.dev>
+In-Reply-To: <525919@nixpkgs.nixlore.dev>
+References: <525919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525944#pullrequestreview-4395474725
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525919#issuecomment-4583034069
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+That's unfortunate, I'm sure some people already have the newer UIDs as well, so changing it back would throw this warning for recent installations of GDM 😵‍💫
 
-Approved automatically following the successful run of `nixpkgs-review`.
+The UIDs shouldn't matter AFAIK since gdm will use the hard-coded usernames rather than hard-coded UIDs, so maybe this requires a one-time manual intervention.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+> Also, 2-5 is 4 users, btw 🙂
+
+to be clear, I meant the sequence of `60578` -> `60582` for `gdm-greeter` -> `gdm-greeter-5`
