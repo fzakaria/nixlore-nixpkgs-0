@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.libarchive-c: modernize and migrate to pyproject
-Date: Sat, 30 May 2026 22:13:43 +0000
-Message-ID: <523006.r4396066603@nixpkgs.nixlore.dev>
-In-Reply-To: <523006@nixpkgs.nixlore.dev>
-References: <523006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unidic-lite: modernize and migrate to pyproject
+Date: Sat, 30 May 2026 22:17:20 +0000
+Message-ID: <522864.r4396070726@nixpkgs.nixlore.dev>
+In-Reply-To: <522864@nixpkgs.nixlore.dev>
+References: <522864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523006#pullrequestreview-4396066603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522864#pullrequestreview-4396070726
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
