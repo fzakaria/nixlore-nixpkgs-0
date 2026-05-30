@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.keystoneauth1: 5.13.1 -> 5.14.0
-Date: Fri, 29 May 2026 23:56:38 +0000
-Message-ID: <525057.merged.1780098998@nixpkgs.nixlore.dev>
-In-Reply-To: <525057@nixpkgs.nixlore.dev>
-References: <525057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gpgsmartcards: some tlc and adoption
+Date: Sat, 30 May 2026 00:08:34 +0000
+Message-ID: <525479.rc3327530704@nixpkgs.nixlore.dev>
+In-Reply-To: <525479.patch.9a4dd05bb9d0@nixpkgs.nixlore.dev>
+References: <525479@nixpkgs.nixlore.dev> <525479.patch.9a4dd05bb9d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525479#discussion_r3327530704
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 4c9f0c941582bb39bbc1abd5c71a2f5730537808.
+> diff --git a/pkgs/by-name/sc/scdaemon-udev-rules-debian/package.nix b/pkgs/by-name/sc/scdaemon-udev-rules-debian/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "salsa.debian.org";
+> +    owner = "debian";
+> +    repo = "gnupg2";
+> +    rev = "36b6978e8858ad72d0d61b59a936fd389dbee226";
+> +    hash = "sha256-IgRPYRzIN3FGpuNWSy7zfF6tyj0rPq0CWAX31+i5bZY=";
+> +  };
+
+Should we disable updates for this package to not receive frequent updates?
