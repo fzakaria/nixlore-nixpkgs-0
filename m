@@ -1,34 +1,225 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] {mypaint-brushes,mypaint-brushes1}: move to by-name
-Date: Sat, 30 May 2026 15:02:25 +0000
-Message-ID: <525986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] {mypaint-brushes,mypaint-brushes1}: move to by-name
+Date: Sat, 30 May 2026 15:02:26 +0000
+Message-ID: <525986.patch.0927e1224de9@nixpkgs.nixlore.dev>
+In-Reply-To: <525986@nixpkgs.nixlore.dev>
+References: <525986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525986/commits/0927e1224de9809aa28fa3a1ef7e91e11f563a2e
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] 0 rebuilds.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525986
-base-commit: d821a30f9a1a353a62e513432c12a7cca3e1f26f
+ pkgs/by-name/my/mypaint-brushes/package.nix   | 36 +++++++++++++++
+ pkgs/by-name/my/mypaint-brushes1/package.nix  | 44 +++++++++++++++++++
+ .../libraries/mypaint-brushes/1.0.nix         | 44 -------------------
+ .../libraries/mypaint-brushes/default.nix     | 36 ---------------
+ pkgs/top-level/all-packages.nix               |  4 --
+ 5 files changed, 80 insertions(+), 84 deletions(-)
+ create mode 100644 pkgs/by-name/my/mypaint-brushes/package.nix
+ create mode 100644 pkgs/by-name/my/mypaint-brushes1/package.nix
+ delete mode 100644 pkgs/development/libraries/mypaint-brushes/1.0.nix
+ delete mode 100644 pkgs/development/libraries/mypaint-brushes/default.nix
+
+diff --git a/pkgs/by-name/my/mypaint-brushes/package.nix b/pkgs/by-name/my/mypaint-brushes/package.nix
+new file mode 100644
+index 000000000000..da7ecb1757e6
+--- /dev/null
++++ b/pkgs/by-name/my/mypaint-brushes/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  stdenv,
++  autoconf,
++  automake,
++  fetchFromGitHub,
++  pkg-config,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "mypaint-brushes";
++  version = "2.0.2";
++
++  src = fetchFromGitHub {
++    owner = "mypaint";
++    repo = "mypaint-brushes";
++    rev = "v${version}";
++    sha256 = "0kcqz13vzpy24dhmrx9hbs6s7hqb8y305vciznm15h277sabpmw9";
++  };
++
++  nativeBuildInputs = [
++    autoconf
++    automake
++    pkg-config
++  ];
++
++  preConfigure = "./autogen.sh";
++
++  meta = {
++    homepage = "http://mypaint.org/";
++    description = "Brushes used by MyPaint and other software using libmypaint";
++    license = lib.licenses.cc0;
++    maintainers = with lib.maintainers; [ jtojnar ];
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/by-name/my/mypaint-brushes1/package.nix b/pkgs/by-name/my/mypaint-brushes1/package.nix
+new file mode 100644
+index 000000000000..f1012afb441d
+--- /dev/null
++++ b/pkgs/by-name/my/mypaint-brushes1/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  stdenv,
++  autoconf,
++  automake,
++  fetchFromGitHub,
++  pkg-config,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "mypaint-brushes";
++  version = "1.3.1";
++
++  src = fetchFromGitHub {
++    owner = "mypaint";
++    repo = "mypaint-brushes";
++    rev = "v${version}";
++    sha256 = "1c95l1vfz7sbrdlzrbz7h1p6s1k113kyjfd9wfnxlm0p6562cz3j";
++  };
++
++  nativeBuildInputs = [
++    autoconf
++    automake
++    pkg-config
++  ];
++
++  # don't rely on rigid autotools versions, instead preload whatever is in $PATH in the build environment.
++  # mypaint-brushes1 1.3.1 only officially supports autotools up to 1.16,
++  # unstable git versions support up to autotools 1.17.
++  # However, we are now on autotools 1.18, so this would break.
++  preConfigure = ''
++    export AUTOMAKE=automake
++    export ACLOCAL=aclocal
++    ./autogen.sh
++  '';
++
++  meta = {
++    homepage = "http://mypaint.org/";
++    description = "Brushes used by MyPaint and other software using libmypaint";
++    license = lib.licenses.cc0;
++    maintainers = with lib.maintainers; [ jtojnar ];
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/development/libraries/mypaint-brushes/1.0.nix b/pkgs/development/libraries/mypaint-brushes/1.0.nix
+deleted file mode 100644
+index f1012afb441d..000000000000
+--- a/pkgs/development/libraries/mypaint-brushes/1.0.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  autoconf,
+-  automake,
+-  fetchFromGitHub,
+-  pkg-config,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "mypaint-brushes";
+-  version = "1.3.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "mypaint";
+-    repo = "mypaint-brushes";
+-    rev = "v${version}";
+-    sha256 = "1c95l1vfz7sbrdlzrbz7h1p6s1k113kyjfd9wfnxlm0p6562cz3j";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoconf
+-    automake
+-    pkg-config
+-  ];
+-
+-  # don't rely on rigid autotools versions, instead preload whatever is in $PATH in the build environment.
+-  # mypaint-brushes1 1.3.1 only officially supports autotools up to 1.16,
+-  # unstable git versions support up to autotools 1.17.
+-  # However, we are now on autotools 1.18, so this would break.
+-  preConfigure = ''
+-    export AUTOMAKE=automake
+-    export ACLOCAL=aclocal
+-    ./autogen.sh
+-  '';
+-
+-  meta = {
+-    homepage = "http://mypaint.org/";
+-    description = "Brushes used by MyPaint and other software using libmypaint";
+-    license = lib.licenses.cc0;
+-    maintainers = with lib.maintainers; [ jtojnar ];
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/development/libraries/mypaint-brushes/default.nix b/pkgs/development/libraries/mypaint-brushes/default.nix
+deleted file mode 100644
+index da7ecb1757e6..000000000000
+--- a/pkgs/development/libraries/mypaint-brushes/default.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  autoconf,
+-  automake,
+-  fetchFromGitHub,
+-  pkg-config,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "mypaint-brushes";
+-  version = "2.0.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "mypaint";
+-    repo = "mypaint-brushes";
+-    rev = "v${version}";
+-    sha256 = "0kcqz13vzpy24dhmrx9hbs6s7hqb8y305vciznm15h277sabpmw9";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoconf
+-    automake
+-    pkg-config
+-  ];
+-
+-  preConfigure = "./autogen.sh";
+-
+-  meta = {
+-    homepage = "http://mypaint.org/";
+-    description = "Brushes used by MyPaint and other software using libmypaint";
+-    license = lib.licenses.cc0;
+-    maintainers = with lib.maintainers; [ jtojnar ];
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a7ccbe0f949d..cbe3fa489056 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9634,10 +9634,6 @@ with pkgs;
+     enableGL = false;
+   };
+ 
+-  mypaint-brushes1 = callPackage ../development/libraries/mypaint-brushes/1.0.nix { };
+-
+-  mypaint-brushes = callPackage ../development/libraries/mypaint-brushes { };
+-
+   ncdu_1 = callPackage ../by-name/nc/ncdu/1.nix { };
+ 
+   notmuch = callPackage ../applications/networking/mailreaders/notmuch {
