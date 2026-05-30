@@ -1,55 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] redisearch: int at 8.8.0
-Date: Sat, 30 May 2026 21:40:41 +0000
-Message-ID: <526088.c4584935458@nixpkgs.nixlore.dev>
-In-Reply-To: <526088@nixpkgs.nixlore.dev>
-References: <526088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] perlPackages.HTTPDaemon: 6.16 -> 6.17
+Date: Sat, 30 May 2026 21:41:00 +0000
+Message-ID: <526137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526088#issuecomment-4584935458
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526137
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-26.05`, triggered by a label in #525990.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 526088`
-Commit: [`4543622101edc4722f1593563dfa186bfda2625b`](https://github.com/NixOS/nixpkgs/commit/4543622101edc4722f1593563dfa186bfda2625b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4543622101edc4722f1593563dfa186bfda2625b..pull/526088/head))
-Merge: [`09513001b4cef1f2dd2bd0eb2f2c4d7bce326de0`](https://github.com/NixOS/nixpkgs/commit/09513001b4cef1f2dd2bd0eb2f2c4d7bce326de0)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26695297454
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- eve
-- redisearch
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- eve
-- redisearch
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- eve
-- redisearch
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- eve
-- redisearch
+GitHub: https://github.com/NixOS/nixpkgs/pull/526137
+base-commit: eeb49c64ffeaf69db242f7552858b1ef8927c5c9
