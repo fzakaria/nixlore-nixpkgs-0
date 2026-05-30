@@ -1,39 +1,18 @@
-From: "Philipp Bartsch" <phil@grmr.de>
+From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vectorscan: drop pcre
-Date: Sat, 30 May 2026 14:26:10 +0000
-Message-ID: <525974.patch.f4da1f458e15@nixpkgs.nixlore.dev>
-In-Reply-To: <525974@nixpkgs.nixlore.dev>
-References: <525974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim-unwrapped-2_2: drop pcre
+Date: Sat, 30 May 2026 14:27:25 +0000
+Message-ID: <525960.c4583093822@nixpkgs.nixlore.dev>
+In-Reply-To: <525960@nixpkgs.nixlore.dev>
+References: <525960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525974/commits/f4da1f458e15a76a3d8b8bf2a5c48ab5a7748a62
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525960#issuecomment-4583093822
+X-GitHub-Login: daylinmorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pcre is only required for building chimera
----
- pkgs/by-name/ve/vectorscan/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+Should we add a patch to std/pcre with something like `{.fatal: "NixOS no longer supports pcre1".}`.
 
-diff --git a/pkgs/by-name/ve/vectorscan/package.nix b/pkgs/by-name/ve/vectorscan/package.nix
-index 1e8beb5fef6d..2f7a23143f85 100644
---- a/pkgs/by-name/ve/vectorscan/package.nix
-+++ b/pkgs/by-name/ve/vectorscan/package.nix
-@@ -9,7 +9,6 @@
-   python3,
-   boost,
-   sqlite,
--  pcre,
-   enableShared ? !stdenv.hostPlatform.isStatic,
- }:
- 
-@@ -47,7 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     boost
-     sqlite
--    pcre
-   ];
- 
-   # FAT_RUNTIME bundles optimized implementations for different CPU extensions and uses CPUID to
+Mainly, I don't want to bother upstream when a user unexpectedly runs in to this.
+In devel there is `nre2` [now](https://github.com/nim-lang/Nim/pull/25696), but there is also arguably better third-party implementations like https://github.com/nitely/nim-regex which `nre2` is based on.
