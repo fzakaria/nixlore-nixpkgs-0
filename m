@@ -1,23 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libr3: migrate to pcre2 and modernize
-Date: Sat, 30 May 2026 22:13:32 +0000
-Message-ID: <526145.rc3329390768@nixpkgs.nixlore.dev>
-In-Reply-To: <526145.patch.390fa4c07b19@nixpkgs.nixlore.dev>
-References: <526145@nixpkgs.nixlore.dev> <526145.patch.390fa4c07b19@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] nixos/pangolin: render default settings in option search, disable sign up per default
+Date: Sat, 30 May 2026 22:15:16 +0000
+Message-ID: <526147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526145#discussion_r3329390768
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526147
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libr3/package.nix b/pkgs/by-name/li/libr3/package.nix
-> @@ -25,14 +29,17 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    buildInputs = [ check ];
-> -  propagatedBuildInputs = [ pcre ];
-> +  propagatedBuildInputs = [ pcre2 ];
+Bot-based backport to `release-26.05`, triggered by a label in #522041.
 
-I'm surprised propagating is required. Can you downgrade to `buildInputs` and test if this breaks consumers?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526147
+base-commit: 3d848a6f9ead7ec04198f85b0a25f37a61a81a46
