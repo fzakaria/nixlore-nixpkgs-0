@@ -1,17 +1,21 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/stalwart: Allow AF_UNIX address family for journal tracer
-Date: Sat, 30 May 2026 11:26:27 +0000
-Message-ID: <525915.r4395258578@nixpkgs.nixlore.dev>
-In-Reply-To: <525915@nixpkgs.nixlore.dev>
-References: <525915@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nixseparatedebuginfod2: no listen address was specified with --listen-address and systemd socket activation was not used
+Date: Sat, 30 May 2026 11:32:52 +0000
+Message-ID: <525775.c4582688630@nixpkgs.nixlore.dev>
+In-Reply-To: <525775@nixpkgs.nixlore.dev>
+References: <525775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525915#pullrequestreview-4395258578
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525775#issuecomment-4582688630
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi,
 
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+I have checked out nixpkgs 64c08a7 and run the config you provided inside a vm built by nixos-rebuild build-vm and failed to reproduce.
+
+Note that nix-info reports that you are on 26.05 but you report that you are on 26.11. Do you have any overlay?
+
+Can you report the output of `systemctl status nixseparatedebuginfod2.service nixseparatedebuginfod2.socket` and `systemctl cat nixseparatedebuginfod2.service nixseparatedebuginfod2.socket | cat` ?
