@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Loukakou13" <Loukakou13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scx-loader: init at 1.1.1, add nixos module and test
-Date: Sat, 30 May 2026 14:11:04 +0000
-Message-ID: <523462.rc3328852283@nixpkgs.nixlore.dev>
-In-Reply-To: <523462.patch.62e65ad348ef@nixpkgs.nixlore.dev>
-References: <523462@nixpkgs.nixlore.dev> <523462.patch.62e65ad348ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] budslink: init at 0.1.5
+Date: Sat, 30 May 2026 14:28:01 +0000
+Message-ID: <523393.rc3328869855@nixpkgs.nixlore.dev>
+In-Reply-To: <523393.rc3326805373@nixpkgs.nixlore.dev>
+References: <523393@nixpkgs.nixlore.dev> <523393.rc3326805373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523462#discussion_r3328852283
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523393#discussion_r3328869855
+X-GitHub-Login: Loukakou13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scx-loader/package.nix b/pkgs/by-name/sc/scx-loader/package.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/by-name/bu/budslink/package.nix b/pkgs/by-name/bu/budslink/package.nix
+> @@ -0,0 +1,75 @@
 > [...]
-> +    updateScript = nix-update-script { };
-> +    tests = { inherit (nixosTests) scx-loader; };
-> +  };
+> +  desktop-file-utils,
+> +  appstream,
+> +  appstream-glib,
+> +}:
 > +
-> +  meta = {
-> +    mainProgram = "scxctl";
-> +    homepage = "https://github.com/sched-ext/scx-loader";
-> +    changelog = "https://github.com/sched-ext/scx-loader/releases/tag/v${finalAttrs.version}";
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "budslink";
+> +  version = "0.1.4";
 
-```suggestion
-    changelog = "https://github.com/sched-ext/scx-loader/releases/tag/${finalAttrs.src.tag}";
-```
+Done, updated to 0.1.5 thanks for letting me know
