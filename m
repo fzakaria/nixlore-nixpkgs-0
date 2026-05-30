@@ -1,50 +1,36 @@
-From: "bubylou" <bubylou@users.noreply.github.com>
+From: "Nicholas Malcolm" <bubylou@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_vintagestory:_1.22.2_=E2=86=92_1.22.3?=
-Date: Sat, 30 May 2026 14:05:01 +0000
-Message-ID: <525965@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_vintagestory:_1.22.2_=E2=86=92_1.22.3?=
+Date: Sat, 30 May 2026 14:05:02 +0000
+Message-ID: <525965.patch.0f1a265decf3@nixpkgs.nixlore.dev>
+In-Reply-To: <525965@nixpkgs.nixlore.dev>
+References: <525965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525965/commits/0f1a265decf3caa2d6399fede7432d2a6d286f19
 X-GitHub-Login: bubylou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest version of the game.
-
-Only needed to bump the version/hash then it build/ran fine.
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/525965
-base-commit: f22f4b82be597abb0ca66fe40740ac847a019d55
+ pkgs/by-name/vi/vintagestory/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
+index 8e6a339d2079..6506abe69ead 100644
+--- a/pkgs/by-name/vi/vintagestory/package.nix
++++ b/pkgs/by-name/vi/vintagestory/package.nix
+@@ -27,11 +27,11 @@ assert waylandSupport -> libxkbcommon != null;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vintagestory";
+-  version = "1.22.2";
++  version = "1.22.3";
+ 
+   src = fetchurl {
+     url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${finalAttrs.version}.tar.gz";
+-    hash = "sha256-caLSOm/WXpXrjC1az72Nc0XDWOpWB2R9iVq8ShDEZgU=";
++    hash = "sha256-sa4Pj1DwT6W6LJCAYznmbyqPtMUTaLSNTkXS1imQp04=";
+   };
+ 
+   __structuredAttrs = true;
