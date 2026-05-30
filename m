@@ -1,50 +1,108 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zap-chip-gui: remove, zap-chip: 2026.02.26 -> 2026.05.21
-Date: Sat, 30 May 2026 20:53:31 +0000
-Message-ID: <526127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zap-chip-gui: remove
+Date: Sat, 30 May 2026 20:53:32 +0000
+Message-ID: <526127.patch.fec2da645a82@nixpkgs.nixlore.dev>
+In-Reply-To: <526127@nixpkgs.nixlore.dev>
+References: <526127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526127/commits/fec2da645a82daf7ac91e5a31aea3a138ab57a5f
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @nbdd0121
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+the gui starts up but does not seem functional. There is probably no
+point in keeping the gui variant. home-assistant only needs the cli.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526127
-base-commit: df5d2c1f9c1fddad2c9d9f9223787a6ac8a4dc54
+ pkgs/by-name/za/zap-chip/package.nix | 26 +-------------------------
+ pkgs/top-level/aliases.nix           |  1 +
+ pkgs/top-level/all-packages.nix      |  2 --
+ 3 files changed, 2 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/by-name/za/zap-chip/package.nix b/pkgs/by-name/za/zap-chip/package.nix
+index dfb9b0a3967c..6602468b5aa9 100644
+--- a/pkgs/by-name/za/zap-chip/package.nix
++++ b/pkgs/by-name/za/zap-chip/package.nix
+@@ -2,11 +2,9 @@
+   lib,
+   stdenv,
+   buildNpmPackage,
+-  electron,
+   fetchFromGitHub,
+   writers,
+   makeWrapper,
+-  withGui ? false,
+ }:
+ 
+ buildNpmPackage rec {
+@@ -55,35 +53,13 @@ buildNpmPackage rec {
+       cat .version.json
+     '';
+ 
+-  postBuild = lib.optionalString withGui ''
+-    npm exec electron-builder -- \
+-      --dir \
+-      -c.electronDist=${electron.dist} \
+-      -c.electronVersion=${electron.version}
+-  '';
+-
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   postInstall = ''
+     # this file is also used at runtime
+     install -m644 .version.json $out/lib/node_modules/zap/
+-  ''
+-  + lib.optionalString (!withGui) ''
+     # home-assistant chip-* python packages need the executable under the name zap-cli
+     mv $out/bin/zap $out/bin/zap-cli
+-  ''
+-  + lib.optionalString withGui ''
+-    pushd dist/linux-*unpacked
+-    mkdir -p $out/opt/zap-chip
+-    cp -r locales resources{,.pak} $out/opt/zap-chip
+-    popd
+-
+-    rm $out/bin/zap
+-    makeWrapper '${lib.getExe electron}' "$out/bin/zap" \
+-      --add-flags $out/opt/zap-chip/resources/app.asar \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+-      --set-default ELECTRON_IS_DEV 0 \
+-      --inherit-argv0
+   '';
+ 
+   meta = {
+@@ -92,7 +68,7 @@ buildNpmPackage rec {
+     homepage = "https://github.com/project-chip/zap";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ symphorien ];
+-    mainProgram = "zap" + lib.optionalString (!withGui) "-cli";
++    mainProgram = "zap-cli";
+     broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6d85a8eecd08..3ff87caead2e 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2626,6 +2626,7 @@ mapAliases {
+   zabbix72 = throw "'zabbix72' was removed as it has reached its end of life"; # Added 2026-02-11
+   zandronum-alpha = throw "'zandronum-alpha' has been removed as it was broken and the stable version has caught up"; # Added 2025-10-19
+   zandronum-alpha-server = throw "'zandronum-alpha-server' has been removed as it was broken and the stable version has caught up"; # Added 2025-10-19
++  zap-chip-gui = throw "the gui variant of zap-chip was removed as it was not really functional"; # Added 2026-05-30
+   zbackup = throw "'zbackup' has been removed due to being unmaintained upstream"; # Added 2025-08-22
+   zdoom = throw "'zdoom' has been removed as it was broken and unmaintained upstream. Consider using UZDoom instead."; # Added 2026-04-04
+   zeal-qt5 = warnAlias "'zeal-qt5' has been removed from nixpkgs. Please use 'zeal' instead" zeal; # Added 2025-08-31
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 412eb9b256dd..6e75afea6859 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11778,8 +11778,6 @@ with pkgs;
+ 
+   yamale = with python3Packages; toPythonApplication yamale;
+ 
+-  zap-chip-gui = zap-chip.override { withGui = true; };
+-
+   myEnvFun = callPackage ../misc/my-env {
+     inherit (stdenv) mkDerivation;
+   };
