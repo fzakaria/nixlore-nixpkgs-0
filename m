@@ -1,62 +1,72 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] criu: add patch to prevent build failures with newer glibc
-Date: Sat, 30 May 2026 19:47:34 +0000
-Message-ID: <526097.patch.bb538ea125c6@nixpkgs.nixlore.dev>
-In-Reply-To: <526097@nixpkgs.nixlore.dev>
-References: <526097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.fff-nvim: 0.8.0 -> 0.8.4
+Date: Sat, 30 May 2026 19:47:46 +0000
+Message-ID: <526098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526097/commits/bb538ea125c6a3a9d157daeae1671b821b9c3c8f
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526098
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In file included from criu/pie/parasite.c:10:
-criu/include/linux/rseq.h:33:1: error: conflicting redefinition of enum 'enum rseq_flags'
-   33 | };
-      | ^
-criu/include/linux/rseq.h:39:1: error: conflicting redefinition of enum 'enum rseq_cs_flags_bit'
-   39 | };
-      | ^
-criu/include/linux/rseq.h:45:1: error: conflicting redefinition of enum 'enum rseq_cs_flags'
-   45 | };
-      | ^
-cc1: note: unrecognized command-line option '-Wno-unknown-warning-option' may have been intended to silence earlier diagnostics
-make[2]: *** [/build/criu-4.1.1-source/scripts/nmk/scripts/build.mk:119: criu/pie/parasite.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-make[1]: *** [criu/Makefile:59: pie] Error 2
-make: *** [Makefile:276: criu] Error 2
+https://github.com/dmtrKovalenko/fff/compare/v0.8.0...v0.8.4
 
-See https://github.com/checkpoint-restore/criu/pull/2920
+Skipped the `drop_during_post_scan_does_not_crash` test recently added upstream, which failed locally when building:
+```
+nix build .#vimPlugins.fff-nvim --impure
+error: Cannot build '/nix/store/rc9qv0wbyyzy100jwc6qkagnpj7bjfxa-fff-nvim-lib-0.8.4.drv'.
+       Reason: builder failed with exit code 101.
+       Output paths:
+         /nix/store/2s0kj741qi8cmhbl82z27pbnydyvjr9l-fff-nvim-lib-0.8.4
+...
+       > thread 'drop_during_post_scan_does_not_crash' (8742) panicked at crates/fff-core/tests/fuzz_file_operations.rs:854:5:
+       > Test didn't catch post_scan_indexing_active=true in any round. The test is not exercising the race. (0/10)
+...
+       > error: test failed, to rerun pass `-p fff-search --test fuzz_file_operations`
+error: Cannot build '/nix/store/p5z6lagm8b5hh6ccvgm1rqqqmri019bi-vimplugin-fff.nvim-0.8.4.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/5rbn18aycz6chkpqs24xgbx19iw77gbm-vimplugin-fff.nvim-0.8.4
+❌ git+file:///home/bridgesense/Documents/Tools/nixpkgs?shallow=1#vimPlugins.fff-nvim
+error: Build failed due to failed dependency
+```
+This test depends on catching a race window and is not deterministic:
+https://github.com/dmtrKovalenko/fff/blob/5e53b6e8cf83913d51a63b54f606b07d6e4de4bc/crates/fff-core/tests/fuzz_file_operations.rs#L779
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/cr/criu/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/by-name/cr/criu/package.nix b/pkgs/by-name/cr/criu/package.nix
-index e07949b6b5a4..ddf9248caa43 100644
---- a/pkgs/by-name/cr/criu/package.nix
-+++ b/pkgs/by-name/cr/criu/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  fetchpatch2,
-   protobuf,
-   protobufc,
-   asciidoc,
-@@ -38,6 +39,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-SfpJskXX7r3jbAwgZl2qpa7j1M4i8/sV6rlAWiUEoQs=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      name = "conflicting-redefinition-of-rseq-enums.patch";
-+      url = "https://github.com/checkpoint-restore/criu/commit/3f3acc3200a23140abaa32a2017ae159d3c2d02c.patch?full_index=1";
-+      hash = "sha256-J8n4TjqjzJLLULnpJdR/6YWa/8moFQMn+wNo4a0otgE=";
-+    })
-+  ];
-+
-   enableParallelBuilding = true;
-   depsBuildBuild = [
-     protobufc
+GitHub: https://github.com/NixOS/nixpkgs/pull/526098
+base-commit: 5e4e63c9159e6f67ebea334c182cda8183286a3c
