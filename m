@@ -1,38 +1,15 @@
-From: "Conor" <conorboyle07@protonmail.com>
+From: "haruki7049" <haruki7049@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glaze: 7.7.0 -> 7.7.1
-Date: Sat, 30 May 2026 11:33:43 +0000
-Message-ID: <525924.patch.03f15a1233ca@nixpkgs.nixlore.dev>
-In-Reply-To: <525924@nixpkgs.nixlore.dev>
-References: <525924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algia: 0.0.120 -> 0.0.121
+Date: Sat, 30 May 2026 11:34:46 +0000
+Message-ID: <525711.c4582697958@nixpkgs.nixlore.dev>
+In-Reply-To: <525711@nixpkgs.nixlore.dev>
+References: <525711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525924/commits/03f15a1233ca2ff3cccf4c0acc4aa08b2aab1f90
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525711#issuecomment-4582697958
+X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glaze/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
-index ee8a4aba63ba..5bdb15fb4c67 100644
---- a/pkgs/by-name/gl/glaze/package.nix
-+++ b/pkgs/by-name/gl/glaze/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glaze";
--  version = "7.7.0";
-+  version = "7.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "stephenberry";
-     repo = "glaze";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CxuNDOjdF6zYs0zRptqNJgfQondUSaN1AZanksG4U8s=";
-+    hash = "sha256-CfN2mv1s+yv2HvRLBZhHUHBNfsgRzTT7USNYkkahh8M=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+@NixOS/nixpkgs-merge-bot merge
