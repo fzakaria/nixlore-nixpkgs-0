@@ -1,48 +1,57 @@
-From: "nyxar77" <nyxar77@users.noreply.github.com>
+From: "fe2-Nyxar" <nyxar49@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.reactive-nvim: init at unstable-2026-05-30
-Date: Sat, 30 May 2026 17:31:00 +0000
-Message-ID: <526045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.reactive-nvim: init at 1.2.1
+Date: Sat, 30 May 2026 17:31:01 +0000
+Message-ID: <526045.patch.dc9955b2159c@nixpkgs.nixlore.dev>
+In-Reply-To: <526045@nixpkgs.nixlore.dev>
+References: <526045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526045/commits/dc9955b2159cdeae8fa2f8dfd3c60a98e2895aa8
 X-GitHub-Login: nyxar77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `vimPlugins.reactive-nvim` a Neovim plugin that applies dynamic highlights
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/rasulomaroff/reactive.nvim
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526045
-base-commit: 100a11640768c90cef653add3daa573914dd3b3f
+ .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names           |  1 +
+ 2 files changed, 15 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index b28476267150..2aad4186b645 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -15358,6 +15358,20 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  reactive-nvim = buildVimPlugin {
++    pname = "reactive.nvim";
++    version = "1.2.1";
++    src = fetchFromGitHub {
++      owner = "rasulomaroff";
++      repo = "reactive.nvim";
++      tag = "v1.2.1";
++      hash = "sha256-LZCCboM/fw+Kw6wVskrPs6nr4SFLoD0pi6EMxSIGelw=";
++    };
++    meta.homepage = "https://github.com/rasulomaroff/reactive.nvim/";
++    meta.license = getLicenseFromSpdxId "Apache-2.0";
++    meta.hydraPlatforms = [ ];
++  };
++
+   readline-vim = buildVimPlugin {
+     pname = "readline.vim";
+     version = "0-unstable-2023-03-09";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index f09f6a5ef4c7..9d98d2d27261 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1095,6 +1095,7 @@ https://github.com/winston0410/range-highlight.nvim/,,
+ https://github.com/kelly-lin/ranger.nvim/,,
+ https://github.com/rafaqz/ranger.vim/,,
+ https://github.com/vim-scripts/rcshell.vim/,,
++https://github.com/rasulomaroff/reactive.nvim/,,
+ https://github.com/ryvnf/readline.vim/,,
+ https://github.com/theprimeagen/refactoring.nvim/,,
+ https://github.com/mawkler/refjump.nvim/,,
