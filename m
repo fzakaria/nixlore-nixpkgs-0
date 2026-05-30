@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.btrfs: modernize and migrate to pyproject
-Date: Sat, 30 May 2026 21:53:42 +0000
-Message-ID: <523001.r4396044730@nixpkgs.nixlore.dev>
-In-Reply-To: <523001@nixpkgs.nixlore.dev>
-References: <523001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xandikos: 0.3.4 -> 0.4.0
+Date: Sat, 30 May 2026 21:54:33 +0000
+Message-ID: <522712.merged.1780178073@nixpkgs.nixlore.dev>
+In-Reply-To: <522712@nixpkgs.nixlore.dev>
+References: <522712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523001#pullrequestreview-4396044730
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522712
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as 27e7745e3f5abffb17db0bb73b0defceb5317991.
