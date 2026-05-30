@@ -1,15 +1,24 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-table-mode: override license to mit
-Date: Sat, 30 May 2026 01:04:38 +0000
-Message-ID: <525782.merged.1780103078@nixpkgs.nixlore.dev>
-In-Reply-To: <525782@nixpkgs.nixlore.dev>
-References: <525782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] vimPlugins.vim-table-mode: override license to mit
+Date: Sat, 30 May 2026 01:05:20 +0000
+Message-ID: <525794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525782
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525794
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fce1b2e79c51178d69f7a429a9f5d6f454eab2e9.
+Bot-based backport to `release-26.05`, triggered by a label in #525782.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/525794
+base-commit: 73b63a1840982e993914396d2d07b22b826250e0
