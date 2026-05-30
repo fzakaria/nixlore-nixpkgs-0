@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bincopy: 20.1.0 -> 20.1.1
-Date: Fri, 29 May 2026 22:08:36 +0000
-Message-ID: <497836.closed.1780092516@nixpkgs.nixlore.dev>
-In-Reply-To: <497836@nixpkgs.nixlore.dev>
-References: <497836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/home-assistant: open sonos component specific ports when in use and openFirewall is true
+Date: Sat, 30 May 2026 20:00:40 +0000
+Message-ID: <497705.r4395889888@nixpkgs.nixlore.dev>
+In-Reply-To: <497705@nixpkgs.nixlore.dev>
+References: <497705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497836
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497705#pullrequestreview-4395889888
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
