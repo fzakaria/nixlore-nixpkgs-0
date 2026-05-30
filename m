@@ -1,17 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hermes-wireshare: a gnutella/torrent servent and edonkey client in java - version 7.0
-Date: Sat, 30 May 2026 19:28:56 +0000
-Message-ID: <525871.c4584131236@nixpkgs.nixlore.dev>
-In-Reply-To: <525871@nixpkgs.nixlore.dev>
-References: <525871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anystyle-cli: move to by-name
+Date: Sat, 30 May 2026 19:30:40 +0000
+Message-ID: <526012.merged.1780169440@nixpkgs.nixlore.dev>
+In-Reply-To: <526012@nixpkgs.nixlore.dev>
+References: <526012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525871#issuecomment-4584131236
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526012
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's a difference between reading the Nix contribution guide and reading it _properly_.
-
-And actually following it after that. At the very least, the commit naming does not follow the convention described in the contribution guide (which you by now have read properly?). The PR naming is also greatly unhelpful. Imagine you're running a grocery store and tomatoes arrive in a box labeled "grocery store" instead of "tomatoes".
+Merged into master as adbcc70828e2a6f74b7952ab1ece9e5c1ed2b457.
