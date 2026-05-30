@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml-server: 1.2026.3 -> 1.2026.5
-Date: Sat, 30 May 2026 21:07:25 +0000
-Message-ID: <525837.merged.1780175245@nixpkgs.nixlore.dev>
-In-Reply-To: <525837@nixpkgs.nixlore.dev>
-References: <525837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiopylgtv: migrate to pyproject
+Date: Sat, 30 May 2026 21:09:44 +0000
+Message-ID: <525733.merged.1780175384@nixpkgs.nixlore.dev>
+In-Reply-To: <525733@nixpkgs.nixlore.dev>
+References: <525733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525837
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525733
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2275b25eec45e2046ac321da77cab18c2822689e.
+Merged into master as 345ba04a92b0033a5cc446384c7e75cc9ddcc56c.
