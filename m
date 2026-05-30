@@ -1,34 +1,29 @@
-From: "lucasfcnunes" <lucasfcnunes@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] dnscrypt-proxy: fix `.settings` type
-Date: Sat, 30 May 2026 18:34:57 +0000
-Message-ID: <523222.c4583763019@nixpkgs.nixlore.dev>
-In-Reply-To: <523222@nixpkgs.nixlore.dev>
-References: <523222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libglycin{,-gtk4}: fix cross compilation, enable strictDeps
+Date: Sat, 30 May 2026 19:55:41 +0000
+Message-ID: <523487.rc3329229314@nixpkgs.nixlore.dev>
+In-Reply-To: <523487.rc3323975709@nixpkgs.nixlore.dev>
+References: <523487@nixpkgs.nixlore.dev> <523487.rc3323975709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523222#issuecomment-4583763019
-X-GitHub-Login: lucasfcnunes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523487#discussion_r3329229314
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#523222](https://github.com/NixOS/nixpkgs/pull/523222)
+> diff --git a/pkgs/by-name/li/libglycin-gtk4/package.nix b/pkgs/by-name/li/libglycin-gtk4/package.nix
+> @@ -79,13 +79,18 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    '';
+>  
+>    postFixup = ''
+>      # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+>      moveToOutput "share/doc" "$devdoc"
+>    '';
+>  
+> +  env.CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Maybe it'd be better to consult directly `lib/systems/default.nix`:
 
-Command: `nixpkgs-review pr 523222 -p dnscrypt-proxy -p nixosTests.dnscrypt-proxy`
-Commit: [`ada5d405ac63aa5c230eda64a2bccfd76d02da7b`](https://github.com/NixOS/nixpkgs/commit/ada5d405ac63aa5c230eda64a2bccfd76d02da7b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ada5d405ac63aa5c230eda64a2bccfd76d02da7b..pull/523222/head))
-Merge: [`279407f46f9c54e9db19cc0af8d74331bc5b9090`](https://github.com/NixOS/nixpkgs/commit/279407f46f9c54e9db19cc0af8d74331bc5b9090)
-
-Logs: https://github.com/lucasfcnunes/nixpkgs-review-gha/actions/runs/26691321560
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.dnscrypt-proxy
-
-  :white_check_mark: 1 package built:
-
-- dnscrypt-proxy
+https://github.com/NixOS/nixpkgs/blob/0fc40f131093260574e4b30a5b52c1716b2dc569/lib/systems/default.nix#L536-L545
