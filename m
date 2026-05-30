@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-05-20 -> 0-unstable-2026-05-29
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_vintagestory:_1.22.2_=E2=86=92_1.22.3?=
 Date: Sat, 30 May 2026 15:00:48 +0000
-Message-ID: <525823.c4583174396@nixpkgs.nixlore.dev>
-In-Reply-To: <525823@nixpkgs.nixlore.dev>
-References: <525823@nixpkgs.nixlore.dev>
+Message-ID: <525965.r4395534210@nixpkgs.nixlore.dev>
+In-Reply-To: <525965@nixpkgs.nixlore.dev>
+References: <525965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525823#issuecomment-4583174396
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525965#pullrequestreview-4395534210
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Thanks for quickly responding to the upstream bump!
