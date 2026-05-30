@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "savtrip" <savtrip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deezer-desktop: 7.1.200 -> 7.1.220
-Date: Sat, 30 May 2026 19:49:07 +0000
-Message-ID: <525819.c4584256533@nixpkgs.nixlore.dev>
-In-Reply-To: <525819@nixpkgs.nixlore.dev>
-References: <525819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.161.1 -> 0.162.1
+Date: Sat, 30 May 2026 19:54:15 +0000
+Message-ID: <525922.r4395875513@nixpkgs.nixlore.dev>
+In-Reply-To: <525922@nixpkgs.nixlore.dev>
+References: <525922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525819#issuecomment-4584256533
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525922#pullrequestreview-4395875513
+X-GitHub-Login: savtrip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #526100
+Approved.
+
+Reviewed-by: savtrip <savtrip@users.noreply.github.com>
