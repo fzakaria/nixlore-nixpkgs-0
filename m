@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-dock-hyprland: 0.4.9 -> 0.4.11
-Date: Sun, 31 May 2026 01:37:07 +0000
-Message-ID: <526190.patch.c6259aa239bc@nixpkgs.nixlore.dev>
-In-Reply-To: <526190@nixpkgs.nixlore.dev>
-References: <526190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqmi: add gi-docgen to buildInputs for host pkg-config lookup
+Date: Sun, 31 May 2026 01:37:45 +0000
+Message-ID: <526181.c4585389009@nixpkgs.nixlore.dev>
+In-Reply-To: <526181@nixpkgs.nixlore.dev>
+References: <526181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526190/commits/c6259aa239bc687967d4594321c98d8260f5cb68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526181#issuecomment-4585389009
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nw/nwg-dock-hyprland/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
-index 35652b255786..2c369df8500b 100644
---- a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
-+++ b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nwg-dock-hyprland";
--  version = "0.4.9";
-+  version = "0.4.11";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = "nwg-dock-hyprland";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-c2rLNHlC03Lt9y1mCL52zZWD2WFiMQBuWOujErp2k44=";
-+    hash = "sha256-bd/FLQJFn1NERjPvz/wCgjUC88gK+QumIk11vdmjPkY=";
-   };
- 
--  vendorHash = "sha256-uHxH3g0pcfA5emF4LpvjYsSocjoFtk2p57JRSsY/PKY=";
-+  vendorHash = "sha256-AJGyBCTWtgTpn+e4HLlX/8EgWITw25py4UJJJDLhoOM=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526181 --checkout commit --package libqmi --package modemmanager --package fwupd.passthru.tests --package fwupd --package lpac --package libssc`
+Commit: `66075fce4ea49212d951e4ff579f497627c9f2c5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- fwupd
+- fwupd.passthru.tests.installedTests
+- fwupd.passthru.tests.passthruMatches
+- libqmi
+- libssc
+- lpac
+- modemmanager
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- fwupd
+- fwupd.passthru.tests.installedTests
+- fwupd.passthru.tests.passthruMatches
+- libqmi
+- libssc
+- lpac
+- modemmanager
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lpac
