@@ -1,20 +1,28 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "WiredMic" <WiredMic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.warp: skip tests on darwin due to sandbox
-Date: Sun, 31 May 2026 15:36:29 +0000
-Message-ID: <526369.r4397136794@nixpkgs.nixlore.dev>
-In-Reply-To: <526369@nixpkgs.nixlore.dev>
-References: <526369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moodle: update documentRoot path to /public
+Date: Sun, 31 May 2026 15:37:38 +0000
+Message-ID: <526393.c4587176958@nixpkgs.nixlore.dev>
+In-Reply-To: <526393@nixpkgs.nixlore.dev>
+References: <526393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526369#pullrequestreview-4397136794
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526393#issuecomment-4587176958
+X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Yeah let's do this change. 
-The rebuilds are darwin-only so maybe we merge straight to master?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: alexfmpe <alexfmpe@users.noreply.github.com>
+Command: `nixpkgs-review pr 526393`
+Commit: `f918693e37c32e943f919b98c97adad4df6a09d0`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
