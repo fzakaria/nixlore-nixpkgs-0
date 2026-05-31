@@ -1,19 +1,29 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapQtAppsHook: support structuredAttrs
+Subject: Re: [PATCH 0/1] [Backport release-25.11] fflogs: 9.3.17 -> 9.3.61
 Date: Sun, 31 May 2026 10:23:46 +0000
-Message-ID: <526277.c4586408418@nixpkgs.nixlore.dev>
-In-Reply-To: <526277@nixpkgs.nixlore.dev>
-References: <526277@nixpkgs.nixlore.dev>
+Message-ID: <526279.c4586408416@nixpkgs.nixlore.dev>
+In-Reply-To: <526279@nixpkgs.nixlore.dev>
+References: <526279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526277#issuecomment-4586408418
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526279#issuecomment-4586408416
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to include a test, does anyone know where this hook's tests live?
+@keysmashes wants to merge this PR.
 
-~~Drafting for now as the fix may be incomplete: https://github.com/NixOS/nixpkgs/pull/461881#discussion_r3330046882~~
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: keysmashes is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: keysmashes is a maintainer of all touched packages on the release-25.11 branch.
 
-EDIT: I couldn't find any existing qt hook tests, so I added passthru tests and exposed them to the top-level in `pkgs/test/default.nix`.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
