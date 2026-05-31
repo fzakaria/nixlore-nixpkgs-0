@@ -1,17 +1,28 @@
-From: "anglesideangle" <anglesideangle@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc: create uninitialized /etc/machine-id with readonly /etc/
-Date: Sat, 30 May 2026 21:56:53 +0000
-Message-ID: <523894.c4584969584@nixpkgs.nixlore.dev>
-In-Reply-To: <523894@nixpkgs.nixlore.dev>
-References: <523894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.143.0 -> 1.144.0
+Date: Sun, 31 May 2026 06:53:35 +0000
+Message-ID: <524029.c4585987534@nixpkgs.nixlore.dev>
+In-Reply-To: <524029@nixpkgs.nixlore.dev>
+References: <524029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523894#issuecomment-4584969584
-X-GitHub-Login: anglesideangle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524029#issuecomment-4585987534
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reference to nix-community/preservation. I used the same approach with systemd-tmpfiles to initialize /var/lib/nixos/machine-id.
+## `nixpkgs-review` result
 
-This is outside the scope of the PR, but perhaps it would be beneficial to bring something similar to the preservation library into core nixos?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 524029`
+Commit: `7dfad65ff7b47b3eb0282593da7f67a5625e5895`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- victoriametrics
+- vmagent
