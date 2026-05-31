@@ -1,48 +1,45 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avfs: migrate to fuse3
-Date: Sun, 31 May 2026 05:14:16 +0000
-Message-ID: <526219.patch.bb3e3431e640@nixpkgs.nixlore.dev>
-In-Reply-To: <526219@nixpkgs.nixlore.dev>
-References: <526219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] treewide: move to by-name part 5
+Date: Sun, 31 May 2026 05:18:55 +0000
+Message-ID: <526217.c4585790252@nixpkgs.nixlore.dev>
+In-Reply-To: <526217@nixpkgs.nixlore.dev>
+References: <526217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526219/commits/bb3e3431e640a2a071346d9baca8f93de24255ee
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526217#issuecomment-4585790252
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/av/avfs/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/av/avfs/package.nix b/pkgs/by-name/av/avfs/package.nix
-index 0a01dd6b4f6d..2b8204f131d8 100644
---- a/pkgs/by-name/av/avfs/package.nix
-+++ b/pkgs/by-name/av/avfs/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchurl,
-   pkg-config,
--  fuse,
-+  fuse3,
-   xz,
-   zlib,
- }:
-@@ -19,11 +19,15 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
--    fuse
-+    fuse3
-     xz
-     zlib
-   ];
- 
-+  env = lib.optionalAttrs stdenv.cc.isClang {
-+    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-function-pointer-types";
-+  };
-+
-   configureFlags = [
-     "--enable-library"
-     "--enable-fuse"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 526217`
+Commit: [`bcb6a9d3320a67b75a68fa4c468016b85f5c6c32`](https://github.com/NixOS/nixpkgs/commit/bcb6a9d3320a67b75a68fa4c468016b85f5c6c32) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bcb6a9d3320a67b75a68fa4c468016b85f5c6c32..pull/526217/head))
+Merge: [`64bc233d22577b9c7eaa461e747da6a5d2f2f775`](https://github.com/NixOS/nixpkgs/commit/64bc233d22577b9c7eaa461e747da6a5d2f2f775)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/26703986398
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- subsurface
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- subsurface
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
