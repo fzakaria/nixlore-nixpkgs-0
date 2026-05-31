@@ -1,31 +1,51 @@
-From: "ony" <ony@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services/networking/wpa_supplicant.nix: failed chown due to Read-only file system
-Date: Sun, 31 May 2026 20:34:38 +0000
-Message-ID: <526488.c4588003067@nixpkgs.nixlore.dev>
-In-Reply-To: <526488@nixpkgs.nixlore.dev>
-References: <526488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boxfs: drop
+Date: Sun, 31 May 2026 20:36:23 +0000
+Message-ID: <526495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526488#issuecomment-4588003067
-X-GitHub-Login: ony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526495
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like problem is
+Related to #526161
+Depends on unsupported fuse2 and unmaintained upstream.
 
-https://github.com/NixOS/nixpkgs/blob/b51242d7d43689db2f3be91bd05d5b24fbb469c4/nixos/modules/services/networking/wpa_supplicant.nix#L157-L161
+## Things done
 
-when `extraConfigFiles` point inside of `/etc/wpa_supplicant` this breaks that `chown -R`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-https://github.com/NixOS/nixpkgs/blob/b51242d7d43689db2f3be91bd05d5b24fbb469c4/nixos/modules/services/networking/wpa_supplicant.nix#L122-L126
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Note that `/etc/wpa_supplicant` already bound read-write
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-https://github.com/NixOS/nixpkgs/blob/b51242d7d43689db2f3be91bd05d5b24fbb469c4/nixos/modules/services/networking/wpa_supplicant.nix#L148-L149
-
-So not having read-only bind would avoid issue and will work for users trying same migration path I choose.
-
-I'm not sure what was intent of `chmod` on folder recursively. If it was only to change permissions on folder as in case with `/run/wpa_supplicant/client` then dropping `-R` would work too.
-
-https://github.com/NixOS/nixpkgs/blob/b51242d7d43689db2f3be91bd05d5b24fbb469c4/nixos/modules/services/networking/wpa_supplicant.nix#L128-L132
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526495
+base-commit: 78011ee1304137d0bd05c23b01a62a7e20ae88cc
