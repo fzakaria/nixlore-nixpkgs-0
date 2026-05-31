@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] ladybird: fix wrong icu error
-Date: Sun, 31 May 2026 14:41:44 +0000
-Message-ID: <526377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ladybird: add maintainer schembriaiden
+Date: Sun, 31 May 2026 14:41:45 +0000
+Message-ID: <526377.patch.c4d38474d3de@nixpkgs.nixlore.dev>
+In-Reply-To: <526377@nixpkgs.nixlore.dev>
+References: <526377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526377/commits/c4d38474d3dee9cd04007a0b1c53758bca71acc7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523175.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6ac6e68eb0d375e544f55d261c7b2072919b289c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526377
-base-commit: a10b19c5f15f367e30c5ec9c37c691739fc71cf6
+ pkgs/by-name/la/ladybird/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
+index 8c74b38a637f..f31731a18c96 100644
+--- a/pkgs/by-name/la/ladybird/package.nix
++++ b/pkgs/by-name/la/ladybird/package.nix
+@@ -179,6 +179,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       fgaz
+       jk
++      schembriaiden
+     ];
+     platforms = [
+       "x86_64-linux"
