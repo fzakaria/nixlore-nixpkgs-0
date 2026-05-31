@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.oref_alert: 6.18.3 -> 6.20.0
-Date: Sun, 31 May 2026 05:24:54 +0000
-Message-ID: <526220.patch.cd5a3d279482@nixpkgs.nixlore.dev>
-In-Reply-To: <526220@nixpkgs.nixlore.dev>
-References: <526220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aefs: drop
+Date: Sun, 31 May 2026 05:25:01 +0000
+Message-ID: <526221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526220/commits/cd5a3d27948271643c85544084231d92720487f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526221
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/oref_alert/package.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Related to #526161
+Depends on unsupported fuse2 and unmaintained upstream.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-index e1af2e00991a..2fd85215f12d 100644
---- a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-@@ -15,13 +15,13 @@
- buildHomeAssistantComponent rec {
-   owner = "amitfin";
-   domain = "oref_alert";
--  version = "6.18.3";
-+  version = "6.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "amitfin";
-     repo = "oref_alert";
-     tag = "v${version}";
--    hash = "sha256-gF8JemhOxnwDHoMcC3Znp9lx92bPdRk/a8e3Upbhb+o=";
-+    hash = "sha256-bQGviqvDFzkp64H4lxAvxP2UrAgFj0iFJ+QF+1GTGA4=";
-   };
- 
-   # Do not publish cards, currently broken, attempting to write to nix store.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526221
+base-commit: 711ab3d132e5d30803ffad7cf7095bfb1dab44d9
