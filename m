@@ -1,115 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.quack-kernels: init at 0.5.0
-Date: Sun, 31 May 2026 19:07:12 +0000
-Message-ID: <526459.patch.72acec2c9f0c@nixpkgs.nixlore.dev>
-In-Reply-To: <526459@nixpkgs.nixlore.dev>
-References: <526459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] octavePackages.netcdf: Fix build & test, 1.0.19 -> 1.0.20
+Date: Sun, 31 May 2026 19:07:34 +0000
+Message-ID: <526460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526459/commits/72acec2c9f0c8b3c56abbdbd6bf17fd01cdbc272
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526460
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sizhe Zhao <prc.zhao@outlook.com>
----
- .../python-modules/quack-kernels/default.nix  | 75 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/python-modules/quack-kernels/default.nix
+Bootstrap sources ourselves rather than relying on ones shipped with the package.
 
-diff --git a/pkgs/development/python-modules/quack-kernels/default.nix b/pkgs/development/python-modules/quack-kernels/default.nix
-new file mode 100644
-index 000000000000..b817693d6d55
---- /dev/null
-+++ b/pkgs/development/python-modules/quack-kernels/default.nix
-@@ -0,0 +1,75 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  apache-tvm-ffi,
-+  einops,
-+  nvidia-cutlass-dsl,
-+  torch,
-+  torch-c-dlpack-ext,
-+
-+  # optional-dependencies
-+  # nvidia-matmul-heuristics,
-+  jax,
-+  # jax-tvm-ffi,
-+  pandas,
-+}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "quack-kernels";
-+  version = "0.5.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Dao-AILab";
-+    repo = "quack";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Y56jJUTn/HopOe0yNxxxwMf+abXSdzTa8+YoiHd/rFE=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    apache-tvm-ffi
-+    einops
-+    nvidia-cutlass-dsl
-+    torch
-+    torch-c-dlpack-ext
-+  ];
-+
-+  optional-dependencies = {
-+    heuristics = [
-+      # nvidia-matmul-heuristics
-+    ];
-+    jax = [
-+      jax
-+      # jax-tvm-ffi
-+    ];
-+    bench = [
-+      pandas
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "quack" ];
-+
-+  # Fatal Python error: Aborted
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Quirky Assortment of CuTe Kernels";
-+    homepage = "https://github.com/Dao-AILab/quack";
-+    changelog = "https://github.com/Dao-AILab/quack/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      GaetanLepage
-+      prince213
-+    ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2fe8b765a2a3..952222f576e5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16680,6 +16680,8 @@ self: super: with self; {
- 
-   qtpy = callPackage ../development/python-modules/qtpy { };
- 
-+  quack-kernels = callPackage ../development/python-modules/quack-kernels { };
-+
-   quadprog = callPackage ../development/python-modules/quadprog { };
- 
-   qualysclient = callPackage ../development/python-modules/qualysclient { };
+Incorporates the update in #526400.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526460
+base-commit: 95937930d2e94710df794ad6888053c5ace82f6f
