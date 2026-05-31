@@ -1,50 +1,55 @@
-From: "fabiob" <fabiob@users.noreply.github.com>
+From: "Fabio Batista" <fabio@atelie.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gpaste:_45.3_=E2=86=92_45.5?=
-Date: Sun, 31 May 2026 20:10:02 +0000
-Message-ID: <526489@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gpaste:_45.3_=E2=86=92_45.5?=
+Date: Sun, 31 May 2026 20:10:03 +0000
+Message-ID: <526489.patch.b88091931b9a@nixpkgs.nixlore.dev>
+In-Reply-To: <526489@nixpkgs.nixlore.dev>
+References: <526489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526489/commits/b88091931b9a6c2993cd8aa98051909b790421df
 X-GitHub-Login: fabiob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds GNOME 50 support, also add myself as a maintainer.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Adds GNOME 50 support.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526489
-base-commit: f98ba8e0b9dbcacab752dec8a37c19fc8d28497b
+ pkgs/by-name/gp/gpaste/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/gp/gpaste/package.nix b/pkgs/by-name/gp/gpaste/package.nix
+index f71819236b18..3935301cd1b7 100644
+--- a/pkgs/by-name/gp/gpaste/package.nix
++++ b/pkgs/by-name/gp/gpaste/package.nix
+@@ -20,11 +20,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gpaste";
+-  version = "45.3";
++  version = "45.5";
+ 
+   src = fetchurl {
+     url = "https://www.imagination-land.org/files/gpaste/GPaste-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-UU8pw7bqEwg2Vh7S6GTx8swI/2IhlwjQgkGNZCzoMwc=";
++    hash = "sha256-seoPqmec9F4/zwmLjpAOUBBIVvLbFRMVPZ3jcloRrZE=";
+   };
+ 
+   patches = [
+@@ -36,10 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     substituteInPlace src/libgpaste/gpaste/gpaste-settings.c \
+       --subst-var-by gschemasCompiled ${glib.makeSchemaPath (placeholder "out") "${finalAttrs.pname}-${finalAttrs.version}"}
+-
+-    substituteInPlace src/gnome-shell/metadata.json.in --replace-fail \
+-      '"shell-version": [ "45", "46", "47", "48" ],' \
+-      '"shell-version": [ "45", "46", "47", "48", "49" ],'
+   '';
+ 
+   nativeBuildInputs = [
+@@ -90,5 +86,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.bsd2;
+     platforms = lib.platforms.linux;
+     teams = [ lib.teams.gnome ];
++    maintainers = with lib.maintainers; [ fabiob ];
+   };
+ })
