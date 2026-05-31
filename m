@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.opera: 0-unstable-2026-04-10 -> 0-unstable-2026-05-30
-Date: Sun, 31 May 2026 09:28:02 +0000
-Message-ID: <526269.patch.2c16d74adf26@nixpkgs.nixlore.dev>
-In-Reply-To: <526269@nixpkgs.nixlore.dev>
-References: <526269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] rgx: 0.12.1 -> 0.12.3
+Date: Sun, 31 May 2026 09:29:20 +0000
+Message-ID: <526187.c4586297281@nixpkgs.nixlore.dev>
+In-Reply-To: <526187@nixpkgs.nixlore.dev>
+References: <526187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526269/commits/2c16d74adf262441829137f5fa2ecc793ec82e24
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526187#issuecomment-4586297281
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/opera.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Cameo007 wants to merge this PR.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/opera.nix b/pkgs/applications/emulators/libretro/cores/opera.nix
-index 9b1d5daa9d19..ff06084247b9 100644
---- a/pkgs/applications/emulators/libretro/cores/opera.nix
-+++ b/pkgs/applications/emulators/libretro/cores/opera.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "opera";
--  version = "0-unstable-2026-04-10";
-+  version = "0-unstable-2026-05-30";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "opera-libretro";
--    rev = "4c4ca6bf741c40715723a8b8dae4b6187ff6ac30";
--    hash = "sha256-AcuqEuK3bz+WJ0r723+w6Y9WGuNs04zUOWlQ3aMXk/U=";
-+    rev = "d0a3b910f8bef6b8d48fb5eec4ad72ea5f022394";
-+    hash = "sha256-OH9gkbMC4PJnpboiYrKV+XkQqq5ldq5tneyVJHfDzsM=";
-   };
- 
-   makefile = "Makefile";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Cameo007 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Cameo007 is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
