@@ -1,50 +1,87 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "Vladislav Grechannik" <vgrechannik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avm: init at 1.0.0
-Date: Sun, 31 May 2026 23:43:40 +0000
-Message-ID: <526548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avm: init at 1.0.0
+Date: Sun, 31 May 2026 23:43:41 +0000
+Message-ID: <526548.patch.aaad7f797d95@nixpkgs.nixlore.dev>
+In-Reply-To: <526548@nixpkgs.nixlore.dev>
+References: <526548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526548/commits/aaad7f797d955d1f980b1c60ea3f391341000e2e
 X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds software for newly released AV2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Tomas Rivera <tomas.riveral@icloud.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526548
-base-commit: baa82799b627d760265eae9965b54c180462de23
+ pkgs/by-name/av/avm/package.nix | 61 +++++++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/av/avm/package.nix
+
+diff --git a/pkgs/by-name/av/avm/package.nix b/pkgs/by-name/av/avm/package.nix
+new file mode 100644
+index 000000000000..f58f28fd1402
+--- /dev/null
++++ b/pkgs/by-name/av/avm/package.nix
+@@ -0,0 +1,61 @@
++{
++  cmake,
++  enableVmaf ? true,
++  fetchFromGitHub,
++  gitUpdater,
++  lib,
++  libvmaf,
++  perl,
++  pkg-config,
++  python3,
++  stdenv,
++  versionCheckHook,
++  yasm,
++  ...
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "avm";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "AOMediaCodec";
++    repo = "avm";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-dmMQfOP71DdjHZw6DpbiiOB5a9khIu6QnZ0F5WsMuM8=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    cmake
++    perl
++    pkg-config
++    python3
++    yasm
++  ];
++
++  propagatedBuildInputs = lib.optional enableVmaf libvmaf;
++  cmakeFlags = [
++    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
++    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
++    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
++  ]
++  ++ (lib.optional enableVmaf (lib.cmakeFeature "CONFIG_TUNE_VMAF" "1"));
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++  };
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  meta = {
++    homepage = "https://github.com/AOMediaCodec/avm";
++    description = "AVM (AOM Video Model) is the reference software for AV2 codec from Alliance for Open Media";
++    changelog = "https://github.com/AOMediaCodec/avm/blob/${finalAttrs.src.tag}/CHANGELOG";
++    license = lib.licenses.bsd3Clear;
++    maintainers = with lib.maintainers; [ VlaDexa ];
++    mainProgram = "avmenc";
++  };
++})
