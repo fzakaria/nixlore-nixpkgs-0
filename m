@@ -1,31 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leanify: 0-unstable-2025-12-12 -> 0.4.3-unstable-2025-12-12
-Date: Sun, 31 May 2026 07:59:47 +0000
-Message-ID: <526237.patch.9750fb9d1990@nixpkgs.nixlore.dev>
-In-Reply-To: <526237@nixpkgs.nixlore.dev>
-References: <526237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] tenacity: remove unused dependency pcre
+Date: Sun, 31 May 2026 08:02:27 +0000
+Message-ID: <526238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526237/commits/9750fb9d1990074b637a2f814183e4dd52959ebd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526238
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/leanify/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #525916.
 
-diff --git a/pkgs/by-name/le/leanify/package.nix b/pkgs/by-name/le/leanify/package.nix
-index e1e18a2b6a41..9e7bed6792ec 100644
---- a/pkgs/by-name/le/leanify/package.nix
-+++ b/pkgs/by-name/le/leanify/package.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation {
-   pname = "leanify";
--  version = "0-unstable-2025-12-12";
-+  version = "0.4.3-unstable-2025-12-12";
- 
-   src = fetchFromGitHub {
-     owner = "JayXon";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526238
+base-commit: 7299fb6af6f831e5b413998896533f636d8537a4
