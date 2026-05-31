@@ -1,12 +1,12 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: add peterwaller-arm
-Date: Sun, 31 May 2026 14:23:06 +0000
-Message-ID: <521691.rc3330352361@nixpkgs.nixlore.dev>
+Date: Sun, 31 May 2026 14:23:24 +0000
+Message-ID: <521691.rc3330352758@nixpkgs.nixlore.dev>
 In-Reply-To: <521691@nixpkgs.nixlore.dev>
 References: <521691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521691#discussion_r3330352361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521691#discussion_r3330352758
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
