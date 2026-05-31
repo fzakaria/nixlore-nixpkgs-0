@@ -1,63 +1,56 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ONLYOFFICE DesktopEditors: updates
-Date: Sun, 31 May 2026 12:05:29 +0000
-Message-ID: <526315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] onlyoffice-desktopeditors: 9.1.0 -> 9.4.0
+Date: Sun, 31 May 2026 12:05:30 +0000
+Message-ID: <526315.patch.c9e9fae412d7@nixpkgs.nixlore.dev>
+In-Reply-To: <526315@nixpkgs.nixlore.dev>
+References: <526315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526315/commits/c9e9fae412d76a8ddf7e83cc754a7ee40bd7c0cb
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates onlyoffice-desktopeditors and adds a NixOS module to make system-wide fonts available to onlyoffice-desktopeditors.
-
-- Updates onlyoffice-desktopeditors from 9.1.0 to 9.4.0. See  changelog https://github.com/ONLYOFFICE/DesktopEditors/blob/master/CHANGELOG.md#940
-- Adds `programs.onlyoffice` NixOS module. This is different from the `services.onlyoffice` module, which is for the web-based build.
-
-This PR replaces https://github.com/NixOS/nixpkgs/pull/498961
-
-## About fonts
-
-For a number of years, system-wide fonts, such as those installed via `fonts.packages` have been unavailable to users who run ONLYOFFICE on NixOS due to the way ONLYOFFICE loads fonts. You can read about the details here: https://github.com/ONLYOFFICE/DocumentServer/issues/1859
-
-The NixOS module included in this PR installs ONLYOFFICE in such a way that system-wide fonts are now usable within ONLYOFFICE. It does this by utilizing a new attribute added to the `onlyoffice-desktopeditors` package, which in turn makes the fonts available in the bwrap container.
-
-One downside to the implementatioin is that because ONLYOFFICE doesn't load font files which are symlinks, the fonts are dereferenced by the derivation. With large font packages, such as `google-fonts` this can take some time and use up more disk space. Disk space can be reclaimed with `nix store optimise`.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog:
+https://github.com/ONLYOFFICE/DesktopEditors/blob/master/CHANGELOG.md#940
+Diff:
+https://github.com/ONLYOFFICE/DesktopEditors/compare/v9.1.0...v9.4.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526315
-base-commit: 073f02577a8676d358c658623798db4ae8f1e63b
+ pkgs/by-name/on/onlyoffice-desktopeditors/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/on/onlyoffice-desktopeditors/package.nix b/pkgs/by-name/on/onlyoffice-desktopeditors/package.nix
+index 482374cbdd0d..e6dff5b8264e 100644
+--- a/pkgs/by-name/on/onlyoffice-desktopeditors/package.nix
++++ b/pkgs/by-name/on/onlyoffice-desktopeditors/package.nix
+@@ -28,6 +28,7 @@
+   libdrm,
+   makeWrapper,
+   libgbm,
++  libGL,
+   noto-fonts-cjk-sans,
+   nspr,
+   nss,
+@@ -78,11 +79,11 @@ let
+ 
+   derivation = stdenv.mkDerivation rec {
+     pname = "onlyoffice-desktopeditors";
+-    version = "9.1.0";
++    version = "9.4.0";
+     minor = null;
+     src = fetchurl {
+       url = "https://github.com/ONLYOFFICE/DesktopEditors/releases/download/v${version}/onlyoffice-desktopeditors_amd64.deb";
+-      hash = "sha256-D36E7hYCTJ9Lw9XnB8nxMGMJDJRhM+K+bviuM9uuzhk=";
++      hash = "sha256-QnFDToG+QrFVn9mJ0kv21BNILyeNxqXjKCAqT8Ghhkk=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -180,6 +181,7 @@ buildFHSEnv {
+     curl
+     derivation
+     noto-fonts-cjk-sans
++    libGL
+   ];
+ 
+   runScript = "/bin/onlyoffice-desktopeditors";
