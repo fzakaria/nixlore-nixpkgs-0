@@ -1,50 +1,50 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gegl: 0.4.68 -> 0.4.70
-Date: Sun, 31 May 2026 19:37:20 +0000
-Message-ID: <526475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gegl: 0.4.68 -> 0.4.70
+Date: Sun, 31 May 2026 19:37:21 +0000
+Message-ID: <526475.patch.09b3335ed413@nixpkgs.nixlore.dev>
+In-Reply-To: <526475@nixpkgs.nixlore.dev>
+References: <526475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526475/commits/09b3335ed413b92aee347ae7295ce314658ada32
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://gitlab.gnome.org/GNOME/gegl/-/compare/GEGL_0_4_68...GEGL_0_4_70
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526475
-base-commit: 05ae904d23b8e34ad9dd71c17970b2be1f5b02c4
+ pkgs/by-name/ge/gegl/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ge/gegl/package.nix b/pkgs/by-name/ge/gegl/package.nix
+index b9251fd7ed4e..e922e210584b 100644
+--- a/pkgs/by-name/ge/gegl/package.nix
++++ b/pkgs/by-name/ge/gegl/package.nix
+@@ -37,7 +37,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gegl";
+-  version = "0.4.68";
++  version = "0.4.70";
+ 
+   outputs = [
+     "out"
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://download.gimp.org/pub/gegl/${lib.versions.majorMinor finalAttrs.version}/gegl-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-UAIwm5pwEmBljos6YVQP1Wc4h875mDOOGZJSSjOyOuM=";
++    hash = "sha256-R/UNnDrs03XetIwR6/6tUtFi5PwWKks9RGGCd/H67AI=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -107,8 +107,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # Disabled due to multiple vulnerabilities, see
+     # https://github.com/NixOS/nixpkgs/pull/73586
+     "-Djasper=disabled"
+-    # Selecting platform default is broken by -Dauto_features.
+-    "-Drelocatable=disabled"
+   ]
+   ++ lib.optionals (!withLuaJIT) [
+     "-Dlua=disabled"
