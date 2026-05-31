@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayle: 0.4.1 -> 0.6.0
-Date: Sun, 31 May 2026 22:10:09 +0000
-Message-ID: <526419.c4588247244@nixpkgs.nixlore.dev>
-In-Reply-To: <526419@nixpkgs.nixlore.dev>
-References: <526419@nixpkgs.nixlore.dev>
+Subject: Re: pyLoad: Incomplete Fix for CVE-2026-33509 -storage_folder Bypass via Session Directory
+Date: Sun, 31 May 2026 22:13:57 +0000
+Message-ID: <526352.c4588256471@nixpkgs.nixlore.dev>
+In-Reply-To: <526352@nixpkgs.nixlore.dev>
+References: <526352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526419#issuecomment-4588247244
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526352#issuecomment-4588256471
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PerchunPak wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PerchunPak is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: PerchunPak is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+@fricklerhandwerk This package is [gone in 26.05](https://github.com/NixOS/nixpkgs/pull/502033) and [marked insecure on 25.11](https://github.com/NixOS/nixpkgs/pull/509009) and thus no reports should be opened for it.
