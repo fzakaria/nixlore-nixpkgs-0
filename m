@@ -1,71 +1,15 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dateutils: fix build errors
-Date: Sun, 31 May 2026 09:01:48 +0000
-Message-ID: <526257.patch.eaa3b1d4d509@nixpkgs.nixlore.dev>
-In-Reply-To: <526257@nixpkgs.nixlore.dev>
-References: <526257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] fflogs: 9.3.6 -> 9.3.17
+Date: Sun, 31 May 2026 09:02:51 +0000
+Message-ID: <526256.c4586243347@nixpkgs.nixlore.dev>
+In-Reply-To: <526256@nixpkgs.nixlore.dev>
+References: <526256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526257/commits/eaa3b1d4d5095a8821a0969981c4f029c52435fe
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526256#issuecomment-4586243347
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/dateutils/package.nix | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/da/dateutils/package.nix b/pkgs/by-name/da/dateutils/package.nix
-index 41fac34b3d23..a73c984fe2e1 100644
---- a/pkgs/by-name/da/dateutils/package.nix
-+++ b/pkgs/by-name/da/dateutils/package.nix
-@@ -2,8 +2,11 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   autoreconfHook,
-   tzdata,
-+  bison,
-+  flex,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -12,20 +15,33 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://bitbucket.org/hroptatyr/dateutils/downloads/dateutils-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-uP6gsJcUu63yArmzQ0zOa1nCgueGkmjQwIuFiA/btEY=";
-+    hash = "sha256-uP6gsJcUu63yArmzQ0zOa1nCgueGkmjQwIuFiA/btEY=";
-   };
- 
-+  patches = [
-+    # TODO: Remove when updating to the next release.
-+    (fetchpatch {
-+      url = "https://github.com/hroptatyr/dateutils/commit/b30902c2f46288b570c7fa8de06e17cc7dfd6a37.patch";
-+      hash = "sha256-38LBUv4FLpK3TTIXXvIGr0qE0CSqF2IqCbZY5RGyi6Q=";
-+    })
-+  ];
-+
-   # https://github.com/hroptatyr/dateutils/issues/148
-   postPatch = "rm test/dzone.008.ctst";
- 
--  nativeBuildInputs = [ autoreconfHook ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    flex
-+    bison
-+  ];
-   buildInputs = [ tzdata ]; # needed for datezone
-+
-   enableParallelBuilding = true;
- 
-   doCheck = true;
- 
-   meta = {
--    description = "Bunch of tools that revolve around fiddling with dates and times in the command line";
-+    description = "Command-line utilities for date and time calculations and conversions";
-     homepage = "http://www.fresse.org/dateutils/";
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.unix;
+@NixOS/nixpkgs-merge-bot merge
