@@ -1,15 +1,15 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: 1.495.0 -> 1.498.0
-Date: Sun, 31 May 2026 11:14:11 +0000
-Message-ID: <526284.c4586512209@nixpkgs.nixlore.dev>
-In-Reply-To: <526284@nixpkgs.nixlore.dev>
-References: <526284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.15.12 -> 1.15.13
+Date: Sun, 31 May 2026 11:15:13 +0000
+Message-ID: <526171.merged.1780226113@nixpkgs.nixlore.dev>
+In-Reply-To: <526171@nixpkgs.nixlore.dev>
+References: <526171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526284#issuecomment-4586512209
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526171
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as cdee51aa464feb7bd7d0ee3aaf5641e18e03582d.
