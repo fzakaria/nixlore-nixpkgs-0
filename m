@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {lemonbar,lemonbar-xft}: move to by-name
-Date: Sun, 31 May 2026 14:01:09 +0000
-Message-ID: <525985.c4586941424@nixpkgs.nixlore.dev>
-In-Reply-To: <525985@nixpkgs.nixlore.dev>
-References: <525985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boost: boost189 -> boost191
+Date: Sun, 31 May 2026 14:06:40 +0000
+Message-ID: <525607.c4586955918@nixpkgs.nixlore.dev>
+In-Reply-To: <525607@nixpkgs.nixlore.dev>
+References: <525607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525985#issuecomment-4586941424
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525607#issuecomment-4586955918
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-525985-to-release-26.05 origin/release-26.05
-cd .worktree/backport-525985-to-release-26.05
-git switch --create backport-525985-to-release-26.05
-git cherry-pick -x 25da47049d5925e7d67329d642fc3fe087d24e36
-```
+Apparently nix is busted with 1.91 due to some boost.url breakage.
