@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Pixinsight_1.9.3_=E2=86=92_1.9.4?=
-Date: Fri, 29 May 2026 10:28:26 +0000
-Message-ID: <522104.closed.1780050506@nixpkgs.nixlore.dev>
-In-Reply-To: <522104@nixpkgs.nixlore.dev>
-References: <522104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: 3.5.13 -> 3.6.14, fix update script
+Date: Sun, 31 May 2026 10:43:14 +0000
+Message-ID: <522085.c4586447078@nixpkgs.nixlore.dev>
+In-Reply-To: <522085@nixpkgs.nixlore.dev>
+References: <522085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522104
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522085#issuecomment-4586447078
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
