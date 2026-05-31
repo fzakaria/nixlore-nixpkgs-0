@@ -1,28 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] lib: remove assertMsg, throwIf, and throwIfNot usage
-Date: Sun, 31 May 2026 15:44:49 +0000
-Message-ID: <524523.rc3330493777@nixpkgs.nixlore.dev>
-In-Reply-To: <524523.patch.ed29e1b03101@nixpkgs.nixlore.dev>
-References: <524523@nixpkgs.nixlore.dev> <524523.patch.ed29e1b03101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nvidia-cutlass-dsl-libs-base: fix installation for proper discoverability
+Date: Sun, 31 May 2026 19:37:51 +0000
+Message-ID: <524544.rc3330822880@nixpkgs.nixlore.dev>
+In-Reply-To: <524544.rc3307144178@nixpkgs.nixlore.dev>
+References: <524544@nixpkgs.nixlore.dev> <524544.rc3307144178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524523#discussion_r3330493777
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524544#discussion_r3330822880
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -1614,7 +1613,9 @@ rec {
->    */
->    toCamelCase =
->      str:
-> -    lib.throwIfNot (isString str) "toCamelCase does only accepts string values, but got ${typeOf str}" (
-> +    if !(isString str) then
+> diff --git a/pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix b/pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix
+> @@ -27,9 +27,7 @@ buildPythonPackage (finalAttrs: {
+>      nvidia-cutlass-dsl-libs-base
+>    ];
+>  
+> -  # The `cutlass` module is provided by `nvidia-cutlass-dsl-libs-base` via a `.pth` file.
+> -  # pythonImportsCheck uses PYTHONPATH, which Python's site.py doesn't scan for `.pth` files.
+> -  dontUsePythonImportsCheck = true;
+> +  pythonImportsCheck = [ "cutlass" ];
 
-[nit]
-
-
-```suggestion
-    if !isString str then
-```
+Technically yes, but both packages are exposing the same module name. I agree, this choice of packaging by NVIDIA is very weird (unless I'm missing something).
