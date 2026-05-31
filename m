@@ -1,27 +1,30 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dateutils: fix build errors
-Date: Sun, 31 May 2026 20:17:27 +0000
-Message-ID: <526257.rc3330871991@nixpkgs.nixlore.dev>
-In-Reply-To: <526257.rc3330366635@nixpkgs.nixlore.dev>
-References: <526257@nixpkgs.nixlore.dev> <526257.rc3330366635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: fix shellcheck error in pre-start script
+Date: Sun, 31 May 2026 20:17:52 +0000
+Message-ID: <526430.c4587962347@nixpkgs.nixlore.dev>
+In-Reply-To: <526430@nixpkgs.nixlore.dev>
+References: <526430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526257#discussion_r3330871991
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526430#issuecomment-4587962347
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/dateutils/package.nix b/pkgs/by-name/da/dateutils/package.nix
-> @@ -12,20 +14,30 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    hash = "sha256-uP6gsJcUu63yArmzQ0zOa1nCgueGkmjQwIuFiA/btEY=";
->    };
->  
-> -  # https://github.com/hroptatyr/dateutils/issues/148
-> -  postPatch = "rm test/dzone.008.ctst";
-> +  postPatch = ''
-> +    substituteInPlace src/dexpr-scanner.l src/dexpr-parser.y \
-> +      --replace-fail "extern int yyparse()" "extern int yyparse(dexpr_t *cur);"
+## `nixpkgs-review` result
 
-Not that I know of.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 526430 -p nixosTests.adguardhome`
+Commit: [`2b5e8340c3cef3ed4266d44e8d3b5540ae504ede`](https://github.com/NixOS/nixpkgs/commit/2b5e8340c3cef3ed4266d44e8d3b5540ae504ede) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b5e8340c3cef3ed4266d44e8d3b5540ae504ede..pull/526430/head))
+Merge: [`fa8b9bc9e957dfa2d89458fb1be8f3f4cba4ba37`](https://github.com/NixOS/nixpkgs/commit/fa8b9bc9e957dfa2d89458fb1be8f3f4cba4ba37)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/26723237634
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.adguardhome
