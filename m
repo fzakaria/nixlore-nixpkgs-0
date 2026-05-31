@@ -1,16 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tetro-tui: init at 3.5.2
-Date: Sun, 31 May 2026 09:32:48 +0000
-Message-ID: <526254.c4586304200@nixpkgs.nixlore.dev>
-In-Reply-To: <526254@nixpkgs.nixlore.dev>
-References: <526254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.kdeconnect-send: init at 0-unstable-2026-05-12
+Date: Sun, 31 May 2026 09:34:13 +0000
+Message-ID: <526250.merged.1780220053@nixpkgs.nixlore.dev>
+In-Reply-To: <526250@nixpkgs.nixlore.dev>
+References: <526250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526254#issuecomment-4586304200
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526250
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello there and welcome to `nixpgks`! 
-I'd like to inform you that there is already an open PR for bringing `tetro-tui` to `nixpkgs` (actually 3, but #493620 seems to be the main one now). If you are interested you could give reviewing it a shot, since your implementations don't differ that much. Cheers.
+Merged into master as 9c168c8f7eb8d31f84b1274c3651fd5ef5cec62f.
