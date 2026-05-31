@@ -1,15 +1,15 @@
-From: "chemonke" <chemonke@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.biopandas: fix numpy 2.4 compatibility
-Date: Sun, 31 May 2026 05:56:31 +0000
-Message-ID: <521225.c4585868369@nixpkgs.nixlore.dev>
-In-Reply-To: <521225@nixpkgs.nixlore.dev>
-References: <521225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-editor: 29.7.0 -> 30.3.0
+Date: Sun, 31 May 2026 11:30:45 +0000
+Message-ID: <521422.merged.1780227045@nixpkgs.nixlore.dev>
+In-Reply-To: <521422@nixpkgs.nixlore.dev>
+References: <521422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521225#issuecomment-4585868369
-X-GitHub-Login: chemonke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521422
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted  to replaceFail because the patch I submitted to upstream now evolved to having additional fixes for biopandas 3.0 (which hasn't hit nixpkgs yet), see https://github.com/BioPandas/biopandas/pull/157. That's also why you got the hash mismatch @phibkro (I think?)
+Merged into master as 0e419d401c90b24180d067331fa5438a724f9815.
