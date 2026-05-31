@@ -1,40 +1,88 @@
 From: "kaynetik" <aleksandar@nesovic.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] podman-desktop: disable pnpm auto-bump in update script
-Date: Sun, 31 May 2026 05:50:21 +0000
-Message-ID: <526224.patch.edee2fce1d44@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] podman-desktop: derive .desktop entry from upstream .flatpak.desktop
+Date: Sun, 31 May 2026 05:50:22 +0000
+Message-ID: <526224.patch.c446a5d5d963@nixpkgs.nixlore.dev>
 In-Reply-To: <526224@nixpkgs.nixlore.dev>
 References: <526224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526224/commits/edee2fce1d44ddfdbc78337243b96254eb3405f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526224/commits/c446a5d5d963ed3d9be0134181922619e4ad6603
 X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pnpm is pinned to a minor release (pnpm_10_29_2). The updater extracted
-only the major version and wrote pnpm_10, which does not exist in nixpkgs
-and breaks the build. Comment out the pnpm bump until a compatible newer
-minor release is available in nixpkgs.
+Install the upstream .flatpak.desktop directly instead of hand-maintaining
+a makeDesktopItem, rewriting only the launcher command and icon name and
+dropping the X-Flatpak key. This keeps Categories and Keywords aligned with
+upstream and prevents them from regressing. The --replace-fail patterns
+fail the build if upstream renames those lines.
 
 Signed-off-by: kaynetik <aleksandar@nesovic.dev>
 ---
- pkgs/by-name/po/podman-desktop/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/po/podman-desktop/package.nix | 26 ++++++----------------
+ 1 file changed, 7 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
-index 220cbce12511..e2006d05e819 100644
+index e2006d05e819..1ed4817534a7 100644
 --- a/pkgs/by-name/po/podman-desktop/package.nix
 +++ b/pkgs/by-name/po/podman-desktop/package.nix
-@@ -51,11 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -3,13 +3,11 @@
+   stdenv,
+   fetchFromGitHub,
+   makeBinaryWrapper,
+-  copyDesktopItems,
+   electron_41,
+   nodejs_24,
+   pnpm_10_29_2,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+-  makeDesktopItem,
+   darwin,
+   nix-update-script,
+   _experimental-update-script-combinators,
+@@ -99,9 +97,6 @@ stdenv.mkDerivation (finalAttrs: {
+     pnpm
+     pnpmConfigHook
+   ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-    copyDesktopItems
+-  ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     darwin.autoSignDarwinBinariesHook
+   ];
+@@ -150,6 +145,13 @@ stdenv.mkDerivation (finalAttrs: {
  
-         new_node_major="$(get_major_version '.engines.node')"
-         new_electron_major="$(get_major_version '.devDependencies.electron')"
--        new_pnpm_major="$(get_major_version '.packageManager')"
+         install -Dm644 buildResources/icon.svg "$out/share/icons/hicolor/scalable/apps/podman-desktop.svg"
  
-         sed -i -E "s/nodejs_[0-9]+/nodejs_$new_node_major/g" "$PKG_FILE"
-         sed -i -E "s/electron_[0-9]+/electron_$new_electron_major/g" "$PKG_FILE"
--        sed -i -E "s/pnpm_[0-9]+/pnpm_$new_pnpm_major/g" "$PKG_FILE"
-       '';
-     }))
-     (nix-update-script {
++        # Derive the .desktop entry from upstream to keep it aligned and avoid regressions.
++        install -Dm644 .flatpak.desktop "$out/share/applications/podman-desktop.desktop"
++        substituteInPlace "$out/share/applications/podman-desktop.desktop" \
++          --replace-fail 'Exec=run.sh %U' 'Exec=podman-desktop %U' \
++          --replace-fail 'Icon=io.podman_desktop.PodmanDesktop' 'Icon=podman-desktop'
++        sed -i '/^X-Flatpak=/d' "$out/share/applications/podman-desktop.desktop"
++
+         makeWrapper '${electron}/bin/electron' "$out/bin/podman-desktop" \
+           --add-flags "$out/share/lib/podman-desktop/resources/app.asar" \
+           --set XDG_SESSION_TYPE 'x11' \
+@@ -162,20 +164,6 @@ stdenv.mkDerivation (finalAttrs: {
+       ''
+     );
+ 
+-  # see: https://github.com/podman-desktop/podman-desktop/blob/main/.flatpak.desktop
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "podman-desktop";
+-      exec = "podman-desktop %U";
+-      icon = "podman-desktop";
+-      desktopName = appName;
+-      genericName = "Desktop client for podman";
+-      comment = finalAttrs.meta.description;
+-      categories = [ "Utility" ];
+-      startupWMClass = appName;
+-    })
+-  ];
+-
+   meta = {
+     description = "Graphical tool for developing on containers and Kubernetes";
+     homepage = "https://podman-desktop.io";
