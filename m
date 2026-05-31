@@ -1,43 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypdf: 6.10.2 -> 6.12.2
-Date: Sun, 31 May 2026 22:09:09 +0000
-Message-ID: <526527.patch.ce8db96ab06b@nixpkgs.nixlore.dev>
-In-Reply-To: <526527@nixpkgs.nixlore.dev>
-References: <526527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: fix darwin build
+Date: Sun, 31 May 2026 22:10:05 +0000
+Message-ID: <526166.c4588247075@nixpkgs.nixlore.dev>
+In-Reply-To: <526166@nixpkgs.nixlore.dev>
+References: <526166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526527/commits/ce8db96ab06bfff062587d1171660af37e93e364
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526166#issuecomment-4588247075
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/pypdf/compare/6.10.2...6.12.2
+@konradmalik wants to merge this PR.
 
-Changelog: https://github.com/py-pdf/pypdf/blob/6.12.2/CHANGELOG.md
----
- pkgs/development/python-modules/pypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: konradmalik is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index dc6123994982..c31050919373 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "pypdf";
--  version = "6.10.2";
-+  version = "6.12.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     tag = version;
-     # fetch sample files used in tests
-     fetchSubmodules = true;
--    hash = "sha256-f7U9kZrAnUHv0nBrcHI+Otd49jIJz0d1uWRHymWJnYo=";
-+    hash = "sha256-rRvRAasPgE5nCChYJYB9olSE3RWmztYSJoAbmh+a3Q0=";
-   };
- 
-   outputs = [
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
