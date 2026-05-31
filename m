@@ -1,35 +1,34 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hysteria: init
-Date: Sun, 31 May 2026 12:40:32 +0000
-Message-ID: <526319.rc3330219290@nixpkgs.nixlore.dev>
-In-Reply-To: <526319.patch.ffbbc5de9611@nixpkgs.nixlore.dev>
-References: <526319@nixpkgs.nixlore.dev> <526319.patch.ffbbc5de9611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blendfarm: switch to pcre2
+Date: Sun, 31 May 2026 12:40:53 +0000
+Message-ID: <526324.c4586714237@nixpkgs.nixlore.dev>
+In-Reply-To: <526324@nixpkgs.nixlore.dev>
+References: <526324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526319#discussion_r3330219290
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526324#issuecomment-4586714237
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/hysteria.nix b/nixos/modules/services/networking/hysteria.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +
-> +let
-> +  cfg = config.services.hysteria;
-> +in
-> +{
-> +  meta.maintainers = with lib.maintainers; [ blaobla ];
-> +
-> +  options.services.hysteria = with lib; {
+## `nixpkgs-review` result
 
-`with lib;` is discouraged, see https://github.com/NixOS/nixpkgs/issues/208242
-```suggestion
-  options.services.hysteria = {
-```
-Consider adding
-```nix
-  inherit (lib) mkEnableOption mkPackageOption mkOption mkIf ...;
-```
-to local variables, right beside cfg
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526324`
+Commit: `cc93c9543f93842791671f41cfb80fcd8b79c23b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- blendfarm
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- blendfarm
