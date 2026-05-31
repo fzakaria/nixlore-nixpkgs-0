@@ -1,32 +1,31 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.vicious: 2.6.0 -> 2.7.1, build with luarocks
-Date: Sun, 31 May 2026 20:24:07 +0000
-Message-ID: <525665.c4587976881@nixpkgs.nixlore.dev>
-In-Reply-To: <525665@nixpkgs.nixlore.dev>
-References: <525665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ale-py: 0.11.2 -> 0.12.0
+Date: Sun, 31 May 2026 20:31:09 +0000
+Message-ID: <525768.rc3330887830@nixpkgs.nixlore.dev>
+In-Reply-To: <525768.patch.5001e038ac26@nixpkgs.nixlore.dev>
+References: <525768@nixpkgs.nixlore.dev> <525768.patch.5001e038ac26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525665#issuecomment-4587976881
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525768#discussion_r3330887830
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/ale-py/default.nix b/pkgs/development/python-modules/ale-py/default.nix
+> @@ -7,116 +7,102 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "Farama-Foundation";
+>      repo = "Arcade-Learning-Environment";
+> -    tag = "v${version}";
+> -    hash = "sha256-4IkjW8HX21uBEHFtb3qETxco6FfDMgLbG1BDHWwvn58=";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-xVSruXqh61ElvMtWQq+zB7GCpgYhxtpfiEKO3HaLMZc=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 525665`
-Commit: `4eff3206a03abf634d8ed86340c4c5c14d980868`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.vicious
-- luaPackages.vicious (lua52Packages.vicious)
-- lua53Packages.vicious
-- lua54Packages.vicious
-- lua55Packages.vicious
-- luajitPackages.vicious
+error: hash mismatch in fixed-output derivation '/nix/store/5586cgbplphq6yf7zi17y0f0lmj17jww-source.drv':
+         specified: sha256-xVSruXqh61ElvMtWQq+zB7GCpgYhxtpfiEKO3HaLMZc=
+            got:    sha256-hFbreHk0i4h+JOyvDYcNX3TmwgvxNC5U0l5Xrqqz1zQ=
+error: Cannot build '/nix/store/ai0pyrcvy9k2pyzmvl6bg81gqmq3njyv-python3.13-ale-py-0.12.0.drv'.
+       Reason: 1 dependency failed.
