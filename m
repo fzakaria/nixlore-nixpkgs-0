@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fflogs: 9.0.33 -> 9.3.6
-Date: Sun, 31 May 2026 06:44:47 +0000
-Message-ID: <526227.patch.8427cc5113d4@nixpkgs.nixlore.dev>
-In-Reply-To: <526227@nixpkgs.nixlore.dev>
-References: <526227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] various: fetchFromGitea -> fetchFromCodeberg
+Date: Sun, 31 May 2026 06:45:06 +0000
+Message-ID: <526212.r4396486772@nixpkgs.nixlore.dev>
+In-Reply-To: <526212@nixpkgs.nixlore.dev>
+References: <526212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526227/commits/8427cc5113d4e176ed69922533e00f6958c471db
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526212#pullrequestreview-4396486772
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bfd8ed960454c67d1b52ef0508ce8b7869a6dc0c)
----
- pkgs/by-name/ff/fflogs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ff/fflogs/package.nix b/pkgs/by-name/ff/fflogs/package.nix
-index a33dcddfd469..893309da93fe 100644
---- a/pkgs/by-name/ff/fflogs/package.nix
-+++ b/pkgs/by-name/ff/fflogs/package.nix
-@@ -6,10 +6,10 @@
- 
- let
-   pname = "fflogs";
--  version = "9.0.33";
-+  version = "9.3.6";
-   src = fetchurl {
-     url = "https://github.com/RPGLogs/Uploaders-fflogs/releases/download/v${version}/fflogs-v${version}.AppImage";
--    hash = "sha256-gUIETMc0JQXONBt0+Pw52y37Pw4Wh5CHo1uY6IBhvkc=";
-+    hash = "sha256-zMnG5lU6+obPfc2l1C6IjQfk703SLlOHOtsAOsSdeas=";
-   };
-   extracted = appimageTools.extractType2 { inherit pname version src; };
- in
+Thank you. Everything seems to be in order.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
