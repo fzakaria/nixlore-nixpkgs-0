@@ -1,37 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] servo: 0.1.0 -> 0.2.0
+Subject: Re: [PATCH 0/1] [Backport release-26.05] grantlee: migrate to pkgs/by-name
 Date: Sun, 31 May 2026 13:44:25 +0000
-Message-ID: <526330.c4586872407@nixpkgs.nixlore.dev>
-In-Reply-To: <526330@nixpkgs.nixlore.dev>
-References: <526330@nixpkgs.nixlore.dev>
+Message-ID: <526364.c4586872421@nixpkgs.nixlore.dev>
+In-Reply-To: <526364@nixpkgs.nixlore.dev>
+References: <526364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526330#issuecomment-4586872407
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526364#issuecomment-4586872421
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 526330`
-Commit: [`cd2c37178f72290de9b2c4305f96291c98f83da5`](https://github.com/NixOS/nixpkgs/commit/cd2c37178f72290de9b2c4305f96291c98f83da5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd2c37178f72290de9b2c4305f96291c98f83da5..pull/526330/head))
-Merge: [`5dc49df58777967764ff4f37f741a53afe75be93`](https://github.com/NixOS/nixpkgs/commit/5dc49df58777967764ff4f37f741a53afe75be93)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/26713249704
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- servo
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- servo
+I think this is a bit breaking, so not really acceptable for 26.05?
