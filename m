@@ -1,15 +1,29 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warzone2100: 4.6.3 -> 4.7.0-beta1
-Date: Sun, 31 May 2026 15:01:08 +0000
-Message-ID: <506792.closed.1780239668@nixpkgs.nixlore.dev>
-In-Reply-To: <506792@nixpkgs.nixlore.dev>
-References: <506792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flightcore: init at 3.2.2
+Date: Sun, 31 May 2026 15:20:46 +0000
+Message-ID: <506992.rc3330453128@nixpkgs.nixlore.dev>
+In-Reply-To: <506992.patch.957bc4efe132@nixpkgs.nixlore.dev>
+References: <506992@nixpkgs.nixlore.dev> <506992.patch.957bc4efe132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506792
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506992#discussion_r3330453128
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/fl/flightcore/package.nix b/pkgs/by-name/fl/flightcore/package.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "R2NorthstarTools";
+> +    repo = "FlightCore";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-eTRtd616hWHgj3wg+jtrt/tFkaxUeKSN0d+XO1CghsE=";
+> +  };
+> +
+> +  # `source/package.json`
+
+```suggestion
+  # package.json in the root of the repository
+```
