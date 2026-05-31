@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.python-multipart: 0.0.29 -> 0.0.30
-Date: Sun, 31 May 2026 19:40:05 +0000
-Message-ID: <526478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.python-multipart: 0.0.29 -> 0.0.30
+Date: Sun, 31 May 2026 19:40:06 +0000
+Message-ID: <526478.patch.0da5dbc05c15@nixpkgs.nixlore.dev>
+In-Reply-To: <526478@nixpkgs.nixlore.dev>
+References: <526478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526478/commits/0da5dbc05c158f9cddcf316e747c6df3ef952f18
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Kludex/python-multipart/compare/0.0.29...0.0.30
 
 Changelog: https://github.com/Kludex/python-multipart/blob/0.0.30/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526478
-base-commit: 77de9ce475f6cfc04512a87fdf80f2d44da24580
+ pkgs/development/python-modules/python-multipart/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-multipart/default.nix b/pkgs/development/python-modules/python-multipart/default.nix
+index ed476d568dd8..f7abce349cc6 100644
+--- a/pkgs/development/python-modules/python-multipart/default.nix
++++ b/pkgs/development/python-modules/python-multipart/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "python-multipart";
+-  version = "0.0.29";
++  version = "0.0.30";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Kludex";
+     repo = "python-multipart";
+     tag = finalAttrs.version;
+-    hash = "sha256-1aV7gWLuulINesm3L8Wm3+prmeD9+OY/ihm36rtQPRs=";
++    hash = "sha256-qW/OkOaM+7sN6+mxO5tm6tuDDJ/c703XDNqo6i6YnXo=";
+   };
+ 
+   build-system = [ hatchling ];
