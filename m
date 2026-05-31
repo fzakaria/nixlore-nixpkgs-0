@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copyq: 15.0.0 -> 16.0.0
-Date: Sun, 31 May 2026 10:08:23 +0000
-Message-ID: <526281.patch.642c3633c6bf@nixpkgs.nixlore.dev>
-In-Reply-To: <526281@nixpkgs.nixlore.dev>
-References: <526281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] fflogs: 9.3.17 -> 9.3.61
+Date: Sun, 31 May 2026 10:10:14 +0000
+Message-ID: <526279.r4396692569@nixpkgs.nixlore.dev>
+In-Reply-To: <526279@nixpkgs.nixlore.dev>
+References: <526279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526281/commits/642c3633c6bf777f5974f59854409fae5749152f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526279#pullrequestreview-4396692569
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copyq/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/co/copyq/package.nix b/pkgs/by-name/co/copyq/package.nix
-index c7797d34a2ce..e0f11443eeba 100644
---- a/pkgs/by-name/co/copyq/package.nix
-+++ b/pkgs/by-name/co/copyq/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "CopyQ";
--  version = "15.0.0";
-+  version = "16.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "hluk";
-     repo = "CopyQ";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-D1huGKvYa/GsVeLQcP69MCWF8p+ytcQxlu0qynmYbGw=";
-+    hash = "sha256-QO7iOFwO++tXZMWvJVmzUDrjnuz0Fl2XYsqfIPl5GBA=";
-   };
- 
-   nativeBuildInputs = [
+@NixOS/nixpkgs-merge-bot merge
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526279`
+Commit: `d9d1646abdd50f8f3ee98b03c7ca8970b10f6c16`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fflogs
+
+Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
