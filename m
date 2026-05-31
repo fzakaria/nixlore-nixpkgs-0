@@ -1,80 +1,103 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "Shahar \"Dawn\" Or" <mightyiampresence@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] writers.writeNu: check using nushell's nu-check built-in
-Date: Sun, 31 May 2026 16:37:41 +0000
-Message-ID: <526412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] writers.writeNu: check using nushell's nu-check built-in
+Date: Sun, 31 May 2026 16:37:42 +0000
+Message-ID: <526412.patch.772d673fc0f7@nixpkgs.nixlore.dev>
+In-Reply-To: <526412@nixpkgs.nixlore.dev>
+References: <526412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526412/commits/772d673fc0f701bc1eda79ef9a3f79c78041ae33
 X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Here's example usage:
+
 ```
-nix-repl> :b writers.writeNu "foo" "valid"
-
-This derivation produced the following outputs:
-  out -> /nix/store/wh41vxn07lv5gq53dm8cfxdbq8pfflnq-foo
-
 nix-repl> :b writers.writeNu "foo" "'invalid"
-error: Cannot build '/nix/store/4d0zvqamqvk31f023w7wlgra13xq49av-foo.drv'.
+error: Cannot build '/nix/store/l26q1c7i98rqib9q95ypblsy71wwc4qj-foo.drv'.
        Reason: builder failed with exit code 1.
        Output paths:
-         /nix/store/j444vna69a9w1l1pgk597ffqap4vc1i1-foo
-       Last 10 log lines:
+         /nix/store/bcg9sk0dd15cz7nmghncvlxnnpdzcbkp-foo
+       Last 23 log lines:
+       > Error: nu::parser::unclosed_delimiter
+       >
+       >   × Unclosed delimiter.
+       >    ╭─[$path:3:8]
+       >  2 │
+       >  3 │ 'invalid
+       >    · ┬      ┬
+       >    · │      ╰── expected `'` here
+       >    · ╰── unclosed — opens here (need `'`)
+       >    ╰────
+       >   help: Add a matching `'` to close this delimiter, or check that an earlier
+       >         closer closed the wrong block.
+       >
        > Error: nu::shell::error
        >
        >   × Failed to parse content
-       >    ╭─[/nix/store/q28bzm5ljnq5y9km89505y96pgqlyg0h-nu-check-wrapper:2:19]
-       >  1 │ #! /nix/store/h6y0fybw66qx4d784nh515m4s8160ian-nushell-0.113.0/bin/nu --no-config-file
-       >  2 │ def main [path] { nu-check --debug $path }
+       >    ╭─[/nix/store/hsx72cxv6zflgwmmcy5ggf564py4pzm2-nu-check-wrapper:3:19]
+       >  2 │
+       >  3 │ def main [path] { nu-check --debug $path }
        >    ·                   ────┬───
-       >    ·                       ╰── Found : Unexpected end of code.
+       >    ·                       ╰── Found : Unclosed delimiter.
        >    ╰────
        >
        For full logs, run:
-         nix log /nix/store/4d0zvqamqvk31f023w7wlgra13xq49av-foo.drv
-error: Cannot build '/nix/store/f627gmqzjnsdy6rdgr0f0y1wqbp45gll-foo.drv'.
+         nix log /nix/store/l26q1c7i98rqib9q95ypblsy71wwc4qj-foo.drv
+error: Cannot build '/nix/store/kccz20mbiza9ckpwlawaxmnk10lp6rr4-foo.drv'.
        Reason: 1 dependency failed.
        Output paths:
-         /nix/store/42lrfkc7797jq86dp5ilq2sjmb3gpnbn-foo
-error: Build failed due to failed dependency
-[4 built (2 failed)]
+         /nix/store/hya2ka1a3ffcp2wbm9sip89ha26940vq-foo
+[2 built (2 failed)]
 nix-repl>
 ```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526412
-base-commit: 3ca4ad5d1161a9c3111d56eed3bb33cfe921b86d
+ pkgs/build-support/writers/scripts.nix | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+index a0cff4ab049b..091f4ebe38e8 100644
+--- a/pkgs/build-support/writers/scripts.nix
++++ b/pkgs/build-support/writers/scripts.nix
+@@ -857,6 +857,8 @@ rec {
+ 
+     Can be called with or without extra arguments.
+ 
++    The contents of the script are checked using the `nu-check` built-in.
++
+     # Examples
+     :::{.example}
+     ## `pkgs.writers.writeNu` without arguments
+@@ -886,12 +888,27 @@ rec {
+   */
+   writeNu =
+     name: argsOrScript:
++    let
++      # Separate the shebang from doc comments attached to `main`.
++      interpreter = "${lib.getExe pkgs.nushell} --no-config-file\n";
++
++      # The only tool that can serve this purpose seems to be the Nushell
++      # built-in `nu-check`. Since that is a built-in, a Nushell script that
++      # invokes it is created here and used as the check. `writeNu` is not
++      # used in the creation of this wrapper, because that would be infinitely
++      # recursive.
++      check = makeScriptWriter {
++        inherit interpreter;
++      } "nu-check-wrapper" "def main [path] { nu-check --debug $path }";
++    in
+     if lib.isAttrs argsOrScript && !lib.isDerivation argsOrScript then
+       makeScriptWriter (
+-        argsOrScript
++        {
++          inherit check;
++        }
++        // argsOrScript
+         // {
+-          # Separate the shebang from doc comments attached to `main`.
+-          interpreter = "${lib.getExe pkgs.nushell} --no-config-file\n";
++          inherit interpreter;
+         }
+       ) name
+     else
