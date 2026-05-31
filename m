@@ -1,29 +1,126 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timr-tui: 1.8.1 -> 1.9.0
-Date: Sun, 31 May 2026 13:43:09 +0000
-Message-ID: <526325.c4586864043@nixpkgs.nixlore.dev>
-In-Reply-To: <526325@nixpkgs.nixlore.dev>
-References: <526325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] home-assistant: construct package set with overrideScope
+Date: Sun, 31 May 2026 13:43:18 +0000
+Message-ID: <526362.c4586864495@nixpkgs.nixlore.dev>
+In-Reply-To: <526362@nixpkgs.nixlore.dev>
+References: <526362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526325#issuecomment-4586864043
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526362#issuecomment-4586864495
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Flokkq wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Flokkq is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Flokkq is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 526362`
+Commit: `736747c37b30031efaf0d356df6c42b3f44dc581`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 95 packages built:
+
+- esphome
+- esphome.dist
+- home-assistant-custom-components.xiaomi_gateway3
+- python313Packages.aioesphomeapi
+- python313Packages.aioesphomeapi.dist
+- python313Packages.bleak-esphome
+- python313Packages.bleak-esphome.dist
+- python314Packages.aioesphomeapi
+- python314Packages.aioesphomeapi.dist
+- python314Packages.bleak-esphome
+- python314Packages.bleak-esphome.dist
+- tests.home-assistant-components.acaia
+- tests.home-assistant-components.airthings_ble
+- tests.home-assistant-components.aranet
+- tests.home-assistant-components.aurora_abb_powerone
+- tests.home-assistant-components.bluemaestro
+- tests.home-assistant-components.bluetooth
+- tests.home-assistant-components.bluetooth_adapters
+- tests.home-assistant-components.bluetooth_le_tracker
+- tests.home-assistant-components.bthome
+- tests.home-assistant-components.casper_glow
+- tests.home-assistant-components.crownstone
+- tests.home-assistant-components.default_config
+- tests.home-assistant-components.denon_rs232
+- tests.home-assistant-components.dormakaba_dkey
+- tests.home-assistant-components.dsmr
+- tests.home-assistant-components.enocean
+- tests.home-assistant-components.eq3btsmart
+- tests.home-assistant-components.esphome
+- tests.home-assistant-components.eufylife_ble
+- tests.home-assistant-components.eurotronic_cometblue
+- tests.home-assistant-components.fjaraskupan
+- tests.home-assistant-components.gardena_bluetooth
+- tests.home-assistant-components.govee_ble
+- tests.home-assistant-components.hassio
+- tests.home-assistant-components.homeassistant_connect_zbt2
+- tests.home-assistant-components.homeassistant_green
+- tests.home-assistant-components.homeassistant_hardware
+- tests.home-assistant-components.homeassistant_sky_connect
+- tests.home-assistant-components.homeassistant_yellow
+- tests.home-assistant-components.homekit_controller
+- tests.home-assistant-components.hue_ble
+- tests.home-assistant-components.husqvarna_automower_ble
+- tests.home-assistant-components.ibeacon
+- tests.home-assistant-components.idasen_desk
+- tests.home-assistant-components.improv_ble
+- tests.home-assistant-components.inkbird
+- tests.home-assistant-components.insteon
+- tests.home-assistant-components.iron_os
+- tests.home-assistant-components.kegtron
+- tests.home-assistant-components.keymitt_ble
+- tests.home-assistant-components.kulersky
+- tests.home-assistant-components.lamarzocco
+- tests.home-assistant-components.landisgyr_heat_meter
+- tests.home-assistant-components.ld2410_ble
+- tests.home-assistant-components.leaone
+- tests.home-assistant-components.led_ble
+- tests.home-assistant-components.medcom_ble
+- tests.home-assistant-components.melnor
+- tests.home-assistant-components.moat
+- tests.home-assistant-components.modem_callerid
+- tests.home-assistant-components.mopeka
+- tests.home-assistant-components.motionblinds_ble
+- tests.home-assistant-components.opendisplay
+- tests.home-assistant-components.oralb
+- tests.home-assistant-components.otbr
+- tests.home-assistant-components.private_ble_device
+- tests.home-assistant-components.probe_plus
+- tests.home-assistant-components.qingping
+- tests.home-assistant-components.rainforest_raven
+- tests.home-assistant-components.rapt_ble
+- tests.home-assistant-components.rfxtrx
+- tests.home-assistant-components.route_b_smart_meter
+- tests.home-assistant-components.russound_rio
+- tests.home-assistant-components.ruuvi_gateway
+- tests.home-assistant-components.ruuvitag_ble
+- tests.home-assistant-components.sensirion_ble
+- tests.home-assistant-components.sensorpro
+- tests.home-assistant-components.sensorpush
+- tests.home-assistant-components.shelly
+- tests.home-assistant-components.snooz
+- tests.home-assistant-components.switchbot
+- tests.home-assistant-components.teleinfo
+- tests.home-assistant-components.thermobeacon
+- tests.home-assistant-components.thermopro
+- tests.home-assistant-components.tilt_ble
+- tests.home-assistant-components.togrill
+- tests.home-assistant-components.usb
+- tests.home-assistant-components.velbus
+- tests.home-assistant-components.victron_ble
+- tests.home-assistant-components.xiaomi_ble
+- tests.home-assistant-components.yalexs_ble
+- tests.home-assistant-components.zeroconf
+- tests.home-assistant-components.zha
+- tests.home-assistant-components.zwave_js
