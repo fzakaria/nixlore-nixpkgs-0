@@ -1,22 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: choose caldav_2 in component updater
-Date: Sun, 31 May 2026 13:58:03 +0000
-Message-ID: <526308.rc3330319644@nixpkgs.nixlore.dev>
-In-Reply-To: <526308.rc3330312874@nixpkgs.nixlore.dev>
-References: <526308@nixpkgs.nixlore.dev> <526308.rc3330312874@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] [Backport release-26.05] various: migrate to by-name
+Date: Sun, 31 May 2026 13:58:47 +0000
+Message-ID: <526371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526308#discussion_r3330319644
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526371
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/update-component-packages.py b/pkgs/servers/home-assistant/update-component-packages.py
-> @@ -40,6 +40,7 @@
->  # following can be used to choose the correct one
->  PKG_PREFERENCES = {
->      "av": "av",
-> +    "caldav": "caldav_2",
+Manual backport to `release-26.05`, for pr #519079.
 
-They're the same derivation, so right now it won't matter, but I agree that using the unversioned, overridden attribute would have been more future proof.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526371
+base-commit: 59af6018998ab4183815f968c755bb4fb607a0a7
