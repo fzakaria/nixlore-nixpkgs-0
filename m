@@ -1,22 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add peterwaller-arm
-Date: Sun, 31 May 2026 14:23:24 +0000
-Message-ID: <521691.rc3330352758@nixpkgs.nixlore.dev>
-In-Reply-To: <521691@nixpkgs.nixlore.dev>
-References: <521691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
+Date: Sun, 31 May 2026 14:56:01 +0000
+Message-ID: <521701.merged.1780239361@nixpkgs.nixlore.dev>
+In-Reply-To: <521701@nixpkgs.nixlore.dev>
+References: <521701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521691#discussion_r3330352758
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521701
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-> @@ -561,6 +561,7 @@
->      "members": {
->        "Ericson2314": 1055245,
->        "emilazy": 18535642,
-> +      "peterwaller-arm": 52030119,
-
-Can you drop this line so we get you in the org, and then open a PR adding it once you've accepted the invitation? Sorry for the mess.
+Merged into master as 57ee43c3339d18b9445be9e5d7e86a3a69dee6f5.
