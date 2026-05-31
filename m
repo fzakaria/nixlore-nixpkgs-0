@@ -1,45 +1,51 @@
-From: "Maciej Wojterski" <maciej.wojterski@paylandnet.pl>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claude-code: use baseUrl from official install script
-Date: Sun, 31 May 2026 15:40:11 +0000
-Message-ID: <526399.patch.1f9a45d327c7@nixpkgs.nixlore.dev>
-In-Reply-To: <526399@nixpkgs.nixlore.dev>
-References: <526399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valkey-bloom: init at 1.0.1
+Date: Sun, 31 May 2026 15:40:51 +0000
+Message-ID: <526326.c4587184334@nixpkgs.nixlore.dev>
+In-Reply-To: <526326@nixpkgs.nixlore.dev>
+References: <526326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526399/commits/1f9a45d327c783996acc4690e83ff661fe1cf1b5
-X-GitHub-Login: mwojterski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526326#issuecomment-4587184334
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/claude-code/package.nix | 2 +-
- pkgs/by-name/cl/claude-code/update.sh   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index e7b6b4190de9..1fded730bd27 100644
---- a/pkgs/by-name/cl/claude-code/package.nix
-+++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -19,7 +19,7 @@
- }:
- let
-   stdenv = stdenvNoCC;
--  baseUrl = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases";
-+  baseUrl = "https://downloads.claude.ai/claude-code-releases";
-   manifest = lib.importJSON ./manifest.json;
-   platformKey = "${stdenv.hostPlatform.node.platform}-${stdenv.hostPlatform.node.arch}";
-   platformManifestEntry = manifest.platforms.${platformKey};
-diff --git a/pkgs/by-name/cl/claude-code/update.sh b/pkgs/by-name/cl/claude-code/update.sh
-index 1e2125a74625..fd0e340365a5 100755
---- a/pkgs/by-name/cl/claude-code/update.sh
-+++ b/pkgs/by-name/cl/claude-code/update.sh
-@@ -5,7 +5,7 @@ set -euo pipefail
- 
- cd "$(dirname "${BASH_SOURCE[0]}")"
- 
--BASE_URL="https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases"
-+BASE_URL="https://downloads.claude.ai/claude-code-releases"
- 
- VERSION="${1:-$(curl -fsSL "$BASE_URL/latest")}"
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 526326`
+Commit: [`55246fb71a775a7471412fec788e334cdbf851ca`](https://github.com/NixOS/nixpkgs/commit/55246fb71a775a7471412fec788e334cdbf851ca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55246fb71a775a7471412fec788e334cdbf851ca..pull/526326/head))
+Merge: [`bf6f0ca9653bcca75e3c9af5062485ea89bd753f`](https://github.com/NixOS/nixpkgs/commit/bf6f0ca9653bcca75e3c9af5062485ea89bd753f)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26716775131
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- valkey-bloom
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- valkey-bloom
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- valkey-bloom
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- valkey-bloom
