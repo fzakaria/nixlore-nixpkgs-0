@@ -1,27 +1,51 @@
-From: "GirardR1006" <GirardR1006@users.noreply.github.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariannefont: init at 0-unstable-2021-12-05
-Date: Sun, 31 May 2026 10:31:32 +0000
-Message-ID: <526013.rc3330058659@nixpkgs.nixlore.dev>
-In-Reply-To: <526013.rc3329082473@nixpkgs.nixlore.dev>
-References: <526013@nixpkgs.nixlore.dev> <526013.rc3329082473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.42.0 -> 0.44.1
+Date: Sun, 31 May 2026 10:38:19 +0000
+Message-ID: <525787.c4586437247@nixpkgs.nixlore.dev>
+In-Reply-To: <525787@nixpkgs.nixlore.dev>
+References: <525787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526013#discussion_r3330058659
-X-GitHub-Login: GirardR1006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525787#issuecomment-4586437247
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mariannefont/package.nix b/pkgs/by-name/ma/mariannefont/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  pname = "mariannefont";
-> +  version = "1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "JohannCOSTE";
-> +    repo = "marianne_ttf_tcpdf";
-> +    rev = "ee4d5025cd37b03562a0f2fb333b081fe7196dc5";
-> +    leaveDotGit = true;
+## `nixpkgs-review` result
 
-Indeed no, I thought it was necessary for getting the repo instead of the source, but I was mistaken.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 525787`
+Commit: [`5c6c78f352485293f92085fbd211913ce7443149`](https://github.com/NixOS/nixpkgs/commit/5c6c78f352485293f92085fbd211913ce7443149) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c6c78f352485293f92085fbd211913ce7443149..pull/525787/head))
+Merge: [`9302c14c84b983365c3e5505af0e80f382f704a0`](https://github.com/NixOS/nixpkgs/commit/9302c14c84b983365c3e5505af0e80f382f704a0)
+
+Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/26710236583
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
