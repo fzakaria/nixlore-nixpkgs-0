@@ -1,27 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-discord: refactor
-Date: Sat, 30 May 2026 19:29:11 +0000
-Message-ID: <469813.rc3329196186@nixpkgs.nixlore.dev>
-In-Reply-To: <469813.rc3329148603@nixpkgs.nixlore.dev>
-References: <469813@nixpkgs.nixlore.dev> <469813.rc3329148603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ena: 2.16.0 -> 2.17.0
+Date: Sun, 31 May 2026 11:50:11 +0000
+Message-ID: <469931.merged.1780228211@nixpkgs.nixlore.dev>
+In-Reply-To: <469931@nixpkgs.nixlore.dev>
+References: <469931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469813#discussion_r3329196186
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469931
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/mautrix-discord.md b/nixos/modules/services/matrix/mautrix-discord.md
-> @@ -0,0 +1,152 @@
-> [...]
-> +
-> +### Server Defaults {#module-services-mautrix-discord-server-defaults}
-> +
-> +By default, the bridge listens on `http://localhost:29334` and generates its appservice tokens automatically.
-> +
-> +## Authentication {#module-services-mautrix-discord-authentication}
-> +
-> +If you want to store the bridge database outside the default SQLite file, set `settings.appservice.database` to use PostgreSQL instead of SQLite:
-
-my bad I mixed with other mautrix modules, this module was already defaulting to sqlite.
+Merged into master as d771a0111968c88f16b5c51deaaab1316ae0c552.
