@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SamirTalwar" <SamirTalwar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: 3.5.13 -> 3.6.14, fix update script
-Date: Sun, 31 May 2026 11:14:00 +0000
-Message-ID: <522085.merged.1780226040@nixpkgs.nixlore.dev>
-In-Reply-To: <522085@nixpkgs.nixlore.dev>
-References: <522085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] import-npm-lock: fixes to correctly package Git dependencies
+Date: Sun, 31 May 2026 20:43:32 +0000
+Message-ID: <522083.c4588030465@nixpkgs.nixlore.dev>
+In-Reply-To: <522083@nixpkgs.nixlore.dev>
+References: <522083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522085
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522083#issuecomment-4588030465
+X-GitHub-Login: SamirTalwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71dcd0e36b42bcc3a2c38616e828888f1bf2646f.
+Hey @winterqt, just wanted to make sure this doesn't drop off your to-do list. No rush though, I am happy using my fork for a while.
