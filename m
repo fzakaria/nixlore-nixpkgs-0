@@ -1,46 +1,49 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.libarchive-c: migrate to pyproject
-Date: Sun, 31 May 2026 19:16:09 +0000
-Message-ID: <526464.patch.41665e33ee4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.libarchive-c: use finalAttrs
+Date: Sun, 31 May 2026 19:16:10 +0000
+Message-ID: <526464.patch.cecae0fe8dfd@nixpkgs.nixlore.dev>
 In-Reply-To: <526464@nixpkgs.nixlore.dev>
 References: <526464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526464/commits/41665e33ee4fed14bef2435870ab74c0e1ca013a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526464/commits/cecae0fe8dfdb77ed46d1046c8101a737818ce6f
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libarchive-c/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../python-modules/libarchive-c/default.nix            | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/libarchive-c/default.nix b/pkgs/development/python-modules/libarchive-c/default.nix
-index 964032a0981a..c2999ad6385a 100644
+index c2999ad6385a..243b7b086786 100644
 --- a/pkgs/development/python-modules/libarchive-c/default.nix
 +++ b/pkgs/development/python-modules/libarchive-c/default.nix
-@@ -8,12 +8,13 @@
-   glibcLocales,
-   mock,
-   pytestCheckHook,
-+  setuptools,
+@@ -11,16 +11,16 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "libarchive-c";
    version = "5.3";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "Changaco";
-@@ -37,6 +38,8 @@ buildPythonPackage rec {
-       "find_library('archive')" "'${libarchive.lib}/lib/libarchive${stdenv.hostPlatform.extensions.sharedLibrary}'"
-   '';
+-    repo = "python-${pname}";
+-    tag = version;
+-    sha256 = "sha256-JqXTV1aD3k88OlW+8rT3xsDuW34+1xErG7hkupvL7Uo=";
++    repo = "python-libarchive-c";
++    tag = finalAttrs.version;
++    hash = "sha256-JqXTV1aD3k88OlW+8rT3xsDuW34+1xErG7hkupvL7Uo=";
+   };
  
-+  build-system = [ setuptools ];
-+
-   pythonImportsCheck = [ "libarchive" ];
- 
-   nativeCheckInputs = [
+   patches = [
+@@ -53,4 +53,4 @@ buildPythonPackage rec {
+     description = "Python interface to libarchive";
+     license = lib.licenses.cc0;
+   };
+-}
++})
