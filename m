@@ -1,15 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-gonest: init at 0-unstable-2025-12-17
-Date: Sun, 31 May 2026 14:13:34 +0000
-Message-ID: <505796.merged.1780236814@nixpkgs.nixlore.dev>
-In-Reply-To: <505796@nixpkgs.nixlore.dev>
-References: <505796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] organicmaps: 2026.01.26-11 -> 2026.05.27-11, devendor dependencies
+Date: Sun, 31 May 2026 15:42:42 +0000
+Message-ID: <505908.r4397147282@nixpkgs.nixlore.dev>
+In-Reply-To: <505908@nixpkgs.nixlore.dev>
+References: <505908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505796
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505908#pullrequestreview-4397147282
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f5fcf6faeb9b61073afdf17a6936bc0c9eb07ab.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
