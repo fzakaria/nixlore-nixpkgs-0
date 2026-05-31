@@ -1,378 +1,226 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] syncthing: migrate to by-name
-Date: Sun, 31 May 2026 13:58:52 +0000
-Message-ID: <526371.patch.1211e26c99f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] snapcast: migrate to by-name
+Date: Sun, 31 May 2026 13:58:53 +0000
+Message-ID: <526371.patch.500de9e89c4f@nixpkgs.nixlore.dev>
 In-Reply-To: <526371@nixpkgs.nixlore.dev>
 References: <526371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526371/commits/1211e26c99f08bb24eb58119b4a3578e193cd43d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526371/commits/500de9e89c4fa9ed2bbebef76afc0635cd90d553
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
-(cherry picked from commit 2f2bab306e0ba4edd35ac66a47d5b5392376d07d)
+(cherry picked from commit dc3e5a21f8123be69be5ce8cee480abbfd0906fa)
 ---
- .../networking/syncthing/default.nix          | 151 ------------------
- .../sy/syncthing-discovery/package.nix        |  10 ++
- pkgs/by-name/sy/syncthing-relay/package.nix   |  19 +++
- pkgs/by-name/sy/syncthing/package.nix         | 126 +++++++++++++++
- pkgs/top-level/all-packages.nix               |   9 --
- 5 files changed, 155 insertions(+), 160 deletions(-)
- delete mode 100644 pkgs/applications/networking/syncthing/default.nix
- create mode 100644 pkgs/by-name/sy/syncthing-discovery/package.nix
- create mode 100644 pkgs/by-name/sy/syncthing-relay/package.nix
- create mode 100644 pkgs/by-name/sy/syncthing/package.nix
+ pkgs/applications/audio/snapcast/default.nix | 87 -------------------
+ pkgs/by-name/sn/snapcast/package.nix         | 88 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  4 -
+ 3 files changed, 88 insertions(+), 91 deletions(-)
+ delete mode 100644 pkgs/applications/audio/snapcast/default.nix
+ create mode 100644 pkgs/by-name/sn/snapcast/package.nix
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+diff --git a/pkgs/applications/audio/snapcast/default.nix b/pkgs/applications/audio/snapcast/default.nix
 deleted file mode 100644
-index e9c3104bbfa0..000000000000
---- a/pkgs/applications/networking/syncthing/default.nix
+index 2f13d996edb1..000000000000
+--- a/pkgs/applications/audio/snapcast/default.nix
 +++ /dev/null
-@@ -1,151 +0,0 @@
+@@ -1,87 +0,0 @@
 -{
--  pkgsBuildBuild,
--  go,
--  buildGoModule,
 -  stdenv,
 -  lib,
 -  fetchFromGitHub,
+-  cmake,
+-  pkg-config,
+-  alsa-lib,
+-  asio,
+-  avahi,
+-  boost,
+-  expat,
+-  flac,
+-  libogg,
+-  libvorbis,
+-  libopus,
+-  soxr,
+-  aixlog,
+-  popl,
+-  pulseaudioSupport ? false,
+-  pipewireSupport ? stdenv.hostPlatform.isLinux,
+-  libpulseaudio,
+-  pipewire,
 -  nixosTests,
--  autoSignDarwinBinariesHook,
--  nix-update-script,
+-  openssl,
 -}:
 -
--let
--  common =
--    {
--      stname,
--      target,
--      postInstall ? "",
--    }:
--    buildGoModule rec {
--      pname = stname;
--      version = "2.0.15";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "snapcast";
+-  version = "0.35.0";
 -
--      src = fetchFromGitHub {
--        owner = "syncthing";
--        repo = "syncthing";
--        tag = "v${version}";
--        hash = "sha256-v77ovjV+UoCRA1GteP+HDqC8dsRvtOhFX/IkSgSIf8Y=";
--      };
--
--      vendorHash = "sha256-boYTLgvH+iWlh3y3Z0LPvSVGEget3X94AthtJKphhCw=";
--
--      nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
--        # Recent versions of macOS seem to require binaries to be signed when
--        # run from Launch Agents/Daemons, even on x86 devices where it has a
--        # more lax code signing policy compared to Apple Silicon. So just sign
--        # the binaries on both architectures to make it possible for launchd to
--        # auto-start Syncthing at login.
--        autoSignDarwinBinariesHook
--      ];
--
--      doCheck = false;
--
--      env = {
--        BUILD_USER = "nix";
--        BUILD_HOST = "nix";
--      };
--
--      buildPhase = ''
--        runHook preBuild
--        (
--          export GOOS="${pkgsBuildBuild.go.GOOS}" GOARCH="${pkgsBuildBuild.go.GOARCH}" CC=$CC_FOR_BUILD
--          go build build.go
--          go generate github.com/syncthing/syncthing/lib/api/auto github.com/syncthing/syncthing/cmd/infra/strelaypoolsrv/auto
--        )
--        ./build -goos ${go.GOOS} -goarch ${go.GOARCH} -no-upgrade -version v${version} build ${target}
--        runHook postBuild
--      '';
--
--      installPhase = ''
--        runHook preInstall
--        install -Dm755 ${target} $out/bin/${target}
--        runHook postInstall
--      '';
--
--      inherit postInstall;
--
--      passthru = {
--        tests = {
--          inherit (nixosTests)
--            syncthing
--            syncthing-folders
--            syncthing-guiPassword
--            syncthing-guiPasswordFile
--            syncthing-init
--            syncthing-no-settings
--            syncthing-relay
--            ;
--        };
--        updateScript = nix-update-script { };
--      };
--
--      meta = {
--        homepage = "https://syncthing.net/";
--        description = "Open Source Continuous File Synchronization";
--        changelog = "https://github.com/syncthing/syncthing/releases/tag/v${version}";
--        license = lib.licenses.mpl20;
--        maintainers = with lib.maintainers; [
--          joko
--          peterhoeg
--        ];
--        mainProgram = target;
--        platforms = lib.platforms.unix;
--      };
--    };
--
--in
--{
--  syncthing = common {
--    stname = "syncthing";
--    target = "syncthing";
--
--    postInstall = ''
--      # This installs man pages in the correct directory according to the suffix
--      # on the filename
--      for mf in man/*.[1-9]; do
--        mantype="$(echo "$mf" | awk -F"." '{print $NF}')"
--        mandir="$out/share/man/man$mantype"
--        install -Dm644 "$mf" "$mandir/$(basename "$mf")"
--      done
--
--      install -Dm644 etc/linux-desktop/syncthing-ui.desktop $out/share/applications/syncthing-ui.desktop
--      install -Dm644 assets/logo-32.png   $out/share/icons/hicolor/32x32/apps/syncthing.png
--      install -Dm644 assets/logo-64.png   $out/share/icons/hicolor/64x64/apps/syncthing.png
--      install -Dm644 assets/logo-128.png  $out/share/icons/hicolor/128x128/apps/syncthing.png
--      install -Dm644 assets/logo-256.png  $out/share/icons/hicolor/256x256/apps/syncthing.png
--      install -Dm644 assets/logo-512.png  $out/share/icons/hicolor/512x512/apps/syncthing.png
--      install -Dm644 assets/logo-only.svg $out/share/icons/hicolor/scalable/apps/syncthing.svg
--
--    ''
--    + lib.optionalString (stdenv.hostPlatform.isLinux) ''
--      mkdir -p $out/lib/systemd/{system,user}
--
--      substitute etc/linux-systemd/system/syncthing@.service \
--                 $out/lib/systemd/system/syncthing@.service \
--                 --replace-fail /usr/bin/syncthing $out/bin/syncthing
--
--      substitute etc/linux-systemd/user/syncthing.service \
--                 $out/lib/systemd/user/syncthing.service \
--                 --replace-fail /usr/bin/syncthing $out/bin/syncthing
--    '';
+-  src = fetchFromGitHub {
+-    owner = "badaix";
+-    repo = "snapcast";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-kUw4yQpCxgjP4hH2Lpxc7l+ufhYSKs7xL80aJuPrqOo=";
 -  };
 -
--  syncthing-discovery = common {
--    stname = "syncthing-discovery";
--    target = "stdiscosrv";
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-  # snapcast also supports building against tremor but as we have libogg, that's
+-  # not needed
+-  buildInputs = [
+-    boost
+-    asio
+-    avahi
+-    expat
+-    flac
+-    libogg
+-    libvorbis
+-    libopus
+-    aixlog
+-    popl
+-    soxr
+-    openssl
+-  ]
+-  ++ lib.optional pulseaudioSupport libpulseaudio
+-  ++ lib.optional pipewireSupport pipewire
+-  ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib;
+-
+-  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-    TARGET = "MACOS";
 -  };
 -
--  syncthing-relay = common {
--    stname = "syncthing-relay";
--    target = "strelaysrv";
+-  cmakeFlags = [
+-    (lib.cmakeBool "BUILD_WITH_PULSE" pulseaudioSupport)
+-    (lib.cmakeBool "BUILD_WITH_PIPEWIRE" pipewireSupport)
+-  ];
 -
--    postInstall = lib.optionalString (stdenv.hostPlatform.isLinux) ''
--      mkdir -p $out/lib/systemd/system
+-  # Upstream systemd unit files are pretty awful, so we provide our own in a
+-  # NixOS module. It might make sense to get that upstreamed...
+-  postInstall = ''
+-    install -d $out/share/doc/snapcast
+-    cp -r ../doc/* ../*.md $out/share/doc/snapcast
+-  '';
 -
--      substitute cmd/strelaysrv/etc/linux-systemd/strelaysrv.service \
--                 $out/lib/systemd/system/strelaysrv.service \
--                 --replace-fail /usr/bin/strelaysrv $out/bin/strelaysrv
--    '';
+-  passthru.tests.snapcast = nixosTests.snapcast;
+-
+-  meta = {
+-    description = "Synchronous multi-room audio player";
+-    homepage = "https://github.com/badaix/snapcast";
+-    maintainers = with lib.maintainers; [ fpletz ];
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-    license = lib.licenses.gpl3Plus;
 -  };
--}
-diff --git a/pkgs/by-name/sy/syncthing-discovery/package.nix b/pkgs/by-name/sy/syncthing-discovery/package.nix
+-})
+diff --git a/pkgs/by-name/sn/snapcast/package.nix b/pkgs/by-name/sn/snapcast/package.nix
 new file mode 100644
-index 000000000000..48522ee5f083
+index 000000000000..e9316533edd8
 --- /dev/null
-+++ b/pkgs/by-name/sy/syncthing-discovery/package.nix
-@@ -0,0 +1,10 @@
++++ b/pkgs/by-name/sn/snapcast/package.nix
+@@ -0,0 +1,88 @@
 +{
-+  syncthing,
-+}:
-+(syncthing.override {
-+  target = "stdiscosrv";
-+}).overrideAttrs
-+  {
-+    pname = "syncthing-discovery";
-+    postInstall = "";
-+  }
-diff --git a/pkgs/by-name/sy/syncthing-relay/package.nix b/pkgs/by-name/sy/syncthing-relay/package.nix
-new file mode 100644
-index 000000000000..e03fdff2a435
---- /dev/null
-+++ b/pkgs/by-name/sy/syncthing-relay/package.nix
-@@ -0,0 +1,19 @@
-+{
-+  lib,
 +  stdenv,
-+  syncthing,
-+}:
-+
-+(syncthing.override {
-+  target = "strelaysrv";
-+}).overrideAttrs
-+  {
-+    pname = "syncthing-relay";
-+    postInstall = lib.optionalString (stdenv.hostPlatform.isLinux) ''
-+      mkdir -p $out/lib/systemd/system
-+
-+      substitute cmd/strelaysrv/etc/linux-systemd/strelaysrv.service \
-+                 $out/lib/systemd/system/strelaysrv.service \
-+                 --replace-fail /usr/bin/strelaysrv $out/bin/strelaysrv
-+    '';
-+  }
-diff --git a/pkgs/by-name/sy/syncthing/package.nix b/pkgs/by-name/sy/syncthing/package.nix
-new file mode 100644
-index 000000000000..de32f29866a9
---- /dev/null
-+++ b/pkgs/by-name/sy/syncthing/package.nix
-@@ -0,0 +1,126 @@
-+{
 +  lib,
-+  stdenv,
-+  buildGoModule,
 +  fetchFromGitHub,
-+  pkgsBuildBuild,
-+
-+  go,
-+  darwin,
++  cmake,
++  pkg-config,
++  alsa-lib,
++  asio,
++  avahi,
++  boost,
++  expat,
++  flac,
++  libogg,
++  libvorbis,
++  libopus,
++  soxr,
++  aixlog,
++  popl,
++  config,
++  pulseaudioSupport ? config.pulseaudio or stdenv.hostPlatform.isLinux,
++  pipewireSupport ? stdenv.hostPlatform.isLinux,
++  libpulseaudio,
++  pipewire,
 +  nixosTests,
-+
-+  nix-update-script,
-+
-+  target ? "syncthing",
++  openssl,
 +}:
 +
-+assert builtins.elem target [
-+  "syncthing"
-+  "stdiscosrv" # syncthing-discovery
-+  "strelaysrv" # syncthing-relay
-+];
-+
-+buildGoModule (finalAttrs: {
-+  pname = "syncthing";
-+  version = "2.0.15";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "snapcast";
++  version = "0.35.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "syncthing";
-+    repo = "syncthing";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-v77ovjV+UoCRA1GteP+HDqC8dsRvtOhFX/IkSgSIf8Y=";
++    owner = "badaix";
++    repo = "snapcast";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-kUw4yQpCxgjP4hH2Lpxc7l+ufhYSKs7xL80aJuPrqOo=";
 +  };
 +
-+  vendorHash = "sha256-boYTLgvH+iWlh3y3Z0LPvSVGEget3X94AthtJKphhCw=";
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++  # snapcast also supports building against tremor but as we have libogg, that's
++  # not needed
++  buildInputs = [
++    boost
++    asio
++    avahi
++    expat
++    flac
++    libogg
++    libvorbis
++    libopus
++    aixlog
++    popl
++    soxr
++    openssl
++  ]
++  ++ lib.optional pulseaudioSupport libpulseaudio
++  ++ lib.optional pipewireSupport pipewire
++  ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib;
 +
-+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Recent versions of macOS seem to require binaries to be signed when
-+    # run from Launch Agents/Daemons, even on x86 devices where it has a
-+    # more lax code signing policy compared to Apple Silicon. So just sign
-+    # the binaries on both architectures to make it possible for launchd to
-+    # auto-start Syncthing at login.
-+    darwin.autoSignDarwinBinariesHook
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    TARGET = "MACOS";
++  };
++
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_WITH_PULSE" pulseaudioSupport)
++    (lib.cmakeBool "BUILD_WITH_PIPEWIRE" pipewireSupport)
 +  ];
 +
-+  doCheck = false;
-+
-+  env = {
-+    BUILD_USER = "nix";
-+    BUILD_HOST = "nix";
-+  };
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    (
-+      export GOOS="${pkgsBuildBuild.go.GOOS}" GOARCH="${pkgsBuildBuild.go.GOARCH}" CC=$CC_FOR_BUILD
-+      go build build.go
-+      go generate github.com/syncthing/syncthing/lib/api/auto github.com/syncthing/syncthing/cmd/infra/strelaypoolsrv/auto
-+    )
-+    ./build -goos ${go.GOOS} -goarch ${go.GOARCH} -no-upgrade -version v${finalAttrs.version} build ${target}
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 ${target} $out/bin/${target}
-+    runHook postInstall
-+  '';
-+
++  # Upstream systemd unit files are pretty awful, so we provide our own in a
++  # NixOS module. It might make sense to get that upstreamed...
 +  postInstall = ''
-+    # This installs man pages in the correct directory according to the suffix
-+    # on the filename
-+    for mf in man/*.[1-9]; do
-+      mantype="$(echo "$mf" | awk -F"." '{print $NF}')"
-+      mandir="$out/share/man/man$mantype"
-+      install -Dm644 "$mf" "$mandir/$(basename "$mf")"
-+    done
-+
-+    install -Dm644 etc/linux-desktop/syncthing-ui.desktop $out/share/applications/syncthing-ui.desktop
-+    install -Dm644 assets/logo-32.png   $out/share/icons/hicolor/32x32/apps/syncthing.png
-+    install -Dm644 assets/logo-64.png   $out/share/icons/hicolor/64x64/apps/syncthing.png
-+    install -Dm644 assets/logo-128.png  $out/share/icons/hicolor/128x128/apps/syncthing.png
-+    install -Dm644 assets/logo-256.png  $out/share/icons/hicolor/256x256/apps/syncthing.png
-+    install -Dm644 assets/logo-512.png  $out/share/icons/hicolor/512x512/apps/syncthing.png
-+    install -Dm644 assets/logo-only.svg $out/share/icons/hicolor/scalable/apps/syncthing.svg
-+
-+  ''
-+  + lib.optionalString (stdenv.hostPlatform.isLinux) ''
-+    mkdir -p $out/lib/systemd/{system,user}
-+
-+    substitute etc/linux-systemd/system/syncthing@.service \
-+               $out/lib/systemd/system/syncthing@.service \
-+               --replace-fail /usr/bin/syncthing $out/bin/syncthing
-+
-+    substitute etc/linux-systemd/user/syncthing.service \
-+               $out/lib/systemd/user/syncthing.service \
-+               --replace-fail /usr/bin/syncthing $out/bin/syncthing
++    install -d $out/share/doc/snapcast
++    cp -r ../doc/* ../*.md $out/share/doc/snapcast
 +  '';
 +
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests)
-+        syncthing
-+        syncthing-folders
-+        syncthing-guiPassword
-+        syncthing-guiPasswordFile
-+        syncthing-init
-+        syncthing-no-settings
-+        syncthing-relay
-+        ;
-+    };
-+    updateScript = nix-update-script { };
-+  };
++  passthru.tests.snapcast = nixosTests.snapcast;
 +
 +  meta = {
-+    homepage = "https://syncthing.net/";
-+    description = "Open Source Continuous File Synchronization";
-+    changelog = "https://github.com/syncthing/syncthing/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [
-+      joko
-+      peterhoeg
-+    ];
-+    mainProgram = target;
-+    platforms = lib.platforms.unix;
++    description = "Synchronous multi-room audio player";
++    homepage = "https://github.com/badaix/snapcast";
++    maintainers = with lib.maintainers; [ fpletz ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    license = lib.licenses.gpl3Plus;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 487e2fe6f431..4ef6a63dac23 100644
+index 4ef6a63dac23..09c85aeb5a19 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9984,15 +9984,6 @@ with pkgs;
-     waylandSupport = true;
-   };
+@@ -3149,10 +3149,6 @@ with pkgs;
  
--  inherit
--    (callPackages ../applications/networking/syncthing {
--      inherit (darwin) autoSignDarwinBinariesHook;
--    })
--    syncthing
--    syncthing-discovery
--    syncthing-relay
--    ;
+   # aka., pgp-tools
+ 
+-  snapcast = callPackage ../applications/audio/snapcast {
+-    pulseaudioSupport = config.pulseaudio or stdenv.hostPlatform.isLinux;
+-  };
 -
-   synergyWithoutGUI = synergy.override { withGUI = false; };
+   specup = haskellPackages.specup.bin;
  
-   tabbed = callPackage ../applications/window-managers/tabbed {
+   spglib = callPackage ../development/libraries/spglib {
