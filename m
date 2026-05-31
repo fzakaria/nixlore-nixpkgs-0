@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Migrate from fuse (2.x) to fuse3 (3.x)
-Date: Sun, 31 May 2026 08:14:42 +0000
-Message-ID: <526161.c4586146608@nixpkgs.nixlore.dev>
-In-Reply-To: <526161@nixpkgs.nixlore.dev>
-References: <526161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] victoriametrics: 1.143.0 -> 1.144.0
+Date: Sun, 31 May 2026 08:17:44 +0000
+Message-ID: <526229.merged.1780215464@nixpkgs.nixlore.dev>
+In-Reply-To: <526229@nixpkgs.nixlore.dev>
+References: <526229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526161#issuecomment-4586146608
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526229
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libappimage: https://github.com/NixOS/nixpkgs/pull/526244
+Merged into release-25.11 as 546f933f3fee4dbbec152dfb6e49916cb614595e.
