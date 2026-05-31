@@ -1,34 +1,21 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wayle: 0.4.1 -> 0.6.0
-Date: Sun, 31 May 2026 22:03:18 +0000
-Message-ID: <526419.c4588230365@nixpkgs.nixlore.dev>
+Date: Sun, 31 May 2026 22:03:20 +0000
+Message-ID: <526419.r4397666590@nixpkgs.nixlore.dev>
 In-Reply-To: <526419@nixpkgs.nixlore.dev>
 References: <526419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526419#issuecomment-4588230365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526419#pullrequestreview-4397666590
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 526419`
-Commit: `db04c2fc425f4e244ff60507da9147836c3f8093`
+@NixOS/nixpkgs-merge-bot merge
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wayle
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wayle
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
