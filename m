@@ -1,15 +1,19 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] ntfs3g: modernize, adopt, stop using fuse2 (#523159)
+Subject: Re: [PATCH 000/100] epifaster: init at 1.0
 Date: Sun, 31 May 2026 19:16:18 +0000
-Message-ID: <526464.patch.53d00a7b738b@nixpkgs.nixlore.dev>
+Message-ID: <526464.r4397457004@nixpkgs.nixlore.dev>
 In-Reply-To: <526464@nixpkgs.nixlore.dev>
 References: <526464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526464/commits/53d00a7b738bae5381a85d91e30b9923890a66fd
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526464#pullrequestreview-4397457004
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 53d00a7b738bae5381a85d91e30b9923890a66fd is a merge and has no patch of its own.]
+Changes requested.
+
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+
+Please target `master` instead.
