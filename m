@@ -1,19 +1,24 @@
-From: "andrinoff" <andrinoff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matcha: 0.37.0 -> 0.40.1
+Subject: [PATCH 0/1] [Backport release-26.05] satisfactorymodmanager: 3.0.6 -> 3.0.7
 Date: Sun, 31 May 2026 11:29:39 +0000
-Message-ID: <526300.r4396785662@nixpkgs.nixlore.dev>
-In-Reply-To: <526300@nixpkgs.nixlore.dev>
-References: <526300@nixpkgs.nixlore.dev>
+Message-ID: <526303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526300#pullrequestreview-4396785662
-X-GitHub-Login: andrinoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526303
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #526201.
 
-Works
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: andrinoff <andrinoff@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526303
+base-commit: 1ea31c0a59fba45696d19cfd9e12ae9d30fe4e33
