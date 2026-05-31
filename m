@@ -1,38 +1,15 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maliit-framework: drop unused pcre dependency
-Date: Sun, 31 May 2026 17:16:44 +0000
-Message-ID: <526427.patch.2743dd7d29cb@nixpkgs.nixlore.dev>
-In-Reply-To: <526427@nixpkgs.nixlore.dev>
-References: <526427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] woodpecker-pipeline-transform: 0.3.0 -> 1.0.0
+Date: Sun, 31 May 2026 17:17:32 +0000
+Message-ID: <526387.merged.1780247852@nixpkgs.nixlore.dev>
+In-Reply-To: <526387@nixpkgs.nixlore.dev>
+References: <526387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526427/commits/2743dd7d29cbeeb2117508015c931691b8be2309
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526387
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maliit-framework/package.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/by-name/ma/maliit-framework/package.nix b/pkgs/by-name/ma/maliit-framework/package.nix
-index 54e06bafac77..98fccb280877 100644
---- a/pkgs/by-name/ma/maliit-framework/package.nix
-+++ b/pkgs/by-name/ma/maliit-framework/package.nix
-@@ -12,7 +12,6 @@
-   libselinux,
-   libsepol,
-   libthai,
--  pcre,
-   util-linux,
-   wayland,
-   libxtst,
-@@ -46,7 +45,6 @@ stdenv.mkDerivation {
-     libselinux
-     libsepol
-     libthai
--    pcre
-     util-linux
-     wayland
-     libxdmcp
+Merged into release-26.05 as b35c46d224b461816d171d9ae68253247e817805.
