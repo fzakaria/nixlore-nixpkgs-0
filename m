@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioharmony: 1.0.3 -> 1.0.8
-Date: Sat, 30 May 2026 22:54:15 +0000
-Message-ID: <522463.merged.1780181655@nixpkgs.nixlore.dev>
-In-Reply-To: <522463@nixpkgs.nixlore.dev>
-References: <522463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclip: 2.1.6 -> 3.0.10
+Date: Sun, 31 May 2026 00:26:58 +0000
+Message-ID: <522443.c4585258239@nixpkgs.nixlore.dev>
+In-Reply-To: <522443@nixpkgs.nixlore.dev>
+References: <522443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522463
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522443#issuecomment-4585258239
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66c9b6869d451950896056e18062c3a567b37450.
+Bumped to rclip 3.0.9
