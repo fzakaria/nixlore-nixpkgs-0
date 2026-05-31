@@ -1,17 +1,17 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghr-cli: init at 0.8.1
-Date: Sun, 31 May 2026 18:22:20 +0000
-Message-ID: <525169.r4397371391@nixpkgs.nixlore.dev>
-In-Reply-To: <525169@nixpkgs.nixlore.dev>
-References: <525169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dutctl: init at 0-unstable-2026-05-21
+Date: Sun, 31 May 2026 18:31:29 +0000
+Message-ID: <525446.r4397380364@nixpkgs.nixlore.dev>
+In-Reply-To: <525446@nixpkgs.nixlore.dev>
+References: <525446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525169#pullrequestreview-4397371391
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525446#pullrequestreview-4397380364
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: tomasriveral <tomasriveral@users.noreply.github.com>
+Reviewed-by: imincik <imincik@users.noreply.github.com>
