@@ -1,143 +1,214 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] sail-riscv: migrate to by-name
-Date: Sun, 31 May 2026 13:58:55 +0000
-Message-ID: <526371.patch.80a36c0cd555@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] various: use finalAttrs
+Date: Sun, 31 May 2026 13:58:56 +0000
+Message-ID: <526371.patch.8ac2eaa11d74@nixpkgs.nixlore.dev>
 In-Reply-To: <526371@nixpkgs.nixlore.dev>
 References: <526371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526371/commits/80a36c0cd555f50ec48f08289fd9bf6729307909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526371/commits/8ac2eaa11d74c42d39054c4fe4f916167bdc6af6
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
-(cherry picked from commit b310447bfc91c12308f92176ec37a8fdd1dd9192)
+(cherry picked from commit c01c964d048c188299ab37079e7cf4704aa98f09)
 ---
- .../virtualization/sail-riscv/default.nix     | 45 ------------------
- pkgs/by-name/sa/sail-riscv/package.nix        | 47 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 47 insertions(+), 49 deletions(-)
- delete mode 100644 pkgs/applications/virtualization/sail-riscv/default.nix
- create mode 100644 pkgs/by-name/sa/sail-riscv/package.nix
+ pkgs/by-name/an/antimicrox/package.nix     | 11 ++++++-----
+ pkgs/by-name/ma/makehuman/package.nix      | 16 ++++++++--------
+ pkgs/by-name/qm/qmediathekview/package.nix |  8 ++++----
+ pkgs/by-name/qs/qsudo/package.nix          |  8 ++++----
+ pkgs/by-name/qt/qtemu/package.nix          |  6 +++---
+ 5 files changed, 25 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/sail-riscv/default.nix b/pkgs/applications/virtualization/sail-riscv/default.nix
-deleted file mode 100644
-index c44d674fa7e4..000000000000
---- a/pkgs/applications/virtualization/sail-riscv/default.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--{
--  stdenv,
--  fetchFromGitHub,
--  lib,
--  cmake,
--  gmp,
--  pkg-config,
--  sail,
--  ninja,
--  z3,
--}:
--
+diff --git a/pkgs/by-name/an/antimicrox/package.nix b/pkgs/by-name/an/antimicrox/package.nix
+index 207eb187851b..dfbd5289ba25 100644
+--- a/pkgs/by-name/an/antimicrox/package.nix
++++ b/pkgs/by-name/an/antimicrox/package.nix
+@@ -12,14 +12,14 @@
+   fetchFromGitHub,
+ }:
+ 
 -stdenv.mkDerivation rec {
--  pname = "sail-riscv";
--  version = "0.8";
--
--  src = fetchFromGitHub {
--    owner = "riscv";
--    repo = "sail-riscv";
--    rev = version;
--    hash = "sha256-50ATe3DQcdyNOqP85mEMyEwxzpBOplzRN9ulaJNo9zo=";
--  };
--
--  nativeBuildInputs = [
--    z3
--    cmake
--    pkg-config
--    ninja
--    sail
--  ];
--  buildInputs = [
--    gmp
--  ];
--  strictDeps = true;
--
--  # sail-riscv 0.8 fails to install without compressed_changelog
--  ninjaFlags = [ "compressed_changelog" ];
--
--  meta = {
--    homepage = "https://github.com/riscv/sail-riscv";
--    description = "Formal specification of the RISC-V architecture, written in Sail";
--    maintainers = [ ];
--    license = lib.licenses.bsd2;
--  };
--}
-diff --git a/pkgs/by-name/sa/sail-riscv/package.nix b/pkgs/by-name/sa/sail-riscv/package.nix
-new file mode 100644
-index 000000000000..a27b9c4e0ca5
---- /dev/null
-+++ b/pkgs/by-name/sa/sail-riscv/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+
-+  z3,
-+  cmake,
-+  ninja,
-+  pkg-config,
-+  ocamlPackages,
-+
-+  gmp,
-+}:
-+
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "sail-riscv";
-+  version = "0.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "riscv";
-+    repo = "sail-riscv";
+   pname = "antimicrox";
+   version = "3.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "AntiMicroX";
+-    repo = pname;
+-    rev = version;
++    repo = "antimicrox";
 +    rev = finalAttrs.version;
-+    hash = "sha256-50ATe3DQcdyNOqP85mEMyEwxzpBOplzRN9ulaJNo9zo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    z3
-+    cmake
-+    pkg-config
-+    ninja
-+    ocamlPackages.sail
-+  ];
-+  buildInputs = [
-+    gmp
-+  ];
-+  strictDeps = true;
-+
-+  # sail-riscv 0.8 fails to install without compressed_changelog
-+  ninjaFlags = [ "compressed_changelog" ];
-+
-+  meta = {
-+    homepage = "https://github.com/riscv/sail-riscv";
-+    description = "Formal specification of the RISC-V architecture, written in Sail";
-+    maintainers = [ ];
-+    license = lib.licenses.bsd2;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7d7d9d566c6d..b220447e0438 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11559,10 +11559,6 @@ with pkgs;
-     waylandSupport = true;
+     sha256 = "sha256-ZIHhgyOpabWkdFZoha/Hj/1d8/b6qVolE6dn0xAFZVw=";
    };
  
--  sail-riscv = callPackage ../applications/virtualization/sail-riscv {
--    inherit (ocamlPackages) sail;
--  };
--
-   mfcj470dwlpr = pkgsi686Linux.callPackage ../misc/cups/drivers/mfcj470dwlpr { };
+@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
+     udevCheckHook
+     libsForQt5.wrapQtAppsHook
+   ];
++
+   buildInputs = [
+     SDL2
+     libsForQt5.qttools
+@@ -46,10 +47,10 @@ stdenv.mkDerivation rec {
  
-   mfcj6510dwlpr = pkgsi686Linux.callPackage ../misc/cups/drivers/mfcj6510dwlpr { };
+   meta = {
+     description = "GUI for mapping keyboard and mouse controls to a gamepad";
+-    inherit (src.meta) homepage;
++    inherit (finalAttrs.src.meta) homepage;
+     maintainers = [ ];
+     license = lib.licenses.gpl3Plus;
+     platforms = with lib.platforms; linux;
+     mainProgram = "antimicrox";
+   };
+-}
++})
+diff --git a/pkgs/by-name/ma/makehuman/package.nix b/pkgs/by-name/ma/makehuman/package.nix
+index e5a56d273542..103f021ef60b 100644
+--- a/pkgs/by-name/ma/makehuman/package.nix
++++ b/pkgs/by-name/ma/makehuman/package.nix
+@@ -15,27 +15,27 @@ let
+   ];
+   python = python3.withPackages (pkgs: pydeps);
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "makehuman";
+   version = "1.3.0";
+ 
+   source = fetchFromGitHub {
+     owner = "makehumancommunity";
+     repo = "makehuman";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-x0v/SkwtOl1lkVi2TRuIgx2Xgz4JcWD3He7NhU44Js4=";
+-    name = "${pname}-source";
++    name = "makehuman-source";
+   };
+ 
+   assets = fetchFromGitHub {
+     owner = "makehumancommunity";
+     repo = "makehuman-assets";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Jd2A0PAHVdFMnDLq4Mu5wsK/E6A4QpKjUyv66ix1Gbo=";
+-    name = "${pname}-assets-source";
++    name = "makehuman-assets-source";
+   };
+ 
+-  srcs = [
++  srcs = with finalAttrs; [
+     source
+     assets
+   ];
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+ 
+   propagatedBuildInputs = pydeps;
+ 
+-  finalSource = "${pname}-final";
++  finalSource = "makehuman-final";
+ 
+   postUnpack = ''
+     mkdir -p $finalSource
+@@ -108,4 +108,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ elisesouche ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
+diff --git a/pkgs/by-name/qm/qmediathekview/package.nix b/pkgs/by-name/qm/qmediathekview/package.nix
+index e83a58bf02d1..e23be092fe02 100644
+--- a/pkgs/by-name/qm/qmediathekview/package.nix
++++ b/pkgs/by-name/qm/qmediathekview/package.nix
+@@ -8,14 +8,14 @@
+   libsForQt5,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "QMediathekView";
+   version = "0.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "adamreichold";
+     repo = "QMediathekView";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     sha256 = "0i9hac9alaajbra3lx23m0iiq6ww4is00lpbzg5x70agjrwj0nd6";
+   };
+ 
+@@ -40,11 +40,11 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "Alternative Qt-based front-end for the database maintained by the MediathekView project";
+-    inherit (src.meta) homepage;
++    inherit (finalAttrs.src.meta) homepage;
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ dotlambda ];
+     broken = stdenv.hostPlatform.isAarch64;
+     mainProgram = "QMediathekView";
+   };
+-}
++})
+diff --git a/pkgs/by-name/qs/qsudo/package.nix b/pkgs/by-name/qs/qsudo/package.nix
+index 4fd3e778845b..8664489fd033 100644
+--- a/pkgs/by-name/qs/qsudo/package.nix
++++ b/pkgs/by-name/qs/qsudo/package.nix
+@@ -6,18 +6,18 @@
+   sudo,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "qsudo";
+   version = "2020.03.27";
+ 
+   src = fetchFromGitHub {
+     owner = "project-trident";
+     repo = "qsudo";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     sha256 = "06kg057vwkvafnk69m9rar4wih3vq4h36wbzwbfc2kndsnn47lfl";
+   };
+ 
+-  sourceRoot = "${src.name}/src-qt5";
++  sourceRoot = "${finalAttrs.src.name}/src-qt5";
+ 
+   nativeBuildInputs = [
+     libsForQt5.qmake
+@@ -41,4 +41,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.linux;
+     maintainers = [ lib.maintainers.romildo ];
+   };
+-}
++})
+diff --git a/pkgs/by-name/qt/qtemu/package.nix b/pkgs/by-name/qt/qtemu/package.nix
+index 183144ae0bd4..8d6abd65e517 100644
+--- a/pkgs/by-name/qt/qtemu/package.nix
++++ b/pkgs/by-name/qt/qtemu/package.nix
+@@ -7,14 +7,14 @@
+   qemu,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "qtemu";
+   version = "2.1";
+ 
+   src = fetchFromGitLab {
+     owner = "qtemu";
+     repo = "gui";
+-    rev = version;
++    rev = finalAttrs.version;
+     sha256 = "1555178mkfw0gwmw8bsxmg4339j2ifp0yb4b2f39nxh9hwshg07j";
+   };
+ 
+@@ -51,4 +51,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ romildo ];
+     mainProgram = "qtemu";
+   };
+-}
++})
