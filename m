@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyenv: 2.6.31 -> 2.8.0
-Date: Sun, 31 May 2026 08:30:19 +0000
-Message-ID: <526249.patch.ed74b24ec622@nixpkgs.nixlore.dev>
-In-Reply-To: <526249@nixpkgs.nixlore.dev>
-References: <526249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] polkit-stdin-agent: init at 0.3.0
+Date: Sun, 31 May 2026 08:30:58 +0000
+Message-ID: <526235.rc3329928403@nixpkgs.nixlore.dev>
+In-Reply-To: <526235.rc3329918685@nixpkgs.nixlore.dev>
+References: <526235@nixpkgs.nixlore.dev> <526235.rc3329918685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526249/commits/ed74b24ec62209c2ef9b1021683a086e3c5f1bb9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526235#discussion_r3329928403
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyenv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/po/polkit-stdin-agent/package.nix b/pkgs/by-name/po/polkit-stdin-agent/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  cargoHash = "sha256-Eb/7ejVmtG5FNSh66gZO3337KCPNi+xtYVC5qyFKJzg=";
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +    tests = { inherit (nixosTests) nixos-rebuild-target-host; };
 
-diff --git a/pkgs/by-name/py/pyenv/package.nix b/pkgs/by-name/py/pyenv/package.nix
-index 9b192b2c87a2..3522043a0441 100644
---- a/pkgs/by-name/py/pyenv/package.nix
-+++ b/pkgs/by-name/py/pyenv/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pyenv";
--  version = "2.6.31";
-+  version = "2.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "pyenv";
-     repo = "pyenv";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WFQDjfSyu1DfFiLwqxH6wu6bYsxD5H66qWLCo+Xfmvo=";
-+    hash = "sha256-cQaVywDl4KHxabZhp5WY4GGC7SpTZrJ5G65vToFnTPs=";
-   };
- 
-   nativeBuildInputs = [
+The cherry-pick check will fail now, because the commit isn't the exact same as the base commit, but that is expected.
