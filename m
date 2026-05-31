@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devin-cli: 2026.5.6-10 -> 2026.5.26-2
-Date: Sun, 31 May 2026 02:35:01 +0000
-Message-ID: <525863.merged.1780194901@nixpkgs.nixlore.dev>
-In-Reply-To: <525863@nixpkgs.nixlore.dev>
-References: <525863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.urllib3-future: 2.20.906 -> 2.21.900
+Date: Sun, 31 May 2026 02:43:40 +0000
+Message-ID: <525995.c4585506796@nixpkgs.nixlore.dev>
+In-Reply-To: <525995@nixpkgs.nixlore.dev>
+References: <525995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525863
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525995#issuecomment-4585506796
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45254864d97f2d21bbf8cb5dc7dc90a6377401e1.
+I was gonna add `optional-dependencies.rtls` and `optional-dependencies.utls` but we don't have those packages yet anyway.
