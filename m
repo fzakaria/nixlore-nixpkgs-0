@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwproton-bin: dwproton-11.0-2 -> dwproton-11.0-3
-Date: Sun, 31 May 2026 17:14:13 +0000
-Message-ID: <526322.c4587457637@nixpkgs.nixlore.dev>
-In-Reply-To: <526322@nixpkgs.nixlore.dev>
-References: <526322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.70.0 -> 0.74.1
+Date: Sun, 31 May 2026 17:14:14 +0000
+Message-ID: <526402.c4587457676@nixpkgs.nixlore.dev>
+In-Reply-To: <526402@nixpkgs.nixlore.dev>
+References: <526402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526322#issuecomment-4587457637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526402#issuecomment-4587457676
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Renna42 wants to merge this PR.
+@DaVinci42 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: Renna42 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Renna42 is a maintainer of all touched packages on the master branch.
+- :white_check_mark: DaVinci42 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DaVinci42 is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
