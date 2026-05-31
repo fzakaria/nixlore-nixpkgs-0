@@ -1,54 +1,46 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "Mahyar Mirrashed" <mah.mirr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.onepassword-sdk: add py.typed for PEP 561 compliance
-Date: Sun, 31 May 2026 05:34:59 +0000
-Message-ID: <526222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.onepassword-sdk: add py.typed for PEP 561 compliance
+Date: Sun, 31 May 2026 05:35:00 +0000
+Message-ID: <526222.patch.7ce39cfffbf4@nixpkgs.nixlore.dev>
+In-Reply-To: <526222@nixpkgs.nixlore.dev>
+References: <526222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526222/commits/7ce39cfffbf4f8dcfb5cdfc63ef2a6b77f714e31
 X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream does not ship py.typed, so add it manually in postInstall to
-mark the package as typed. This enables type checking for downstream
-users using mypy or other type checkers.
-
-Fixes: https://github.com/1Password/onepassword-sdk-python/issues/220
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526222
-base-commit: 0a6cb89ffee045e2095dfd97d1a3eefddf88e013
+ .../python-modules/onepassword-sdk/default.nix         | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/onepassword-sdk/default.nix b/pkgs/development/python-modules/onepassword-sdk/default.nix
+index 9b2538dd873d..74d3471bbd5d 100644
+--- a/pkgs/development/python-modules/onepassword-sdk/default.nix
++++ b/pkgs/development/python-modules/onepassword-sdk/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+ 
+   # build-system
+   setuptools,
+@@ -22,6 +23,15 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-mMmHC5zBY1w+Y+NAZJkP7m1CqErwCv2bMNAo1TTNm6E=";
+   };
+ 
++  patches = [
++    # Add PEP 561 py.typed marker; remove when upstreamed in next release.
++    # https://github.com/1Password/onepassword-sdk-python/issues/220
++    (fetchpatch {
++      url = "https://github.com/1Password/onepassword-sdk-python/commit/42c0e2e9e4af861174f70b73ef4bfa138e6a3834.patch";
++      hash = "sha256-twSwe6ShQH0sWxIlzWGuz+dKr+bb4cNVvFKfPHBg2rw=";
++    })
++  ];
++
+   build-system = [
+     setuptools
+   ];
