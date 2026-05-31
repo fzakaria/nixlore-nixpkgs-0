@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "oliwia" <24637207+kkanden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] wayle: 0.3.0 -> 0.4.1
-Date: Sun, 31 May 2026 10:19:50 +0000
-Message-ID: <526283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wayle: 0.3.0 -> 0.4.1
+Date: Sun, 31 May 2026 10:19:51 +0000
+Message-ID: <526283.patch.f02200e8739f@nixpkgs.nixlore.dev>
+In-Reply-To: <526283@nixpkgs.nixlore.dev>
+References: <526283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526283/commits/f02200e8739fe822f6c6509fb7092ff2f6f0d305
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #524485.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4556da0e90320c23e73c0959c6a815798d2c52c5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526283
-base-commit: a1f14c89bf38f419b397a8b02f731b6097f2de34
+ pkgs/by-name/wa/wayle/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wa/wayle/package.nix b/pkgs/by-name/wa/wayle/package.nix
+index 266cd09b3ee8..2cf3af213b01 100644
+--- a/pkgs/by-name/wa/wayle/package.nix
++++ b/pkgs/by-name/wa/wayle/package.nix
+@@ -21,7 +21,7 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wayle";
+-  version = "0.3.0";
++  version = "0.4.1";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -30,10 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "wayle-rs";
+     repo = "wayle";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4hnbv31BWu6KbdSHphHnpl80R0ByxS0RxsM5uqtNnCU=";
++    hash = "sha256-gTvjGvS9jWijB7xVMTZZkltGfqreKtXanZlt1ZgFiC4=";
+   };
+ 
+-  cargoHash = "sha256-sXoqNF7hzE97PkRMBnxVFNPa92CgD5gYeMd0RmzPJzY=";
++  cargoHash = "sha256-iMtX/MNPzjXJG9ebDDdyQrLeqmW9idoty1vjhGLjT/E=";
+ 
+   nativeBuildInputs = [
+     copyDesktopItems
