@@ -1,17 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-x11: patched Discord Canary NVENC screenshare regresses after NVIDIA kernel-modules refactor
-Date: Sun, 31 May 2026 11:45:32 +0000
-Message-ID: <523958.c4586588677@nixpkgs.nixlore.dev>
-In-Reply-To: <523958@nixpkgs.nixlore.dev>
-References: <523958@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_obsidian_(nixpkgs)_1.12.7:_internal_PDF_viewer_fails_to_loa?= =?utf-8?q?d_PDFs_(app://_CORS_errors)_=E2=80=94_upstream_AppImage_works?=
+Date: Sun, 31 May 2026 12:28:04 +0000
+Message-ID: <523846.c4586685029@nixpkgs.nixlore.dev>
+In-Reply-To: <523846@nixpkgs.nixlore.dev>
+References: <523846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523958#issuecomment-4586588677
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523846#issuecomment-4586685029
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/relativemodder/discord-linux-vulkan-video-patcher/issues/5 implies that this patch is no longer required with recent releases. In addition I can't reproduce this since the provided patch no longer builds with `nixos-26.05`.
-
-The `out/opt/DiscordCanary/resources/discord_voice/` folder no longer contains source code, but an asar package.
+fix is in the process of being merged and will be backported to 25.11 and 26.05
