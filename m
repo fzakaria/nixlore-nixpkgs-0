@@ -1,21 +1,23 @@
 From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
-Date: Sun, 31 May 2026 20:35:35 +0000
-Message-ID: <490985.c4588005526@nixpkgs.nixlore.dev>
-In-Reply-To: <490985@nixpkgs.nixlore.dev>
-References: <490985@nixpkgs.nixlore.dev>
+Date: Sun, 31 May 2026 20:38:16 +0000
+Message-ID: <490985.rc3330896882@nixpkgs.nixlore.dev>
+In-Reply-To: <490985.r4397560718@nixpkgs.nixlore.dev>
+References: <490985@nixpkgs.nixlore.dev> <490985.r4397560718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#issuecomment-4588005526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#discussion_r3330896882
 X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #487367 proposed adding an `enableTraefik` option to the `netbird` module, there's some extra considerations regarding dynamic configuration. If modules need to declare routing configuration, they would currently need to pick either `settings` or `files` since they are mutually exclusive. Here's a list of some possible approaches; not all of them are mutually exclusive:
+> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+> @@ -236,7 +236,7 @@
+>  
+>  - `post-resume.target` has been removed. See {manpage}`systemd.special(7)` about `sleep.target` for instructions on ordering a process after resume with `ExecStop=`.
+>  
+> -- `services.vsftpd` no longer automatically configures a PAM module.  This means configurations using `services.vsftpd.localUsers` will no longer work unless `services.vsftpd.enableVirtualUsers` and `services.vsftpd.userDbPath` are also configured.  The old behaviour can be restored by setting `security.pam.services.vsftpd.enable = true`, although this only ever worked by accident and may not be secure.
+> + - `services.vsftpd` no longer automatically configures a PAM module.  This means configurations using `services.vsftpd.localUsers` will no longer work unless `services.vsftpd.enableVirtualUsers` and `services.vsftpd.userDbPath` are also configured.  The old behaviour can be restored by setting `security.pam.services.vsftpd.enable = true`, although this only ever worked by accident and may not be secure.
 
-- modules with an `enableTraefik` option utilize `files`, `settings` is not supported in conjunction (or vice versa)
-- If `services.traefik.routing.files` are declared, `routing.dir` is not set, and `routing.settings` is, automatically merge contents of `files.settings` into `routing.settings`. Modules can declare `enableTraefik` options as `routing.files`, and it will work with either `routing.files` or `routing.settings`
-- As was mentioned in the past, have `routing.settings` use `routing.files` behind the scenes instead of using a `filename` routing provider
-
-Personally I would opt for the second approach - it makes things simpler for other modules, doesn't limit the user, or compromise on implementation of `settings`. I feel like the third approach is unnecessarily complex, since it brings the extra complexity of the `files` implementation with minimal benefit. The `routing.settings` option could gain the same upside of not requiring a restart of the traefik daemon to apply routing configuration changes by setting the `filename` routing provider to e.g. `/etc/traefik/traefik.yml` instead of the direct nix store path, and have `/etc/traefik.yml` be a symlink to the store path.
+Is this meant to be part of this PR?
