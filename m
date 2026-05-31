@@ -1,64 +1,68 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.hdf5plugin: enable BZip2 filter via system bzip2
-Date: Sun, 31 May 2026 15:21:01 +0000
-Message-ID: <526391.patch.8cc3ca6340d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.hdf5plugin: build Blosc filter against system c-blosc
+Date: Sun, 31 May 2026 15:21:02 +0000
+Message-ID: <526391.patch.4b93e567b6de@nixpkgs.nixlore.dev>
 In-Reply-To: <526391@nixpkgs.nixlore.dev>
 References: <526391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526391/commits/8cc3ca6340d47590b8097d0cf1f482fdae7881c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526391/commits/4b93e567b6de0e09fc8090bb6af5fc2e3211293d
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build probes pkg-config for module `bz2`/`libbz2`, but nixpkgs'
-bzip2 ships it as `bzip2.pc`. Alias it so the system lib is used
-instead of the unmaintained bzip2_1_1 snapshot.
+Use the snappy-enabled c-blosc so the system library can replace the
+vendored copy; hdf5plugin's test suite exercises Blosc's snappy codec.
 
 Assisted-by: claude-code with claude-opus-4-8[1m]-high
 ---
- pkgs/development/python-modules/hdf5plugin/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hdf5plugin/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/hdf5plugin/default.nix b/pkgs/development/python-modules/hdf5plugin/default.nix
-index 3a50bb57e6eb..5a769d1cf607 100644
+index 5a769d1cf607..cb9366c1089c 100644
 --- a/pkgs/development/python-modules/hdf5plugin/default.nix
 +++ b/pkgs/development/python-modules/hdf5plugin/default.nix
-@@ -7,6 +7,7 @@
+@@ -6,6 +6,7 @@
+   py-cpuinfo,
    h5py,
    pkgconfig,
++  c-blosc,
    c-blosc2,
-+  bzip2,
+   bzip2,
    charls,
-   lz4,
-   zlib,
-@@ -41,7 +42,7 @@ buildPythonPackage (finalAttrs: {
+@@ -19,6 +20,9 @@
+   avx512Support ? stdenv.hostPlatform.avx512Support,
+ }:
+ 
++let
++  c-blosc' = c-blosc.override { snappySupport = true; };
++in
+ buildPythonPackage (finalAttrs: {
+   pname = "hdf5plugin";
+   version = "6.0.0";
+@@ -40,7 +44,7 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [ h5py ];
+ 
    buildInputs = [
-     #c-blosc
+-    #c-blosc
++    c-blosc'
      c-blosc2
--    # bzip2_1_1
-+    bzip2
+     bzip2
      charls
-     lz4
-     # snappy
-@@ -54,7 +55,7 @@ buildPythonPackage (finalAttrs: {
+@@ -53,12 +57,12 @@ buildPythonPackage (finalAttrs: {
+ 
+   # opt-in to use use system libs instead
    env.HDF5PLUGIN_SYSTEM_LIBRARIES = lib.concatStringsSep "," [
-     #"blosc" # AssertionError: 4000 not less than 4000
+-    #"blosc" # AssertionError: 4000 not less than 4000
++    "blosc"
      "blosc2"
--    # "bz2" # only works with bzip2_1_1
-+    "bz2"
+     "bz2"
      "charls"
      "lz4"
-     # "snappy" # snappy tests fail
-@@ -82,6 +83,10 @@ buildPythonPackage (finalAttrs: {
- 
-   preBuild = ''
-     mkdir src/hdf5plugin/plugins
-+
-+    mkdir -p pkg-config-bz2
-+    ln -s ${lib.getDev bzip2}/lib/pkgconfig/bzip2.pc pkg-config-bz2/bz2.pc
-+    export PKG_CONFIG_PATH="$PWD/pkg-config-bz2''${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
-   '';
- 
-   meta = {
+-    # "snappy" # snappy tests fail
++    # "snappy" # not a standalone filter; provided via the snappy-enabled c-blosc above
+     # "sperr" # not packaged?
+     # "zfp" #  pkgconfig: (lib)zfp not found
+     "zlib"
