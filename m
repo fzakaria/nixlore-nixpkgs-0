@@ -1,26 +1,29 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] lib: remove assertMsg, throwIf, and throwIfNot usage
-Date: Sun, 31 May 2026 15:43:54 +0000
-Message-ID: <524523.rc3330491103@nixpkgs.nixlore.dev>
-In-Reply-To: <524523.patch.079b1a7d07b2@nixpkgs.nixlore.dev>
-References: <524523@nixpkgs.nixlore.dev> <524523.patch.079b1a7d07b2@nixpkgs.nixlore.dev>
+Date: Sun, 31 May 2026 15:44:04 +0000
+Message-ID: <524523.rc3330491605@nixpkgs.nixlore.dev>
+In-Reply-To: <524523.patch.bb50241c6057@nixpkgs.nixlore.dev>
+References: <524523@nixpkgs.nixlore.dev> <524523.patch.bb50241c6057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524523#discussion_r3330491103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524523#discussion_r3330491605
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/derivations.nix b/lib/derivations.nix
-> @@ -108,8 +107,9 @@ in
->        # attrset spine returned by lazyDerivation does not depend on it.
->        # Instead, the individual derivation attributes do depend on it.
->        checked =
-> -        throwIfNot (derivation.type or null == "derivation") "lazyDerivation: input must be a derivation."
-> -          throwIfNot
-> +        if (derivation.type or null != "derivation") then
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -680,8 +679,11 @@ let
+>            config = addFreeformType (addMeta (m.config or { }));
+>          }
+>      else
+> -      # shorthand syntax
+> -      throwIfNot (isAttrs m) "module ${file} (${key}) does not look like a module." {
+> +    # shorthand syntax
+> +    if !(isAttrs m) then
+
+[nit]
 
 ```suggestion
-        if derivation.type or null != "derivation" then
+    if !isAttrs m then
 ```
