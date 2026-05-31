@@ -1,43 +1,25 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "talal" <talal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.05] fwupd: 2.1.1 -> 2.1.4
-Date: Sun, 31 May 2026 15:54:14 +0000
-Message-ID: <526390.c4587216612@nixpkgs.nixlore.dev>
-In-Reply-To: <526390@nixpkgs.nixlore.dev>
-References: <526390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] losange: init at 0.10.1
+Date: Sun, 31 May 2026 15:54:39 +0000
+Message-ID: <526191.c4587217627@nixpkgs.nixlore.dev>
+In-Reply-To: <526191@nixpkgs.nixlore.dev>
+References: <526191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526390#issuecomment-4587216612
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526191#issuecomment-4587217627
+X-GitHub-Login: talal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+You're right, the previous package definition would not run Stremio server.js.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Unlike stremio-linux-shell, Losange does not ship with a server.js file. Instead, it automatically downloads the [version](https://github.com/tymmesyde/Losange/blob/70567473187463b4582272d3b785354ef4e424da/src/constants.rs#L8-L9) of server.js that it requires [at runtime](https://github.com/tymmesyde/Losange/blob/70567473187463b4582272d3b785354ef4e424da/src/server.rs#L12-L42).
 
-Command: `nixpkgs-review pr 526390`
-Commit: `de6cf11b1d4e4987f1a15950fc924e65cba59fbc`
+I use Vicinae as my desktop launcher which already has [node in its `PATH`](https://github.com/NixOS/nixpkgs/blob/e8e446a361172fe838243958325845d0b845c5e5/pkgs/by-name/vi/vicinae/package.nix#L92-L99). This meant that when I launched Losange using Vicinae, it inherited the `PATH` which had `node` in it and local server would run (`127.0.0.1:11470`) as expected.
 
----
-### `x86_64-linux`
+I tested this by launching my terminal using my window manager's shortcut instead of Vicinae. After that I launched Losange from my terminal and this time around since Losange did not have `node` in its `PATH`, `server.js` was not runnning and it even showed as offline in Losange's settings panel.
 
-  :white_check_mark: 17 packages built:
+**I have updated the package definition so that Losange has `node` in its `PATH` (similar to `stremio-linux-shell`).**
 
-- fwupd
-- gnome-firmware
-- gnome-software
-- kdePackages.discover
-- pantheon.elementary-greeter
-- pantheon.elementary-onboarding
-- pantheon.elementary-settings-daemon
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-keyboard
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-quick-settings
-- pantheon.wingpanel-with-indicators
+My bad, sorry for not catching this earlier 😅
