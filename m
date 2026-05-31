@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.fingers: 2.6.2 -> 2.7.1
-Date: Sun, 31 May 2026 14:25:37 +0000
-Message-ID: <526373.patch.0857500295e5@nixpkgs.nixlore.dev>
-In-Reply-To: <526373@nixpkgs.nixlore.dev>
-References: <526373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-admin: 2.1.0 -> 2.2.0
+Date: Sun, 31 May 2026 14:26:15 +0000
+Message-ID: <526328.c4587000834@nixpkgs.nixlore.dev>
+In-Reply-To: <526328@nixpkgs.nixlore.dev>
+References: <526328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526373/commits/0857500295e5c83fe24a1977be7419f086c97e98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526328#issuecomment-4587000834
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/tmux-fingers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/misc/tmux-plugins/tmux-fingers/default.nix b/pkgs/misc/tmux-plugins/tmux-fingers/default.nix
-index f4fa5c87aa6a..7e9d931bc6e9 100644
---- a/pkgs/misc/tmux-plugins/tmux-fingers/default.nix
-+++ b/pkgs/misc/tmux-plugins/tmux-fingers/default.nix
-@@ -7,13 +7,13 @@
- let
-   fingers = crystal.buildCrystalPackage rec {
-     format = "shards";
--    version = "2.6.2";
-+    version = "2.7.1";
-     pname = "fingers";
-     src = fetchFromGitHub {
-       owner = "Morantron";
-       repo = "tmux-fingers";
-       rev = "${version}";
--      sha256 = "sha256-6zJq2Utr/TnbNS5WhQKQqU3WMAhToSdEvHqll8JzIBY=";
-+      sha256 = "sha256-4aA60127Pv1jk7jzEhlU3NmPDmUbp9nE/8yYKkcMUb4=";
-     };
- 
-     shardsFile = ./shards.nix;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526328`
+Commit: `329c947ea46d229ad17c9ad5c5f71f8400933bf4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.flask-admin
+- python314Packages.flask-admin
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.flask-admin
+- python314Packages.flask-admin
