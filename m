@@ -1,46 +1,27 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "Kirottu" <Kirottu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noto-fonts-monochrome-emoji: use installFonts, rootDir
-Date: Sun, 31 May 2026 01:27:53 +0000
-Message-ID: <513776.r4396234468@nixpkgs.nixlore.dev>
-In-Reply-To: <513776@nixpkgs.nixlore.dev>
-References: <513776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/keycloak: Add option for configuring a vault
+Date: Sun, 31 May 2026 07:02:13 +0000
+Message-ID: <513785.rc3329839072@nixpkgs.nixlore.dev>
+In-Reply-To: <513785.rc3230550508@nixpkgs.nixlore.dev>
+References: <513785@nixpkgs.nixlore.dev> <513785.rc3230550508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513776#pullrequestreview-4396234468
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513785#discussion_r3329839072
+X-GitHub-Login: Kirottu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+> @@ -148,6 +148,20 @@ in
+> [...]
+>        };
+>  
+> +      vault = lib.mkOption {
+> +        type = lib.types.nullOr (lib.types.attrsOf lib.types.path);
+> +        default = null;
+> +        description = ''
+> +          Secrets that will available to Keycloak inside the file vault.
+> +          The `keycloak` user must have read access to the secret files.
 
-```
---- result-local
-+++ result-remote
-├── stat {}
-│ @@ -1,7 +1,7 @@
-│  
-│    Size: 77        	Blocks: 8          IO Block: 4096   symbolic link
-│  Device: 259,3	Access: (0777/lrwxrwxrwx)  Uid: ( 1000/ pancaek)   Gid: (  100/   users)
-│  
-│ -Modify: 2026-05-31 01:25:50.873886245 +0000
-│ +Modify: 2026-05-31 01:26:06.863832890 +0000
-│   --- result-local/share
-├── +++ result-remote/share
-│ │   --- result-local/share/fonts
-│ ├── +++ result-remote/share/fonts
-│ │ ├── file list
-│ │ │ @@ -1 +1 @@
-│ │ │ -noto
-│ │ │ +truetype
-│ │ │   --- result-local/share/fonts/noto
-│ │ ├── +++ result-remote/share/fonts/truetype
-│ │ │ ├── file list
-│ │ │ │ @@ -1 +1 @@
-│ │ │ │ +NotoEmoji[wght].ttf
-│ │ │ │ -NotoEmoji.ttf
-```
-
-only diff is moving stuff around, files seem fine!
-
-Reviewed-by: pancaek <pancaek@users.noreply.github.com>
+The vault now uses systemd credentials, so this permissioning shouldn't be relevant anymore.
