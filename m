@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filezilla: enable strictDeps, fix xdg-utils
-Date: Sun, 31 May 2026 00:14:25 +0000
-Message-ID: <509576.merged.1780186465@nixpkgs.nixlore.dev>
-In-Reply-To: <509576@nixpkgs.nixlore.dev>
-References: <509576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.exllamav3: 0.0.26 -> 0.0.38; python3Packages.exllamav2: fix build after g++ bump; tabbyapi: 0-unstable-2026-01-20 -> 0-unstable-2026-05-29
+Date: Sun, 31 May 2026 09:06:30 +0000
+Message-ID: <510004.merged.1780218390@nixpkgs.nixlore.dev>
+In-Reply-To: <510004@nixpkgs.nixlore.dev>
+References: <510004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509576
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510004
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78058c813252a907e9ae60b2e9779f409851f1e2.
+Merged into master as 343067bd779c16308dbea9b22d1a802cc7cfc864.
