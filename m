@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lulu-berlin" <lulu-berlin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc: create uninitialized /etc/machine-id with readonly /etc/
-Date: Sun, 31 May 2026 22:36:30 +0000
-Message-ID: <523894.c4588402576@nixpkgs.nixlore.dev>
-In-Reply-To: <523894@nixpkgs.nixlore.dev>
-References: <523894@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_obsidian_(nixpkgs)_1.12.7:_internal_PDF_viewer_fails_to_loa?= =?utf-8?q?d_PDFs_(app://_CORS_errors)_=E2=80=94_upstream_AppImage_works?=
+Date: Sun, 31 May 2026 22:38:20 +0000
+Message-ID: <523846.c4588421319@nixpkgs.nixlore.dev>
+In-Reply-To: <523846@nixpkgs.nixlore.dev>
+References: <523846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523894#issuecomment-4588402576
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523846#issuecomment-4588421319
+X-GitHub-Login: lulu-berlin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thank you @w-lfchen and sorry for not following the bug report template. I'm glad to hear that this is a known issue and that it's being worked on.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6993
+PS: I was able to install the fix by adding another `nixpkgs` input to my nixos configuration flake that references `staging-next` branch which already has the fix and it works perfectly. Thanks very much! 😃
