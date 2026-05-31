@@ -1,13 +1,13 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
-Date: Sun, 31 May 2026 12:58:46 +0000
-Message-ID: <521701.rc3330243377@nixpkgs.nixlore.dev>
+Date: Sun, 31 May 2026 14:20:14 +0000
+Message-ID: <521701.rc3330348723@nixpkgs.nixlore.dev>
 In-Reply-To: <521701.rc3300678342@nixpkgs.nixlore.dev>
 References: <521701@nixpkgs.nixlore.dev> <521701.rc3300678342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521701#discussion_r3330243377
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521701#discussion_r3330348723
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        "emilazy": 18535642,
 > +      "pwaller": 438648,
 
-Hi Folks, Just returning from holiday. I've changed my mind - please can we only add @peterwaller-arm for now to keep things simpler. Please let me know what I should do about https://github.com/NixOS/nixpkgs/pull/521691 - presumably I just need to drop the part where I modify maintainers/github-teams.json. You can drop @pwaller from the org for the time being. Thanks!
+@pwaller removed from the team
