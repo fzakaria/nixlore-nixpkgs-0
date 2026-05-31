@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabiob" <fabiob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.videoclip: 0.2-unstable-2026-01-22 -> 0.2-unstable-2026-05-31
-Date: Sun, 31 May 2026 23:24:05 +0000
-Message-ID: <526540.patch.3cb9a8deaca2@nixpkgs.nixlore.dev>
-In-Reply-To: <526540@nixpkgs.nixlore.dev>
-References: <526540@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpaste:_45.3_=E2=86=92_45.5?=
+Date: Sun, 31 May 2026 23:25:59 +0000
+Message-ID: <526489.rc3331102014@nixpkgs.nixlore.dev>
+In-Reply-To: <526489.rc3330888910@nixpkgs.nixlore.dev>
+References: <526489@nixpkgs.nixlore.dev> <526489.rc3330888910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526540/commits/3cb9a8deaca2e22ddc9fd25d9719b22e3f0d5452
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526489#discussion_r3331102014
+X-GitHub-Login: fabiob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpv/scripts/videoclip.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/gp/gpaste/package.nix b/pkgs/by-name/gp/gpaste/package.nix
+> @@ -13,35 +13,27 @@
+> [...]
+>      url = "https://www.imagination-land.org/files/gpaste/GPaste-${finalAttrs.version}.tar.xz";
+> -    hash = "sha256-UU8pw7bqEwg2Vh7S6GTx8swI/2IhlwjQgkGNZCzoMwc=";
+> +    hash = "sha256-B7fzDKkpsNgwij99vZt4D8lzSqqf5kZPNT+FomeMnMA=";
+>    };
+>  
+>    patches = [
+> -    ./fix-paths.patch
+> +    (replaceVars ./fix-paths.patch {
 
-diff --git a/pkgs/by-name/mp/mpv/scripts/videoclip.nix b/pkgs/by-name/mp/mpv/scripts/videoclip.nix
-index 2669a7831aef..762bc7400eca 100644
---- a/pkgs/by-name/mp/mpv/scripts/videoclip.nix
-+++ b/pkgs/by-name/mp/mpv/scripts/videoclip.nix
-@@ -10,13 +10,13 @@
- }:
- buildLua {
-   pname = "videoclip";
--  version = "0.2-unstable-2026-01-22";
-+  version = "0.2-unstable-2026-05-31";
- 
-   src = fetchFromGitHub {
-     owner = "Ajatt-Tools";
-     repo = "videoclip";
--    rev = "4856934684e4490fc0cab0b58054eac5f07754d7";
--    hash = "sha256-JQGPiVRMPZa4AkxqrNlTzC2QnJ4/kQov01nIcUuFy6I=";
-+    rev = "d9a3e0966b238b824b86767956eb44a11ac367c6";
-+    hash = "sha256-NZaflGehxoIf9eY3/p9WrKXXQj3x6GDZ6iMLeu5BhPc=";
-   };
- 
-   patchPhase = ''
+Done!
