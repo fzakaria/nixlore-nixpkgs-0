@@ -1,17 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pmtiles:_1.30.0_=E2=86=92_1.30.3?=
-Date: Sun, 31 May 2026 17:57:19 +0000
-Message-ID: <526111.r4397329606@nixpkgs.nixlore.dev>
-In-Reply-To: <526111@nixpkgs.nixlore.dev>
-References: <526111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 2.3.2 -> 2.4.0
+Date: Sun, 31 May 2026 17:57:31 +0000
+Message-ID: <526203.c4587571653@nixpkgs.nixlore.dev>
+In-Reply-To: <526203@nixpkgs.nixlore.dev>
+References: <526203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526111#pullrequestreview-4397329606
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526203#issuecomment-4587571653
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+If this is a security update, shouldn't it be backported to 25.11 as well?
