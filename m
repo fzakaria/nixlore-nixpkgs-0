@@ -1,17 +1,24 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.8.0 -> 0.8.4
-Date: Sun, 31 May 2026 10:04:06 +0000
-Message-ID: <526098.c4586366238@nixpkgs.nixlore.dev>
-In-Reply-To: <526098@nixpkgs.nixlore.dev>
-References: <526098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] fflogs: 9.3.17 -> 9.3.61
+Date: Sun, 31 May 2026 10:04:38 +0000
+Message-ID: <526279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526098#issuecomment-4586366238
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526279
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@saadndm I see you added a backport-release label.
-Is this a critical fix? 
-Afaik, we don't typically backport regular vimPlugins updates.
+Bot-based backport to `release-25.11`, triggered by a label in #525748.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526279
+base-commit: 99e9082f4b943e1e4e8a06b79fbffe74634be9af
