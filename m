@@ -1,15 +1,15 @@
 From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.soco: 0.31.0 -> 0.31.1 (#525841)
-Date: Sun, 31 May 2026 19:16:24 +0000
-Message-ID: <526464.patch.6a92df1c3d5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.coinbase-advanced-py: 1.8.2 -> 1.8.3 (#525840)
+Date: Sun, 31 May 2026 19:16:25 +0000
+Message-ID: <526464.patch.1c55dc985d7a@nixpkgs.nixlore.dev>
 In-Reply-To: <526464@nixpkgs.nixlore.dev>
 References: <526464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526464/commits/6a92df1c3d5f29a23fe96727494b9927cd4ee1bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526464/commits/1c55dc985d7a4d7e29e03b50c988245c999c8f8f
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6a92df1c3d5f29a23fe96727494b9927cd4ee1bd is a merge and has no patch of its own.]
+[nixlore: commit 1c55dc985d7a4d7e29e03b50c988245c999c8f8f is a merge and has no patch of its own.]
