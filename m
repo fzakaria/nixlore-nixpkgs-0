@@ -1,15 +1,25 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] servo: 0.1.0 -> 0.2.0
-Date: Sun, 31 May 2026 13:52:15 +0000
-Message-ID: <526330.c4586905528@nixpkgs.nixlore.dev>
-In-Reply-To: <526330@nixpkgs.nixlore.dev>
-References: <526330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: choose caldav_2 in component updater
+Date: Sun, 31 May 2026 13:52:47 +0000
+Message-ID: <526308.rc3330312874@nixpkgs.nixlore.dev>
+In-Reply-To: <526308.patch.8d818d67f78a@nixpkgs.nixlore.dev>
+References: <526308@nixpkgs.nixlore.dev> <526308.patch.8d818d67f78a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526330#issuecomment-4586905528
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526308#discussion_r3330312874
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/26714394686
+> diff --git a/pkgs/servers/home-assistant/update-component-packages.py b/pkgs/servers/home-assistant/update-component-packages.py
+> @@ -40,6 +40,7 @@
+>  # following can be used to choose the correct one
+>  PKG_PREFERENCES = {
+>      "av": "av",
+> +    "caldav": "caldav_2",
+
+```suggestion
+    "caldav": "caldav",
+```
+because we choose the correct version using `overrideScope`
