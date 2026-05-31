@@ -1,104 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "rcambrj" <rcambrj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.pyside6: fix nixfmt
-Date: Sun, 31 May 2026 10:39:21 +0000
-Message-ID: <526288.patch.0f922c3ea6f3@nixpkgs.nixlore.dev>
-In-Reply-To: <526288@nixpkgs.nixlore.dev>
-References: <526288@nixpkgs.nixlore.dev>
+Subject: Re: Missing Documentation: /dev/root is not available with systemd stage 1
+Date: Sun, 31 May 2026 10:39:27 +0000
+Message-ID: <526285.c4586439466@nixpkgs.nixlore.dev>
+In-Reply-To: <526285@nixpkgs.nixlore.dev>
+References: <526285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526288/commits/0f922c3ea6f36c028f5a2bcea168e8de2e997d8d
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526285#issuecomment-4586439466
+X-GitHub-Login: rcambrj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Separate commit to not clutter the functional diff of the previous commit.
----
- .../python-modules/pyside6/default.nix        | 74 ++++++++++---------
- 1 file changed, 38 insertions(+), 36 deletions(-)
+I should add that I made this fix when I came across it in `nixos-unstable` (two weeks ago), but because I didn't couldn't find the systemd init change in [the release notes](https://nixos.org/manual/nixpkgs/unstable/release-notes#sec-nixpkgs-release-26.05), I didn't report it - I thought it was going into 26.11. When I saw that systemd init is included in 26.05 in [yesterday's blog post](https://nixos.org/blog/announcements/2026/nixos-2605/), I thought it best to report this :)
 
-diff --git a/pkgs/development/python-modules/pyside6/default.nix b/pkgs/development/python-modules/pyside6/default.nix
-index b47bcadbcef2..51ac47ab924d 100644
---- a/pkgs/development/python-modules/pyside6/default.nix
-+++ b/pkgs/development/python-modules/pyside6/default.nix
-@@ -14,42 +14,44 @@
-   pkgsBuildBuild,
- }:
- let
--  packages = with python.pkgs.qt6; [
--    # required
--    python.pkgs.ninja
--    python.pkgs.packaging
--    python.pkgs.setuptools
--    qtbase
--
--    # optional
--    qt3d
--    qtcharts
--    qtconnectivity
--    qtdatavis3d
--    qtdeclarative
--    qthttpserver
--    qtmultimedia
--    qtnetworkauth
--    qtquick3d
--    qtremoteobjects
--    qtscxml
--    qtsensors
--    qtspeech
--    qtsvg
--    qtwebchannel
--    qtwebsockets
--    qtpositioning
--    qtlocation
--    qtshadertools
--    qtserialport
--    qtserialbus
--    qtgraphs
--    qttools
--  ]
--  # qtwebview is broken in cross
--  ++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
--    qtwebview
--  ];
-+  packages =
-+    with python.pkgs.qt6;
-+    [
-+      # required
-+      python.pkgs.ninja
-+      python.pkgs.packaging
-+      python.pkgs.setuptools
-+      qtbase
-+
-+      # optional
-+      qt3d
-+      qtcharts
-+      qtconnectivity
-+      qtdatavis3d
-+      qtdeclarative
-+      qthttpserver
-+      qtmultimedia
-+      qtnetworkauth
-+      qtquick3d
-+      qtremoteobjects
-+      qtscxml
-+      qtsensors
-+      qtspeech
-+      qtsvg
-+      qtwebchannel
-+      qtwebsockets
-+      qtpositioning
-+      qtlocation
-+      qtshadertools
-+      qtserialport
-+      qtserialbus
-+      qtgraphs
-+      qttools
-+    ]
-+    # qtwebview is broken in cross
-+    ++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+      qtwebview
-+    ];
-   qt_linked = symlinkJoin {
-     name = "qt_linked";
-     paths = packages;
+So perhaps the release notes also need amending to include the systemd init change!
