@@ -1,59 +1,118 @@
-From: "Uzlkav" <177883133+Uzlkav@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/ladybird: add package option
-Date: Sun, 31 May 2026 02:07:44 +0000
-Message-ID: <526194.patch.bc4112bfe70e@nixpkgs.nixlore.dev>
-In-Reply-To: <526194@nixpkgs.nixlore.dev>
-References: <526194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uriparser: move gtest from nativeCheckInputs to checkInputs
+Date: Sun, 31 May 2026 02:10:56 +0000
+Message-ID: <526172.c4585446631@nixpkgs.nixlore.dev>
+In-Reply-To: <526172@nixpkgs.nixlore.dev>
+References: <526172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526194/commits/bc4112bfe70e526124493fa670b005a4a2d03b2c
-X-GitHub-Login: Uzlkav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526172#issuecomment-4585446631
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/ladybird.nix | 30 +++++++++++++++++++++++------
- 1 file changed, 24 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/programs/ladybird.nix b/nixos/modules/programs/ladybird.nix
-index 20183f55c982..007ac4e4c1e6 100644
---- a/nixos/modules/programs/ladybird.nix
-+++ b/nixos/modules/programs/ladybird.nix
-@@ -9,12 +9,30 @@ let
-   cfg = config.programs.ladybird;
- in
- {
--  options = {
--    programs.ladybird.enable = lib.mkEnableOption "the Ladybird web browser";
-+  options.programs.ladybird = {
-+    enable = lib.mkEnableOption "the Ladybird web browser";
-+    package = lib.mkPackageOption pkgs "ladybird" { };
-+    gui = lib.mkOption {
-+      type = lib.types.str;
-+      default = null;
-+      description = ''
-+        Which gui framework to use, one of "Qt", "Gtk", "Appkit" (Darwin only)
-+      '';
-+      example = "Gtk";
-+    };
-   };
- 
--  config = lib.mkIf cfg.enable {
--    environment.systemPackages = [ pkgs.ladybird ];
--    fonts.fontDir.enable = true;
--  };
-+  config =
-+    let
-+      package = cfg.package.override (
-+        lib.optionalAttrs (cfg.gui != null) {
-+          withGui = cfg.gui;
-+        }
-+      );
-+    in
-+    lib.mkIf cfg.enable {
-+      environment.systemPackages = [ cfg.package ];
-+      fonts.fontDir.enable = true;
-+    };
-+
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526172`
+Commit: `1f9f9ae08bf42d3d989d145691505e953cc70153`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 25 packages built:
+
+- boca
+- brutespray
+- crowbar
+- freac
+- freerdp
+- gnome-connections
+- gnome-control-center
+- gnome-remote-desktop
+- gtk-frdp
+- guacamole-server
+- kdePackages.krdc
+- kdePackages.krdp
+- librenms
+- medusa
+- miktex
+- monitoring-plugins
+- nagiosPlugins.check_wmi_plus
+- phosh
+- phosh-mobile-settings
+- remmina
+- uriparser
+- weston
+- winboat
+- x11docker
+- xwayland-run
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- boca
+- brutespray
+- crowbar
+- freac
+- freerdp
+- gnome-connections
+- gnome-control-center
+- gnome-remote-desktop
+- gtk-frdp
+- kdePackages.krdc
+- kdePackages.krdp
+- librenms
+- medusa
+- miktex
+- monitoring-plugins
+- phosh
+- phosh-mobile-settings
+- remmina
+- uriparser
+- weston
+- x11docker
+- xwayland-run
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- gtk-frdp
+
+  :white_check_mark: 5 packages built:
+
+- brutespray
+- freerdp
+- medusa
+- remmina
+- uriparser
+
+---
+
+gtk-frdp
+<pre>   45 | #define SETTINGS_DEPRECATED(x) WINPR_DEPRECATED(x)
+      |                                ^
+/nix/store/3wbfci2gvqxma885h8mc22c6padq1hvb-freerdp-3.26.0/lib/pkgconfig/../../include/winpr3/winpr/platform.h:567:50: note: expanded from macro &#x27;WINPR_DEPRECATED&#x27;
+  567 | #define WINPR_DEPRECATED(obj) obj __attribute__((deprecated))
+      |                                                  ^
+../src/frdp-session.c:1238:15: warning: &#x27;GfxAVC444&#x27; is deprecated [-Wdeprecated-declarations]
+ 1238 |     settings-&gt;GfxAVC444 = FALSE;
+      |               ^
+/nix/store/3wbfci2gvqxma885h8mc22c6padq1hvb-freerdp-3.26.0/lib/pkgconfig/../../include/freerdp3/freerdp/settings_types_private.h:741:2: note: &#x27;GfxAVC444&#x27; has been explicitly marked deprecated here
+  741 |         SETTINGS_DEPRECATED(ALIGN64 BOOL GfxAVC444);        /* 3845 */
+      |         ^
+/nix/store/3wbfci2gvqxma885h8mc22c6padq1hvb-freerdp-3.26.0/lib/pkgconfig/../../include/freerdp3/freerdp/settings_types_private.h:45:32: note: expanded from macro &#x27;SETTINGS_DEPRECATED&#x27;
+   45 | #define SETTINGS_DEPRECATED(x) WINPR_DEPRECATED(x)
+      |                                ^
+/nix/store/3wbfci2gvqxma885h8mc22c6padq1hvb-freerdp-3.26.0/lib/pkgconfig/../../include/winpr3/winpr/platform.h:567:50: note: expanded from macro &#x27;WINPR_DEPRECATED&#x27;
+  567 | #define WINPR_DEPRECATED(obj) obj __attribute__((deprecated))
+      |                                                  ^
+67 warnings and 7 errors generated.
+[3/9] Compiling C object src/libgtk-frdp-0.2.dylib.p/frdp-channel.c.o
+ninja: build stopped: subcommand failed.</pre>
