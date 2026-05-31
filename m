@@ -1,31 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pydantic-ai-slim: 1.103.0 -> 1.104.0
-Date: Sun, 31 May 2026 23:46:55 +0000
-Message-ID: <526550.patch.1264f141c22f@nixpkgs.nixlore.dev>
-In-Reply-To: <526550@nixpkgs.nixlore.dev>
-References: <526550@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_redumper:_709_=E2=86=92_720,_enable_on_Darwin?=
+Date: Sun, 31 May 2026 23:52:37 +0000
+Message-ID: <526210.r4397802507@nixpkgs.nixlore.dev>
+In-Reply-To: <526210@nixpkgs.nixlore.dev>
+References: <526210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526550/commits/1264f141c22fd3b90bf7941353b47d5c3f965cf9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526210#pullrequestreview-4397802507
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydantic-ai-slim/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pydantic-ai-slim/default.nix b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-index 6e86318529ef..baab17d69c65 100644
---- a/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-+++ b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pydantic-ai-slim";
--  version = "1.103.0";
-+  version = "1.104.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Reviewed-by: hughobrien <hughobrien@users.noreply.github.com>
