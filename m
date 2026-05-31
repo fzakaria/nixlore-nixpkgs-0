@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] uptime-kuma: 2.3.2 -> 2.4.0
-Date: Sun, 31 May 2026 17:59:57 +0000
-Message-ID: <526441.c4587577550@nixpkgs.nixlore.dev>
-In-Reply-To: <526441@nixpkgs.nixlore.dev>
-References: <526441@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pmtiles:_1.30.0_=E2=86=92_1.30.3?=
+Date: Sun, 31 May 2026 18:02:47 +0000
+Message-ID: <526111.merged.1780250567@nixpkgs.nixlore.dev>
+In-Reply-To: <526111@nixpkgs.nixlore.dev>
+References: <526111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526441#issuecomment-4587577550
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526111
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 922015c3d69332c547a5bdd663bf60047bda3f16.
