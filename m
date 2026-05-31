@@ -1,42 +1,93 @@
-From: "jk" <47693+sectore@users.noreply.github.com>
+From: "tbutterbot" <tbutterbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timr-tui: 1.8.1 -> 1.9.0
-Date: Sun, 31 May 2026 12:32:15 +0000
-Message-ID: <526325.patch.472125f131c8@nixpkgs.nixlore.dev>
-In-Reply-To: <526325@nixpkgs.nixlore.dev>
-References: <526325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsonpath: 0.10.0 -> 0.10.1
+Date: Sun, 31 May 2026 12:32:28 +0000
+Message-ID: <526312.c4586694827@nixpkgs.nixlore.dev>
+In-Reply-To: <526312@nixpkgs.nixlore.dev>
+References: <526312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526325/commits/472125f131c83beef216de5767fff4cc8d20fe8a
-X-GitHub-Login: sectore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526312#issuecomment-4586694827
+X-GitHub-Login: tbutterbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/timr-tui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ti/timr-tui/package.nix b/pkgs/by-name/ti/timr-tui/package.nix
-index 8bef4a38dba3..176eaf7a74cd 100644
---- a/pkgs/by-name/ti/timr-tui/package.nix
-+++ b/pkgs/by-name/ti/timr-tui/package.nix
-@@ -14,16 +14,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "timr-tui";
--  version = "1.8.1";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "sectore";
-     repo = "timr-tui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9HaKBrW0MkNzDErEIINztLyGpN4mkGF5RpmXohgbK6A=";
-+    hash = "sha256-MEDqrP/wlFHMkXFUwn+VQu8gEjc40xI5xcetG/VqSic=";
-   };
- 
--  cargoHash = "sha256-J6Zi8oEAsbxMQe+oCk9T6Ic1hPdNXI9iFmn4Z0d0lFE=";
-+  cargoHash = "sha256-lQw6p0+uph2P4OdQq2Mz3EHc9o8RcH3SjYPzGvPn2tk=";
- 
-   # Enable upstream "sound" feature when requested
-   buildFeatures = lib.optionals enableSound [ "sound" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 526312`
+Commit: [`e16200dfea4c28e7f119710e9008c7d0132e8146`](https://github.com/NixOS/nixpkgs/commit/e16200dfea4c28e7f119710e9008c7d0132e8146) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e16200dfea4c28e7f119710e9008c7d0132e8146..pull/526312/head))
+Merge: [`08417d0c2401d88adbd707b0db28ad2cc9754046`](https://github.com/NixOS/nixpkgs/commit/08417d0c2401d88adbd707b0db28ad2cc9754046)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/26712391104
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-526312-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/mldbnpq6vpdhlj6vdbvd4aazx1sikz32-rsonpath-0.10.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-526312-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/67avnggcrdhl8hjvkjiz7finx25wyhj9-rsonpath-0.10.1
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-526312-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/rw6wx1lpd542nziafd3yl9c0njgyjg03-rsonpath-0.10.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-526312-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/3z1ac1pmi1ckwqr4w15r4iz3bzz8jffv-rsonpath-0.10.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rsonpath
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rsonpath
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rsonpath
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rsonpath
