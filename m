@@ -1,144 +1,36 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.harpoon-lualine: init at 0-unstable-2025-07-28
-Date: Sun, 31 May 2026 13:41:04 +0000
-Message-ID: <526361.c4586855739@nixpkgs.nixlore.dev>
-In-Reply-To: <526361@nixpkgs.nixlore.dev>
-References: <526361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.warp: skip tests on darwin due to sandbox
+Date: Sun, 31 May 2026 13:41:23 +0000
+Message-ID: <526369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526361#issuecomment-4586855739
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526369
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Warp has been failing to build in the darwin sandbox for a long time, because of some failing tests, even with local networking enabled. This does not surface when using it from the cache, because hydra builds without sandbox. But for development / nixpkgs-review, this is heavily annoying. Disabling these two tests makes the build pass on the community builder for me.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 526361 --package vimPlugins.harpoon-lualine`
-Commit: `a65217085b3871b0b387c3490298fa73a18fa3f5`
+- Built on platform:
+  - [x] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :x: 1 package failed to build:
-
-- vimPlugins.harpoon-lualine
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- vimPlugins.harpoon-lualine
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- vimPlugins.harpoon-lualine
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- vimPlugins.harpoon-lualine
-
----
-
-vimPlugins.harpoon-lualine
-<pre>	[C]: in function &#x27;require&#x27;
-	...aline-0-unstable-2025-07-28/lua/harpoon-lualine/init.lua:3: in main chunk
-	[C]: in function &#x27;require&#x27;
-	[string &quot;:lua&quot;]:1: in main chunk
-Entering Ex mode.  Type &quot;visual&quot; to go to Normal mode.
-:Failed to require module: harpoon-lualine
-Attempting to require module: harpoon-lualine.utils
-Entering Ex mode.  Type &quot;visual&quot; to go to Normal mode.
-:Successfully required module: harpoon-lualine.utils
-
-======================================================
-Require check succeeded for the following modules:
-  - harpoon-lualine.utils
-All lua modules were checked.
-
-Require check failed for the following modules:
-  - harpoon-lualine
-
-Checkout https://nixos.org/manual/nixpkgs/unstable/#testing-neovim-plugins-neovim-require-check
-======================================================</pre>
-
----
-
-vimPlugins.harpoon-lualine
-<pre>	[C]: in function &#x27;require&#x27;
-	...aline-0-unstable-2025-07-28/lua/harpoon-lualine/init.lua:3: in main chunk
-	[C]: in function &#x27;require&#x27;
-	[string &quot;:lua&quot;]:1: in main chunk
-Entering Ex mode.  Type &quot;visual&quot; to go to Normal mode.
-:Failed to require module: harpoon-lualine
-Attempting to require module: harpoon-lualine.utils
-Entering Ex mode.  Type &quot;visual&quot; to go to Normal mode.
-:Successfully required module: harpoon-lualine.utils
-
-======================================================
-Require check succeeded for the following modules:
-  - harpoon-lualine.utils
-All lua modules were checked.
-
-Require check failed for the following modules:
-  - harpoon-lualine
-
-Checkout https://nixos.org/manual/nixpkgs/unstable/#testing-neovim-plugins-neovim-require-check
-======================================================</pre>
-
----
-
-vimPlugins.harpoon-lualine
-<pre>	[C]: in function &#x27;require&#x27;
-	...aline-0-unstable-2025-07-28/lua/harpoon-lualine/init.lua:3: in main chunk
-	[C]: in function &#x27;require&#x27;
-	[string &quot;:lua&quot;]:1: in main chunk
-Entering Ex mode.  Type &quot;visual&quot; to go to Normal mode.
-:Failed to require module: harpoon-lualine
-Attempting to require module: harpoon-lualine.utils
-Entering Ex mode.  Type &quot;visual&quot; to go to Normal mode.
-:Successfully required module: harpoon-lualine.utils
-
-======================================================
-Require check succeeded for the following modules:
-  - harpoon-lualine.utils
-All lua modules were checked.
-
-Require check failed for the following modules:
-  - harpoon-lualine
-
-Checkout https://nixos.org/manual/nixpkgs/unstable/#testing-neovim-plugins-neovim-require-check
-======================================================</pre>
-
----
-
-vimPlugins.harpoon-lualine
-<pre>	[C]: in function &#x27;require&#x27;
-	...aline-0-unstable-2025-07-28/lua/harpoon-lualine/init.lua:3: in main chunk
-	[C]: in function &#x27;require&#x27;
-	[string &quot;:lua&quot;]:1: in main chunk
-Entering Ex mode.  Type &quot;visual&quot; to go to Normal mode.
-:Failed to require module: harpoon-lualine
-Attempting to require module: harpoon-lualine.utils
-Entering Ex mode.  Type &quot;visual&quot; to go to Normal mode.
-:Successfully required module: harpoon-lualine.utils
-
-======================================================
-Require check succeeded for the following modules:
-  - harpoon-lualine.utils
-All lua modules were checked.
-
-Require check failed for the following modules:
-  - harpoon-lualine
-
-Checkout https://nixos.org/manual/nixpkgs/unstable/#testing-neovim-plugins-neovim-require-check
-======================================================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/526369
+base-commit: 183cfa71568e398c8b419f9a763442344b352eda
