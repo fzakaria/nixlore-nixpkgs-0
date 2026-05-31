@@ -1,15 +1,16 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.nvidiaPackages.new_feature: 590.48.01 -> 610.43.02
-Date: Sun, 31 May 2026 09:32:30 +0000
-Message-ID: <524509.merged.1780219950@nixpkgs.nixlore.dev>
-In-Reply-To: <524509@nixpkgs.nixlore.dev>
-References: <524509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayle: 0.3.0 -> 0.4.1
+Date: Sun, 31 May 2026 10:19:51 +0000
+Message-ID: <524485.c4586400437@nixpkgs.nixlore.dev>
+In-Reply-To: <524485@nixpkgs.nixlore.dev>
+References: <524485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524509
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524485#issuecomment-4586400437
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea1d0be4db3eaac8b778d783a4ac13c9515d8928.
+Successfully created backport PR for `release-26.05`:
+- #526283
