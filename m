@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderkittens: 0-unstable-2026-05-22 -> 0-unstable-2026-05-27
-Date: Sun, 31 May 2026 13:00:54 +0000
-Message-ID: <526226.merged.1780232454@nixpkgs.nixlore.dev>
-In-Reply-To: <526226@nixpkgs.nixlore.dev>
-References: <526226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.{shiboken6{,-generator},pyside6}: enable strictDeps, structuredAttrs, fix cross
+Date: Sun, 31 May 2026 13:01:40 +0000
+Message-ID: <526288.rc3330246937@nixpkgs.nixlore.dev>
+In-Reply-To: <526288.patch.0f922c3ea6f3@nixpkgs.nixlore.dev>
+References: <526288@nixpkgs.nixlore.dev> <526288.patch.0f922c3ea6f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526226
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526288#discussion_r3330246937
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1be7fb91439d2d35c468a4ab894dfe10e7d982b.
+> diff --git a/pkgs/development/python-modules/pyside6/default.nix b/pkgs/development/python-modules/pyside6/default.nix
+> @@ -97,13 +97,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    buildInputs = (
+>      if stdenv.hostPlatform.isLinux then
+>        # qtwebengine fails under darwin
+>        # see https://github.com/NixOS/nixpkgs/pull/312987
+> -      packages ++ [ python.pkgs.qt6.qtwebengine ]
+> +      packages
+>      else
+>        python.pkgs.qt6.darwinVersionInputs
+
+Also this `python.pkgs.qt6.darwinVersionInputs` may need to be moved to `nativeBuildInputs`?
