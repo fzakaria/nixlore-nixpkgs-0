@@ -1,18 +1,15 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.urwid: 4.0.11 -> 5.2.1
-Date: Sun, 31 May 2026 11:58:23 +0000
-Message-ID: <506794.c4586617303@nixpkgs.nixlore.dev>
-In-Reply-To: <506794@nixpkgs.nixlore.dev>
-References: <506794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warzone2100: 4.6.3 -> 4.7.0-beta1
+Date: Sun, 31 May 2026 15:01:08 +0000
+Message-ID: <506792.closed.1780239668@nixpkgs.nixlore.dev>
+In-Reply-To: <506792@nixpkgs.nixlore.dev>
+References: <506792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506794#issuecomment-4586617303
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506792
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4.0.1 is now out so we could also directly jump to that:
-https://github.com/urwid/urwid/releases
-
-Does it make sense to add a versioned package for this because the update seems to break some dependents?
+Closed without merging.
