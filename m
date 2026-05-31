@@ -1,62 +1,45 @@
-From: "Ben Haskins" <ben.haskins@spang.co.uk>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] shantell-sans: init at 1.011
-Date: Sun, 31 May 2026 17:56:02 +0000
-Message-ID: <526443.patch.245d220928cc@nixpkgs.nixlore.dev>
-In-Reply-To: <526443@nixpkgs.nixlore.dev>
-References: <526443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtox: drop unused pcre dependency
+Date: Sun, 31 May 2026 17:56:04 +0000
+Message-ID: <526438.c4587567933@nixpkgs.nixlore.dev>
+In-Reply-To: <526438@nixpkgs.nixlore.dev>
+References: <526438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526443/commits/245d220928cc72aa59f9147c1338df587d1cc49f
-X-GitHub-Login: benhaskins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526438#issuecomment-4587567933
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Antigravity (Gemini 3.5 Flash)
----
- pkgs/by-name/sh/shantell-sans/package.nix | 36 +++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/sh/shantell-sans/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sh/shantell-sans/package.nix b/pkgs/by-name/sh/shantell-sans/package.nix
-new file mode 100644
-index 000000000000..43f205fd2bea
---- /dev/null
-+++ b/pkgs/by-name/sh/shantell-sans/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+  installFonts,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "shantell-sans";
-+  version = "1.011";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
-+
-+  src = fetchzip {
-+    url = "https://github.com/arrowtype/shantell-sans/releases/download/${finalAttrs.version}/Shantell_Sans_${finalAttrs.version}.zip";
-+    hash = "sha256-xgE4BSl2A7yeVP5hWWUViBDoU8pZ8KkJJrsSfGRIjOk=";
-+  };
-+
-+  nativeBuildInputs = [ installFonts ];
-+
-+  meta = {
-+    description = "A marker-style variable font by ArrowType and Shantell Martin";
-+    homepage = "https://github.com/arrowtype/shantell-sans";
-+    license = lib.licenses.ofl;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [
-+      benhaskins
-+    ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 526438`
+Commit: [`0d710002c773601f6ffdfd114e5eec1fb9255380`](https://github.com/NixOS/nixpkgs/commit/0d710002c773601f6ffdfd114e5eec1fb9255380) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0d710002c773601f6ffdfd114e5eec1fb9255380..pull/526438/head))
+Merge: [`23b7f567472a0c4cc54c112b97694e943ea18a19`](https://github.com/NixOS/nixpkgs/commit/23b7f567472a0c4cc54c112b97694e943ea18a19)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/26719841344
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qtox
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qtox
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
