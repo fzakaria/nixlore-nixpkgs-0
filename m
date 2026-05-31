@@ -1,47 +1,20 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightspark: drop unused pcre dependency
-Date: Sun, 31 May 2026 17:29:39 +0000
-Message-ID: <526433.patch.f9ab7c3ac19b@nixpkgs.nixlore.dev>
-In-Reply-To: <526433@nixpkgs.nixlore.dev>
-References: <526433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse2: fix aarch64 patch hash
+Date: Sun, 31 May 2026 17:30:08 +0000
+Message-ID: <526429.c4587496305@nixpkgs.nixlore.dev>
+In-Reply-To: <526429@nixpkgs.nixlore.dev>
+References: <526429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526433/commits/f9ab7c3ac19b11c17d5740ea42ea9bcb53dd2778
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526429#issuecomment-4587496305
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lightspark/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+... and it seems to be wrongly converted to a SRI hash (#516786)
 
-diff --git a/pkgs/by-name/li/lightspark/package.nix b/pkgs/by-name/li/lightspark/package.nix
-index 470213675bea..62539355e3e7 100644
---- a/pkgs/by-name/li/lightspark/package.nix
-+++ b/pkgs/by-name/li/lightspark/package.nix
-@@ -8,7 +8,6 @@
-   zlib,
-   ffmpeg,
-   glew,
--  pcre,
-   rtmpdump,
-   cairo,
-   boost,
-@@ -28,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "lightspark";
-     repo = "lightspark";
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     hash = "sha256-2+Kmwj2keCMR7UbKbY6UvrkX4CnW61elres8ltiZuUg=";
-   };
- 
-@@ -46,7 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib
-     ffmpeg
-     glew
--    pcre
-     rtmpdump
-     cairo
-     boost
+```
+$ nix hash to-sri 1w4j6f1awjrycycpvmlv0x5v9gprllh4dnbjxl4dyl2jgbkaw6pa --type sha256
+sha256-6hqu5npSUN8I7XLZRiCl+b60Sweb1n2ZZz5LroIzkvA= 
+```
