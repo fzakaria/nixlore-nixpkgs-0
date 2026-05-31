@@ -1,15 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pmtiles:_1.30.0_=E2=86=92_1.30.3?=
-Date: Sun, 31 May 2026 18:02:47 +0000
-Message-ID: <526111.merged.1780250567@nixpkgs.nixlore.dev>
-In-Reply-To: <526111@nixpkgs.nixlore.dev>
-References: <526111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 2.3.2 -> 2.4.0
+Date: Sun, 31 May 2026 18:04:19 +0000
+Message-ID: <526203.c4587590429@nixpkgs.nixlore.dev>
+In-Reply-To: <526203@nixpkgs.nixlore.dev>
+References: <526203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526111
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526203#issuecomment-4587590429
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 922015c3d69332c547a5bdd663bf60047bda3f16.
+> If this is a security update, shouldn't it be backported to 25.11 as well?
+
+I've just noticed that 25.11 ships an older major release and none of the 2.x updates were backported. 1.x got separate releases in the past.
