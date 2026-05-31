@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ale-py: 0.11.2 -> 0.12.0
-Date: Sun, 31 May 2026 22:23:56 +0000
-Message-ID: <525768.rc3331023525@nixpkgs.nixlore.dev>
-In-Reply-To: <525768.rc3330887830@nixpkgs.nixlore.dev>
-References: <525768@nixpkgs.nixlore.dev> <525768.rc3330887830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.primp: 1.3.0 -> 1.3.1
+Date: Sun, 31 May 2026 22:30:24 +0000
+Message-ID: <525832.r4397705180@nixpkgs.nixlore.dev>
+In-Reply-To: <525832@nixpkgs.nixlore.dev>
+References: <525832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525768#discussion_r3331023525
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525832#pullrequestreview-4397705180
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ale-py/default.nix b/pkgs/development/python-modules/ale-py/default.nix
-> @@ -7,116 +7,102 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "Farama-Foundation";
->      repo = "Arcade-Learning-Environment";
-> -    tag = "v${version}";
-> -    hash = "sha256-4IkjW8HX21uBEHFtb3qETxco6FfDMgLbG1BDHWwvn58=";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-xVSruXqh61ElvMtWQq+zB7GCpgYhxtpfiEKO3HaLMZc=";
+Approved.
 
-Thanks, fixed
+Reviewed-by: drawbu <drawbu@users.noreply.github.com>
