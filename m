@@ -1,226 +1,172 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] snapcast: migrate to by-name
-Date: Sun, 31 May 2026 13:58:53 +0000
-Message-ID: <526371.patch.500de9e89c4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] ladspaPlugins: migrate to by-name
+Date: Sun, 31 May 2026 13:58:54 +0000
+Message-ID: <526371.patch.9c964793b047@nixpkgs.nixlore.dev>
 In-Reply-To: <526371@nixpkgs.nixlore.dev>
 References: <526371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526371/commits/500de9e89c4fa9ed2bbebef76afc0635cd90d553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526371/commits/9c964793b04756f504effd936abbbb778dff12ac
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
-(cherry picked from commit dc3e5a21f8123be69be5ce8cee480abbfd0906fa)
+(cherry picked from commit 8fc99ff7a4ff7a01e8541358f8505b30b7d6652e)
 ---
- pkgs/applications/audio/snapcast/default.nix | 87 -------------------
- pkgs/by-name/sn/snapcast/package.nix         | 88 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  4 -
- 3 files changed, 88 insertions(+), 91 deletions(-)
- delete mode 100644 pkgs/applications/audio/snapcast/default.nix
- create mode 100644 pkgs/by-name/sn/snapcast/package.nix
+ .../audio/ladspa-plugins/default.nix          | 60 ------------------
+ pkgs/by-name/la/ladspaPlugins/package.nix     | 61 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 61 insertions(+), 64 deletions(-)
+ delete mode 100644 pkgs/applications/audio/ladspa-plugins/default.nix
+ create mode 100644 pkgs/by-name/la/ladspaPlugins/package.nix
 
-diff --git a/pkgs/applications/audio/snapcast/default.nix b/pkgs/applications/audio/snapcast/default.nix
+diff --git a/pkgs/applications/audio/ladspa-plugins/default.nix b/pkgs/applications/audio/ladspa-plugins/default.nix
 deleted file mode 100644
-index 2f13d996edb1..000000000000
---- a/pkgs/applications/audio/snapcast/default.nix
+index 5f44a883a95a..000000000000
+--- a/pkgs/applications/audio/ladspa-plugins/default.nix
 +++ /dev/null
-@@ -1,87 +0,0 @@
+@@ -1,60 +0,0 @@
 -{
--  stdenv,
 -  lib,
+-  stdenv,
 -  fetchFromGitHub,
--  cmake,
+-  autoreconfHook,
+-  automake,
+-  fftw,
+-  ladspa-header,
+-  libxml2,
 -  pkg-config,
--  alsa-lib,
--  asio,
--  avahi,
--  boost,
--  expat,
--  flac,
--  libogg,
--  libvorbis,
--  libopus,
--  soxr,
--  aixlog,
--  popl,
--  pulseaudioSupport ? false,
--  pipewireSupport ? stdenv.hostPlatform.isLinux,
--  libpulseaudio,
--  pipewire,
--  nixosTests,
--  openssl,
+-  perlPackages,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "snapcast";
--  version = "0.35.0";
+-  pname = "swh-plugins";
+-  version = "0.4.17";
 -
 -  src = fetchFromGitHub {
--    owner = "badaix";
--    repo = "snapcast";
+-    owner = "swh";
+-    repo = "ladspa";
 -    rev = "v${finalAttrs.version}";
--    hash = "sha256-kUw4yQpCxgjP4hH2Lpxc7l+ufhYSKs7xL80aJuPrqOo=";
+-    sha256 = "sha256-eOtIhNcuItREUShI8JRlBVKfMfovpdfIYu+m37v4KLE=";
 -  };
 -
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--  ];
--  # snapcast also supports building against tremor but as we have libogg, that's
--  # not needed
--  buildInputs = [
--    boost
--    asio
--    avahi
--    expat
--    flac
--    libogg
--    libvorbis
--    libopus
--    aixlog
--    popl
--    soxr
--    openssl
--  ]
--  ++ lib.optional pulseaudioSupport libpulseaudio
--  ++ lib.optional pipewireSupport pipewire
--  ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib;
--
--  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--    TARGET = "MACOS";
--  };
--
--  cmakeFlags = [
--    (lib.cmakeBool "BUILD_WITH_PULSE" pulseaudioSupport)
--    (lib.cmakeBool "BUILD_WITH_PIPEWIRE" pipewireSupport)
--  ];
--
--  # Upstream systemd unit files are pretty awful, so we provide our own in a
--  # NixOS module. It might make sense to get that upstreamed...
--  postInstall = ''
--    install -d $out/share/doc/snapcast
--    cp -r ../doc/* ../*.md $out/share/doc/snapcast
+-  preBuild = ''
+-    shopt -s globstar
+-    for f in **/Makefile; do
+-      substituteInPlace "$f" \
+-        --replace-quiet 'ranlib' '${stdenv.cc.targetPrefix}ranlib'
+-    done
+-    shopt -u globstar
 -  '';
 -
--  passthru.tests.snapcast = nixosTests.snapcast;
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    perlPackages.perl
+-    perlPackages.XMLParser
+-    pkg-config
+-    perlPackages.perl
+-    perlPackages.XMLParser
+-  ];
+-  buildInputs = [
+-    fftw
+-    ladspa-header
+-    libxml2
+-  ];
+-
+-  postPatch = ''
+-    patchShebangs --build . ./metadata/ makestub.pl
+-    cp ${automake}/share/automake-*/mkinstalldirs .
+-  '';
 -
 -  meta = {
--    description = "Synchronous multi-room audio player";
--    homepage = "https://github.com/badaix/snapcast";
--    maintainers = with lib.maintainers; [ fpletz ];
--    platforms = lib.platforms.linux ++ lib.platforms.darwin;
--    license = lib.licenses.gpl3Plus;
+-    homepage = "http://plugin.org.uk/";
+-    description = "LADSPA format audio plugins";
+-    license = lib.licenses.gpl2Only;
+-    maintainers = [ lib.maintainers.magnetophon ];
+-    platforms = lib.platforms.unix;
 -  };
 -})
-diff --git a/pkgs/by-name/sn/snapcast/package.nix b/pkgs/by-name/sn/snapcast/package.nix
+diff --git a/pkgs/by-name/la/ladspaPlugins/package.nix b/pkgs/by-name/la/ladspaPlugins/package.nix
 new file mode 100644
-index 000000000000..e9316533edd8
+index 000000000000..4f61faacdab6
 --- /dev/null
-+++ b/pkgs/by-name/sn/snapcast/package.nix
-@@ -0,0 +1,88 @@
++++ b/pkgs/by-name/la/ladspaPlugins/package.nix
+@@ -0,0 +1,61 @@
 +{
-+  stdenv,
 +  lib,
++  stdenv,
 +  fetchFromGitHub,
-+  cmake,
++  autoreconfHook,
++  automake,
++  fftwSinglePrec,
++  ladspa-header,
++  libxml2,
 +  pkg-config,
-+  alsa-lib,
-+  asio,
-+  avahi,
-+  boost,
-+  expat,
-+  flac,
-+  libogg,
-+  libvorbis,
-+  libopus,
-+  soxr,
-+  aixlog,
-+  popl,
-+  config,
-+  pulseaudioSupport ? config.pulseaudio or stdenv.hostPlatform.isLinux,
-+  pipewireSupport ? stdenv.hostPlatform.isLinux,
-+  libpulseaudio,
-+  pipewire,
-+  nixosTests,
-+  openssl,
++  perlPackages,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "snapcast";
-+  version = "0.35.0";
++  pname = "swh-plugins";
++  version = "0.4.17";
 +
 +  src = fetchFromGitHub {
-+    owner = "badaix";
-+    repo = "snapcast";
++    owner = "swh";
++    repo = "ladspa";
 +    rev = "v${finalAttrs.version}";
-+    hash = "sha256-kUw4yQpCxgjP4hH2Lpxc7l+ufhYSKs7xL80aJuPrqOo=";
++    sha256 = "sha256-eOtIhNcuItREUShI8JRlBVKfMfovpdfIYu+m37v4KLE=";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+  # snapcast also supports building against tremor but as we have libogg, that's
-+  # not needed
-+  buildInputs = [
-+    boost
-+    asio
-+    avahi
-+    expat
-+    flac
-+    libogg
-+    libvorbis
-+    libopus
-+    aixlog
-+    popl
-+    soxr
-+    openssl
-+  ]
-+  ++ lib.optional pulseaudioSupport libpulseaudio
-+  ++ lib.optional pipewireSupport pipewire
-+  ++ lib.optional stdenv.hostPlatform.isLinux alsa-lib;
-+
-+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    TARGET = "MACOS";
-+  };
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_WITH_PULSE" pulseaudioSupport)
-+    (lib.cmakeBool "BUILD_WITH_PIPEWIRE" pipewireSupport)
-+  ];
-+
-+  # Upstream systemd unit files are pretty awful, so we provide our own in a
-+  # NixOS module. It might make sense to get that upstreamed...
-+  postInstall = ''
-+    install -d $out/share/doc/snapcast
-+    cp -r ../doc/* ../*.md $out/share/doc/snapcast
++  preBuild = ''
++    shopt -s globstar
++    for f in **/Makefile; do
++      substituteInPlace "$f" \
++        --replace-quiet 'ranlib' '${stdenv.cc.targetPrefix}ranlib'
++    done
++    shopt -u globstar
 +  '';
 +
-+  passthru.tests.snapcast = nixosTests.snapcast;
++  nativeBuildInputs = [
++    autoreconfHook
++    perlPackages.perl
++    perlPackages.XMLParser
++    pkg-config
++    perlPackages.perl
++    perlPackages.XMLParser
++  ];
++
++  buildInputs = [
++    fftwSinglePrec
++    ladspa-header
++    libxml2
++  ];
++
++  postPatch = ''
++    patchShebangs --build . ./metadata/ makestub.pl
++    cp ${automake}/share/automake-*/mkinstalldirs .
++  '';
 +
 +  meta = {
-+    description = "Synchronous multi-room audio player";
-+    homepage = "https://github.com/badaix/snapcast";
-+    maintainers = with lib.maintainers; [ fpletz ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    license = lib.licenses.gpl3Plus;
++    homepage = "http://plugin.org.uk/";
++    description = "LADSPA format audio plugins";
++    license = lib.licenses.gpl2Only;
++    maintainers = [ lib.maintainers.magnetophon ];
++    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ef6a63dac23..09c85aeb5a19 100644
+index 09c85aeb5a19..7d7d9d566c6d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3149,10 +3149,6 @@ with pkgs;
+@@ -9466,10 +9466,6 @@ with pkgs;
+     callPackage ../applications/networking/cluster/helm/plugins { }
+   );
  
-   # aka., pgp-tools
- 
--  snapcast = callPackage ../applications/audio/snapcast {
--    pulseaudioSupport = config.pulseaudio or stdenv.hostPlatform.isLinux;
+-  ladspaPlugins = callPackage ../applications/audio/ladspa-plugins {
+-    fftw = fftwSinglePrec;
 -  };
 -
-   specup = haskellPackages.specup.bin;
+   libreoffice-bin = callPackage ../applications/office/libreoffice/darwin { };
  
-   spglib = callPackage ../development/libraries/spglib {
+   libreoffice = hiPrio libreoffice-still;
