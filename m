@@ -1,52 +1,217 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sshfs-fuse: 3.7.5 -> 3.7.6
-Date: Sun, 31 May 2026 19:13:47 +0000
-Message-ID: <526462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sshfs-fuse: remove common.nix
+Date: Sun, 31 May 2026 19:13:48 +0000
+Message-ID: <526462.patch.a674cc38b95b@nixpkgs.nixlore.dev>
+In-Reply-To: <526462@nixpkgs.nixlore.dev>
+References: <526462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526462/commits/a674cc38b95b964efc6c65073ae949e70ee0030f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libfuse/sshfs/compare/sshfs-3.7.5...sshfs-3.7.6
-
-Changelog: https://github.com/libfuse/sshfs/blob/sshfs-3.7.6/ChangeLog.rst
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526462
-base-commit: 7c35a9d5323670e4019c750052b287ad8b649580
+ pkgs/by-name/ss/sshfs-fuse/common.nix  | 93 --------------------------
+ pkgs/by-name/ss/sshfs-fuse/package.nix | 88 +++++++++++++++++++++---
+ 2 files changed, 79 insertions(+), 102 deletions(-)
+ delete mode 100644 pkgs/by-name/ss/sshfs-fuse/common.nix
+
+diff --git a/pkgs/by-name/ss/sshfs-fuse/common.nix b/pkgs/by-name/ss/sshfs-fuse/common.nix
+deleted file mode 100644
+index ca4b1b111897..000000000000
+--- a/pkgs/by-name/ss/sshfs-fuse/common.nix
++++ /dev/null
+@@ -1,93 +0,0 @@
+-{
+-  version,
+-  hash,
+-  platforms,
+-  patches ? [ ],
+-}:
+-
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  meson,
+-  pkg-config,
+-  ninja,
+-  docutils,
+-  makeWrapper,
+-  fuse3,
+-  macfuse-stubs,
+-  glib,
+-  which,
+-  python3Packages,
+-  openssh,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "sshfs-fuse";
+-  inherit version;
+-
+-  src = fetchFromGitHub {
+-    owner = "libfuse";
+-    repo = "sshfs";
+-    tag = "sshfs-${finalAttrs.version}";
+-    inherit hash;
+-  };
+-
+-  inherit patches;
+-
+-  nativeBuildInputs = [
+-    meson
+-    pkg-config
+-    ninja
+-    docutils
+-    makeWrapper
+-  ];
+-  buildInputs = [
+-    fuse3
+-    glib
+-  ];
+-  nativeCheckInputs = [
+-    which
+-    python3Packages.pytest
+-  ];
+-
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString (
+-    stdenv.hostPlatform.system == "i686-linux"
+-  ) "-D_FILE_OFFSET_BITS=64";
+-
+-  postInstall = ''
+-    mkdir -p $out/sbin
+-    ln -sf $out/bin/sshfs $out/sbin/mount.sshfs
+-  ''
+-  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    wrapProgram $out/bin/sshfs --prefix PATH : "${openssh}/bin"
+-  '';
+-
+-  outputs = [
+-    "out"
+-    "man"
+-  ];
+-
+-  # doCheck = true;
+-  checkPhase = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    # The tests need fusermount:
+-    mkdir bin
+-    cp ${fuse3}/bin/fusermount3 bin/fusermount
+-    export PATH=bin:$PATH
+-    # Can't access /dev/fuse within the sandbox: "FUSE kernel module does not seem to be loaded"
+-    substituteInPlace test/util.py --replace "/dev/fuse" "/dev/null"
+-    # TODO: "fusermount executable not setuid, and we are not root"
+-    # We should probably use a VM test instead
+-    ${python3Packages.python.interpreter} -m pytest test/
+-  '';
+-
+-  meta = {
+-    inherit platforms;
+-    description = "FUSE-based filesystem that allows remote filesystems to be mounted over SSH";
+-    longDescription = macfuse-stubs.warning;
+-    homepage = "https://github.com/libfuse/sshfs";
+-    license = lib.licenses.gpl2Plus;
+-    mainProgram = "sshfs";
+-    maintainers = [ ];
+-  };
+-})
+diff --git a/pkgs/by-name/ss/sshfs-fuse/package.nix b/pkgs/by-name/ss/sshfs-fuse/package.nix
+index 54c2dab96c8e..f5cf61c613f2 100644
+--- a/pkgs/by-name/ss/sshfs-fuse/package.nix
++++ b/pkgs/by-name/ss/sshfs-fuse/package.nix
+@@ -1,14 +1,84 @@
+ {
+   lib,
+-  callPackage,
+-  fetchpatch,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  pkg-config,
++  ninja,
++  docutils,
++  makeWrapper,
++  fuse3,
++  macfuse-stubs,
++  glib,
++  which,
++  python3Packages,
++  openssh,
+ }:
+ 
+-let
+-  mkSSHFS = args: callPackage (import ./common.nix args) { };
+-in
+-mkSSHFS {
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sshfs-fuse";
+   version = "3.7.5";
+-  hash = "sha256-6SFjYYWx+p9tZQ670nbjbPtH/QvCAGCB0YwkaQbKIqA=";
+-  platforms = lib.platforms.darwin ++ lib.platforms.linux;
+-}
++
++  src = fetchFromGitHub {
++    owner = "libfuse";
++    repo = "sshfs";
++    tag = "sshfs-${finalAttrs.version}";
++    hash = "sha256-6SFjYYWx+p9tZQ670nbjbPtH/QvCAGCB0YwkaQbKIqA=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    pkg-config
++    ninja
++    docutils
++    makeWrapper
++  ];
++  buildInputs = [
++    fuse3
++    glib
++  ];
++  nativeCheckInputs = [
++    which
++    python3Packages.pytest
++  ];
++
++  env.NIX_CFLAGS_COMPILE = lib.optionalString (
++    stdenv.hostPlatform.system == "i686-linux"
++  ) "-D_FILE_OFFSET_BITS=64";
++
++  postInstall = ''
++    mkdir -p $out/sbin
++    ln -sf $out/bin/sshfs $out/sbin/mount.sshfs
++  ''
++  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++    wrapProgram $out/bin/sshfs --prefix PATH : "${openssh}/bin"
++  '';
++
++  outputs = [
++    "out"
++    "man"
++  ];
++
++  # doCheck = true;
++  checkPhase = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++    # The tests need fusermount:
++    mkdir bin
++    cp ${fuse3}/bin/fusermount3 bin/fusermount
++    export PATH=bin:$PATH
++    # Can't access /dev/fuse within the sandbox: "FUSE kernel module does not seem to be loaded"
++    substituteInPlace test/util.py --replace "/dev/fuse" "/dev/null"
++    # TODO: "fusermount executable not setuid, and we are not root"
++    # We should probably use a VM test instead
++    ${python3Packages.python.interpreter} -m pytest test/
++  '';
++
++  meta = {
++    description = "FUSE-based filesystem that allows remote filesystems to be mounted over SSH";
++    longDescription = macfuse-stubs.warning;
++    homepage = "https://github.com/libfuse/sshfs";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.darwin ++ lib.platforms.linux;
++    mainProgram = "sshfs";
++    maintainers = [ ];
++  };
++})
