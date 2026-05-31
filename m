@@ -1,51 +1,68 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] srsran: adjust repo, set structuredAttrs, change description, add maintainer, fix cmake variable for lte rates parameter
-Date: Sun, 31 May 2026 18:33:39 +0000
-Message-ID: <526451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] srsran: various fixes
+Date: Sun, 31 May 2026 18:33:40 +0000
+Message-ID: <526451.patch.3303f8a08cce@nixpkgs.nixlore.dev>
+In-Reply-To: <526451@nixpkgs.nixlore.dev>
+References: <526451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526451/commits/3303f8a08cce2cb90f4a68ff29fe27bc37c494b6
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5G parts of srsran have been moved to OCUDU. The repository in which srsran is located has been changed, I adjusted the descriptions according to https://www.srsran.com/4g
-Also I'd like to support maintaining this package, so I added myself as maintainer.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- set structuredAttrs
+- adjust repo, since it got renamed
+- adjust variable name for parameter to enable lte rates
+- remove 5g from description, since these parts have been moved to OCUDU (another project)
+- add myself to maintainers, since I'd like to support maintaining this package
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526451
-base-commit: 46a067920490e513ab703a62358b2197299fe52a
+ pkgs/by-name/sr/srsran/package.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/sr/srsran/package.nix b/pkgs/by-name/sr/srsran/package.nix
+index a49abe56173f..1a9388f38d43 100644
+--- a/pkgs/by-name/sr/srsran/package.nix
++++ b/pkgs/by-name/sr/srsran/package.nix
+@@ -24,11 +24,12 @@
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "srsran";
+   version = "25_10";
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "srsran";
+-    repo = "srsran";
+-    rev = "release_${builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
++    repo = "srsRAN_4G";
++    tag = "release_${builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
+     sha256 = "sha256-DwQ4u17m8D5RqX3OIYSyeE5+51sLah1qchRcwlX5i0A=";
+   };
+ 
+@@ -68,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     "-DENABLE_WERROR=OFF"
+-    (lib.cmakeBool "ENABLE_LTE_RATES" enableLteRates)
++    (lib.cmakeBool "USE_LTE_RATES" enableLteRates)
+     (lib.cmakeBool "ENABLE_AVX" enableAvx)
+     (lib.cmakeBool "ENABLE_AVX2" enableAvx2)
+     (lib.cmakeBool "ENABLE_FMA" enableFma)
+@@ -81,9 +82,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://www.srslte.com/";
+-    description = "Open-source 4G and 5G software radio suite";
++    changelog = "https://github.com/srsran/srsRAN_4G/releases/tag/${finalAttrs.src.tag}";
++    description = "Open-source 4G software radio suite, including complete LTE UE, eNodeB and EPC applications";
+     license = lib.licenses.agpl3Plus;
+-    platforms = with lib.platforms; linux;
+-    maintainers = with lib.maintainers; [ hexagonal-sun ];
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      hexagonal-sun
++      felbinger
++    ];
+   };
+ })
