@@ -1,38 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octavePackages.netcdf: 1.0.19 -> 1.0.20
-Date: Sun, 31 May 2026 15:45:09 +0000
-Message-ID: <526400.patch.633003e59878@nixpkgs.nixlore.dev>
-In-Reply-To: <526400@nixpkgs.nixlore.dev>
-References: <526400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.hdf5plugin: build using system libraries; bzip2_1_1: drop
+Date: Sun, 31 May 2026 15:46:42 +0000
+Message-ID: <526391.c4587199113@nixpkgs.nixlore.dev>
+In-Reply-To: <526391@nixpkgs.nixlore.dev>
+References: <526391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526400/commits/633003e59878cf2e13ad3885e1337b8386d45823
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526391#issuecomment-4587199113
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/octave-modules/netcdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/octave-modules/netcdf/default.nix b/pkgs/development/octave-modules/netcdf/default.nix
-index 5a93cf59a72d..98050652700e 100644
---- a/pkgs/development/octave-modules/netcdf/default.nix
-+++ b/pkgs/development/octave-modules/netcdf/default.nix
-@@ -8,13 +8,13 @@
- 
- buildOctavePackage rec {
-   pname = "netcdf";
--  version = "1.0.19";
-+  version = "1.0.20";
- 
-   src = fetchFromGitHub {
-     owner = "gnu-octave";
-     repo = "octave-netcdf";
-     tag = "v${version}";
--    sha256 = "sha256-yt39bd6EBLj7mr6EYngPfPXEMusncc9tx5So1Cp1zkM=";
-+    sha256 = "sha256-47+8daOrPjjsVWi6Sz2V/GNK4vQ5nbGCrQmgnZRap+k=";
-   };
- 
-   propagatedBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 526391`
+Commit: [`fd8fd4dc939b870acc3347e5861b386ef0e5b0ad`](https://github.com/NixOS/nixpkgs/commit/fd8fd4dc939b870acc3347e5861b386ef0e5b0ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fd8fd4dc939b870acc3347e5861b386ef0e5b0ad..pull/526391/head))
+Merge: [`ba92ca79e0be492834a4fa8397e8dcb36a89c0d9`](https://github.com/NixOS/nixpkgs/commit/ba92ca79e0be492834a4fa8397e8dcb36a89c0d9)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/26716796448
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.fabio
+- python313Packages.hdf5plugin
+- python313Packages.nexusformat
+- python314Packages.fabio
+- python314Packages.hdf5plugin
+- python314Packages.nexusformat
+- silx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.fabio
+- python313Packages.hdf5plugin
+- python313Packages.nexusformat
+- python314Packages.fabio
+- python314Packages.hdf5plugin
+- python314Packages.nexusformat
+- silx
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.fabio
+- python313Packages.hdf5plugin
+- python313Packages.nexusformat
+- python314Packages.fabio
+- python314Packages.hdf5plugin
+- python314Packages.nexusformat
+- silx
