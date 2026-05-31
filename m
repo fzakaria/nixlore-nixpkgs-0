@@ -1,36 +1,34 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symlinkJoin: warn on nested lists
-Date: Sun, 31 May 2026 12:54:40 +0000
-Message-ID: <526354.patch.684232a4238d@nixpkgs.nixlore.dev>
-In-Reply-To: <526354@nixpkgs.nixlore.dev>
-References: <526354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderkittens: 0-unstable-2026-05-22 -> 0-unstable-2026-05-27
+Date: Sun, 31 May 2026 12:55:21 +0000
+Message-ID: <526226.c4586746694@nixpkgs.nixlore.dev>
+In-Reply-To: <526226@nixpkgs.nixlore.dev>
+References: <526226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526354/commits/684232a4238d336eeef3a703b78c84750fdd9386
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526226#issuecomment-4586746694
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, if structuredAttrs are enabled, no links will be created
-if paths is a nested list.
----
- pkgs/build-support/trivial-builders/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index dcd69ab5f1dc..a142a744a539 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -577,7 +577,10 @@ rec {
-             if path == null then
-               null
-             else if isList path then
--              mapPaths f path
-+              warn ''
-+                ${toString path} is a nested list in attribute 'paths' for symlinkJoin.
-+                This is deprecated as of Nixpkgs release 26.11, and support will
-+                be removed in a future nixpkgs release.'' (mapPaths f path)
-             else
-               f path
-           );
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526226`
+Commit: `e6a9c10761a9279a176711b8498e91f981074407`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- thunderkittens
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- thunderkittens
