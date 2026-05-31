@@ -1,49 +1,65 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.kdenlive: add missing qtimageformats dependency
-Date: Sun, 31 May 2026 19:03:32 +0000
-Message-ID: <526323.c4587743158@nixpkgs.nixlore.dev>
-In-Reply-To: <526323@nixpkgs.nixlore.dev>
-References: <526323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pipx: 1.8.0 -> 1.14.0, fix, clean
+Date: Sun, 31 May 2026 19:04:17 +0000
+Message-ID: <526458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526323#issuecomment-4587743158
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526458
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't run kdenlive on my system **with** **or without** this PR. It fails on 
+Diff: https://github.com/pypa/pipx/compare/1.8.0...1.14.0
 
+Changelog: https://github.com/pypa/pipx/blob/main/docs/changelog.md
+
+fix packages currently failing with:
+```python
+    def test_parse_specifier_for_metadata(package_spec_in, package_or_url_correct, valid_spec, monkeypatch, root):
+        monkeypatch.chdir(root)
+        if valid_spec:
+            package_or_url = parse_specifier_for_metadata(package_spec_in)
+>           assert package_or_url == package_or_url_correct
+E           AssertionError: assert 'my-project[c...myproject.git' == 'my-project[c...myproject.git'
+E             
+E             - my-project[cli]@ git+ssh://git@bitbucket.org/my-company/myproject.git
+E             + my-project[cli] @ git+ssh://git@bitbucket.org/my-company/myproject.git
+E             ?                +
 ```
-qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
-qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
-::::: SHOWING WELCOME!!!!!!
-:::::::::: CREATING SPLASH SCREEN SPLASH
-QQmlApplicationEngine failed to load component
-qrc:/qt/qml/org/kde/kdenlive/Splash.qml:250:21: Type Button unavailable
-qrc:/qt/qml/org/kde/desktop/Button.qml:11:1: module "org.kde.kirigami" version 2.20 cannot be imported because:
-Cannot load library /nix/store/ggx6amsqq68kxzcgpncl3bblqwxv7kgq-kirigami-6.26.0/lib/qt-6/qml/org/kde/kirigami/controls/libKirigamiControlsplugin.so: /nix/store/ggx6amsqq68kxzcgpncl3bblqwxv7kgq-kirigami-6.26.0/lib/qt-6/qml/org/kde/kirigami/controls/libKirigamiControlsplugin.so: undefined symbol: _ZN8Kirigami8Platform13StyleSelector21componentUrlForModuleERK7QStringS4_
-fish: Job 1, './result/bin/kdenlive' terminated by signal SIGSEGV (Address boundary error)
-```
+## Things done
 
-I tried to unset `QT_PLUGIN_PATH` and `QML2_IMPORT_PATH` which I suspect might cause the issue with following patch, but it didn't help.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-```diff
-diff --git a/pkgs/kde/gear/kdenlive/default.nix b/pkgs/kde/gear/kdenlive/default.nix
-index 27254835306b..368cd8457419 100644
---- a/pkgs/kde/gear/kdenlive/default.nix
-+++ b/pkgs/kde/gear/kdenlive/default.nix
-@@ -61,6 +61,12 @@ mkKdeDerivation {
-     "--set FREI0R_PATH ${frei0r}/lib/frei0r-1"
-   ];
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-+  postFixup = ''
-+    wrapProgram $out/bin/kdenlive \
-+      --unset QT_PLUGIN_PATH \
-+      --unset QML2_IMPORT_PATH
-+  '';
-+
-   meta = {
-     teams = with lib.teams; [
-       qt-kde
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526458
+base-commit: 6f037031859163998277075da593e4db3d98b1ea
