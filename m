@@ -1,19 +1,15 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "cohei" <cohei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ingredient-parser-nlp: 2.6.0 -> 2.7.0
-Date: Sun, 31 May 2026 20:39:43 +0000
-Message-ID: <526180.r4397563522@nixpkgs.nixlore.dev>
-In-Reply-To: <526180@nixpkgs.nixlore.dev>
-References: <526180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpmConfigHook: fix pnpmWorkspaces with multiple entries under __structuredAttrs
+Date: Sun, 31 May 2026 20:41:50 +0000
+Message-ID: <526492.c4588024882@nixpkgs.nixlore.dev>
+In-Reply-To: <526492@nixpkgs.nixlore.dev>
+References: <526492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526180#pullrequestreview-4397563522
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526492#issuecomment-4588024882
+X-GitHub-Login: cohei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixosTests.mealie` built successfully.
-
-Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
+Existing packages only use a single `pnpmWorkspaces` entry, so nothing hits this in-tree yet. I ran into it in #453892 (now closed for unrelated reasons), which has three, so fixing it preemptively.
