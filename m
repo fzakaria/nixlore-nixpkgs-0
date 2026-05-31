@@ -1,35 +1,37 @@
 From: "lukas-sgx" <lukas.soigneux@epitech.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add lukas-sgx
-Date: Sun, 31 May 2026 19:17:43 +0000
-Message-ID: <526465.patch.6ecaffce7ec1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] epifaster: set __structuredAttrs = true
+Date: Sun, 31 May 2026 19:17:44 +0000
+Message-ID: <526465.patch.779d7973306c@nixpkgs.nixlore.dev>
 In-Reply-To: <526465@nixpkgs.nixlore.dev>
 References: <526465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526465/commits/6ecaffce7ec1a7effbfff10f2dd01e9cfbf83ff7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526465/commits/779d7973306c8ae479d7c490fd66af7772eaf49d
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ep/epifaster/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f17a21790904..d6823f35f9b8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16239,6 +16239,12 @@
-     githubId = 30468956;
-     name = "Lukas Heiligenbrunner";
-   };
-+  lukas-sgx = {
-+    email = "lukas.soigneux@epitech.eu";
-+    github = "lukas-sgx";
-+    githubId = 68616614;
-+    name = "Lukas Soigneux";
-+  };
-   lukaslihotzki = {
-     email = "lukas@lihotzki.de";
-     github = "lukaslihotzki";
+diff --git a/pkgs/by-name/ep/epifaster/package.nix b/pkgs/by-name/ep/epifaster/package.nix
+index 1afd46f44d5d..7008f2b48b54 100644
+--- a/pkgs/by-name/ep/epifaster/package.nix
++++ b/pkgs/by-name/ep/epifaster/package.nix
+@@ -1,9 +1,11 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
++  __structuredAttrs = true;
+   pname = "epifaster";
+   version = "1.0";
+ 
