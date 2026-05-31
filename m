@@ -1,31 +1,44 @@
 From: =?utf-8?q?Thomas_M=C3=BChlbacher?= <tmuehlbacher@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] fwupd: put jcat-tool on path for tests
-Date: Sun, 31 May 2026 15:17:57 +0000
-Message-ID: <526390.patch.55a6100f0359@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] fwupd: rm superfluous meson feature enable flags
+Date: Sun, 31 May 2026 15:17:58 +0000
+Message-ID: <526390.patch.8a890bf9b16c@nixpkgs.nixlore.dev>
 In-Reply-To: <526390@nixpkgs.nixlore.dev>
 References: <526390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526390/commits/55a6100f0359a307f28711b8cb74da17559e4a54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526390/commits/8a890bf9b16cfa444b54367e04719ec7c2d2fff5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 536344fcfb22818e3e46faece30d1bea9008bb5b)
+Because stdenv instructs meson to enable all features automatically,
+it's redundant to have any lib.mesonEnable that just sets a literal
+true. Keeping the `supported_build` feature flag to explicitly convey
+the intention behind it.
+
+(cherry picked from commit 6fe767482459784ff84968092eb7b678edcce098)
 ---
- pkgs/by-name/fw/fwupd/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/fw/fwupd/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/by-name/fw/fwupd/package.nix b/pkgs/by-name/fw/fwupd/package.nix
-index 9a6ff382fc2e..1828d32f54cb 100644
+index 1828d32f54cb..8612011cc8cc 100644
 --- a/pkgs/by-name/fw/fwupd/package.nix
 +++ b/pkgs/by-name/fw/fwupd/package.nix
-@@ -194,6 +194,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gettext
-     gi-docgen
-     gobject-introspection
-+    libjcat.bin
-     libxml2
-     meson
-     ninja
+@@ -239,7 +239,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   mesonFlags = [
+-    (lib.mesonEnable "docs" true)
+     # We are building the official releases.
+     (lib.mesonEnable "supported_build" true)
+     (lib.mesonOption "systemd_root_prefix" "${placeholder "out"}")
+@@ -248,7 +247,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "--sysconfdir=/etc"
+     (lib.mesonOption "sysconfdir_install" "${placeholder "out"}/etc")
+     (lib.mesonOption "efi_os_dir" "nixos")
+-    (lib.mesonEnable "plugin_modem_manager" true)
+     # HSI is auto-disabled on non-x86 upstream; auto_features=enabled overrides
+     # that, breaking the fwupdtool installed test which expects rc=1 on non-x86.
+     (lib.mesonEnable "hsi" isx86)
