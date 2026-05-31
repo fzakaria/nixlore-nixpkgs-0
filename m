@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diskwatch: init at 0.1.1
-Date: Sun, 31 May 2026 21:27:04 +0000
-Message-ID: <526507.c4588151088@nixpkgs.nixlore.dev>
-In-Reply-To: <526507@nixpkgs.nixlore.dev>
-References: <526507@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_redumper:_709_=E2=86=92_720,_enable_on_Darwin?=
+Date: Sun, 31 May 2026 21:29:41 +0000
+Message-ID: <526210.c4588156748@nixpkgs.nixlore.dev>
+In-Reply-To: <526210@nixpkgs.nixlore.dev>
+References: <526210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526507#issuecomment-4588151088
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526210#issuecomment-4588156748
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Feel like adding yourself to the maintainers?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 526507`
-Commit: `1f56495c1b857dfefcd89cf9e7fc9ac51c309b0b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- diskwatch
+I wouldn't mind doing so, but this is the first time I've used redumper 😅
