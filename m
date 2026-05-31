@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] wesnoth: remove unused dependency pcre
-Date: Sun, 31 May 2026 08:03:15 +0000
-Message-ID: <526239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wesnoth: remove unused dependency pcre
+Date: Sun, 31 May 2026 08:03:16 +0000
+Message-ID: <526239.patch.5c42ab074f2d@nixpkgs.nixlore.dev>
+In-Reply-To: <526239@nixpkgs.nixlore.dev>
+References: <526239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526239/commits/5c42ab074f2d404cd12bfa86deab9a8ff96a61cb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525903.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 85d26ae3a5f5b6f74601091ac75eb820331ca627)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526239
-base-commit: 7299fb6af6f831e5b413998896533f636d8537a4
+ pkgs/by-name/we/wesnoth/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/by-name/we/wesnoth/package.nix b/pkgs/by-name/we/wesnoth/package.nix
+index 5f07b6c6f07d..c1b67c128435 100644
+--- a/pkgs/by-name/we/wesnoth/package.nix
++++ b/pkgs/by-name/we/wesnoth/package.nix
+@@ -17,7 +17,6 @@
+   fribidi,
+   dbus,
+   libpng,
+-  pcre,
+   openssl,
+   icu,
+   lua5_4,
+@@ -71,7 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
+     fribidi
+     dbus
+     libpng
+-    pcre
+     openssl
+     icu
+     lua
