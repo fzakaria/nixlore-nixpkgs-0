@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dblab: 0.39.0 -> 0.40.1
-Date: Sun, 31 May 2026 02:24:42 +0000
-Message-ID: <526198.patch.7767e8e6f6da@nixpkgs.nixlore.dev>
-In-Reply-To: <526198@nixpkgs.nixlore.dev>
-References: <526198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/{greetd, ly}: substack login in PAM
+Date: Sun, 31 May 2026 02:27:25 +0000
+Message-ID: <526154.r4396276728@nixpkgs.nixlore.dev>
+In-Reply-To: <526154@nixpkgs.nixlore.dev>
+References: <526154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526198/commits/7767e8e6f6da8726b4b879608e2727cf578e6648
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526154#pullrequestreview-4396276728
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dblab/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/db/dblab/package.nix b/pkgs/by-name/db/dblab/package.nix
-index 8fbe4a6ff541..5891750e6734 100644
---- a/pkgs/by-name/db/dblab/package.nix
-+++ b/pkgs/by-name/db/dblab/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dblab";
--  version = "0.39.0";
-+  version = "0.40.1";
- 
-   src = fetchFromGitHub {
-     owner = "danvergara";
-     repo = "dblab";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tiB1nX3sm/pZpOFgNyhgxDsEzk0QcJQjwTLYx17LQMI=";
-+    hash = "sha256-pDtiLKsAvV3k7sN5dnO0g03gxbs4WeCseadWKXh9DHM=";
-   };
- 
--  vendorHash = "sha256-UGnbXjXnZ3EVcAk0ZTaV2wWWXv5nsbyNlTv8PMl2rP4=";
-+  vendorHash = "sha256-T1y0ALF4s3T8ZaTqj2jUdnezVRmpegKnabahiQ3CgzA=";
-   # Fix case-insensitive conflicts producing platform-dependent checksums
-   # https://github.com/microsoft/go-mssqldb/issues/234
-   proxyVendor = true;
+The DIFF and propose are looked good to me. However, I'd like the RFC linked than this.
+
+Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
