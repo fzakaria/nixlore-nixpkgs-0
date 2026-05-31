@@ -1,47 +1,46 @@
-From: "Uzlkav" <Uzlkav@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: add ability to use alternative gui toolkits
+Subject: [PATCH 1/1] taze: 19.13.0 -> 19.14.1
 Date: Sun, 31 May 2026 02:14:50 +0000
-Message-ID: <526194.c4585453181@nixpkgs.nixlore.dev>
-In-Reply-To: <526194@nixpkgs.nixlore.dev>
-References: <526194@nixpkgs.nixlore.dev>
+Message-ID: <526196.patch.bc1322ea191f@nixpkgs.nixlore.dev>
+In-Reply-To: <526196@nixpkgs.nixlore.dev>
+References: <526196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526194#issuecomment-4585453181
-X-GitHub-Login: Uzlkav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526196/commits/bc1322ea191fe90b222af7675792cc5b418c2b53
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 526194`
-Commit: [`130e74dcffd9d5857c3abe347eb4e5e181399657`](https://github.com/NixOS/nixpkgs/commit/130e74dcffd9d5857c3abe347eb4e5e181399657) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/130e74dcffd9d5857c3abe347eb4e5e181399657..pull/526194/head))
-Merge: [`9a1059ec2fc796bf491a6c24320cfc6b532204e7`](https://github.com/NixOS/nixpkgs/commit/9a1059ec2fc796bf491a6c24320cfc6b532204e7)
-
-Logs: https://github.com/Uzlkav/nixpkgs-review-gha/actions/runs/26700753566
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/ta/taze/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+diff --git a/pkgs/by-name/ta/taze/package.nix b/pkgs/by-name/ta/taze/package.nix
+index f5d602e33bec..3c0d016a86c7 100644
+--- a/pkgs/by-name/ta/taze/package.nix
++++ b/pkgs/by-name/ta/taze/package.nix
+@@ -12,20 +12,20 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "taze";
+-  version = "19.13.0";
++  version = "19.14.1";
+ 
+   src = fetchFromGitHub {
+     owner = "antfu-collective";
+     repo = "taze";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EUfZ8Qh/g4t5R5leMP67ReWapp5hkcjwt+0VLI+ezTs=";
++    hash = "sha256-tcyZ4nbMw+RjASQKOiMDUCYNSWBeJ0u/rQ9Dq81HA7Y=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_9;
+     fetcherVersion = 3;
+-    hash = "sha256-4ZTdSEjxu6+q3LZ6bUykqsSEgzQAN/IGkPhpKx+DwDg=";
++    hash = "sha256-c2jBLdxQuIw028xo9cGhLykxARlOjK/R4e63U2UsXCQ=";
+   };
+ 
+   nativeBuildInputs = [
