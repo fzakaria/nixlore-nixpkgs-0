@@ -1,49 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sshfs-fuse: 3.7.5 -> 3.7.6
-Date: Sun, 31 May 2026 19:13:49 +0000
-Message-ID: <526462.patch.35e60c722fe4@nixpkgs.nixlore.dev>
-In-Reply-To: <526462@nixpkgs.nixlore.dev>
-References: <526462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2452 -> 2.0.2460
+Date: Sun, 31 May 2026 19:14:14 +0000
+Message-ID: <526445.merged.1780254854@nixpkgs.nixlore.dev>
+In-Reply-To: <526445@nixpkgs.nixlore.dev>
+References: <526445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526462/commits/35e60c722fe4514311566b30cb5c3251d81dbde8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526445
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libfuse/sshfs/compare/sshfs-3.7.5...sshfs-3.7.6
-
-Changelog: https://github.com/libfuse/sshfs/blob/sshfs-3.7.6/ChangeLog.rst
----
- pkgs/by-name/ss/sshfs-fuse/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ss/sshfs-fuse/package.nix b/pkgs/by-name/ss/sshfs-fuse/package.nix
-index f5cf61c613f2..974d3d3ebcd4 100644
---- a/pkgs/by-name/ss/sshfs-fuse/package.nix
-+++ b/pkgs/by-name/ss/sshfs-fuse/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sshfs-fuse";
--  version = "3.7.5";
-+  version = "3.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "libfuse";
-     repo = "sshfs";
-     tag = "sshfs-${finalAttrs.version}";
--    hash = "sha256-6SFjYYWx+p9tZQ670nbjbPtH/QvCAGCB0YwkaQbKIqA=";
-+    hash = "sha256-BT9qttXyryliR2kV1xVYvcwJhB6gkGf7IEwrTB38SvI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -73,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   meta = {
-+    changelog = "https://github.com/libfuse/sshfs/blob/${finalAttrs.src.tag}/ChangeLog.rst";
-     description = "FUSE-based filesystem that allows remote filesystems to be mounted over SSH";
-     longDescription = macfuse-stubs.warning;
-     homepage = "https://github.com/libfuse/sshfs";
+Merged into master as 7df2c57ae28dd5bbe4c184a797ae4c8fc463fe0f.
