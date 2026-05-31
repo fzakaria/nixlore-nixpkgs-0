@@ -1,25 +1,23 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "r14c" <r14c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fittrackee: 0.11.2 -> 1.3.3
-Date: Sat, 30 May 2026 14:41:16 +0000
-Message-ID: <444673.rc3328884701@nixpkgs.nixlore.dev>
-In-Reply-To: <444673.rc3327323136@nixpkgs.nixlore.dev>
-References: <444673@nixpkgs.nixlore.dev> <444673.rc3327323136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/yggdrasil: refactor
+Date: Sun, 31 May 2026 20:49:02 +0000
+Message-ID: <444604.c4588046477@nixpkgs.nixlore.dev>
+In-Reply-To: <444604@nixpkgs.nixlore.dev>
+References: <444604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444673#discussion_r3328884701
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444604#issuecomment-4588046477
+X-GitHub-Login: r14c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dramatiq-abort/default.nix b/pkgs/development/python-modules/dramatiq-abort/default.nix
-> @@ -23,8 +24,12 @@ buildPythonPackage rec {
->    };
->  
->    patches = [
-> -    # https://github.com/Flared/dramatiq-abort/pull/38
-> -    ./dramatiq-2.0-stub-broker-fail-fast.patch
-> +    # https://github.com/Flared/dramatiq-abort/issues/37
-> +    (fetchpatch2 {
+I'm not in a position to set standards, but what's the benefit of making this a breaking change? I think there are good ideas here, but everyone who is using encrypted config files now just has a broken setup.
 
-Sorry to have said that! I was not aware enough of the process of patches
+> - reintroducing the configFile NixOS option
+> - adding assertions to make sure it's mutually exclusive with config
+> - extend the yggdrasil test to ensure we cover this and it won't regress
+> - update the release notes to reflect these changes
+> - use this escape hatch to set it to the path of your imperatively copied config file including secrets
+
+While I'm not a huge fan of maintaining a sops template for my entire yggdrasil config, I can accept that as a trade for providing my own encrypted config file. I need this escape hatch to upgrade my systems to 26.05 so I'll hit you up @flokli when I get a min to look at this.
