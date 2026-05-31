@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] fflogs: 9.3.6 -> 9.3.17
-Date: Sun, 31 May 2026 09:34:16 +0000
-Message-ID: <526256.merged.1780220056@nixpkgs.nixlore.dev>
-In-Reply-To: <526256@nixpkgs.nixlore.dev>
-References: <526256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] rgx: 0.12.1 -> 0.12.3
+Date: Sun, 31 May 2026 09:34:28 +0000
+Message-ID: <526187.merged.1780220068@nixpkgs.nixlore.dev>
+In-Reply-To: <526187@nixpkgs.nixlore.dev>
+References: <526187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526187
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 99e9082f4b943e1e4e8a06b79fbffe74634be9af.
+Merged into release-26.05 as a734320efccdd4ed63517b3f7e97df88c791276f.
