@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocketbase: 0.38.2 -> 0.39.0
-Date: Sun, 31 May 2026 11:50:11 +0000
-Message-ID: <526313.patch.cf4f45459c92@nixpkgs.nixlore.dev>
-In-Reply-To: <526313@nixpkgs.nixlore.dev>
-References: <526313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: 1.495.0 -> 1.498.0
+Date: Sun, 31 May 2026 11:51:16 +0000
+Message-ID: <526284.c4586601055@nixpkgs.nixlore.dev>
+In-Reply-To: <526284@nixpkgs.nixlore.dev>
+References: <526284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526313/commits/cf4f45459c925994026e6e7c4ec3a0971695e143
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526284#issuecomment-4586601055
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/pocketbase/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@arunoruto wants to merge this PR.
 
-diff --git a/pkgs/by-name/po/pocketbase/package.nix b/pkgs/by-name/po/pocketbase/package.nix
-index 74032329b167..513a14fdb9d6 100644
---- a/pkgs/by-name/po/pocketbase/package.nix
-+++ b/pkgs/by-name/po/pocketbase/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pocketbase";
--  version = "0.38.2";
-+  version = "0.39.0";
- 
-   src = fetchFromGitHub {
-     owner = "pocketbase";
-     repo = "pocketbase";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-p2cyZ1g5F2sIkhoXVPvDvy67gIJl57mX4dn5dH+E3kI=";
-+    hash = "sha256-4myp2MleKb6mAwDKhN39uyc5PZJhB3lvm2x/KDR9u0g=";
-   };
- 
--  vendorHash = "sha256-TrcCWMZx9rVathC4nSLQB72SlF6pQIX1+SseSbx6UDU=";
-+  vendorHash = "sha256-VBsClxCOA9Mp/kCHQKuBPd2Nt5sfXkVRx/8mGk5Gkcg=";
- 
-   # This is the released subpackage from upstream repo
-   subPackages = [ "examples/base" ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: arunoruto is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
