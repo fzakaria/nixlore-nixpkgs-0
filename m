@@ -1,18 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] timeular: 6.9.1 -> 6.9.5, rename to early
-Date: Sun, 31 May 2026 14:39:36 +0000
-Message-ID: <525187.r4397030042@nixpkgs.nixlore.dev>
-In-Reply-To: <525187@nixpkgs.nixlore.dev>
-References: <525187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.insightface: 0.7.3 -> 1.0.1
+Date: Sun, 31 May 2026 14:50:26 +0000
+Message-ID: <525339.merged.1780239026@nixpkgs.nixlore.dev>
+In-Reply-To: <525339@nixpkgs.nixlore.dev>
+References: <525339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525187#pullrequestreview-4397030042
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525339
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it is best if we squash the 3 commits together and name it like:
-
-
-timeular: 6.9.1 -> 6.9.5, rename to early
+Merged into master as 652328185b250d980d6a1458b57c5ed391c2df36.
