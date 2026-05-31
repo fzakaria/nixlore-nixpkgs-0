@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] polymc: init at 8.2-unstable-2026-10-29
-Date: Sun, 31 May 2026 08:48:31 +0000
-Message-ID: <461881.rc3329950616@nixpkgs.nixlore.dev>
-In-Reply-To: <461881.patch.197a42f8253f@nixpkgs.nixlore.dev>
-References: <461881@nixpkgs.nixlore.dev> <461881.patch.197a42f8253f@nixpkgs.nixlore.dev>
+Date: Sun, 31 May 2026 08:57:53 +0000
+Message-ID: <461881.rc3329960337@nixpkgs.nixlore.dev>
+In-Reply-To: <461881.rc3329950616@nixpkgs.nixlore.dev>
+References: <461881@nixpkgs.nixlore.dev> <461881.rc3329950616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461881#discussion_r3329950616
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461881#discussion_r3329960337
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,20 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "--set LD_LIBRARY_PATH ${addDriverRunpath.driverLink}/lib:${lib.makeLibraryPath runtimeLibs}:${mangohud}/lib/mangohud"
 > +      "--prefix PATH : ${lib.makeBinPath runtimeBins}"
 
-With structuredAttrs, each argument must be a separate list element. You can't use spaces to separate arguments.
-
-
-```suggestion
-      "--set" "LD_LIBRARY_PATH" "${addDriverRunpath.driverLink}/lib:${lib.makeLibraryPath runtimeLibs}:${mangohud}/lib/mangohud"
-      "--prefix" "PATH" ":" (lib.makeBinPath runtimeBins)
-```
-
-_(This is actually one of the main _benefits_ of structuredAttrs)_
-
-Same for
-```diff
-- "--prefix POLYMC_JAVA_PATHS : ${lib.makeSearchPath "bin/java" jdks}"
-+ "--prefix" "POLYMC_JAVA_PATHS" ":" (lib.makeSearchPath "bin/java" jdks)
-```
-
-of course. And any other lists of cli arguments we pass in via derivation attrs.
+makeCWrapper craps itself when I do this, let me see if it's strictly just for POLYMC_JAVA_PATHS
