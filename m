@@ -1,19 +1,27 @@
-From: "Kharacternyk" <Kharacternyk@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.synchronicity: 0.12.2 -> 0.12.3
-Date: Sun, 31 May 2026 17:56:10 +0000
-Message-ID: <525867.r4397328159@nixpkgs.nixlore.dev>
-In-Reply-To: <525867@nixpkgs.nixlore.dev>
-References: <525867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskellPackages.haskell-language-server: fix or bump deps
+Date: Sun, 31 May 2026 18:00:06 +0000
+Message-ID: <525752.rc3330677516@nixpkgs.nixlore.dev>
+In-Reply-To: <525752.rc3328537260@nixpkgs.nixlore.dev>
+References: <525752@nixpkgs.nixlore.dev> <525752.rc3328537260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525867#pullrequestreview-4397328159
-X-GitHub-Login: Kharacternyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525752#discussion_r3330677516
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -169,25 +169,20 @@ with haskellLib;
+> [...]
+> -            lsp-types = self.lsp-types_2_4_0_0;
+> -          }
+> -        );
+> -    lsp-types = self.lsp-types_2_4_0_0;
+> -  };
+> +  hie-bios = self.hie-bios_0_19_0;
+> +
+> +  lsp = self.lsp_2_8_0_0;
 
-Tested via `modal`, LGTM
-
-Reviewed-by: Kharacternyk <Kharacternyk@users.noreply.github.com>
+Ah I see, removed those instead
