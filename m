@@ -1,101 +1,59 @@
-From: "SebastianStork" <SebastianStork@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/adguardhome: pre-start script does not pass shellcheck
-Date: Sun, 31 May 2026 17:10:20 +0000
-Message-ID: <526424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd: ship time-set.target
+Date: Sun, 31 May 2026 17:10:21 +0000
+Message-ID: <526425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526424
-X-GitHub-Login: SebastianStork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526425
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+`time-set.target` is referenced by:
 
-- Stable (26.05)
+- `time-sync.target` (`Wants=`/`After=time-set.target`)
+- every `OnCalendar=` timer (implicit `After=time-set.target time-sync.target`, see `systemd.timer(5)`)
+- `systemd-timesyncd.service` (`Wants=`/`Before=time-set.target`)
 
-### Describe the bug
+and `systemd.special(7)` documents it as the synchronisation point for "system clock has been set from a local source".
 
-The preStart script does not pass the shellchecker when it's enabled:
-```
-error: Cannot build '/nix/store/rsb7cvyjmm9vr9mjdgs4hjsxy2pq4rv2-unit-script-adguardhome-pre-start.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/xa68y56p2dh6alwwnn5hm8c4x8mgn7xy-unit-script-adguardhome-pre-start
-       Last 7 log lines:
-       >
-       > In /nix/store/xa68y56p2dh6alwwnn5hm8c4x8mgn7xy-unit-script-adguardhome-pre-start/bin/adguardhome-pre-start line 9:
-       >    && [ "" = "1" ]; then
-       >            ^-- SC2050 (warning): This expression is constant. Did you forget the $ on a variable?
-       >
-       > For more information:
-       >   https://www.shellcheck.net/wiki/SC2050 -- This expression is constant. Did ...
-       For full logs, run:
-         nix log /nix/store/rsb7cvyjmm9vr9mjdgs4hjsxy2pq4rv2-unit-script-adguardhome-pre-start.drv
-```
-
-### Steps to reproduce
-
-```nix
-services.adguardhome.enable = true;
-
-# either
-systemd.services.adguardhome.enableStrictShellChecks = true;
-# or
-systemd.enableStrictShellChecks = true;
-```
-
-### Expected behaviour
-
-The script should pass the shellcheck
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.0.10, NixOS, 26.05 (Yarara), 26.05.20260528.ec942ba`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - nixpkgs: `/nix/store/lff22h6g4kvy848a7z8prfb0cgmy2hgy-source`
+We ship `time-sync.target` but not `time-set.target`, so the latter is `not-found`. `After=` on a not-found unit is silently ignored, so the timer ordering never took effect, and `WantedBy=time-set.target` on third-party units (e.g. a clock-bootstrap helper for an NTS-only NTP daemon) does nothing because the `.wants/` symlink points at a target that cannot be started.
 
 
+## Things done
 
-### Notify maintainers
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-@rhoriguchi 
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/526424
+GitHub: https://github.com/NixOS/nixpkgs/pull/526425
+base-commit: 9d49b3d15070f0a9e6991de06ec6b9868f5e95b3
