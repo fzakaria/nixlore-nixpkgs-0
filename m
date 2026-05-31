@@ -1,19 +1,32 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-qbittorrent-exporter: 1.13.0 -> 2.0.1
-Date: Sun, 31 May 2026 16:00:19 +0000
-Message-ID: <526016.r4397174809@nixpkgs.nixlore.dev>
-In-Reply-To: <526016@nixpkgs.nixlore.dev>
-References: <526016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] curl: backport performance patch
+Date: Sun, 31 May 2026 16:06:40 +0000
+Message-ID: <525953.r4397187868@nixpkgs.nixlore.dev>
+In-Reply-To: <525953@nixpkgs.nixlore.dev>
+References: <525953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526016#pullrequestreview-4397174809
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525953#pullrequestreview-4397187868
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+## `nixpkgs-review` result
 
-Reviewed-by: undefined-landmark <undefined-landmark@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525953 --package curl --package curlMinimal`
+Commit: `99edca13d244d3020cf906c5bf0a1cf5ff7e53a6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- curl
+- curlMinimal
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
