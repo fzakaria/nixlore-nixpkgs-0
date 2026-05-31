@@ -1,17 +1,27 @@
-From: "Erwyn" <Erwyn@users.noreply.github.com>
+From: "GirardR1006" <GirardR1006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: 2026.3.1 -> 2026.5.0
-Date: Sun, 31 May 2026 16:54:07 +0000
-Message-ID: <525731.c4587409468@nixpkgs.nixlore.dev>
-In-Reply-To: <525731@nixpkgs.nixlore.dev>
-References: <525731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariannefont: init at 0-unstable-2021-12-05
+Date: Sun, 31 May 2026 17:04:54 +0000
+Message-ID: <526013.rc3330606481@nixpkgs.nixlore.dev>
+In-Reply-To: <526013.rc3329109091@nixpkgs.nixlore.dev>
+References: <526013@nixpkgs.nixlore.dev> <526013.rc3329109091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525731#issuecomment-4587409468
-X-GitHub-Login: Erwyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526013#discussion_r3330606481
+X-GitHub-Login: GirardR1006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The binary variant should be used for the time.
+> diff --git a/pkgs/by-name/ma/mariannefont/package.nix b/pkgs/by-name/ma/mariannefont/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://www.info.gouv.fr/marque-de-letat/la-typographie";
+> +    description = "Marianne font";
+> +    longDescription = ''
+> +      Marianne is the official font to be used in French State communication.
 
-Sorry not Nix fluent yet. What does this mean? Do I need to add `electron_39` to the permitted insecure packages or is there another way to avoid the whole issue in the time being?
+Removed `longDescription` and elaborated on `description`.
