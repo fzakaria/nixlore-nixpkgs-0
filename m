@@ -1,48 +1,27 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tsduck: 3.40-4165 -> 3.44-4676; build fixes
-Date: Mon, 25 May 2026 15:15:25 +0000
-Message-ID: <454832.c4535306068@nixpkgs.nixlore.dev>
-In-Reply-To: <454832@nixpkgs.nixlore.dev>
-References: <454832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claudia-statusline: init at 2.16.0
+Date: Sun, 31 May 2026 01:01:40 +0000
+Message-ID: <454990.rc3329541046@nixpkgs.nixlore.dev>
+In-Reply-To: <454990.patch.08917138550d@nixpkgs.nixlore.dev>
+References: <454990@nixpkgs.nixlore.dev> <454990.patch.08917138550d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454832#issuecomment-4535306068
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454990#discussion_r3329541046
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cl/claudia-statusline/package.nix b/pkgs/by-name/cl/claudia-statusline/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "claudia-statusline";
+> +  version = "2.16.0";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 454832`
-Commit: `379d50d89eb3fca2bd90a5ccb15d86e19427e806`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tsduck
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tsduck
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- tsduck
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- tsduck
+[v2.22.1](https://github.com/hagan/claudia-statusline/releases/tag/v2.22.1) is out if you wanna bump
