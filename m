@@ -1,17 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mplayer: enable strictDeps and structuredAttrs, add versionCheckHook
-Date: Sun, 31 May 2026 11:03:52 +0000
-Message-ID: <526049.c4586489414@nixpkgs.nixlore.dev>
-In-Reply-To: <526049@nixpkgs.nixlore.dev>
-References: <526049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.ArchiveTar: 3.02 -> 3.10
+Date: Sun, 31 May 2026 11:05:04 +0000
+Message-ID: <525994.r4396750635@nixpkgs.nixlore.dev>
+In-Reply-To: <525994@nixpkgs.nixlore.dev>
+References: <525994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526049#issuecomment-4586489414
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525994#pullrequestreview-4396750635
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You could add `__structuredAttrs = true;` as well ?
+Approved.
 
-It's already been added in the `mplayer: enable strictDeps and structuredAttrs` commit.
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
