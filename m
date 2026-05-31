@@ -1,35 +1,66 @@
-From: "2kybe3" <kybe@kybe.xyz>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rgx: adopt
-Date: Sun, 31 May 2026 01:03:54 +0000
-Message-ID: <526187.patch.ad36dc648339@nixpkgs.nixlore.dev>
-In-Reply-To: <526187@nixpkgs.nixlore.dev>
-References: <526187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-shell: patch to use host gjs, set strictDeps
+Date: Sun, 31 May 2026 01:09:52 +0000
+Message-ID: <526179.c4585338257@nixpkgs.nixlore.dev>
+In-Reply-To: <526179@nixpkgs.nixlore.dev>
+References: <526179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526187/commits/ad36dc64833974dbaf91447937b2438665b643b8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526179#issuecomment-4585338257
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 27e2d4439a9290bef7552fa635c979377bbb8e2f)
----
- pkgs/by-name/rg/rgx/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rg/rgx/package.nix b/pkgs/by-name/rg/rgx/package.nix
-index 9a58e8e77a26..905a7798c861 100644
---- a/pkgs/by-name/rg/rgx/package.nix
-+++ b/pkgs/by-name/rg/rgx/package.nix
-@@ -40,7 +40,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       asl20 # or
-       mit
-     ];
--    maintainers = with lib.maintainers; [ Cameo007 ];
-+    maintainers = with lib.maintainers; [
-+      Cameo007
-+      kybe236
-+    ];
-     mainProgram = "rgx";
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526179`
+Commit: `e08a05abdc59cc6be87f3430f9980beff93e6258`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- adapta-gtk-theme
+- gnome-browser-connector
+- gnome-session
+- gnome-shell
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- marble-shell-theme
+- matrix-gtk-theme
+- mojave-gtk-theme
+- pantheon.elementary-session-settings
+- phosh
+- phosh-mobile-settings
+- themechanger
+- tokyonight-gtk-theme
+- vimix-gtk-themes
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- adapta-gtk-theme
+- gnome-browser-connector
+- gnome-session
+- gnome-shell
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- marble-shell-theme
+- matrix-gtk-theme
+- mojave-gtk-theme
+- pantheon.elementary-session-settings
+- phosh
+- phosh-mobile-settings
+- themechanger
+- tokyonight-gtk-theme
+- vimix-gtk-themes
