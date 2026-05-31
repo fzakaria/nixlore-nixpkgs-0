@@ -1,39 +1,45 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_redumper:_709_=E2=86=92_720,_enable_on_Darwin?=
-Date: Sun, 31 May 2026 18:47:25 +0000
-Message-ID: <526210.rc3330747102@nixpkgs.nixlore.dev>
-In-Reply-To: <526210.rc3330259637@nixpkgs.nixlore.dev>
-References: <526210@nixpkgs.nixlore.dev> <526210.rc3330259637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srsran: adjust repo, set structuredAttrs, change description, add maintainer, fix cmake variable for lte rates parameter
+Date: Sun, 31 May 2026 18:49:55 +0000
+Message-ID: <526451.c4587703674@nixpkgs.nixlore.dev>
+In-Reply-To: <526451@nixpkgs.nixlore.dev>
+References: <526451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526210#discussion_r3330747102
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526451#issuecomment-4587703674
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/redumper/package.nix b/pkgs/by-name/re/redumper/package.nix
-> @@ -2,43 +2,56 @@
-> [...]
->      "-DREDUMPER_VERSION_BUILD=${finalAttrs.version}"
-> -    "-DREDUMPER_CLANG_LINK_OPTIONS=" # overrides the '-static' default
-> +    "-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=${gtest.src}"
->    ];
->  
-> +  doCheck = true;
-> +
-> +  passthru.updateScript = nix-update-script { };
+## `nixpkgs-review` result
 
-I noticed that official binaries from upstream report the version with the `b` prefix, while the Nix version does not (since we aren't including it in `DREDUMPER_VERSION_BUILD`):
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```
-./redumper-b720-macos-arm64/bin/redumper --version
-redumper (build: b720)
-```
+Command: `nixpkgs-review pr 526451`
+Commit: [`5107db7ddeab727441f01cd65d96897714945b03`](https://github.com/NixOS/nixpkgs/commit/5107db7ddeab727441f01cd65d96897714945b03) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5107db7ddeab727441f01cd65d96897714945b03..pull/526451/head))
+Merge: [`41b119a10aeeb80b5c846d7629c3304b1143d986`](https://github.com/NixOS/nixpkgs/commit/41b119a10aeeb80b5c846d7629c3304b1143d986)
 
-```
-./result/bin/redumper
-redumper (build: 720)
-```
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/26720973372
 
-Should we change this to match upstream?
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- srsran
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- srsran
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
