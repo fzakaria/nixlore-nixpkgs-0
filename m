@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cbrxyz" <cbrxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pacemaker: enable strictDeps, add versionCheckHook, add manpages
-Date: Sun, 31 May 2026 13:46:17 +0000
-Message-ID: <509354.rc3330302817@nixpkgs.nixlore.dev>
-In-Reply-To: <509354.patch.e9dd23201e34@nixpkgs.nixlore.dev>
-References: <509354@nixpkgs.nixlore.dev> <509354.patch.e9dd23201e34@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gdown: 5.2.1 -> 6.1.0
+Date: Sun, 31 May 2026 15:12:37 +0000
+Message-ID: <509252.c4587115334@nixpkgs.nixlore.dev>
+In-Reply-To: <509252@nixpkgs.nixlore.dev>
+References: <509252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509354#discussion_r3330302817
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509252#issuecomment-4587115334
+X-GitHub-Login: cbrxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pacemaker/package.nix b/pkgs/by-name/pa/pacemaker/package.nix
-> @@ -87,11 +115,21 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    lib.optionalString withManpages ''
-> +      mkdir -p $man
-> +      mv $out$man/* $man
-> +    ''
-> +    + ''
-> +      mv $out$out/* $out
-> +      rm -r $out/nix
-> +    '';
+@breakds If you comment this:
 
-This is probably due to the build system prepending installPrefix twice.
+> @NixOS/nixpkgs-merge-bot merge
+
+the bot will merge the PR, since you are listed as a maintainer of the package and because @r-ryantm opened this PR!
