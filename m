@@ -1,32 +1,24 @@
-From: "ccicnce113424" <ccicnce113424@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nvidiaPackages: fix gsp firmware installation in version 610 and later
-Date: Sun, 31 May 2026 14:41:19 +0000
-Message-ID: <526376.patch.65d6c89bac76@nixpkgs.nixlore.dev>
-In-Reply-To: <526376@nixpkgs.nixlore.dev>
-References: <526376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] ladybird: fix wrong icu error
+Date: Sun, 31 May 2026 14:41:44 +0000
+Message-ID: <526377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526376/commits/65d6c89bac763955b6f597504683bd73d7131161
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526377
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f70490cade423ec08d0973704cd569237d50528e)
----
- pkgs/os-specific/linux/nvidia-x11/builder.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #523175.
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-index 8fa9b8b8fe8b..cf0a4fefd399 100755
---- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
-+++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-@@ -142,7 +142,7 @@ installPhase() {
- 
-     if [ -n "$firmware" ]; then
-         # Install the GSP firmware
--        install -Dm644 -t $firmware/lib/firmware/nvidia/$version firmware/gsp*.bin
-+        install -Dm644 -t $firmware/lib/firmware/nvidia/$version firmware/*.bin
-     fi
- 
-     # All libs except GUI-only are installed now, so fixup them.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526377
+base-commit: a10b19c5f15f367e30c5ec9c37c691739fc71cf6
