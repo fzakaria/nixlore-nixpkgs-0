@@ -1,15 +1,36 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2452 -> 2.0.2460
-Date: Sun, 31 May 2026 19:14:14 +0000
-Message-ID: <526445.merged.1780254854@nixpkgs.nixlore.dev>
-In-Reply-To: <526445@nixpkgs.nixlore.dev>
-References: <526445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.quack-kernels: init at 0.5.0
+Date: Sun, 31 May 2026 19:15:06 +0000
+Message-ID: <526459.c4587808968@nixpkgs.nixlore.dev>
+In-Reply-To: <526459@nixpkgs.nixlore.dev>
+References: <526459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526445
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526459#issuecomment-4587808968
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7df2c57ae28dd5bbe4c184a797ae4c8fc463fe0f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526459`
+Commit: `72acec2c9f0c8b3c56abbdbd6bf17fd01cdbc272`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.quack-kernels
+- python314Packages.quack-kernels
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.quack-kernels
+- python314Packages.quack-kernels
