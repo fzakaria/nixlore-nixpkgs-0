@@ -1,47 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supabase-cli: 2.101.0 -> 2.102.0
-Date: Sun, 31 May 2026 21:57:12 +0000
-Message-ID: <526524.patch.a9dcf2a36159@nixpkgs.nixlore.dev>
-In-Reply-To: <526524@nixpkgs.nixlore.dev>
-References: <526524@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpaste:_45.3_=E2=86=92_45.5?=
+Date: Sun, 31 May 2026 22:01:09 +0000
+Message-ID: <526489.rc3330994611@nixpkgs.nixlore.dev>
+In-Reply-To: <526489.rc3330888910@nixpkgs.nixlore.dev>
+References: <526489@nixpkgs.nixlore.dev> <526489.rc3330888910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526524/commits/a9dcf2a361591783135a8a6a5f35698805de0dd3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526489#discussion_r3330994611
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supabase-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/gp/gpaste/package.nix b/pkgs/by-name/gp/gpaste/package.nix
+> @@ -13,35 +13,27 @@
+> [...]
+>      url = "https://www.imagination-land.org/files/gpaste/GPaste-${finalAttrs.version}.tar.xz";
+> -    hash = "sha256-UU8pw7bqEwg2Vh7S6GTx8swI/2IhlwjQgkGNZCzoMwc=";
+> +    hash = "sha256-B7fzDKkpsNgwij99vZt4D8lzSqqf5kZPNT+FomeMnMA=";
+>    };
+>  
+>    patches = [
+> -    ./fix-paths.patch
+> +    (replaceVars ./fix-paths.patch {
 
-diff --git a/pkgs/by-name/su/supabase-cli/package.nix b/pkgs/by-name/su/supabase-cli/package.nix
-index 6fbe0aa2f2a5..8b9bd40f6520 100644
---- a/pkgs/by-name/su/supabase-cli/package.nix
-+++ b/pkgs/by-name/su/supabase-cli/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "supabase-cli";
--  version = "2.101.0";
-+  version = "2.102.0";
- 
-   __structuredAttrs = true;
- 
-@@ -17,13 +17,13 @@ buildGoModule (finalAttrs: {
-     owner = "supabase";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bsABVdMrRjr0Ndc6q0KgwRwr5PfLZOXMm9rr7RlTf38=";
-+    hash = "sha256-vJCAem5qAiF9H2xYe8r1lE56W4k60VgNFcTFPY9xP9I=";
-   };
- 
-   # Supabase is in the process of porting the CLI to TS, for now we continue with the Go cli.
-   sourceRoot = "${finalAttrs.src.name}/apps/cli-go";
- 
--  vendorHash = "sha256-FMRq2t28Wbxi//eWarjdLauaVz1iIZA2OuF03Y1QOFY=";
-+  vendorHash = "sha256-O+dFhk+JLKs+hqxh/6VHDTxZ/TBUl4LBGEuFBHgAyS8=";
- 
-   ldflags = [
-     "-s"
+Revert the change and remove the TODO.
