@@ -1,64 +1,46 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] font-v: migrate to pyproject
-Date: Sun, 31 May 2026 23:31:08 +0000
-Message-ID: <526542.patch.5600422f2ab5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] font-v: use finalAttrs
+Date: Sun, 31 May 2026 23:31:09 +0000
+Message-ID: <526542.patch.ac6aefc0846a@nixpkgs.nixlore.dev>
 In-Reply-To: <526542@nixpkgs.nixlore.dev>
 References: <526542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526542/commits/5600422f2ab56b230fb66ef2826a381cf68ee1bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526542/commits/ac6aefc0846af68ddd00432e500ba51657bed300
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/font-v/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/font-v/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/font-v/default.nix b/pkgs/development/python-modules/font-v/default.nix
-index fe71c42d2996..a54b79eb82e2 100644
+index a54b79eb82e2..d1fea97765b4 100644
 --- a/pkgs/development/python-modules/font-v/default.nix
 +++ b/pkgs/development/python-modules/font-v/default.nix
-@@ -6,12 +6,13 @@
-   gitMinimal,
-   gitpython,
-   pytestCheckHook,
-+  setuptools,
+@@ -9,7 +9,7 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "font-v";
    version = "2.1.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   # PyPI source tarballs omit tests, fetch from Github instead
+   pyproject = true;
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-@@ -21,7 +22,9 @@ buildPythonPackage rec {
+     owner = "source-foundry";
+     repo = "font-v";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
      hash = "sha256-ceASyYcNul5aWPAPGajCQrqsQ3bN1sE+nMbCbj7f35w=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     fonttools
-     gitpython
-   ];
-@@ -30,6 +33,7 @@ buildPythonPackage rec {
-     gitMinimal
-     pytestCheckHook
-   ];
-+
-   preCheck = ''
-     # Many tests assume they are running from a git checkout, although they
-     # don't care which one. Create a dummy git repo to satisfy the tests:
-@@ -38,6 +42,7 @@ buildPythonPackage rec {
-     git config user.name Test
-     git commit --allow-empty --message 'Dummy commit for tests'
-   '';
-+
-   disabledTests = [
-     # These tests assume they are actually running from a font-v git checkout,
-     # so just skip them:
+@@ -56,4 +56,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ danc86 ];
+   };
+-}
++})
