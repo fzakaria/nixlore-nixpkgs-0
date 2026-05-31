@@ -1,29 +1,27 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Open5GS Shared NF-profile nnrf-handler.c denial of service
-Date: Sun, 31 May 2026 12:52:40 +0000
-Message-ID: <526335@nixpkgs.nixlore.dev>
+Subject: Open5GS nf-instances Endpoint nnrf-handler.c handle_amf_info resource consumption
+Date: Sun, 31 May 2026 12:52:42 +0000
+Message-ID: <526336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526336
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-10115](https://nvd.nist.gov/vuln/detail/CVE-2026-10115)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1785)
+- [CVE-2026-10156](https://nvd.nist.gov/vuln/detail/CVE-2026-10156)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1786)
 - affected package maintainers: cc @Bot-wxt1221, @xddxdd
 
 ## Description
 
-A vulnerability was identified in Open5GS up to 2.7.7. This affects an unknown part in the library lib/sbi/nnrf-handler.c of the component Shared NF-profile Parser. Such manipulation leads to denial of service. The attack can be launched remotely. The exploit is publicly available and might be used. It is advisable to implement a patch to correct this issue.
+A vulnerability was determined in Open5GS up to 2.7.7. This affects the function handle_amf_info in the library /lib/sbi/nnrf-handler.c of the component nf-instances Endpoint. Executing a manipulation of the argument nf_info_pool can lead to resource consumption. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized. Applying a patch is advised to resolve this issue. The issue report is flagged as already-fixed.
 
 ## References
 
-- [VDB-367293 | Open5GS Shared NF-profile nnrf-handler.c denial of service](https://vuldb.com/vuln/367293) (`vdb-entry`)
-- https://github.com/open5gs/open5gs/issues/4469 (`issue-tracking`, `exploit`)
-- https://github.com/open5gs/open5gs/issues/4469#issuecomment-4389805398 (`issue-tracking`)
-- https://github.com/open5gs/open5gs/pull/4527 (`patch`, `issue-tracking`)
+- [VDB-367409 | Open5GS nf-instances Endpoint nnrf-handler.c handle_amf_info resource consumption](https://vuldb.com/vuln/367409) (`vdb-entry`, `technical-description`)
+- https://github.com/open5gs/open5gs/issues/4480 (`issue-tracking`, `exploit`)
 
 **2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
@@ -64,4 +62,4 @@ Affected packages
 - `open5gs` (2.7.7@nixos-25.11, 2.7.7@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/526335
+GitHub: https://github.com/NixOS/nixpkgs/issues/526336
