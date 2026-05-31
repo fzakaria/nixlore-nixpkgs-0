@@ -1,51 +1,36 @@
-From: "cbrxyz" <cbrxyz@users.noreply.github.com>
+From: "Cameron Brown" <me@cbrxyz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iperf3: 3.20 -> 3.21
-Date: Sun, 31 May 2026 15:39:07 +0000
-Message-ID: <526398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iperf3: 3.20 -> 3.21
+Date: Sun, 31 May 2026 15:39:08 +0000
+Message-ID: <526398.patch.1e1e98bc1f38@nixpkgs.nixlore.dev>
+In-Reply-To: <526398@nixpkgs.nixlore.dev>
+References: <526398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526398/commits/1e1e98bc1f3816ef94451dc76754866e4f25db51
 X-GitHub-Login: cbrxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/esnet/iperf/releases/tag/3.21
-Diff: https://github.com/esnet/iperf/compare/3.20...3.21
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526398
-base-commit: e0f1741d330f96834db68715d4f84555d54cc0a8
+ pkgs/tools/networking/iperf/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/iperf/3.nix b/pkgs/tools/networking/iperf/3.nix
+index 9adc42da8f0a..a88acec2192f 100644
+--- a/pkgs/tools/networking/iperf/3.nix
++++ b/pkgs/tools/networking/iperf/3.nix
+@@ -9,11 +9,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "iperf";
+-  version = "3.20";
++  version = "3.21";
+ 
+   src = fetchurl {
+     url = "https://downloads.es.net/pub/iperf/iperf-${version}.tar.gz";
+-    hash = "sha256-OsxXLR7MpOCyA1nHvwEy3cgNmC7+7iDIb2cmqaYJQ4g=";
++    hash = "sha256-ZW5EBevWIBId587KPq9DqI956huFfQQaagsTFIAazdg=";
+   };
+ 
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isLinux [ lksctp-tools ];
