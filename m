@@ -1,34 +1,24 @@
-From: "Alex James" <git@alextjam.es>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] redumper: use lib.cmakeFeature
-Date: Sun, 31 May 2026 03:56:05 +0000
-Message-ID: <526210.patch.88725dae678d@nixpkgs.nixlore.dev>
-In-Reply-To: <526210@nixpkgs.nixlore.dev>
-References: <526210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] git-pages: init at 0.9.0
+Date: Sun, 31 May 2026 03:56:34 +0000
+Message-ID: <526211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526210/commits/88725dae678d92f9fb2bb9ad9d04888661437b66
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526211
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Keenan Weaver <keenanweaver@protonmail.com>
----
- pkgs/by-name/re/redumper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #524717.
 
-diff --git a/pkgs/by-name/re/redumper/package.nix b/pkgs/by-name/re/redumper/package.nix
-index 73fafb01c144..9e7eb75f491e 100644
---- a/pkgs/by-name/re/redumper/package.nix
-+++ b/pkgs/by-name/re/redumper/package.nix
-@@ -39,8 +39,8 @@ llvmPackages.libcxxStdenv.mkDerivation (finalAttrs: {
- 
-   # https://github.com/superg/redumper/blob/main/.github/workflows/cmake.yml
-   cmakeFlags = [
--    "-DREDUMPER_VERSION_BUILD=${finalAttrs.src.tag}"
--    "-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=${gtest.src}"
-+    (lib.cmakeFeature "REDUMPER_VERSION_BUILD" "${finalAttrs.src.tag}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_GOOGLETEST" "${gtest.src}")
-   ];
- 
-   doCheck = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526211
+base-commit: d9b8d66c8b9042dd83a92f41f30620246b12ee8d
