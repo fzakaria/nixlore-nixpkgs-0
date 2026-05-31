@@ -1,51 +1,51 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dateutils: fix build errors
-Date: Sun, 31 May 2026 09:10:35 +0000
-Message-ID: <526257.c4586259967@nixpkgs.nixlore.dev>
-In-Reply-To: <526257@nixpkgs.nixlore.dev>
-References: <526257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.zipstream-ng: 1.9.0 -> 1.9.2
+Date: Sun, 31 May 2026 09:10:53 +0000
+Message-ID: <526262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526257#issuecomment-4586259967
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526262
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/pR0Ps/zipstream-ng/compare/v1.9.0...v1.9.2
+Changelog: https://github.com/pR0Ps/zipstream-ng/blob/v1.9.2/CHANGELOG.md
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 526257`
-Commit: [`f185832a65a0145a17fa438908438d7d36a1f414`](https://github.com/NixOS/nixpkgs/commit/f185832a65a0145a17fa438908438d7d36a1f414) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f185832a65a0145a17fa438908438d7d36a1f414..pull/526257/head))
-Merge: [`57b9b418682916c1efd75396a55f767998b03e34`](https://github.com/NixOS/nixpkgs/commit/57b9b418682916c1efd75396a55f767998b03e34)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/26708383883
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dateutils
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dateutils
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- dateutils
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- dateutils
+GitHub: https://github.com/NixOS/nixpkgs/pull/526262
+base-commit: 7fc393d1b46fa000d48ff14e8b6a3c9985f03af0
