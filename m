@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "6543" <6543@obermui.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] woodpecker-pipeline-transform: 0.3.0 -> 1.0.0
-Date: Sun, 31 May 2026 15:06:56 +0000
-Message-ID: <526387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] woodpecker-pipeline-transform: 0.3.0 -> 1.0.0
+Date: Sun, 31 May 2026 15:06:57 +0000
+Message-ID: <526387.patch.6822d17508a4@nixpkgs.nixlore.dev>
+In-Reply-To: <526387@nixpkgs.nixlore.dev>
+References: <526387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526387/commits/6822d17508a40f06df32ce66898709e5ec537be9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526150.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ad72ca16531a1ba0aef89934283d7b2ba14e3a6e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526387
-base-commit: dd74cac75856081b9f7d5a23c11cd12e4154d305
+ pkgs/by-name/wo/woodpecker-pipeline-transform/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wo/woodpecker-pipeline-transform/package.nix b/pkgs/by-name/wo/woodpecker-pipeline-transform/package.nix
+index 674dcc547a1b..49c5d473eceb 100644
+--- a/pkgs/by-name/wo/woodpecker-pipeline-transform/package.nix
++++ b/pkgs/by-name/wo/woodpecker-pipeline-transform/package.nix
+@@ -5,16 +5,16 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "woodpecker-pipeline-transform";
+-  version = "0.3.0";
++  version = "1.0.0";
+ 
+   src = fetchFromCodeberg {
+     owner = "lafriks";
+     repo = "woodpecker-pipeline-transform";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-5bdNtVjk7TBoS0Z026th674ZXCRRc3DbtVOLl+acKhQ=";
++    hash = "sha256-UXQ+b3SI+MO0T993hslQaRVMdHdPt9RnjyhfmLtooAU=";
+   };
+ 
+-  vendorHash = "sha256-4JRSrkxH8/NlSwUk6KagC5+mx+UXSLvo1thSRciAewc=";
++  vendorHash = "sha256-NE4KUbYA19YJPQW9quSYgm0exj3lToj9Zkiv05TgyOI=";
+ 
+   meta = {
+     description = "Utility to convert different pipelines to Woodpecker CI pipelines";
