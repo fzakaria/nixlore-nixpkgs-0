@@ -1,62 +1,42 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "MattiasKockum" <MattiasKockum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.hdf5plugin: build using system libraries; bzip2_1_1: drop
-Date: Sun, 31 May 2026 15:46:42 +0000
-Message-ID: <526391.c4587199113@nixpkgs.nixlore.dev>
-In-Reply-To: <526391@nixpkgs.nixlore.dev>
-References: <526391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] udock2: init at unstable-2023-09-18
+Date: Sun, 31 May 2026 15:48:19 +0000
+Message-ID: <526401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526391#issuecomment-4587199113
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526401
+X-GitHub-Login: MattiasKockum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+New package: [Udock2](https://gitlab.com/Udock/Udock2), an interactive multibody protein-protein docking system for visualizing and manipulating protein complexes in real-time.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Homepage: http://udock.fr
 
-Command: `nixpkgs-review pr 526391`
-Commit: [`fd8fd4dc939b870acc3347e5861b386ef0e5b0ad`](https://github.com/NixOS/nixpkgs/commit/fd8fd4dc939b870acc3347e5861b386ef0e5b0ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fd8fd4dc939b870acc3347e5861b386ef0e5b0ad..pull/526391/head))
-Merge: [`ba92ca79e0be492834a4fa8397e8dcb36a89c0d9`](https://github.com/NixOS/nixpkgs/commit/ba92ca79e0be492834a4fa8397e8dcb36a89c0d9)
+License: CC-BY-NC-SA-3.0 (unfree)
 
-Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/26716796448
+## Things done
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- python313Packages.fabio
-- python313Packages.hdf5plugin
-- python313Packages.nexusformat
-- python314Packages.fabio
-- python314Packages.hdf5plugin
-- python314Packages.nexusformat
-- silx
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- python313Packages.fabio
-- python313Packages.hdf5plugin
-- python313Packages.nexusformat
-- python314Packages.fabio
-- python314Packages.hdf5plugin
-- python314Packages.nexusformat
-- silx
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
 ---
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 7 packages built:
-
-- python313Packages.fabio
-- python313Packages.hdf5plugin
-- python313Packages.nexusformat
-- python314Packages.fabio
-- python314Packages.hdf5plugin
-- python314Packages.nexusformat
-- silx
+GitHub: https://github.com/NixOS/nixpkgs/pull/526401
+base-commit: 3b5ec87c520b3f3f890c439da30b9fc3f7e173d3
