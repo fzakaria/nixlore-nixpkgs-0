@@ -1,50 +1,61 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.alectryon: 1.4.0 -> 2.0.0
-Date: Sun, 31 May 2026 23:07:58 +0000
-Message-ID: <526535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.alectryon: 1.4.0 -> 2.0.0
+Date: Sun, 31 May 2026 23:07:59 +0000
+Message-ID: <526535.patch.2f7bf9cf02e5@nixpkgs.nixlore.dev>
+In-Reply-To: <526535@nixpkgs.nixlore.dev>
+References: <526535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526535/commits/2f7bf9cf02e518b0af88c1e7da1aa3b7f29fe31f
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- part of: https://github.com/NixOS/nixpkgs/issues/515974
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526535
-base-commit: 56c315f08829fa61c48320e4e4371ef4177d1e5a
+ .../python-modules/alectryon/default.nix          | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/alectryon/default.nix b/pkgs/development/python-modules/alectryon/default.nix
+index 035a272b3be1..44666d12935d 100644
+--- a/pkgs/development/python-modules/alectryon/default.nix
++++ b/pkgs/development/python-modules/alectryon/default.nix
+@@ -6,27 +6,34 @@
+   dominate,
+   beautifulsoup4,
+   docutils,
++  myst-parser,
++  setuptools,
+   sphinx,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "alectryon";
+-  version = "1.4.0";
+-  format = "setuptools";
++  version = "2.0.0";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "00cxzfifvgcf3d3s8lsj1yxcwyf3a1964p86fj7b42q8pa0b4r3i";
++    sha256 = "sha256-ouuCwipCQKSlH8NpF5QZd4jx4mEYooyIcnRhtDRWOnU=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     pygments
+     dominate
+     beautifulsoup4
+     docutils
++    myst-parser
+     sphinx
+   ];
+ 
++  pythonImportsCheck = [ "alectryon" ];
++
+   doCheck = false;
+ 
+   meta = {
