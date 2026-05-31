@@ -1,59 +1,50 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_redumper:_709_=E2=86=92_720,_enable_on_Darwin?=
-Date: Sun, 31 May 2026 13:11:07 +0000
-Message-ID: <526210.r4396911303@nixpkgs.nixlore.dev>
-In-Reply-To: <526210@nixpkgs.nixlore.dev>
-References: <526210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] home-assistant: construct package set with overrideScope
+Date: Sun, 31 May 2026 13:11:33 +0000
+Message-ID: <526362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526210#pullrequestreview-4396911303
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526362
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Backport #526304
 
-Thanks for the contribution! Have a couple of suggestions. Can't test Darwin myself.
+## Things done
 
-While we're modernizing it, can you throw in a `versionCheckHook` to the nativeBuildInputs and a `doInstallCheck = true;` as well?
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-LGTM. Dumping working fine with these changes.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-## `nixpkgs-review` result for [#526210](https://github.com/NixOS/nixpkgs/pull/526210)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 526210`
-Commit: [`032ced28014685e2ef079f558ecd6cc61a09125f`](https://github.com/NixOS/nixpkgs/commit/032ced28014685e2ef079f558ecd6cc61a09125f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/032ced28014685e2ef079f558ecd6cc61a09125f..pull/526210/head))
-Merge: [`dd39483ab20196c886a1eae4416f28e17eb638d4`](https://github.com/NixOS/nixpkgs/commit/dd39483ab20196c886a1eae4416f28e17eb638d4)
-
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/26713111543
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- redumper
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- redumper
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- redumper
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- redumper
+GitHub: https://github.com/NixOS/nixpkgs/pull/526362
+base-commit: 860fe19c8ae40d9194e7f9f3152b97105bf050b4
