@@ -1,21 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gegl: 0.4.68 -> 0.4.70
-Date: Sun, 31 May 2026 20:14:14 +0000
-Message-ID: <526475.rc3330868240@nixpkgs.nixlore.dev>
-In-Reply-To: <526475.rc3330851791@nixpkgs.nixlore.dev>
-References: <526475@nixpkgs.nixlore.dev> <526475.rc3330851791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-roborock: 5.12.0 -> 5.14.0
+Date: Sun, 31 May 2026 20:14:52 +0000
+Message-ID: <526446.r4397534011@nixpkgs.nixlore.dev>
+In-Reply-To: <526446@nixpkgs.nixlore.dev>
+References: <526446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526475#discussion_r3330868240
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526446#pullrequestreview-4397534011
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gegl/package.nix b/pkgs/by-name/ge/gegl/package.nix
-> @@ -108,7 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
->      # https://github.com/NixOS/nixpkgs/pull/73586
->      "-Djasper=disabled"
->      # Selecting platform default is broken by -Dauto_features.
+Approved.
 
-Same for https://github.com/NixOS/nixpkgs/pull/524153 I assume?
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
