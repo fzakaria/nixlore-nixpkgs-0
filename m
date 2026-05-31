@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] fflogs: 9.0.33 -> 9.3.6
-Date: Sun, 31 May 2026 06:44:46 +0000
-Message-ID: <526227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fflogs: 9.0.33 -> 9.3.6
+Date: Sun, 31 May 2026 06:44:47 +0000
+Message-ID: <526227.patch.8427cc5113d4@nixpkgs.nixlore.dev>
+In-Reply-To: <526227@nixpkgs.nixlore.dev>
+References: <526227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526227/commits/8427cc5113d4e176ed69922533e00f6958c471db
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #516700.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bfd8ed960454c67d1b52ef0508ce8b7869a6dc0c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526227
-base-commit: 73bc11249747b324951cb8cadf4e666aacbac706
+ pkgs/by-name/ff/fflogs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ff/fflogs/package.nix b/pkgs/by-name/ff/fflogs/package.nix
+index a33dcddfd469..893309da93fe 100644
+--- a/pkgs/by-name/ff/fflogs/package.nix
++++ b/pkgs/by-name/ff/fflogs/package.nix
+@@ -6,10 +6,10 @@
+ 
+ let
+   pname = "fflogs";
+-  version = "9.0.33";
++  version = "9.3.6";
+   src = fetchurl {
+     url = "https://github.com/RPGLogs/Uploaders-fflogs/releases/download/v${version}/fflogs-v${version}.AppImage";
+-    hash = "sha256-gUIETMc0JQXONBt0+Pw52y37Pw4Wh5CHo1uY6IBhvkc=";
++    hash = "sha256-zMnG5lU6+obPfc2l1C6IjQfk703SLlOHOtsAOsSdeas=";
+   };
+   extracted = appimageTools.extractType2 { inherit pname version src; };
+ in
