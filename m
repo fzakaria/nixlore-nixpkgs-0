@@ -1,51 +1,40 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valkey-bloom: init at 1.0.1
-Date: Sun, 31 May 2026 15:40:51 +0000
-Message-ID: <526326.c4587184334@nixpkgs.nixlore.dev>
-In-Reply-To: <526326@nixpkgs.nixlore.dev>
-References: <526326@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_nixfmt:_1.2.0_=E2=86=92_1.3.1?=
+Date: Sun, 31 May 2026 15:43:55 +0000
+Message-ID: <526158.rc3330491136@nixpkgs.nixlore.dev>
+In-Reply-To: <526158.rc3329455858@nixpkgs.nixlore.dev>
+References: <526158@nixpkgs.nixlore.dev> <526158.rc3329455858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526326#issuecomment-4587184334
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526158#discussion_r3330491136
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ni/nixfmt/package.nix b/pkgs/by-name/ni/nixfmt/package.nix
+> @@ -2,27 +2,32 @@
+> [...]
+> +
+>    raw-pkg = haskellPackages.callPackage ./generated-package.nix { };
+>  in
+>  lib.pipe raw-pkg [
+> -  (overrideCabal overrides)
+> +  (overrideCabal cabalOverrides)
+>    justStaticExecutables
+> +  (drv: drv.overrideAttrs lateOverrides)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 526326`
-Commit: [`55246fb71a775a7471412fec788e334cdbf851ca`](https://github.com/NixOS/nixpkgs/commit/55246fb71a775a7471412fec788e334cdbf851ca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55246fb71a775a7471412fec788e334cdbf851ca..pull/526326/head))
-Merge: [`bf6f0ca9653bcca75e3c9af5062485ea89bd753f`](https://github.com/NixOS/nixpkgs/commit/bf6f0ca9653bcca75e3c9af5062485ea89bd753f)
+> > 2\. personally I think that's a bit of an extreme knee-jerk reaction to some mis-use of `overrideAttrs`, but let's not get off topic.
+> 
+> I don't find this sort of drive-by complaint to be productive engagement with the issue.
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26716775131
+Yes, apologies. I usually try to be more collaborative; on this occasion I let my frustration get the better of me.
 
----
-### `x86_64-linux`
+>  The "knee-jerk reaction" you refer to was in fact a policy discussion that was open for months, and mooted repeatedly Matrix as well before the PR was opened.
 
-  :white_check_mark: 1 package built:
+To be clear, I agree with the policy in the general case. Especially the scenarios it explicitly lays out, where one package is overriding another package "at a distance".
 
-- valkey-bloom
+I only take issue with its absolute/blanket wording, as I think there are still some valid use cases.
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- valkey-bloom
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- valkey-bloom
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- valkey-bloom
+I'll try to avoid ranting to myself about it in comments. Instead, I'll try to make time to come up with a constructive proposal in an issue or PR.
