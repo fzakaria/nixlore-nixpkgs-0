@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rpcs3: error loading libwolfssl
-Date: Fri, 29 May 2026 19:04:52 +0000
-Message-ID: <518208.closed.1780081492@nixpkgs.nixlore.dev>
-In-Reply-To: <518208@nixpkgs.nixlore.dev>
-References: <518208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains-jdk: 25.0.2b329.72 -> 25.0.2b432.48
+Date: Sun, 31 May 2026 07:03:41 +0000
+Message-ID: <518078.r4396503372@nixpkgs.nixlore.dev>
+In-Reply-To: <518078@nixpkgs.nixlore.dev>
+References: <518078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518208
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518078#pullrequestreview-4396503372
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+IDEA works fine for me with this version.
+
+Reviewed-by: liff <liff@users.noreply.github.com>
