@@ -1,15 +1,17 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octavePackages.netcdf: 1.0.19 -> 1.0.20
-Date: Sun, 31 May 2026 19:08:05 +0000
-Message-ID: <526400.closed.1780254485@nixpkgs.nixlore.dev>
-In-Reply-To: <526400@nixpkgs.nixlore.dev>
-References: <526400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2452 -> 2.0.2460
+Date: Sun, 31 May 2026 19:08:13 +0000
+Message-ID: <526445.r4397430029@nixpkgs.nixlore.dev>
+In-Reply-To: <526445@nixpkgs.nixlore.dev>
+References: <526445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526400
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526445#pullrequestreview-4397430029
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
