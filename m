@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "andrinoff" <andrinoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libadwaita: enable strictDeps and structuredAttrs
-Date: Sun, 31 May 2026 12:12:13 +0000
-Message-ID: <526316.r4396839335@nixpkgs.nixlore.dev>
-In-Reply-To: <526316@nixpkgs.nixlore.dev>
-References: <526316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matcha: 0.37.0 -> 0.40.1
+Date: Sun, 31 May 2026 12:13:05 +0000
+Message-ID: <526314.closed.1780229585@nixpkgs.nixlore.dev>
+In-Reply-To: <526314@nixpkgs.nixlore.dev>
+References: <526314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526316#pullrequestreview-4396839335
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526314
+X-GitHub-Login: andrinoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 4035 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Closed without merging.
