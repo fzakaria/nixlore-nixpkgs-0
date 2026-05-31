@@ -1,15 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishin: 1.11.0 -> 1.13.0
-Date: Sun, 31 May 2026 14:37:45 +0000
-Message-ID: <524393.c4587027079@nixpkgs.nixlore.dev>
-In-Reply-To: <524393@nixpkgs.nixlore.dev>
-References: <524393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: migrate to by-name
+Date: Sun, 31 May 2026 15:20:56 +0000
+Message-ID: <524456.c4587136677@nixpkgs.nixlore.dev>
+In-Reply-To: <524456@nixpkgs.nixlore.dev>
+References: <524456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524393#issuecomment-4587027079
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524456#issuecomment-4587136677
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue likely comes from https://github.com/jeffvli/feishin/pull/1941 - the MacOS 26 icons are much more complex than the old ones and 2.2.0 is very unlikely to fix it. I'll have a look tomorrow.
+> [ ] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+
+Compliance with the automation/AI policy is mandatory.  Please review it, ensure this PR is compliant, and then check the box.
