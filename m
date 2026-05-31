@@ -1,15 +1,15 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rr: enable 32bit support
-Date: Sat, 30 May 2026 11:35:07 +0000
-Message-ID: <486928.c4582699706@nixpkgs.nixlore.dev>
-In-Reply-To: <486928@nixpkgs.nixlore.dev>
-References: <486928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pnpmBuildHook: init and migrate some packages
+Date: Sun, 31 May 2026 04:29:45 +0000
+Message-ID: <487046.c4585702445@nixpkgs.nixlore.dev>
+In-Reply-To: <487046@nixpkgs.nixlore.dev>
+References: <487046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486928#issuecomment-4582699706
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487046#issuecomment-4585702445
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lf- @nbp @thoughtpolice
+Fixed merge conflicts. Does anyone actually want to review this PR? Or should I just wait for the next merge conflict.
