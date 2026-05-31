@@ -1,19 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cdemu: migrate to by-name and refactor definitions
-Date: Wed, 27 May 2026 15:48:20 +0000
-Message-ID: <458540.rc3312014999@nixpkgs.nixlore.dev>
-In-Reply-To: <458540.patch.9d366f5d0834@nixpkgs.nixlore.dev>
-References: <458540@nixpkgs.nixlore.dev> <458540.patch.9d366f5d0834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetds: 1.5.6 -> 1.5.18
+Date: Sun, 31 May 2026 19:02:16 +0000
+Message-ID: <458197.merged.1780254136@nixpkgs.nixlore.dev>
+In-Reply-To: <458197@nixpkgs.nixlore.dev>
+References: <458197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458540#discussion_r3312014999
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458197
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/cdemu/analyzer.nix b/pkgs/applications/emulators/cdemu/analyzer.nix
-> @@ -1,54 +0,0 @@
-> -{
-
-Could you please rename and refactor in separate commits, so git knows about the renames?
+Merged into master as 5d49a7c8d9f8391952cf6711f32aac106b040104.
