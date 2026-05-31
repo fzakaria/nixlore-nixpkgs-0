@@ -1,15 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dblab: 0.39.0 -> 0.40.1
-Date: Sun, 31 May 2026 04:03:05 +0000
-Message-ID: <526198.merged.1780200185@nixpkgs.nixlore.dev>
-In-Reply-To: <526198@nixpkgs.nixlore.dev>
-References: <526198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] various: fetchFromGitea -> fetchFromCodeberg
+Date: Sun, 31 May 2026 04:07:18 +0000
+Message-ID: <526212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526198
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526212
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 711ab3d132e5d30803ffad7cf7095bfb1dab44d9.
+Manual backport of #525942
+
+Stacked on top of https://github.com/NixOS/nixpkgs/pull/526211
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526212
+base-commit: b51242d7d43689db2f3be91bd05d5b24fbb469c4
