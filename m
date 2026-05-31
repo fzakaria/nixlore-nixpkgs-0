@@ -1,126 +1,63 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant: construct package set with overrideScope
-Date: Sun, 31 May 2026 12:03:02 +0000
-Message-ID: <526304.c4586627715@nixpkgs.nixlore.dev>
-In-Reply-To: <526304@nixpkgs.nixlore.dev>
-References: <526304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ONLYOFFICE DesktopEditors: updates
+Date: Sun, 31 May 2026 12:05:29 +0000
+Message-ID: <526315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526304#issuecomment-4586627715
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526315
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This PR updates onlyoffice-desktopeditors and adds a NixOS module to make system-wide fonts available to onlyoffice-desktopeditors.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Updates onlyoffice-desktopeditors from 9.1.0 to 9.4.0. See  changelog https://github.com/ONLYOFFICE/DesktopEditors/blob/master/CHANGELOG.md#940
+- Adds `programs.onlyoffice` NixOS module. This is different from the `services.onlyoffice` module, which is for the web-based build.
 
-Command: `nixpkgs-review pr 526304`
-Commit: `761d74ba172d7e3cf64f0543ce709319557f8518`
+This PR replaces https://github.com/NixOS/nixpkgs/pull/498961
+
+## About fonts
+
+For a number of years, system-wide fonts, such as those installed via `fonts.packages` have been unavailable to users who run ONLYOFFICE on NixOS due to the way ONLYOFFICE loads fonts. You can read about the details here: https://github.com/ONLYOFFICE/DocumentServer/issues/1859
+
+The NixOS module included in this PR installs ONLYOFFICE in such a way that system-wide fonts are now usable within ONLYOFFICE. It does this by utilizing a new attribute added to the `onlyoffice-desktopeditors` package, which in turn makes the fonts available in the bwrap container.
+
+One downside to the implementatioin is that because ONLYOFFICE doesn't load font files which are symlinks, the fonts are dereferenced by the derivation. With large font packages, such as `google-fonts` this can take some time and use up more disk space. Disk space can be reclaimed with `nix store optimise`.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 95 packages built:
-
-- esphome
-- esphome.dist
-- home-assistant-custom-components.xiaomi_gateway3
-- python313Packages.aioesphomeapi
-- python313Packages.aioesphomeapi.dist
-- python313Packages.bleak-esphome
-- python313Packages.bleak-esphome.dist
-- python314Packages.aioesphomeapi
-- python314Packages.aioesphomeapi.dist
-- python314Packages.bleak-esphome
-- python314Packages.bleak-esphome.dist
-- tests.home-assistant-components.acaia
-- tests.home-assistant-components.airthings_ble
-- tests.home-assistant-components.aranet
-- tests.home-assistant-components.aurora_abb_powerone
-- tests.home-assistant-components.bluemaestro
-- tests.home-assistant-components.bluetooth
-- tests.home-assistant-components.bluetooth_adapters
-- tests.home-assistant-components.bluetooth_le_tracker
-- tests.home-assistant-components.bthome
-- tests.home-assistant-components.casper_glow
-- tests.home-assistant-components.crownstone
-- tests.home-assistant-components.default_config
-- tests.home-assistant-components.denon_rs232
-- tests.home-assistant-components.dormakaba_dkey
-- tests.home-assistant-components.dsmr
-- tests.home-assistant-components.enocean
-- tests.home-assistant-components.eq3btsmart
-- tests.home-assistant-components.esphome
-- tests.home-assistant-components.eufylife_ble
-- tests.home-assistant-components.eurotronic_cometblue
-- tests.home-assistant-components.fjaraskupan
-- tests.home-assistant-components.gardena_bluetooth
-- tests.home-assistant-components.govee_ble
-- tests.home-assistant-components.hassio
-- tests.home-assistant-components.homeassistant_connect_zbt2
-- tests.home-assistant-components.homeassistant_green
-- tests.home-assistant-components.homeassistant_hardware
-- tests.home-assistant-components.homeassistant_sky_connect
-- tests.home-assistant-components.homeassistant_yellow
-- tests.home-assistant-components.homekit_controller
-- tests.home-assistant-components.hue_ble
-- tests.home-assistant-components.husqvarna_automower_ble
-- tests.home-assistant-components.ibeacon
-- tests.home-assistant-components.idasen_desk
-- tests.home-assistant-components.improv_ble
-- tests.home-assistant-components.inkbird
-- tests.home-assistant-components.insteon
-- tests.home-assistant-components.iron_os
-- tests.home-assistant-components.kegtron
-- tests.home-assistant-components.keymitt_ble
-- tests.home-assistant-components.kulersky
-- tests.home-assistant-components.lamarzocco
-- tests.home-assistant-components.landisgyr_heat_meter
-- tests.home-assistant-components.ld2410_ble
-- tests.home-assistant-components.leaone
-- tests.home-assistant-components.led_ble
-- tests.home-assistant-components.medcom_ble
-- tests.home-assistant-components.melnor
-- tests.home-assistant-components.moat
-- tests.home-assistant-components.modem_callerid
-- tests.home-assistant-components.mopeka
-- tests.home-assistant-components.motionblinds_ble
-- tests.home-assistant-components.opendisplay
-- tests.home-assistant-components.oralb
-- tests.home-assistant-components.otbr
-- tests.home-assistant-components.private_ble_device
-- tests.home-assistant-components.probe_plus
-- tests.home-assistant-components.qingping
-- tests.home-assistant-components.rainforest_raven
-- tests.home-assistant-components.rapt_ble
-- tests.home-assistant-components.rfxtrx
-- tests.home-assistant-components.route_b_smart_meter
-- tests.home-assistant-components.russound_rio
-- tests.home-assistant-components.ruuvi_gateway
-- tests.home-assistant-components.ruuvitag_ble
-- tests.home-assistant-components.sensirion_ble
-- tests.home-assistant-components.sensorpro
-- tests.home-assistant-components.sensorpush
-- tests.home-assistant-components.shelly
-- tests.home-assistant-components.snooz
-- tests.home-assistant-components.switchbot
-- tests.home-assistant-components.teleinfo
-- tests.home-assistant-components.thermobeacon
-- tests.home-assistant-components.thermopro
-- tests.home-assistant-components.tilt_ble
-- tests.home-assistant-components.togrill
-- tests.home-assistant-components.usb
-- tests.home-assistant-components.velbus
-- tests.home-assistant-components.victron_ble
-- tests.home-assistant-components.xiaomi_ble
-- tests.home-assistant-components.yalexs_ble
-- tests.home-assistant-components.zeroconf
-- tests.home-assistant-components.zha
-- tests.home-assistant-components.zwave_js
+GitHub: https://github.com/NixOS/nixpkgs/pull/526315
+base-commit: 073f02577a8676d358c658623798db4ae8f1e63b
