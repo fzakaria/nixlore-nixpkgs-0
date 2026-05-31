@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] less: 692 -> 702
-Date: Sun, 31 May 2026 18:23:46 +0000
-Message-ID: <524250.merged.1780251826@nixpkgs.nixlore.dev>
-In-Reply-To: <524250@nixpkgs.nixlore.dev>
-References: <524250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.virtualenv-clone: migrate to pyproject
+Date: Sun, 31 May 2026 19:30:27 +0000
+Message-ID: <524182.r4397477604@nixpkgs.nixlore.dev>
+In-Reply-To: <524182@nixpkgs.nixlore.dev>
+References: <524182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524250
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524182#pullrequestreview-4397477604
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 22bdabd78322a04c01363c3626f62b219ee875f2.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
