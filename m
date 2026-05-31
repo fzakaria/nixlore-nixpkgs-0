@@ -1,31 +1,50 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] msedit: drop RossSmyth from maintainers
-Date: Sun, 31 May 2026 03:18:24 +0000
-Message-ID: <526206.patch.5790d464932b@nixpkgs.nixlore.dev>
-In-Reply-To: <526206@nixpkgs.nixlore.dev>
-References: <526206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qmediathekview: 0.2.1 -> 0.2.3
+Date: Sun, 31 May 2026 03:19:47 +0000
+Message-ID: <526207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526206/commits/5790d464932bc833aa16c341ba19f0ef76d41546
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526207
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ms/msedit/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/adamreichold/QMediathekView/compare/v0.2.1...v0.2.3
 
-diff --git a/pkgs/by-name/ms/msedit/package.nix b/pkgs/by-name/ms/msedit/package.nix
-index 3319b3e30d9a..12a301fc8170 100644
---- a/pkgs/by-name/ms/msedit/package.nix
-+++ b/pkgs/by-name/ms/msedit/package.nix
-@@ -69,7 +69,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/microsoft/edit";
-     changelog = "https://github.com/microsoft/edit/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ RossSmyth ];
-+    maintainers = [ ];
-     platforms = lib.platforms.all;
-   };
- })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526207
+base-commit: 711ab3d132e5d30803ffad7cf7095bfb1dab44d9
