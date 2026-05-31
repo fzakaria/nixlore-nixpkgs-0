@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.virtualenv-clone: migrate to pyproject
-Date: Sun, 31 May 2026 19:35:46 +0000
-Message-ID: <524182.merged.1780256146@nixpkgs.nixlore.dev>
-In-Reply-To: <524182@nixpkgs.nixlore.dev>
-References: <524182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pid1: 0.1.3 -> 0.1.6
+Date: Sun, 31 May 2026 19:49:29 +0000
+Message-ID: <524356.merged.1780256969@nixpkgs.nixlore.dev>
+In-Reply-To: <524356@nixpkgs.nixlore.dev>
+References: <524356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524182
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524356
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12bd6596f28d79a8cdb3af94771024f4c58fdc46.
+Merged into master as b7d6bfe6d1a56d46c9ac7ec8e2f07a65186f8034.
