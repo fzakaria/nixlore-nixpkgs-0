@@ -1,27 +1,27 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Open5GS nf-instances Endpoint nnrf-handler.c handle_amf_info resource consumption
-Date: Sun, 31 May 2026 12:52:42 +0000
-Message-ID: <526336@nixpkgs.nixlore.dev>
+Subject: Open5GS nghttp2-server.c ogs_pool_id_calloc denial of service
+Date: Sun, 31 May 2026 12:52:47 +0000
+Message-ID: <526337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526337
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-10156](https://nvd.nist.gov/vuln/detail/CVE-2026-10156)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1786)
+- [CVE-2026-10117](https://nvd.nist.gov/vuln/detail/CVE-2026-10117)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1787)
 - affected package maintainers: cc @Bot-wxt1221, @xddxdd
 
 ## Description
 
-A vulnerability was determined in Open5GS up to 2.7.7. This affects the function handle_amf_info in the library /lib/sbi/nnrf-handler.c of the component nf-instances Endpoint. Executing a manipulation of the argument nf_info_pool can lead to resource consumption. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized. Applying a patch is advised to resolve this issue. The issue report is flagged as already-fixed.
+A weakness has been identified in Open5GS up to 2.7.7. This issue affects the function ogs_pool_id_calloc in the library /lib/sbi/nghttp2-server.c. Executing a manipulation can lead to denial of service. The attack may be launched remotely. The exploit has been made available to the public and could be used for attacks. It is best practice to apply a patch to resolve this issue.
 
 ## References
 
-- [VDB-367409 | Open5GS nf-instances Endpoint nnrf-handler.c handle_amf_info resource consumption](https://vuldb.com/vuln/367409) (`vdb-entry`, `technical-description`)
-- https://github.com/open5gs/open5gs/issues/4480 (`issue-tracking`, `exploit`)
+- [VDB-367295 | Open5GS nghttp2-server.c ogs_pool_id_calloc denial of service](https://vuldb.com/vuln/367295) (`vdb-entry`, `technical-description`)
+- https://github.com/open5gs/open5gs/issues/4474 (`issue-tracking`, `exploit`)
 
 **2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
@@ -62,4 +62,4 @@ Affected packages
 - `open5gs` (2.7.7@nixos-25.11, 2.7.7@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/526336
+GitHub: https://github.com/NixOS/nixpkgs/issues/526337
