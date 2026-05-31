@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-protocol: 0.0.15 -> 0.0.16
-Date: Sun, 31 May 2026 20:11:48 +0000
-Message-ID: <526491.patch.a8cca1cf240b@nixpkgs.nixlore.dev>
-In-Reply-To: <526491@nixpkgs.nixlore.dev>
-References: <526491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gegl: 0.4.68 -> 0.4.70
+Date: Sun, 31 May 2026 20:14:14 +0000
+Message-ID: <526475.rc3330868240@nixpkgs.nixlore.dev>
+In-Reply-To: <526475.rc3330851791@nixpkgs.nixlore.dev>
+References: <526475@nixpkgs.nixlore.dev> <526475.rc3330851791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526491/commits/a8cca1cf240b9414bc3eb43030840d062120326b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526475#discussion_r3330868240
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/langchain-protocol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ge/gegl/package.nix b/pkgs/by-name/ge/gegl/package.nix
+> @@ -108,7 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      # https://github.com/NixOS/nixpkgs/pull/73586
+>      "-Djasper=disabled"
+>      # Selecting platform default is broken by -Dauto_features.
 
-diff --git a/pkgs/development/python-modules/langchain-protocol/default.nix b/pkgs/development/python-modules/langchain-protocol/default.nix
-index 85a85d42d11e..5fa39b168f07 100644
---- a/pkgs/development/python-modules/langchain-protocol/default.nix
-+++ b/pkgs/development/python-modules/langchain-protocol/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langchain-protocol";
--  version = "0.0.15";
-+  version = "0.0.16";
-   pyproject = true;
- 
-   # Not available vis Github yet; required by langchain-core
-   src = fetchPypi {
-     pname = "langchain_protocol";
-     inherit (finalAttrs) version;
--    hash = "sha256-mrLRHuc5RHVPEOA35xcJjTpnlvDlivqcrdphVOdlWt4=";
-+    hash = "sha256-gGx83ZUbHE9pL6QPzmCCH/DyIdQ2DidnPd8sK5nCt/8=";
-   };
- 
-   build-system = [
+Same for https://github.com/NixOS/nixpkgs/pull/524153 I assume?
