@@ -1,15 +1,15 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "nyxar77" <nyxar77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubefwd: 1.25.14 -> 1.25.15
-Date: Sun, 31 May 2026 15:06:03 +0000
-Message-ID: <526182.closed.1780239963@nixpkgs.nixlore.dev>
-In-Reply-To: <526182@nixpkgs.nixlore.dev>
-References: <526182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.harpoon-lualine: init at 0-unstable-2025-07-28
+Date: Sun, 31 May 2026 15:06:08 +0000
+Message-ID: <526361.c4587098408@nixpkgs.nixlore.dev>
+In-Reply-To: <526361@nixpkgs.nixlore.dev>
+References: <526361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526182
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526361#issuecomment-4587098408
+X-GitHub-Login: nyxar77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+oops sorry didn't mean to request a review right now, alr imma fix it
