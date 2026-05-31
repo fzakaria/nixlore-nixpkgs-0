@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] giflib: 5.2.2 -> 6.1.3
-Date: Sun, 31 May 2026 20:22:31 +0000
-Message-ID: <526490.c4587973188@nixpkgs.nixlore.dev>
-In-Reply-To: <526490@nixpkgs.nixlore.dev>
-References: <526490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypck: 0.9.11 -> 0.9.12
+Date: Sun, 31 May 2026 20:23:12 +0000
+Message-ID: <526479.merged.1780258992@nixpkgs.nixlore.dev>
+In-Reply-To: <526479@nixpkgs.nixlore.dev>
+References: <526479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526490#issuecomment-4587973188
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526479
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes please.
+Merged into master as 50048a13c2b6469d6b3d5902a2330e385febaeca.
