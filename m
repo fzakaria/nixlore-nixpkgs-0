@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: migrate to fuse3
-Date: Sun, 31 May 2026 10:11:19 +0000
-Message-ID: <526278.reopened.1780222279@nixpkgs.nixlore.dev>
-In-Reply-To: <526278@nixpkgs.nixlore.dev>
-References: <526278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.8.0 -> 0.8.4
+Date: Sun, 31 May 2026 10:18:25 +0000
+Message-ID: <526098.c4586397455@nixpkgs.nixlore.dev>
+In-Reply-To: <526098@nixpkgs.nixlore.dev>
+References: <526098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526278
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526098#issuecomment-4586397455
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+>  Afaik, we don't typically backport regular vimPlugins updates.
+
+That is not strictly a policy, I assume that's because we all forget to do that for every single package
