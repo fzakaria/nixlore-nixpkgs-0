@@ -1,47 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Philip White" <philip@0xfff.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] opencode: 1.15.12 -> 1.15.13
-Date: Sun, 31 May 2026 19:16:45 +0000
-Message-ID: <526464.patch.58d4592e59a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] rustic: switch fuse to fuse3
+Date: Sun, 31 May 2026 19:16:46 +0000
+Message-ID: <526464.patch.ba4c5b312cf3@nixpkgs.nixlore.dev>
 In-Reply-To: <526464@nixpkgs.nixlore.dev>
 References: <526464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526464/commits/58d4592e59a3ef767984130745742ae7d62c885b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526464/commits/ba4c5b312cf36bbedb1549a306489a4419022f17
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencode/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This addresses issue #526161.
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 62d536461c80..2945f5941b0a 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -16,13 +16,13 @@
+Tested on Linux x86_64 with `rustic mount` command, which is the one that
+uses fuse.
+---
+ pkgs/by-name/ru/rustic/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rustic/package.nix b/pkgs/by-name/ru/rustic/package.nix
+index 2e269f7751ba..d53b777873b5 100644
+--- a/pkgs/by-name/ru/rustic/package.nix
++++ b/pkgs/by-name/ru/rustic/package.nix
+@@ -6,7 +6,7 @@
+   installShellFiles,
+   nix-update-script,
+   tzdata,
+-  fuse,
++  fuse3,
+ }:
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "1.15.12";
-+  version = "1.15.13";
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ecSZVJ1uyubWcIhp29FS0MA2MCgURN2jo6CFRJ1mm2I=";
-+    hash = "sha256-+zHwO5ZY8D2s1gZzxoYI7c8yWmQSduPwv4MoFruhhPA=";
-   };
+   nativeBuildInputs = [ installShellFiles ];
  
-   node_modules = stdenvNoCC.mkDerivation {
-@@ -75,7 +75,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     # NOTE: Required else we get errors that our fixed-output derivation references store paths
-     dontFixup = true;
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ fuse ];
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ fuse3 ];
  
--    outputHash = "sha256-x5qbmA4/EhEbqyGHAy8VRXw9Do8QYHTRLeZXuyvd4QY=";
-+    outputHash = "sha256-lDobNmjO+kAqjhYq+vCVa9v+H7DABlxwSJ0ILP4kgrA=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
+   nativeCheckInputs = [ tzdata ];
+ 
