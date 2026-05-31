@@ -1,17 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gimp: 3.0.8 -> 3.2.4
-Date: Sat, 30 May 2026 15:23:42 +0000
-Message-ID: <505244.c4583246320@nixpkgs.nixlore.dev>
-In-Reply-To: <505244@nixpkgs.nixlore.dev>
-References: <505244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fwts: 25.09.00 -> 26.07.00, remove kernel module, remove pcre
+Date: Sun, 31 May 2026 15:50:04 +0000
+Message-ID: <505060.rc3330501333@nixpkgs.nixlore.dev>
+In-Reply-To: <505060.patch.7f5c1b254d4f@nixpkgs.nixlore.dev>
+References: <505060@nixpkgs.nixlore.dev> <505060.patch.7f5c1b254d4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505244#issuecomment-4583246320
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505060#discussion_r3330501333
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose [this recent hydra build failure (for gimp 3.0.8)](https://hydra.nixos.org/build/330624814/log/tail) has been resolved in https://github.com/GNOME/gimp/commit/7a928ee3ed4a55bb9846bed9f7bfe9f3d3b75b04 then?
+> diff --git a/pkgs/os-specific/linux/fwts/default.nix b/pkgs/os-specific/linux/fwts/default.nix
+> @@ -19,15 +19,15 @@
+> [...]
+>    pname = "fwts";
+> -  version = "25.09.00";
+> +  version = "26.03.00";
+>  
+>    src = fetchzip {
+>      url = "https://fwts.ubuntu.com/release/fwts-V${finalAttrs.version}.tar.gz";
+> -    hash = "sha256-OJI2O9MptckmGj4rTrh9haIGaXJOO3er59yIorbgSVw=";
+> +    hash = "sha256-w4KIGag+o7XQ9qLE6oJ0EgzwEp4Rq5nSsWPP0oeQ44A=";
 
-Edit: sorry if this is just noise I just got [notified](https://github.com/dtomvan/nixpkgs-failure-notify/issues/15) of said failure 😅
+Any idea why OfBorg can't access this?
