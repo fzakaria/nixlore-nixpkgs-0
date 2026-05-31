@@ -1,15 +1,24 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megacmd: use fuse3
-Date: Sun, 31 May 2026 08:55:50 +0000
-Message-ID: <526183.merged.1780217750@nixpkgs.nixlore.dev>
-In-Reply-To: <526183@nixpkgs.nixlore.dev>
-References: <526183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] fflogs: 9.3.6 -> 9.3.17
+Date: Sun, 31 May 2026 08:57:36 +0000
+Message-ID: <526256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526183
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526256
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18afef5945d6eaa927710e60c3b9693704646c26.
+Bot-based backport to `release-25.11`, triggered by a label in #519854.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526256
+base-commit: 531bd2221317224bb296b5c54527d76d045f20d0
