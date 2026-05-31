@@ -1,34 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.icalendar-compatibility: skip test failing with icalendar v7
-Date: Sun, 31 May 2026 19:16:16 +0000
-Message-ID: <526464.patch.1d220d35d8e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] lauti: 1.1.0 -> 1.2.0 (#522970)
+Date: Sun, 31 May 2026 19:16:17 +0000
+Message-ID: <526464.patch.5d5cb5813d39@nixpkgs.nixlore.dev>
 In-Reply-To: <526464@nixpkgs.nixlore.dev>
 References: <526464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526464/commits/1d220d35d8e3cd0c5fcad2cf3fe04b970b39b406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526464/commits/5d5cb5813d393ff19f4071b0f15a2c412fb588ee
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/icalendar-compatibility/default.nix       | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/icalendar-compatibility/default.nix b/pkgs/development/python-modules/icalendar-compatibility/default.nix
-index b5969bcca32b..0bd535a1d91f 100644
---- a/pkgs/development/python-modules/icalendar-compatibility/default.nix
-+++ b/pkgs/development/python-modules/icalendar-compatibility/default.nix
-@@ -39,6 +39,11 @@ buildPythonPackage rec {
-     git
-   ];
- 
-+  disabledTests = [
-+    # https://github.com/niccokunzmann/icalendar_compatibility/issues/5
-+    "test_geo_location_is_also_escaped"
-+  ];
-+
-   pythonImportsCheck = [ "icalendar_compatibility" ];
- 
-   # env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
+[nixlore: commit 5d5cb5813d393ff19f4071b0f15a2c412fb588ee is a merge and has no patch of its own.]
