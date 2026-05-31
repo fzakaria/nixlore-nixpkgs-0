@@ -1,50 +1,48 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weechat-unwrapped: 4.9.0 -> 4.9.1
-Date: Sun, 31 May 2026 17:17:33 +0000
-Message-ID: <526428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weechat-unwrapped: 4.9.0 -> 4.9.1
+Date: Sun, 31 May 2026 17:17:34 +0000
+Message-ID: <526428.patch.fa1b9981ef93@nixpkgs.nixlore.dev>
+In-Reply-To: <526428@nixpkgs.nixlore.dev>
+References: <526428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526428/commits/fa1b9981ef937e907e4d48af8e4fb0e81105783b
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Adopt package
+
 Changes: https://github.com/weechat/weechat/releases/tag/v4.9.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526428
-base-commit: 08c1c62dfae4964dd6283a313da16e330b3a5693
+ pkgs/applications/networking/irc/weechat/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index efc8b1f73562..25fb22132ef7 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -105,11 +105,11 @@ assert lib.all (p: p.enabled -> !(builtins.elem null p.buildInputs)) plugins;
+ 
+ stdenv.mkDerivation rec {
+   pname = "weechat";
+-  version = "4.9.0";
++  version = "4.9.1";
+ 
+   src = fetchurl {
+     url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
+-    hash = "sha256-fLubJ/JafS8djEJqCPjmJe77wdPlm793WSVET3I5S28=";
++    hash = "sha256-BJYLVuHdhhJ/Y8+P0Bu/93yBQvQK6KlBrD22QtMQzek=";
+   };
+ 
+   # Why is this needed? https://github.com/weechat/weechat/issues/2031
+@@ -199,7 +199,7 @@ stdenv.mkDerivation rec {
+       on https://nixos.org/nixpkgs/manual/#sec-weechat .
+     '';
+     license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ ncfavier ];
++    maintainers = with lib.maintainers; [ abbe ];
+     mainProgram = "weechat";
+     platforms = lib.platforms.unix;
+   };
