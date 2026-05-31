@@ -1,34 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adguardian: 1.6.1 -> 1.7.0
-Date: Sun, 31 May 2026 16:39:26 +0000
-Message-ID: <526410.c4587362121@nixpkgs.nixlore.dev>
-In-Reply-To: <526410@nixpkgs.nixlore.dev>
-References: <526410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] perlPackages.ArchiveTar: 3.02 -> 3.10
+Date: Sun, 31 May 2026 16:41:31 +0000
+Message-ID: <526296.merged.1780245691@nixpkgs.nixlore.dev>
+In-Reply-To: <526296@nixpkgs.nixlore.dev>
+References: <526296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526410#issuecomment-4587362121
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526296
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 526410`
-Commit: `fa7bcbc4c8d9440ac410fb9955b0596184d770f3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- adguardian
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- adguardian
+Merged into release-25.11 as 6dbd353b4b7bc68b4e00eda22d9e42d4a6f856fd.
