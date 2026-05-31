@@ -1,15 +1,28 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] fflogs: 9.0.33 -> 9.3.6
-Date: Sun, 31 May 2026 07:14:03 +0000
-Message-ID: <526227.c4586027014@nixpkgs.nixlore.dev>
-In-Reply-To: <526227@nixpkgs.nixlore.dev>
-References: <526227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.143.0 -> 1.144.0
+Date: Sun, 31 May 2026 07:21:16 +0000
+Message-ID: <526230.c4586042380@nixpkgs.nixlore.dev>
+In-Reply-To: <526230@nixpkgs.nixlore.dev>
+References: <526230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526227#issuecomment-4586027014
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526230#issuecomment-4586042380
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526230`
+Commit: `42a6c5a01ed8e4d31c219ed84abeabe9a4ebecf7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- victoriametrics
+- vmagent
