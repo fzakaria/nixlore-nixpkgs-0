@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "30350n" <30350n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pid1: 0.1.3 -> 0.1.6
-Date: Sun, 31 May 2026 19:49:29 +0000
-Message-ID: <524356.merged.1780256969@nixpkgs.nixlore.dev>
-In-Reply-To: <524356@nixpkgs.nixlore.dev>
-References: <524356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] klipper-flash: support can bus flashing, support flashing avr mcus
+Date: Sun, 31 May 2026 21:31:52 +0000
+Message-ID: <524434.c4588161653@nixpkgs.nixlore.dev>
+In-Reply-To: <524434@nixpkgs.nixlore.dev>
+References: <524434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524356
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524434#issuecomment-4588161653
+X-GitHub-Login: 30350n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7d6bfe6d1a56d46c9ac7ec8e2f07a65186f8034.
+> This would help to avoid confusion if one uses a compatible board with an incompatible destination.
+
+That's not something that can happen atm. Unless you have `serial` set for a board but are actually trying to flash it via CAN, which I'd say is pretty obvious user error. If you'd set both `serial` **and** `canbus_uuid` you (are supposed to) trigger an assertion.
