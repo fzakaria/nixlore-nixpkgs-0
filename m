@@ -1,18 +1,16 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Migrate from fuse (2.x) to fuse3 (3.x)
-Date: Sun, 31 May 2026 20:53:36 +0000
-Message-ID: <526161.c4588059276@nixpkgs.nixlore.dev>
-In-Reply-To: <526161@nixpkgs.nixlore.dev>
-References: <526161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gat: 0.27.3 -> 0.30.0
+Date: Sun, 31 May 2026 20:54:58 +0000
+Message-ID: <526457.c4588063169@nixpkgs.nixlore.dev>
+In-Reply-To: <526457@nixpkgs.nixlore.dev>
+References: <526457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526161#issuecomment-4588059276
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526457#issuecomment-4588063169
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-pfsshell: https://github.com/ps2homebrew/pfsshell/issues/57
-mhddfs: #526497 
-apt-cacher-ng: #526493
+I don't see anything wrong with doing the postFetch on all systems.
+I have added the fix, and given you credit using co-authorship.
