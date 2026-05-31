@@ -1,15 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jextract: unstable-2025-05-08 -> 0-unstable-2025-11-12
-Date: Sun, 31 May 2026 19:29:28 +0000
-Message-ID: <519191.merged.1780255768@nixpkgs.nixlore.dev>
-In-Reply-To: <519191@nixpkgs.nixlore.dev>
-References: <519191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoclue2: 2.7.2 -> 2.8.1
+Date: Sun, 31 May 2026 19:48:55 +0000
+Message-ID: <519210.rc3330837972@nixpkgs.nixlore.dev>
+In-Reply-To: <519210.patch.b3a0b1927112@nixpkgs.nixlore.dev>
+References: <519210@nixpkgs.nixlore.dev> <519210.patch.b3a0b1927112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519191
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519210#discussion_r3330837972
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18652db9910d71c013fb3cdb6bc316159bec5b3b.
+> diff --git a/pkgs/by-name/ge/geoclue2/fix-sysusers_dir.patch b/pkgs/by-name/ge/geoclue2/fix-sysusers_dir.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/data/meson.build
+> ++++ b/data/meson.build
+> +@@ -69,7 +69,7 @@ if get_option('enable-backend')
+> +         if systemd.found()
+> +             sysusers_dir = systemd.get_variable(pkgconfig: 'sysusersdir')
+> +         else
+> +-            sysusers_dir = '/usr/lib/sysusers.d'
+> ++            sysusers_dir = join_paths(get_option('prefix'), 'usr/lib/sysusers.d')
+
+Can we upstream this?
