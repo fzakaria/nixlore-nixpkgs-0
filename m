@@ -1,40 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.aioesphomeapi: 44.23.0 -> 44.24.1
-Date: Sun, 31 May 2026 11:30:41 +0000
-Message-ID: <526304.patch.5230f3e0dc76@nixpkgs.nixlore.dev>
-In-Reply-To: <526304@nixpkgs.nixlore.dev>
-References: <526304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.8.0 -> 0.8.4
+Date: Sun, 31 May 2026 11:31:22 +0000
+Message-ID: <526098.c4586548942@nixpkgs.nixlore.dev>
+In-Reply-To: <526098@nixpkgs.nixlore.dev>
+References: <526098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526304/commits/5230f3e0dc760a0d3daa66bf7df8061b756cda43
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526098#issuecomment-4586548942
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/aioesphomeapi/releases/tag/v44.24.1
----
- pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index 11665de8a98e..dee8b59cae21 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -26,14 +26,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aioesphomeapi";
--  version = "44.23.0"; # must track the major version that home-assistant pins
-+  version = "44.24.1"; # must track the major version that home-assistant pins
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "aioesphomeapi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mKk4NO44mVTV5Fe8oDhQYcNp8V1OLsPt4xk+kztXwrM=";
-+    hash = "sha256-D2MJISyHz4s0Rk6wGMrYVJHfvA/Xbw2UEp2KqTqS2nA=";
-   };
- 
-   postPatch = ''
+Ok I'll keep this in mind for future updates, thanks.
