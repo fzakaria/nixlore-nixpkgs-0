@@ -1,62 +1,48 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tests.trivial-builders: add requireFile test
-Date: Sun, 31 May 2026 16:17:46 +0000
-Message-ID: <526409.patch.cdf24c1fec6c@nixpkgs.nixlore.dev>
-In-Reply-To: <526409@nixpkgs.nixlore.dev>
-References: <526409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adguardian: 1.6.1 -> 1.7.0
+Date: Sun, 31 May 2026 16:17:55 +0000
+Message-ID: <526410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526409/commits/cdf24c1fec6c1ec68566b9879a065706d771fd2a
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526410
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This asserts that the names of derivations created with requireFile
-are not influenced by differing package sets.
----
- .../trivial-builders/test/default.nix         |  1 +
- .../trivial-builders/test/requireFile.nix     | 22 +++++++++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/build-support/trivial-builders/test/requireFile.nix
+## Things done
 
-diff --git a/pkgs/build-support/trivial-builders/test/default.nix b/pkgs/build-support/trivial-builders/test/default.nix
-index 836a29342168..e83a41a1cc7b 100644
---- a/pkgs/build-support/trivial-builders/test/default.nix
-+++ b/pkgs/build-support/trivial-builders/test/default.nix
-@@ -25,6 +25,7 @@ recurseIntoAttrs {
-   symlinkJoin = recurseIntoAttrs (callPackage ./symlink-join.nix { });
-   overriding = callPackage ../test-overriding.nix { };
-   inherit references;
-+  requireFile = callPackage ./requireFile.nix { };
-   writeCBin = callPackage ./writeCBin.nix { };
-   writeClosure-union = callPackage ./writeClosure-union.nix {
-     inherit (references) samples;
-diff --git a/pkgs/build-support/trivial-builders/test/requireFile.nix b/pkgs/build-support/trivial-builders/test/requireFile.nix
-new file mode 100644
-index 000000000000..da06e73646d1
---- /dev/null
-+++ b/pkgs/build-support/trivial-builders/test/requireFile.nix
-@@ -0,0 +1,22 @@
-+{
-+  pkgsStatic,
-+  lib,
-+  requireFile,
-+  emptyFile,
-+}:
-+let
-+  name = "this-is-a-test";
-+  requireFileTest =
-+    requireFile:
-+    requireFile {
-+      inherit name;
-+      url = "this-is-a-test";
-+      hash = lib.fakeHash;
-+    };
-+  requireFile-native = requireFileTest requireFile;
-+  requireFile-static = requireFileTest pkgsStatic.requireFile;
-+in
-+assert lib.assertMsg (
-+  requireFile-native.name == name && requireFile-static.name == name
-+) "requireFile derivation name must be the same across different package sets";
-+emptyFile
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526410
+base-commit: 331800de5053fcebacf6813adb5db9c9dca22a0c
