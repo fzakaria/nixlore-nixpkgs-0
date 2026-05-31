@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-stack-client: 0.7.2 -> 0.7.4
-Date: Sun, 31 May 2026 23:15:18 +0000
-Message-ID: <526538.patch.ca3808788d49@nixpkgs.nixlore.dev>
-In-Reply-To: <526538@nixpkgs.nixlore.dev>
-References: <526538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytorch-tokenizers: 1.2.0 -> 1.3.0
+Date: Sun, 31 May 2026 23:17:50 +0000
+Message-ID: <526467.c4588531442@nixpkgs.nixlore.dev>
+In-Reply-To: <526467@nixpkgs.nixlore.dev>
+References: <526467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526538/commits/ca3808788d497e238c495e81285200eb5d8821a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526467#issuecomment-4588531442
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/llama-stack-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/llama-stack-client/default.nix b/pkgs/development/python-modules/llama-stack-client/default.nix
-index 176d1f26cd39..267d487befe4 100644
---- a/pkgs/development/python-modules/llama-stack-client/default.nix
-+++ b/pkgs/development/python-modules/llama-stack-client/default.nix
-@@ -32,13 +32,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llama-stack-client";
--  version = "0.7.2";
-+  version = "0.7.4";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_stack_client";
-     inherit (finalAttrs) version;
--    hash = "sha256-DjRYgAr2oY/Y/F4HYO1iaTGkFvbB/fJK66QAHm/Kmuw=";
-+    hash = "sha256-SxPWXuH1ob5eYoZyWWs2YWsyElJufS28QXnby2hgwWc=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526467`
+Commit: `31023440c9ce6815576cc5a6426f71ddc9ded2f8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.executorch
+- python313Packages.pytorch-tokenizers
+- python314Packages.pytorch-tokenizers
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pytorch-tokenizers
+- python314Packages.pytorch-tokenizers
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pytorch-tokenizers
+- python314Packages.pytorch-tokenizers
