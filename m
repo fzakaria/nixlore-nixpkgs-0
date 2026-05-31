@@ -1,51 +1,57 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] servo: 0.1.0 -> 0.2.0
-Date: Sun, 31 May 2026 11:06:12 +0000
-Message-ID: <526293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] servo: 0.1.0 -> 0.2.0
+Date: Sun, 31 May 2026 11:06:13 +0000
+Message-ID: <526293.patch.dcf839583017@nixpkgs.nixlore.dev>
+In-Reply-To: <526293@nixpkgs.nixlore.dev>
+References: <526293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526293/commits/dcf839583017a638192a9cedae411d1432acc65f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/servo/servo/releases/tag/v0.2.0
 https://servo.org/blog/2026/05/31/april-in-servo/
-https://github.com/servo/servo/compare/v0.1.0...v0.2.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526293
-base-commit: 8ce49c983e6bbecf522cb8e5af6a94872f2739cf
+ pkgs/by-name/se/servo/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
+index 5bc40b4f28e4..1dc10fc3c775 100644
+--- a/pkgs/by-name/se/servo/package.nix
++++ b/pkgs/by-name/se/servo/package.nix
+@@ -69,13 +69,13 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "servo";
+-  version = "0.1.0";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "servo";
+     repo = "servo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DnjtKizYwadBYDqafFDuE/DRIjCqnK/L95zV0Fv0Xhc=";
++    hash = "sha256-zZitnAiexoroKx3TMu3sB0KDvIsBcT7Krwa6lJqY4yw=";
+     # Breaks reproducibility depending on whether the picked commit
+     # has other ref-names or not, which may change over time, i.e. with
+     # "ref-names: HEAD -> main" as long this commit is the branch HEAD
+@@ -85,7 +85,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     '';
+   };
+ 
+-  cargoHash = "sha256-TJXWscTnsXxaWTfn7BugVMPamXOsyHXQhJskX04X7Zw=";
++  cargoHash = "sha256-hZBI3Vte/FvN7qJy2VGF0LVQIFSWa931BFFbaUfN814=";
+ 
+   # set `HOME` to a temp dir for write access
+   # Fix invalid option errors during linking (https://github.com/mozilla/nixpkgs-mozilla/commit/c72ff151a3e25f14182569679ed4cd22ef352328)
+@@ -171,6 +171,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   meta = {
+     # undefined libmozjs_sys symbols during linking
+     broken = stdenv.hostPlatform.isDarwin;
++    changelog = "https://github.com/servo/servo/releases/tag/${finalAttrs.src.tag}";
+     description = "Embeddable, independent, memory-safe, modular, parallel web rendering engine";
+     homepage = "https://servo.org";
+     license = lib.licenses.mpl20;
