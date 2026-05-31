@@ -1,19 +1,17 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] losange: init at 0.10.1
-Date: Sun, 31 May 2026 11:31:47 +0000
-Message-ID: <526191.r4396785409@nixpkgs.nixlore.dev>
-In-Reply-To: <526191@nixpkgs.nixlore.dev>
-References: <526191@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Migrate from fuse (2.x) to fuse3 (3.x)
+Date: Sun, 31 May 2026 11:33:52 +0000
+Message-ID: <526161.c4586555069@nixpkgs.nixlore.dev>
+In-Reply-To: <526161@nixpkgs.nixlore.dev>
+References: <526161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526191#pullrequestreview-4396785409
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526161#issuecomment-4586555069
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Also related (this is only visible here via an automatic Github backlink so far, might make sense to link in the issue description):
 
-just a small nitpick, everything else lgtm
-
-Reviewed-by: kybe236 <kybe236@users.noreply.github.com>
+* https://github.com/NixOS/nixpkgs/pull/521536
