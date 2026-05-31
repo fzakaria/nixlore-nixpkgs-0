@@ -1,54 +1,50 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _86box{,-with-roms}: 5.3 -> 6.0
-Date: Sun, 31 May 2026 19:54:34 +0000
-Message-ID: <526468.c4587901224@nixpkgs.nixlore.dev>
-In-Reply-To: <526468@nixpkgs.nixlore.dev>
-References: <526468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghex: 50.0 -> 50.2
+Date: Sun, 31 May 2026 19:56:37 +0000
+Message-ID: <526483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526468#issuecomment-4587901224
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526483
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://gitlab.gnome.org/GNOME/ghex/-/blob/50.2/NEWS?ref_type=tags
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 526468`
-Commit: [`24335181f1f82a15e4061e45b4086ea4cbc0300a`](https://github.com/NixOS/nixpkgs/commit/24335181f1f82a15e4061e45b4086ea4cbc0300a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24335181f1f82a15e4061e45b4086ea4cbc0300a..pull/526468/head))
-Merge: [`81084056c4c462de135b0868946031e0f64c68c9`](https://github.com/NixOS/nixpkgs/commit/81084056c4c462de135b0868946031e0f64c68c9)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/26722433749
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- _86box
-- _86box-with-roms
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- _86box
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 2 packages built:
-
-- _86box
-- _86box-with-roms
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 2 packages built:
-
-- _86box
-- _86box-with-roms
+GitHub: https://github.com/NixOS/nixpkgs/pull/526483
+base-commit: 955f9f5a30475dee9999b86fb70d670b798220de
