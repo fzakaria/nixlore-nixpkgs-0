@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lpd8editor: 0.0.16 -> 0.0.18
-Date: Fri, 29 May 2026 09:32:27 +0000
-Message-ID: <518695.merged.1780047147@nixpkgs.nixlore.dev>
-In-Reply-To: <518695@nixpkgs.nixlore.dev>
-References: <518695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intune-portal: 1.2603.31-noble -> 1.2604.19-noble
+Date: Sun, 31 May 2026 10:54:54 +0000
+Message-ID: <518653.c4586471062@nixpkgs.nixlore.dev>
+In-Reply-To: <518653@nixpkgs.nixlore.dev>
+References: <518653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518695
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518653#issuecomment-4586471062
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf2e006b49268e19e8d5a6f23f145026a2cd9c2f.
+@NixOS/nixpkgs-merge-bot merge
