@@ -1,25 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: choose caldav_2 in component updater
-Date: Sun, 31 May 2026 13:52:47 +0000
-Message-ID: <526308.rc3330312874@nixpkgs.nixlore.dev>
-In-Reply-To: <526308.patch.8d818d67f78a@nixpkgs.nixlore.dev>
-References: <526308@nixpkgs.nixlore.dev> <526308.patch.8d818d67f78a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fahclient: 8.5.3 -> 8.5.6
+Date: Sun, 31 May 2026 13:52:54 +0000
+Message-ID: <526358.merged.1780235574@nixpkgs.nixlore.dev>
+In-Reply-To: <526358@nixpkgs.nixlore.dev>
+References: <526358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526308#discussion_r3330312874
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526358
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/update-component-packages.py b/pkgs/servers/home-assistant/update-component-packages.py
-> @@ -40,6 +40,7 @@
->  # following can be used to choose the correct one
->  PKG_PREFERENCES = {
->      "av": "av",
-> +    "caldav": "caldav_2",
-
-```suggestion
-    "caldav": "caldav",
-```
-because we choose the correct version using `overrideScope`
+Merged into master as c1ee2eb8b968997dcccd0ad03cb976e47b819b74.
