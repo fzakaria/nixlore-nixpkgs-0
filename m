@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vifm-full: 0.14.3 -> 0.14.4
-Date: Sun, 31 May 2026 14:30:54 +0000
-Message-ID: <526375.patch.0657d7e8fb69@nixpkgs.nixlore.dev>
-In-Reply-To: <526375@nixpkgs.nixlore.dev>
-References: <526375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dateutils: fix build errors
+Date: Sun, 31 May 2026 14:34:44 +0000
+Message-ID: <526257.rc3330366635@nixpkgs.nixlore.dev>
+In-Reply-To: <526257.patch.eaa3b1d4d509@nixpkgs.nixlore.dev>
+References: <526257@nixpkgs.nixlore.dev> <526257.patch.eaa3b1d4d509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526375/commits/0657d7e8fb691c42966e370a6e7c25be9b0b4253
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526257#discussion_r3330366635
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vifm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/da/dateutils/package.nix b/pkgs/by-name/da/dateutils/package.nix
+> @@ -12,20 +14,30 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    hash = "sha256-uP6gsJcUu63yArmzQ0zOa1nCgueGkmjQwIuFiA/btEY=";
+>    };
+>  
+> -  # https://github.com/hroptatyr/dateutils/issues/148
+> -  postPatch = "rm test/dzone.008.ctst";
+> +  postPatch = ''
+> +    substituteInPlace src/dexpr-scanner.l src/dexpr-parser.y \
+> +      --replace-fail "extern int yyparse()" "extern int yyparse(dexpr_t *cur);"
 
-diff --git a/pkgs/by-name/vi/vifm/package.nix b/pkgs/by-name/vi/vifm/package.nix
-index 35b81960e4da..89908a6b7e23 100644
---- a/pkgs/by-name/vi/vifm/package.nix
-+++ b/pkgs/by-name/vi/vifm/package.nix
-@@ -23,11 +23,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = if isFullPackage then "vifm-full" else "vifm";
--  version = "0.14.3";
-+  version = "0.14.4";
- 
-   src = fetchurl {
-     url = "https://github.com/vifm/vifm/releases/download/v${finalAttrs.version}/vifm-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-Fqm+EQjWpaCen5R/clY3XlGbpB6+lHNlmyBzn9vzRA4=";
-+    hash = "sha256-QLwy7BDYKa2j0Cl9M81PMCxSC7QxKH1UT8CgWuRf2xs=";
-   };
- 
-   nativeBuildInputs = [
+Is there an upstream issue or PR about this?
