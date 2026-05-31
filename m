@@ -1,98 +1,54 @@
-From: "P1roks" <P1roks@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dwmblocks: fails to build when conf is set
-Date: Sun, 31 May 2026 09:06:17 +0000
-Message-ID: <526258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/immich: add warning for unequal user for immich and postgres
+Date: Sun, 31 May 2026 09:08:05 +0000
+Message-ID: <526259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526258
-X-GitHub-Login: P1roks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526259
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Stable (26.05)
-
-### Describe the bug
-
-The migartion to gcc 15 broke dwmblocks, when conf is set, then it does not compile and fails with error
-`cp: target 'gcc15': No such file or directory`
-
-### Steps to reproduce
-
-1. add dwmblocks with conf overridden to packages
-
-### Expected behaviour
-
-I was able to determine the cause of this bug.
-It is the following line in dwmblocks derivation:
-```nix
-lib.optionalString (conf != null) "cp ${configFile} blocks.def.h"
-    + ''
-      # gcc15
-      substituteInPlace dwmblocks.c \
-        --replace-fail 'void termhandler()' 'void termhandler(int signum)'
-    '';
+Simply setting `services.immich.user` will likely lead to an error from postgres. Something like this one:
 ```
-Due to there not being a newline or any other whitespace after blocks.def.h, bash sees blocks.def.h# gcc15 and doesn't treat it as a comment.
-The simplest fix would be to either add a newline after blocks.def.h or remove the # gcc15 comment
-e.g.
-```nix
-lib.optionalString (conf != null) "cp ${configFile} blocks.def.h\n"
-    + ''
-      # gcc15
-      substituteInPlace dwmblocks.c \
-        --replace-fail 'void termhandler()' 'void termhandler(int signum)'
-    '';
+PostgresError: must be owner of database immich
 ```
+Adding a warning should improve the UX.
 
-### Screenshots
+## Things done
 
-_No response_
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-### Relevant log output
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-- system: `"x86_64-linux"`
- - host os: `Linux 7.0.10, NixOS, 26.05 (Yarara), 26.05.20260528.ec942ba`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - channels(root): `"nixos-26.05"`
- - nixpkgs: `/nix/store/lff22h6g4kvy848a7z8prfb0cgmy2hgy-source`
-
-### Notify maintainers
-
-@sophrosyne97 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/526258
+GitHub: https://github.com/NixOS/nixpkgs/pull/526259
+base-commit: 343067bd779c16308dbea9b22d1a802cc7cfc864
