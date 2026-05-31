@@ -1,19 +1,27 @@
 From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megacmd: use fuse3
-Date: Sun, 31 May 2026 01:13:16 +0000
-Message-ID: <526183.r4396225352@nixpkgs.nixlore.dev>
-In-Reply-To: <526183@nixpkgs.nixlore.dev>
-References: <526183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netatalk: 4.4.3 -> 4.5.0
+Date: Sun, 31 May 2026 01:15:52 +0000
+Message-ID: <526185.c4585349588@nixpkgs.nixlore.dev>
+In-Reply-To: <526185@nixpkgs.nixlore.dev>
+References: <526185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526183#pullrequestreview-4396225352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526185#issuecomment-4585349588
 X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: IogaMaster <IogaMaster@users.noreply.github.com>
+Command: `nixpkgs-review pr 526185`
+Commit: `cf05504bdf2ccb215a13b56a7de485ee32fd953f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- netatalk
