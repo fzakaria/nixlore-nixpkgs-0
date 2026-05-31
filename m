@@ -1,24 +1,33 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rustPlatform.cargoAuditHook: init, run by default
-Date: Sun, 31 May 2026 07:32:27 +0000
-Message-ID: <458881.rc3329868459@nixpkgs.nixlore.dev>
-In-Reply-To: <458881.patch.0208aab9b45d@nixpkgs.nixlore.dev>
-References: <458881@nixpkgs.nixlore.dev> <458881.patch.0208aab9b45d@nixpkgs.nixlore.dev>
+Date: Sun, 31 May 2026 07:36:53 +0000
+Message-ID: <458881.rc3329872831@nixpkgs.nixlore.dev>
+In-Reply-To: <458881.patch.4ec512a5f995@nixpkgs.nixlore.dev>
+References: <458881@nixpkgs.nixlore.dev> <458881.patch.4ec512a5f995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#discussion_r3329868459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#discussion_r3329872831
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rust-advisory-db/package.nix b/pkgs/by-name/ru/rust-advisory-db/package.nix
+> diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
+> @@ -16,21 +18,49 @@
+> [...]
+> +      pkgsHostTarget.cargo-audit
+> +      pkgsHostTarget.jq
+> +    ];
+> +  } ./cargo-audit-hook.sh;
+> +
+> +  cargoBuildHook = lib.makeOverridable (
+> +    {
+> +      withCargoAuditHook ? true,
 
-It's unusual for a FOD to be a top-level attribute, so that may be tripping up [NPV-164](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-164)  
-_(do we consider FODs to be "packages" in the normal sense? Should they be excempt from NPV-164? Should `strictDeps` be set by `fetchFromGitHub` itself, instead of at the call-site?) cc @mdaniels5757_
+> > FYI I'm still not sure about doing this by default, and will leave that decision to someone else. I'm just reviewing for code quality.
+>
+> Luckily it is not done by default so there is not much to worry about. It is just possible to do it in the future.
 
-> - Attribute `pkgs.rust-advisory-db` is a new package with `strictDeps` unset or set to `false`.
->   Please enable `strictDeps = true;` in pkgs/by-name/ru/rust-advisory-db/package.nix.
->  (NPV-164)
+I think I'm missing something, because to me having `withCargoAuditHook` default to true means the _hook_ is used by default. The PR title also says "run by default".
 
-Either way, it should be safe to satisfy nixpkgs-vet by specifying `strictDeps` here. I'd strongly prefer not to merge with [red CI](https://github.com/NixOS/nixpkgs/actions/runs/26703866338/job/78701458386?pr=458881#step:6:189).
+Are you talking about `failOnAuditFail` when you say "it is just possible to do it in the future"?
