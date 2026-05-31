@@ -1,28 +1,28 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.shiboken6-generator: enable strictDeps, structuredAttrs, fix cross
-Date: Sun, 31 May 2026 10:39:18 +0000
-Message-ID: <526288.patch.a10341b23e56@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.shiboken6: enable strictDeps, structuredAttrs, fix cross
+Date: Sun, 31 May 2026 10:39:19 +0000
+Message-ID: <526288.patch.41f7df1cc187@nixpkgs.nixlore.dev>
 In-Reply-To: <526288@nixpkgs.nixlore.dev>
 References: <526288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526288/commits/a10341b23e56789a7986921383056454b16ddafd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526288/commits/41f7df1cc187c66f448cda05939f12d8e5b485ac
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/shiboken6-generator/default.nix   | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../python-modules/shiboken6/default.nix      | 21 +++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/shiboken6-generator/default.nix b/pkgs/development/python-modules/shiboken6-generator/default.nix
-index efb0e527ae14..c7b80379377a 100644
---- a/pkgs/development/python-modules/shiboken6-generator/default.nix
-+++ b/pkgs/development/python-modules/shiboken6-generator/default.nix
-@@ -4,7 +4,9 @@
-   llvmPackages,
-   python,
+diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
+index 7492add38e8e..ab2f8d95c7fc 100644
+--- a/pkgs/development/python-modules/shiboken6/default.nix
++++ b/pkgs/development/python-modules/shiboken6/default.nix
+@@ -5,11 +5,17 @@
+   shiboken6-generator,
+   numpy,
    cmake,
 +  ninja,
    stdenv,
@@ -30,37 +30,56 @@ index efb0e527ae14..c7b80379377a 100644
  }:
  
  let
-@@ -28,8 +30,8 @@ stdenv'.mkDerivation (finalAttrs: {
+   stdenv' = if stdenv.cc.isClang then stdenv else llvmPackages.stdenv;
++  pythonWithPackages = python.pythonOnBuildForHost.withPackages (ps: [
++    ps.packaging
++    ps.setuptools
++  ]);
+ in
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "shiboken6";
+@@ -20,11 +26,8 @@ stdenv'.mkDerivation (finalAttrs: {
  
    nativeBuildInputs = [
      cmake
 -    python.pkgs.ninja
--    (python.withPackages (ps: [
+-    (python.pythonOnBuildForHost.withPackages (ps: [
+-      ps.packaging
+-      ps.setuptools
+-    ]))
 +    ninja
-+    (buildPackages.python3.withPackages (ps: [
-       ps.packaging
-       ps.setuptools
-     ]))
-@@ -41,6 +43,8 @@ stdenv'.mkDerivation (finalAttrs: {
-     python.pkgs.qt6.qtbase
++    pythonWithPackages
    ];
+ 
+   propagatedNativeBuildInputs = [
+@@ -36,10 +39,14 @@ stdenv'.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin python.pkgs.qt6.darwinVersionInputs;
  
 +  strictDeps = true;
 +
    cmakeFlags = [
+     "-DBUILD_TESTS=OFF"
+     "-DNUMPY_INCLUDE_DIR=${numpy.coreIncludeDir}"
      "-Dis_pyside6_superproject_build=1"
++    # Upstream variable explicitly provided to help with cross-compilation
++    "-DQFP_PYTHON_HOST_PATH=${pythonWithPackages.interpreter}"
    ];
-@@ -50,10 +54,12 @@ stdenv'.mkDerivation (finalAttrs: {
+ 
+   # We intentionally use single quotes around `${BASH}` since it expands from a CMake
+@@ -57,12 +64,14 @@ stdenv'.mkDerivation (finalAttrs: {
    postInstall = ''
      cd ../../..
      chmod +w .
--    python3 setup.py egg_info --build-type=shiboken6-generator
-+    python3 setup.py egg_info --build-type=shiboken6-generator --qtpaths=${lib.getExe' buildPackages.python3.pkgs.qt6.qtbase "qtpaths"}
-     cp -r shiboken6_generator.egg-info $out/${python.sitePackages}/
+-    python3 setup.py egg_info --build-type=shiboken6
++    python3 setup.py egg_info --build-type=shiboken6 --qtpaths=${lib.getExe' buildPackages.python3.pkgs.qt6.qtbase "qtpaths"}
+     cp -r shiboken6.egg-info $out/${python.sitePackages}/
    '';
+ 
+   dontWrapQtApps = true;
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Generator for the pyside6 Qt bindings - tools";
+     description = "Generator for the pyside6 Qt bindings - Python library";
      license = with lib.licenses; [
