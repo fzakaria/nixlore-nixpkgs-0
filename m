@@ -1,36 +1,51 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd: ship time-set.target
-Date: Sun, 31 May 2026 17:10:22 +0000
-Message-ID: <526425.patch.5197842329d5@nixpkgs.nixlore.dev>
-In-Reply-To: <526425@nixpkgs.nixlore.dev>
-References: <526425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valkey-json: init at 1.0.2-unstable-2026-06-09
+Date: Sun, 31 May 2026 17:10:49 +0000
+Message-ID: <526411.c4587449864@nixpkgs.nixlore.dev>
+In-Reply-To: <526411@nixpkgs.nixlore.dev>
+References: <526411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526425/commits/5197842329d5153bc5a3ace63bd7e7d9dc97c83c
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526411#issuecomment-4587449864
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-time-sync.target has Wants/After=time-set.target, every OnCalendar=
-timer gains an implicit After=time-set.target, and
-systemd.special(7) documents it as the hook for "system clock has
-been set from a local source". Without the unit file the target is
-not-found, so WantedBy=time-set.target on third-party units is
-silently ignored and the timer ordering is a no-op.
----
- nixos/modules/system/boot/systemd.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 7227ac4277e7..f48256a599a5 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -40,6 +40,7 @@ let
-     "network-online.target"
-     "nss-lookup.target"
-     "nss-user-lookup.target"
-+    "time-set.target"
-     "time-sync.target"
-     "first-boot-complete.target"
-   ]
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 526411`
+Commit: [`62c6daae47428bdc0e6980007d1bd68ee1767a42`](https://github.com/NixOS/nixpkgs/commit/62c6daae47428bdc0e6980007d1bd68ee1767a42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62c6daae47428bdc0e6980007d1bd68ee1767a42..pull/526411/head))
+Merge: [`8889a7768de1f9221e42669ce552039e9a90ac6d`](https://github.com/NixOS/nixpkgs/commit/8889a7768de1f9221e42669ce552039e9a90ac6d)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26718886749
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- valkey-json
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- valkey-json
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- valkey-json
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- valkey-json
