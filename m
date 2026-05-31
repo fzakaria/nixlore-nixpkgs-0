@@ -1,33 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.python-multipart: add dotlambda to maintainers
-Date: Sun, 31 May 2026 19:40:08 +0000
-Message-ID: <526478.patch.0d240aa0d222@nixpkgs.nixlore.dev>
-In-Reply-To: <526478@nixpkgs.nixlore.dev>
-References: <526478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctx7: install {plugins,rules,skills} to output
+Date: Sun, 31 May 2026 19:40:43 +0000
+Message-ID: <526079.c4587869349@nixpkgs.nixlore.dev>
+In-Reply-To: <526079@nixpkgs.nixlore.dev>
+References: <526079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526478/commits/0d240aa0d2224b4913c8686a57e221673aa885a2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526079#issuecomment-4587869349
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-multipart/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-multipart/default.nix b/pkgs/development/python-modules/python-multipart/default.nix
-index f7abce349cc6..5403a419d768 100644
---- a/pkgs/development/python-modules/python-multipart/default.nix
-+++ b/pkgs/development/python-modules/python-multipart/default.nix
-@@ -50,6 +50,9 @@ buildPythonPackage (finalAttrs: {
-     description = "Streaming multipart parser for Python";
-     homepage = "https://github.com/Kludex/python-multipart";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ ris ];
-+    maintainers = with lib.maintainers; [
-+      dotlambda
-+      ris
-+    ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526079`
+Commit: `92d2fb3fc6ab7d317b8f94791c4a9f0b9c358d23`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ctx7
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ctx7
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ctx7
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ctx7
