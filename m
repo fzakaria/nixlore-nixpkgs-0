@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayle: 0.4.1 -> 0.6.0
-Date: Sun, 31 May 2026 17:01:47 +0000
-Message-ID: <526419.patch.db04c2fc425f@nixpkgs.nixlore.dev>
-In-Reply-To: <526419@nixpkgs.nixlore.dev>
-References: <526419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youki: update homepage and changelog URLs
+Date: Sun, 31 May 2026 17:02:35 +0000
+Message-ID: <526414.merged.1780246955@nixpkgs.nixlore.dev>
+In-Reply-To: <526414@nixpkgs.nixlore.dev>
+References: <526414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526419/commits/db04c2fc425f4e244ff60507da9147836c3f8093
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526414
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wayle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/wa/wayle/package.nix b/pkgs/by-name/wa/wayle/package.nix
-index 2cf3af213b01..fd8d608c04ba 100644
---- a/pkgs/by-name/wa/wayle/package.nix
-+++ b/pkgs/by-name/wa/wayle/package.nix
-@@ -21,7 +21,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wayle";
--  version = "0.4.1";
-+  version = "0.6.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -30,10 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "wayle-rs";
-     repo = "wayle";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gTvjGvS9jWijB7xVMTZZkltGfqreKtXanZlt1ZgFiC4=";
-+    hash = "sha256-AOHehdowgxEV1b+CwrAhJsUqxQnARIGZPWMRcdH0h+U=";
-   };
- 
--  cargoHash = "sha256-iMtX/MNPzjXJG9ebDDdyQrLeqmW9idoty1vjhGLjT/E=";
-+  cargoHash = "sha256-4PUXJwUP5h/ggZQbY78BdqMh5oZes1XCeWuT2/S94Z4=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+Merged into master as 3109eaae18e09d0b8aef23dc2579e7d94b8d4b4e.
