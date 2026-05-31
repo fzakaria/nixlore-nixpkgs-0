@@ -1,69 +1,29 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aprs-symbols: init at 0-unstable-2024-10-10
-Date: Sun, 31 May 2026 15:00:32 +0000
-Message-ID: <526385.patch.33fc0d9c2a0c@nixpkgs.nixlore.dev>
-In-Reply-To: <526385@nixpkgs.nixlore.dev>
-References: <526385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] sdl_gamecontrollerdb: 0-unstable-2026-05-12 -> 0-unstable-2026-05-28
+Date: Sun, 31 May 2026 15:01:11 +0000
+Message-ID: <526374.c4587085028@nixpkgs.nixlore.dev>
+In-Reply-To: <526374@nixpkgs.nixlore.dev>
+References: <526374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526385/commits/33fc0d9c2a0cd3ea37e70aafa7bdf0fbaeef78a5
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526374#issuecomment-4587085028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/aprs-symbols/package.nix | 44 ++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/ap/aprs-symbols/package.nix
+@qubitnano wants to merge this PR.
 
-diff --git a/pkgs/by-name/ap/aprs-symbols/package.nix b/pkgs/by-name/ap/aprs-symbols/package.nix
-new file mode 100644
-index 000000000000..bab2a0d3985d
---- /dev/null
-+++ b/pkgs/by-name/ap/aprs-symbols/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "aprs-symbols";
-+  version = "0-unstable-2024-10-10";
-+
-+  src = fetchFromGitHub {
-+    owner = "hessu";
-+    repo = "aprs-symbols";
-+    rev = "f2286a9cd43eb6ba4501250b4c39fff111e3796c";
-+    sha256 = "sha256-ORjnFC8l0l+qL2xmZZwJBfpe4vgoExMpIKuGO+B5mwY=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  installPhase = ''
-+    mkdir -p $out/share/aprs-symbols
-+    cp README.md COPYRIGHT.md $out/share/aprs-symbols/
-+    cp -r png $out/share/aprs-symbols/
-+  '';
-+
-+  meta = {
-+    description = "The aprs.fi high-resolution symbol set";
-+    longDescription = ''
-+      This is a new APRS symbol graphics set, which can be used by any APRS applications.
-+      It targets modern high-resolution displays, including Retina and 4K displays.
-+    '';
-+    homepage = "https://github.com/hessu/aprs-symbols";
-+    # The package contains graphics symbols with different licenses.
-+    license = with lib.licenses; [
-+      cc-by-sa-20
-+      cc-by-30
-+      publicDomain
-+      unfree
-+    ];
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ mafo ];
-+  };
-+}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: qubitnano is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qubitnano is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
