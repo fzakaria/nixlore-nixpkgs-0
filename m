@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "peterwang" <peterwang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mplayer: enable strictDeps and structuredAttrs, add versionCheckHook
-Date: Sun, 31 May 2026 14:27:08 +0000
-Message-ID: <526049.merged.1780237628@nixpkgs.nixlore.dev>
-In-Reply-To: <526049@nixpkgs.nixlore.dev>
-References: <526049@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gdm: UID mismatch of gdm-greeter-* users due to update
+Date: Sun, 31 May 2026 14:31:48 +0000
+Message-ID: <525919.c4587012888@nixpkgs.nixlore.dev>
+In-Reply-To: <525919@nixpkgs.nixlore.dev>
+References: <525919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526049
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525919#issuecomment-4587012888
+X-GitHub-Login: peterwang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6cdc5ed946093ecd3c55b161434baae5ad60774.
+I saw same warnings after upgrading to `nixos-26.06` from `nixos-25.11`. What should be the correct way to fix it?
