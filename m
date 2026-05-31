@@ -1,64 +1,35 @@
 From: "lukas-sgx" <lukas.soigneux@epitech.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] epifaster: init at 1.0
-Date: Sun, 31 May 2026 19:17:42 +0000
-Message-ID: <526465.patch.e74083f6e0ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: add lukas-sgx
+Date: Sun, 31 May 2026 19:17:43 +0000
+Message-ID: <526465.patch.6ecaffce7ec1@nixpkgs.nixlore.dev>
 In-Reply-To: <526465@nixpkgs.nixlore.dev>
 References: <526465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526465/commits/e74083f6e0ab86ab94e67d20f70d67409b5cf005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526465/commits/6ecaffce7ec1a7effbfff10f2dd01e9cfbf83ff7
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ep/epifaster/package.nix | 39 +++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/ep/epifaster/package.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/ep/epifaster/package.nix b/pkgs/by-name/ep/epifaster/package.nix
-new file mode 100644
-index 000000000000..1afd46f44d5d
---- /dev/null
-+++ b/pkgs/by-name/ep/epifaster/package.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "epifaster";
-+  version = "1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "EpiSDK";
-+    repo = "EpiFaster";
-+    rev = "v${version}";
-+    hash = "sha256-klTqsW6pzrlxoRhh/4DoVtMYEOkt62Hu+o4SKobJAV4=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f17a21790904..d6823f35f9b8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16239,6 +16239,12 @@
+     githubId = 30468956;
+     name = "Lukas Heiligenbrunner";
+   };
++  lukas-sgx = {
++    email = "lukas.soigneux@epitech.eu";
++    github = "lukas-sgx";
++    githubId = 68616614;
++    name = "Lukas Soigneux";
 +  };
-+
-+  cargoHash = "sha256-LoSEGRgS/AuGk2KCEZKqDskPm083Jj59OtBShvBWxtQ=";
-+
-+  postPatch = ''
-+    substituteInPlace src/main.rs \
-+      --replace '".local/lib/epiclang/plugins"' '"${placeholder "out"}/lib/epiclang/plugins"'
-+  '';
-+
-+  postInstall = ''
-+    if ls $src/plugins/*.so 2>/dev/null; then
-+      mkdir -p $out/lib/epifaster/plugins
-+      cp $src/plugins/*.so $out/lib/epifaster/plugins/
-+    fi
-+  '';
-+
-+  meta = {
-+    description = "Rewrite and optimization of Epiclang, ~57% faster";
-+    homepage = "https://github.com/EpiSDK/EpiFaster";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ lukas-sgx ];
-+    mainProgram = "epiclang";
-+    platforms = lib.platforms.all;
-+  };
-+}
+   lukaslihotzki = {
+     email = "lukas@lihotzki.de";
+     github = "lukaslihotzki";
