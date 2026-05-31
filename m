@@ -1,27 +1,15 @@
-From: "andrew-field" <andrew-field@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revive: 1.11.0 -> 1.15.0
-Date: Sun, 31 May 2026 08:58:36 +0000
-Message-ID: <510296.rc3329961052@nixpkgs.nixlore.dev>
-In-Reply-To: <510296.rc3298404297@nixpkgs.nixlore.dev>
-References: <510296@nixpkgs.nixlore.dev> <510296.rc3298404297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokscale: init at 2.0.26
+Date: Sun, 31 May 2026 09:09:36 +0000
+Message-ID: <510494.merged.1780218576@nixpkgs.nixlore.dev>
+In-Reply-To: <510494@nixpkgs.nixlore.dev>
+References: <510494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510296#discussion_r3329961052
-X-GitHub-Login: andrew-field
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510494
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/revive/package.nix b/pkgs/by-name/re/revive/package.nix
-> @@ -1,58 +1,73 @@
-> [...]
-> -      git -C $out rev-parse HEAD > $out/COMMIT
-> -      rm -rf $out/.git
-> -    '';
-> +    hash =
-> +      if stdenv.hostPlatform.isDarwin then
-> +        "sha256-SfMI9qLk/L4Zh5kgqEO0QoqonBQTl5JCuickpe1Q3lU=" # For some reason there is a hash mismatch on darwin.
-> +      else
-> +        "sha256-38NFrKNkVp3hvv5/4bT2JR6mi5Pb7Atx/1xbx5HmOX4=";
-
-Nice
+Merged into master as 7fc393d1b46fa000d48ff14e8b6a3c9985f03af0.
