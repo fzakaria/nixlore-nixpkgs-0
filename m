@@ -1,15 +1,19 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat-unwrapped: 4.9.0 -> 4.9.1
-Date: Sun, 31 May 2026 20:39:16 +0000
-Message-ID: <526428.c4588015688@nixpkgs.nixlore.dev>
-In-Reply-To: <526428@nixpkgs.nixlore.dev>
-References: <526428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ingredient-parser-nlp: 2.6.0 -> 2.7.0
+Date: Sun, 31 May 2026 20:39:43 +0000
+Message-ID: <526180.r4397563522@nixpkgs.nixlore.dev>
+In-Reply-To: <526180@nixpkgs.nixlore.dev>
+References: <526180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526428#issuecomment-4588015688
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526180#pullrequestreview-4397563522
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I use it. Happy to take care of maintenance. I'm not a committee^Hr though.
+Approved.
+
+`nixosTests.mealie` built successfully.
+
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
