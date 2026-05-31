@@ -1,15 +1,15 @@
-From: "Uzlkav" <Uzlkav@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swaytreesave: init at 0.4.0
-Date: Sat, 30 May 2026 21:59:40 +0000
-Message-ID: <502949.c4584974901@nixpkgs.nixlore.dev>
-In-Reply-To: <502949@nixpkgs.nixlore.dev>
-References: <502949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: remap rustc store path to break rust-src closure leak
+Date: Sun, 31 May 2026 19:54:38 +0000
+Message-ID: <502714.c4587901355@nixpkgs.nixlore.dev>
+In-Reply-To: <502714@nixpkgs.nixlore.dev>
+References: <502714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502949#issuecomment-4584974901
-X-GitHub-Login: Uzlkav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502714#issuecomment-4587901355
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lol ok, have fun with that! :beers:
+I made https://github.com/NixOS/nixpkgs/pull/526469 to address issues with cross-compilation introduced with this change when using `pkgs.rustc`
