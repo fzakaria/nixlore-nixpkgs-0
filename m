@@ -1,15 +1,17 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-tuwunel: 1.6.1 -> 1.7.0
-Date: Sun, 31 May 2026 09:23:05 +0000
-Message-ID: <526252.c4586285013@nixpkgs.nixlore.dev>
-In-Reply-To: <526252@nixpkgs.nixlore.dev>
-References: <526252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dateutils: fix build errors
+Date: Sun, 31 May 2026 09:24:01 +0000
+Message-ID: <526257.c4586286900@nixpkgs.nixlore.dev>
+In-Reply-To: <526257@nixpkgs.nixlore.dev>
+References: <526257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526252#issuecomment-4586285013
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526257#issuecomment-4586286900
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6988
