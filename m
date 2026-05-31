@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gnuradioPackages.fosphor: fix build with boost 1.89
-Date: Sun, 31 May 2026 13:22:27 +0000
-Message-ID: <526367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnuradioPackages.fosphor: fix build with boost 1.89
+Date: Sun, 31 May 2026 13:22:28 +0000
+Message-ID: <526367.patch.146deea18ea4@nixpkgs.nixlore.dev>
+In-Reply-To: <526367@nixpkgs.nixlore.dev>
+References: <526367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526367/commits/146deea18ea41f08e6bad56364d63e61695fd2aa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526242.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Codex:gpt-5.5
+(cherry picked from commit c71a0e7c29c30f88dca4ebd09905e0d2b322d1fc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526367
-base-commit: 8724b250c75229078c2a32e7993df727c3197525
+ pkgs/development/gnuradio-modules/fosphor/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/gnuradio-modules/fosphor/default.nix b/pkgs/development/gnuradio-modules/fosphor/default.nix
+index eafe57d57583..34fba81b1341 100644
+--- a/pkgs/development/gnuradio-modules/fosphor/default.nix
++++ b/pkgs/development/gnuradio-modules/fosphor/default.nix
+@@ -37,6 +37,12 @@ mkDerivation {
+   };
+   disabled = gnuradioOlder "3.9" || gnuradioAtLeast "3.11";
+ 
++  # Boost 1.89 removed the boost_system stub library.
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'COMPONENTS system chrono thread' 'COMPONENTS chrono thread'
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
