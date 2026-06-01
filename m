@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.quack-kernels: init at 0.5.0
-Date: Mon, 01 Jun 2026 08:41:24 +0000
-Message-ID: <526585.closed.1780303284@nixpkgs.nixlore.dev>
-In-Reply-To: <526585@nixpkgs.nixlore.dev>
-References: <526585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] filebeat8: 8.19.15 -> 8.19.16
+Date: Mon, 01 Jun 2026 08:51:55 +0000
+Message-ID: <526622.r4399777132@nixpkgs.nixlore.dev>
+In-Reply-To: <526622@nixpkgs.nixlore.dev>
+References: <526622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526585
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526622#pullrequestreview-4399777132
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: srhb <srhb@users.noreply.github.com>
