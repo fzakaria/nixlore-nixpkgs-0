@@ -1,15 +1,32 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python2: remove from top level, isolate to resholve
-Date: Sun, 31 May 2026 20:51:31 +0000
-Message-ID: <516241.c4588053615@nixpkgs.nixlore.dev>
-In-Reply-To: <516241@nixpkgs.nixlore.dev>
-References: <516241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathjax: 4.1.1 -> 4.1.2
+Date: Mon, 01 Jun 2026 11:39:15 +0000
+Message-ID: <516314.c4592215064@nixpkgs.nixlore.dev>
+In-Reply-To: <516314@nixpkgs.nixlore.dev>
+References: <516314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516241#issuecomment-4588053615
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516314#issuecomment-4592215064
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cvs2svn was not removed in this pr
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 516314`
+Commit: `e6a6e82493f5a20dcceaf1f4c37e769b4b909050`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- apostrophe
+- mathjax
+- nemo-preview
+- sage
+- sageWithDoc
+- xreader
