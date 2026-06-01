@@ -1,77 +1,50 @@
-From: "Cobalt" <cobalt@cobalt.rocks>
+From: "yunfachi" <yunfachi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upterm: 0.20.0 -> 0.24.0
-Date: Mon, 01 Jun 2026 10:55:58 +0000
-Message-ID: <526699.patch.dfd908e83836@nixpkgs.nixlore.dev>
-In-Reply-To: <526699@nixpkgs.nixlore.dev>
-References: <526699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/profiles/minimal: disable xdg desktop menu specification
+Date: Mon, 01 Jun 2026 10:56:49 +0000
+Message-ID: <526700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526699/commits/dfd908e83836fbf184e5fce081ff17bbf27f1f22
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526700
+X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the changelogs refer to:
+For reasons unknown to me, this wasn't done back in 2022 in PR `NixOS/nixpkgs#197069`.
 
-- https://github.com/owenthereal/upterm/releases/tag/v0.24.0
-- https://github.com/owenthereal/upterm/releases/tag/v0.23.0
-- https://github.com/owenthereal/upterm/releases/tag/v0.22.0
-- https://github.com/owenthereal/upterm/releases/tag/v0.21.1
-- https://github.com/owenthereal/upterm/releases/tag/v0.21.0
+## Things done
 
-This also updates the corresponding NixOS tests for the current CA handling and SSH command output format.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/tests/uptermd.nix            | 7 ++++++-
- pkgs/by-name/up/upterm/package.nix | 6 +++---
- 2 files changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/tests/uptermd.nix b/nixos/tests/uptermd.nix
-index a034fd60d8e4..a471c9274adf 100644
---- a/nixos/tests/uptermd.nix
-+++ b/nixos/tests/uptermd.nix
-@@ -21,6 +21,11 @@ in
-           enable = true;
-           openFirewall = true;
-           port = 1337;
-+          # required to match certificate principals
-+          extraFlags = [
-+            "--hostname"
-+            "server"
-+          ];
-         };
-       };
-     client1 = client;
-@@ -58,7 +63,7 @@ in
-     client2.execute("ssh-keygen -t ed25519 -N \"\" -f /root/.ssh/id_ed25519")
- 
-     # Grep the ssh connect command from the output of 'upterm host'
--    ssh_command = client1.succeed("grep 'SSH Command' /tmp/session-details | awk -F'│' '{print $3}'").strip()
-+    ssh_command = client1.succeed("grep -m1 '^[[:space:]]*ssh' /tmp/session-details").strip()
- 
-     # Connect with client2. Because we used '--force-command hostname' we should get "client1" as the output
-     output = client2.succeed(ssh_command)
-diff --git a/pkgs/by-name/up/upterm/package.nix b/pkgs/by-name/up/upterm/package.nix
-index 8e33f8ac47a4..aec66d1b2cd7 100644
---- a/pkgs/by-name/up/upterm/package.nix
-+++ b/pkgs/by-name/up/upterm/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "upterm";
--  version = "0.20.0";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "owenthereal";
-     repo = "upterm";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-qTw8bYROAAB7FwKCCQamIbWGbqSexXl87DdvSNsFZ/I=";
-+    hash = "sha256-b52Rny6mYkmfF6Umn2tzlnUhNkENHPFpCzp55OWj92w=";
-   };
- 
--  vendorHash = "sha256-5OAS7s9A95h5LihXgOwkOXAMylS7g+lqjaI3MKTvlW0=";
-+  vendorHash = "sha256-UkZnLbxn0dPT43ycuevcwMw0dXnX1OPHLh5F1XMHWDI=";
- 
-   subPackages = [
-     "cmd/upterm"
+GitHub: https://github.com/NixOS/nixpkgs/pull/526700
+base-commit: b30be69cad524d81c24143aeb1bc96b1dfd75ebe
