@@ -1,17 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: ship time-set.target
-Date: Mon, 01 Jun 2026 09:13:03 +0000
-Message-ID: <526425.r4399901545@nixpkgs.nixlore.dev>
-In-Reply-To: <526425@nixpkgs.nixlore.dev>
-References: <526425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.alectryon: 1.4.0 -> 2.0.0
+Date: Mon, 01 Jun 2026 09:15:06 +0000
+Message-ID: <526535.merged.1780305306@nixpkgs.nixlore.dev>
+In-Reply-To: <526535@nixpkgs.nixlore.dev>
+References: <526535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526425#pullrequestreview-4399901545
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526535
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+Merged into master as 11468e165ee812a84f4695f809152124bbadb385.
