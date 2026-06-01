@@ -1,50 +1,41 @@
-From: "nelind3" <nelind3@users.noreply.github.com>
+From: "nelind" <nel.n.lindberg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {tranquil-pds, tranquil-pds-frontend}: 0.6.3 -> 0.6.4
-Date: Mon, 01 Jun 2026 21:41:48 +0000
-Message-ID: <526885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tranquil-pds: 0.6.3 -> 0.6.4
+Date: Mon, 01 Jun 2026 21:41:49 +0000
+Message-ID: <526885.patch.caadb70cdf71@nixpkgs.nixlore.dev>
+In-Reply-To: <526885@nixpkgs.nixlore.dev>
+References: <526885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526885/commits/caadb70cdf7176ebf9cce6ec3a23856270587f0d
 X-GitHub-Login: nelind3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump tranquil-pds and frontend to 0.6.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526885
-base-commit: 59a8d069a0734c763e712db48a0b7eab6a9c1a3f
+ pkgs/by-name/tr/tranquil-pds/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/tr/tranquil-pds/package.nix b/pkgs/by-name/tr/tranquil-pds/package.nix
+index 9d274810bc64..272af9d3fd81 100644
+--- a/pkgs/by-name/tr/tranquil-pds/package.nix
++++ b/pkgs/by-name/tr/tranquil-pds/package.nix
+@@ -10,15 +10,15 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tranquil-pds";
+-  version = "0.6.3";
++  version = "0.6.4";
+ 
+   src = fetchgit {
+     url = "https://tangled.org/tranquil.farm/tranquil-pds";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-TORNOFPlbCt4QWNd+bmxkShTUvT/5ynOj+UBYITAhg8=";
++    hash = "sha256-kGB5jFwghMsjlAoS4mj94s9peo7PL54UKTH/3TS567w=";
+   };
+ 
+-  cargoHash = "sha256-tQk9WQZmaG2XEx5gocPhYd8fZ2cikvduhln5h/w+WZA=";
++  cargoHash = "sha256-X2zoQSBQaq+W0rT/Y08EA1b81pbePUvH7q+Ccmtbf+Y=";
+ 
+   __structuredAttrs = true;
+ 
