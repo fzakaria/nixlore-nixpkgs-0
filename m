@@ -1,17 +1,27 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kstars: 3.8.2 -> 3.8.3
-Date: Mon, 01 Jun 2026 13:17:20 +0000
-Message-ID: <526716.r4401490305@nixpkgs.nixlore.dev>
-In-Reply-To: <526716@nixpkgs.nixlore.dev>
-References: <526716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cudaPackages.cudnn-frontend: 1.16.0 -> 1.24.0
+Date: Mon, 01 Jun 2026 13:22:38 +0000
+Message-ID: <526689.rc3334439840@nixpkgs.nixlore.dev>
+In-Reply-To: <526689.rc3333874099@nixpkgs.nixlore.dev>
+References: <526689@nixpkgs.nixlore.dev> <526689.rc3333874099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526716#pullrequestreview-4401490305
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526689#discussion_r3334439840
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/nvidia-cudnn-frontend/default.nix b/pkgs/development/python-modules/nvidia-cudnn-frontend/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  nlohmann_json,
+> +
+> +  # nativeCheckInputs
+> +  pytestCheckHook,
+> +  looseversion,
+> +  torch,
+> +}:
+> +buildPythonPackage (finalAttrs: {
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Would `torch.stdenv` be better?
