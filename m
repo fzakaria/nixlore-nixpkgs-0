@@ -1,130 +1,58 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] electron.wrapElectronHook: init
-Date: Mon, 01 Jun 2026 15:48:44 +0000
-Message-ID: <487711.c4594210912@nixpkgs.nixlore.dev>
-In-Reply-To: <487711@nixpkgs.nixlore.dev>
-References: <487711@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 16:00:53 +0000
+Message-ID: <487711.rc3335492432@nixpkgs.nixlore.dev>
+In-Reply-To: <487711.rc3333781042@nixpkgs.nixlore.dev>
+References: <487711@nixpkgs.nixlore.dev> <487711.rc3333781042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487711#issuecomment-4594210912
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487711#discussion_r3335492432
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's what I've been working on:
-`electron-shim.js`
-```js
-// Electron loading logic:
-// - Step 1: main electron entrypoint (https://github.com/electron/electron/blob/main/lib/browser/init.ts)
-// - Step 2: resources/default_app.asar (https://github.com/electron/electron/blob/main/default_app/main.ts)
-// - Step 3: electron-shim.js
-// - Step 4: app.asar
+> diff --git a/doc/hooks/electron-wrap.section.md b/doc/hooks/electron-wrap.section.md
+> @@ -0,0 +1,186 @@
+> [...]
+> +]
+> +```
+> +Notice that the second argument is the path to the `asar`. When the `ELECTRON_FORCE_IS_PACKAGED` is true, it is the following:
+> +```js
+> +[
+> +  "/nix/store/aaaaaaaaaaaaaaaaaaaaaaaaaaaaa-electron/bin/electron",
+> +  "--version"
+> +]
 
-import { app } from "electron";
-import assert from "node:assert";
-import * as path from "node:path";
-import * as url from "node:url";
-import { Module } from "node:module";
+https://github.com/RossSmyth/nixpkgs/tree/electron-wrapper-symlink
 
-function getEnvOrThrow(v) {
-  const res = process.env[v];
-  if (!res) throw new Error(`${v} is not set.`);
-  return res;
-}
+Ok my idea was based upon your comment that "renaming the Electron binary is what signals to Electron it is packaged." So I tried basically doing that.
 
-const appPath = path.resolve(getEnvOrThrow("ELECTRON_SHIM_APP_PATH"));
-const wrapperPath = path.resolve(getEnvOrThrow("ELECTRON_SHIM_WRAPPER_PATH"));
-const resourcesPath = path.dirname(appPath);
+1. Put a symlink to Electron in the output path of the derivation
+2. Make the wrapper use that symlink as the "electron"
 
-if (!process.argv[1].endsWith("electron-shim.js")) {
-  throw new Error("argv[1] was not electron-shim.js");
-}
-
-// Now we modify process.argv:
-// original: ["path/to/electron", "path/to/electron-shim.js", "first-arg", "second-arg", ...]
-// modified: ["path/to/wrapper", "first-arg", "second-arg", ...]
-process.argv[0] = wrapperPath;
-process.argv.splice(1, 1); // delete index 1 element
-
-process.execPath = wrapperPath;
-app.setPath("exe", wrapperPath); // This also makes app.isPackaged give true as a result
-assert(app.isPackaged);
-
-process.title = wrapperPath;
-
-function forceWriteProcessProp(prop, val) {
-  Object.defineProperty(process, prop, {
-    value: val,
-    configurable: true,
-    enumerable: true,
-    writable: false,
-  });
-}
-
-// just setting process.resourcesPath doesn't work, as it is handled by C++
-forceWriteProcessProp("resourcesPath", resourcesPath);
-forceWriteProcessProp("helperExecPath", wrapperPath); // does this break anything?
-// forceWriteProcessProp("argv0", wrapperPath); // not allowed :(
-// forceWriteProcessProp("defaultApp", false); // not allowed :(
-
-// we should probably keep it as-is because then we don't have to copy/symlink all the assets into the app output
-// app.setPath("assets", assetsPath);
-
-// This next section is taken from https://github.com/electron/electron/blob/main/default_app/main.ts
-const packageJsonPath = path.join(appPath, "package.json");
-const emitWarning = process.emitWarning;
-process.emitWarning = () => {};
-let packageJson = (
-  await import(url.pathToFileURL(packageJsonPath).toString(), {
-    with: { type: "json" },
-  })
-).default;
-process.emitWarning = emitWarning;
-
-if (packageJson.version) {
-  app.setVersion(packageJson.version);
-}
-if (packageJson.productName) {
-  app.name = packageJson.productName;
-} else if (packageJson.name) {
-  app.name = packageJson.name;
-}
-
-// See lib/browser/desktop-name.ts
-function defaultDesktopName(name) {
-  const slug =
-    name &&
-    name
-      .normalize("NFKD")
-      .replace(/\p{M}/gu, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-  return slug
-    ? `${slug}.desktop`
-    : `${path.basename(process.execPath)}.desktop`;
-}
-
-app.setDesktopName(packageJson.desktopName || defaultDesktopName(app.name));
-
-// Set v8 flags, deliberately lazy load so that apps that do not use this
-// feature do not pay the price
-if (packageJson.v8Flags) {
-  (await import("node:v8")).setFlagsFromString(packageJson.v8Flags);
-}
-
-app.setAppPath(appPath);
-
-// Run the app.
-const filePath = Module._resolveFilename(appPath, null, true);
-await import(url.pathToFileURL(filePath).toString());
+This works in that it does think it is packaged, but for for example, Signal fails to start because it cannot find some file in the asar:
 ```
+Unhandled Promise Rejection: Error: ENOENT, _locales/en/messages.json not found in /nix/store/vgkns0bk1d4mp5mj6cpicx2w80hw497v-signal-desktop-8.9.1/share/signal-desktop/app.asar
+    at createError (node:electron/js2c/node_init:2:2073)
+    at readFileFromArchiveSync (node:electron/js2c/node_init:2:10211)
+    at t.readFileSync (node:electron/js2c/node_init:2:10995)
+    at Zv (bundles:///main.js:84:17097)
+    at iy (bundles:///main.js:84:18633)
+    at EventEmitter.<anonymous> (bundles:///main.js:84:47605)
+[global_errors] Unhandled Promise Rejection: Error: ENOENT, _locales/en/messages.json not found in /nix/store/vgkns0bk1d4mp5mj6cpicx2w80hw497v-signal-desktop-8.9.1/share/signal-desktop/app.asar
+    at createError (node:electron/js2c/node_init:2:2073)
+    at readFileFromArchiveSync (node:electron/js2c/node_init:2:10211)
+    at t.readFileSync (node:electron/js2c/node_init:2:10995)
+    at Zv (bundles:///main.js:84:17097)
+    at iy (bundles:///main.js:84:18633)
+    at EventEmitter.<anonymous> (bundles:///main.js:84:47605)
+```
+which I did confirm (via `asar list result/share/signal-desktop/app.asar`) that said file is not in the .asar.
+https://github.com/signalapp/Signal-Desktop/blob/bd36b19a848ec5639e827894377ee847e2c2c8b3/_locales/en/messages.json
 
-it is able to fake almost everything except `process.argv0` and `process.defaultApp`
+Building and running rocketchat-desktop and mattermost-desktop works fine though, it just seems like those files aren't packaged in the Signal asar for some reason.
 
-For `process.defaultApp` we could edit the `default_app.asar` file in both the source and binary derivations to support a `NIXPKGS_ELECTRON_FORCE_NO_DEFAULT_APP` env var.
+But it seems like this doesn't actually change anything. Looks like the symlink is dereferenced, so it is executed via the electron store path, not the symlink. Even if `--inherit-argv0` is added back.
 
-But we could also just give up on editing the argv entries and patch every app to use `process.defaultApp` for argument handling.
-
-I would rather do the former than the latter.
+So in the end it is a failure, nothing changed or it got worse.
