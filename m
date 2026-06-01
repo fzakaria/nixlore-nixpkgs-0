@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytorch-tokenizers: 1.2.0 -> 1.3.0
-Date: Mon, 01 Jun 2026 09:23:36 +0000
-Message-ID: <526467.merged.1780305816@nixpkgs.nixlore.dev>
-In-Reply-To: <526467@nixpkgs.nixlore.dev>
-References: <526467@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_nixfmt:_1.2.0_=E2=86=92_1.3.1?=
+Date: Mon, 01 Jun 2026 09:23:39 +0000
+Message-ID: <526158.c4591233687@nixpkgs.nixlore.dev>
+In-Reply-To: <526158@nixpkgs.nixlore.dev>
+References: <526158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526467
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526158#issuecomment-4591233687
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d44f3fabf359511c73879cc00d4587f4819dfc81.
+Successfully created backport PR for `release-26.05`:
+- #526674
