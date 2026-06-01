@@ -1,32 +1,43 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] [chore] python3Packages.plover: fix comment typo
-Date: Mon, 01 Jun 2026 17:45:43 +0000
-Message-ID: <526799.patch.c13e873f2763@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.plover: change reference plover_4 -> plover_5
+Date: Mon, 01 Jun 2026 17:45:44 +0000
+Message-ID: <526799.patch.666bbb7f1af6@nixpkgs.nixlore.dev>
 In-Reply-To: <526799@nixpkgs.nixlore.dev>
 References: <526799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526799/commits/c13e873f27630f055f19f35669457ce6d7c72e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526799/commits/666bbb7f1af623b3bd992710c43026417c607cfe
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3df6649da63e864847973056b4415ec8ea40a37c)
+(cherry picked from commit 5821773664687e3573c24b73dbc1bca8a24c6ca9)
 ---
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9610ddd70c37..40f41c008bd8 100644
+index 40f41c008bd8..ae3b82daf608 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12171,7 +12171,7 @@ self: super: with self; {
+@@ -12170,13 +12170,16 @@ self: super: with self; {
+ 
    plotpy = callPackage ../development/python-modules/plotpy { };
  
++  # Use Plover 5 as Plover 4 depends on setuptool's pkg_resources to discover plugins,
++  # which the setuptools upstream deprecated at version 81.0.0 and removed at version 82.0.0
++  # Plover 5 has addressed this issue by switching to importlib.meta.distributions()
++  #
++  # NOTE:
    # Plover 5 moves from PyQt5 to PySide6,
--  # which is a backward-incompatible change to praphical plugins.
-+  # which is a backward-incompatible change to graphical plugins.
-   # Use Plover 4 for now (2026-04-26),
-   # as the upstream still warns about this in every Plover 5 release,
+   # which is a backward-incompatible change to graphical plugins.
+-  # Use Plover 4 for now (2026-04-26),
+-  # as the upstream still warns about this in every Plover 5 release,
    # List of unsupported plugins:
+   # https://github.com/opensteno/plover_plugins_registry/blob/master/unsupported.json
+-  plover = plover_4;
++  plover = plover_5;
+ 
+   plover-stroke = callPackage ../development/python-modules/plover-stroke { };
+ 
