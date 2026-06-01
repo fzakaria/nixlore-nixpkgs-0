@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-acl: 0.0.1-unstable-2026-05-17 -> 0.0.1-unstable-2026-05-29
-Date: Mon, 01 Jun 2026 19:44:20 +0000
-Message-ID: <526240.merged.1780343060@nixpkgs.nixlore.dev>
-In-Reply-To: <526240@nixpkgs.nixlore.dev>
-References: <526240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tango-icon-theme: enable strictDeps and structuredAttrs, use SRI hash
+Date: Mon, 01 Jun 2026 19:44:44 +0000
+Message-ID: <526292.c4595912056@nixpkgs.nixlore.dev>
+In-Reply-To: <526292@nixpkgs.nixlore.dev>
+References: <526292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526240
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526292#issuecomment-4595912056
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c785fee3c85c08cd4c3d1e7b73866cd528f99760.
+The package installs svg icons, and `librsvg` provides a gdk-pixbuf loader for svg icons. That's the reason it is in `buildInputs`. Moving `librsvg` to `nativeBuildInputs` ignores the loader.
