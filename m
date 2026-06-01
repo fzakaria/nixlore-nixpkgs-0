@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] graphviz: 12.2.1 -> 14.1.2
-Date: Mon, 01 Jun 2026 01:55:14 +0000
-Message-ID: <526573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] graphviz: 12.2.1 -> 14.1.2
+Date: Mon, 01 Jun 2026 01:55:15 +0000
+Message-ID: <526573.patch.f382bf21aecb@nixpkgs.nixlore.dev>
+In-Reply-To: <526573@nixpkgs.nixlore.dev>
+References: <526573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526573/commits/f382bf21aecb98e26d6c530c3e8db8b44c9fdedb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://gitlab.com/graphviz/graphviz/-/compare/12.2.1...14.1.2
 
 Changelog: https://gitlab.com/graphviz/graphviz/-/blob/14.1.2/CHANGELOG.md
-
-I also tried updating to 15.0.0 but that failed to build. Feel free to give it a try yourself.
-
-closes https://github.com/NixOS/nixpkgs/pull/415150
-closes https://github.com/NixOS/nixpkgs/pull/419859
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526573
-base-commit: 32d88931bdcc34a99d191be2cf189cd360a31508
+ pkgs/by-name/gr/graphviz/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gr/graphviz/package.nix b/pkgs/by-name/gr/graphviz/package.nix
+index 1172173dd326..f5686e0274d3 100644
+--- a/pkgs/by-name/gr/graphviz/package.nix
++++ b/pkgs/by-name/gr/graphviz/package.nix
+@@ -39,13 +39,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "graphviz";
+-  version = "12.2.1";
++  version = "14.1.2";
+ 
+   src = fetchFromGitLab {
+     owner = "graphviz";
+     repo = "graphviz";
+-    rev = finalAttrs.version;
+-    hash = "sha256-Uxqg/7+LpSGX4lGH12uRBxukVw0IswFPfpb2EkLsaiI=";
++    tag = finalAttrs.version;
++    hash = "sha256-LkyiKl0ulS9ujEdVLfyeoc4CtjITd6CAc35IUtlHSfw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -136,6 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://graphviz.org";
++    changelog = "https://gitlab.com/graphviz/graphviz/-/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Graph visualization tools";
+     license = lib.licenses.epl10;
+     platforms = lib.platforms.unix;
