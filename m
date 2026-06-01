@@ -1,93 +1,51 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] anytype-cli: 0.3.2 -> 0.3.3
-Date: Mon, 01 Jun 2026 14:12:29 +0000
-Message-ID: <526727.c4593396940@nixpkgs.nixlore.dev>
-In-Reply-To: <526727@nixpkgs.nixlore.dev>
-References: <526727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] incus: fix lxc environment quoting
+Date: Mon, 01 Jun 2026 14:13:38 +0000
+Message-ID: <526732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526727#issuecomment-4593396940
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526732
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/lxc/incus/pull/3432/changes/a1276cdb57297245496ac8c1db76b90d1fcebd3b
+https://discuss.linuxcontainers.org/t/new-incus-install-fails-to-start-container/26742/12
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 526727`
-Commit: [`9cee5dafcaf8054b70ec8231e6383ff2c7d51c96`](https://github.com/NixOS/nixpkgs/commit/9cee5dafcaf8054b70ec8231e6383ff2c7d51c96) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9cee5dafcaf8054b70ec8231e6383ff2c7d51c96..pull/526727/head))
-Merge: [`7d7e900c8481fbe7da57c1837ebd94097bc4de18`](https://github.com/NixOS/nixpkgs/commit/7d7e900c8481fbe7da57c1837ebd94097bc4de18)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/26759120323
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-526727-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/jrba2g2hssf0jfkxyhi1ydj6j2bl9c3r-anytype-cli-0.3.3
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-526727-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/c9q25qsnbmp0vsrm4s06k7lvxr0g6h1f-anytype-cli-0.3.3
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-526727-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/5dzixf3y3qq50v8mjsd3iqrgsfxg0k8k-anytype-cli-0.3.3
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-526727-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/if6lbis1i4y7p85axxryijn5jb109mzc-anytype-cli-0.3.3
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- anytype-cli
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- anytype-cli
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- anytype-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- anytype-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/526732
+base-commit: db9a4f18b35576f193da56361758a3a51282e189
