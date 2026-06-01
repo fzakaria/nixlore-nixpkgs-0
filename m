@@ -1,134 +1,161 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.nvidia-cudnn-frontend: init
-Date: Mon, 01 Jun 2026 11:15:39 +0000
-Message-ID: <526703.patch.942fb9472f74@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.cuda-tile: init at 1.4.0
+Date: Mon, 01 Jun 2026 11:15:40 +0000
+Message-ID: <526703.patch.bc45cdf30464@nixpkgs.nixlore.dev>
 In-Reply-To: <526703@nixpkgs.nixlore.dev>
 References: <526703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526703/commits/942fb9472f74106a9c4d106a64715898bfde2e5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526703/commits/bc45cdf304648825a9f0416419de7d336cd2d79e
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nvidia-cudnn-frontend/default.nix         | 95 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 97 insertions(+)
- create mode 100644 pkgs/development/python-modules/nvidia-cudnn-frontend/default.nix
+ .../python-modules/cuda-tile/default.nix      | 103 ++++++++++++++++++
+ .../python-modules/cuda-tile/link-libc.patch  |  11 ++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 116 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cuda-tile/default.nix
+ create mode 100644 pkgs/development/python-modules/cuda-tile/link-libc.patch
 
-diff --git a/pkgs/development/python-modules/nvidia-cudnn-frontend/default.nix b/pkgs/development/python-modules/nvidia-cudnn-frontend/default.nix
+diff --git a/pkgs/development/python-modules/cuda-tile/default.nix b/pkgs/development/python-modules/cuda-tile/default.nix
 new file mode 100644
-index 000000000000..4fe7bf603996
+index 000000000000..8864f17ae30f
 --- /dev/null
-+++ b/pkgs/development/python-modules/nvidia-cudnn-frontend/default.nix
-@@ -0,0 +1,95 @@
++++ b/pkgs/development/python-modules/cuda-tile/default.nix
+@@ -0,0 +1,103 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  nvidia-cudnn-frontend,
++  fetchFromGitHub,
 +
 +  # build-system
-+  cmake,
-+  ninja,
-+  pybind11,
 +  setuptools,
 +
++  # dependencies
++  typing-extensions,
++
 +  # nativeBuildInputs
++  cmake,
 +  cudaPackages,
 +
 +  # buildInputs
 +  dlpack,
 +
-+  # propagatedBuildInputs
-+  nlohmann_json,
-+
-+  # tests
-+  looseversion,
++  # nativeCheckInputs
 +  pytestCheckHook,
 +  torch,
 +}:
-+buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs: {
-+  inherit (cudaPackages.cudnn-frontend)
-+    version
-+    src
-+    meta
-+    ;
-+
-+  pname = "nvidia-cudnn-frontend";
++let
++  # https://github.com/NVIDIA/cutile-python/blob/v1.4.0/cmake/FetchXLAHeaders.cmake#L5-L6
++  xla = fetchFromGitHub {
++    owner = "openxla";
++    repo = "xla";
++    rev = "b6f37ab7767f428fd6f993de5e211643d47d4deb";
++    hash = "sha256-U4e3k4nm9gB1x5hahXwycWSryBQuxIPmOzVf6kuahY0=";
++  };
++in
++buildPythonPackage (finalAttrs: {
++  pname = "cuda-tile";
++  version = "1.4.0";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
-+  postPatch =
-+    cudaPackages.cudnn-frontend.postPatch
-+    + ''
-+      substituteInPlace pyproject.toml \
-+        --replace-fail '"ninja==1.11.1.1"' '"ninja"' \
-+        --replace-fail '"pybind11[global]>=2.13,<3"' '"pybind11"'
++  src = fetchFromGitHub {
++    owner = "NVIDIA";
++    repo = "cutile-python";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-R5V69nJLQ3/1995ezH1/WuueA6cm1vhKZdOECqbwPbU=";
++  };
 +
-+      sed -i '/cmake_args =/a\\f"-DCUDNN_FRONTEND_USE_SYSTEM_DLPACK=ON",' setup.py
-+    ''
-+    + ''
-+      substituteInPlace python/cudnn/__init__.py \
-+        --replace-fail \
-+          'os.path.join(sysconfig.get_path("purelib"), "nvidia/cudnn/lib/libcudnn.so.*[0-9]")' \
-+          '"${lib.getLib cudaPackages.cudnn}/lib/libcudnn.so"'
-+    '';
++  patches = [
++    ./link-libc.patch
++  ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '"setuptools==80.10.2"' '"setuptools"'
++
++    rm cmake/FindCUDAToolkit.cmake
++    echo "${finalAttrs.version}" >src/cuda/tile/VERSION
++  '';
 +
 +  build-system = [
-+    cmake
-+    ninja
-+    pybind11
 +    setuptools
++  ];
++
++  dependencies = [
++    typing-extensions
 +  ];
 +
 +  dontUseCmakeConfigure = true;
 +
 +  nativeBuildInputs = [
++    cmake
 +    cudaPackages.cuda_nvcc
 +  ];
 +
 +  buildInputs = [
-+    cudaPackages.cuda_cudart
-+    cudaPackages.cuda_nvrtc # nvrtc.h
-+    cudaPackages.cudnn
-+    dlpack
++    cudaPackages.cuda_cudart # cuda.h
 +  ];
 +
-+  propagatedBuildInputs = [
-+    nlohmann_json
-+  ];
++  pythonImportsCheck = [ "cuda.tile" ];
 +
-+  pythonImportsCheck = [ "cudnn" ];
-+
-+  # requires GPU
++  # libcuda.so.1
 +  doCheck = false;
 +  nativeCheckInputs = [
-+    looseversion
 +    pytestCheckHook
 +    torch
 +  ];
 +
-+  enabledTestPaths = [
-+    "test/"
-+  ];
++  env = {
++    CUDA_TILE_CMAKE_DLPACK_PATH = dlpack;
++    CUDA_TILE_CMAKE_XLA_PATH = xla;
++  };
 +
-+  passthru.gpuCheck = nvidia-cudnn-frontend.overridePythonAttrs {
++  passthru.gpuCheck = finalAttrs.finalPackage.overrideAttrs {
 +    requiredSystemFeatures = [ "cuda" ];
 +    doCheck = true;
 +  };
++
++  meta = {
++    description = "CUDA Tile Compiler";
++    homepage = "https://docs.nvidia.com/cuda/cutile-python/";
++    downloadPage = "https://github.com/NVIDIA/cutile-python/tags";
++    changelog = "https://docs.nvidia.com/cuda/cutile-python/generated/release_notes.html";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ prince213 ];
++  };
 +})
+diff --git a/pkgs/development/python-modules/cuda-tile/link-libc.patch b/pkgs/development/python-modules/cuda-tile/link-libc.patch
+new file mode 100644
+index 000000000000..1b90308e008c
+--- /dev/null
++++ b/pkgs/development/python-modules/cuda-tile/link-libc.patch
+@@ -0,0 +1,11 @@
++--- a/cext/CMakeLists.txt
+++++ b/cext/CMakeLists.txt
++@@ -92,7 +92,7 @@
++ endif()
++ 
++ add_library(_cext_shared SHARED module.cpp)
++-target_link_libraries(_cext_shared _cext_static ${Python_LIBRARIES} ${asan_library})
+++target_link_libraries(_cext_shared _cext_static ${Python_LIBRARIES} ${asan_library} c)
++ target_compile_options(_cext_shared PUBLIC ${cext_compile_flags} ${nostdlib_flags})
++ target_include_directories(_cext_shared PRIVATE ${cext_include_dirs})
++ target_link_options(_cext_shared PUBLIC ${cext_link_flags} ${nostdlib_flags} -Wl,--no-undefined)
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2803ff10fc33..8f166896e237 100644
+index 8f166896e237..6f49bc2055e3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11463,6 +11463,8 @@ self: super: with self; {
+@@ -3438,6 +3438,8 @@ self: super: with self; {
  
-   nvdlib = callPackage ../development/python-modules/nvdlib { };
+   cuda-pathfinder = callPackage ../development/python-modules/cuda-pathfinder { };
  
-+  nvidia-cudnn-frontend = callPackage ../development/python-modules/nvidia-cudnn-frontend { };
++  cuda-tile = callPackage ../development/python-modules/cuda-tile { };
 +
-   nvidia-cutlass = callPackage ../development/python-modules/nvidia-cutlass { };
+   cupy = callPackage ../development/python-modules/cupy { };
  
-   nvidia-cutlass-dsl = callPackage ../development/python-modules/nvidia-cutlass-dsl { };
+   curated-tokenizers = callPackage ../development/python-modules/curated-tokenizers { };
