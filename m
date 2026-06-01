@@ -1,51 +1,50 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: 0.0.40 -> 0.0.42
-Date: Mon, 01 Jun 2026 13:09:37 +0000
-Message-ID: <526719.patch.5f567ce58ece@nixpkgs.nixlore.dev>
-In-Reply-To: <526719@nixpkgs.nixlore.dev>
-References: <526719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs_26: 26.2.0 -> 26.3.0
+Date: Mon, 01 Jun 2026 13:12:41 +0000
+Message-ID: <526720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526719/commits/5f567ce58ece474229a4d21e5e9d7133bb94a991
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526720
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.42
-Diff: https://github.com/astral-sh/ty/compare/0.0.40...0.0.42
----
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/nodejs/node/releases/tag/v26.3.0
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 8b1c65bf1be6..29f1b3196dc0 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -17,7 +17,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.40";
-+  version = "0.0.42";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-kdfPnyQXYtf3BDrYCFGfX0bMoPGjRpyH3aUeRZBiUKY=";
-+    hash = "sha256-PTyxx618J08eB1eH8vdmv+R9yU4/LMP9xfk3hvze0/M=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-yUbHTzUGNdpm3b1s/SkcpFGdp7WjN+xO+CVrPPwrh6A=";
-+  cargoHash = "sha256-dYCt0GP4b5qL/acfNe8ufdqF24yTpm5MTsjplMMKClg=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = [ rust-jemalloc-sys ];
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526720
+base-commit: c86cab3c4ab814fec562d3f28433aa9159648128
