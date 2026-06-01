@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lima-full: 2.1.1 -> 2.1.2
-Date: Mon, 01 Jun 2026 15:33:00 +0000
-Message-ID: <526749.patch.054decb03003@nixpkgs.nixlore.dev>
-In-Reply-To: <526749@nixpkgs.nixlore.dev>
-References: <526749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] hyprlandPlugins.hypr-dynamic-cursors: 0-unstable-2026-03-09 -> 0-unstable-2026-05-29
+Date: Mon, 01 Jun 2026 15:33:04 +0000
+Message-ID: <526750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526749/commits/054decb03003c225d12ccc78a7fae1ff91223da2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526750
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lima/source.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #522460.
 
-diff --git a/pkgs/by-name/li/lima/source.nix b/pkgs/by-name/li/lima/source.nix
-index 7b989f69319e..e9fcc3aefe8c 100644
---- a/pkgs/by-name/li/lima/source.nix
-+++ b/pkgs/by-name/li/lima/source.nix
-@@ -4,7 +4,7 @@
- }:
- 
- let
--  version = "2.1.1";
-+  version = "2.1.2";
- in
- {
-   inherit version;
-@@ -13,10 +13,10 @@ in
-     owner = "lima-vm";
-     repo = "lima";
-     tag = "v${version}";
--    hash = "sha256-U054xA3utBcSfpyvsZi4MvgJGNa7QyAYJf9usNXpgXg=";
-+    hash = "sha256-WN0HsSnxLh8MiA9UQoYWnfp5fJyEc6w1XJaencZCsL4=";
-   };
- 
--  vendorHash = "sha256-C4YCuFVXkL5vS6lWZCGkEeZQgAkP55buPDGZ/wvMnAA=";
-+  vendorHash = "sha256-8AksUgle1SlWuALi553TlpZ2qwO+jMA1kZQke91fimU=";
- 
-   meta = {
-     homepage = "https://github.com/lima-vm/lima";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526750
+base-commit: a9b2c5f8661004b70ac9d7417b3d893e62bbc65d
