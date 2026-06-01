@@ -1,56 +1,52 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dovecot: place globals first in rendered config
-Date: Mon, 01 Jun 2026 17:40:55 +0000
-Message-ID: <526068.c4595037287@nixpkgs.nixlore.dev>
-In-Reply-To: <526068@nixpkgs.nixlore.dev>
-References: <526068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_textsearch: 1.2.0 -> 1.3.0
+Date: Mon, 01 Jun 2026 17:44:22 +0000
+Message-ID: <526477.c4595062990@nixpkgs.nixlore.dev>
+In-Reply-To: <526477@nixpkgs.nixlore.dev>
+References: <526477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526068#issuecomment-4595037287
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526477#issuecomment-4595062990
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah yeah I forgot the filter for lists... wouldn't something like this suffice?
+## `nixpkgs-review` result
 
-```diff
-else if isList v then
-       if all isString v then
-         toOption indent n (concatStringsSep " " v)
-       else
--        map (formatKeyValue indent n) v
-+        (map (formatKeyValue indent n) (filter isPrimitive v))
-+        ++ (map (formatKeyValue indent n) (filter (e: !isPrimitive e) v))
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-separate primitive & non-primitive values, then call `formatKeyValue` with them in that order
+Command: `nixpkgs-review pr 526477`
+Commit: `446e7a5382be621be9b61de40a9e23e631db74f3`
 
-so this
+---
+### `x86_64-linux`
 
-```nix
-mixed_list_setting = [
-  "first_item"
-  { two = 2; }
-  3
-  {
-    _section.name = "something";
-    foo = "bar";
-  }
-  "last_item"
-];
-```
+  :white_check_mark: 2 packages built:
 
-gets parsed into
+- postgresqlPackages.pg_textsearch (postgresql17Packages.pg_textsearch)
+- postgresql18Packages.pg_textsearch
 
-```doveconf
-mixed_list_setting = first_item
-mixed_list_setting = 3
-mixed_list_setting = last_item
-mixed_list_setting {
-  two = 2
-}
-mixed_list_setting something {
-  foo = bar
-}
-```
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- postgresqlPackages.pg_textsearch (postgresql17Packages.pg_textsearch)
+- postgresql18Packages.pg_textsearch
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- postgresqlPackages.pg_textsearch (postgresql17Packages.pg_textsearch)
+- postgresql18Packages.pg_textsearch
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- postgresqlPackages.pg_textsearch (postgresql17Packages.pg_textsearch)
+- postgresql18Packages.pg_textsearch
