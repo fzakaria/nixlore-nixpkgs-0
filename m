@@ -1,54 +1,91 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zerostack: init at 1.4.2
-Date: Mon, 01 Jun 2026 13:39:38 +0000
-Message-ID: <526724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zerostack: init at 1.4.2
+Date: Mon, 01 Jun 2026 13:39:39 +0000
+Message-ID: <526724.patch.81c082ce366b@nixpkgs.nixlore.dev>
+In-Reply-To: <526724@nixpkgs.nixlore.dev>
+References: <526724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526724/commits/81c082ce366b33f563b1e76d11f619b4f6a0d3b7
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minimalistic coding agent written in Rust, optimized for memory footprint and performance
-
-https://github.com/gi-dellav/zerostack
-
-This package and PR description were drafted with AI assistance (Claude); I reviewed, built, and tested everything myself.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude (claude.ai) model Claude Opus 4.8
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526724
-base-commit: cdc94f6de75962ea073b11d6596a908cfa18b2aa
+ pkgs/by-name/ze/zerostack/package.nix | 65 +++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/ze/zerostack/package.nix
+
+diff --git a/pkgs/by-name/ze/zerostack/package.nix b/pkgs/by-name/ze/zerostack/package.nix
+new file mode 100644
+index 000000000000..d59992388d75
+--- /dev/null
++++ b/pkgs/by-name/ze/zerostack/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "zerostack";
++  version = "1.4.2";
++
++  src = fetchFromGitHub {
++    owner = "gi-dellav";
++    repo = "zerostack";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-hwUZCy+rB/jtGpo96vm3yDAKoNB481pG3vkp4O/yYsI=";
++  };
++
++  cargoHash = "sha256-QK/zk1Z1ZJ/pTAH4dzrsAkIPUyT5+SaAkmVZVkVZ3KU=";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    # Required by the aws-lc-sys build script (rustls TLS backend pulled in
++    # transitively via reqwest/rig). pkg-config is used by the *-sys crates
++    # to probe for system libraries.
++    cmake
++    pkg-config
++  ];
++
++  # cmake here is only invoked from a crate build script, not to configure
++  # this project, so the cmake setup-hook's configurePhase must be disabled.
++  dontUseCmakeConfigure = true;
++
++  # Upstream's .cargo/config.toml pins the mold linker via
++  # -fuse-ld=mold, which isn't present in the nixpkgs build sandbox.
++  # It's only a local dev-speed optimization, so drop the override and
++  # use the default toolchain.
++  postPatch = ''
++    rm .cargo/config.toml
++  '';
++
++  passthru.updateScript = nix-update-script {
++    # Upstream also publishes -rcN prerelease tags (e.g. v1.4.0-rc2); only
++    # track stable vX.Y.Z releases.
++    extraArgs = [
++      "--version-regex"
++      "^v([0-9.]+)$"
++    ];
++  };
++
++  meta = {
++    description = "Minimalistic coding agent optimized for memory footprint and performance";
++    homepage = "https://github.com/gi-dellav/zerostack";
++    changelog = "https://github.com/gi-dellav/zerostack/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ magnetophon ];
++    mainProgram = "zerostack";
++    platforms = lib.platforms.unix;
++  };
++})
