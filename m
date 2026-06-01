@@ -1,15 +1,32 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
-Date: Sun, 31 May 2026 21:07:07 +0000
-Message-ID: <490985.c4588102514@nixpkgs.nixlore.dev>
-In-Reply-To: <490985@nixpkgs.nixlore.dev>
-References: <490985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goffice: 0.10.59 -> 0.10.61
+Date: Mon, 01 Jun 2026 00:07:12 +0000
+Message-ID: <490626.c4588642107@nixpkgs.nixlore.dev>
+In-Reply-To: <490626@nixpkgs.nixlore.dev>
+References: <490626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#issuecomment-4588102514
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490626#issuecomment-4588642107
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you prefer I can just make the changes myself and contribute to the PR directly/give you the code so you can make the commit yourself
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 490626`
+Commit: `940142dd3d716e3a72336967f2e516147a5d2cda`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- abiword
+- diffoscope
+- fzf-preview
+- gnumeric
+- goffice
+- nip2
