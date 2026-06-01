@@ -1,32 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.chromadb: 1.5.8 -> 1.5.9
-Date: Mon, 01 Jun 2026 20:38:03 +0000
-Message-ID: <526852.c4596322233@nixpkgs.nixlore.dev>
-In-Reply-To: <526852@nixpkgs.nixlore.dev>
-References: <526852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] augustus-go: 0.0.8 -> 0.0.10
+Date: Mon, 01 Jun 2026 20:39:14 +0000
+Message-ID: <526639.r4404548730@nixpkgs.nixlore.dev>
+In-Reply-To: <526639@nixpkgs.nixlore.dev>
+References: <526639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526852#issuecomment-4596322233
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526639#pullrequestreview-4404548730
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 526852`
-Commit: `776944795876fb3961342387c6a2e7ee895734cc`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.chromadb
-- python313Packages.langchain-chroma
-- python313Packages.llama-index-vector-stores-chroma
-- python314Packages.chromadb
-- python314Packages.langchain-chroma
-- seagoat
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
