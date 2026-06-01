@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libipld: 3.3.2 -> 3.4.1
-Date: Mon, 01 Jun 2026 19:44:49 +0000
-Message-ID: <526564.r4404146143@nixpkgs.nixlore.dev>
-In-Reply-To: <526564@nixpkgs.nixlore.dev>
-References: <526564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcdada: 0.6.1 -> 0.6.4
+Date: Mon, 01 Jun 2026 19:45:21 +0000
+Message-ID: <526566.r4404149512@nixpkgs.nixlore.dev>
+In-Reply-To: <526566@nixpkgs.nixlore.dev>
+References: <526566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526564#pullrequestreview-4404146143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526566#pullrequestreview-4404149512
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
