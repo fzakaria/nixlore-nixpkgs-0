@@ -1,21 +1,15 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recordbox: 0.10.4 -> 0.11.0
-Date: Mon, 01 Jun 2026 18:45:41 +0000
-Message-ID: <522772.r4403789739@nixpkgs.nixlore.dev>
-In-Reply-To: <522772@nixpkgs.nixlore.dev>
-References: <522772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chatzone-desktop: migrate from bundled Electron to packaged
+Date: Mon, 01 Jun 2026 19:33:18 +0000
+Message-ID: <522724.c4595831300@nixpkgs.nixlore.dev>
+In-Reply-To: <522724@nixpkgs.nixlore.dev>
+References: <522724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522772#pullrequestreview-4403789739
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522724#issuecomment-4595831300
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-also tried it locally on x86_64-linux, LGTM :) 
-
-applying backport since it's failing on 26.05: https://hydra.nixos.org/job/nixos/release-26.05/nixpkgs.recordbox.x86_64-linux
-
-Reviewed-by: nekowinston <nekowinston@users.noreply.github.com>
+@SuperSandro2000, hi! Please take a look at the changes above
