@@ -1,17 +1,22 @@
-From: "marsiwiec" <marsiwiec@users.noreply.github.com>
+From: "nicdumz" <nicdumz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] positron-bin: 2026.02.1-5 -> 2026.06.0-211
-Date: Mon, 01 Jun 2026 20:33:36 +0000
-Message-ID: <518396.rc3337007149@nixpkgs.nixlore.dev>
-In-Reply-To: <518396.rc3336889631@nixpkgs.nixlore.dev>
-References: <518396@nixpkgs.nixlore.dev> <518396.rc3336889631@nixpkgs.nixlore.dev>
+Subject: Re: niri: black screen/no output when started from display manager
+Date: Mon, 01 Jun 2026 21:13:01 +0000
+Message-ID: <518280.c4596562694@nixpkgs.nixlore.dev>
+In-Reply-To: <518280@nixpkgs.nixlore.dev>
+References: <518280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518396#discussion_r3337007149
-X-GitHub-Login: marsiwiec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518280#issuecomment-4596562694
+X-GitHub-Login: nicdumz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/positron-bin/package.nix b/pkgs/by-name/po/positron-bin/package.nix
+sddm+hyprland is also hosed as of 26.05, with no particularly glaring error messages (AMD RX 7900 XTX)
 
-Great, thanks. I have corrected the code.
+Some things I've noticed:
+
+* `programs.hyprland.withUWSM = true;` is an efficient workaround
+* Catppuccin third-party theme uses LUA for hyprland so `catppuccin.hyprland.enable = false;` or a full conversion of hyprland from hyprlang to lua is needed to avoid hyprland errors/warning (but this doesnt break hyprland)
+
+https://github.com/nixos/nixpkgs/issues/523332 feels somewhat related.
