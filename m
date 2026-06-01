@@ -1,23 +1,21 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: use baseUrl from official install script
-Date: Mon, 01 Jun 2026 06:08:41 +0000
-Message-ID: <526399.r4398796888@nixpkgs.nixlore.dev>
-In-Reply-To: <526399@nixpkgs.nixlore.dev>
-References: <526399@nixpkgs.nixlore.dev>
+Subject: Re: nixos/programs/ssh: unable to use libykcs11.so or opensc-pkcs11.so since NixOS 26.05
+Date: Mon, 01 Jun 2026 06:16:14 +0000
+Message-ID: <526515.c4590027005@nixpkgs.nixlore.dev>
+In-Reply-To: <526515@nixpkgs.nixlore.dev>
+References: <526515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526399#pullrequestreview-4398796888
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526515#issuecomment-4590027005
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi @erdnaxe,
 
-LGTM, verified the install.sh from claude.ai uses:
-
+do you have the environment variable `SSH_ASKPASS` set? Something like this, then try your ssh command again:
 ```
-DOWNLOAD_BASE_URL="https://downloads.claude.ai/claude-code-releases"
+export SSH_ASKPASS=$(nix-build '<nixpkgs>' -A lxqt.lxqt-openssh-askpass --no-out-link)/bin/lxqt-openssh-askpass
+export SSH_ASKPASS_REQUIRE=force
 ```
-
-Reviewed-by: markus1189 <markus1189@users.noreply.github.com>
