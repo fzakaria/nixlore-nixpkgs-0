@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warmup-s3-archives: 1.2.0 -> 1.2.1
-Date: Mon, 01 Jun 2026 19:40:17 +0000
-Message-ID: <526797.merged.1780342817@nixpkgs.nixlore.dev>
-In-Reply-To: <526797@nixpkgs.nixlore.dev>
-References: <526797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobgp: 4.5.0 -> 4.6.0
+Date: Mon, 01 Jun 2026 19:40:27 +0000
+Message-ID: <526652.r4404118128@nixpkgs.nixlore.dev>
+In-Reply-To: <526652@nixpkgs.nixlore.dev>
+References: <526652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526797
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526652#pullrequestreview-4404118128
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9de4d6fd9a015a2044f019d8c557d363432d50dd.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
