@@ -1,19 +1,23 @@
-From: "dav-wolff" <dav-wolff@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/immich: add machine-learning acceleration options
-Date: Mon, 01 Jun 2026 15:59:25 +0000
-Message-ID: <516980.r4402646784@nixpkgs.nixlore.dev>
-In-Reply-To: <516980@nixpkgs.nixlore.dev>
-References: <516980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efficient-compression-tool: fix segfault with gcc15
+Date: Mon, 01 Jun 2026 18:45:21 +0000
+Message-ID: <517041.rc3336413117@nixpkgs.nixlore.dev>
+In-Reply-To: <517041.rc3211644142@nixpkgs.nixlore.dev>
+References: <517041@nixpkgs.nixlore.dev> <517041.rc3211644142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516980#pullrequestreview-4402646784
-X-GitHub-Login: dav-wolff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517041#discussion_r3336413117
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ef/efficient-compression-tool/package.nix b/pkgs/by-name/ef/efficient-compression-tool/package.nix
+> @@ -22,6 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      fetchSubmodules = true;
+>    };
+>  
+> +  patches = [
+> +    ./ect-gcc-15-O3-fix.patch
 
-I think it would be nice for this option to be compatible with downstream changes in people's overlays. For example, I override some of the python dependencies of immich-machine-learning to get it running on an older CPU.
-
-Maybe you could even move this change into the immich-machine-learning package and add an `acceleration` argument to that package to select which acceleration to use.
+Done.
