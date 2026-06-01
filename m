@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "birkb" <birkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nengo-gui: 0.4.9 -> 0.6.0
-Date: Mon, 01 Jun 2026 05:16:29 +0000
-Message-ID: <526618.patch.28e92484ee91@nixpkgs.nixlore.dev>
-In-Reply-To: <526618@nixpkgs.nixlore.dev>
-References: <526618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Samba4 missing python cryptography
+Date: Mon, 01 Jun 2026 05:16:37 +0000
+Message-ID: <526619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526618/commits/28e92484ee914b3f0405c020c3f7bf9f69a4f354
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526619
+X-GitHub-Login: birkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nengo-gui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`python3Packages.cryptography` package and related tests added
 
-diff --git a/pkgs/by-name/ne/nengo-gui/package.nix b/pkgs/by-name/ne/nengo-gui/package.nix
-index a61fa2b12bbd..4dae2a5ba341 100644
---- a/pkgs/by-name/ne/nengo-gui/package.nix
-+++ b/pkgs/by-name/ne/nengo-gui/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "nengo-gui";
--  version = "0.4.9";
-+  version = "0.6.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "nengo";
-     repo = "nengo-gui";
-     tag = "v${version}";
--    sha256 = "sha256-aBi4roe9pqPmpbW5zrbDoIvyH5mTKgIzL2O5j1+VBMY=";
-+    sha256 = "sha256-nm5rHXKTzVxrhEJ/ajEFC7yMzYicn+5ubeB2fHhoLys=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [ nengo ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526619
+base-commit: fe327712db0e01d9a6ee0a25028c39bb83aa28f9
