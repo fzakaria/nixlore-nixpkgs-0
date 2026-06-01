@@ -1,48 +1,83 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gegl: 0.4.68 -> 0.4.70
-Date: Mon, 01 Jun 2026 04:51:28 +0000
-Message-ID: <526475.c4589644891@nixpkgs.nixlore.dev>
-In-Reply-To: <526475@nixpkgs.nixlore.dev>
-References: <526475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] livebook: 0.18.6 -> 0.19.8; fix build
+Date: Mon, 01 Jun 2026 05:10:18 +0000
+Message-ID: <526444.c4589724995@nixpkgs.nixlore.dev>
+In-Reply-To: <526444@nixpkgs.nixlore.dev>
+References: <526444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526475#issuecomment-4589644891
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526444#issuecomment-4589724995
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 526475`
-Commit: `15e9f0f6c271ec12ca9e704f00ff2b3f8718f4d7`
+Command: `nixpkgs-review pr 526444`
+Commit: [`cf27100ad816ccd9d433a28691d53bef20dd48fd`](https://github.com/NixOS/nixpkgs/commit/cf27100ad816ccd9d433a28691d53bef20dd48fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cf27100ad816ccd9d433a28691d53bef20dd48fd..pull/526444/head))
+Merge: [`9bbaa97022086f129a0e74c12717293b7b18fbb8`](https://github.com/NixOS/nixpkgs/commit/9bbaa97022086f129a0e74c12717293b7b18fbb8)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/26735334131
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 22 packages built:
+  :x: 2 packages failed to build:
 
-- babl
-- ctx
-- gegl
-- gimp (gimpPlugins.gimp)
-- gimp-with-plugins
-- gimp2 (gimp2Plugins.gimp)
-- gimp2-with-plugins
-- gimp2Plugins.bimp
-- gimp2Plugins.farbfeld
-- gimp2Plugins.fourier
-- gimp2Plugins.gimplensfun
-- gimp2Plugins.gmic
-- gimp2Plugins.lightning
-- gimp2Plugins.lqrPlugin
-- gimp2Plugins.texturize
-- gimp2Plugins.waveletSharpen
-- gimpPlugins.gmic
-- gimpPlugins.lightning
-- gimpPlugins.resynthesizer
-- gnome-photos
-- toppler
-- xapp-thumbnailers
+- beam29Packages.livebook
+- beamMinimal29Packages.livebook
+
+  :white_check_mark: 4 packages built:
+
+- beam27Packages.livebook
+- beam28Packages.livebook
+- beamMinimal27Packages.livebook
+- livebook (beamMinimal28Packages.livebook)
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- beam29Packages.livebook
+- beamMinimal29Packages.livebook
+
+  :white_check_mark: 4 packages built:
+
+- beam27Packages.livebook
+- beam28Packages.livebook
+- beamMinimal27Packages.livebook
+- livebook (beamMinimal28Packages.livebook)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- beam29Packages.livebook
+- beamMinimal29Packages.livebook
+
+  :white_check_mark: 4 packages built:
+
+- beam27Packages.livebook
+- beam28Packages.livebook
+- beamMinimal27Packages.livebook
+- livebook (beamMinimal28Packages.livebook)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- beam29Packages.livebook
+- beamMinimal29Packages.livebook
+
+  :white_check_mark: 4 packages built:
+
+- beam27Packages.livebook
+- beam28Packages.livebook
+- beamMinimal27Packages.livebook
+- livebook (beamMinimal28Packages.livebook)
