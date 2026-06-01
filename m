@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-gnome-theme: 149.1 -> 150
-Date: Mon, 01 Jun 2026 21:26:13 +0000
-Message-ID: <526157.c4596644677@nixpkgs.nixlore.dev>
-In-Reply-To: <526157@nixpkgs.nixlore.dev>
-References: <526157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] various: update source to resolve redirection
+Date: Mon, 01 Jun 2026 21:46:08 +0000
+Message-ID: <526549.r4404912465@nixpkgs.nixlore.dev>
+In-Reply-To: <526549@nixpkgs.nixlore.dev>
+References: <526549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526157#issuecomment-4596644677
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526549#pullrequestreview-4404912465
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #526880
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
