@@ -1,17 +1,17 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avm: init at 1.0.0
-Date: Mon, 01 Jun 2026 15:11:53 +0000
-Message-ID: <526548.r4402369450@nixpkgs.nixlore.dev>
-In-Reply-To: <526548@nixpkgs.nixlore.dev>
-References: <526548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: revert hostile dotlambda rename
+Date: Mon, 01 Jun 2026 15:40:38 +0000
+Message-ID: <526327.r4402583267@nixpkgs.nixlore.dev>
+In-Reply-To: <526327@nixpkgs.nixlore.dev>
+References: <526327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526548#pullrequestreview-4402369450
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526327#pullrequestreview-4402583267
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: tomasriveral <tomasriveral@users.noreply.github.com>
+IMO, as expressed in https://github.com/NixOS/nixpkgs/issues/516544#issuecomment-4373463147, the original change does not break anything that needs our protection, nor violate any useful trust. I do not believe there's anything wrong with its intent. Besides, if anyone is to edit this entry, I'd rather it be @dotlambda themselves...
