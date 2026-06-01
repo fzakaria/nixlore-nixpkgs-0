@@ -1,15 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] python3Packages.plover: reference to `python3Packages.plover_5` instead of `python3Packages.plover_4`
-Date: Mon, 01 Jun 2026 17:37:43 +0000
-Message-ID: <526779.merged.1780335463@nixpkgs.nixlore.dev>
-In-Reply-To: <526779@nixpkgs.nixlore.dev>
-References: <526779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etlegacy-unwrapped: 2.83.2 -> 2.84.0
+Date: Mon, 01 Jun 2026 17:38:09 +0000
+Message-ID: <526742.c4595017401@nixpkgs.nixlore.dev>
+In-Reply-To: <526742@nixpkgs.nixlore.dev>
+References: <526742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526779
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526742#issuecomment-4595017401
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 4f8f2f16ac78efc4315de033d13b675157403c27.
+If I understand the failure correctly, then the CMAKE build tries to compile both `{aarch64,x86_64}-darwin` in the same derivation, and then fails in the linking stage as the dependencies are only provided for the current platform by nix.
+
+@drupol Are you familiar with the supported CMAKE flags, is it possible to restrict the build system to only build for the active build platform in nix?
