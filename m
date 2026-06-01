@@ -1,15 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koreader: 2025.10 -> 2026.03
-Date: Mon, 01 Jun 2026 09:09:04 +0000
-Message-ID: <526667.c4591129355@nixpkgs.nixlore.dev>
-In-Reply-To: <526667@nixpkgs.nixlore.dev>
-References: <526667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-python-client: 0.28.4 -> 0.29.0
+Date: Mon, 01 Jun 2026 09:10:35 +0000
+Message-ID: <526651.c4591139773@nixpkgs.nixlore.dev>
+In-Reply-To: <526651@nixpkgs.nixlore.dev>
+References: <526651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526667#issuecomment-4591129355
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526651#issuecomment-4591139773
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-converted to draft, because the GUI fails to open... debugging
+@NixOS/nixpkgs-merge-bot merge
