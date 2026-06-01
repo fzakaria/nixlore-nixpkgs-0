@@ -1,40 +1,27 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gocryptfs: fuse -> fuse3
-Date: Mon, 01 Jun 2026 09:14:06 +0000
-Message-ID: <526670.patch.8659d4fd7349@nixpkgs.nixlore.dev>
-In-Reply-To: <526670@nixpkgs.nixlore.dev>
-References: <526670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.difftastic-nvim: init at 0.0.9
+Date: Mon, 01 Jun 2026 09:18:19 +0000
+Message-ID: <526605.rc3332995356@nixpkgs.nixlore.dev>
+In-Reply-To: <526605.patch.2fb8f5e5a4c3@nixpkgs.nixlore.dev>
+References: <526605@nixpkgs.nixlore.dev> <526605.patch.2fb8f5e5a4c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526670/commits/8659d4fd7349b10e4840e3c144b7836c89ffcc4c
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526605#discussion_r3332995356
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gocryptfs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/difftastic-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/difftastic-nvim/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  };
+> +in
+> +vimUtils.buildVimPlugin {
+> +  pname = "difftastic-nvim";
+> +  inherit version src;
+> +  dependencies = [
+> +    vimPlugins.nui-nvim
+> +    vimPlugins.snacks-nvim
 
-diff --git a/pkgs/by-name/go/gocryptfs/package.nix b/pkgs/by-name/go/gocryptfs/package.nix
-index bb1d70ff710f..6b5b89df4826 100644
---- a/pkgs/by-name/go/gocryptfs/package.nix
-+++ b/pkgs/by-name/go/gocryptfs/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
--  fuse,
-+  fuse3,
-   makeWrapper,
-   openssl,
-   pandoc,
-@@ -59,7 +59,7 @@ buildGoModule (finalAttrs: {
-   # as the setuid wrapper is required to use gocryptfs as non-root on NixOS
-   postInstall = ''
-     wrapProgram $out/bin/gocryptfs \
--      --suffix PATH : ${lib.makeBinPath [ fuse ]}
-+      --suffix PATH : ${lib.makeBinPath [ fuse3 ]}
-     ln -s $out/bin/gocryptfs $out/bin/mount.fuse.gocryptfs
-   '';
- 
+issue: snacks.nvim is an optional dependency.
