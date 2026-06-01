@@ -1,15 +1,34 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] Merge release-26.05 into staging-nixos-26.05
-Date: Mon, 01 Jun 2026 21:23:21 +0000
-Message-ID: <526877.patch.aedf909ff44d@nixpkgs.nixlore.dev>
-In-Reply-To: <526877@nixpkgs.nixlore.dev>
-References: <526877@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] linux_5_10: 5.10.257 -> 5.10.258
+Date: Mon, 01 Jun 2026 21:23:22 +0000
+Message-ID: <526876.patch.1bf4245a9b52@nixpkgs.nixlore.dev>
+In-Reply-To: <526876@nixpkgs.nixlore.dev>
+References: <526876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526877/commits/aedf909ff44d192d6855cff7baf44aa273e5f103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526876/commits/1bf4245a9b5237de8bba263aef5c58419ef40dfa
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit aedf909ff44d192d6855cff7baf44aa273e5f103 is a merge and has no patch of its own.]
+(cherry picked from commit d07b0d9dacbe69dd061c3d738b60c58e9a9db9f4)
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index eac04ed0a54b..f2e87f79b99c 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -15,8 +15,8 @@
+         "lts": true
+     },
+     "5.10": {
+-        "version": "5.10.257",
+-        "hash": "sha256:1lghcrxc1fqarvym03jrcda2a3labc887ci9yjqgbmv3nphzvc88",
++        "version": "5.10.258",
++        "hash": "sha256:1rdldzb3g33v6zvcmxafqpkjgqpp4n5qlxwb77wfd5jpzhgcnz4y",
+         "lts": true
+     },
+     "6.6": {
