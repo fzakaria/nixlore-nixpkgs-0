@@ -1,8 +1,8 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/documentation: use config.nix.package
-Date: Mon, 01 Jun 2026 07:44:42 +0000
-Message-ID: <481114.closed.1780299882@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 07:44:48 +0000
+Message-ID: <481114.reopened.1780299888@nixpkgs.nixlore.dev>
 In-Reply-To: <481114@nixpkgs.nixlore.dev>
 References: <481114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
