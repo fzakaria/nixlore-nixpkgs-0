@@ -1,27 +1,29 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Assimp UV Channel FBXExporter.cpp WriteObjects divide by zero
-Date: Mon, 01 Jun 2026 09:38:27 +0000
-Message-ID: <526679@nixpkgs.nixlore.dev>
+Subject: Assimp glTF2Asset.h LazyDict null pointer dereference
+Date: Mon, 01 Jun 2026 09:38:28 +0000
+Message-ID: <526680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526680
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-10201](https://nvd.nist.gov/vuln/detail/CVE-2026-10201)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1807)
+- [CVE-2026-10199](https://nvd.nist.gov/vuln/detail/CVE-2026-10199)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1808)
 
 ## Description
 
-A vulnerability was determined in Assimp up to 6.0.4. This vulnerability affects the function FBXExporter::WriteObjects of the file FBXExporter.cpp of the component UV Channel Handler. Executing a manipulation can lead to divide by zero. The attack needs to be launched locally. The exploit has been publicly disclosed and may be utilized. Applying a patch is advised to resolve this issue. The project tagged the reported issue as bug.
+A vulnerability has been found in Assimp up to 6.0.4. Affected by this issue is the function glTF2::LazyDict in the library glTF2Asset.h. Such manipulation of the argument operator[] leads to null pointer dereference. The attack must be carried out locally. The exploit has been disclosed to the public and may be used. The name of the patch is d24b85319bd70c65883a2b96613e07e23fb95981. It is best practice to apply a patch to resolve this issue.
 
 ## References
 
-- [VDB-367481 | Assimp UV Channel FBXExporter.cpp WriteObjects divide by zero](https://vuldb.com/vuln/367481) (`vdb-entry`, `technical-description`)
-- https://github.com/assimp/assimp/issues/6613 (`issue-tracking`)
-- https://github.com/user-attachments/files/27153727/poc.zip (`exploit`)
+- [VDB-367479 | Assimp glTF2Asset.h LazyDict null pointer dereference](https://vuldb.com/vuln/367479) (`vdb-entry`, `technical-description`)
+- https://github.com/assimp/assimp/issues/6611 (`issue-tracking`)
+- https://github.com/assimp/assimp/pull/6646 (`patch`, `issue-tracking`)
+- https://github.com/user-attachments/files/27194148/poc.zip (`exploit`)
+- https://github.com/assimp/assimp/commit/d24b85319bd70c65883a2b96613e07e23fb95981 (`patch`)
 
 **1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
@@ -62,4 +64,4 @@ Affected packages
 - `assimp` (6.0.2@nixos-25.11, 6.0.4@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/526679
+GitHub: https://github.com/NixOS/nixpkgs/issues/526680
