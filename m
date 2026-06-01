@@ -1,17 +1,30 @@
-From: "oskarwires" <oskarwires@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: use baseUrl from official install script
-Date: Mon, 01 Jun 2026 09:52:28 +0000
-Message-ID: <526399.r4400163153@nixpkgs.nixlore.dev>
-In-Reply-To: <526399@nixpkgs.nixlore.dev>
-References: <526399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avm: init at 1.0.0
+Date: Mon, 01 Jun 2026 10:07:26 +0000
+Message-ID: <526548.rc3333286401@nixpkgs.nixlore.dev>
+In-Reply-To: <526548.patch.aaad7f797d95@nixpkgs.nixlore.dev>
+References: <526548@nixpkgs.nixlore.dev> <526548.patch.aaad7f797d95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526399#pullrequestreview-4400163153
-X-GitHub-Login: oskarwires
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526548#discussion_r3333286401
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/av/avm/package.nix b/pkgs/by-name/av/avm/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "avm";
+> +  version = "1.0.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "AOMediaCodec";
+> +    repo = "avm";
+> +    rev = "v${finalAttrs.version}";
 
-Reviewed-by: oskarwires <oskarwires@users.noreply.github.com>
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
+tag is prefered over rev
