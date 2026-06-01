@@ -1,21 +1,15 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/programs/ssh: unable to use libykcs11.so or opensc-pkcs11.so since NixOS 26.05
-Date: Mon, 01 Jun 2026 06:16:14 +0000
-Message-ID: <526515.c4590027005@nixpkgs.nixlore.dev>
-In-Reply-To: <526515@nixpkgs.nixlore.dev>
-References: <526515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mympd: 25.0.2 -> 25.1.0
+Date: Mon, 01 Jun 2026 06:17:02 +0000
+Message-ID: <526480.merged.1780294622@nixpkgs.nixlore.dev>
+In-Reply-To: <526480@nixpkgs.nixlore.dev>
+References: <526480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526515#issuecomment-4590027005
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526480
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @erdnaxe,
-
-do you have the environment variable `SSH_ASKPASS` set? Something like this, then try your ssh command again:
-```
-export SSH_ASKPASS=$(nix-build '<nixpkgs>' -A lxqt.lxqt-openssh-askpass --no-out-link)/bin/lxqt-openssh-askpass
-export SSH_ASKPASS_REQUIRE=force
-```
+Merged into master as 5b6d14810ace83bbc26b41faf64496194d56fdc0.
