@@ -1,26 +1,29 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: add ability to use alternative gui toolkits
-Date: Mon, 01 Jun 2026 11:29:41 +0000
-Message-ID: <526194.rc3333753520@nixpkgs.nixlore.dev>
-In-Reply-To: <526194.patch.6ea498c44836@nixpkgs.nixlore.dev>
-References: <526194@nixpkgs.nixlore.dev> <526194.patch.6ea498c44836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] wayle: 0.4.1 -> 0.6.0
+Date: Mon, 01 Jun 2026 11:30:05 +0000
+Message-ID: <526528.c4592149428@nixpkgs.nixlore.dev>
+In-Reply-To: <526528@nixpkgs.nixlore.dev>
+References: <526528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526194#discussion_r3333753520
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526528#issuecomment-4592149428
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-> @@ -140,6 +140,12 @@ stdenv.mkDerivation (finalAttrs: {
->    ++ lib.optionals stdenv.hostPlatform.isLinux [
->      libpulseaudio.dev
->      qt6Packages.qtwayland
-> +  ]
-> +  ++ lib.optionals (withGtk && stdenv.hostPlatform.isLinux) [
+@PerchunPak wants to merge this PR.
 
-I'm guessing `qt6Packages.qtwayland` isn't required for the GTK interface? The general linux array will need adjusting.
-Same for `qt6Packages.qtbase` `qt6Packages.qtmultimedia`
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PerchunPak is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: PerchunPak is a maintainer of all touched packages on the release-26.05 branch.
 
-`qt6Packages.wrapQtAppsHook` probably also could be optional
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
