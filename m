@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Conor" <conorboyle07@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] glaze: 7.7.0 -> 7.7.1
-Date: Mon, 01 Jun 2026 18:48:56 +0000
-Message-ID: <526829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glaze: 7.7.0 -> 7.7.1
+Date: Mon, 01 Jun 2026 18:48:57 +0000
+Message-ID: <526829.patch.49b60a6c47f4@nixpkgs.nixlore.dev>
+In-Reply-To: <526829@nixpkgs.nixlore.dev>
+References: <526829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526829/commits/49b60a6c47f4f68dff96b5d5d88e805e8906180c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525924.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 03f15a1233ca2ff3cccf4c0acc4aa08b2aab1f90)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526829
-base-commit: 9cb7933d64398c58af87c7bbfbc038be900e585d
+ pkgs/by-name/gl/glaze/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
+index ee8a4aba63ba..5bdb15fb4c67 100644
+--- a/pkgs/by-name/gl/glaze/package.nix
++++ b/pkgs/by-name/gl/glaze/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "glaze";
+-  version = "7.7.0";
++  version = "7.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "stephenberry";
+     repo = "glaze";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CxuNDOjdF6zYs0zRptqNJgfQondUSaN1AZanksG4U8s=";
++    hash = "sha256-CfN2mv1s+yv2HvRLBZhHUHBNfsgRzTT7USNYkkahh8M=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
