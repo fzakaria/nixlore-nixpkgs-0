@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] figurine: 2.0.0 -> 2.1.1
-Date: Mon, 01 Jun 2026 22:01:52 +0000
-Message-ID: <526898.patch.aac4dd963bd2@nixpkgs.nixlore.dev>
-In-Reply-To: <526898@nixpkgs.nixlore.dev>
-References: <526898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/avahi-daemon: disable the full mDNS NSS module by default
+Date: Mon, 01 Jun 2026 22:02:05 +0000
+Message-ID: <526821.rc3337427935@nixpkgs.nixlore.dev>
+In-Reply-To: <526821.rc3336834942@nixpkgs.nixlore.dev>
+References: <526821@nixpkgs.nixlore.dev> <526821.rc3336834942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526898/commits/aac4dd963bd26c01f21b2b452f6f26e862a21d2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526821#discussion_r3337427935
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/figurine/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
+> @@ -262,6 +262,28 @@ in
+>        '';
+>      };
+>  
+> +    nssmdns_full = lib.mkOption {
+> +      type = lib.types.bool;
+> +      default = false;
 
-diff --git a/pkgs/by-name/fi/figurine/package.nix b/pkgs/by-name/fi/figurine/package.nix
-index 51b850c51a4b..5007a27b0d69 100644
---- a/pkgs/by-name/fi/figurine/package.nix
-+++ b/pkgs/by-name/fi/figurine/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "figurine";
--  version = "2.0.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "arsham";
-     repo = "figurine";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-U25nbXr8SuSgMq1Nqk/7Ci4tKoWAyccv8j4aTIEox3k=";
-+    hash = "sha256-5UCvC3gweOqEzJdTob0mgmljMneYZ4m3G9SD03Xg9tM=";
-   };
- 
--  vendorHash = "sha256-CdiHPN0zfOedsz2M6JWFMQpG70vxLbKj//WkKyN58AQ=";
-+  vendorHash = "sha256-4A40TbUeqsw7RHO/1qbAURE1ntarh2GmtPgE7dglGoc=";
- 
-   ldflags = [
-     "-s"
+There're quite a few places where we use `stateVersion` to avoid breaking config, too. IMO it's fine to break loudly (warning/evaluation error/build error) but silently changing behaviour should be avoided.
