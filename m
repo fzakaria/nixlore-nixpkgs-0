@@ -1,56 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modrinth-app-unwrapped: 0.13.17 -> 0.14.2
-Date: Mon, 01 Jun 2026 22:03:06 +0000
-Message-ID: <526901.patch.d9042209bbad@nixpkgs.nixlore.dev>
-In-Reply-To: <526901@nixpkgs.nixlore.dev>
-References: <526901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] open-vm-tools: fix strictDeps inputs
+Date: Mon, 01 Jun 2026 22:03:58 +0000
+Message-ID: <526851.c4596874483@nixpkgs.nixlore.dev>
+In-Reply-To: <526851@nixpkgs.nixlore.dev>
+References: <526851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526901/commits/d9042209bbad18ce22e1d2e053b503e1909c3a02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526851#issuecomment-4596874483
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/modrinth-app-unwrapped/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-index 99a6e03c8abe..9e8a465665d6 100644
---- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-+++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-@@ -31,13 +31,13 @@ in
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "modrinth-app-unwrapped";
--  version = "0.13.17";
-+  version = "0.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "modrinth";
-     repo = "code";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Qn4IlqJagLoIcP9p9QdKzu2wdcBDLvfq/2sgVwIjbm4=";
-+    hash = "sha256-j4HaBmWzCFAmkzeEWln+nSwNuvlv5zmwf89ClGqCvus=";
-   };
- 
-   patches = [
-@@ -67,7 +67,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '1.0.0-local' '${finalAttrs.version}'
-   '';
- 
--  cargoHash = "sha256-iI1AjFApd9fzss3hSVJLofHLZ6SJqUccHJ7PHqtBk+k=";
-+  cargoHash = "sha256-VKz06Z3bFuJrzNEeIF6O4N0Mju1RtuZVQfw2ONIBwmg=";
- 
-   mitmCache = gradle.fetchDeps {
-     inherit (finalAttrs) pname;
-@@ -78,7 +78,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-oPZt68SosRgzl50VR/xWozcc0weQKiY6T1UcvgMRq1M=";
-+    hash = "sha256-bBXnRtFeMzBr3XvXqYsY2iGHD7q4qDrPhxW163N0MTo=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526851`
+Commit: `bb963a164760daf65ea852870bba3cf9feafc075`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- open-vm-tools
+- open-vm-tools-headless
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- open-vm-tools
+- open-vm-tools-headless
