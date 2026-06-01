@@ -1,17 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rhodium-libre, vt323, ostrich-sans, zilla-slab, drafting-mono: use installFonts hook
-Date: Sun, 31 May 2026 22:42:28 +0000
-Message-ID: <525524.r4397720761@nixpkgs.nixlore.dev>
-In-Reply-To: <525524@nixpkgs.nixlore.dev>
-References: <525524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varnish60: drop
+Date: Mon, 01 Jun 2026 00:38:03 +0000
+Message-ID: <525499.merged.1780274283@nixpkgs.nixlore.dev>
+In-Reply-To: <525499@nixpkgs.nixlore.dev>
+References: <525499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525524#pullrequestreview-4397720761
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525499
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-`rhodium-libre` still has an installPhase it should not
+Merged into master as 3993ad9cb11f3cae1c841799cc7af7bdaa358af9.
