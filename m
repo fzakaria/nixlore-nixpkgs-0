@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.videoclip: 0.2-unstable-2026-01-22 -> 0.2-unstable-2026-05-31
-Date: Mon, 01 Jun 2026 20:06:13 +0000
-Message-ID: <526540.merged.1780344373@nixpkgs.nixlore.dev>
-In-Reply-To: <526540@nixpkgs.nixlore.dev>
-References: <526540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tango-icon-theme: enable strictDeps and structuredAttrs, use SRI hash
+Date: Mon, 01 Jun 2026 20:09:47 +0000
+Message-ID: <526292.c4596094159@nixpkgs.nixlore.dev>
+In-Reply-To: <526292@nixpkgs.nixlore.dev>
+References: <526292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526540
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526292#issuecomment-4596094159
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 511a923ffec651e050b7dd089244330ef65f2178.
+How do I observe this difference? The outputs are the same and the logs are the same (modulo output paths)?
+
+Do we need `librsvg` in both then? `rsvg-convert` that runs at build time should be native, right?
