@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-esc: 0.24.0 -> 0.25.0
-Date: Mon, 01 Jun 2026 19:55:56 +0000
-Message-ID: <526833.r4404223398@nixpkgs.nixlore.dev>
-In-Reply-To: <526833@nixpkgs.nixlore.dev>
-References: <526833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: 15.18.0 -> 15.19.0
+Date: Mon, 01 Jun 2026 19:55:59 +0000
+Message-ID: <526846.c4595989955@nixpkgs.nixlore.dev>
+In-Reply-To: <526846@nixpkgs.nixlore.dev>
+References: <526846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526833#pullrequestreview-4404223398
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526846#issuecomment-4595989955
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526846`
+Commit: `cd37a9baadbfbd772d1dee2d5bf85f33d5c1a42f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- firebase-tools
