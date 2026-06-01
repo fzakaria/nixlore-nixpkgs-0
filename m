@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscodium: vscodium.vscodeVersion should be set to latestUpstream
-Date: Mon, 01 Jun 2026 14:38:22 +0000
-Message-ID: <510692.c4593617828@nixpkgs.nixlore.dev>
-In-Reply-To: <510692@nixpkgs.nixlore.dev>
-References: <510692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shadow: use file capabilities for newuidmap/newgidmap
+Date: Mon, 01 Jun 2026 19:11:04 +0000
+Message-ID: <510829.r4403939037@nixpkgs.nixlore.dev>
+In-Reply-To: <510829@nixpkgs.nixlore.dev>
+References: <510829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510692#issuecomment-4593617828
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510829#pullrequestreview-4403939037
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #526735
+Approved.
+
+Seems to work fine on `aarch64-linux`, and i verified the upstream default install
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
