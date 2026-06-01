@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] postgresql: 17 -> 18
-Date: Mon, 01 Jun 2026 20:32:41 +0000
-Message-ID: <523786.closed.1780345961@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 20:32:44 +0000
+Message-ID: <523786.reopened.1780345964@nixpkgs.nixlore.dev>
 In-Reply-To: <523786@nixpkgs.nixlore.dev>
 References: <523786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
