@@ -1,37 +1,23 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noiz2sa: init at 0.52
-Date: Mon, 01 Jun 2026 09:29:48 +0000
-Message-ID: <526632.rc3333062662@nixpkgs.nixlore.dev>
-In-Reply-To: <526632.patch.f7f750bb012d@nixpkgs.nixlore.dev>
-References: <526632@nixpkgs.nixlore.dev> <526632.patch.f7f750bb012d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocryptfs: fuse -> fuse3
+Date: Mon, 01 Jun 2026 09:30:14 +0000
+Message-ID: <526670.c4591284831@nixpkgs.nixlore.dev>
+In-Reply-To: <526670@nixpkgs.nixlore.dev>
+References: <526670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526632#discussion_r3333062662
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526670#issuecomment-4591284831
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noiz2sa/package.nix b/pkgs/by-name/no/noiz2sa/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "Abstract shoot-em-up game";
-> +    homepage = "https://gitlab.com/rattboi/noiz2sa";
-> +    license = licenses.bsd2;
-> +    maintainers = with maintainers; [ rattboi ];
-> +    platforms = platforms.linux;
-> +    mainProgram = "noiz2sa";
-> +  };
+I'm still not convinced this actually doesn't break fstab usage, the code seems to poke at the `fusermount` binary (not `fusermount3`).
 
-```suggestion
-  meta = {
-    description = "Abstract shoot-em-up game";
-    homepage = "https://gitlab.com/rattboi/noiz2sa";
-    license = lib.licenses.bsd2;
-    maintainers = with lib.maintainers; [ rattboi ];
-    platforms = lib.platforms.linux;
-    mainProgram = "noiz2sa";
-  };
-```
-Cleaner this way
+ If everything is already handled in the library code as suggested in your comment on #526161:
+
+> seems that gocryptfs prefers fusermount3 to fusermount since 2021 (via go-fuse dependency)
+
+... we wouldn't need to do anything with $PATH at all?
+
+Can you add a VM test? Creating a gocryptfs, then switching to a specialization that has that mountpoint in `/etc/fstab`?
