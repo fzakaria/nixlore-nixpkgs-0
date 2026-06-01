@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] n8n: 2.20.6 -> 2.22.5
-Date: Mon, 01 Jun 2026 11:41:28 +0000
-Message-ID: <526707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] n8n: fix update script
+Date: Mon, 01 Jun 2026 11:41:29 +0000
+Message-ID: <526707.patch.87c68b6d7869@nixpkgs.nixlore.dev>
+In-Reply-To: <526707@nixpkgs.nixlore.dev>
+References: <526707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526707/commits/87c68b6d786997530cc0405a6cac895dcdf61613
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523609.
+Upstream added versions with -exp-\d suffix which broke the script.
+Instead of adding another filter to the current query, let's try getting
+the latest stable version instead.
+IIRC previously they didn't correctly mark stable releases which is why
+we didn't use this method.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1c03a3fb23189a22771953a3b0e4e557a0c83944)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526707
-base-commit: 8b841ac6cba3c4bf853d4663eba1e84c1568190f
+ pkgs/by-name/n8/n8n/update.sh | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/n8/n8n/update.sh b/pkgs/by-name/n8/n8n/update.sh
+index 74ce4a18986d..501aecf308f0 100755
+--- a/pkgs/by-name/n8/n8n/update.sh
++++ b/pkgs/by-name/n8/n8n/update.sh
+@@ -2,9 +2,7 @@
+ #!nix-shell --pure -i bash -p bash curl jq nix-update cacert git
+ set -euo pipefail
+ 
+-new_version="$(curl -s 'https://api.github.com/repos/n8n-io/n8n/releases?per_page=30' | \
+-  jq -r '
+-    map(select(.prerelease | not) | .tag_name | select(startswith("n8n@")) | sub("^n8n@"; ""))
+-    | sort_by(split(".") | map(tonumber)) | last
+-    ')"
++new_version="$(curl -s ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} \
++  'https://api.github.com/repos/n8n-io/n8n/releases/latest' |
++  jq -r '.tag_name | sub("^n8n@"; "")')"
+ nix-update n8n --version "$new_version"
