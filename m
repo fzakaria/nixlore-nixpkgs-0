@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] sdl3: 3.4.8 -> 3.4.10
-Date: Mon, 01 Jun 2026 06:46:29 +0000
-Message-ID: <526641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdl3: 3.4.8 -> 3.4.10
+Date: Mon, 01 Jun 2026 06:46:30 +0000
+Message-ID: <526641.patch.6910e98a9760@nixpkgs.nixlore.dev>
+In-Reply-To: <526641@nixpkgs.nixlore.dev>
+References: <526641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526641/commits/6910e98a97602753d814b6a3f0877baa9bd7561c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #526486.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes: https://github.com/libsdl-org/SDL/releases/tag/release-3.4.10
+(cherry picked from commit 29533d61c20a8014b1a24f002441ade41cad28b8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526641
-base-commit: 457a5bd27737b5889f68725f765db29599009dd3
+ pkgs/by-name/sd/sdl3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+index 033f865c4708..8d6aae36cf64 100644
+--- a/pkgs/by-name/sd/sdl3/package.nix
++++ b/pkgs/by-name/sd/sdl3/package.nix
+@@ -70,7 +70,7 @@ assert lib.assertMsg (ibusSupport -> dbusSupport) "SDL3 requires dbus support to
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdl3";
+-  version = "3.4.8";
++  version = "3.4.10";
+ 
+   outputs = [
+     "lib"
+@@ -83,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libsdl-org";
+     repo = "SDL";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-uBGyGxrUVx642Ku8qhR2sTy2JagcSioIhh/5RsXVAIM=";
++    hash = "sha256-6Dph2eLiJUmpQzPWe8EuY5LrWhrFwde2f2dwfgCcWNw=";
+   };
+ 
+   postPatch =
