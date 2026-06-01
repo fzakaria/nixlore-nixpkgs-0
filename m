@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gosec: 2.26.1 -> 2.27.0
-Date: Mon, 01 Jun 2026 12:45:15 +0000
-Message-ID: <526715.patch.9a87ac895279@nixpkgs.nixlore.dev>
-In-Reply-To: <526715@nixpkgs.nixlore.dev>
-References: <526715@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_[Backport_release-25.11]_nixfmt:_1.2.0_?= =?utf-8?q?=E2=86=92_1.3.1?=
+Date: Mon, 01 Jun 2026 12:47:26 +0000
+Message-ID: <526673.c4592711925@nixpkgs.nixlore.dev>
+In-Reply-To: <526673@nixpkgs.nixlore.dev>
+References: <526673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526715/commits/9a87ac8952792d0f75591eea1137060195b3609a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526673#issuecomment-4592711925
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gosec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gosec/package.nix b/pkgs/by-name/go/gosec/package.nix
-index 41e80d294946..542c21fd4601 100644
---- a/pkgs/by-name/go/gosec/package.nix
-+++ b/pkgs/by-name/go/gosec/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gosec";
--  version = "2.26.1";
-+  version = "2.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "securego";
-     repo = "gosec";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/iurQn0fNTonpSSFf1llmFA5+CYSb/vYFGE0JKbcL90=";
-+    hash = "sha256-X+jF98POuFlHY6PjTn3t3GQHwNDgHKW4ZnzN9LjjunE=";
-   };
- 
--  vendorHash = "sha256-57fYXBbir4jPiYPtTH1iVNFPWZWfq/Sx21Z4jC3fEWs=";
-+  vendorHash = "sha256-kgUM93dbZMdj039kmtjo/DGQdVCe0UhSb1ucZF3Xjeg=";
- 
-   subPackages = [
-     "cmd/gosec"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 526673`
+Commit: [`f611502e2f261e0f9f421b27572386ed128b087f`](https://github.com/NixOS/nixpkgs/commit/f611502e2f261e0f9f421b27572386ed128b087f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f611502e2f261e0f9f421b27572386ed128b087f..pull/526673/head))
+Merge: [`a52d18cce0c915b249313bc89d8279a2a51598ed`](https://github.com/NixOS/nixpkgs/commit/a52d18cce0c915b249313bc89d8279a2a51598ed)
+
+Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/26755030627
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- nil
+- nixfmt
+- nixfmt-tree
+- tests.texlive.tlpdbNix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- nil
+- nixfmt
+- nixfmt-tree
+- tests.texlive.tlpdbNix
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- nil
+- nixfmt
+- nixfmt-tree
+- tests.texlive.tlpdbNix
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
