@@ -1,43 +1,43 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.plover: change reference plover_4 -> plover_5
-Date: Mon, 01 Jun 2026 17:45:44 +0000
-Message-ID: <526799.patch.666bbb7f1af6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] plover.dev: aliase to plover_4
+Date: Mon, 01 Jun 2026 17:45:45 +0000
+Message-ID: <526799.patch.6a4d3520e19a@nixpkgs.nixlore.dev>
 In-Reply-To: <526799@nixpkgs.nixlore.dev>
 References: <526799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526799/commits/666bbb7f1af623b3bd992710c43026417c607cfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526799/commits/6a4d3520e19a511e3fb451f9b4ae0a20a7cdf291
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5821773664687e3573c24b73dbc1bca8a24c6ca9)
+(cherry picked from commit 6b416655a3d2f19dc9cfac8ceeaa4d8265829ef1)
 ---
- pkgs/top-level/python-packages.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/pl/plover/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 40f41c008bd8..ae3b82daf608 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12170,13 +12170,16 @@ self: super: with self; {
- 
-   plotpy = callPackage ../development/python-modules/plotpy { };
- 
-+  # Use Plover 5 as Plover 4 depends on setuptool's pkg_resources to discover plugins,
-+  # which the setuptools upstream deprecated at version 81.0.0 and removed at version 82.0.0
-+  # Plover 5 has addressed this issue by switching to importlib.meta.distributions()
-+  #
-+  # NOTE:
-   # Plover 5 moves from PyQt5 to PySide6,
-   # which is a backward-incompatible change to graphical plugins.
--  # Use Plover 4 for now (2026-04-26),
--  # as the upstream still warns about this in every Plover 5 release,
-   # List of unsupported plugins:
-   # https://github.com/opensteno/plover_plugins_registry/blob/master/unsupported.json
--  plover = plover_4;
-+  plover = plover_5;
- 
-   plover-stroke = callPackage ../development/python-modules/plover-stroke { };
- 
+diff --git a/pkgs/by-name/pl/plover/package.nix b/pkgs/by-name/pl/plover/package.nix
+index 8753ebb0316c..8daff71626ed 100644
+--- a/pkgs/by-name/pl/plover/package.nix
++++ b/pkgs/by-name/pl/plover/package.nix
+@@ -3,7 +3,7 @@
+   config,
+   python3Packages,
+   # For aliases
+-  plover,
++  plover_4,
+ }:
+ python3Packages.toPythonApplication python3Packages.plover
+ # Aliases to now-dropped plover.stable and plover.dev
+@@ -11,7 +11,8 @@ python3Packages.toPythonApplication python3Packages.plover
+ # TODO(@ShamrockLee): remove after Nixpkgs 25.11 EOL
+ // lib.optionalAttrs (config.allowAliases && !(lib.oldestSupportedReleaseIsAtLeast 2605)) {
+   dev =
+-    lib.throwIf (lib.oldestSupportedReleaseIsAtLeast 2511) "plover.dev was renamed. Use plover instead."
+-      plover; # Added 2026-04-26
++    lib.throwIf (lib.oldestSupportedReleaseIsAtLeast 2511)
++      "plover.dev was renamed. Use plover, plover_5, or plover_4 instead."
++      plover_4; # Added 2026-05-07
+   stable = throw "plover.stable was renamed. Use plover instead."; # Added 2022-06-05; updated 2026-04-26
+ }
