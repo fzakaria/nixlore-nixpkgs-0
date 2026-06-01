@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kstars: 3.8.2 -> 3.8.3
-Date: Mon, 01 Jun 2026 13:01:15 +0000
-Message-ID: <526716.patch.fadf6f958c87@nixpkgs.nixlore.dev>
-In-Reply-To: <526716@nixpkgs.nixlore.dev>
-References: <526716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.5.1 -> 1.5.2
+Date: Mon, 01 Jun 2026 13:01:41 +0000
+Message-ID: <526709.merged.1780318901@nixpkgs.nixlore.dev>
+In-Reply-To: <526709@nixpkgs.nixlore.dev>
+References: <526709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526716/commits/fadf6f958c8783b9fb74fbaae647932b5eb39305
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526709
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ks/kstars/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ks/kstars/package.nix b/pkgs/by-name/ks/kstars/package.nix
-index 602fbc70ce84..b4ab87c637b7 100644
---- a/pkgs/by-name/ks/kstars/package.nix
-+++ b/pkgs/by-name/ks/kstars/package.nix
-@@ -24,11 +24,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kstars";
--  version = "3.8.2";
-+  version = "3.8.3";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/kstars/${finalAttrs.version}/kstars-${finalAttrs.version}.tar.xz";
--    hash = "sha256-rKP2YsBjccPu/NVTo6aHyUulinrkYNDGOQf2y59pztk=";
-+    hash = "sha256-xez++JWHcQIx5Mk+TUeBrhcnbQNE4tqX31T9bthqGdU=";
-   };
- 
-   nativeBuildInputs = with kdePackages; [
+Merged into master as c86cab3c4ab814fec562d3f28433aa9159648128.
