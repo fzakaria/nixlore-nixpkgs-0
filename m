@@ -1,27 +1,15 @@
-From: "wavy-cat" <wavy-cat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] csol: init at 1.6.0
-Date: Mon, 01 Jun 2026 03:24:45 +0000
-Message-ID: <526134.c4589285111@nixpkgs.nixlore.dev>
-In-Reply-To: <526134@nixpkgs.nixlore.dev>
-References: <526134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 2.6.4 -> 2.6.5
+Date: Mon, 01 Jun 2026 03:25:19 +0000
+Message-ID: <526512.c4589287109@nixpkgs.nixlore.dev>
+In-Reply-To: <526512@nixpkgs.nixlore.dev>
+References: <526512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526134#issuecomment-4589285111
-X-GitHub-Login: wavy-cat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526512#issuecomment-4589287109
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 526134`
-Commit: `6461881643b0bb6a96df575d733e9ccd20ad157c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- csol
+Do we want to add things to `passthru.tests` indeed?
