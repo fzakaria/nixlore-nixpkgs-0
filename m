@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs/readme: link to release 26.05 on hydra
-Date: Mon, 01 Jun 2026 17:55:09 +0000
-Message-ID: <526037.c4595136617@nixpkgs.nixlore.dev>
-In-Reply-To: <526037@nixpkgs.nixlore.dev>
-References: <526037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tldx: 1.3.4 -> 1.4.0
+Date: Mon, 01 Jun 2026 18:41:42 +0000
+Message-ID: <525923.r4403767086@nixpkgs.nixlore.dev>
+In-Reply-To: <525923@nixpkgs.nixlore.dev>
+References: <525923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526037#issuecomment-4595136617
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525923#pullrequestreview-4403767086
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #526803
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
