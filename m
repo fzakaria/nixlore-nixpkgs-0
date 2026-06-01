@@ -1,12 +1,12 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Unify ldacbt and libldac-dec
-Date: Mon, 01 Jun 2026 08:54:40 +0000
-Message-ID: <514052.rc3332863082@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 08:55:22 +0000
+Message-ID: <514052.rc3332866861@nixpkgs.nixlore.dev>
 In-Reply-To: <514052.rc3332294942@nixpkgs.nixlore.dev>
 References: <514052@nixpkgs.nixlore.dev> <514052.rc3332294942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514052#discussion_r3332863082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514052#discussion_r3332866861
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    ldacbt,
 > +  ldacBtDecodeSupport ? true,
 
-I tested decoding specifically, there were no problems. Also we now have one lib for encoding+decoding so closure size remains unchanged
+Oh yeah I saw we enable it unconditionally now
