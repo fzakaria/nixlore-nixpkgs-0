@@ -1,15 +1,17 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] n8n: 2.20.6 -> 2.22.5
-Date: Mon, 01 Jun 2026 12:35:08 +0000
-Message-ID: <526707.c4592622740@nixpkgs.nixlore.dev>
-In-Reply-To: <526707@nixpkgs.nixlore.dev>
-References: <526707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mattermost: 11.7.1 -> 11.7.2
+Date: Mon, 01 Jun 2026 12:35:58 +0000
+Message-ID: <526628.r4401204900@nixpkgs.nixlore.dev>
+In-Reply-To: <526628@nixpkgs.nixlore.dev>
+References: <526628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526707#issuecomment-4592622740
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526628#pullrequestreview-4401204900
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
