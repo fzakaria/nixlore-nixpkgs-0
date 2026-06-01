@@ -1,15 +1,15 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openlist: remove fuse; 4.2.1 -> 4.2.2
-Date: Mon, 01 Jun 2026 08:27:27 +0000
-Message-ID: <526264.c4590841456@nixpkgs.nixlore.dev>
-In-Reply-To: <526264@nixpkgs.nixlore.dev>
-References: <526264@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Migrate from fuse (2.x) to fuse3 (3.x)
+Date: Mon, 01 Jun 2026 08:32:00 +0000
+Message-ID: <526161.c4590871213@nixpkgs.nixlore.dev>
+In-Reply-To: <526161@nixpkgs.nixlore.dev>
+References: <526161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526264#issuecomment-4590841456
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526161#issuecomment-4590871213
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GHA `*-darwin` failure: https://github.com/NixOS/nixpkgs/issues/525627
+XRootD upstream issue xrootd/xrootd#2423 (they currently lacks the personpower to migrate.)
