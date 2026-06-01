@@ -1,34 +1,55 @@
 From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gemini-cli: 0.43.0 -> 0.44.1
-Date: Mon, 01 Jun 2026 07:22:41 +0000
-Message-ID: <525473.c4590393332@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 07:31:49 +0000
+Message-ID: <525473.c4590447958@nixpkgs.nixlore.dev>
 In-Reply-To: <525473@nixpkgs.nixlore.dev>
 References: <525473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525473#issuecomment-4590393332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525473#issuecomment-4590447958
 X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On the other hand, if the CLI starts vendoring their own copy of `rg` (if they don't already), if that one is preferred and dynamically linked, then preferring the Nix store path would be a better option.
+## `nixpkgs-review` result
 
-They already did in google-gemini/gemini-cli#25342. Specifically, the `rg-linux-x64` is static-pie linked, while the `rg-linux-arm64` is dynamically linked.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> Does it actually resolve the symlink? If not, then it should try to match against one of the profiles dirs, like /etc/profiles or /run/current-system or similar, no? Or for home-manager folks, a profile local to their $HOME.
+Command: `nixpkgs-review pr 525473`
+Commit: [`a0291726b0f2e5d3598c800e3900faba619083dd`](https://github.com/NixOS/nixpkgs/commit/a0291726b0f2e5d3598c800e3900faba619083dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a0291726b0f2e5d3598c800e3900faba619083dd..pull/525473/head))
+Merge: [`508ec35eabbf9092ac43ee5701d7aab7d48b7dca`](https://github.com/NixOS/nixpkgs/commit/508ec35eabbf9092ac43ee5701d7aab7d48b7dca)
 
-Yes, it does. According to [the related code](https://github.com/google-gemini/gemini-cli/blob/v0.44.0/packages/core/src/tools/ripGrep.ts#L78-L88), `realPath` is an absolute path.
-```ts
-    // 3. Fallback: check system PATH
-    const systemRg = resolveExecutable('rg');
-    if (systemRg) {
-      // Security: Validate the system executable to prevent Search Path Interruption.
-      const realPath = resolveToRealPath(systemRg);
+Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/26741073991
 
-      if (isTrustedSystemPath(realPath)) {
-        // Return absolute path to prevent re-resolution risk.
-        return realPath;
-      }
-    }
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
