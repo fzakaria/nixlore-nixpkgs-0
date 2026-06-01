@@ -1,62 +1,174 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dlpack: init at 1.3
-Date: Mon, 01 Jun 2026 09:43:56 +0000
-Message-ID: <526689.patch.19724fe21fe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cudaPackages.cudnn-frontend: 1.16.0 -> 1.24.0
+Date: Mon, 01 Jun 2026 09:43:57 +0000
+Message-ID: <526689.patch.916a74306701@nixpkgs.nixlore.dev>
 In-Reply-To: <526689@nixpkgs.nixlore.dev>
 References: <526689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526689/commits/19724fe21fe3bbac4b47fb1fc934998c70af1480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526689/commits/916a74306701f306e0f57464ea99293881e94d98
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dl/dlpack/package.nix | 37 ++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/dl/dlpack/package.nix
+ .../packages/cudnn-frontend/package.nix       | 75 +++++++++----------
+ 1 file changed, 36 insertions(+), 39 deletions(-)
 
-diff --git a/pkgs/by-name/dl/dlpack/package.nix b/pkgs/by-name/dl/dlpack/package.nix
-new file mode 100644
-index 000000000000..e8c0db107313
---- /dev/null
-+++ b/pkgs/by-name/dl/dlpack/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  stdenv,
+diff --git a/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix b/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix
+index 2f29c1beab9e..5616fd7bd5d7 100644
+--- a/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix
++++ b/pkgs/development/cuda-modules/packages/cudnn-frontend/package.nix
+@@ -1,9 +1,7 @@
+ {
+-  autoAddDriverRunpath,
+   backendStdenv,
+   catch2_3,
+   cmake,
+-  cuda_cccl,
+   cuda_cudart,
+   cuda_nvcc,
+   cuda_nvrtc,
+@@ -13,19 +11,19 @@
+   gitUpdater,
+   lib,
+   libcublas,
+-  ninja,
+   nlohmann_json,
 +
-+  # nativeBuildInputs
-+  cmake,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "dlpack";
-+  version = "1.3";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "dmlc";
-+    repo = "dlpack";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-kIHBgTYaHEmweRBFtRl1pXhOyQ5TEwU8dLUssTMEnpc=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  # no tests
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Open in-memory tensor structure for sharing tensors among frameworks";
-+    homepage = "https://github.com/dmlc/dlpack";
-+    downloadPage = "https://github.com/dmlc/dlpack/releases";
-+    changelog = "https://github.com/dmlc/dlpack/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ prince213 ];
-+  };
-+})
++  withSamples ? true,
++  withTests ? true,
+ }:
+ let
+   inherit (lib) licenses maintainers teams;
+   inherit (lib.lists) optionals;
+   inherit (lib.strings)
+     cmakeBool
+-    cmakeFeature
+     optionalString
+     ;
+ in
+-# TODO(@connorbaker): This should be a hybrid C++/Python package.
+ backendStdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -34,13 +32,13 @@ backendStdenv.mkDerivation (finalAttrs: {
+   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
+ 
+   pname = "cudnn-frontend";
+-  version = "1.16.0";
++  version = "1.24.0";
+ 
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
+     repo = "cudnn-frontend";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+8aBl9dKd2Uz50XoOr91NRyJ4OGJtzfDNNNYGQJ9b94=";
++    hash = "sha256-I6el8e6Jo1l/S5eqxWiH2KksNxw4hJ+av5qj/yqJjI8=";
+   };
+ 
+   # nlohmann_json should be the only vendored dependency.
+@@ -59,59 +57,56 @@ backendStdenv.mkDerivation (finalAttrs: {
+   outputs = [
+     "out"
+   ]
+-  ++ optionals finalAttrs.doCheck [
++  ++ optionals withSamples [
+     "legacy_samples"
+     "samples"
++  ]
++  ++ optionals withTests [
+     "tests"
+   ];
+ 
+   nativeBuildInputs = [
+-    autoAddDriverRunpath # Needed for samples because it links against CUDA::cuda_driver
+     cmake
+     cuda_nvcc
+-    ninja
+   ];
+ 
+   buildInputs = [
+-    cuda_cccl
+     cuda_cudart
++  ]
++  ++ optionals (withSamples || withTests) [
++    catch2_3
++    cuda_nvrtc
++    cudnn
++    libcublas
+   ];
+ 
+   cmakeFlags = [
+-    (cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
+-    (cmakeFeature "FETCHCONTENT_TRY_FIND_PACKAGE_MODE" "ALWAYS")
+-    (cmakeBool "CUDNN_FRONTEND_BUILD_SAMPLES" finalAttrs.doCheck)
+-    (cmakeBool "CUDNN_FRONTEND_BUILD_TESTS" finalAttrs.doCheck)
+-    (cmakeBool "CUDNN_FRONTEND_BUILD_PYTHON_BINDINGS" false)
+-  ];
+-
+-  checkInputs = [
+-    cudnn
+-    cuda_nvrtc
+-    catch2_3
+-    libcublas
++    (cmakeBool "CUDNN_FRONTEND_BUILD_SAMPLES" withSamples)
++    (cmakeBool "CUDNN_FRONTEND_BUILD_TESTS" withTests)
+   ];
+ 
+   enableParallelBuilding = true;
+ 
+   propagatedBuildInputs = [
+     nlohmann_json
++    cuda_nvrtc # nvrtc.h
+   ];
+ 
+-  # TODO(@connorbaker): I'm using this incorrectly to build the executables which would allow us to test functionality,
+-  # rather than to indicate the checkPhase will actually run.
+-  doCheck = true;
+-
+-  postInstall = optionalString finalAttrs.doCheck ''
+-    moveToOutput "bin/legacy_samples" "$legacy_samples"
+-    moveToOutput "bin/samples" "$samples"
+-    moveToOutput "bin/tests" "$tests"
+-    if [[ -e "$out/bin" ]]
+-    then
+-      nixErrorLog "The bin directory in \$out should no longer exist."
+-      exit 1
+-    fi
+-  '';
++  postInstall =
++    optionalString withSamples ''
++      moveToOutput "bin/legacy_samples" "$legacy_samples"
++      moveToOutput "bin/samples" "$samples"
++    ''
++    + optionalString withTests ''
++      moveToOutput "bin/tests" "$tests"
++    ''
++    + ''
++      if [[ -e "$out/bin" ]]
++      then
++        nixErrorLog "The bin directory in \$out should no longer exist."
++        exit 1
++      fi
++    '';
+ 
+   passthru.updateScript = gitUpdater {
+     inherit (finalAttrs) pname version;
+@@ -119,11 +114,13 @@ backendStdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = {
+-    description = "A c++ wrapper for the cudnn backend API";
++    description = "Python and C++ Graph API with SOTA attention (SDPA / Flash Attention), MoE grouped GEMM fusions, and FP8/MXFP8 kernels for Hopper and Blackwell GPUs";
+     homepage = "https://github.com/NVIDIA/cudnn-frontend";
++    downloadPage = "https://github.com/NVIDIA/cudnn-frontend/releases";
++    changelog = "https://github.com/NVIDIA/cudnn-frontend/releases/tag/${finalAttrs.src.tag}";
+     license = licenses.mit;
+     # Supports cuDNN 8.5.0 and newer:
+-    # https://github.com/NVIDIA/cudnn-frontend/blob/11b51e9c5ad6cc71cd66cb873e34bc922d97d547/README.md?plain=1#L32
++    # https://github.com/NVIDIA/cudnn-frontend/blob/v1.24.0/README.md?plain=1#L83
+     platforms = [
+       "aarch64-linux"
+       "x86_64-linux"
