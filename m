@@ -1,15 +1,15 @@
-From: "PlasmaPower" <PlasmaPower@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hyprland: set cap_sys_nice capability
-Date: Sun, 31 May 2026 01:54:17 +0000
-Message-ID: <507419.c4585418052@nixpkgs.nixlore.dev>
-In-Reply-To: <507419@nixpkgs.nixlore.dev>
-References: <507419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gccrs, gcobol, ga68: improve support and package
+Date: Mon, 01 Jun 2026 05:42:19 +0000
+Message-ID: <507407.c4589867111@nixpkgs.nixlore.dev>
+In-Reply-To: <507407@nixpkgs.nixlore.dev>
+References: <507407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507419#issuecomment-4585418052
-X-GitHub-Login: PlasmaPower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507407#issuecomment-4589867111
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this should be reverted tbc, but fyi it caused a regression in that the security wrapper drops TZDIR https://github.com/NixOS/nixpkgs/issues/526193
+The `__structuredAttr` checks are still failing because while gcc has `__structuredAttrs = true`, the cc-wrapper doesn't. Should still be fine to merge with this, I doubt a cc-wrapper change for `__structuredAttrs`, which would need to go through staging, would merge anytime soon.
