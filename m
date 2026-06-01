@@ -1,58 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libburn: 1.5.6 -> 1.5.8
-Date: Mon, 01 Jun 2026 19:58:45 +0000
-Message-ID: <526848.patch.0ead2752964a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libisoburn: 1.5.6 -> 1.5.8.pl02
+Date: Mon, 01 Jun 2026 19:58:46 +0000
+Message-ID: <526848.patch.5cab54866f34@nixpkgs.nixlore.dev>
 In-Reply-To: <526848@nixpkgs.nixlore.dev>
 References: <526848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526848/commits/0ead2752964a6ab63ba02bf3314b2dde96ab0f84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526848/commits/5cab54866f34f14d746cc8f7e4800c2d706a41bf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://dev.lovelyhq.com/libburnia/libburn/src/tag/release-1.5.8/ChangeLog
+Changelog: https://dev.lovelyhq.com/libburnia/libisoburn/src/tag/release-1.5.8.pl02/ChangeLog
 ---
- pkgs/by-name/li/libburn/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/by-name/li/libisoburn/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libburn/package.nix b/pkgs/by-name/li/libburn/package.nix
-index 6741cb3e0925..4c16729940a9 100644
---- a/pkgs/by-name/li/libburn/package.nix
-+++ b/pkgs/by-name/li/libburn/package.nix
-@@ -2,32 +2,22 @@
-   lib,
-   stdenv,
-   fetchFromGitea,
--  fetchpatch,
-   autoreconfHook,
-   pkg-config,
- }:
+diff --git a/pkgs/by-name/li/libisoburn/package.nix b/pkgs/by-name/li/libisoburn/package.nix
+index f7e4eefb7df7..6ebf64c9e7fd 100644
+--- a/pkgs/by-name/li/libisoburn/package.nix
++++ b/pkgs/by-name/li/libisoburn/package.nix
+@@ -17,14 +17,14 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libburn";
+   pname = "libisoburn";
 -  version = "1.5.6";
-+  version = "1.5.8";
++  version = "1.5.8.pl02";
  
    src = fetchFromGitea {
      domain = "dev.lovelyhq.com";
      owner = "libburnia";
-     repo = "libburn";
+     repo = "libisoburn";
      rev = "release-${finalAttrs.version}";
--    hash = "sha256-Xo45X4374FXvlrJ4Q0PahYvuWXO0k3N0ke0mbURYt54=";
-+    hash = "sha256-W/9dUUQGB1V76G9YshNjJcrptAuVVcsXiM5ZQ9Q50Xs=";
+-    hash = "sha256-16qNVlWFVXfvbte5EgP/u193wK2GV/r22hVX0SZWr+0=";
++    hash = "sha256-wYX2foI0YXrhVENz8QqfS9IdXwbsHP7rqYOWzlo8FdM=";
    };
  
--  patches = [
--    # Fix the build against C23 compilers (like gcc-15):
--    (fetchpatch {
--      name = "c23.patch";
--      url = "https://dev.lovelyhq.com/libburnia/libburn/commit/d537f9dd35282df834a311ead5f113af67d223b3.patch";
--      hash = "sha256-aouU/6AchLhzMzvkVvUnFHWfebYTrkEJ6P3fF5pvE9M=";
--    })
--  ];
--
    nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
