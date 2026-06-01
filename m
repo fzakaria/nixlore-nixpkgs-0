@@ -1,39 +1,17 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] urdfdom: 5.0.4 -> 6.0.0
-Date: Mon, 01 Jun 2026 15:51:28 +0000
-Message-ID: <526762.patch.d580f8d7a750@nixpkgs.nixlore.dev>
-In-Reply-To: <526762@nixpkgs.nixlore.dev>
-References: <526762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lean4: update leanPackages and lean4 4.29.0/1 -> 4.30.0
+Date: Mon, 01 Jun 2026 15:52:07 +0000
+Message-ID: <526718.c4594236242@nixpkgs.nixlore.dev>
+In-Reply-To: <526718@nixpkgs.nixlore.dev>
+References: <526718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526762/commits/d580f8d7a75038b266e2e275d30f81f8c7459a8e
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526718#issuecomment-4594236242
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ros/urdfdom/compare/5.0.4...6.0.0
----
- pkgs/by-name/ur/urdfdom/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Very well!  I've asked for the creation of a Matrix room dedicated to Lean maintaince, in the NixOS space.
 
-diff --git a/pkgs/by-name/ur/urdfdom/package.nix b/pkgs/by-name/ur/urdfdom/package.nix
-index 6d7d2088decc..6a690ecfce04 100644
---- a/pkgs/by-name/ur/urdfdom/package.nix
-+++ b/pkgs/by-name/ur/urdfdom/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "urdfdom";
--  version = "5.0.4";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "ros";
-     repo = "urdfdom";
-     tag = finalAttrs.version;
--    hash = "sha256-52Iv9ltYaGr6Ys3FreBSHOfJnVEp7kwjBpi8Cm6aC/g=";
-+    hash = "sha256-7ExQaz1/QshWwX8C3F2ZY4/Ty8U3/dXnBfwjGYB0SRg=";
-   };
- 
-   patches = [
+Btw, the Lean Zulip people are not always very welcoming to the idea of Nix packaging of Lean.  You might receive mixed feedback.  See https://leanprover.zulipchat.com/#narrow/channel/270676-lean4/topic/.E2.9C.94.20Check.20if.20Lean.20uses.20mimalloc.
