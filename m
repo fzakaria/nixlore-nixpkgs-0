@@ -1,15 +1,15 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.symex: 0.2 -> 0.3
-Date: Mon, 01 Jun 2026 05:30:21 +0000
-Message-ID: <526568.closed.1780291821@nixpkgs.nixlore.dev>
-In-Reply-To: <526568@nixpkgs.nixlore.dev>
-References: <526568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] openvpn3: 25 -> 27
+Date: Mon, 01 Jun 2026 05:30:29 +0000
+Message-ID: <526620.merged.1780291829@nixpkgs.nixlore.dev>
+In-Reply-To: <526620@nixpkgs.nixlore.dev>
+References: <526620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526568
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526620
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-26.05 as 3e5ad4b687842453ae22256cab6e987c6eeb0b27.
