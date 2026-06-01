@@ -1,91 +1,24 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zerostack: init at 1.4.2
+Subject: [PATCH 0/1] [Backport release-26.05] nodejs_26: 26.2.0 -> 26.3.0
 Date: Mon, 01 Jun 2026 13:39:39 +0000
-Message-ID: <526724.patch.81c082ce366b@nixpkgs.nixlore.dev>
-In-Reply-To: <526724@nixpkgs.nixlore.dev>
-References: <526724@nixpkgs.nixlore.dev>
+Message-ID: <526725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526724/commits/81c082ce366b33f563b1e76d11f619b4f6a0d3b7
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526725
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude (claude.ai) model Claude Opus 4.8
----
- pkgs/by-name/ze/zerostack/package.nix | 65 +++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/ze/zerostack/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #526720.
 
-diff --git a/pkgs/by-name/ze/zerostack/package.nix b/pkgs/by-name/ze/zerostack/package.nix
-new file mode 100644
-index 000000000000..d59992388d75
---- /dev/null
-+++ b/pkgs/by-name/ze/zerostack/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "zerostack";
-+  version = "1.4.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "gi-dellav";
-+    repo = "zerostack";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hwUZCy+rB/jtGpo96vm3yDAKoNB481pG3vkp4O/yYsI=";
-+  };
-+
-+  cargoHash = "sha256-QK/zk1Z1ZJ/pTAH4dzrsAkIPUyT5+SaAkmVZVkVZ3KU=";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    # Required by the aws-lc-sys build script (rustls TLS backend pulled in
-+    # transitively via reqwest/rig). pkg-config is used by the *-sys crates
-+    # to probe for system libraries.
-+    cmake
-+    pkg-config
-+  ];
-+
-+  # cmake here is only invoked from a crate build script, not to configure
-+  # this project, so the cmake setup-hook's configurePhase must be disabled.
-+  dontUseCmakeConfigure = true;
-+
-+  # Upstream's .cargo/config.toml pins the mold linker via
-+  # -fuse-ld=mold, which isn't present in the nixpkgs build sandbox.
-+  # It's only a local dev-speed optimization, so drop the override and
-+  # use the default toolchain.
-+  postPatch = ''
-+    rm .cargo/config.toml
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    # Upstream also publishes -rcN prerelease tags (e.g. v1.4.0-rc2); only
-+    # track stable vX.Y.Z releases.
-+    extraArgs = [
-+      "--version-regex"
-+      "^v([0-9.]+)$"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Minimalistic coding agent optimized for memory footprint and performance";
-+    homepage = "https://github.com/gi-dellav/zerostack";
-+    changelog = "https://github.com/gi-dellav/zerostack/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ magnetophon ];
-+    mainProgram = "zerostack";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526725
+base-commit: 3283f34ea612a77f373963d58c460d3b47f66e92
