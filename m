@@ -1,8 +1,8 @@
 From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] polyml: drop old versions, migrate to by-name and various fixes.
-Date: Mon, 01 Jun 2026 10:50:10 +0000
-Message-ID: <509550.closed.1780311010@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 10:50:13 +0000
+Message-ID: <509550.reopened.1780311013@nixpkgs.nixlore.dev>
 In-Reply-To: <509550@nixpkgs.nixlore.dev>
 References: <509550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
