@@ -1,116 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.quack-kernels: init at 0.5.0
-Date: Mon, 01 Jun 2026 02:43:23 +0000
-Message-ID: <526586.patch.063e08d1fe0c@nixpkgs.nixlore.dev>
-In-Reply-To: <526586@nixpkgs.nixlore.dev>
-References: <526586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] jextract: unstable-2025-05-08 -> 0-unstable-2025-11-12
+Date: Mon, 01 Jun 2026 02:43:29 +0000
+Message-ID: <526587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526586/commits/063e08d1fe0ccea922ea8ca003e4b15c1931dd7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526587
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sizhe Zhao <prc.zhao@outlook.com>
-(cherry picked from commit 72acec2c9f0c8b3c56abbdbd6bf17fd01cdbc272)
----
- .../python-modules/quack-kernels/default.nix  | 75 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/python-modules/quack-kernels/default.nix
+Bot-based backport to `release-26.05`, triggered by a label in #519191.
 
-diff --git a/pkgs/development/python-modules/quack-kernels/default.nix b/pkgs/development/python-modules/quack-kernels/default.nix
-new file mode 100644
-index 000000000000..b817693d6d55
---- /dev/null
-+++ b/pkgs/development/python-modules/quack-kernels/default.nix
-@@ -0,0 +1,75 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  apache-tvm-ffi,
-+  einops,
-+  nvidia-cutlass-dsl,
-+  torch,
-+  torch-c-dlpack-ext,
-+
-+  # optional-dependencies
-+  # nvidia-matmul-heuristics,
-+  jax,
-+  # jax-tvm-ffi,
-+  pandas,
-+}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "quack-kernels";
-+  version = "0.5.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Dao-AILab";
-+    repo = "quack";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Y56jJUTn/HopOe0yNxxxwMf+abXSdzTa8+YoiHd/rFE=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    apache-tvm-ffi
-+    einops
-+    nvidia-cutlass-dsl
-+    torch
-+    torch-c-dlpack-ext
-+  ];
-+
-+  optional-dependencies = {
-+    heuristics = [
-+      # nvidia-matmul-heuristics
-+    ];
-+    jax = [
-+      jax
-+      # jax-tvm-ffi
-+    ];
-+    bench = [
-+      pandas
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "quack" ];
-+
-+  # Fatal Python error: Aborted
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Quirky Assortment of CuTe Kernels";
-+    homepage = "https://github.com/Dao-AILab/quack";
-+    changelog = "https://github.com/Dao-AILab/quack/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      GaetanLepage
-+      prince213
-+    ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d8233e9101ef..1cea963e0b37 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16657,6 +16657,8 @@ self: super: with self; {
- 
-   qtpy = callPackage ../development/python-modules/qtpy { };
- 
-+  quack-kernels = callPackage ../development/python-modules/quack-kernels { };
-+
-   quadprog = callPackage ../development/python-modules/quadprog { };
- 
-   qualysclient = callPackage ../development/python-modules/qualysclient { };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526587
+base-commit: a91684e2816a8c50e919db0d2464a2f6a4478f18
