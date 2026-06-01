@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sim" <sim@deuxfleurs.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] onioncircuits: add missing dependency
-Date: Mon, 01 Jun 2026 21:41:01 +0000
-Message-ID: <526884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onioncircuits: add missing dependency
+Date: Mon, 01 Jun 2026 21:41:02 +0000
+Message-ID: <526884.patch.fb4f51c5dc75@nixpkgs.nixlore.dev>
+In-Reply-To: <526884@nixpkgs.nixlore.dev>
+References: <526884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526884/commits/fb4f51c5dc757457d5542218909dd41e29ecb83b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #516672.
+Missing `pycountry` dependency prevents the package to run.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a74c641b38ccb4ad6a7c50c121022016306d959b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526884
-base-commit: 82eff74aacc4396ec3f33329236e04293b074d88
+ pkgs/by-name/on/onioncircuits/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/on/onioncircuits/package.nix b/pkgs/by-name/on/onioncircuits/package.nix
+index 40607c3f08a1..10b5fa1689f3 100644
+--- a/pkgs/by-name/on/onioncircuits/package.nix
++++ b/pkgs/by-name/on/onioncircuits/package.nix
+@@ -35,6 +35,7 @@ python3.pkgs.buildPythonApplication rec {
+   dependencies = with python3.pkgs; [
+     pygobject3
+     stem
++    pycountry
+   ];
+ 
+   postInstall = ''
