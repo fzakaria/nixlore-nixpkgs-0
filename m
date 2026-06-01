@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Liam Gilligan" <liamdgilligan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] jextract: unstable-2025-05-08 -> 0-unstable-2025-11-12
-Date: Mon, 01 Jun 2026 02:43:29 +0000
-Message-ID: <526587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jextract: unstable-2025-05-08 -> 0-unstable-2025-11-12
+Date: Mon, 01 Jun 2026 02:43:30 +0000
+Message-ID: <526587.patch.bc175e6f9414@nixpkgs.nixlore.dev>
+In-Reply-To: <526587@nixpkgs.nixlore.dev>
+References: <526587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526587/commits/bc175e6f94143f47207fe02ee582bead3f4977c4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #519191.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0b75800b8d123cf0232a2b1659de75f3f885e71c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526587
-base-commit: a91684e2816a8c50e919db0d2464a2f6a4478f18
+ pkgs/by-name/je/jextract/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/je/jextract/package.nix b/pkgs/by-name/je/jextract/package.nix
+index 49eeb4063551..109d3ebb3b14 100644
+--- a/pkgs/by-name/je/jextract/package.nix
++++ b/pkgs/by-name/je/jextract/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "jextract";
+-  version = "unstable-2025-05-08";
++  version = "0-unstable-2025-11-12";
+ 
+   src = fetchFromGitHub {
+     owner = "openjdk";
+     repo = "jextract";
+-    rev = "ab6b30fd189e33a52d366846202f2e9b9b280142";
+-    hash = "sha256-cFXQo/DpjOuuW+HCP2G9HiOqdgVmmyPd3IXCB9X+w6M=";
++    rev = "91fc954c46fac907cae6cd1417d835208c9df150";
++    hash = "sha256-RAK7A0BCFaYe/q1nCdvXk091bhSj9DKxg2uQfABk4eo=";
+   };
+ 
+   nativeBuildInputs = [
