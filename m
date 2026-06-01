@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] nixos/fonts: add Noto CJK to default fonts
-Date: Mon, 01 Jun 2026 23:16:06 +0000
-Message-ID: <526923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/fonts: add Noto CJK to default fonts
+Date: Mon, 01 Jun 2026 23:16:07 +0000
+Message-ID: <526923.patch.d8805b05b633@nixpkgs.nixlore.dev>
+In-Reply-To: <526923@nixpkgs.nixlore.dev>
+References: <526923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526923/commits/d8805b05b63392afe9d97030e7bf9a17f71475ec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #521738.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 27cae711e77c6cae384bd83100ff297d82466154)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526923
-base-commit: 26b6000b74f8d486150ac1dce2d3549eaab059c1
+ nixos/modules/config/fonts/packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/config/fonts/packages.nix b/nixos/modules/config/fonts/packages.nix
+index 0e4bf4a886a1..aca8a1af3ffc 100644
+--- a/nixos/modules/config/fonts/packages.nix
++++ b/nixos/modules/config/fonts/packages.nix
+@@ -47,6 +47,8 @@ in
+         gyre-fonts # TrueType substitutes for standard PostScript fonts
+         liberation_ttf
+         unifont
++        noto-fonts-cjk-sans
++        noto-fonts-cjk-serif
+         noto-fonts-color-emoji
+       ]
+     );
