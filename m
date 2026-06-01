@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {deja, project-graph, sbb-tui}: fix versionCheckHook phase
-Date: Mon, 01 Jun 2026 16:13:35 +0000
-Message-ID: <526416.c4594400200@nixpkgs.nixlore.dev>
-In-Reply-To: <526416@nixpkgs.nixlore.dev>
-References: <526416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.98.3 -> 1.98.5
+Date: Mon, 01 Jun 2026 16:39:53 +0000
+Message-ID: <526485.c4594593048@nixpkgs.nixlore.dev>
+In-Reply-To: <526485@nixpkgs.nixlore.dev>
+References: <526485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526416#issuecomment-4594400200
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526485#issuecomment-4594593048
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7001
+I checked with Tailscale folks and this is indeed a release candidate until it shows up in the changelog.
