@@ -1,17 +1,34 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.neotest-bun: init at 0-unstable-2026-01-05
-Date: Mon, 01 Jun 2026 09:27:54 +0000
-Message-ID: <526601.r4399994843@nixpkgs.nixlore.dev>
-In-Reply-To: <526601@nixpkgs.nixlore.dev>
-References: <526601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.yatline-created-time: init at 0-unstable-2025-09-04
+Date: Mon, 01 Jun 2026 09:28:03 +0000
+Message-ID: <526646.c4591268770@nixpkgs.nixlore.dev>
+In-Reply-To: <526646@nixpkgs.nixlore.dev>
+References: <526646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526601#pullrequestreview-4399994843
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526646#issuecomment-4591268770
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526646`
+Commit: `375f5c0b2b7b2cf01d2725ed532cf74c52ef324d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.yatline-created-time
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.yatline-created-time
