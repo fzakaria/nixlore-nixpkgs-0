@@ -1,12 +1,12 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] electron.wrapElectronHook: init
-Date: Mon, 01 Jun 2026 14:23:37 +0000
-Message-ID: <487711.rc3334855389@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 14:27:52 +0000
+Message-ID: <487711.rc3334887641@nixpkgs.nixlore.dev>
 In-Reply-To: <487711.rc3333781042@nixpkgs.nixlore.dev>
 References: <487711@nixpkgs.nixlore.dev> <487711.rc3333781042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487711#discussion_r3334855389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487711#discussion_r3334887641
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  "--version"
 > +]
 
-Oh, what I wrote is just how I interpreted your above message. So I see now, we force it to be packaged but it is not.
+My guess is that:
+1. The devs in electron/electron#4690 recommend using a library to paper over the differences, maybe some take `ELECTRON_FORCE_IS_PACKAGED` into account
+2. Most people don't actually pass args to Electron programs
+
+so the breakage isn't seen often
