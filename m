@@ -1,32 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services/networking/wpa_supplicant.nix: failed chown due to Read-only file system
-Date: Mon, 01 Jun 2026 10:07:45 +0000
-Message-ID: <526488.c4591583646@nixpkgs.nixlore.dev>
-In-Reply-To: <526488@nixpkgs.nixlore.dev>
-References: <526488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avm: init at 1.0.0
+Date: Mon, 01 Jun 2026 10:09:49 +0000
+Message-ID: <526548.rc3333299412@nixpkgs.nixlore.dev>
+In-Reply-To: <526548.patch.aaad7f797d95@nixpkgs.nixlore.dev>
+References: <526548@nixpkgs.nixlore.dev> <526548.patch.aaad7f797d95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526488#issuecomment-4591583646
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526548#discussion_r3333299412
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like problem is
->  BindReadOnlyPaths = [ 
->    builtins.storeDir 
->    "/etc/" 
->  ] 
->  ++ cfg.extraConfigFiles 
-> when extraConfigFiles point inside of /etc/wpa_supplicant this breaks that chown -R
+> diff --git a/pkgs/by-name/av/avm/package.nix b/pkgs/by-name/av/avm/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    rev-prefix = "v";
+> +  };
+> +
+> +  meta = {
+> +    homepage = "https://github.com/AOMediaCodec/avm";
+> +    description = "AVM (AOM Video Model) is the reference software for AV2 codec from Alliance for Open Media";
+> +    changelog = "https://github.com/AOMediaCodec/avm/blob/v${finalAttrs.version}/CHANGELOG";
+> +    license = lib.licenses.bsd3Clear;
 
-There's a more specific `BindPaths=/etc/wpa_supplicant`, though, which I think
-should make the entire directory writable.
-
-I'm also not sure how `chown` could fail with:
-```
-/etc/wpa_supplicant/home.conf Read-only file system
-```
-while at the same time `touch /etc/wpa_supplicant/imperative.conf` works.
-
-I'll have to do some testing.
+There is already a lot of unmaintained package in nixpkgs. I don't think another one is a good idea. Either add yourself as a maintainers (this means some responsibility and it might take you time periodically) or find someone to adopt it.
