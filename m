@@ -1,104 +1,52 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flash-attn-4: init at 4.0.0.beta15
-Date: Mon, 01 Jun 2026 03:13:03 +0000
-Message-ID: <526592.patch.ac2c04dbc563@nixpkgs.nixlore.dev>
-In-Reply-To: <526592@nixpkgs.nixlore.dev>
-References: <526592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk-doc: 1.35.1 -> 1.36.1
+Date: Mon, 01 Jun 2026 03:13:04 +0000
+Message-ID: <526593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526592/commits/ac2c04dbc56389c8751478f2fb77c8b831307773
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526593
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flash-attn/4.nix           | 65 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/flash-attn/4.nix
+Diff: https://gitlab.gnome.org/GNOME/gtk-doc/-/compare/1.35.1...1.36.1
 
-diff --git a/pkgs/development/python-modules/flash-attn/4.nix b/pkgs/development/python-modules/flash-attn/4.nix
-new file mode 100644
-index 000000000000..c18b20a1226c
---- /dev/null
-+++ b/pkgs/development/python-modules/flash-attn/4.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+  setuptools-scm,
-+
-+  # dependencies
-+  apache-tvm-ffi,
-+  cuda-bindings,
-+  einops,
-+  nvidia-cutlass-dsl,
-+  quack-kernels,
-+  torch,
-+  torch-c-dlpack-ext,
-+}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "flash-attention-4";
-+  version = "4.0.0.beta15";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Dao-AILab";
-+    repo = "flash-attention";
-+    tag = "fa4-v${finalAttrs.version}";
-+    hash = "sha256-k6158mEJocKIRS4MQIM+Ih4VMHnXCKJGcykZFi91J2w=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/flash_attn/cute";
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [
-+    # Used in flash_attn/cute/interface.py
-+    cuda-bindings
-+
-+    apache-tvm-ffi
-+    einops
-+    nvidia-cutlass-dsl
-+    quack-kernels
-+    torch
-+    torch-c-dlpack-ext
-+  ];
-+
-+  pythonImportsCheck = [ "flash_attn.cute" ];
-+
-+  # no tests
-+  doCheck = false;
-+
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
-+
-+  meta = {
-+    description = "Official implementation of FlashAttention and FlashAttention-2";
-+    homepage = "https://github.com/Dao-AILab/flash-attention";
-+    changelog = "https://github.com/Dao-AILab/flash-attention/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ prince213 ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fec3053e53d8..beaad3a2d7bd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5703,6 +5703,8 @@ self: super: with self; {
- 
-   flash-attn = callPackage ../development/python-modules/flash-attn { };
- 
-+  flash-attn-4 = callPackage ../development/python-modules/flash-attn/4.nix { };
-+
-   flash-mla = callPackage ../development/python-modules/flash-mla { };
- 
-   flashinfer = callPackage ../development/python-modules/flashinfer { };
+Changelog: https://gitlab.gnome.org/GNOME/gtk-doc/-/blob/1.36.1/NEWS
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526593
+base-commit: 32d88931bdcc34a99d191be2cf189cd360a31508
