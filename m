@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ale-py: fix darwin build
-Date: Mon, 01 Jun 2026 11:59:28 +0000
-Message-ID: <526693.r4400954900@nixpkgs.nixlore.dev>
-In-Reply-To: <526693@nixpkgs.nixlore.dev>
-References: <526693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svnfs: drop
+Date: Mon, 01 Jun 2026 11:59:30 +0000
+Message-ID: <526692.reopened.1780315170@nixpkgs.nixlore.dev>
+In-Reply-To: <526692@nixpkgs.nixlore.dev>
+References: <526692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526693#pullrequestreview-4400954900
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526692
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reopened.
