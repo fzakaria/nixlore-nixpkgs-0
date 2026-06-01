@@ -1,156 +1,59 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/watcharr: init module
-Date: Mon, 01 Jun 2026 15:40:21 +0000
-Message-ID: <526755.patch.c0fea24f5152@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.watcharr: init
+Date: Mon, 01 Jun 2026 15:40:22 +0000
+Message-ID: <526755.patch.fb4b633661ee@nixpkgs.nixlore.dev>
 In-Reply-To: <526755@nixpkgs.nixlore.dev>
 References: <526755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526755/commits/c0fea24f515248fb4b73d232bbb9b5f54b089d34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526755/commits/fb4b633661ee4f44cc29380352055f194ad27b32
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                |   1 +
- nixos/modules/services/web-apps/watcharr.nix | 118 +++++++++++++++++++
- 2 files changed, 119 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/watcharr.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/watcharr.nix  | 21 +++++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 nixos/tests/watcharr.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 9201540632cb..8d04764c91d7 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1779,6 +1779,7 @@
-   ./services/web-apps/umami.nix
-   ./services/web-apps/vikunja.nix
-   ./services/web-apps/wakapi.nix
-+  ./services/web-apps/watcharr.nix
-   ./services/web-apps/weblate.nix
-   ./services/web-apps/whitebophir.nix
-   ./services/web-apps/whoami.nix
-diff --git a/nixos/modules/services/web-apps/watcharr.nix b/nixos/modules/services/web-apps/watcharr.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index cd7d3b61325c..52754f5cc62c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1749,6 +1749,7 @@ in
+   warzone2100 = runTest ./warzone2100.nix;
+   wasabibackend = runTest ./wasabibackend.nix;
+   wastebin = runTest ./wastebin.nix;
++  watcharr = runTest ./watcharr.nix;
+   watchdogd = runTest ./watchdogd.nix;
+   webhook = runTest ./webhook.nix;
+   weblate = runTest ./web-apps/weblate.nix;
+diff --git a/nixos/tests/watcharr.nix b/nixos/tests/watcharr.nix
 new file mode 100644
-index 000000000000..6f81ebd96661
+index 000000000000..1060db436e1b
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/watcharr.nix
-@@ -0,0 +1,118 @@
++++ b/nixos/tests/watcharr.nix
+@@ -0,0 +1,21 @@
++{ lib, ... }:
 +{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.watcharr;
-+  settingsFormat = pkgs.formats.json { };
-+  stateDir = "/var/lib/watcharr";
-+in
-+{
-+  options.services.watcharr = {
-+    enable = lib.mkEnableOption "Watcharr";
-+
-+    package = lib.mkPackageOption pkgs "watcharr" { };
-+
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = "Whether to open the listen port (3080) in the firewall.";
-+    };
-+
-+    environmentFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-+      default = null;
-+      example = "/run/secrets/watcharr.env";
-+      description = "Path to a systemd `EnvironmentFile` with secrets (e.g. `WATCHARR_JWT_SECRET`, `WATCHARR_TMDB_KEY`).";
-+    };
-+
-+    settings = lib.mkOption {
-+      type = settingsFormat.type;
-+      default = { };
-+      example = {
-+        DEFAULT_COUNTRY = "JP";
-+        SIGNUP_ENABLED = false;
-+        JELLYFIN_HOST = "https://jellyfin.example.com";
-+      };
-+      description = ''
-+        Free-form configuration written to `watcharr.json` in the state dir on each start.
-+        Watcharr's admin UI also writes there; values set here are re-applied on every restart.
-+      '';
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.watcharr = {
-+      description = "Watcharr, self-hosted watched list for movies, TV, anime, and games";
-+      wants = [ "network-online.target" ];
-+      after = [ "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      environment.WATCHARR_DATA = stateDir;
-+
-+      serviceConfig = {
-+        DynamicUser = true;
-+        StateDirectory = "watcharr";
-+        StateDirectoryMode = "0700";
-+        ExecStartPre = lib.mkIf (cfg.settings != { }) (
-+          "${pkgs.coreutils}/bin/install -m 0640 "
-+          + "${settingsFormat.generate "watcharr.json" cfg.settings} "
-+          + "${stateDir}/watcharr.json"
-+        );
-+        ExecStart = lib.getExe cfg.package;
-+        EnvironmentFile = cfg.environmentFile;
-+        Restart = "on-failure";
-+
-+        AmbientCapabilities = "";
-+        CapabilityBoundingSet = "";
-+        DeviceAllow = "";
-+        LockPersonality = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "strict";
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@pkey"
-+          "@system-service"
-+          "~@privileged"
-+          "~@chown:EPERM"
-+          "~@keyring"
-+          "~@memlock"
-+          "~@resources"
-+          "~@setuid"
-+          "~@timer"
-+        ];
-+        UMask = "0077";
-+      };
-+    };
-+
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ 3080 ];
-+    };
-+  };
-+
++  name = "watcharr";
 +  meta.maintainers = with lib.maintainers; [ miniharinn ];
++
++  nodes.machine = {
++    services.watcharr.enable = true;
++  };
++
++  testScript = ''
++    machine.wait_for_unit("watcharr.service")
++    machine.wait_for_open_port(3080)
++    machine.wait_for_open_port(3000)
++
++    machine.succeed("curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3080/api/features | grep -q 401")
++    machine.succeed("curl --fail --silent --show-error http://127.0.0.1:3080/ | grep -q '<title>Watcharr</title>'")
++
++    machine.succeed("test -f /var/lib/watcharr/watcharr.db")
++    machine.succeed("test -f /var/lib/watcharr/watcharr.log")
++  '';
 +}
