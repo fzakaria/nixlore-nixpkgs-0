@@ -1,51 +1,45 @@
-From: "anka-213" <anka-213@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [staging-25.11] avahi: Handle 5 security findings + 1 NixOS mitigation
-Date: Mon, 01 Jun 2026 18:18:28 +0000
-Message-ID: <526815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] avahi: Add disabled patch for CVE-2024-52615
+Date: Mon, 01 Jun 2026 18:18:29 +0000
+Message-ID: <526815.patch.e2ab505c0f22@nixpkgs.nixlore.dev>
+In-Reply-To: <526815@nixpkgs.nixlore.dev>
+References: <526815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526815/commits/e2ab505c0f226024aa6846f1a64b465402351b9f
 X-GitHub-Login: anka-213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #508012 to `staging-25.11`.
+The CVE-2024-52615 fix introduces another security issue,
+CVE-2025-59529.
 
-### Scope reduced from the master PR:
-Dropped the `services.avahi.wideArea` default flip and the related description tweak, since changing a default is a backwards-incompatible behavior change unsuitable for a stable release branch (per `CONTRIBUTING.md`). The release-notes entry from `48f7a8d22332` was also skipped (it targeted `rl-2605.section.md`).
+Instead CVE-2024-52615 will be mitigated via system configuration.
 
-The runtime warning (`f715bbf5a4de`) is kept: on 25.11 the vulnerable default remains, so users need a nudge to opt out (`services.avahi.wideArea = false` or upstream's `enable-wide-area=no`). Per `GHSA-x6vp-f33h-h32g`, the impact is limited to systems actively using wide-area DNS.
-
-The package file path differs (`pkgs/development/libraries/avahi/default.nix` on 25.11 vs `pkgs/by-name/av/avahi/package.nix` on master after `117015d37322`); git's rename detection handled this automatically during cherry-pick.
-
-### Question for maintainers:
-Is the scope reduction the right call, or would you prefer something different? Specifically:
-
-1. The `wideArea` default flip is a behavior change — keeping the master defaults on 25.11 felt wrong for a stable release. Happy to include it if you disagree.
-2. The runtime warning is kept so users in the vulnerable default get a nudge; let me know if you'd rather drop it to keep the backport silent.
-3. No release-notes entry was added. If you'd like one in `rl-2511.section.md` as a late addendum, I can add it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests).
-  - [x] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
-  - [ ] Tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage).
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
-
+(cherry picked from commit f386db92db039d62a2c111b46953a15c143701e8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526815
-base-commit: ac308c2172673d5ae830f89bcd6fa22b846cbc58
+ pkgs/development/libraries/avahi/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
+index 4b1554e10d4c..8ae769086cfa 100644
+--- a/pkgs/development/libraries/avahi/default.nix
++++ b/pkgs/development/libraries/avahi/default.nix
+@@ -140,6 +140,16 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/avahi/avahi/commit/366e3798bdbd6b7bf24e59379f4a9a51af575ce9.patch";
+       hash = "sha256-9AdhtzrimmcpMmeyiFcjmDfG5nqr/S8cxWTaM1mzCWA=";
+     })
++    # https://github.com/avahi/avahi/pull/662 merged 2025-06-19
++    # NOTE: CVE-2024-52615 is mitigated by the default NixOS configuration.
++    # NOTE: CVE-2025-59529 is introduced by 4e2e1ea0908d7e6ad7f38ae04fdcdf2411f8b942.
++    /*
++      (fetchpatch {
++        name = "CVE-2024-52615.patch"; # AKA GHSA-x6vp-f33h-h32g
++        url = "https://github.com/avahi/avahi/commit/4e2e1ea0908d7e6ad7f38ae04fdcdf2411f8b942.patch";
++        hash = "sha256-rW6jmKg9oH44rRZow0zE4z6lfTlD8wpFUC8DaI/gruA=";
++      })
++    */
+   ];
+ 
+   depsBuildBuild = [
