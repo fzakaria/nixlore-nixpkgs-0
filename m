@@ -1,39 +1,34 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] nixos/user-activation-scripts: refactor assert
-Date: Mon, 01 Jun 2026 21:23:18 +0000
-Message-ID: <526877.patch.673c35de5eba@nixpkgs.nixlore.dev>
-In-Reply-To: <526877@nixpkgs.nixlore.dev>
-References: <526877@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] linux_6_6: 6.6.141 -> 6.6.142
+Date: Mon, 01 Jun 2026 21:23:19 +0000
+Message-ID: <526876.patch.05c97eddbe94@nixpkgs.nixlore.dev>
+In-Reply-To: <526876@nixpkgs.nixlore.dev>
+References: <526876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526877/commits/673c35de5eba4f39045d250f8d82d1ce9ec7d140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526876/commits/05c97eddbe9467fac65c872dd8d870da5785cd9d
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By using unittest's assertEqual you actually see how often the
-activation script was being run, i.e. the expected value.
-
-(cherry picked from commit 864a84d3e9dff8cbc24ebdadfd8fbae2d2b5e3b7)
-(cherry picked from commit b1a881edb95a7caa4b9afbf8114fa718e106dbe1)
+(cherry picked from commit 10035889cf19e0264b390247844d497d716b5c56)
 ---
- nixos/tests/user-activation-scripts.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/user-activation-scripts.nix b/nixos/tests/user-activation-scripts.nix
-index 8e29a0ab3ae1..f43332af033f 100644
---- a/nixos/tests/user-activation-scripts.nix
-+++ b/nixos/tests/user-activation-scripts.nix
-@@ -18,8 +18,9 @@
- 
-   testScript = ''
-     def verify_user_activation_run_count(n):
--        machine.succeed(
--            '[[ "$(find /home/alice/ -name user-activation-ran.\\* | wc -l)" == %s ]]' % n
-+        t.assertEqual(
-+            n,
-+            int(machine.succeed('find /home/alice/ -name user-activation-ran.\\* | wc -l').rstrip())
-         )
- 
- 
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 2f030c72634a..4f037c04cfdc 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -20,8 +20,8 @@
+         "lts": true
+     },
+     "6.6": {
+-        "version": "6.6.141",
+-        "hash": "sha256:1qbzxgqs7q9gyqfrf0j7p0pgjxnjj5mibamhm280mf9anqp6bhiv",
++        "version": "6.6.142",
++        "hash": "sha256:0w1bdzp9x1sqcr9xlk7dvylhs7kycghjabfgd3iv49ydfmx61xmj",
+         "lts": true
+     },
+     "6.12": {
