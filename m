@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maven: add mvnGoal and mvnOffline parameters to buildMavenPackage
-Date: Mon, 01 Jun 2026 08:45:29 +0000
-Message-ID: <525382.merged.1780303529@nixpkgs.nixlore.dev>
-In-Reply-To: <525382@nixpkgs.nixlore.dev>
-References: <525382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipeform: init at 0.2.1
+Date: Mon, 01 Jun 2026 09:13:17 +0000
+Message-ID: <525194.r4399903029@nixpkgs.nixlore.dev>
+In-Reply-To: <525194@nixpkgs.nixlore.dev>
+References: <525194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525382
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525194#pullrequestreview-4399903029
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94f8ef97b9291a72a33b321656e9aebdf91cc647.
+Approved.
+
+Reviewed-by: balsoft <balsoft@users.noreply.github.com>
