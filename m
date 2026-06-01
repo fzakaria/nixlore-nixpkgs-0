@@ -1,55 +1,24 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bats.tests: fix the eval
-Date: Mon, 01 Jun 2026 19:09:14 +0000
-Message-ID: <526836.patch.f3f5047f5ae9@nixpkgs.nixlore.dev>
-In-Reply-To: <526836@nixpkgs.nixlore.dev>
-References: <526836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] hol_light: build against the default OCaml (5.4)
+Date: Mon, 01 Jun 2026 19:09:55 +0000
+Message-ID: <526837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526836/commits/f3f5047f5ae93ff05d2fd0f7b8324ddfc8807810
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526837
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the chnage the eval fails as:
+Bot-based backport to `release-26.05`, triggered by a label in #525966.
 
-    $ nix build --no-link -f. bats.tests
-    error:
-       … while evaluating the attribute 'resholve'
-         at pkgs/by-name/ba/bats/package.nix:250:5:
-          249|     inherit bash-preexec locate-dominating-file;
-          250|     resholve = resholve.tests.cli;
-             |     ^
-          251|   }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-       … while evaluating the attribute 'tests.cli'
-         at pkgs/development/misc/resholve/resholve.nix:58:5:
-           57|       ;
-           58|     tests = callPackage ./test.nix {
-             |     ^
-           59|       inherit
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-       error: function 'anonymous lambda' called with unexpected argument 'python27'
-       at pkgs/development/misc/resholve/test.nix:1:1:
-            1| {
-             | ^
-            2|   lib,
 ---
- pkgs/development/misc/resholve/resholve.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/misc/resholve/resholve.nix b/pkgs/development/misc/resholve/resholve.nix
-index 67200729d4ef..ffb6c2cf6ac9 100644
---- a/pkgs/development/misc/resholve/resholve.nix
-+++ b/pkgs/development/misc/resholve/resholve.nix
-@@ -59,7 +59,6 @@ python27.pkgs.buildPythonApplication {
-       inherit
-         rSrc
-         binlore
--        python27
-         resholve
-         ;
-     };
+GitHub: https://github.com/NixOS/nixpkgs/pull/526837
+base-commit: 9cb7933d64398c58af87c7bbfbc038be900e585d
