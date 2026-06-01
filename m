@@ -1,60 +1,53 @@
-From: "M0streng0" <M0streng0@users.noreply.github.com>
+From: "Henrique Oliveira" <github@m0streng0.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] caido: 0.56.0 -> 0.56.2
-Date: Mon, 01 Jun 2026 07:30:30 +0000
-Message-ID: <526649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] caido-cli: 0.56.0 -> 0.56.2
+Date: Mon, 01 Jun 2026 07:30:31 +0000
+Message-ID: <526649.patch.2adf523d60bb@nixpkgs.nixlore.dev>
+In-Reply-To: <526649@nixpkgs.nixlore.dev>
+References: <526649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526649/commits/2adf523d60bb76c215c7018ed56bd32d61c2d4ec
 X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**v0.56.1**
-Changelog: This release fixes an issue preventing users from accessing IPv6 URLs directly.
-
-**v0.56.2 Latest**
-Changelog: This release fixes an issue where the "version available" notification would continue to appear after the app had already been updated.
-
-  https://github.com/user-attachments/assets/13ee26ad-bbbf-4971-b9a8-07963c8dfe59
-
 ---
+ pkgs/by-name/ca/caido-cli/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-This PR includes both caido-cli and caido-desktop (as separate commits). Both applications are related, so it makes sense to push them together.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/526649
-base-commit: 2c6f1ffebfbebd4cd3de9e2a391ea72561b07dbd
+diff --git a/pkgs/by-name/ca/caido-cli/package.nix b/pkgs/by-name/ca/caido-cli/package.nix
+index 6fba0e41ffc6..f566af5e5cd4 100644
+--- a/pkgs/by-name/ca/caido-cli/package.nix
++++ b/pkgs/by-name/ca/caido-cli/package.nix
+@@ -9,25 +9,25 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "caido-cli";
+-  version = "0.56.0";
++  version = "0.56.2";
+ 
+   src = fetchurl (
+     {
+       x86_64-linux = {
+         url = "https://caido.download/releases/v${finalAttrs.version}/caido-cli-v${finalAttrs.version}-linux-x86_64.tar.gz";
+-        hash = "sha256-G8E/GtVYzTM5JIkNnQm3PxzfZya3hVJlzUxN3s4CEdM=";
++        hash = "sha256-SUkysiFdH4ilA6MKYMiSqC80NkYZ9YVO/7CT0hQY++Q=";
+       };
+       aarch64-linux = {
+         url = "https://caido.download/releases/v${finalAttrs.version}/caido-cli-v${finalAttrs.version}-linux-aarch64.tar.gz";
+-        hash = "sha256-X+jDesBDXOWSQBTPA1kCaGBRvoaDGCR0TkNWNqYtNok=";
++        hash = "sha256-rYRzo3iYjWAvRGm1+wBLGkr3eUoAGbi71+AX0qmoIXs=";
+       };
+       x86_64-darwin = {
+         url = "https://caido.download/releases/v${finalAttrs.version}/caido-cli-v${finalAttrs.version}-mac-x86_64.zip";
+-        hash = "sha256-6Rnybe9kH65C4PHg7j9Rwz2TMjH1XPGnI1mu0/g0up8=";
++        hash = "sha256-mMWivNwgAmMYitERwnP/lAzgzua/2UDDDffSbgZXlr4=";
+       };
+       aarch64-darwin = {
+         url = "https://caido.download/releases/v${finalAttrs.version}/caido-cli-v${finalAttrs.version}-mac-aarch64.zip";
+-        hash = "sha256-07huWaIC1wO7RxC2F8VhgqKvtXcrNxbWDKFhuZhv/E8=";
++        hash = "sha256-19eEV79yk6PCHdl7oTw4Gqt10B7rYnZCJxBebDssFZc=";
+       };
+     }
+     .${stdenv.hostPlatform.system}
