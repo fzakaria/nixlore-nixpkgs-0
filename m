@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] open-vm-tools: fix strictDeps inputs
-Date: Mon, 01 Jun 2026 22:09:32 +0000
-Message-ID: <526851.merged.1780351772@nixpkgs.nixlore.dev>
-In-Reply-To: <526851@nixpkgs.nixlore.dev>
-References: <526851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iocx: 0.7.4 -> 0.7.4.1
+Date: Mon, 01 Jun 2026 22:10:08 +0000
+Message-ID: <526858.merged.1780351808@nixpkgs.nixlore.dev>
+In-Reply-To: <526858@nixpkgs.nixlore.dev>
+References: <526858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526851
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526858
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8d1cb127233898c4082ebe2e46526a6a701a41dd.
+Merged into master as 335dc8bef60ed1e5f222d52699322138ab24ae76.
