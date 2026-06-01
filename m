@@ -1,30 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.difftastic-nvim: init at 0.0.9
-Date: Mon, 01 Jun 2026 09:19:28 +0000
-Message-ID: <526605.rc3333001929@nixpkgs.nixlore.dev>
-In-Reply-To: <526605.patch.2fb8f5e5a4c3@nixpkgs.nixlore.dev>
-References: <526605@nixpkgs.nixlore.dev> <526605.patch.2fb8f5e5a4c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dq: 20251001 -> 20260601
+Date: Mon, 01 Jun 2026 09:20:17 +0000
+Message-ID: <526644.c4591210106@nixpkgs.nixlore.dev>
+In-Reply-To: <526644@nixpkgs.nixlore.dev>
+References: <526644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526605#discussion_r3333001929
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526644#issuecomment-4591210106
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/difftastic-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/difftastic-nvim/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +
-> +    # needed for the update script
-> +    inherit difftastic-nvim-lib;
-> +
-> +  };
-> +
-> +  meta = {
-> +    description = "A Neovim plugin that displays difftastic's structural diffs in a side-by-side view with syntax highlighting. ";
+## `nixpkgs-review` result
 
-```suggestion
-    description = "Neovim plugin that displays difftastic's structural diffs in a side-by-side view with syntax highlighting";
-```
-https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 526644`
+Commit: [`185d2cf532e64b13615ead97561449fd99b1ff32`](https://github.com/NixOS/nixpkgs/commit/185d2cf532e64b13615ead97561449fd99b1ff32) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/185d2cf532e64b13615ead97561449fd99b1ff32..pull/526644/head))
+Merge: [`cd411f6b5b9e1b1b65a50d3328deceee2a925992`](https://github.com/NixOS/nixpkgs/commit/cd411f6b5b9e1b1b65a50d3328deceee2a925992)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/26745931753
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dq
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dq
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dq
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dq
