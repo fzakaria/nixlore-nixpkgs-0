@@ -2,14 +2,14 @@ From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
 Date: Mon, 01 Jun 2026 09:59:19 +0000
-Message-ID: <524420.c4591516098@nixpkgs.nixlore.dev>
+Message-ID: <524420.closed.1780307959@nixpkgs.nixlore.dev>
 In-Reply-To: <524420@nixpkgs.nixlore.dev>
 References: <524420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#issuecomment-4591516098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420
 X-GitHub-Login: oskardotglobal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea why CI is failing now? Gonna try reopening
+Closed without merging.
