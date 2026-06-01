@@ -1,31 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] biff: rename to bttf, init at 0.1.4
-Date: Mon, 01 Jun 2026 20:17:01 +0000
-Message-ID: <525261.rc3336895538@nixpkgs.nixlore.dev>
-In-Reply-To: <525261.patch.451f9f558e8a@nixpkgs.nixlore.dev>
-References: <525261@nixpkgs.nixlore.dev> <525261.patch.451f9f558e8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostui: 1.0.5 -> 1.1.1
+Date: Mon, 01 Jun 2026 20:21:11 +0000
+Message-ID: <525404.merged.1780345271@nixpkgs.nixlore.dev>
+In-Reply-To: <525404@nixpkgs.nixlore.dev>
+References: <525404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525261#discussion_r3336895538
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525404
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bt/bttf/package.nix b/pkgs/by-name/bt/bttf/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  doInstallCheck = true;
-> +
-> +  meta = {
-> +    description = "A command line tool for datetime arithmetic, parsing, formatting and more. Replaces biff.";
-
-```suggestion
-    description = "Command line tool for datetime arithmetic, parsing, formatting and more";
-```
-
-https://github.com/NixOS/nixpkgs/blob/9c7ae0edfc94474e5dbe25949392c8a5161db363/pkgs/README.md?plain=1#L488-L494
+Merged into master as dd29396c9e5b23532e07cbe71414b819d6d78a68.
