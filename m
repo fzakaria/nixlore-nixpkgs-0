@@ -1,78 +1,27 @@
-From: "IogaMaster" <iogamastercode@gmail.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuxedo: init at 2026.5.12
-Date: Mon, 01 Jun 2026 02:12:48 +0000
-Message-ID: <526577.patch.30991addb16d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo: init at 2026.5.12
+Date: Mon, 01 Jun 2026 02:17:25 +0000
+Message-ID: <526577.c4589064027@nixpkgs.nixlore.dev>
 In-Reply-To: <526577@nixpkgs.nixlore.dev>
 References: <526577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526577/commits/30991addb16d81aab6c9250f7a0ce99eb62e6ca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526577#issuecomment-4589064027
 X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tuxedo/package.nix | 53 ++++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/tu/tuxedo/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tu/tuxedo/package.nix b/pkgs/by-name/tu/tuxedo/package.nix
-new file mode 100644
-index 000000000000..717095bca829
---- /dev/null
-+++ b/pkgs/by-name/tu/tuxedo/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tuxedo";
-+  version = "2026.5.12";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "webstonehq";
-+    repo = "tuxedo";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-s4GIHq4kjj+FiNBJJjWeXmg4f40ARUILzwsEl0CDV1o=";
-+  };
-+
-+  cargoHash = "sha256-rIdjrwNuY0DySdk4jc880JrFgoIuKTYEcx6XoSfllp4=";
-+
-+  preCheck = ''
-+    export HOME="$TMPDIR/home"
-+    export XDG_CONFIG_HOME="$TMPDIR/config"
-+    export XDG_CACHE_HOME="$TMPDIR/cache"
-+    export XDG_STATE_HOME="$TMPDIR/state"
-+
-+    mkdir -p \
-+      "$HOME" \
-+      "$XDG_CONFIG_HOME" \
-+      "$XDG_CACHE_HOME" \
-+      "$XDG_STATE_HOME"
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  checkFlags = [
-+    # Failure
-+    "--skip=insert_dialog_after_nl_parse"
-+  ];
-+  meta = {
-+    description = "fast, keyboard-driven terminal UI for todo.txt";
-+    homepage = "https://github.com/webstonehq/tuxedo";
-+    changelog = "https://github.com/webstonehq/tuxedo/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ iogamaster ];
-+    mainProgram = "tuxedo";
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526577`
+Commit: `bb6dedff1e1da56a5f7fa35c46fabc81f3980f8b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tuxedo
