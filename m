@@ -1,89 +1,29 @@
-From: "Ivy Pierlot" <ivyp@outlook.com.au>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.difftastic-nvim: init at 0.0.9
-Date: Mon, 01 Jun 2026 03:55:32 +0000
-Message-ID: <526605.patch.2fb8f5e5a4c3@nixpkgs.nixlore.dev>
-In-Reply-To: <526605@nixpkgs.nixlore.dev>
-References: <526605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rgx: 0.12.3 -> 0.12.4
+Date: Mon, 01 Jun 2026 03:58:20 +0000
+Message-ID: <526562.c4589418722@nixpkgs.nixlore.dev>
+In-Reply-To: <526562@nixpkgs.nixlore.dev>
+References: <526562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526605/commits/2fb8f5e5a4c3cd920a6294cee674fecc45e2778f
-X-GitHub-Login: auscyber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526562#issuecomment-4589418722
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Gaétan Lepage <gaetan@glepage.com>
----
- .../non-generated/difftastic-nvim/default.nix | 63 +++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/difftastic-nvim/default.nix
+@kybe236 wants to merge this PR.
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/difftastic-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/difftastic-nvim/default.nix
-new file mode 100644
-index 000000000000..f6b056b1391d
---- /dev/null
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/difftastic-nvim/default.nix
-@@ -0,0 +1,63 @@
-+{
-+  vimPlugins,
-+  lib,
-+  vimUtils,
-+  rustPlatform,
-+  stdenv,
-+  nix-update-script,
-+  fetchFromGitHub,
-+}:
-+let
-+  version = "0.0.9";
-+  src = fetchFromGitHub {
-+    owner = "clabby";
-+    repo = "difftastic.nvim";
-+    rev = "6041ef0244b3fecf3b7f07de9af8cfbf8dbc4945";
-+    hash = "sha256-23NGKhytF3OsLJgdrC51IH/sIGoqe/yBfmPsZKHOMSk=";
-+  };
-+
-+  difftastic-nvim-lib = rustPlatform.buildRustPackage {
-+    pname = "difftastic-nvim-lib";
-+    inherit version src;
-+    cargoHash = "sha256-VSlFlLa4knQ7bH8yFHSKTTtt1cQ76dstlCdWBAtkf1I=";
-+    postInstall = ''
-+      ln -s $out/lib/libdifftastic_nvim${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/difftastic_nvim.so
-+    '';
-+    env.RUSTFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-C link-arg=-undefined -C link-arg=dynamic_lookup";
-+  };
-+in
-+vimUtils.buildVimPlugin {
-+  pname = "difftastic-nvim";
-+  inherit version src;
-+  dependencies = [
-+    vimPlugins.nui-nvim
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace lua/difftastic-nvim/binary.lua \
-+      --replace-fail \
-+      'release_dir = plugin_root .. "/target/release"' \
-+      "release_dir = '${difftastic-nvim-lib}/lib'"
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = "vimPlugins.difftastic-nvim.difftastic-nvim-lib";
-+    };
-+
-+    # needed for the update script
-+    inherit difftastic-nvim-lib;
-+
-+  };
-+
-+  meta = {
-+    description = "Neovim plugin that displays difftastic's structural diffs in a side-by-side view with syntax highlighting";
-+    homepage = "https://github.com/clabby/difftastic.nvim/";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-+
-+    maintainers = with lib.maintainers; [
-+      auscyber
-+    ];
-+  };
-+}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kybe236 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kybe236 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
