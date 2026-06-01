@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Streamlink: Arbitrary local file read via file:// URI in HLS and DASH
-Date: Mon, 01 Jun 2026 09:36:39 +0000
-Message-ID: <525513.closed.1780306599@nixpkgs.nixlore.dev>
-In-Reply-To: <525513@nixpkgs.nixlore.dev>
-References: <525513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnat13: fix patch evaluation
+Date: Mon, 01 Jun 2026 09:46:34 +0000
+Message-ID: <525243.c4591402880@nixpkgs.nixlore.dev>
+In-Reply-To: <525243@nixpkgs.nixlore.dev>
+References: <525243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525513
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525243#issuecomment-4591402880
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6997
