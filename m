@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] opencv: fix on cuda 13.2
-Date: Mon, 01 Jun 2026 18:20:41 +0000
-Message-ID: <526792.r4403636200@nixpkgs.nixlore.dev>
-In-Reply-To: <526792@nixpkgs.nixlore.dev>
-References: <526792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor: 0.4.9.8 -> 0.4.9.9
+Date: Mon, 01 Jun 2026 18:22:12 +0000
+Message-ID: <526810.merged.1780338132@nixpkgs.nixlore.dev>
+In-Reply-To: <526810@nixpkgs.nixlore.dev>
+References: <526810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526792#pullrequestreview-4403636200
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526810
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Merged into master as 749e4150a9c42559a8c50898b5d5a379ec391024.
