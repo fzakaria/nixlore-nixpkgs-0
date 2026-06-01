@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mattermost: 11.7.1 -> 11.7.2
-Date: Mon, 01 Jun 2026 12:41:00 +0000
-Message-ID: <526628.merged.1780317660@nixpkgs.nixlore.dev>
-In-Reply-To: <526628@nixpkgs.nixlore.dev>
-References: <526628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/getty: add `enable` option
+Date: Mon, 01 Jun 2026 12:41:06 +0000
+Message-ID: <526690.closed.1780317666@nixpkgs.nixlore.dev>
+In-Reply-To: <526690@nixpkgs.nixlore.dev>
+References: <526690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526628
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526690
+X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b5de08df730fd610d424ac0c4710fe8f3923dd59.
+Closed without merging.
