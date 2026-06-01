@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuse2: drop
-Date: Sat, 30 May 2026 23:21:11 +0000
-Message-ID: <521536.c4585131073@nixpkgs.nixlore.dev>
-In-Reply-To: <521536@nixpkgs.nixlore.dev>
-References: <521536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] greenlight-stream: init at 2.4.2
+Date: Mon, 01 Jun 2026 11:03:03 +0000
+Message-ID: <521460.rc3333600207@nixpkgs.nixlore.dev>
+In-Reply-To: <521460.rc3268831428@nixpkgs.nixlore.dev>
+References: <521460@nixpkgs.nixlore.dev> <521460.rc3268831428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521536#issuecomment-4585131073
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521460#discussion_r3333600207
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created a tracking issue at https://github.com/NixOS/nixpkgs/issues/526161.
+> diff --git a/pkgs/by-name/gr/greenlight/package.nix b/pkgs/by-name/gr/greenlight/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  fetchurl,
+> +  pname ? "greenlight",
+> +  version ? "2.4.1",
+> +  src-appimage ? fetchurl {
+> +    url = "https://github.com/unknownskl/greenlight/releases/download/v${version}/Greenlight-${version}.AppImage";
+> +    hash = "sha256-CYf0BCkQB4ms9bj9fPgEgdjHA/JvKaCxgC6wb7/bc1c=";
+> +  },
+> +}:
+
+ignore this comment
