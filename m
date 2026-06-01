@@ -1,50 +1,83 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ipython: 9.9.0 -> 9.14.0
-Date: Mon, 01 Jun 2026 18:07:45 +0000
-Message-ID: <526812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ipython: 9.9.0 -> 9.14.0
+Date: Mon, 01 Jun 2026 18:07:46 +0000
+Message-ID: <526812.patch.17cca6ef4b16@nixpkgs.nixlore.dev>
+In-Reply-To: <526812@nixpkgs.nixlore.dev>
+References: <526812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526812/commits/17cca6ef4b16679ac17fdf407ccf4ba730cb1621
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/ipython/ipython/blob/9.14.0/docs/source/whatsnew/version9.rst
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526812
-base-commit: e58bb920f27d9c1762fc74fe0fac7a2d31adc07c
+ .../python-modules/ipython/default.nix         | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
+index 556b9a91e21f..9d9e1d227c5b 100644
+--- a/pkgs/development/python-modules/ipython/default.nix
++++ b/pkgs/development/python-modules/ipython/default.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   buildPythonPackage,
+   fetchPypi,
+-  pythonAtLeast,
+   pythonOlder,
+ 
+   # Build dependencies
+@@ -16,6 +15,7 @@
+   matplotlib-inline,
+   pexpect,
+   prompt-toolkit,
++  psutil,
+   pygments,
+   stack-data,
+   traitlets,
+@@ -36,7 +36,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "ipython";
+-  version = "9.9.0";
++  version = "9.14.0";
+   outputs = [
+     "out"
+     "man"
+@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-SPvtGy3l4scXfu+hRKun/LgtrFFPCbV+KsnaNN21QiA=";
++    hash = "sha256-byf/Dx2eoFDgVR9xVovEs02KuleejxEcW0F19ErGtKo=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -57,6 +57,7 @@ buildPythonPackage (finalAttrs: {
+     matplotlib-inline
+     pexpect
+     prompt-toolkit
++    psutil
+     pygments
+     stack-data
+     traitlets
+@@ -84,16 +85,7 @@ buildPythonPackage (finalAttrs: {
+     testpath
+   ];
+ 
+-  disabledTests = [
+-    # UnboundLocalError: local variable 'child' referenced before assignment
+-    "test_system_interrupt"
+-  ]
+-  ++ lib.optionals (pythonAtLeast "3.13") [
+-    # AttributeError: 'Pdb' object has no attribute 'curframe'. Did you mean: 'botframe'?
+-    "test_run_debug_twice"
+-    "test_run_debug_twice_with_breakpoint"
+-  ]
+-  ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
++  disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin) [
+     # FileNotFoundError: [Errno 2] No such file or directory: 'pbpaste'
+     "test_clipboard_get"
+   ];
