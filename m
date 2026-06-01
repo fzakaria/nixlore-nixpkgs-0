@@ -1,15 +1,15 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket: 9.1 -> 9.2
-Date: Mon, 01 Jun 2026 06:21:36 +0000
-Message-ID: <526214.c4590056564@nixpkgs.nixlore.dev>
-In-Reply-To: <526214@nixpkgs.nixlore.dev>
-References: <526214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.svgdigitizer: 0.14.3 -> 0.14.4
+Date: Mon, 01 Jun 2026 06:26:04 +0000
+Message-ID: <526107.merged.1780295164@nixpkgs.nixlore.dev>
+In-Reply-To: <526107@nixpkgs.nixlore.dev>
+References: <526107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526214#issuecomment-4590056564
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526107
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 4700197eb28e932ef5c8f61276f9d409cbaff821.
