@@ -1,50 +1,47 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zigbee2mqtt: 2.10.1 -> 2.11.0
-Date: Mon, 01 Jun 2026 21:56:30 +0000
-Message-ID: <526890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zigbee2mqtt: 2.10.1 -> 2.11.0
+Date: Mon, 01 Jun 2026 21:56:31 +0000
+Message-ID: <526890.patch.4dfe429dfd76@nixpkgs.nixlore.dev>
+In-Reply-To: <526890@nixpkgs.nixlore.dev>
+References: <526890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526890/commits/4dfe429dfd76bedb832a081b665fcb914d81a6a1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/Koenkk/zigbee2mqtt/releases/tag/2.11.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526890
-base-commit: d9a85a232f55de20407277a09f475ba52d568f24
+ pkgs/by-name/zi/zigbee2mqtt/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/zi/zigbee2mqtt/package.nix b/pkgs/by-name/zi/zigbee2mqtt/package.nix
+index b4cbb34b0e4c..7991d5a7c972 100644
+--- a/pkgs/by-name/zi/zigbee2mqtt/package.nix
++++ b/pkgs/by-name/zi/zigbee2mqtt/package.nix
+@@ -14,20 +14,20 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zigbee2mqtt";
+-  version = "2.10.1";
++  version = "2.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Koenkk";
+     repo = "zigbee2mqtt";
+     tag = finalAttrs.version;
+-    hash = "sha256-UAU7yxpaCIUrjXp8uMUEPnwSRGTHNQMD9PqSIoH686Q=";
++    hash = "sha256-4/P7ZPVdafWQqfi7sg+9Uy1MZYeHaNDESAaUq0nrBQ8=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_9;
+     fetcherVersion = 3;
+-    hash = "sha256-QxUoTQxBscovpYWo3WdBYInHkPbvLxDSZmjNLkDllVw=";
++    hash = "sha256-KSPdu9v34WYxyZtcL0NtP58LWmhK0KU0be6Z/VkZjH0=";
+   };
+ 
+   nativeBuildInputs = [
