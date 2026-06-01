@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kstars: 3.8.2 -> 3.8.3
-Date: Mon, 01 Jun 2026 22:17:57 +0000
-Message-ID: <526716.merged.1780352277@nixpkgs.nixlore.dev>
-In-Reply-To: <526716@nixpkgs.nixlore.dev>
-References: <526716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gearboy: 3.8.4 -> 3.8.6
+Date: Mon, 01 Jun 2026 22:18:14 +0000
+Message-ID: <526857.merged.1780352294@nixpkgs.nixlore.dev>
+In-Reply-To: <526857@nixpkgs.nixlore.dev>
+References: <526857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526857
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5c13250c205b112eb7a412251863f36f1713892.
+Merged into master as 6bb20e228427353b222b8d50209171ede7d2d32a.
