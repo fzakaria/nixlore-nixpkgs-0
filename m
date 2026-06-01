@@ -1,42 +1,60 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pytouchline-extended: 1.0.2 -> 1.1.2
-Date: Mon, 01 Jun 2026 22:02:38 +0000
-Message-ID: <526899.patch.596df9f79cb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pytouchline-extended: use finalAttrs
+Date: Mon, 01 Jun 2026 22:02:39 +0000
+Message-ID: <526899.patch.5f4db23213e2@nixpkgs.nixlore.dev>
 In-Reply-To: <526899@nixpkgs.nixlore.dev>
 References: <526899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526899/commits/596df9f79cb1bd7552a62c07078b6d45d37447c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526899/commits/5f4db23213e2e567c1004257c69183a7609873fe
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/brondum/pytouchline/compare/1.0.2...1.1.2
-
-Changelog: https://github.com/brondum/pytouchline/releases/tag/1.1.2
 ---
- .../python-modules/pytouchline-extended/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pytouchline-extended/default.nix    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pytouchline-extended/default.nix b/pkgs/development/python-modules/pytouchline-extended/default.nix
-index 218de257e548..253d59759187 100644
+index 253d59759187..699625b5682d 100644
 --- a/pkgs/development/python-modules/pytouchline-extended/default.nix
 +++ b/pkgs/development/python-modules/pytouchline-extended/default.nix
-@@ -11,14 +11,14 @@
+@@ -9,7 +9,7 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pytouchline-extended";
--  version = "1.0.2";
-+  version = "1.1.2";
+   version = "1.1.2";
    pyproject = true;
- 
+@@ -17,13 +17,13 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "brondum";
      repo = "pytouchline";
-     tag = version;
--    hash = "sha256-7F8VeLrMgo54LQWG4BzxL6EgvthssAjUO65HSkXd2sk=";
-+    hash = "sha256-sIrHvC+IkJWgNksgS5lB4IFP37xggVypMLmGjjLlaVQ=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-sIrHvC+IkJWgNksgS5lB4IFP37xggVypMLmGjjLlaVQ=";
    };
  
    postPatch = ''
+     substituteInPlace setup.py \
+-      --replace-fail '$GITHUB_REF_NAME' '${version}'
++      --replace-fail '$GITHUB_REF_NAME' '${finalAttrs.version}'
+   '';
+ 
+   build-system = [ setuptools ];
+@@ -41,10 +41,10 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = {
+-    changelog = "https://github.com/brondum/pytouchline/releases/tag/${src.tag}";
++    changelog = "https://github.com/brondum/pytouchline/releases/tag/${finalAttrs.src.tag}";
+     description = "Roth Touchline interface library";
+     homepage = "https://github.com/brondum/pytouchline";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
