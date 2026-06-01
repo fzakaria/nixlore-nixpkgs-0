@@ -1,27 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rshim-user-space: 2.6.6 -> 2.7.3
-Date: Mon, 01 Jun 2026 09:05:12 +0000
-Message-ID: <526668.rc3332921868@nixpkgs.nixlore.dev>
-In-Reply-To: <526668.patch.afa86a825f3e@nixpkgs.nixlore.dev>
-References: <526668@nixpkgs.nixlore.dev> <526668.patch.afa86a825f3e@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 09:05:46 +0000
+Message-ID: <526668.c4591106374@nixpkgs.nixlore.dev>
+In-Reply-To: <526668@nixpkgs.nixlore.dev>
+References: <526668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526668#discussion_r3332921868
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526668#issuecomment-4591106374
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rs/rshim-user-space/package.nix b/pkgs/by-name/rs/rshim-user-space/package.nix
-> @@ -42,30 +43,50 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    strictDeps = true;
->  
->    preConfigure = "./bootstrap.sh";
->  
->    installPhase = ''
-> -    mkdir -p "$out"/bin
-> -    cp -a src/rshim "$out"/bin/
-> +    mkdir -p "$out"/sbin
+## `nixpkgs-review` result
 
-Why is this necessary?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526668`
+Commit: `75442b4537ffe1b9dd3e4104cb1b86c5ebdb2131`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rshim-user-space
