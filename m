@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix*: set meta.donationPage
-Date: Mon, 01 Jun 2026 07:51:01 +0000
-Message-ID: <526654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix*: set meta.donationPage
+Date: Mon, 01 Jun 2026 07:51:02 +0000
+Message-ID: <526654.patch.9313f44ca70c@nixpkgs.nixlore.dev>
+In-Reply-To: <526654@nixpkgs.nixlore.dev>
+References: <526654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526654/commits/9313f44ca70c5f18c656ea3d368b508ae0d1943a
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Good software is worth supporting.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526654
-base-commit: 99e34e505f8c5bff591a640468feb844c259b55b
+ .../package-management/nix/modular/packaging/components.nix      | 1 +
+ .../package-management/nix/modular/packaging/everything.nix      | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/package-management/nix/modular/packaging/components.nix b/pkgs/tools/package-management/nix/modular/packaging/components.nix
+index 4efc2239670c..8022ad9400cb 100644
+--- a/pkgs/tools/package-management/nix/modular/packaging/components.nix
++++ b/pkgs/tools/package-management/nix/modular/packaging/components.nix
+@@ -190,6 +190,7 @@ let
+     pos = builtins.unsafeGetAttrPos "pname" prevAttrs;
+     meta = prevAttrs.meta or { } // {
+       homepage = prevAttrs.meta.homepage or "https://nixos.org/nix";
++      donationPage = prevAttrs.meta.donationPage or "https://nixos.org/donate/";
+       longDescription =
+         prevAttrs.longDescription or ''
+           Nix is a powerful package manager for mainly Linux and other Unix systems that
+diff --git a/pkgs/tools/package-management/nix/modular/packaging/everything.nix b/pkgs/tools/package-management/nix/modular/packaging/everything.nix
+index b37568ec7056..933002bb0f5b 100644
+--- a/pkgs/tools/package-management/nix/modular/packaging/everything.nix
++++ b/pkgs/tools/package-management/nix/modular/packaging/everything.nix
+@@ -240,6 +240,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Nix package manager";
+     longDescription = nix-cli.meta.longDescription;
+     homepage = nix-cli.meta.homepage;
++    donationPage = nix-cli.meta.donationPage;
+     license = nix-cli.meta.license;
+     teams = teams;
+     platforms = nix-cli.meta.platforms;
