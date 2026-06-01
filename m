@@ -1,15 +1,15 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.38.2 -> 0.39.0
-Date: Mon, 01 Jun 2026 13:02:12 +0000
-Message-ID: <526313.c4592826605@nixpkgs.nixlore.dev>
-In-Reply-To: <526313@nixpkgs.nixlore.dev>
-References: <526313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] livebook: 0.18.6 -> 0.19.8; fix build
+Date: Mon, 01 Jun 2026 13:09:23 +0000
+Message-ID: <526444.c4592879652@nixpkgs.nixlore.dev>
+In-Reply-To: <526444@nixpkgs.nixlore.dev>
+References: <526444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526313#issuecomment-4592826605
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526444#issuecomment-4592879652
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Yeah, hopefully not too fragile.
