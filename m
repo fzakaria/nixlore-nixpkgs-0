@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] essh: init at 0.2.8
-Date: Mon, 01 Jun 2026 11:20:08 +0000
-Message-ID: <526645.c4592081160@nixpkgs.nixlore.dev>
-In-Reply-To: <526645@nixpkgs.nixlore.dev>
-References: <526645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bodyclose: drop
+Date: Mon, 01 Jun 2026 11:20:40 +0000
+Message-ID: <526572.r4400703680@nixpkgs.nixlore.dev>
+In-Reply-To: <526572@nixpkgs.nixlore.dev>
+References: <526572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526645#issuecomment-4592081160
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526572#pullrequestreview-4400703680
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 526645`
-Commit: `76be5d03685a46b1d9c42e1522eeacedd5e79c00`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- essh
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
