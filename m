@@ -1,17 +1,15 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zuban: 0.7.2 -> 0.8.0
-Date: Mon, 01 Jun 2026 19:10:08 +0000
-Message-ID: <526780.c4595665998@nixpkgs.nixlore.dev>
-In-Reply-To: <526780@nixpkgs.nixlore.dev>
-References: <526780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] gmobile: 0.7.0 -> 0.7.1, fix `LIBEXECDIR` being exported in public header
+Date: Mon, 01 Jun 2026 19:12:52 +0000
+Message-ID: <526766.merged.1780341172@nixpkgs.nixlore.dev>
+In-Reply-To: <526766@nixpkgs.nixlore.dev>
+References: <526766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526780#issuecomment-4595665998
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526766
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checked locally on MacOS, works well
-
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as 23f38a29f29c92913d19b63097014a0b86c93fce.
