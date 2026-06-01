@@ -1,17 +1,42 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mhalo: init at 0-unstable-2024-09-14
-Date: Mon, 01 Jun 2026 08:44:02 +0000
-Message-ID: <521851.c4590951802@nixpkgs.nixlore.dev>
-In-Reply-To: <521851@nixpkgs.nixlore.dev>
-References: <521851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/fonts: add Noto CJK to default fonts
+Date: Mon, 01 Jun 2026 10:04:45 +0000
+Message-ID: <521738.c4591560669@nixpkgs.nixlore.dev>
+In-Reply-To: <521738@nixpkgs.nixlore.dev>
+References: <521738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521851#issuecomment-4590951802
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521738#issuecomment-4591560669
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3054
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521738`
+Commit: `d1bb20ce9a557e881559400faf02bed8094d4753`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- google-chrome
+- microsoft-edge
+- netflix
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
