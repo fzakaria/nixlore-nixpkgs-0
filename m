@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "corps-fini" <corps-fini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argyllcms: remove pcre from build input
-Date: Fri, 29 May 2026 09:56:27 +0000
-Message-ID: <482232.rc3323566869@nixpkgs.nixlore.dev>
-In-Reply-To: <482232.rc2712317037@nixpkgs.nixlore.dev>
-References: <482232@nixpkgs.nixlore.dev> <482232.rc2712317037@nixpkgs.nixlore.dev>
+Subject: Re: nixos/anubis: TCP BINDs broken
+Date: Mon, 01 Jun 2026 11:57:46 +0000
+Message-ID: <482485.c4592351284@nixpkgs.nixlore.dev>
+In-Reply-To: <482485@nixpkgs.nixlore.dev>
+References: <482485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482232#discussion_r3323566869
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482485#issuecomment-4592351284
+X-GitHub-Login: corps-fini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/argyllcms/package.nix b/pkgs/by-name/ar/argyllcms/package.nix
-> @@ -171,13 +171,13 @@ stdenv.mkDerivation rec {
-> [...]
-> +      #!nix-shell -i bash -p curl common-updater-scripts
->  
->        set -eu -o pipefail
->  
->        # Expect the text in format of 'Current Version 3.0.1 (19th October 2023)'
->        new_version="$(curl -s https://www.argyllcms.com/ |
-> -          pcregrep -o1 '>Current Version ([0-9.]+) ')"
-> +          sed -n 's/.*>Current Version \\([0-9.][0-9.]*\\) .*/\\1/p')"
-
-There is also pcre2grep fwiw.
+This should be closed now.
