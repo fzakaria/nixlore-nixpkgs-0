@@ -1,13 +1,13 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "cashmeredev" <cashmeredev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.html2pdf4doc: 0.0.31 -> 0.0.33
-Date: Mon, 01 Jun 2026 11:33:53 +0000
-Message-ID: <497169.closed.1780313633@nixpkgs.nixlore.dev>
-In-Reply-To: <497169@nixpkgs.nixlore.dev>
-References: <497169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sshpiper: init at 1.5.3
+Date: Mon, 01 Jun 2026 12:06:25 +0000
+Message-ID: <497076.closed.1780315585@nixpkgs.nixlore.dev>
+In-Reply-To: <497076@nixpkgs.nixlore.dev>
+References: <497076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497169
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497076
+X-GitHub-Login: cashmeredev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
