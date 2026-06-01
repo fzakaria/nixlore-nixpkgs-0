@@ -1,17 +1,29 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lean4: update leanPackages and lean4 4.29.0/1 -> 4.30.0
-Date: Mon, 01 Jun 2026 15:52:07 +0000
-Message-ID: <526718.c4594236242@nixpkgs.nixlore.dev>
-In-Reply-To: <526718@nixpkgs.nixlore.dev>
-References: <526718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] anytype-cli: 0.3.2 -> 0.3.3
+Date: Mon, 01 Jun 2026 15:53:30 +0000
+Message-ID: <526727.c4594246211@nixpkgs.nixlore.dev>
+In-Reply-To: <526727@nixpkgs.nixlore.dev>
+References: <526727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526718#issuecomment-4594236242
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526727#issuecomment-4594246211
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very well!  I've asked for the creation of a Matrix room dedicated to Lean maintaince, in the NixOS space.
+@Adda0 wants to merge this PR.
 
-Btw, the Lean Zulip people are not always very welcoming to the idea of Nix packaging of Lean.  You might receive mixed feedback.  See https://leanprover.zulipchat.com/#narrow/channel/270676-lean4/topic/.E2.9C.94.20Check.20if.20Lean.20uses.20mimalloc.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Adda0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Adda0 is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
