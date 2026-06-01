@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] context-mode: init at 1.0.143
-Date: Mon, 01 Jun 2026 08:40:47 +0000
-Message-ID: <524065.c4590930519@nixpkgs.nixlore.dev>
-In-Reply-To: <524065@nixpkgs.nixlore.dev>
-References: <524065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
+Date: Mon, 01 Jun 2026 09:59:19 +0000
+Message-ID: <524420.c4591516098@nixpkgs.nixlore.dev>
+In-Reply-To: <524420@nixpkgs.nixlore.dev>
+References: <524420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524065#issuecomment-4590930519
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#issuecomment-4591516098
+X-GitHub-Login: oskardotglobal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6996
+No idea why CI is failing now? Gonna try reopening
