@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debian-devscripts: 2.26.8 -> 2.26.16
-Date: Mon, 01 Jun 2026 06:55:17 +0000
-Message-ID: <523869.c4590235170@nixpkgs.nixlore.dev>
-In-Reply-To: <523869@nixpkgs.nixlore.dev>
-References: <523869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: ensure environment from display-manager.service is propagated
+Date: Mon, 01 Jun 2026 07:53:38 +0000
+Message-ID: <523948.c4590594220@nixpkgs.nixlore.dev>
+In-Reply-To: <523948@nixpkgs.nixlore.dev>
+References: <523948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523869#issuecomment-4590235170
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523948#issuecomment-4590594220
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be fine if I update both `file` and `python3Packages.magic` to keep things in sync?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/gnome-crashes-after-updating-to-26-05-fw13/77969/3
