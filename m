@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroic: add `extraEnv` input
-Date: Mon, 01 Jun 2026 19:24:38 +0000
-Message-ID: <526805.c4595771089@nixpkgs.nixlore.dev>
-In-Reply-To: <526805@nixpkgs.nixlore.dev>
-References: <526805@nixpkgs.nixlore.dev>
+Subject: Re: openjdk: segfault in ObjectSynchronizer::inflate
+Date: Mon, 01 Jun 2026 19:28:20 +0000
+Message-ID: <526834.c4595796468@nixpkgs.nixlore.dev>
+In-Reply-To: <526834@nixpkgs.nixlore.dev>
+References: <526834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526805#issuecomment-4595771089
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526834#issuecomment-4595796468
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #526841
+I wonder if Elasticsearch will ever grow beyond Java 11.
+
+Could you check if you can reproduce the issue on Nixpkgs commit https://github.com/NixOS/nixpkgs/commit/5870c95dfa8e1bf6a838631b7ab18266143895fd?
+
+That's the commit before the recent OpenJDK 11 bump, there may have been a regression in the patch version.
