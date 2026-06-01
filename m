@@ -1,15 +1,15 @@
-From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] teams-for-linux: 2.10.0 -> 2.11.1
-Date: Mon, 01 Jun 2026 14:14:47 +0000
-Message-ID: <526730.c4593415917@nixpkgs.nixlore.dev>
-In-Reply-To: <526730@nixpkgs.nixlore.dev>
-References: <526730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agkozak-zsh-prompt: 3.11.4 -> 3.11.5
+Date: Mon, 01 Jun 2026 14:15:40 +0000
+Message-ID: <526559.merged.1780323340@nixpkgs.nixlore.dev>
+In-Reply-To: <526559@nixpkgs.nixlore.dev>
+References: <526559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526730#issuecomment-4593415917
-X-GitHub-Login: HarisDotParis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526559
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as ea3f2a5944fd762d535271b5e712d05af6c5ccb0.
