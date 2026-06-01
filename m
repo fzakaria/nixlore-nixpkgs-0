@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.yatline-created-time: init at 0-unstable-2025-09-04
-Date: Mon, 01 Jun 2026 09:44:27 +0000
-Message-ID: <526646.merged.1780307067@nixpkgs.nixlore.dev>
-In-Reply-To: <526646@nixpkgs.nixlore.dev>
-References: <526646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [backport 26.05] python3Packages.exllamav3: 0.0.26 -> 0.0.38; python3Packages.exllamav2: fix build after g++ bump; tabbyapi: 0-unstable-2026-01-20 -> 0-unstable-2026-05-29
+Date: Mon, 01 Jun 2026 09:46:27 +0000
+Message-ID: <526672.closed.1780307187@nixpkgs.nixlore.dev>
+In-Reply-To: <526672@nixpkgs.nixlore.dev>
+References: <526672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526646
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526672
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8497a2c2c8c5979646095dd924768f39246c3edb.
+Closed without merging.
