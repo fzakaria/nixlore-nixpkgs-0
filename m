@@ -1,17 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] requireFile: use stdenvNoCC
-Date: Mon, 01 Jun 2026 19:34:50 +0000
-Message-ID: <526409.c4595842070@nixpkgs.nixlore.dev>
-In-Reply-To: <526409@nixpkgs.nixlore.dev>
-References: <526409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangareader: 2.5.0 -> 2.5.1
+Date: Mon, 01 Jun 2026 19:34:54 +0000
+Message-ID: <526260.r4404078795@nixpkgs.nixlore.dev>
+In-Reply-To: <526260@nixpkgs.nixlore.dev>
+References: <526260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526409#issuecomment-4595842070
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526260#pullrequestreview-4404078795
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds like a great idea.
+Approved.
 
-Could we add a test case (e.g. inside `tests.overriding`) to guard this?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
