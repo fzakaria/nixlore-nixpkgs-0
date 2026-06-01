@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openimageio: 3.1.13.1 -> 3.1.14.0
-Date: Mon, 01 Jun 2026 11:28:56 +0000
-Message-ID: <526705.patch.8350358fec62@nixpkgs.nixlore.dev>
-In-Reply-To: <526705@nixpkgs.nixlore.dev>
-References: <526705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nostr-rs-relay: 0.9.0 -> 0.10.0
+Date: Mon, 01 Jun 2026 11:30:12 +0000
+Message-ID: <526565.c4592150346@nixpkgs.nixlore.dev>
+In-Reply-To: <526565@nixpkgs.nixlore.dev>
+References: <526565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526705/commits/8350358fec627f8452d555f2c27d42ced848f3c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526565#issuecomment-4592150346
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openimageio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@jurraca wants to merge this PR.
 
-diff --git a/pkgs/by-name/op/openimageio/package.nix b/pkgs/by-name/op/openimageio/package.nix
-index 0b05357e6412..570d5c6619e9 100644
---- a/pkgs/by-name/op/openimageio/package.nix
-+++ b/pkgs/by-name/op/openimageio/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openimageio";
--  version = "3.1.13.1";
-+  version = "3.1.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "OpenImageIO";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GlQ4e0YGHqQxlwcyC8SVf4y0mKZiEyaT4jtxw0Pva4U=";
-+    hash = "sha256-sA4NzGdT+K9uQM+h8Ew1EvjO8TGMGyyLS5KYYMJAToE=";
-   };
- 
-   outputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jurraca is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jurraca is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
