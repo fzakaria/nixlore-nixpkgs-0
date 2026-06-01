@@ -1,17 +1,17 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/getty: add `enable` option
-Date: Mon, 01 Jun 2026 17:54:01 +0000
-Message-ID: <526690.c4595128643@nixpkgs.nixlore.dev>
-In-Reply-To: <526690@nixpkgs.nixlore.dev>
-References: <526690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warmup-s3-archives: 1.2.0 -> 1.2.1
+Date: Mon, 01 Jun 2026 17:54:23 +0000
+Message-ID: <526797.r4403467999@nixpkgs.nixlore.dev>
+In-Reply-To: <526797@nixpkgs.nixlore.dev>
+References: <526797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526690#issuecomment-4595128643
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526797#pullrequestreview-4403467999
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After another look and seeing what I've missed, wouldn't it make more sense to toggle `console.enable` depending on `getty.enable` instead of the other way around?
+Approved.
 
-I'll test this locally tomorrow
+Reviewed-by: philipmw <philipmw@users.noreply.github.com>
