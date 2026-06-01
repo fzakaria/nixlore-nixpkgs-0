@@ -1,15 +1,17 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qoi: 0-unstable-2026-04-21 -> 0-unstable-2026-05-29
-Date: Mon, 01 Jun 2026 05:42:37 +0000
-Message-ID: <526582.c4589868711@nixpkgs.nixlore.dev>
-In-Reply-To: <526582@nixpkgs.nixlore.dev>
-References: <526582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tideways-daemon: 1.17.2 -> 1.17.4
+Date: Mon, 01 Jun 2026 05:45:53 +0000
+Message-ID: <526616.r4398710907@nixpkgs.nixlore.dev>
+In-Reply-To: <526616@nixpkgs.nixlore.dev>
+References: <526616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526582#issuecomment-4589868711
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526616#pullrequestreview-4398710907
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: shyim <shyim@users.noreply.github.com>
