@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: 7.7.0 -> 7.7.1
-Date: Mon, 01 Jun 2026 18:42:34 +0000
-Message-ID: <525924.r4403772246@nixpkgs.nixlore.dev>
-In-Reply-To: <525924@nixpkgs.nixlore.dev>
-References: <525924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosage: 3.2 -> 3.3
+Date: Mon, 01 Jun 2026 18:43:58 +0000
+Message-ID: <525932.r4403780377@nixpkgs.nixlore.dev>
+In-Reply-To: <525932@nixpkgs.nixlore.dev>
+References: <525932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525924#pullrequestreview-4403772246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525932#pullrequestreview-4403780377
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
