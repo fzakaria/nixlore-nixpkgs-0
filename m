@@ -1,38 +1,18 @@
-From: "Jackaed" <Jackaed@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/services.displayManager.gdm: GDM shows black screen after updating to 50.0
-Date: Mon, 01 Jun 2026 13:14:52 +0000
-Message-ID: <523332.c4592921712@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 13:18:16 +0000
+Message-ID: <523332.c4592952161@nixpkgs.nixlore.dev>
 In-Reply-To: <523332@nixpkgs.nixlore.dev>
 References: <523332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523332#issuecomment-4592921712
-X-GitHub-Login: Jackaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523332#issuecomment-4592952161
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: you can remove the need for `environment.sessionVariables.XDG_DATA_DIRS` to be set by simply doing:
+`${pkgs.gdm}/share` is already part of `config.services.displayManager.generic.environment.XDG_DATA_DIRS`:
+https://github.com/NixOS/nixpkgs/blob/51d3e39639350785a0eca8fe73037a825cedb23f/nixos/modules/services/display-managers/gdm.nix#L233-L241
 
-```nix
-security.pam.services.gdm-launch-environment.rules.session.gnome-session-path = {
-  order = config.security.pam.services.gdm-launch-environment.rules.session.systemd.order + 50;
-  control = "required";
-  modulePath = "${config.security.pam.package}/lib/security/pam_env.so";
-
-  settings = {
-    conffile =
-      let
-        env = config.services.displayManager.generic.environment;
-      in
-      pkgs.writeText "gdm-launch-environment-env-conf" ''
-        PATH                    DEFAULT="''${PATH}:${pkgs.gnome-session}/bin"
-        XDG_DATA_DIRS           DEFAULT="''${XDG_DATA_DIRS}:${env.XDG_DATA_DIRS}:${pkgs.gdm}/share"
-        GDM_X_SERVER_EXTRA_ARGS DEFAULT="${env.GDM_X_SERVER_EXTRA_ARGS}"
-      '';
-    readenv = 0;
-  };
-};
-```
-
-@nekowinston does this make sense to integrate into your PR? feels reasonable to have `gdm`'s `share` folder in the `XDG_DATA_DIRS` and it fixes the issues without having to pollute `environment.sessionVariables`.
+(and thus, it should already appear in the rendered `gdm-launch-environment-env-conf`)
