@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] linuxPackages.nvidiaPackages: fix gsp firmware installation in version 610 and later
-Date: Mon, 01 Jun 2026 19:36:53 +0000
-Message-ID: <526376.merged.1780342613@nixpkgs.nixlore.dev>
-In-Reply-To: <526376@nixpkgs.nixlore.dev>
-References: <526376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timr-tui: 1.8.1 -> 1.9.0
+Date: Mon, 01 Jun 2026 19:36:55 +0000
+Message-ID: <526325.merged.1780342615@nixpkgs.nixlore.dev>
+In-Reply-To: <526325@nixpkgs.nixlore.dev>
+References: <526325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526325
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 0e5df51f240297c10c3fbd7f1bb40a520e9145b4.
+Merged into master as 07c91b01cff43851973b37d1057c1d375cbb0fa6.
