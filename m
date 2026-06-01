@@ -1,69 +1,29 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pims: fix tests
-Date: Mon, 01 Jun 2026 23:35:40 +0000
-Message-ID: <526365.c4597341639@nixpkgs.nixlore.dev>
-In-Reply-To: <526365@nixpkgs.nixlore.dev>
-References: <526365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-gei: 1.29.1 -> 1.30.0
+Date: Mon, 01 Jun 2026 23:41:19 +0000
+Message-ID: <526435.c4597368025@nixpkgs.nixlore.dev>
+In-Reply-To: <526435@nixpkgs.nixlore.dev>
+References: <526435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526365#issuecomment-4597341639
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526435#issuecomment-4597368025
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@lafrenierejm wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: lafrenierejm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lafrenierejm is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 526365`
-Commit: `fb25d5c02bfbd00bd6fb6d0bea2828b67025bcca`
-
----
-### `aarch64-darwin`
-
-  :x: 5 packages failed to build:
-
-- python313Packages.pvextractor
-- python313Packages.stytra
-- python313Packages.sunpy
-- python314Packages.pvextractor
-- python314Packages.stytra
-
-  :white_check_mark: 11 packages built:
-
-- python313Packages.aplpy
-- python313Packages.dask-image
-- python313Packages.pims
-- python313Packages.reproject
-- python313Packages.spectral-cube
-- python314Packages.aplpy
-- python314Packages.dask-image
-- python314Packages.pims
-- python314Packages.reproject
-- python314Packages.spectral-cube
-- python314Packages.sunpy
-
----
-
-python313Packages.sunpy
-<pre>../../../../../store/bx9hk4sq4gl0zknirz31kfknkzdfnlf2-python3.13-pytest-9.0.3/lib/python3.13/site-packages/_pytest/config/__init__.py:1434
-  /nix/store/bx9hk4sq4gl0zknirz31kfknkzdfnlf2-python3.13-pytest-9.0.3/lib/python3.13/site-packages/_pytest/config/__init__.py:1434: PytestConfigWarning: Unknown config option: asdf_schema_tests_enabled
-
-    self._warn_or_fail_if_strict(f&quot;Unknown config option: {key}\n&quot;)
-
-../../../../../store/bx9hk4sq4gl0zknirz31kfknkzdfnlf2-python3.13-pytest-9.0.3/lib/python3.13/site-packages/_pytest/config/__init__.py:1434
-  /nix/store/bx9hk4sq4gl0zknirz31kfknkzdfnlf2-python3.13-pytest-9.0.3/lib/python3.13/site-packages/_pytest/config/__init__.py:1434: PytestConfigWarning: Unknown config option: mpl-results-path
-
-    self._warn_or_fail_if_strict(f&quot;Unknown config option: {key}\n&quot;)
-
-../../../../../store/bx9hk4sq4gl0zknirz31kfknkzdfnlf2-python3.13-pytest-9.0.3/lib/python3.13/site-packages/_pytest/config/__init__.py:1434
-  /nix/store/bx9hk4sq4gl0zknirz31kfknkzdfnlf2-python3.13-pytest-9.0.3/lib/python3.13/site-packages/_pytest/config/__init__.py:1434: PytestConfigWarning: Unknown config option: mpl-use-full-test-name
-
-    self._warn_or_fail_if_strict(f&quot;Unknown config option: {key}\n&quot;)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-============================================================================= short test summary info ==============================================================================
-FAILED sunpy/util/tests/test_logger.py::test_sunpy_warnings_logging - assert 2 == 1
- +  where 2 = len(WarningsChecker(record=True))
-===================================================== 1 failed, 1343 passed, 183 skipped, 113 deselected, 4 warnings in 11.93s =====================================================</pre>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
