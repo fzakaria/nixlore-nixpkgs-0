@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openapi-python-client: 0.28.4 -> 0.29.0
-Date: Mon, 01 Jun 2026 07:39:23 +0000
-Message-ID: <526651.patch.eaa0626624e4@nixpkgs.nixlore.dev>
-In-Reply-To: <526651@nixpkgs.nixlore.dev>
-References: <526651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caido: 0.56.0 -> 0.56.2
+Date: Mon, 01 Jun 2026 07:41:01 +0000
+Message-ID: <526649.c4590503988@nixpkgs.nixlore.dev>
+In-Reply-To: <526649@nixpkgs.nixlore.dev>
+References: <526649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526651/commits/eaa0626624e49c4e089f5d56173213c6862cf752
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526649#issuecomment-4590503988
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openapi-python-client/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#526649](https://github.com/NixOS/nixpkgs/pull/526649)
 
-diff --git a/pkgs/by-name/op/openapi-python-client/package.nix b/pkgs/by-name/op/openapi-python-client/package.nix
-index 3a0a86ccec4b..4576c937c365 100644
---- a/pkgs/by-name/op/openapi-python-client/package.nix
-+++ b/pkgs/by-name/op/openapi-python-client/package.nix
-@@ -11,7 +11,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "openapi-python-client";
--  version = "0.28.4";
-+  version = "0.29.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -19,7 +19,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "openapi-generators";
-     repo = "openapi-python-client";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YwEF7ZJzxAznGoxZDGYGVUkwQo8AD+tDMl2s2Yplvek=";
-+    hash = "sha256-TxLwRi7zoFO5ejYLXllprxkiEbRtvidqjzLLpQOuQG8=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 526649`
+Commit: [`30b95b461e470f2daf59e102ddab99fdcaf28929`](https://github.com/NixOS/nixpkgs/commit/30b95b461e470f2daf59e102ddab99fdcaf28929) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30b95b461e470f2daf59e102ddab99fdcaf28929..pull/526649/head))
+Merge: [`9f0200b5dba8d43b7d2073a3c3f77ce125c1155d`](https://github.com/NixOS/nixpkgs/commit/9f0200b5dba8d43b7d2073a3c3f77ce125c1155d)
+
+Logs: https://github.com/M0streng0/nixpkgs-review-gha/actions/runs/26741366221
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- caido-cli
+- caido-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- caido-cli
+- caido-desktop
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- caido-cli
+- caido-desktop
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- caido-cli
+- caido-desktop
