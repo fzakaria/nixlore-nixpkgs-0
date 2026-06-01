@@ -1,102 +1,156 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] watcharr: init at 3.0.1
-Date: Mon, 01 Jun 2026 15:40:20 +0000
-Message-ID: <526755.patch.7362286e1e1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/watcharr: init module
+Date: Mon, 01 Jun 2026 15:40:21 +0000
+Message-ID: <526755.patch.c0fea24f5152@nixpkgs.nixlore.dev>
 In-Reply-To: <526755@nixpkgs.nixlore.dev>
 References: <526755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526755/commits/7362286e1e1e8f0adba1d89d6ad8e3c5e1538022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526755/commits/c0fea24f515248fb4b73d232bbb9b5f54b089d34
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/watcharr/package.nix | 77 ++++++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/wa/watcharr/package.nix
+ nixos/modules/module-list.nix                |   1 +
+ nixos/modules/services/web-apps/watcharr.nix | 118 +++++++++++++++++++
+ 2 files changed, 119 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/watcharr.nix
 
-diff --git a/pkgs/by-name/wa/watcharr/package.nix b/pkgs/by-name/wa/watcharr/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 9201540632cb..8d04764c91d7 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1779,6 +1779,7 @@
+   ./services/web-apps/umami.nix
+   ./services/web-apps/vikunja.nix
+   ./services/web-apps/wakapi.nix
++  ./services/web-apps/watcharr.nix
+   ./services/web-apps/weblate.nix
+   ./services/web-apps/whitebophir.nix
+   ./services/web-apps/whoami.nix
+diff --git a/nixos/modules/services/web-apps/watcharr.nix b/nixos/modules/services/web-apps/watcharr.nix
 new file mode 100644
-index 000000000000..d30b886f835e
+index 000000000000..6f81ebd96661
 --- /dev/null
-+++ b/pkgs/by-name/wa/watcharr/package.nix
-@@ -0,0 +1,77 @@
++++ b/nixos/modules/services/web-apps/watcharr.nix
+@@ -0,0 +1,118 @@
 +{
++  config,
 +  lib,
-+  buildGoModule,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  nix-update-script,
-+  nodejs,
-+  nixosTests,
++  pkgs,
++  ...
 +}:
 +
-+buildGoModule (finalAttrs: {
-+  pname = "watcharr";
-+  version = "3.0.1";
++let
++  cfg = config.services.watcharr;
++  settingsFormat = pkgs.formats.json { };
++  stateDir = "/var/lib/watcharr";
++in
++{
++  options.services.watcharr = {
++    enable = lib.mkEnableOption "Watcharr";
 +
-+  __structuredAttrs = true;
++    package = lib.mkPackageOption pkgs "watcharr" { };
 +
-+  src = fetchFromGitHub {
-+    owner = "sbondCo";
-+    repo = "Watcharr";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-C0KQQuT6+KtbsgqvGp+dhqEAlUDq/ZsdIr089h+cXHM=";
-+  };
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = "Whether to open the listen port (3080) in the firewall.";
++    };
 +
-+  modRoot = "server";
-+  vendorHash = "sha256-3JcOVWlnGnpvfcIvilMZPLBFLEmpwNbyJv41mQEnugs=";
++    environmentFile = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
++      default = null;
++      example = "/run/secrets/watcharr.env";
++      description = "Path to a systemd `EnvironmentFile` with secrets (e.g. `WATCHARR_JWT_SECRET`, `WATCHARR_TMDB_KEY`).";
++    };
 +
-+  subPackages = [ "." ];
-+
-+  # go-sqlite3 cgo build flag
-+  env.CGO_CFLAGS = "-D_LARGEFILE64_SOURCE";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  postInstall = ''
-+    mv $out/bin/Watcharr $out/bin/watcharr
-+    wrapProgram $out/bin/watcharr \
-+      --prefix PATH : ${lib.makeBinPath [ nodejs ]} \
-+      --chdir ${finalAttrs.passthru.frontend}
-+  '';
-+
-+  passthru = {
-+    frontend = buildNpmPackage {
-+      pname = "watcharr-frontend";
-+      inherit (finalAttrs) src version;
-+
-+      npmDepsHash = "sha256-TKPgoHheA/9h/4VdRYeVw4zb5ZOBOATpUwM6jh26Tzo=";
-+
-+      installPhase = ''
-+        runHook preInstall
-+
-+        npm prune --omit=dev
-+
-+        mkdir -p $out/ui
-+        cp -r build/. node_modules package.json $out/ui/
-+
-+        runHook postInstall
++    settings = lib.mkOption {
++      type = settingsFormat.type;
++      default = { };
++      example = {
++        DEFAULT_COUNTRY = "JP";
++        SIGNUP_ENABLED = false;
++        JELLYFIN_HOST = "https://jellyfin.example.com";
++      };
++      description = ''
++        Free-form configuration written to `watcharr.json` in the state dir on each start.
++        Watcharr's admin UI also writes there; values set here are re-applied on every restart.
 +      '';
 +    };
++  };
 +
-+    tests = {
-+      inherit (nixosTests) watcharr;
++  config = lib.mkIf cfg.enable {
++    systemd.services.watcharr = {
++      description = "Watcharr, self-hosted watched list for movies, TV, anime, and games";
++      wants = [ "network-online.target" ];
++      after = [ "network-online.target" ];
++      wantedBy = [ "multi-user.target" ];
++
++      environment.WATCHARR_DATA = stateDir;
++
++      serviceConfig = {
++        DynamicUser = true;
++        StateDirectory = "watcharr";
++        StateDirectoryMode = "0700";
++        ExecStartPre = lib.mkIf (cfg.settings != { }) (
++          "${pkgs.coreutils}/bin/install -m 0640 "
++          + "${settingsFormat.generate "watcharr.json" cfg.settings} "
++          + "${stateDir}/watcharr.json"
++        );
++        ExecStart = lib.getExe cfg.package;
++        EnvironmentFile = cfg.environmentFile;
++        Restart = "on-failure";
++
++        AmbientCapabilities = "";
++        CapabilityBoundingSet = "";
++        DeviceAllow = "";
++        LockPersonality = true;
++        NoNewPrivileges = true;
++        PrivateDevices = true;
++        PrivateTmp = true;
++        PrivateUsers = true;
++        ProcSubset = "pid";
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "strict";
++        RemoveIPC = true;
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_UNIX"
++        ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@pkey"
++          "@system-service"
++          "~@privileged"
++          "~@chown:EPERM"
++          "~@keyring"
++          "~@memlock"
++          "~@resources"
++          "~@setuid"
++          "~@timer"
++        ];
++        UMask = "0077";
++      };
 +    };
 +
-+    updateScript = nix-update-script { };
++    networking.firewall = lib.mkIf cfg.openFirewall {
++      allowedTCPPorts = [ 3080 ];
++    };
 +  };
 +
-+  meta = {
-+    description = "Self-hosted watched list for movies, TV shows, anime, and games";
-+    homepage = "https://watcharr.app";
-+    changelog = "https://github.com/sbondCo/Watcharr/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ miniharinn ];
-+    mainProgram = "watcharr";
-+    platforms = lib.platforms.linux;
-+  };
-+})
++  meta.maintainers = with lib.maintainers; [ miniharinn ];
++}
