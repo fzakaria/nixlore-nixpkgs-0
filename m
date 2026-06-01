@@ -1,34 +1,52 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kernel_config: remove redundant mergeEqualOption
-Date: Mon, 01 Jun 2026 08:52:55 +0000
-Message-ID: <526666.patch.86040258e561@nixpkgs.nixlore.dev>
-In-Reply-To: <526666@nixpkgs.nixlore.dev>
-References: <526666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.moyopy: 0.9.0 -> 0.10.0
+Date: Mon, 01 Jun 2026 08:53:09 +0000
+Message-ID: <526574.c4591016170@nixpkgs.nixlore.dev>
+In-Reply-To: <526574@nixpkgs.nixlore.dev>
+References: <526574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526666/commits/86040258e561f4b3bbcab89548fe51f2091e30cc
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526574#issuecomment-4591016170
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6996a952c99caa705282ba98bc3a4fcc292d8579)
----
- nixos/modules/system/boot/kernel_config.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/system/boot/kernel_config.nix b/nixos/modules/system/boot/kernel_config.nix
-index 2cf34e899cae..115b55d98143 100644
---- a/nixos/modules/system/boot/kernel_config.nix
-+++ b/nixos/modules/system/boot/kernel_config.nix
-@@ -29,9 +29,7 @@ let
-       };
- 
-       freeform = mkOption {
--        type = types.nullOr types.str // {
--          merge = mergeEqualOption;
--        };
-+        type = types.nullOr types.str;
-         default = null;
-         example = ''MMC_BLOCK_MINORS.freeform = "32";'';
-         description = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526574`
+Commit: `6a299fd09676ceebb288f8305d79f4e6b58ae7c7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.moyopy
+- python314Packages.moyopy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.moyopy
+- python314Packages.moyopy
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.moyopy
+- python314Packages.moyopy
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.moyopy
+- python314Packages.moyopy
