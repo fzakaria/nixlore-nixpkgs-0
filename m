@@ -1,31 +1,31 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Assimp 4x4 Matrix glTFCommon.h CopyValue heap-based overflow
-Date: Mon, 01 Jun 2026 09:38:22 +0000
-Message-ID: <526677@nixpkgs.nixlore.dev>
+Subject: Aider-AI Aider Architect Mode auth.py editor_coder.run code injection
+Date: Mon, 01 Jun 2026 09:38:25 +0000
+Message-ID: <526678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526678
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-10200](https://nvd.nist.gov/vuln/detail/CVE-2026-10200)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1805)
+- [CVE-2026-10175](https://nvd.nist.gov/vuln/detail/CVE-2026-10175)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1806)
+- affected package maintainers: cc @yzx9, @happysalada
 
 ## Description
 
-A vulnerability was found in Assimp up to 6.0.4. This affects the function glTFCommon::CopyValue in the library glTFCommon.h of the component 4x4 Matrix Parser. Performing a manipulation results in heap-based buffer overflow. The attack must be initiated from a local position. The exploit has been made public and could be used. The project tagged the reported issue as bug.
+A security flaw has been discovered in Aider-AI Aider 0.86.3. Affected by this vulnerability is the function editor_coder.run of the file auth.py of the component Architect Mode. Performing a manipulation results in code injection. Remote exploitation of the attack is possible. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.
 
 ## References
 
-- [VDB-367480 | Assimp 4x4 Matrix glTFCommon.h CopyValue heap-based overflow](https://vuldb.com/vuln/367480) (`vdb-entry`, `technical-description`)
-- https://github.com/assimp/assimp/issues/6612 (`issue-tracking`)
-- https://github.com/user-attachments/files/27194256/poc.zip (`exploit`)
+- [VDB-367456 | Aider-AI Aider Architect Mode auth.py editor_coder.run code injection](https://vuldb.com/vuln/367456) (`vdb-entry`, `technical-description`)
+- https://github.com/Aider-AI/aider/issues/5058 (`issue-tracking`, `exploit`)
 
-**1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
+**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
@@ -37,7 +37,7 @@ A vulnerability was found in Assimp up to 6.0.4. This affects the function glTFC
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Exploit Maturity (E): POC (P)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
@@ -59,7 +59,18 @@ A vulnerability was found in Assimp up to 6.0.4. This affects the function glTFC
 - Availability Req. (AR): Not Defined (X)
 
 Affected packages
-- `assimp` (6.0.2@nixos-25.11, 6.0.4@nixos-unstable)
+- `aider-chat` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
+- `aider-chat-full` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
+- `pkgsRocm.aider-chat` (0.86.1@nixos-unstable)
+- `aider-chat-with-help` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
+- `aider-chat-with-bedrock` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
+- `aider-chat-with-browser` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
+- `pkgsRocm.aider-chat-full` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
+- `aider-chat-with-playwright` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
+- `pkgsRocm.aider-chat-with-help` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
+- `pkgsRocm.aider-chat-with-bedrock` (0.86.1@nixos-unstable)
+- `pkgsRocm.aider-chat-with-browser` (0.86.1@nixos-unstable)
+- `pkgsRocm.aider-chat-with-playwright` (0.86.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/526677
+GitHub: https://github.com/NixOS/nixpkgs/issues/526678
