@@ -1,35 +1,32 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixfmt: add `meta.changelog`
-Date: Mon, 01 Jun 2026 09:22:58 +0000
-Message-ID: <526673.patch.f611502e2f26@nixpkgs.nixlore.dev>
-In-Reply-To: <526673@nixpkgs.nixlore.dev>
-References: <526673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.difftastic-nvim: init at 0.0.9
+Date: Mon, 01 Jun 2026 09:23:35 +0000
+Message-ID: <526605.rc3333025581@nixpkgs.nixlore.dev>
+In-Reply-To: <526605.patch.2fb8f5e5a4c3@nixpkgs.nixlore.dev>
+References: <526605@nixpkgs.nixlore.dev> <526605.patch.2fb8f5e5a4c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526673/commits/f611502e2f261e0f9f421b27572386ed128b087f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526605#discussion_r3333025581
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dededefefa26bd3ebb20ab5b0c3676d19687b5d5)
----
- pkgs/by-name/ni/nixfmt/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/difftastic-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/difftastic-nvim/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +    # needed for the update script
+> +    inherit difftastic-nvim-lib;
+> +
+> +  };
+> +
+> +  meta = {
+> +    description = "A Neovim plugin that displays difftastic's structural diffs in a side-by-side view with syntax highlighting. ";
 
-diff --git a/pkgs/by-name/ni/nixfmt/package.nix b/pkgs/by-name/ni/nixfmt/package.nix
-index ebd16230063c..c12ec5d2ed4f 100644
---- a/pkgs/by-name/ni/nixfmt/package.nix
-+++ b/pkgs/by-name/ni/nixfmt/package.nix
-@@ -8,9 +8,10 @@
- let
-   inherit (haskell.lib.compose) overrideCabal justStaticExecutables;
- 
--  cabalOverrides = {
-+  cabalOverrides = drv: {
-     passthru.updateScript = ./update.sh;
-     teams = [ lib.teams.formatter ];
-+    changelog = "https://github.com/NixOS/nixfmt/releases/tag/v${drv.version}";
-   };
- 
-   # haskellPackages.mkDerivation and haskell.lib.compose.overrideCabal
+```suggestion
+    description = "Displays difftastic's structural diffs in a side-by-side view with syntax highlighting";
+```
+
+- The fact that it's in the `vimPlugins` set implies that it's a Neovim plugin.
+- Remove period.
