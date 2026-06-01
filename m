@@ -1,19 +1,15 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openlist: remove fuse; 4.2.1 -> 4.2.2
-Date: Mon, 01 Jun 2026 02:57:54 +0000
-Message-ID: <526264.r4398161029@nixpkgs.nixlore.dev>
-In-Reply-To: <526264@nixpkgs.nixlore.dev>
-References: <526264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.4.14.4 -> 0.4.15.2
+Date: Mon, 01 Jun 2026 02:58:13 +0000
+Message-ID: <526085.merged.1780282693@nixpkgs.nixlore.dev>
+In-Reply-To: <526085@nixpkgs.nixlore.dev>
+References: <526085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526264#pullrequestreview-4398161029
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526085
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM at least on `*-linux`
-
-Reviewed-by: ShadowRZ <ShadowRZ@users.noreply.github.com>
+Merged into master as 4caf24ac9d3e1060f96dd35052cd59dd079faaa9.
