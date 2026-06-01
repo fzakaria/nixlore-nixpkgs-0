@@ -1,34 +1,39 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] linux_6_12: 6.12.91 -> 6.12.92
+Subject: [PATCH 04/17] nixos/user-activation-scripts: refactor assert
 Date: Mon, 01 Jun 2026 21:23:18 +0000
-Message-ID: <526876.patch.a430b4f7abc6@nixpkgs.nixlore.dev>
-In-Reply-To: <526876@nixpkgs.nixlore.dev>
-References: <526876@nixpkgs.nixlore.dev>
+Message-ID: <526877.patch.673c35de5eba@nixpkgs.nixlore.dev>
+In-Reply-To: <526877@nixpkgs.nixlore.dev>
+References: <526877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526876/commits/a430b4f7abc67da12da4b60200018a520a365028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526877/commits/673c35de5eba4f39045d250f8d82d1ce9ec7d140
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 221fae9c48d2b98fc0cb02ef21cfe48a4238d68a)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+By using unittest's assertEqual you actually see how often the
+activation script was being run, i.e. the expected value.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index df241fb95ae1..2f030c72634a 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -25,8 +25,8 @@
-         "lts": true
-     },
-     "6.12": {
--        "version": "6.12.91",
--        "hash": "sha256:0sbrb612b653w64g5jkpbf68y0fka2sgnwblam41k7wz2sgapwhg",
-+        "version": "6.12.92",
-+        "hash": "sha256:0gly5wld3x8l0f3zk9pspsw1q2d7zbjbx4c2ndb49b1wvfvpdqqg",
-         "lts": true
-     },
-     "6.18": {
+(cherry picked from commit 864a84d3e9dff8cbc24ebdadfd8fbae2d2b5e3b7)
+(cherry picked from commit b1a881edb95a7caa4b9afbf8114fa718e106dbe1)
+---
+ nixos/tests/user-activation-scripts.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/user-activation-scripts.nix b/nixos/tests/user-activation-scripts.nix
+index 8e29a0ab3ae1..f43332af033f 100644
+--- a/nixos/tests/user-activation-scripts.nix
++++ b/nixos/tests/user-activation-scripts.nix
+@@ -18,8 +18,9 @@
+ 
+   testScript = ''
+     def verify_user_activation_run_count(n):
+-        machine.succeed(
+-            '[[ "$(find /home/alice/ -name user-activation-ran.\\* | wc -l)" == %s ]]' % n
++        t.assertEqual(
++            n,
++            int(machine.succeed('find /home/alice/ -name user-activation-ran.\\* | wc -l').rstrip())
+         )
+ 
+ 
