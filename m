@@ -1,21 +1,15 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/avahi-daemon: disable the full mDNS NSS module by default
-Date: Mon, 01 Jun 2026 18:38:07 +0000
-Message-ID: <526821.c4595442394@nixpkgs.nixlore.dev>
-In-Reply-To: <526821@nixpkgs.nixlore.dev>
-References: <526821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tor: 0.4.9.8 -> 0.4.9.9
+Date: Mon, 01 Jun 2026 18:38:14 +0000
+Message-ID: <526818.merged.1780339094@nixpkgs.nixlore.dev>
+In-Reply-To: <526818@nixpkgs.nixlore.dev>
+References: <526818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526821#issuecomment-4595442394
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526818
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: I did NOT implement this by adding `[!UNAVAIL=return]` after `dns` as discussed in (#291108):
-
-```
-hosts:     mymachines mdns_minimal [NOTFOUND=return] files myhostname dns [!UNAVAIL=return] mdns
-```
-
-That would treat `mdns` as a fallback for `dns` when `dns` is unavailable which, IMO, is incorrect. Whether or not we use mDNS shouldn't depend on whether or not our DNS server is available.
+Merged into release-26.05 as 95855dfb92214127258307591b3e51d8b3804f81.
