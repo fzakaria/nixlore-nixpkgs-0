@@ -1,158 +1,96 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] lib/systems: remove broken kernel configurations
-Date: Mon, 01 Jun 2026 16:28:06 +0000
-Message-ID: <526774.patch.9c5ca6107840@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] lib/systems: remove unused platforms
+Date: Mon, 01 Jun 2026 16:28:07 +0000
+Message-ID: <526774.patch.af6485561c47@nixpkgs.nixlore.dev>
 In-Reply-To: <526774@nixpkgs.nixlore.dev>
 References: <526774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526774/commits/9c5ca61078405508747011d179690de59d587bdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526774/commits/af6485561c479599e1091b8aa9a7b6cb23d14aa4
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-None of these successfully build a kernel, and as we’re moving
-away from putting kernel configuration in the platform structure and
-don’t package the vendor kernels that all but `fuloong2f_n32` expect,
-there’s no point to keeping these kernel configurations in Nixpkgs.
+These were not used by the selection logic or
+`lib/systems/examples.nix`, so any consumer would have to be including
+them explicitly. Since we’re moving away from setting Linux kernel
+configuration in the platform structure, breaking these explictily
+won’t reduce the convenience and will help signal to any such expert
+users that they need to move their kernel configuration elsewhere.
 ---
- lib/systems/platforms.nix | 104 --------------------------------------
- 1 file changed, 104 deletions(-)
+ lib/systems/platforms.nix | 54 ---------------------------------------
+ 1 file changed, 54 deletions(-)
 
 diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index c3ad042dd9d5..5722fe87909d 100644
+index 5722fe87909d..ee220ce31cf2 100644
 --- a/lib/systems/platforms.nix
 +++ b/lib/systems/platforms.nix
-@@ -212,15 +212,6 @@ rec {
-   };
- 
-   zero-gravitas = {
--    linux-kernel = {
--      name = "zero-gravitas";
--
--      baseConfig = "zero-gravitas_defconfig";
--      # Target verified by checking /boot on reMarkable 1 device
--      target = "zImage";
--      autoModules = false;
--      DTB = true;
--    };
-     gcc = {
-       fpu = "neon";
-       cpu = "cortex-a9";
-@@ -228,15 +219,6 @@ rec {
-   };
- 
-   zero-sugar = {
--    linux-kernel = {
--      name = "zero-sugar";
--
--      baseConfig = "zero-sugar_defconfig";
--      DTB = true;
--      autoModules = false;
--      preferBuiltin = true;
--      target = "zImage";
--    };
-     gcc = {
-       cpu = "cortex-a7";
-       fpu = "neon-vfpv4";
-@@ -269,24 +251,6 @@ rec {
+@@ -226,31 +226,6 @@ rec {
      };
    };
  
--  guruplug = lib.recursiveUpdate sheevaplug {
--    # Define `CONFIG_MACH_GURUPLUG' (see
--    # <http://kerneltrap.org/mailarchive/git-commits-head/2010/5/19/33618>)
--    # and other GuruPlug-specific things.  Requires the `guruplug-defconfig'
--    # patch.
--    linux-kernel.baseConfig = "guruplug_defconfig";
--  };
--
--  beaglebone = lib.recursiveUpdate armv7l-hf-multiplatform {
+-  utilite = {
 -    linux-kernel = {
--      name = "beaglebone";
--      baseConfig = "bb.org_defconfig";
+-      name = "utilite";
+-      maseConfig = "multi_v7_defconfig";
 -      autoModules = false;
--      extraConfig = ""; # TBD kernel config
--      target = "zImage";
+-      extraConfig = ''
+-        # Ubi for the mtd
+-        MTD_UBI y
+-        UBIFS_FS y
+-        UBIFS_FS_XATTR y
+-        UBIFS_FS_ADVANCED_COMPR y
+-        UBIFS_FS_LZO y
+-        UBIFS_FS_ZLIB y
+-        UBIFS_FS_DEBUG n
+-      '';
+-      makeFlags = [ "LOADADDR=0x10800000" ];
+-      target = "uImage";
+-      DTB = true;
+-    };
+-    gcc = {
+-      cpu = "cortex-a9";
+-      fpu = "neon";
 -    };
 -  };
 -
    # https://developer.android.com/ndk/guides/abis#v7a
    armv7a-android = {
      linux-kernel.name = "armeabi-v7a";
-@@ -370,74 +334,6 @@ rec {
+@@ -379,35 +354,6 @@ rec {
+     };
    };
  
-   fuloong2f_n32 = {
+-  # based on:
+-  #   https://www.mail-archive.com/qemu-discuss@nongnu.org/msg05179.html
+-  #   https://gmplib.org/~tege/qemu.html#mips64-debian
+-  mips64el-qemu-linux-gnuabi64 = {
 -    linux-kernel = {
--      name = "fuloong2f_n32";
--      baseConfig = "lemote2f_defconfig";
+-      name = "mips64el";
+-      baseConfig = "64r2el_defconfig";
+-      target = "vmlinuz";
 -      autoModules = false;
+-      DTB = true;
+-      # for qemu 9p passthrough filesystem
 -      extraConfig = ''
--        MIGRATION n
--        COMPACTION n
+-        MIPS_MALTA y
+-        PAGE_SIZE_4KB y
+-        CPU_LITTLE_ENDIAN y
+-        CPU_MIPS64_R2 y
+-        64BIT y
+-        CPU_MIPS64_R2 y
 -
--        # nixos mounts some cgroup
--        CGROUPS y
--
--        BLK_DEV_RAM y
--        BLK_DEV_INITRD y
--        BLK_DEV_CRYPTOLOOP m
--        BLK_DEV_DM m
--        DM_CRYPT m
--        MD y
--        EXT4_FS m
--        USB_STORAGE_CYPRESS_ATACB m
--
--        IP_PNP y
--        IP_PNP_DHCP y
--        IP_PNP_BOOTP y
--        NFS_FS y
--        ROOT_NFS y
--        TUN m
--        NFS_V4 y
--        NFS_V4_1 y
--        NFS_FSCACHE y
--        NFSD m
--        NFSD_V2_ACL y
--        NFSD_V3 y
--        NFSD_V3_ACL y
--        NFSD_V4 y
--
--        # Fail to build
--        DRM n
--        SCSI_ADVANSYS n
--        USB_ISP1362_HCD n
--        SND_SOC n
--        SND_ALI5451 n
--        FB_SAVAGE n
--        SCSI_NSP32 n
--        ATA_SFF n
--        SUNGEM n
--        IRDA n
--        ATM_HE n
--        SCSI_ACARD n
--        BLK_DEV_CMD640_ENHANCED n
--
--        FUSE_FS m
--
--        # Needed for udev >= 150
--        SYSFS_DEPRECATED_V2 n
--
--        VGA_CONSOLE n
--        VT_HW_CONSOLE_BINDING y
--        SERIAL_8250_CONSOLE y
--        FRAMEBUFFER_CONSOLE y
--        EXT2_FS y
--        EXT3_FS y
--        MAGIC_SYSRQ y
--
--        # The kernel doesn't boot at all, with FTRACE
--        FTRACE n
+-        NET_9P y
+-        NET_9P_VIRTIO y
+-        9P_FS y
+-        9P_FS_POSIX_ACL y
+-        PCI y
+-        VIRTIO_PCI y
 -      '';
--      target = "vmlinux";
 -    };
-     gcc = {
-       arch = "loongson2f";
-       float = "hard";
+-  };
+-
+   ##
+   ## Other
+   ##
