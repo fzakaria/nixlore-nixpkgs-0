@@ -1,79 +1,15 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ale-py: fix darwin build
-Date: Mon, 01 Jun 2026 20:30:41 +0000
-Message-ID: <526693.c4596266772@nixpkgs.nixlore.dev>
-In-Reply-To: <526693@nixpkgs.nixlore.dev>
-References: <526693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-vibe: 2.12.1 -> 2.13.0
+Date: Mon, 01 Jun 2026 20:32:37 +0000
+Message-ID: <526776.merged.1780345957@nixpkgs.nixlore.dev>
+In-Reply-To: <526776@nixpkgs.nixlore.dev>
+References: <526776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526693#issuecomment-4596266772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526776
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 526693`
-Commit: `550360d98e59300a23d52c182c5369fc12e491e9`
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.stable-baselines3
-- python314Packages.stable-baselines3
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.ale-py
-- python314Packages.ale-py
-
----
-
-python313Packages.stable-baselines3
-<pre>tests/test_vec_envs.py::test_subproc_start_method
-tests/test_vec_envs.py::test_vec_seeding[SubprocVecEnv]
-tests/test_vec_envs.py::test_vec_seeding[SubprocVecEnv]
-tests/test_vec_envs.py::test_vec_seeding[SubprocVecEnv]
-  /nix/store/ygxqin6ydzjfawywqpp5pal8wv6sf5bh-python3-3.13.13/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=86111) is multi-threaded, use of fork() may lead to deadlocks in the child.
-    self.pid = os.fork()
-
-tests/test_vec_normalize.py::test_discrete_obs
-tests/test_vec_normalize.py::test_discrete_obs
-  /nix/store/g831fvyn9ph7zbn1igybbgmirzm8jjxc-python3.13-gymnasium-1.3.0/lib/python3.13/site-packages/gymnasium/envs/registration.py:513: DeprecationWarning: WARN: The environment CliffWalking-v0 is out of date. You should consider upgrading to version `v1`.
-    logger.deprecation(
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_logger.py::test_report_figure_to_tensorboard - RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
-FAILED tests/test_logger.py::test_unsupported_figure_format[stdout] - RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
-FAILED tests/test_logger.py::test_unsupported_figure_format[log] - RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
-FAILED tests/test_logger.py::test_unsupported_figure_format[json] - RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
-FAILED tests/test_logger.py::test_unsupported_figure_format[csv] - RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
-= 5 failed, 637 passed, 19 skipped, 38 deselected, 9 warnings in 107.12s (0:01:47) =</pre>
-
-python314Packages.stable-baselines3
-<pre>tests/test_vec_envs.py::test_subproc_start_method
-tests/test_vec_envs.py::test_vec_seeding[SubprocVecEnv]
-tests/test_vec_envs.py::test_vec_seeding[SubprocVecEnv]
-tests/test_vec_envs.py::test_vec_seeding[SubprocVecEnv]
-  /nix/store/aqilljq85wr5srwy6a9qj0q6qzgb72kn-python3-3.14.4/lib/python3.14/multiprocessing/popen_fork.py:70: DeprecationWarning: This process (pid=92219) is multi-threaded, use of fork() may lead to deadlocks in the child.
-    self.pid = os.fork()
-
-tests/test_vec_normalize.py::test_discrete_obs
-tests/test_vec_normalize.py::test_discrete_obs
-  /nix/store/q9dnhbzwfs0y2wmwc171ql1s7fqkgv9y-python3.14-gymnasium-1.3.0/lib/python3.14/site-packages/gymnasium/envs/registration.py:513: DeprecationWarning: WARN: The environment CliffWalking-v0 is out of date. You should consider upgrading to version `v1`.
-    logger.deprecation(
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_logger.py::test_report_figure_to_tensorboard - RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
-FAILED tests/test_logger.py::test_unsupported_figure_format[stdout] - RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
-FAILED tests/test_logger.py::test_unsupported_figure_format[log] - RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
-FAILED tests/test_logger.py::test_unsupported_figure_format[json] - RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
-FAILED tests/test_logger.py::test_unsupported_figure_format[csv] - RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
-= 5 failed, 637 passed, 19 skipped, 38 deselected, 9 warnings in 99.26s (0:01:39) =</pre>
+Merged into master as 597662f68c5cee01f1174734e0723d1eebe06aba.
