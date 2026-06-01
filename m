@@ -1,31 +1,17 @@
-From: "Timo Gottszky" <timogottszky+git@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.capstone_4: migrate to pyproject
-Date: Mon, 01 Jun 2026 11:16:09 +0000
-Message-ID: <526704.patch.31374d01be29@nixpkgs.nixlore.dev>
-In-Reply-To: <526704@nixpkgs.nixlore.dev>
-References: <526704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.flashinfer-python: 0.6.4 -> 0.7.1
+Date: Mon, 01 Jun 2026 11:16:44 +0000
+Message-ID: <526691.r4400677752@nixpkgs.nixlore.dev>
+In-Reply-To: <526691@nixpkgs.nixlore.dev>
+References: <526691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526704/commits/31374d01be29da27b78aa4866671409f126e7a85
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526691#pullrequestreview-4400677752
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/capstone/4.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+There's a new dependency `cuda-tile`: https://github.com/flashinfer-ai/flashinfer/blob/v0.6.12/requirements.txt#L3
 
-diff --git a/pkgs/development/python-modules/capstone/4.nix b/pkgs/development/python-modules/capstone/4.nix
-index e11c9ef69952..7f9b57991616 100644
---- a/pkgs/development/python-modules/capstone/4.nix
-+++ b/pkgs/development/python-modules/capstone/4.nix
-@@ -8,7 +8,7 @@
- }:
- 
- buildPythonPackage {
--  format = "setuptools";
-+  pyproject = true;
-   pname = "capstone";
-   inherit (capstone_4) version src;
- 
+It's packaged in https://github.com/NixOS/nixpkgs/pull/526703 / https://github.com/NixOS/nixpkgs/pull/526920.
