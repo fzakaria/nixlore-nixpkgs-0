@@ -1,60 +1,27 @@
-From: "ricmaps" <ricardomapurungajunior@gmail.com>
+From: "coolGi69" <coolGi69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parados: init at 2.26
-Date: Mon, 01 Jun 2026 02:44:00 +0000
-Message-ID: <526588.patch.479f33b26934@nixpkgs.nixlore.dev>
-In-Reply-To: <526588@nixpkgs.nixlore.dev>
-References: <526588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrcvideocacher: 2026.5.1 -> 2026.5.2
+Date: Mon, 01 Jun 2026 02:47:34 +0000
+Message-ID: <526584.c4589167580@nixpkgs.nixlore.dev>
+In-Reply-To: <526584@nixpkgs.nixlore.dev>
+References: <526584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526588/commits/479f33b269340128325ab1c5d1438df52e4cdd62
-X-GitHub-Login: ricardomaps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526584#issuecomment-4589167580
+X-GitHub-Login: coolGi69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parados/package.nix | 35 +++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/pa/parados/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/parados/package.nix b/pkgs/by-name/pa/parados/package.nix
-new file mode 100644
-index 000000000000..668c746ddd3d
---- /dev/null
-+++ b/pkgs/by-name/pa/parados/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+stdenv.mkDerivation {
-+  pname = "parados";
-+  version = "2.26";
-+  src = fetchFromGitHub {
-+    owner = "uint23";
-+    repo = "parados";
-+    tag = "r1.0";
-+    hash = "sha256-NcMIW0XLk9f/jz8PUKExls7kOiW0hdnivkGNBwRQyxo=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "-v";
-+
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+  ];
-+
-+  meta = {
-+    description = "Simple home media server for UNIX systems";
-+    homepage = "https://github.com/uint23/parados";
-+    license = lib.licenses.isc;
-+    maintainers = with lib.maintainers; [ ricardomaps ];
-+    mainProgram = "parados";
-+    platforms = lib.platforms.unix;
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526584`
+Commit: `e79b8a1afaa09dba0429e9b1411fd24d13801e63`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vrcvideocacher
