@@ -1,15 +1,19 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gonic: make mpv dependency optional
-Date: Mon, 01 Jun 2026 16:15:41 +0000
-Message-ID: <525593.r4402826224@nixpkgs.nixlore.dev>
-In-Reply-To: <525593@nixpkgs.nixlore.dev>
-References: <525593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.90.124 -> 1.90.128
+Date: Mon, 01 Jun 2026 16:39:19 +0000
+Message-ID: <525625.r4402978836@nixpkgs.nixlore.dev>
+In-Reply-To: <525625@nixpkgs.nixlore.dev>
+References: <525625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525593#pullrequestreview-4402826224
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525625#pullrequestreview-4402978836
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I...don't really like this. It's very misleading, since the jukebox feature cannot be disabled. You can already achieve the same thing by overriding mpv to `null`.
+Approved.
+
+Testing right now, works well. No issues so far.
+
+Reviewed-by: buckley310 <buckley310@users.noreply.github.com>
