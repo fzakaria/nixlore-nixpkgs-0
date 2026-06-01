@@ -1,30 +1,27 @@
-From: "yunfachi" <git@ynf.sh>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/profiles/minimal: disable xdg desktop menu specification
-Date: Mon, 01 Jun 2026 10:56:50 +0000
-Message-ID: <526700.patch.ae0cb687d671@nixpkgs.nixlore.dev>
-In-Reply-To: <526700@nixpkgs.nixlore.dev>
-References: <526700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rshim-user-space: 2.6.6 -> 2.7.3
+Date: Mon, 01 Jun 2026 11:03:23 +0000
+Message-ID: <526668.c4591960782@nixpkgs.nixlore.dev>
+In-Reply-To: <526668@nixpkgs.nixlore.dev>
+References: <526668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526700/commits/ae0cb687d671df4292eda0f88fd82bc51f66ead7
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526668#issuecomment-4591960782
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/profiles/minimal.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/profiles/minimal.nix b/nixos/modules/profiles/minimal.nix
-index cdae31709812..07dc40516636 100644
---- a/nixos/modules/profiles/minimal.nix
-+++ b/nixos/modules/profiles/minimal.nix
-@@ -36,6 +36,7 @@ in
-   xdg = {
-     autostart.enable = mkDefault false;
-     icons.enable = mkDefault false;
-+    menus.enable = mkDefault false;
-     mime.enable = mkDefault false;
-     sounds.enable = mkDefault false;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526668`
+Commit: `afa86a825f3e16880a9c8b6077e2b426a511cd77`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rshim-user-space
