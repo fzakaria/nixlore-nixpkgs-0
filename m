@@ -1,33 +1,34 @@
 From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] linux_testing: 7.1-rc4 -> 7.1-rc6
-Date: Mon, 01 Jun 2026 21:23:23 +0000
-Message-ID: <526877.patch.e3c5cb38e380@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] linux_7_0: 7.0.10 -> 7.0.11
+Date: Mon, 01 Jun 2026 21:23:24 +0000
+Message-ID: <526877.patch.7a72d38546c4@nixpkgs.nixlore.dev>
 In-Reply-To: <526877@nixpkgs.nixlore.dev>
 References: <526877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526877/commits/e3c5cb38e38017e3951e061ed7b1c577ec1393e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526877/commits/7a72d38546c4842b650fbdf14c05191e5f904786
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bda3d9ef3698485db769cba08eb6af1341cf6ab0)
+(cherry picked from commit 3e9caa186f62c8e1dc03b403004f888fc71d6b3c)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index fd9cf5dac790..ce7caad77c1c 100644
+index ce7caad77c1c..99ce785eed42 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "7.1-rc4",
--        "hash": "sha256:06z73f1vprl4adbdj01h3407p3f8bl8jsz91zx454c62k2jg3w40",
-+        "version": "7.1-rc6",
-+        "hash": "sha256:1fmbsjhdrkzim6vzqc40raikv1szfw28q0lbvap8a1g77an0qi58",
-         "lts": false
+@@ -35,8 +35,8 @@
+         "lts": true
      },
-     "6.1": {
+     "7.0": {
+-        "version": "7.0.10",
+-        "hash": "sha256:1p1j9s0b4qv9m0pm6vj477rqgyd1b0lsk0gy74cks3n2cbmpfj89",
++        "version": "7.0.11",
++        "hash": "sha256:012307ni1v555a1rgzsxsg99pj8fplrghvhw0jk3c4d0vmb86v75",
+         "lts": false
+     }
+ }
