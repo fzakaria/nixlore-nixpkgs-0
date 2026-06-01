@@ -1,48 +1,142 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "imcvampire" <anhnq0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openlogi: init at 0.3.4
-Date: Mon, 01 Jun 2026 19:33:49 +0000
-Message-ID: <526842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openlogi: init at 0.3.4
+Date: Mon, 01 Jun 2026 19:33:50 +0000
+Message-ID: <526842.patch.5e153142f47c@nixpkgs.nixlore.dev>
+In-Reply-To: <526842@nixpkgs.nixlore.dev>
+References: <526842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526842/commits/5e153142f47c0f2600828b91a9d6ca9247a812bc
 X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526842
-base-commit: 9f65ebd5020a6ec80d88c3ec96694a2b68b9be03
+ pkgs/by-name/op/openlogi/package.nix | 117 +++++++++++++++++++++++++++
+ 1 file changed, 117 insertions(+)
+ create mode 100644 pkgs/by-name/op/openlogi/package.nix
+
+diff --git a/pkgs/by-name/op/openlogi/package.nix b/pkgs/by-name/op/openlogi/package.nix
+new file mode 100644
+index 000000000000..7bb48e4a0bb4
+--- /dev/null
++++ b/pkgs/by-name/op/openlogi/package.nix
+@@ -0,0 +1,117 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  cargo-bundle,
++  libicns,
++  resvg,
++  nix-update-script,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "openlogi";
++  version = "0.3.4";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "AprilNEA";
++    repo = "OpenLogi";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-04o/Ry65CdNtycgJfqhXwTD5InUwfkr88xQ+I/5Pe4o=";
++  };
++
++  cargoHash = "sha256-nKQRcRsEq5JJpn0DZIssS/wAwVsj4kq9J2WmQXJ3smY=";
++
++  postPatch = ''
++    # gpui-component generates its IconName enum from a sibling assets directory,
++    # but cargo vendoring stores gpui-component-assets as a separate package.
++    for component in "$cargoDepsCopy"/source-git-*/gpui-component-[0-9]*; do
++      component_parent=$(dirname "$component")
++      ln -s "$component_parent"/gpui-component-assets-* "$component_parent/assets"
++    done
++
++    # Dev-only cargo runner wraps test binaries in a throwaway .app bundle;
++    # the Nix darwin sandbox refuses to exec it, so cargo test aborts with
++    # EPERM before the binary runs. Strip it — tests don't need the bundle.
++    substituteInPlace .cargo/config.toml \
++      --replace-fail 'runner = "scripts/cargo-run-macos.sh"' ""
++  '';
++
++  nativeBuildInputs = [
++    cargo-bundle
++    libicns
++    resvg
++    rustPlatform.bindgenHook
++  ];
++
++  cargoBuildFlags = [
++    "--package=openlogi"
++    "--package=openlogi-gui"
++  ];
++
++  cargoTestFlags = [ "--workspace" ];
++
++  buildFeatures = lib.optionals stdenv.hostPlatform.isDarwin [
++    "gpui_platform/runtime_shaders"
++  ];
++
++  # Upstream intentionally fetches optional device images on first launch
++  # unless OPENLOGI_BUNDLE_ASSETS is set while bundling.
++  preBuild = ''
++    iconset=$(mktemp -d)
++    for size in 16 32 128 256 512; do
++      resvg \
++        --width "$size" \
++        --height "$size" \
++        design/icon/openlogi.svg \
++        "$iconset/icon_''${size}x''${size}.png"
++    done
++
++    mkdir -p crates/openlogi-gui/icon
++    png2icns crates/openlogi-gui/icon/AppIcon.icns "$iconset"/*.png
++
++    rm -rf crates/openlogi-gui/assets
++    mkdir -p crates/openlogi-gui/assets
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    release_target="target/${stdenv.hostPlatform.rust.cargoShortTarget}/release"
++    mv "$release_target/openlogi-gui" target/release/openlogi-gui
++
++    pushd crates/openlogi-gui
++    export CARGO_BUNDLE_SKIP_BUILD=true
++    app_path=$(cargo bundle --release | xargs)
++    popd
++
++    mkdir -p "$out/Applications" "$out/bin"
++    mv "$app_path" "$out/Applications/"
++    install -Dm755 "$release_target/openlogi" "$out/bin/openlogi"
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Local-first companion for Logitech HID++ peripherals";
++    homepage = "https://github.com/AprilNEA/OpenLogi";
++    changelog = "https://github.com/AprilNEA/OpenLogi/releases/tag/v${finalAttrs.version}";
++    license = with lib.licenses; [
++      asl20
++      mit
++    ];
++    mainProgram = "openlogi";
++    maintainers = with lib.maintainers; [ imcvampire ];
++    platforms = lib.platforms.darwin;
++  };
++})
