@@ -1,50 +1,43 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.ramr: fix build
-Date: Mon, 01 Jun 2026 21:08:38 +0000
-Message-ID: <526867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.ramr: fix build
+Date: Mon, 01 Jun 2026 21:08:39 +0000
+Message-ID: <526867.patch.25120bc96471@nixpkgs.nixlore.dev>
+In-Reply-To: <526867@nixpkgs.nixlore.dev>
+References: <526867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526867/commits/25120bc96471de1fdbbe4ea09bd2dc90351b19f4
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/523821
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526867
-base-commit: 2f5857b93e610106fa95f649ce3360e4437fe04a
+ pkgs/development/r-modules/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 4b294800e08f..f0c4ba2b7ddb 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -2004,6 +2004,10 @@ let
+       postPatch = "patchShebangs configure";
+     });
+ 
++    ramr = old.ramr.overrideAttrs (attrs: {
++      postPatch = "patchShebangs configure";
++    });
++
+     roxigraph = old.roxigraph.overrideAttrs (attrs: {
+       env = (attrs.env or { }) // {
+         LIBCLANG_PATH = "${lib.getLib pkgs.libclang}/lib";
+@@ -2977,6 +2981,9 @@ let
+     );
+ 
+     lpsymphony = old.lpsymphony.overrideAttrs (attrs: {
++      env = (attrs.env or { }) // {
++        NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE + " -fopenmp";
++      };
+       preConfigure = ''
+         patchShebangs configure
+       '';
