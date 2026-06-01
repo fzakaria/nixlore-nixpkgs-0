@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-coding-agent: 0.75.4 -> 0.78.0
-Date: Mon, 01 Jun 2026 20:26:12 +0000
-Message-ID: <526545.merged.1780345572@nixpkgs.nixlore.dev>
-In-Reply-To: <526545@nixpkgs.nixlore.dev>
-References: <526545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glslang: add meta.changelog
+Date: Mon, 01 Jun 2026 20:30:11 +0000
+Message-ID: <526541.merged.1780345811@nixpkgs.nixlore.dev>
+In-Reply-To: <526541@nixpkgs.nixlore.dev>
+References: <526541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526545
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526541
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a5c2a6616694413c3d3179ecbf5a13f1ae6b62c.
+Merged into master as 88321468590feb630ae904ba927f78852e5b3e19.
