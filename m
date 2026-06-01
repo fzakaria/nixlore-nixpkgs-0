@@ -1,23 +1,15 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shadow: enable upstream system tests
-Date: Mon, 01 Jun 2026 14:04:50 +0000
-Message-ID: <519044.r4401853952@nixpkgs.nixlore.dev>
-In-Reply-To: <519044@nixpkgs.nixlore.dev>
-References: <519044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bigpemu: 1.22 -> 1.221
+Date: Mon, 01 Jun 2026 23:02:07 +0000
+Message-ID: <518796.merged.1780354927@nixpkgs.nixlore.dev>
+In-Reply-To: <518796@nixpkgs.nixlore.dev>
+References: <518796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519044#pullrequestreview-4401853952
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518796
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The build succeeds too, not sure why nixpkgs-review didn't pick it up.
-
-Code LGTM
-
-Disclosure: we are both employed by Tweag
-
-Reviewed-by: balsoft <balsoft@users.noreply.github.com>
+Merged into master as a60598d3c33d4f6c8349279145bc6a4403303c0b.
