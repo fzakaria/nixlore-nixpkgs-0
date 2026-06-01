@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adminneo: 5.3.0 -> 5.4.0
-Date: Mon, 01 Jun 2026 22:29:01 +0000
-Message-ID: <526907.patch.bbf11f152827@nixpkgs.nixlore.dev>
-In-Reply-To: <526907@nixpkgs.nixlore.dev>
-References: <526907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kotofetch: init at 0.2.22
+Date: Mon, 01 Jun 2026 22:30:30 +0000
+Message-ID: <526870.rc3337533716@nixpkgs.nixlore.dev>
+In-Reply-To: <526870.patch.cad2211b6741@nixpkgs.nixlore.dev>
+References: <526870@nixpkgs.nixlore.dev> <526870.patch.cad2211b6741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526907/commits/bbf11f15282747e371a7d9cc49ef2689b9eb34b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526870#discussion_r3337533716
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/adminneo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ko/kotofetch/package.nix b/pkgs/by-name/ko/kotofetch/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    repo = "kotofetch";
+> +    tag = "v${version}";
+> +    sha256 = "sha256-aY8HRKSHLQKjl4b7v5q3SeNMc+GJPnE2XVrEsl+nGR0=";
+> +  };
+> +
+> +  cargoHash = "sha256-r36x/I/RaIWFEoDYXf3edpLeqGvEyozhT4EuCTSEe/k=";
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/by-name/ad/adminneo/package.nix b/pkgs/by-name/ad/adminneo/package.nix
-index 6f4760666a89..7dde8cae7d15 100644
---- a/pkgs/by-name/ad/adminneo/package.nix
-+++ b/pkgs/by-name/ad/adminneo/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "adminneo";
--  version = "5.3.0";
-+  version = "5.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "adminneo-org";
-     repo = "adminneo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hJwqI8zT2ZAapJMpUZ+izJo3DF5I5NlO5HhPyxoM9b0=";
-+    hash = "sha256-oOv6ZFAwLJIEsVz6uugYIU4cOJ67GenItFOf2bqlRTs=";
-   };
- 
-   nativeBuildInputs = [
+using `meta = with lib;` is typically discouraged nowadays
