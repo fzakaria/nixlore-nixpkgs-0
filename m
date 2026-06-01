@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netatalk: 4.4.3 -> 4.5.0
+Subject: Re: [PATCH 0/1] gitkraken: 12.1.1 -> 12.1.2
 Date: Mon, 01 Jun 2026 01:34:54 +0000
-Message-ID: <526185.merged.1780277694@nixpkgs.nixlore.dev>
-In-Reply-To: <526185@nixpkgs.nixlore.dev>
-References: <526185@nixpkgs.nixlore.dev>
+Message-ID: <526522.merged.1780277694@nixpkgs.nixlore.dev>
+In-Reply-To: <526522@nixpkgs.nixlore.dev>
+References: <526522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526522
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad23743108ad2e69d322f78ed87f02032608920b.
+Merged into master as 9b27c3198206b4fb7427eb446e0fc1257f727450.
