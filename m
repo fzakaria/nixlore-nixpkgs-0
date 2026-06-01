@@ -1,28 +1,32 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Aider-AI Aider Code Generation Workflow sql injection
-Date: Mon, 01 Jun 2026 09:38:31 +0000
-Message-ID: <526681@nixpkgs.nixlore.dev>
+Subject: Aider-AI Aider AWS EC2 Metadata Endpoint api_docs.py requests.get server-side request forgery
+Date: Mon, 01 Jun 2026 09:38:33 +0000
+Message-ID: <526682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526682
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-10176](https://nvd.nist.gov/vuln/detail/CVE-2026-10176)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1809)
+- [CVE-2026-10177](https://nvd.nist.gov/vuln/detail/CVE-2026-10177)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1810)
 - affected package maintainers: cc @yzx9, @happysalada
 
 ## Description
 
-A weakness has been identified in Aider-AI Aider 0.86.3. Affected by this issue is some unknown functionality of the component Code Generation Workflow. Executing a manipulation can lead to sql injection. The attack can be executed remotely. The exploit has been made available to the public and could be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.
+A security vulnerability has been detected in Aider-AI Aider 0.86.3. This affects the function requests.get of the file api_docs.py of the component AWS EC2 Metadata Endpoint. The manipulation leads to server-side request forgery. The attack is possible to be carried out remotely. The exploit has been disclosed publicly and may be used. It is suggested to install a patch to address this issue. The pull request to fix this issue awaits acceptance.
 
 ## References
 
-- [VDB-367457 | Aider-AI Aider Code Generation Workflow sql injection](https://vuldb.com/vuln/367457) (`vdb-entry`)
-- [Submit #819910 | paul-gauthier Aider 0.86.3 Code Injection](https://vuldb.com/submit/819910) (`third-party-advisory`)
-- https://github.com/Aider-AI/aider/issues/5077 (`issue-tracking`, `exploit`)
+- [VDB-367458 | Aider-AI Aider AWS EC2 Metadata Endpoint api_docs.py requests.get server-side request forgery](https://vuldb.com/vuln/367458) (`vdb-entry`, `technical-description`)
+- [VDB-367458 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/367458/cti) (`signature`, `permissions-required`)
+- [CVE-2026-10177 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-10177) (`third-party-advisory`)
+- [Submit #819911 | paul-gauthier Aider 0.86.3 Server-Side Request Forgery](https://vuldb.com/submit/819911) (`third-party-advisory`)
+- https://github.com/Aider-AI/aider/issues/5075 (`issue-tracking`, `exploit`)
+- https://github.com/Aider-AI/aider/pull/5137 (`patch`, `issue-tracking`)
+- https://github.com/Aider-AI/aider/ (`product`)
 
 **2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
@@ -74,4 +78,4 @@ Affected packages
 - `pkgsRocm.aider-chat-with-playwright` (0.86.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/526681
+GitHub: https://github.com/NixOS/nixpkgs/issues/526682
