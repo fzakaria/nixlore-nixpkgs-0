@@ -1,42 +1,15 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] collabora-desktop: fix spreadsheet crash
-Date: Mon, 01 Jun 2026 08:58:35 +0000
-Message-ID: <526669.patch.7d0e30aebf67@nixpkgs.nixlore.dev>
-In-Reply-To: <526669@nixpkgs.nixlore.dev>
-References: <526669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.moyopy: 0.9.0 -> 0.10.0
+Date: Mon, 01 Jun 2026 08:58:41 +0000
+Message-ID: <526574.merged.1780304321@nixpkgs.nixlore.dev>
+In-Reply-To: <526574@nixpkgs.nixlore.dev>
+References: <526574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526669/commits/7d0e30aebf674e4ef32925640245b519dd8d565e
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526574
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/co/collabora-desktop/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/co/collabora-desktop/package.nix b/pkgs/by-name/co/collabora-desktop/package.nix
-index 86fc4de7f3cb..89ba894a44aa 100644
---- a/pkgs/by-name/co/collabora-desktop/package.nix
-+++ b/pkgs/by-name/co/collabora-desktop/package.nix
-@@ -13,7 +13,6 @@
-   pam,
-   pango,
-   pixman,
--  pkgs,
-   pkg-config,
-   poco,
-   python3,
-@@ -47,6 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     patchShebangs browser/util/*.py coolwsd-systemplate-setup scripts/*
-     substituteInPlace configure.ac --replace-fail '/usr/bin/env python3' python3
-+
-+    # workaround for QtWebEngine crash when loading 'cell' cursor
-+    substituteInPlace browser/css/spreadsheet.css \
-+      --replace-warn "cursor: cell" "cursor: crosshair"
-   '';
- 
-   nativeBuildInputs = [
+Merged into master as 556a60e0912082f86f2e2e926d70472913db12eb.
