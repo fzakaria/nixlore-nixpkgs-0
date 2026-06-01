@@ -1,19 +1,19 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] incus: fix lxc environment quoting
-Date: Mon, 01 Jun 2026 14:58:35 +0000
-Message-ID: <526740.r4402273454@nixpkgs.nixlore.dev>
-In-Reply-To: <526740@nixpkgs.nixlore.dev>
-References: <526740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix*: set meta.donationPage
+Date: Mon, 01 Jun 2026 14:59:33 +0000
+Message-ID: <526654.r4402280817@nixpkgs.nixlore.dev>
+In-Reply-To: <526654@nixpkgs.nixlore.dev>
+References: <526654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526740#pullrequestreview-4402273454
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526654#pullrequestreview-4402280817
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@NixOS/nixpkgs-merge-bot merge
+Sure.
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
