@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] badkeys: 0.0.17 -> 0.0.18
-Date: Mon, 01 Jun 2026 16:20:36 +0000
-Message-ID: <526768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] badkeys: 0.0.17 -> 0.0.18
+Date: Mon, 01 Jun 2026 16:20:37 +0000
+Message-ID: <526768.patch.2756f6a678c3@nixpkgs.nixlore.dev>
+In-Reply-To: <526768@nixpkgs.nixlore.dev>
+References: <526768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526768/commits/2756f6a678c3b66b71f1e2bac8976324e717766c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523708.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e0e1b67e7ce06577e403638f422b71323590c31d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526768
-base-commit: f4c6980dc0863afeadcabef1b12eb128bbd06519
+ pkgs/by-name/ba/badkeys/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ba/badkeys/package.nix b/pkgs/by-name/ba/badkeys/package.nix
+index bb9ae72fcd05..73774109c2da 100644
+--- a/pkgs/by-name/ba/badkeys/package.nix
++++ b/pkgs/by-name/ba/badkeys/package.nix
+@@ -8,14 +8,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "badkeys";
+-  version = "0.0.17";
++  version = "0.0.18";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "badkeys";
+     repo = "badkeys";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-sQ2HOgffVklHKpOTmIHMR0QSfsB9lxrEcaT2jzicVlM=";
++    hash = "sha256-sQPMil8MdGR9vauBgX+fAX/wdmSdqkchoxD4drGXR3I=";
+   };
+ 
+   build-system = with python3Packages; [
