@@ -1,13 +1,13 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "1nv0k32" <1nv0k32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 5.7.0-1.26220.12 -> 5.8.0-1.26262.9
-Date: Mon, 01 Jun 2026 08:11:10 +0000
-Message-ID: <526643.c4590726712@nixpkgs.nixlore.dev>
-In-Reply-To: <526643@nixpkgs.nixlore.dev>
-References: <526643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alpaca-proxy: 2.0.12 -> 2.0.13
+Date: Mon, 01 Jun 2026 08:12:26 +0000
+Message-ID: <526637.c4590737495@nixpkgs.nixlore.dev>
+In-Reply-To: <526637@nixpkgs.nixlore.dev>
+References: <526637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526643#issuecomment-4590726712
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526637#issuecomment-4590737495
+X-GitHub-Login: 1nv0k32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
