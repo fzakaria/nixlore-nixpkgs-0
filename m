@@ -1,50 +1,70 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] peaclock: migrate to by-name, modernize derivation
-Date: Mon, 01 Jun 2026 15:16:30 +0000
-Message-ID: <526744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] peaclock: modernize derivation, move variable out of top-level
+Date: Mon, 01 Jun 2026 15:16:31 +0000
+Message-ID: <526744.patch.5064aab579a2@nixpkgs.nixlore.dev>
+In-Reply-To: <526744@nixpkgs.nixlore.dev>
+References: <526744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526744/commits/5064aab579a248bb9b64298f3a76ebf3ddbcc1e0
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR moves peaclock to pkgs/by-name/pe/peaclock/package.nix, updates the derivation to the modern gccStdenv.mkDerivation (finalAttrs: { … }) style, and switches the fetcher to tag and hash. The old top‑level entry in all-packages.nix is removed following the migration.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526744
-base-commit: b073113db11a07083792e7d5aefaaae012246286
+ pkgs/applications/misc/peaclock/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix             |  4 +---
+ 2 files changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/misc/peaclock/default.nix b/pkgs/applications/misc/peaclock/default.nix
+index daf65937b5b4..ea2594deb2d3 100644
+--- a/pkgs/applications/misc/peaclock/default.nix
++++ b/pkgs/applications/misc/peaclock/default.nix
+@@ -1,21 +1,21 @@
+ {
+   lib,
+-  stdenv,
++  gccStdenv,
+   fetchFromGitHub,
+   cmake,
+   libpthread-stubs,
+   icu,
+ }:
+ 
+-stdenv.mkDerivation rec {
++gccStdenv.mkDerivation (finalAttrs: {
+   pname = "peaclock";
+   version = "0.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "octobanana";
+     repo = "peaclock";
+-    rev = version;
+-    sha256 = "1582vgslhpgbvcd7ipgf1d1razrvgpq1f93q069yr2bbk6xn8i16";
++    tag = finalAttrs.version;
++    hash = "sha256-JkRku5lrieyTAXgkF/B9O3+VQwvu3Xga2+tdSPXbApU=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -32,4 +32,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ djanatyn ];
+     mainProgram = "peaclock";
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1bfd37c297af..a081a95e7e4c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9639,9 +9639,7 @@ with pkgs;
+       ;
+   };
+ 
+-  peaclock = callPackage ../applications/misc/peaclock {
+-    stdenv = gccStdenv;
+-  };
++  peaclock = callPackage ../applications/misc/peaclock { };
+ 
+   pianoteq = callPackage ../applications/audio/pianoteq { };
+ 
