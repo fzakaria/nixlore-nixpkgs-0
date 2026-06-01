@@ -1,19 +1,24 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] docs/readme: link to release 26.05 on hydra
-Date: Mon, 01 Jun 2026 17:57:14 +0000
-Message-ID: <526803.r4403487774@nixpkgs.nixlore.dev>
-In-Reply-To: <526803@nixpkgs.nixlore.dev>
-References: <526803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] various: document `/dev/root` unavailability; provide migration steps
+Date: Mon, 01 Jun 2026 17:58:53 +0000
+Message-ID: <526804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526803#pullrequestreview-4403487774
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526804
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #526310.
 
-I don't think this is really needed, but I nocited the backport label too late.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526804
+base-commit: 4f8f2f16ac78efc4315de033d13b675157403c27
