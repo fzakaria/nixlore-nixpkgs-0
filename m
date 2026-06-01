@@ -1,39 +1,29 @@
-From: "Tom Oostveen" <tomoostveen.06@gmail.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] etcd_3_6: 3.6.11 -> 3.6.12
-Date: Mon, 01 Jun 2026 21:29:38 +0000
-Message-ID: <526883.patch.f25166ddca8f@nixpkgs.nixlore.dev>
-In-Reply-To: <526883@nixpkgs.nixlore.dev>
-References: <526883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openfga-sdk: Fix tests on Python 3.12
+Date: Mon, 01 Jun 2026 21:31:46 +0000
+Message-ID: <526878.c4596681288@nixpkgs.nixlore.dev>
+In-Reply-To: <526878@nixpkgs.nixlore.dev>
+References: <526878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526883/commits/f25166ddca8fed8b65d3b549c831f62b4cd96845
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526878#issuecomment-4596681288
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/et/etcd_3_6/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/et/etcd_3_6/package.nix b/pkgs/by-name/et/etcd_3_6/package.nix
-index edc389b7d3e3..47aa69616fa4 100644
---- a/pkgs/by-name/et/etcd_3_6/package.nix
-+++ b/pkgs/by-name/et/etcd_3_6/package.nix
-@@ -9,11 +9,11 @@
- }:
- 
- let
--  version = "3.6.11";
--  etcdSrcHash = "sha256-xn6PJin0xZXR/xoWhCxdEq7uVXSBqv+BapwbP1Pdv84=";
--  etcdCtlVendorHash = "sha256-+W8spn3T1vej4QD52ZxGXqTplwQBVG6Nuxf2P/u7nkQ=";
--  etcdUtlVendorHash = "sha256-s9/QFtbtRx7Jgd/S9pRx8/JMQWmi92Jz/H8YcRS9huk=";
--  etcdServerVendorHash = "sha256-nUangVgI4/62O7jhq2vNqrcJB/PtpZp+40X1W91+HOY=";
-+  version = "3.6.12";
-+  etcdSrcHash = "sha256-oUq/yRwSgJ2xZ6yoiEBYSSRH5NvHITXjMFuR7QZc4HU=";
-+  etcdCtlVendorHash = "sha256-0ZlJiXFS7QxJ+dfstJf+ogLPL0kxrE/4ZTsKb0OOCqA=";
-+  etcdUtlVendorHash = "sha256-o7TWg7RgeWZa92beumSGCpxvLcFMzqC1vgcKfi5K4dI=";
-+  etcdServerVendorHash = "sha256-UzToh6FaAVyxzZdDoukrHez1W9+tifFGEM16UCcmm5U=";
- 
-   src = fetchFromGitHub {
-     owner = "etcd-io";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526878 --package python314Packages.openfga-sdk --package python313Packages.openfga-sdk --package python312Packages.openfga-sdk`
+Commit: `0556177ed5a1aabc13f640111714f66a1a0575b2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python312Packages.openfga-sdk
+- python313Packages.openfga-sdk
+- python314Packages.openfga-sdk
