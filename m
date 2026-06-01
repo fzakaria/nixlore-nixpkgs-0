@@ -1,42 +1,25 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "WillemToorenburgh" <WillemToorenburgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/fonts: add Noto CJK to default fonts
-Date: Mon, 01 Jun 2026 10:04:45 +0000
-Message-ID: <521738.c4591560669@nixpkgs.nixlore.dev>
-In-Reply-To: <521738@nixpkgs.nixlore.dev>
-References: <521738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunshine: 2025.924.154138 -> 2026.516.143833
+Date: Mon, 01 Jun 2026 15:20:46 +0000
+Message-ID: <521906.rc3335240134@nixpkgs.nixlore.dev>
+In-Reply-To: <521906.rc3329360924@nixpkgs.nixlore.dev>
+References: <521906@nixpkgs.nixlore.dev> <521906.rc3329360924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521738#issuecomment-4591560669
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521906#discussion_r3335240134
+X-GitHub-Login: WillemToorenburgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/su/sunshine/package.nix b/pkgs/by-name/su/sunshine/package.nix
+> @@ -216,6 +266,12 @@ stdenv'.mkDerivation (finalAttrs: {
+>      (lib.cmakeFeature "UDEV_RULES_INSTALL_DIR" "lib/udev/rules.d")
+>      (lib.cmakeFeature "SYSTEMD_USER_UNIT_INSTALL_DIR" "lib/systemd/user")
+>      (lib.cmakeFeature "SYSTEMD_MODULES_LOAD_DIR" "lib/modules-load.d")
+> +    # used in the generated systemd unit's ExecStart= line
+> +    (lib.cmakeFeature "SUNSHINE_EXECUTABLE_PATH" "${placeholder "out"}/bin/sunshine")
+> +    # avoid cmake's network download of the LizardByte/build-deps ffmpeg tarball
+> +    (lib.cmakeFeature "FFMPEG_PREPARED_BINARIES" "${ffmpegPrebuilt}")
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 521738`
-Commit: `d1bb20ce9a557e881559400faf02bed8094d4753`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- google-chrome
-- microsoft-edge
-- netflix
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+I assume it does, considering upstream builds Darwin x86 and aarch64 versions of their ffmpeg fork
