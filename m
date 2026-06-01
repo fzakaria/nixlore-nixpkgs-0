@@ -1,15 +1,17 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noiz2sa: init at 0.52
-Date: Mon, 01 Jun 2026 17:40:22 +0000
-Message-ID: <526632.c4595033157@nixpkgs.nixlore.dev>
-In-Reply-To: <526632@nixpkgs.nixlore.dev>
-References: <526632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] badkeys: 0.0.17 -> 0.0.18
+Date: Mon, 01 Jun 2026 17:40:50 +0000
+Message-ID: <526768.r4403383333@nixpkgs.nixlore.dev>
+In-Reply-To: <526768@nixpkgs.nixlore.dev>
+References: <526768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526632#issuecomment-4595033157
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526768#pullrequestreview-4403383333
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had commented the finalAttrs to make the tag depend on the version. But the gitlab doesn't have any tag
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
