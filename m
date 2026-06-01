@@ -1,17 +1,29 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefoxpwa: fix build failure with wrapper
-Date: Mon, 01 Jun 2026 00:08:13 +0000
-Message-ID: <525720.c4588644664@nixpkgs.nixlore.dev>
-In-Reply-To: <525720@nixpkgs.nixlore.dev>
-References: <525720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update package.nix
+Date: Mon, 01 Jun 2026 01:17:53 +0000
+Message-ID: <525868.rc3331250631@nixpkgs.nixlore.dev>
+In-Reply-To: <525868.patch.9b5ada624912@nixpkgs.nixlore.dev>
+References: <525868@nixpkgs.nixlore.dev> <525868.patch.9b5ada624912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525720#issuecomment-4588644664
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525868#discussion_r3331250631
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@woffs `thunderbird-bin` is fixed here https://github.com/NixOS/nixpkgs/pull/525433 (https://github.com/NixOS/nixpkgs/pull/525433/changes/0820f8c4f8673c16c8959949ff84d852291d4a6f)
+> diff --git a/pkgs/by-name/de/dethrace/package.nix b/pkgs/by-name/de/dethrace/package.nix
+> @@ -9,7 +9,7 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "dethrace";
+> -  version = "0.9.0";
+> +  version = "1.0.0";
 
-Setting `libName` might be better than creating an empty directory if we can.
+```suggestion
+  version = "0.10.1";
+```
+
+Dethrace does not have a 1.0.0 version:
+The latest is 0.10.1
+https://github.com/dethrace-labs/dethrace/releases/tag/v0.10.1
