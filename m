@@ -1,31 +1,28 @@
-From: "Thane Gill" <me@thanegill.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-graph: enable on darwin
-Date: Mon, 01 Jun 2026 23:25:42 +0000
-Message-ID: <526926.patch.d1eb00665133@nixpkgs.nixlore.dev>
-In-Reply-To: <526926@nixpkgs.nixlore.dev>
-References: <526926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.anonip: migrate to pyproject
+Date: Mon, 01 Jun 2026 23:25:59 +0000
+Message-ID: <526912.c4597297568@nixpkgs.nixlore.dev>
+In-Reply-To: <526912@nixpkgs.nixlore.dev>
+References: <526912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526926/commits/d1eb006651335e82e0f61609c93fe3eb35b4734b
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526912#issuecomment-4597297568
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds just fine on darwin as is.
----
- pkgs/by-name/gi/git-graph/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/git-graph/package.nix b/pkgs/by-name/gi/git-graph/package.nix
-index c73462bb1cbc..e582b795899f 100644
---- a/pkgs/by-name/gi/git-graph/package.nix
-+++ b/pkgs/by-name/gi/git-graph/package.nix
-@@ -22,7 +22,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "Command line tool to show clear git graphs arranged for your branching model";
-     homepage = "https://github.com/mlange-42/git-graph";
-     license = lib.licenses.mit;
--    broken = stdenv.hostPlatform.isDarwin;
-     maintainers = with lib.maintainers; [
-       cafkafk
-       matthiasbeyer
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526912`
+Commit: `62c5d9430f19ea977b37ac4c5bfab5c3fb4c64e0`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.anonip
+- python314Packages.anonip
