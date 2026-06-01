@@ -1,17 +1,15 @@
-From: "fabiob" <fabiob@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpaste:_45.3_=E2=86=92_45.5?=
-Date: Mon, 01 Jun 2026 02:38:32 +0000
-Message-ID: <526489.c4589138123@nixpkgs.nixlore.dev>
-In-Reply-To: <526489@nixpkgs.nixlore.dev>
-References: <526489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.quack-kernels: init at 0.5.0
+Date: Mon, 01 Jun 2026 02:41:02 +0000
+Message-ID: <526459.merged.1780281662@nixpkgs.nixlore.dev>
+In-Reply-To: <526459@nixpkgs.nixlore.dev>
+References: <526459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526489#issuecomment-4589138123
-X-GitHub-Login: fabiob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526459
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe let's just merge 45.5 for now, which should be sufficient for GNOME 50 support, and then make a deeper review later?
-
-I'm fine with that! Updated the PR.
+Merged into master as 347198ec79a02b6aed5c1548e121f1c1dd2f0c81.
