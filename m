@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghex: 50.0 -> 50.2
-Date: Mon, 01 Jun 2026 13:20:07 +0000
-Message-ID: <526483.merged.1780320007@nixpkgs.nixlore.dev>
-In-Reply-To: <526483@nixpkgs.nixlore.dev>
-References: <526483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.harpoon-lualine: init at 0-unstable-2025-07-28
+Date: Mon, 01 Jun 2026 13:32:06 +0000
+Message-ID: <526361.r4401594840@nixpkgs.nixlore.dev>
+In-Reply-To: <526361@nixpkgs.nixlore.dev>
+References: <526361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526483
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526361#pullrequestreview-4401594840
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f7c3fc8e955737e67fb570cc56e78a3c7ff9915.
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
