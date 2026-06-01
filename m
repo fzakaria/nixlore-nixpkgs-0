@@ -1,58 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hplip: 3.25.2 -> 3.26.4
-Date: Mon, 01 Jun 2026 04:45:24 +0000
-Message-ID: <526615.patch.154d63c16c7a@nixpkgs.nixlore.dev>
-In-Reply-To: <526615@nixpkgs.nixlore.dev>
-References: <526615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.3.6 -> 1.4.4
+Date: Mon, 01 Jun 2026 04:52:06 +0000
+Message-ID: <526595.c4589647218@nixpkgs.nixlore.dev>
+In-Reply-To: <526595@nixpkgs.nixlore.dev>
+References: <526595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526615/commits/154d63c16c7a8393752bfa09c79c9317e15fefb7
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526595#issuecomment-4589647218
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hp/hplip/package.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/hp/hplip/package.nix b/pkgs/by-name/hp/hplip/package.nix
-index 0c06677b14f5..a2bbe644a777 100644
---- a/pkgs/by-name/hp/hplip/package.nix
-+++ b/pkgs/by-name/hp/hplip/package.nix
-@@ -35,16 +35,21 @@
- let
- 
-   pname = "hplip";
--  version = "3.25.2";
-+  version = "3.26.4";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/hplip/${pname}-${version}.tar.gz";
--    hash = "sha256-6HL/KOslF3Balfbhg576HlCnejOq6JBSeN8r2CCRllM=";
-+    url = "mirror://sourceforge/hplip/hplip-${version}.tar.gz";
-+    hash = "sha256-ucYSUnVPNbSiNzlsqJYeez4MVtt21mpnEre/PjDmlGM=";
-   };
- 
-   plugin = fetchurl {
--    url = "https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/${pname}-${version}-plugin.run";
--    hash = "sha256-miz41WYehGVI27tZUjGlRIpctjcpzJPfjR9lLf0WelQ=";
-+    url = "https://developers.hp.com/sites/default/files/2026-05/hplip-${version}-plugin.run";
-+    # HTTP 403 otherwise
-+    curlOptsList = [
-+      "--user-agent"
-+      "Mozilla/5.0 Gecko/20100101 Firefox/150.0"
-+    ];
-+    hash = "sha256-GZ94+K9/NolNcYDpCQljziVQp17HAfikujdmWpdG/fA=";
-   };
- 
-   hplipState = replaceVars ./hplip.state {
-@@ -85,7 +90,7 @@ python3Packages.buildPythonApplication {
-     sh "$curSrc" --noexec --keep
-   '';
- 
--  sourceRoot = "${pname}-${version}";
-+  sourceRoot = "hplip-${version}";
- 
-   buildInputs = [
-     libjpeg
+Please add a link to the release notes / changelogs to the PR description and/or commit description body.
