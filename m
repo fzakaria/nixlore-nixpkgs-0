@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etlegacy-unwrapped: 2.83.2 -> 2.84.0
-Date: Mon, 01 Jun 2026 15:56:44 +0000
-Message-ID: <526742.c4594270395@nixpkgs.nixlore.dev>
-In-Reply-To: <526742@nixpkgs.nixlore.dev>
-References: <526742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] hyprlandPlugins.hypr-dynamic-cursors: 0-unstable-2026-03-09 -> 0-unstable-2026-05-29
+Date: Mon, 01 Jun 2026 15:57:09 +0000
+Message-ID: <526750.merged.1780329429@nixpkgs.nixlore.dev>
+In-Reply-To: <526750@nixpkgs.nixlore.dev>
+References: <526750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526742#issuecomment-4594270395
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526750
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/darwin-maintainers I little help would be really appreciated here, I don't have Mac device at hand to fix this.
+Merged into release-26.05 as ce4f175fbe6a5506cb2649bcdf3b265fad2fbd80.
