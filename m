@@ -1,38 +1,24 @@
-From: "Ingo Reitz" <9l@9lo.re>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wl-mirror: drop rofi from wl-present PATH wrapper
+Subject: [PATCH 0/1] [Backport release-26.05] linuxPackages.vhba: 20250329 -> 20260313
 Date: Mon, 01 Jun 2026 23:48:01 +0000
-Message-ID: <526934.patch.b43f4400b9b1@nixpkgs.nixlore.dev>
-In-Reply-To: <526934@nixpkgs.nixlore.dev>
-References: <526934@nixpkgs.nixlore.dev>
+Message-ID: <526935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526934/commits/b43f4400b9b18c364fbd7b046e486fbb695c04e3
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526935
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can be any dmenu-compatible tool and rofi has a rather large (closure) size
----
- pkgs/by-name/wl/wl-mirror/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #499730.
 
-diff --git a/pkgs/by-name/wl/wl-mirror/package.nix b/pkgs/by-name/wl/wl-mirror/package.nix
-index 4026c59d50dd..d2698fa105c9 100644
---- a/pkgs/by-name/wl/wl-mirror/package.nix
-+++ b/pkgs/by-name/wl/wl-mirror/package.nix
-@@ -16,14 +16,12 @@
-   installShellFiles,
-   pipectl,
-   slurp,
--  rofi,
-   scdoc,
- }:
- 
- let
-   wl-present-binpath = lib.makeBinPath [
-     pipectl
--    rofi
-     slurp
-     (placeholder "out")
-   ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526935
+base-commit: 254dc6c967f60409caeee354081d2e012cb11966
