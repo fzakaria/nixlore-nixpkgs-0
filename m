@@ -1,34 +1,15 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] linux_6_6: 6.6.141 -> 6.6.142
+Subject: =?utf-8?q?[PATCH_05/17]_[Backport_staging-nixos-26.05]_switch-to-configur?= =?utf-8?q?ation-ng:_harden_use=E2=80=A6?=
 Date: Mon, 01 Jun 2026 21:23:19 +0000
-Message-ID: <526876.patch.05c97eddbe94@nixpkgs.nixlore.dev>
-In-Reply-To: <526876@nixpkgs.nixlore.dev>
-References: <526876@nixpkgs.nixlore.dev>
+Message-ID: <526877.patch.4f6b65662820@nixpkgs.nixlore.dev>
+In-Reply-To: <526877@nixpkgs.nixlore.dev>
+References: <526877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526876/commits/05c97eddbe9467fac65c872dd8d870da5785cd9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526877/commits/4f6b65662820b3c565e9d71b9399ddabe06178da
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10035889cf19e0264b390247844d497d716b5c56)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 2f030c72634a..4f037c04cfdc 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -20,8 +20,8 @@
-         "lts": true
-     },
-     "6.6": {
--        "version": "6.6.141",
--        "hash": "sha256:1qbzxgqs7q9gyqfrf0j7p0pgjxnjj5mibamhm280mf9anqp6bhiv",
-+        "version": "6.6.142",
-+        "hash": "sha256:0w1bdzp9x1sqcr9xlk7dvylhs7kycghjabfgd3iv49ydfmx61xmj",
-         "lts": true
-     },
-     "6.12": {
+[nixlore: commit 4f6b65662820b3c565e9d71b9399ddabe06178da is a merge and has no patch of its own.]
