@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hol: k.14 -> 4-trindemossen-2
-Date: Mon, 01 Jun 2026 09:46:36 +0000
-Message-ID: <509573.c4591403123@nixpkgs.nixlore.dev>
-In-Reply-To: <509573@nixpkgs.nixlore.dev>
-References: <509573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: add defaultText to pythonTestDriverPackage
+Date: Mon, 01 Jun 2026 17:33:22 +0000
+Message-ID: <509675.merged.1780335202@nixpkgs.nixlore.dev>
+In-Reply-To: <509675@nixpkgs.nixlore.dev>
+References: <509675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509573#issuecomment-4591403123
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509675
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6997
+Merged into master as b4077bcd18ee37024befc707f00853eef945e46d.
