@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faudio: 26.05 -> 26.11
-Date: Mon, 01 Jun 2026 15:47:44 +0000
-Message-ID: <526758.patch.f2c4b4f65785@nixpkgs.nixlore.dev>
-In-Reply-To: <526758@nixpkgs.nixlore.dev>
-References: <526758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] aspellWithDicts: fix data-dir path
+Date: Mon, 01 Jun 2026 15:48:40 +0000
+Message-ID: <526759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526758/commits/f2c4b4f657852daa816229f74fd7d2dcd805858b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526759
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/faudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #521876.
 
-diff --git a/pkgs/by-name/fa/faudio/package.nix b/pkgs/by-name/fa/faudio/package.nix
-index 946d585ca59a..db94e54caa43 100644
---- a/pkgs/by-name/fa/faudio/package.nix
-+++ b/pkgs/by-name/fa/faudio/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "faudio";
--  version = "26.05";
-+  version = "26.11";
- 
-   src = fetchFromGitHub {
-     owner = "FNA-XNA";
-     repo = "FAudio";
-     tag = finalAttrs.version;
--    hash = "sha256-VrY6NbmnUk6fUEa3+NukcuPRaH+RbFrT9bnN4Rnuxuk=";
-+    hash = "sha256-EpS6f3WXrbOdBZRLgNN3CgpItdtmFaW+TIlY8Et5/vY=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526759
+base-commit: a9b2c5f8661004b70ac9d7417b3d893e62bbc65d
