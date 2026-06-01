@@ -1,51 +1,60 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.{httpcore2,httpx2}: 2.2.0 -> 2.3.0
-Date: Mon, 01 Jun 2026 17:19:15 +0000
-Message-ID: <526795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.httpcore2: 2.2.0 -> 2.3.0
+Date: Mon, 01 Jun 2026 17:19:16 +0000
+Message-ID: <526795.patch.b08640f05044@nixpkgs.nixlore.dev>
+In-Reply-To: <526795@nixpkgs.nixlore.dev>
+References: <526795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526795/commits/b08640f0504445033ca3008b2a5c1bf9b3e8ead1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/pydantic/httpx2/blob/v2.3.0/src/httpcore2/CHANGELOG.md
-https://github.com/pydantic/httpx2/blob/v2.3.0/src/httpx2/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526795
-base-commit: cdc94f6de75962ea073b11d6596a908cfa18b2aa
+ pkgs/development/python-modules/httpcore2/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/httpcore2/default.nix b/pkgs/development/python-modules/httpcore2/default.nix
+index f7708b751017..cfbbf8113342 100644
+--- a/pkgs/development/python-modules/httpcore2/default.nix
++++ b/pkgs/development/python-modules/httpcore2/default.nix
+@@ -9,8 +9,8 @@
+   uv-dynamic-versioning,
+ 
+   # dependencies
+-  certifi,
+   h11,
++  truststore,
+ 
+   # optional dependencies
+   h2,
+@@ -29,14 +29,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "httpcore2";
+-  version = "2.2.0";
++  version = "2.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pydantic";
+     repo = "httpx2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RdoMDF5XVOkb4JCmytdF0JmBfTUcHuM1N+SD8r+RNiU=";
++    hash = "sha256-cW6meHx6VBMz5r/lXCKKK7Sq4e2nk+n1A5YTNtR2kB4=";
+   };
+ 
+   postPatch = ''
+@@ -50,8 +50,8 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   dependencies = [
+-    certifi
+     h11
++    truststore
+   ];
+ 
+   optional-dependencies = {
