@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wrapGAppsHook: only wrap out/$outputBin by default
-Date: Mon, 01 Jun 2026 09:49:27 +0000
-Message-ID: <526688.c4591429470@nixpkgs.nixlore.dev>
-In-Reply-To: <526688@nixpkgs.nixlore.dev>
-References: <526688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caido: 0.56.0 -> 0.56.2
+Date: Mon, 01 Jun 2026 09:51:36 +0000
+Message-ID: <526649.r4400158133@nixpkgs.nixlore.dev>
+In-Reply-To: <526649@nixpkgs.nixlore.dev>
+References: <526649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526688#issuecomment-4591429470
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526649#pullrequestreview-4400158133
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seeing red crosses on all the top PRs, so I'm assuming these eval failures are spurious for now. I didn't even touch any nix expressions.
+Approved.
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
