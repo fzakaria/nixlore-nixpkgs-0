@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nix-update: 1.15.0 -> 1.15.1
-Date: Mon, 01 Jun 2026 00:27:38 +0000
-Message-ID: <526555.merged.1780273658@nixpkgs.nixlore.dev>
-In-Reply-To: <526555@nixpkgs.nixlore.dev>
-References: <526555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 12.1.1 -> 12.1.2
+Date: Mon, 01 Jun 2026 00:29:22 +0000
+Message-ID: <526522.c4588705992@nixpkgs.nixlore.dev>
+In-Reply-To: <526522@nixpkgs.nixlore.dev>
+References: <526522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526555
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526522#issuecomment-4588705992
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 382e711760c635d874da127e06edbeed5ce7c949.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526522`
+Commit: `38bd1da463c9b722559688f5314daf6c06fdcd4b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitkraken
