@@ -1,49 +1,65 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Exim_4.88_before_4.99.4,_in_some_proxy_configurations,_mishandl?= =?utf-8?q?es_certain_=E2=80=A6?=
-Date: Mon, 01 Jun 2026 09:37:51 +0000
-Message-ID: <526676@nixpkgs.nixlore.dev>
+Subject: Assimp 4x4 Matrix glTFCommon.h CopyValue heap-based overflow
+Date: Mon, 01 Jun 2026 09:38:22 +0000
+Message-ID: <526677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526677
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-48840](https://nvd.nist.gov/vuln/detail/CVE-2026-48840)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1804)
+- [CVE-2026-10200](https://nvd.nist.gov/vuln/detail/CVE-2026-10200)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1805)
 
 ## Description
 
-Exim 4.88 before 4.99.4, in some proxy configurations, mishandles certain short payloads, leading to disclosure of uninitialized stack memory values to a client.
+A vulnerability was found in Assimp up to 6.0.4. This affects the function glTFCommon::CopyValue in the library glTFCommon.h of the component 4x4 Matrix Parser. Performing a manipulation results in heap-based buffer overflow. The attack must be initiated from a local position. The exploit has been made public and could be used. The project tagged the reported issue as bug.
 
 ## References
 
-- https://exim.org/static/doc/security/EXIM-Security-2026-05-19.1
-- https://www.openwall.com/lists/oss-security/2026/05/29/3
-- http://www.openwall.com/lists/oss-security/2026/05/29/3
+- [VDB-367480 | Assimp 4x4 Matrix glTFCommon.h CopyValue heap-based overflow](https://vuldb.com/vuln/367480) (`vdb-entry`, `technical-description`)
+- https://github.com/assimp/assimp/issues/6612 (`issue-tracking`)
+- https://github.com/user-attachments/files/27194256/poc.zip (`exploit`)
 
-**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
+**1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): None (N)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): Low (L)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
 
 Affected packages
-- `exim` (4.99.2@nixos-25.11, 4.99.3@nixos-unstable)
+- `assimp` (6.0.2@nixos-25.11, 6.0.4@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/526676
+GitHub: https://github.com/NixOS/nixpkgs/issues/526677
