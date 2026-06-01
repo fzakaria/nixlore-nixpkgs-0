@@ -1,17 +1,15 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright-mcp: fix readonly profile destination
-Date: Mon, 01 Jun 2026 04:40:55 +0000
-Message-ID: <525695.r4398487745@nixpkgs.nixlore.dev>
-In-Reply-To: <525695@nixpkgs.nixlore.dev>
-References: <525695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] elk: 7.x -> 8.19.16 (elasticsearch, logstash, beats); drop journalbeat
+Date: Mon, 01 Jun 2026 05:24:48 +0000
+Message-ID: <525946.c4589789647@nixpkgs.nixlore.dev>
+In-Reply-To: <525946@nixpkgs.nixlore.dev>
+References: <525946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525695#pullrequestreview-4398487745
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#issuecomment-4589789647
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kalekseev <kalekseev@users.noreply.github.com>
+Commenting solely on the filebeat changes: This looks fine to me
