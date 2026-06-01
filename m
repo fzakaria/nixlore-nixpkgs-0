@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] kdePackages.kdenlive: add missing qtimageformats dependency
-Date: Mon, 01 Jun 2026 18:16:57 +0000
-Message-ID: <526814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.kdenlive: add missing qtimageformats dependency
+Date: Mon, 01 Jun 2026 18:16:58 +0000
+Message-ID: <526814.patch.b57605d1f883@nixpkgs.nixlore.dev>
+In-Reply-To: <526814@nixpkgs.nixlore.dev>
+References: <526814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526814/commits/b57605d1f88349c1cd4825d7c3d83bc930af80e2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526323.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+(cherry picked from commit f63ca3efd9fa770acf6f2df6f59a44547f40b493)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526814
-base-commit: 2abd66b170772a0e1c92cd2108496f1d3d84bffd
+ pkgs/kde/gear/kdenlive/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/kde/gear/kdenlive/default.nix b/pkgs/kde/gear/kdenlive/default.nix
+index 50ffa2dc4b4b..a03f01faa451 100644
+--- a/pkgs/kde/gear/kdenlive/default.nix
++++ b/pkgs/kde/gear/kdenlive/default.nix
+@@ -16,6 +16,7 @@
+   kio-extras,
+   opentimelineio,
+   frei0r,
++  qtimageformats,
+ }:
+ mkKdeDerivation {
+   pname = "kdenlive";
+@@ -40,6 +41,7 @@ mkKdeDerivation {
+     qtsvg
+     qtmultimedia
+     qtnetworkauth
++    qtimageformats # UI uses webp images
+ 
+     kddockwidgets
+     qqc2-desktop-style
