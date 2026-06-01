@@ -1,65 +1,74 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icewm: 3.8.2 -> 4.0.0
-Date: Mon, 01 Jun 2026 17:47:23 +0000
-Message-ID: <526800.patch.72e80ed34d03@nixpkgs.nixlore.dev>
-In-Reply-To: <526800@nixpkgs.nixlore.dev>
-References: <526800@nixpkgs.nixlore.dev>
+Subject: virglrenderer: venus/vulkan is broken
+Date: Mon, 01 Jun 2026 17:48:46 +0000
+Message-ID: <526801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526800/commits/72e80ed34d0316e22bbe25d8b0d053fe8b725c64
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526801
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ice-wm/icewm/compare/3.8.2...4.0.0
+### Nixpkgs version
 
-Changelog: https://github.com/ice-wm/icewm/releases/tag/4.0.0
+- Unstable (26.11)
+
+### Describe the bug
+
+1. Using virglrenderer with venus doesn't work. It complains about not being able to find/load some vulkan so. (verified NOT working, with `vkcube` in a VM).
+2. I skimmed the changelog on nixpkgs and upstream.
+3. Seems the person that added venus support is no longer around (might explain why it's regressed, probably for a couple version bumps at least).
+4. Anyway, upstream has a `vulkan-dload` option. I hacked in a mesonOption to turn that off, and then `virglrenderer` started working. (Verified with `vkcube` in a VM)
+
+### Steps to reproduce
+
+run a VM with venus support, try to run a vulkan app inside. It won't work, and you'll get errors in your qemu terminal output
+
+### Expected behaviour
+
+It works
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Probably should disable dynamic vulkan loading? Or maybe fix it? I can't remember if Vulkan is meant to be dynamically loaded like OpenGL drivers, or if disabling dload is right for vulkan??
+
+### System metadata
+
+(I can't run this from the target machine, at least not right now. But I'm fairly confident about this bug and its fix...)
+
+### Notify maintainers
+
+
+
 ---
- pkgs/by-name/ic/icewm/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ic/icewm/package.nix b/pkgs/by-name/ic/icewm/package.nix
-index 99793c5c76c7..c1a5b300893d 100644
---- a/pkgs/by-name/ic/icewm/package.nix
-+++ b/pkgs/by-name/ic/icewm/package.nix
-@@ -33,6 +33,7 @@
-   libsndfile,
-   libtiff,
-   libxcb,
-+  libxcursor,
-   mkfontdir,
-   pcre2,
-   perl,
-@@ -41,13 +42,13 @@
- 
- gccStdenv.mkDerivation (finalAttrs: {
-   pname = "icewm";
--  version = "3.8.2";
-+  version = "4.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "ice-wm";
-     repo = "icewm";
-     tag = finalAttrs.version;
--    hash = "sha256-CbIQICov0h3lBDT54dEODkINNXou6CUEhRQAPZwfYK0=";
-+    hash = "sha256-4+nW8JJ3CDEPOZZ4p0EZM86h+rAifTuGDZxoFMUI7K0=";
-   };
- 
-   strictDeps = true;
-@@ -90,6 +91,7 @@ gccStdenv.mkDerivation (finalAttrs: {
-     libsndfile
-     libtiff
-     libxcb
-+    libxcursor
-     mkfontdir
-     pcre2
-   ];
-@@ -109,6 +111,7 @@ gccStdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     homepage = "https://ice-wm.org/";
-+    changelog = "https://github.com/ice-wm/icewm/releases/tag/${finalAttrs.src.tag}";
-     description = "Simple, lightweight X window manager";
-     longDescription = ''
-       IceWM is a window manager for the X Window System. The goal of IceWM is
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/526801
