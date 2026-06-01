@@ -1,15 +1,15 @@
-From: "xhalo32" <xhalo32@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lean4: update leanPackages and lean4 4.29.0/1 -> 4.30.0
-Date: Mon, 01 Jun 2026 18:33:21 +0000
-Message-ID: <526718.c4595408689@nixpkgs.nixlore.dev>
-In-Reply-To: <526718@nixpkgs.nixlore.dev>
-References: <526718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] kdePackages.kdenlive: add missing qtimageformats dependency
+Date: Mon, 01 Jun 2026 18:34:35 +0000
+Message-ID: <526814.merged.1780338875@nixpkgs.nixlore.dev>
+In-Reply-To: <526814@nixpkgs.nixlore.dev>
+References: <526814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526718#issuecomment-4595408689
-X-GitHub-Login: xhalo32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526814
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the review @collares ! I applied the suggestions manually.
+Merged into release-26.05 as 343a155aaeb0ab584816be33d8ccf175d9a8ab36.
