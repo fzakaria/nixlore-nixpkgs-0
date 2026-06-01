@@ -1,17 +1,15 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: use baseUrl from official install script
-Date: Mon, 01 Jun 2026 05:34:40 +0000
-Message-ID: <526399.r4398674225@nixpkgs.nixlore.dev>
-In-Reply-To: <526399@nixpkgs.nixlore.dev>
-References: <526399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kas: 5.2 -> 5.3
+Date: Mon, 01 Jun 2026 05:39:17 +0000
+Message-ID: <526534.merged.1780292357@nixpkgs.nixlore.dev>
+In-Reply-To: <526534@nixpkgs.nixlore.dev>
+References: <526534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526399#pullrequestreview-4398674225
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526534
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mirkolenz <mirkolenz@users.noreply.github.com>
+Merged into master as f69769bddb8836460ef5349f0020c64d65dab761.
