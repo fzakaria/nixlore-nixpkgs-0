@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zabbix.server: add timescaledb support
-Date: Mon, 01 Jun 2026 17:00:45 +0000
-Message-ID: <525514.merged.1780333245@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 17:01:35 +0000
+Message-ID: <525514.c4594748210@nixpkgs.nixlore.dev>
 In-Reply-To: <525514@nixpkgs.nixlore.dev>
 References: <525514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525514
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525514#issuecomment-4594748210
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe283c1b15a290c70695a77f6838f2e2d54472a6.
+Successfully created backport PR for `release-26.05`:
+- #526790
