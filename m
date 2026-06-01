@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gccrs, gcobol, ga68: improve support and package
-Date: Mon, 01 Jun 2026 09:46:37 +0000
-Message-ID: <507407.c4591403292@nixpkgs.nixlore.dev>
-In-Reply-To: <507407@nixpkgs.nixlore.dev>
-References: <507407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-podman-exporter: init at 2.0.0
+Date: Mon, 01 Jun 2026 19:47:24 +0000
+Message-ID: <507097.c4595930274@nixpkgs.nixlore.dev>
+In-Reply-To: <507097@nixpkgs.nixlore.dev>
+References: <507097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507407#issuecomment-4591403292
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507097#issuecomment-4595930274
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+rebased and applied suggestions, minor note: `lib.mkIf` is not directly suitable for `after` because of a type mismatch.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6997
+edit: the NixOS test (`nixosTests.prometheus-exporters.podman`) also passes now after some more sandbox adjustments.
