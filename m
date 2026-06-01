@@ -1,38 +1,40 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] chow-phaser: drop pcre
-Date: Mon, 01 Jun 2026 22:03:00 +0000
-Message-ID: <526900.patch.57d518f77fdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] chow-tape-model: drop pcre and pcre2
+Date: Mon, 01 Jun 2026 22:03:01 +0000
+Message-ID: <526900.patch.ee69da992bb7@nixpkgs.nixlore.dev>
 In-Reply-To: <526900@nixpkgs.nixlore.dev>
 References: <526900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526900/commits/57d518f77fdb3f9710412a66fe821367fd12c950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526900/commits/ee69da992bb7377e1b1adab25d186fc3576bb713
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chow-phaser/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/ch/chow-tape-model/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/by-name/ch/chow-phaser/package.nix b/pkgs/by-name/ch/chow-phaser/package.nix
-index fac85cd36a82..79375f699547 100644
---- a/pkgs/by-name/ch/chow-phaser/package.nix
-+++ b/pkgs/by-name/ch/chow-phaser/package.nix
-@@ -26,7 +26,6 @@
-   libsysprof-capture,
-   libthai,
+diff --git a/pkgs/by-name/ch/chow-tape-model/package.nix b/pkgs/by-name/ch/chow-tape-model/package.nix
+index d547fbdcfaab..630bd0732071 100644
+--- a/pkgs/by-name/ch/chow-tape-model/package.nix
++++ b/pkgs/by-name/ch/chow-tape-model/package.nix
+@@ -27,8 +27,6 @@
+   libuuid,
    libxkbcommon,
+   lv2,
 -  pcre,
+-  pcre2,
    pkg-config,
    python3,
    sqlite,
-@@ -74,7 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libsysprof-capture
-     libthai
+@@ -82,8 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libuuid
      libxkbcommon
+     lv2
 -    pcre
+-    pcre2
      python3
      sqlite
-     gcc-unwrapped
+   ];
