@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.moyopy: 0.9.0 -> 0.10.0
-Date: Mon, 01 Jun 2026 08:58:41 +0000
-Message-ID: <526574.merged.1780304321@nixpkgs.nixlore.dev>
-In-Reply-To: <526574@nixpkgs.nixlore.dev>
-References: <526574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collabora-desktop: fix spreadsheet crash
+Date: Mon, 01 Jun 2026 08:59:24 +0000
+Message-ID: <526669.c4591060360@nixpkgs.nixlore.dev>
+In-Reply-To: <526669@nixpkgs.nixlore.dev>
+References: <526669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526574
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526669#issuecomment-4591060360
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 556a60e0912082f86f2e2e926d70472913db12eb.
+Please try this out @alexyao2015
