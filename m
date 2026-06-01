@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mhalo: init at 0-unstable-2024-09-14
-Date: Mon, 01 Jun 2026 08:40:45 +0000
-Message-ID: <521851.c4590930359@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 08:44:02 +0000
+Message-ID: <521851.c4590951802@nixpkgs.nixlore.dev>
 In-Reply-To: <521851@nixpkgs.nixlore.dev>
 References: <521851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521851#issuecomment-4590930359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521851#issuecomment-4590951802
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6996
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3054
