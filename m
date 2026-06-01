@@ -1,32 +1,29 @@
-From: "AdrielVelazquez" <AdrielVelazquez@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fleet-{desktop,orbit}: init at 1.55.0
-Date: Mon, 01 Jun 2026 13:24:54 +0000
-Message-ID: <525702.c4593003055@nixpkgs.nixlore.dev>
-In-Reply-To: <525702@nixpkgs.nixlore.dev>
-References: <525702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype-cli: 0.3.2 -> 0.3.3
+Date: Mon, 01 Jun 2026 13:37:20 +0000
+Message-ID: <525611.c4593100690@nixpkgs.nixlore.dev>
+In-Reply-To: <525611@nixpkgs.nixlore.dev>
+References: <525611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525702#issuecomment-4593003055
-X-GitHub-Login: AdrielVelazquez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525611#issuecomment-4593100690
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-  ## `nixpkgs-review` result
+@Adda0 wants to merge this PR.
 
-  Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Adda0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Adda0 is a maintainer of all touched packages on the master branch.
 
-  Command: `nixpkgs-review pr 525702 --extra-nixpkgs-config '{ allowUnfree = true; }' --package fleet-desktop --package nixosTests.orbit --package fleet-orbit`
-  Commit: `76956dfb8556909699afd9d48642646fca691b24`
-
-  ---
-  ### `x86_64-linux`
-
-    :white_check_mark: 1 test built:
-
-- nixosTests.orbit
-
-    :white_check_mark: 2 packages built:
-
-- fleet-desktop
-- fleet-orbit
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
