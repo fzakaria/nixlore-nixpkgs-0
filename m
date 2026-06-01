@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ralphex: 1.3.2 -> 1.4.0
-Date: Mon, 01 Jun 2026 09:18:25 +0000
-Message-ID: <526671.patch.2549eb12f549@nixpkgs.nixlore.dev>
-In-Reply-To: <526671@nixpkgs.nixlore.dev>
-References: <526671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.difftastic-nvim: init at 0.0.9
+Date: Mon, 01 Jun 2026 09:19:28 +0000
+Message-ID: <526605.rc3333001929@nixpkgs.nixlore.dev>
+In-Reply-To: <526605.patch.2fb8f5e5a4c3@nixpkgs.nixlore.dev>
+References: <526605@nixpkgs.nixlore.dev> <526605.patch.2fb8f5e5a4c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526671/commits/2549eb12f54984a1728165b1bde61fc155b34417
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526605#discussion_r3333001929
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/ralphex/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/difftastic-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/difftastic-nvim/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +    # needed for the update script
+> +    inherit difftastic-nvim-lib;
+> +
+> +  };
+> +
+> +  meta = {
+> +    description = "A Neovim plugin that displays difftastic's structural diffs in a side-by-side view with syntax highlighting. ";
 
-diff --git a/pkgs/by-name/ra/ralphex/package.nix b/pkgs/by-name/ra/ralphex/package.nix
-index 02db0fb8a887..1157f9f84228 100644
---- a/pkgs/by-name/ra/ralphex/package.nix
-+++ b/pkgs/by-name/ra/ralphex/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ralphex";
--  version = "1.3.2";
-+  version = "1.4.0";
- 
-   __structuredAttrs = true;
- 
-@@ -17,7 +17,7 @@ buildGoModule (finalAttrs: {
-     owner = "umputun";
-     repo = "ralphex";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4+U2m6dPH4u5RCt1eIeR1PMU90hDD13mmu+2bXnF7D0=";
-+    hash = "sha256-IIGZ4uJRm4eYZW0Ezxuis1unEPUs8jUaKIcNyaUBCMg=";
-   };
- 
-   vendorHash = null;
+```suggestion
+    description = "Neovim plugin that displays difftastic's structural diffs in a side-by-side view with syntax highlighting";
+```
+https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
