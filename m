@@ -1,47 +1,24 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] n8n: 2.20.6 -> 2.22.5
-Date: Mon, 01 Jun 2026 11:41:30 +0000
-Message-ID: <526707.patch.28c686b02758@nixpkgs.nixlore.dev>
-In-Reply-To: <526707@nixpkgs.nixlore.dev>
-References: <526707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bodyclose: drop
+Date: Mon, 01 Jun 2026 11:41:52 +0000
+Message-ID: <526708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526707/commits/28c686b02758c9b497dd028c03008ec96acf1f55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526708
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 23066e881996175ab7f42450eff2dad67705e598)
----
- pkgs/by-name/n8/n8n/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #526572.
 
-diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
-index 84491ae199d9..8a3b39bf0c54 100644
---- a/pkgs/by-name/n8/n8n/package.nix
-+++ b/pkgs/by-name/n8/n8n/package.nix
-@@ -26,20 +26,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "n8n";
--  version = "2.20.6";
-+  version = "2.22.5";
- 
-   src = fetchFromGitHub {
-     owner = "n8n-io";
-     repo = "n8n";
-     tag = "n8n@${finalAttrs.version}";
--    hash = "sha256-c0O6tC+QDhHN3nmzXqNwhAM4+NoFYVO1mtO3V348hDs=";
-+    hash = "sha256-YF6VJLA+y8pcAE3RwTub1XjPVfeh8cR+3TQqb3VvV5U=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-ft7n3J7L+u2hwEiR32Jw2k0ZsHCfI5yIB+IfmtB8xMY=";
-+    hash = "sha256-lAe3GuZRdzEwOXWmpBtF7YfGvA4XJumLf80uDYS6j30=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526708
+base-commit: 8b841ac6cba3c4bf853d4663eba1e84c1568190f
