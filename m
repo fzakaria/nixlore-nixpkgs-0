@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yara: update license
-Date: Mon, 01 Jun 2026 01:40:04 +0000
-Message-ID: <524418.reopened.1780278004@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 01:50:09 +0000
+Message-ID: <524418.merged.1780278609@nixpkgs.nixlore.dev>
 In-Reply-To: <524418@nixpkgs.nixlore.dev>
 References: <524418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as c2a4e65eaf219d52ec3bf3a04e69a1e5631500d4.
