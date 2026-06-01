@@ -1,19 +1,15 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerostack: init at 1.4.2
-Date: Mon, 01 Jun 2026 14:14:23 +0000
-Message-ID: <526724.r4401925962@nixpkgs.nixlore.dev>
-In-Reply-To: <526724@nixpkgs.nixlore.dev>
-References: <526724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] teams-for-linux: 2.10.0 -> 2.11.1
+Date: Mon, 01 Jun 2026 14:14:47 +0000
+Message-ID: <526730.c4593415917@nixpkgs.nixlore.dev>
+In-Reply-To: <526730@nixpkgs.nixlore.dev>
+References: <526730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526724#pullrequestreview-4401925962
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526730#issuecomment-4593415917
+X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm, the comments seem accurate and the overall structure is good
-
-Reviewed-by: Chaostheorie <Chaostheorie@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
