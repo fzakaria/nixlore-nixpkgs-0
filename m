@@ -1,29 +1,19 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openfga-sdk: Fix tests on Python 3.12
-Date: Mon, 01 Jun 2026 21:31:46 +0000
-Message-ID: <526878.c4596681288@nixpkgs.nixlore.dev>
-In-Reply-To: <526878@nixpkgs.nixlore.dev>
-References: <526878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] firefox-gnome-theme: 149.1 -> 150
+Date: Mon, 01 Jun 2026 21:31:56 +0000
+Message-ID: <526880.r4404843348@nixpkgs.nixlore.dev>
+In-Reply-To: <526880@nixpkgs.nixlore.dev>
+References: <526880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526878#issuecomment-4596681288
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526880#pullrequestreview-4404843348
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@NixOS/nixpkgs-merge-bot merge
 
-Command: `nixpkgs-review pr 526878 --package python314Packages.openfga-sdk --package python313Packages.openfga-sdk --package python312Packages.openfga-sdk`
-Commit: `0556177ed5a1aabc13f640111714f66a1a0575b2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python312Packages.openfga-sdk
-- python313Packages.openfga-sdk
-- python314Packages.openfga-sdk
+Reviewed-by: nekowinston <nekowinston@users.noreply.github.com>
