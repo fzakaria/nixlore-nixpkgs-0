@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: drop ttuegel
-Date: Mon, 01 Jun 2026 00:31:18 +0000
-Message-ID: <520887.merged.1780273878@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 00:32:12 +0000
+Message-ID: <520887.c4588715883@nixpkgs.nixlore.dev>
 In-Reply-To: <520887@nixpkgs.nixlore.dev>
 References: <520887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520887
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520887#issuecomment-4588715883
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ecef3c27f37d563e36ddc8cf9ee18ab1c1959ce.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-520887-to-release-25.11 origin/release-25.11
+cd .worktree/backport-520887-to-release-25.11
+git switch --create backport-520887-to-release-25.11
+git cherry-pick -x 85ac6ca0889be22cde3a573ce69b29be9666ef21
+```
