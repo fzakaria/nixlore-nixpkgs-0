@@ -1,24 +1,28 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnat13: fix patch evaluation
-Date: Mon, 01 Jun 2026 10:40:54 +0000
-Message-ID: <525243.rc3333477076@nixpkgs.nixlore.dev>
-In-Reply-To: <525243.rc3319103635@nixpkgs.nixlore.dev>
-References: <525243@nixpkgs.nixlore.dev> <525243.rc3319103635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_13_3: init at 13.3.0
+Date: Mon, 01 Jun 2026 12:26:31 +0000
+Message-ID: <525130.c4592553099@nixpkgs.nixlore.dev>
+In-Reply-To: <525130@nixpkgs.nixlore.dev>
+References: <525130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525243#discussion_r3333477076
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525130#issuecomment-4592553099
+X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-> @@ -187,7 +187,9 @@ optionals noSysDirs (
->    .${majorVersion} or [ ]
->  )
->  
-> -++ optional (langAda && is13) ./13/gnat13-aarch64-darwin-trampoline.patch
-> +++ optional (
-> +  langAda && is13 && canApplyIainsDarwinPatches
+## `nixpkgs-review` result
 
-Also x86_64-darwin will be removed from supported platforms in this release cycle
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525130 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package cudaPackages_13_3.cudatoolkit --package cudaPackages_13_3.tests.redists-installed --package cudaPackages_13_3.tests.redists-unpacked`
+Commit: `fe55e1a3787ab10fa79b35f0ac35a8df821965b7`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- cudaPackages_13_3.tests.redists-installed
+- cudaPackages_13_3.tests.redists-unpacked
