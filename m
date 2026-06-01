@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] opencv: fix on cuda 13.2
-Date: Mon, 01 Jun 2026 17:03:00 +0000
-Message-ID: <526792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencv: fix on cuda 13.2
+Date: Mon, 01 Jun 2026 17:03:01 +0000
+Message-ID: <526792.patch.5f5f7412da66@nixpkgs.nixlore.dev>
+In-Reply-To: <526792@nixpkgs.nixlore.dev>
+References: <526792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526792/commits/5f5f7412da6646fbc3505cfc457965b6c78195f6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525342.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e04155ad5917ba342693360e6f46d10d9e4b7e32)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526792
-base-commit: f4c6980dc0863afeadcabef1b12eb128bbd06519
+ pkgs/development/libraries/opencv/4.x.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+index 3e81c8a5b008..8898754b7a72 100644
+--- a/pkgs/development/libraries/opencv/4.x.nix
++++ b/pkgs/development/libraries/opencv/4.x.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchurl,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   pkg-config,
+   unzip,
+@@ -300,9 +301,21 @@ effectiveStdenv.mkDerivation {
+     ./cmake-don-t-use-OpenCVFindOpenEXR.patch
+     ./0001-cmake-OpenCVUtils.cmake-invalidate-Nix-store-paths-b.patch
+   ]
+-  ++ optionals enableCuda [
+-    ./cuda_opt_flow.patch
+-  ];
++  ++ optionals enableCuda (
++    [
++      ./cuda_opt_flow.patch
++    ]
++    ++ optionals (cudaPackages.cudaAtLeast "13.2") [
++      # Backport https://github.com/opencv/opencv_contrib/pull/4097
++      (fetchpatch {
++        name = "fix-cuda-13-2-compat";
++        url = "https://github.com/opencv/opencv_contrib/commit/f2854f4f5e7b67d4e073ea002ae0174d437e2962.patch";
++        stripLen = 2;
++        extraPrefix = "opencv_contrib/";
++        hash = "sha256-nJqPT3gvqTTKFDR9uTFR/7gummlpz1Dw+UQ4EWPfqOA=";
++      })
++    ]
++  );
+ 
+   postPatch =
+     # This prevents cmake from using libraries in impure paths (which
