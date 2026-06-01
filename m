@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-checkpoint: 4.0.3 -> 4.1.1
-Date: Sun, 31 May 2026 21:54:31 +0000
-Message-ID: <516832.r4397658407@nixpkgs.nixlore.dev>
-In-Reply-To: <516832@nixpkgs.nixlore.dev>
-References: <516832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fuse3: {3.17.4 -> 3.18.2, modernize}
+Date: Mon, 01 Jun 2026 04:39:23 +0000
+Message-ID: <516786.c4589601777@nixpkgs.nixlore.dev>
+In-Reply-To: <516786@nixpkgs.nixlore.dev>
+References: <516786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516832#pullrequestreview-4397658407
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516786#issuecomment-4589601777
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Given that it's on staging, perhaps it's better to apply the patch unconditionally?  I see it merged upstream, and unconditional is better for earlier detection of such issues, e.g. when it no longer applies after an update.
