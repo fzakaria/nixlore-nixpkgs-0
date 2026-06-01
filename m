@@ -1,93 +1,157 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avm: init at 1.0.0
-Date: Mon, 01 Jun 2026 00:41:48 +0000
-Message-ID: <526548.c4588750597@nixpkgs.nixlore.dev>
-In-Reply-To: <526548@nixpkgs.nixlore.dev>
-References: <526548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] uriparser: move gtest from nativeCheckInputs to checkInputs
+Date: Mon, 01 Jun 2026 00:46:38 +0000
+Message-ID: <526450.c4588768162@nixpkgs.nixlore.dev>
+In-Reply-To: <526450@nixpkgs.nixlore.dev>
+References: <526450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526548#issuecomment-4588750597
-X-GitHub-Login: VlaDexa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526450#issuecomment-4588768162
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 526548`
-Commit: [`c77758d38c74fbd83927564725a542c86a716ad5`](https://github.com/NixOS/nixpkgs/commit/c77758d38c74fbd83927564725a542c86a716ad5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c77758d38c74fbd83927564725a542c86a716ad5..pull/526548/head))
-Merge: [`252f6ed109d60cc28bd953fa90726ccbf479c2ee`](https://github.com/NixOS/nixpkgs/commit/252f6ed109d60cc28bd953fa90726ccbf479c2ee)
+Command: `nixpkgs-review pr 526450`
+Commit: `406fc80e79d8eb605c30f47a2c4177c814ac4863`
 
-Logs: https://github.com/VlaDexa/nixpkgs-review-gha/actions/runs/26728686526
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-526548-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
-  ' \
-  /nix/store/0p8yqcicpqy1ss17jjs57p91rw19z05v-avm-1.0.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-526548-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
-  ' \
-  /nix/store/6xbxxpcpfnghvdixrdij4fp2h8alang1-avm-1.0.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-526548-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
-  ' \
-  /nix/store/kkvqcra84b6fdgcq3ccc07lvz1n5q092-avm-1.0.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-526548-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
-  ' \
-  /nix/store/zw2grz2cbg21v3jz0krdc80ii3mm26dq-avm-1.0.0
-```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 25 packages built:
 
-- avm
+- boca
+- brutespray
+- crowbar
+- freac
+- freerdp
+- gnome-connections
+- gnome-control-center
+- gnome-remote-desktop
+- gtk-frdp
+- guacamole-server
+- kdePackages.krdc
+- kdePackages.krdp
+- librenms
+- medusa
+- miktex
+- monitoring-plugins
+- nagiosPlugins.check_wmi_plus
+- phosh
+- phosh-mobile-settings
+- remmina
+- uriparser
+- weston
+- winboat
+- x11docker
+- xwayland-run
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 22 packages built:
 
-- avm
+- boca
+- brutespray
+- crowbar
+- freac
+- freerdp
+- gnome-connections
+- gnome-control-center
+- gnome-remote-desktop
+- gtk-frdp
+- kdePackages.krdc
+- kdePackages.krdp
+- librenms
+- medusa
+- miktex
+- monitoring-plugins
+- phosh
+- phosh-mobile-settings
+- remmina
+- uriparser
+- weston
+- x11docker
+- xwayland-run
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
+### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- avm
+- gtk-frdp
+
+  :white_check_mark: 5 packages built:
+
+- brutespray
+- freerdp
+- medusa
+- remmina
+- uriparser
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- avm
+- gtk-frdp
+
+  :white_check_mark: 5 packages built:
+
+- brutespray
+- freerdp
+- medusa
+- remmina
+- uriparser
+
+---
+
+gtk-frdp
+<pre>   45 | #define SETTINGS_DEPRECATED(x) WINPR_DEPRECATED(x)
+      |                                ^
+/nix/store/jpv5axnjh91bbv09hk4sw6y8vc841c2f-freerdp-3.26.0/lib/pkgconfig/../../include/winpr3/winpr/platform.h:567:50: note: expanded from macro &#x27;WINPR_DEPRECATED&#x27;
+  567 | #define WINPR_DEPRECATED(obj) obj __attribute__((deprecated))
+      |                                                  ^
+../src/frdp-session.c:1238:15: warning: &#x27;GfxAVC444&#x27; is deprecated [-Wdeprecated-declarations]
+ 1238 |     settings-&gt;GfxAVC444 = FALSE;
+      |               ^
+/nix/store/jpv5axnjh91bbv09hk4sw6y8vc841c2f-freerdp-3.26.0/lib/pkgconfig/../../include/freerdp3/freerdp/settings_types_private.h:741:2: note: &#x27;GfxAVC444&#x27; has been explicitly marked deprecated here
+  741 |         SETTINGS_DEPRECATED(ALIGN64 BOOL GfxAVC444);        /* 3845 */
+      |         ^
+/nix/store/jpv5axnjh91bbv09hk4sw6y8vc841c2f-freerdp-3.26.0/lib/pkgconfig/../../include/freerdp3/freerdp/settings_types_private.h:45:32: note: expanded from macro &#x27;SETTINGS_DEPRECATED&#x27;
+   45 | #define SETTINGS_DEPRECATED(x) WINPR_DEPRECATED(x)
+      |                                ^
+/nix/store/jpv5axnjh91bbv09hk4sw6y8vc841c2f-freerdp-3.26.0/lib/pkgconfig/../../include/winpr3/winpr/platform.h:567:50: note: expanded from macro &#x27;WINPR_DEPRECATED&#x27;
+  567 | #define WINPR_DEPRECATED(obj) obj __attribute__((deprecated))
+      |                                                  ^
+67 warnings and 7 errors generated.
+[3/9] Compiling C object src/libgtk-frdp-0.2.dylib.p/frdp-channel.c.o
+ninja: build stopped: subcommand failed.</pre>
+
+---
+
+gtk-frdp
+<pre>   45 | #define SETTINGS_DEPRECATED(x) WINPR_DEPRECATED(x)
+      |                                ^
+/nix/store/3wbfci2gvqxma885h8mc22c6padq1hvb-freerdp-3.26.0/lib/pkgconfig/../../include/winpr3/winpr/platform.h:567:50: note: expanded from macro &#x27;WINPR_DEPRECATED&#x27;
+  567 | #define WINPR_DEPRECATED(obj) obj __attribute__((deprecated))
+      |                                                  ^
+../src/frdp-session.c:1238:15: warning: &#x27;GfxAVC444&#x27; is deprecated [-Wdeprecated-declarations]
+ 1238 |     settings-&gt;GfxAVC444 = FALSE;
+      |               ^
+/nix/store/3wbfci2gvqxma885h8mc22c6padq1hvb-freerdp-3.26.0/lib/pkgconfig/../../include/freerdp3/freerdp/settings_types_private.h:741:2: note: &#x27;GfxAVC444&#x27; has been explicitly marked deprecated here
+  741 |         SETTINGS_DEPRECATED(ALIGN64 BOOL GfxAVC444);        /* 3845 */
+      |         ^
+/nix/store/3wbfci2gvqxma885h8mc22c6padq1hvb-freerdp-3.26.0/lib/pkgconfig/../../include/freerdp3/freerdp/settings_types_private.h:45:32: note: expanded from macro &#x27;SETTINGS_DEPRECATED&#x27;
+   45 | #define SETTINGS_DEPRECATED(x) WINPR_DEPRECATED(x)
+      |                                ^
+/nix/store/3wbfci2gvqxma885h8mc22c6padq1hvb-freerdp-3.26.0/lib/pkgconfig/../../include/winpr3/winpr/platform.h:567:50: note: expanded from macro &#x27;WINPR_DEPRECATED&#x27;
+  567 | #define WINPR_DEPRECATED(obj) obj __attribute__((deprecated))
+      |                                                  ^
+67 warnings and 7 errors generated.
+[2/9] Compiling C object src/libgtk-frdp-0.2.dylib.p/frdp-display.c.o
+ninja: build stopped: subcommand failed.</pre>
