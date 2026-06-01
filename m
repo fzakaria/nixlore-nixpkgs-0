@@ -1,38 +1,384 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddcutil-service: 1.0.14 -> 1.0.15
-Date: Mon, 01 Jun 2026 06:48:28 +0000
-Message-ID: <526642.patch.4dd829b7bb52@nixpkgs.nixlore.dev>
-In-Reply-To: <526642@nixpkgs.nixlore.dev>
-References: <526642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3: increase test timeout for testrwlock
+Date: Mon, 01 Jun 2026 06:49:16 +0000
+Message-ID: <526570.c4590201781@nixpkgs.nixlore.dev>
+In-Reply-To: <526570@nixpkgs.nixlore.dev>
+References: <526570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526642/commits/4dd829b7bb52e4721dba3a0ca540135acde45729
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526570#issuecomment-4590201781
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddcutil-service/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Can confirm the timeout on my underpowered `aarch64-linux` builder
 
-diff --git a/pkgs/by-name/dd/ddcutil-service/package.nix b/pkgs/by-name/dd/ddcutil-service/package.nix
-index 497ddc511397..0eb2febe4aee 100644
---- a/pkgs/by-name/dd/ddcutil-service/package.nix
-+++ b/pkgs/by-name/dd/ddcutil-service/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ddcutil-service";
--  version = "1.0.14";
-+  version = "1.0.15";
- 
-   src = fetchFromGitHub {
-     owner = "digitaltrails";
-     repo = "ddcutil-service";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-IZ6s9z0zxMZT7qd+yuQJGLnKc1WISIvhJlIGsM/Dw3w=";
-+    hash = "sha256-r66Ua+4jGl1wFEX3RoRHN60GujNApGbDHtJnVDtP3Z4=";
-   };
- 
-   nativeBuildInputs = [
+Details
+```
+Writer thread: 281474836107296
+Reader Thread 281474808409952: starting up
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474799955808: starting up
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: starting up
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474783047520: starting up
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474774593376: starting up
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474766139232: starting up
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Writer Thread 281474836107296: ready to work
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474799955808: start work!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474808409952: work done!
+Reader Thread 281474791501664: work done!
+Reader Thread 281474799955808: work done!
+Reader Thread 281474808409952: ready to work
+Reader Thread 281474808409952: start work!
+Reader Thread 281474783047520: work done!
+Reader Thread 281474799955808: ready to work
+Reader Thread 281474799955808: start work!
+Reader Thread 281474791501664: ready to work
+Reader Thread 281474791501664: start work!
+Reader Thread 281474766139232: work done!
+Reader Thread 281474774593376: work done!
+Reader Thread 281474783047520: ready to work
+Reader Thread 281474783047520: start work!
+Reader Thread 281474766139232: ready to work
+Reader Thread 281474766139232: start work!
+Reader Thread 281474774593376: ready to work
+Reader Thread 281474774593376: start work!
+```
