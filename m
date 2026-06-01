@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jextract: unstable-2025-05-08 -> 0-unstable-2025-11-12
-Date: Mon, 01 Jun 2026 02:43:31 +0000
-Message-ID: <519191.c4589154731@nixpkgs.nixlore.dev>
-In-Reply-To: <519191@nixpkgs.nixlore.dev>
-References: <519191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixosTests/cosmic: move core logic into a dedicated script
+Date: Mon, 01 Jun 2026 07:38:34 +0000
+Message-ID: <519448.c4590488249@nixpkgs.nixlore.dev>
+In-Reply-To: <519448@nixpkgs.nixlore.dev>
+References: <519448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519191#issuecomment-4589154731
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519448#issuecomment-4590488249
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #526587
+@alyssais do you have any current concerns unaddressed and/or any new concerns with this PR? I'd love to have this merged before #524670 so it can be tested with more coverage. :)
