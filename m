@@ -1,27 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "rcambrj" <rcambrj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghex: 50.0 -> 50.2
-Date: Mon, 01 Jun 2026 09:31:13 +0000
-Message-ID: <526483.c4591291987@nixpkgs.nixlore.dev>
-In-Reply-To: <526483@nixpkgs.nixlore.dev>
-References: <526483@nixpkgs.nixlore.dev>
+Subject: Re: Missing Documentation: /dev/root is not available with systemd stage 1
+Date: Mon, 01 Jun 2026 09:32:23 +0000
+Message-ID: <526285.c4591300186@nixpkgs.nixlore.dev>
+In-Reply-To: <526285@nixpkgs.nixlore.dev>
+References: <526285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526483#issuecomment-4591291987
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526285#issuecomment-4591300186
+X-GitHub-Login: rcambrj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 526483`
-Commit: `b79dd976d0fe71384a0d846a6896a5009da4ca9a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ghex
+@NotAShelf thanks for amending the migration docs. What do you think about an assertion on `fileSystems.*.device != /dev/root` when the stage 1 init is set to systemd? I would also encourage an override, for those who know what they're doing. I don't know how widespread it is to use `/dev/root`, I just know that I was quite lucky that I had physical access to the machine which suffered this first.
