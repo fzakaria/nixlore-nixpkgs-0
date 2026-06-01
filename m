@@ -1,26 +1,15 @@
-From: "birkb" <birkb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Samba4 missing python cryptography
-Date: Mon, 01 Jun 2026 05:56:09 +0000
-Message-ID: <526619.c4589935033@nixpkgs.nixlore.dev>
-In-Reply-To: <526619@nixpkgs.nixlore.dev>
-References: <526619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tideways-daemon: 1.17.2 -> 1.17.4
+Date: Mon, 01 Jun 2026 05:56:53 +0000
+Message-ID: <526616.merged.1780293413@nixpkgs.nixlore.dev>
+In-Reply-To: <526616@nixpkgs.nixlore.dev>
+References: <526616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526619#issuecomment-4589935033
-X-GitHub-Login: birkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526616
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The git log of this PR should be:
-> 
-> ```
-> samba: add `--version` tests for smbd, samba & samba-tool
-> samba: add python3Packages.cryptography for basic samba-tool functionality
-> ```
-> 
-> And as for the `nixos/tests/samba.nix`, I'd not modify it, as you are already testing the versions in the package which is a much more direct way.
-> 
-> P.S CI is failing.
-
-Thanks for the feedback. I will restructure the commits.
+Merged into master as fe327712db0e01d9a6ee0a25028c39bb83aa28f9.
