@@ -1,16 +1,15 @@
-From: "aktaboot" <aktaboot@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocryptfs: fuse -> fuse3
-Date: Mon, 01 Jun 2026 10:38:13 +0000
-Message-ID: <526670.c4591789968@nixpkgs.nixlore.dev>
-In-Reply-To: <526670@nixpkgs.nixlore.dev>
-References: <526670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svnfs: drop
+Date: Mon, 01 Jun 2026 10:39:03 +0000
+Message-ID: <526692.closed.1780310343@nixpkgs.nixlore.dev>
+In-Reply-To: <526692@nixpkgs.nixlore.dev>
+References: <526692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526670#issuecomment-4591789968
-X-GitHub-Login: aktaboot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526692
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested both with and without the wrapper and both seem to work flawlessly
-did not test the fstab usecase
+Closed without merging.
