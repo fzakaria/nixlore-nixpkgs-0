@@ -1,17 +1,18 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxedo: init at 2026.5.12
-Date: Mon, 01 Jun 2026 10:05:07 +0000
-Message-ID: <526577.r4400238851@nixpkgs.nixlore.dev>
-In-Reply-To: <526577@nixpkgs.nixlore.dev>
-References: <526577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wrapGAppsHook: only wrap out/$outputBin by default
+Date: Mon, 01 Jun 2026 10:06:03 +0000
+Message-ID: <526688.r4400245988@nixpkgs.nixlore.dev>
+In-Reply-To: <526688@nixpkgs.nixlore.dev>
+References: <526688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526577#pullrequestreview-4400238851
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526688#pullrequestreview-4400245988
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+can confirm this fixes #526575, and does so much more elegantly :)
+Thanks!
 
-Small nitpick, otherwise looks good to me.
+Update: managed to build up to nixosTests.gnome with this
