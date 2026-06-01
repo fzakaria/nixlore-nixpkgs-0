@@ -1,15 +1,28 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zenoh: 1.6.2 -> 1.9.0
-Date: Mon, 01 Jun 2026 21:13:03 +0000
-Message-ID: <525644.merged.1780348383@nixpkgs.nixlore.dev>
-In-Reply-To: <525644@nixpkgs.nixlore.dev>
-References: <525644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spade: 0.18.0 -> 0.19.0
+Date: Mon, 01 Jun 2026 21:15:30 +0000
+Message-ID: <525928.c4596578667@nixpkgs.nixlore.dev>
+In-Reply-To: <525928@nixpkgs.nixlore.dev>
+References: <525928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525644
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525928#issuecomment-4596578667
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69ed39648faf1172710cd7e01ff2c619b0bcb0f9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525928`
+Commit: `6a2ddda788f3762e270c506ce83b72b510d6b178`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- spade
+- swim
