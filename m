@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: 0.4.9.8 -> 0.4.9.9
-Date: Mon, 01 Jun 2026 18:24:14 +0000
-Message-ID: <526810.c4595345456@nixpkgs.nixlore.dev>
-In-Reply-To: <526810@nixpkgs.nixlore.dev>
-References: <526810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-sharp-3_0: 2.99.3 -> 3.22.2
+Date: Mon, 01 Jun 2026 18:26:04 +0000
+Message-ID: <526599.merged.1780338364@nixpkgs.nixlore.dev>
+In-Reply-To: <526599@nixpkgs.nixlore.dev>
+References: <526599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526810#issuecomment-4595345456
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526599
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #526818
+Merged into master as 88cf3ab4c9e3da540666c69facd53521e413f90f.
