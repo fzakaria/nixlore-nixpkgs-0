@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veryl: 0.20.0 -> 0.20.1
-Date: Mon, 01 Jun 2026 20:24:08 +0000
-Message-ID: <526596.merged.1780345448@nixpkgs.nixlore.dev>
-In-Reply-To: <526596@nixpkgs.nixlore.dev>
-References: <526596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor: 0.4.9.8 -> 0.4.9.9
+Date: Mon, 01 Jun 2026 20:25:45 +0000
+Message-ID: <526810.c4596225876@nixpkgs.nixlore.dev>
+In-Reply-To: <526810@nixpkgs.nixlore.dev>
+References: <526810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526596
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526810#issuecomment-4596225876
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c30728be61a7ca7d6d32d417cb2c628672bcbd83.
+I have gotten confirmation (in #dev:nixos.org on Matrix) that Hydra does not sandbox on Darwin, so I'm not going to worry about that. If someone with a Darwin machine wants to figure out how to fix it/skip that test with sandbox enabled, they're welcome to.
