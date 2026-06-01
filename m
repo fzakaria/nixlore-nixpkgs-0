@@ -1,37 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kstars: 3.8.2 -> 3.8.3
-Date: Mon, 01 Jun 2026 22:18:37 +0000
-Message-ID: <526903.patch.57026768d301@nixpkgs.nixlore.dev>
-In-Reply-To: <526903@nixpkgs.nixlore.dev>
-References: <526903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerostack: init at 1.4.2
+Date: Mon, 01 Jun 2026 22:18:46 +0000
+Message-ID: <526724.c4596953264@nixpkgs.nixlore.dev>
+In-Reply-To: <526724@nixpkgs.nixlore.dev>
+References: <526724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526903/commits/57026768d3015eed54dba0181953e76308101027
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526724#issuecomment-4596953264
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fadf6f958c8783b9fb74fbaae647932b5eb39305)
----
- pkgs/by-name/ks/kstars/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ks/kstars/package.nix b/pkgs/by-name/ks/kstars/package.nix
-index 602fbc70ce84..b4ab87c637b7 100644
---- a/pkgs/by-name/ks/kstars/package.nix
-+++ b/pkgs/by-name/ks/kstars/package.nix
-@@ -24,11 +24,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kstars";
--  version = "3.8.2";
-+  version = "3.8.3";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/kstars/${finalAttrs.version}/kstars-${finalAttrs.version}.tar.xz";
--    hash = "sha256-rKP2YsBjccPu/NVTo6aHyUulinrkYNDGOQf2y59pztk=";
-+    hash = "sha256-xez++JWHcQIx5Mk+TUeBrhcnbQNE4tqX31T9bthqGdU=";
-   };
- 
-   nativeBuildInputs = with kdePackages; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 526724`
+Commit: [`81c082ce366b33f563b1e76d11f619b4f6a0d3b7`](https://github.com/NixOS/nixpkgs/commit/81c082ce366b33f563b1e76d11f619b4f6a0d3b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81c082ce366b33f563b1e76d11f619b4f6a0d3b7..pull/526724/head))
+Merge: [`a8c4189af77a6a96e941331811346173d70e901c`](https://github.com/NixOS/nixpkgs/commit/a8c4189af77a6a96e941331811346173d70e901c)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/26784723870
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zerostack
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zerostack
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zerostack
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zerostack
