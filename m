@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Viktor Fedorov" <impqxr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/limine: correct timeout logic
-Date: Mon, 01 Jun 2026 03:46:39 +0000
-Message-ID: <526602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/limine: correct timeout logic
+Date: Mon, 01 Jun 2026 03:46:40 +0000
+Message-ID: <526602.patch.09678e08c0c6@nixpkgs.nixlore.dev>
+In-Reply-To: <526602@nixpkgs.nixlore.dev>
+References: <526602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526602/commits/09678e08c0c6bf3a4b6119b2bbb36b3e0a857258
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #523423.
+Although the documentation for `boot.loader.timeout` says to use `null` for an indefinite display, in limine nixos module it incorrectly sets `10` instead of `no`. https://github.com/Limine-Bootloader/Limine/blob/v12.x/CONFIG.md
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c982604bb865a0dbcd72eb170f484f8d292cd1e6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526602
-base-commit: d439513fc917ed054f616f9079ed3208b6a9667d
+ nixos/modules/system/boot/loader/limine/limine.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
+index bfd40f66f271..a8e10d4de667 100644
+--- a/nixos/modules/system/boot/loader/limine/limine.nix
++++ b/nixos/modules/system/boot/loader/limine/limine.nix
+@@ -27,7 +27,7 @@ let
+       style = cfg.style;
+       maxGenerations = if cfg.maxGenerations == null then 0 else cfg.maxGenerations;
+       hostArchitecture = pkgs.stdenv.hostPlatform.parsed.cpu;
+-      timeout = if config.boot.loader.timeout != null then config.boot.loader.timeout else 10;
++      timeout = if config.boot.loader.timeout == null then "no" else config.boot.loader.timeout;
+       enableEditor = cfg.enableEditor;
+       extraConfig = cfg.extraConfig;
+       extraEntries = cfg.extraEntries;
