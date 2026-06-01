@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] python3Packages.plover: reference to `python3Packages.plover_5` instead of `python3Packages.plover_4`
-Date: Mon, 01 Jun 2026 16:44:19 +0000
-Message-ID: <526779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] [chore] python3Packages.plover: fix comment typo
+Date: Mon, 01 Jun 2026 16:44:20 +0000
+Message-ID: <526779.patch.e8e49a39637a@nixpkgs.nixlore.dev>
+In-Reply-To: <526779@nixpkgs.nixlore.dev>
+References: <526779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526779/commits/e8e49a39637a5850f85775217a4c42fccb18f1c9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #517601.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3df6649da63e864847973056b4415ec8ea40a37c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526779
-base-commit: f4c6980dc0863afeadcabef1b12eb128bbd06519
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d8233e9101ef..1b30c8cf67e2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12794,7 +12794,7 @@ self: super: with self; {
+   plotpy = callPackage ../development/python-modules/plotpy { };
+ 
+   # Plover 5 moves from PyQt5 to PySide6,
+-  # which is a backward-incompatible change to praphical plugins.
++  # which is a backward-incompatible change to graphical plugins.
+   # Use Plover 4 for now (2026-04-26),
+   # as the upstream still warns about this in every Plover 5 release,
+   # List of unsupported plugins:
