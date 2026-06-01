@@ -1,36 +1,25 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yara-x: 1.16.0 -> 1.17.0
-Date: Mon, 01 Jun 2026 17:05:00 +0000
-Message-ID: <526769.r4403157251@nixpkgs.nixlore.dev>
-In-Reply-To: <526769@nixpkgs.nixlore.dev>
-References: <526769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/getty: add `enable` option
+Date: Mon, 01 Jun 2026 17:05:14 +0000
+Message-ID: <526690.c4594773261@nixpkgs.nixlore.dev>
+In-Reply-To: <526690@nixpkgs.nixlore.dev>
+References: <526690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526769#pullrequestreview-4403157251
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526690#issuecomment-4594773261
+X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I'm pretty sure `console` refers to getty because that's what we use.
 
-Looks good.
+Isn't `console` the virtual consoles that `kmscon` is trying to replace?
 
-## `nixpkgs-review` result
+> When you enable `kmscon` service you're running getty **under** kmscon. If it instead ran `${pkgs.shadow}/bin/login`, then sure, I guess.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`kmscon` now runs `login` directly. I know that I'd be running getty under kmscon. What's your point?
 
-Command: `nixpkgs-review pr 526769`
-Commit: `92ff4f42db3e38c408ac4aefa0f92a8a102d5ec9`
+> And what happens when you enable `console` without getty? I'm pretty sure that getty is also run over serial.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.yara-x
-- python314Packages.yara-x
-
-</details
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Just tested, the consoles are there but they do nothing.
