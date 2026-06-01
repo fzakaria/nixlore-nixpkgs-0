@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sylonin" <Sylonin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qpageview: 1.0.4 -> 1.0.5
-Date: Mon, 01 Jun 2026 18:48:13 +0000
-Message-ID: <525879.r4403803582@nixpkgs.nixlore.dev>
-In-Reply-To: <525879@nixpkgs.nixlore.dev>
-References: <525879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tldx: 1.3.4 -> 1.4.0
+Date: Mon, 01 Jun 2026 18:48:33 +0000
+Message-ID: <525923.c4595513689@nixpkgs.nixlore.dev>
+In-Reply-To: <525923@nixpkgs.nixlore.dev>
+References: <525923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525879#pullrequestreview-4403803582
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525923#issuecomment-4595513689
+X-GitHub-Login: Sylonin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+sorry for my lack of response! missed the email
