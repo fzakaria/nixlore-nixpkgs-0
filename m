@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-vibe: 2.12.1 -> 2.13.0
-Date: Mon, 01 Jun 2026 20:27:14 +0000
-Message-ID: <526776.r4404451155@nixpkgs.nixlore.dev>
-In-Reply-To: <526776@nixpkgs.nixlore.dev>
-References: <526776@nixpkgs.nixlore.dev>
+Subject: Re: nixos/immich: old pg_dump version used by default
+Date: Mon, 01 Jun 2026 20:28:32 +0000
+Message-ID: <526809.c4596250625@nixpkgs.nixlore.dev>
+In-Reply-To: <526809@nixpkgs.nixlore.dev>
+References: <526809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526776#pullrequestreview-4404451155
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526809#issuecomment-4596250625
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> it would probably be sufficient to change `pkgs.postgresql` to `pkgs.postgresql_18` here:
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Why doesn't `pkgs.postgresql` use the latest version?
