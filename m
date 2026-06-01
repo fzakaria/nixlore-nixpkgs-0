@@ -1,30 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-sharp-3_0: 2.99.3 -> 3.22.2
-Date: Mon, 01 Jun 2026 03:45:59 +0000
-Message-ID: <526599.c4589359682@nixpkgs.nixlore.dev>
-In-Reply-To: <526599@nixpkgs.nixlore.dev>
-References: <526599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/limine: correct timeout logic
+Date: Mon, 01 Jun 2026 03:46:39 +0000
+Message-ID: <526602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526599#issuecomment-4589359682
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526602
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #523423.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 526599`
-Commit: `8794ea2739ee1440172d803e3057b480c8754131`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- appindicator-sharp
-- gtk-sharp-3_0
-- renode-bin
-- renode-unstable-bin
+GitHub: https://github.com/NixOS/nixpkgs/pull/526602
+base-commit: d439513fc917ed054f616f9079ed3208b6a9667d
