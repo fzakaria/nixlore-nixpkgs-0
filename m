@@ -1,43 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "coolGi69" <coolGi69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gmic: 3.6.3 -> 3.7.6
-Date: Mon, 01 Jun 2026 02:23:37 +0000
-Message-ID: <526547.c4589088031@nixpkgs.nixlore.dev>
-In-Reply-To: <526547@nixpkgs.nixlore.dev>
-References: <526547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrcvideocacher: 2026.5.1 -> 2026.5.2
+Date: Mon, 01 Jun 2026 02:29:55 +0000
+Message-ID: <526413.c4589108832@nixpkgs.nixlore.dev>
+In-Reply-To: <526413@nixpkgs.nixlore.dev>
+References: <526413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526547#issuecomment-4589088031
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526413#issuecomment-4589108832
+X-GitHub-Login: coolGi69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 526547`
-Commit: `303cc4174c55aa454744cbef482a5a685b082aa4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 17 packages built:
-
-- ansel
-- cimg
-- darktable
-- gimp-with-plugins
-- gimp2-with-plugins
-- gimp2Plugins.gmic
-- gimpPlugins.gmic
-- gmic
-- gmic-qt
-- imgcat
-- librelane
-- linuxdeploy
-- linuxdeploy-plugin-qt
-- openroad
-- phash
-- photoprism
-- photoview
+Seems like `openxr-loader` is a new runtime dependency it requires, so I'll need to update this manually.
