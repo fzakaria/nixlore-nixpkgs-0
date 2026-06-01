@@ -1,15 +1,24 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubeb: 0-unstable-2026-05-06 -> 0-unstable-2026-05-27
-Date: Mon, 01 Jun 2026 16:22:04 +0000
-Message-ID: <526655.merged.1780330924@nixpkgs.nixlore.dev>
-In-Reply-To: <526655@nixpkgs.nixlore.dev>
-References: <526655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] sdl3: increase test timeout for testrwlock
+Date: Mon, 01 Jun 2026 16:22:28 +0000
+Message-ID: <526770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526655
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526770
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0195d432f29a0540828a2bfa93268ca77aa68673.
+Bot-based backport to `staging-26.05`, triggered by a label in #526570.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526770
+base-commit: 457a5bd27737b5889f68725f765db29599009dd3
