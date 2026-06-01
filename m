@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] filebeat8: 8.19.15 -> 8.19.16
-Date: Mon, 01 Jun 2026 05:34:01 +0000
-Message-ID: <526622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] filebeat8: 8.19.15 -> 8.19.16
+Date: Mon, 01 Jun 2026 05:34:02 +0000
+Message-ID: <526622.patch.effc9ab958a9@nixpkgs.nixlore.dev>
+In-Reply-To: <526622@nixpkgs.nixlore.dev>
+References: <526622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526622/commits/effc9ab958a91ba16365bd49108ab59cf1bc9dbd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526287.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2c63598e0b81c5f7060f5a0257f3e38b5fa2942c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526622
-base-commit: 3853f160113ec1bd34b17f41075abad964c67bc1
+ pkgs/by-name/fi/filebeat8/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fi/filebeat8/package.nix b/pkgs/by-name/fi/filebeat8/package.nix
+index fc08145c9f80..aff497b2bdb5 100644
+--- a/pkgs/by-name/fi/filebeat8/package.nix
++++ b/pkgs/by-name/fi/filebeat8/package.nix
+@@ -8,18 +8,18 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "filebeat";
+-  version = "8.19.15";
++  version = "8.19.16";
+ 
+   src = fetchFromGitHub {
+     owner = "elastic";
+     repo = "beats";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PHLdHY0XdcbZpE9yOjmb+9Eesb7M13+Je+/8cQ5Klls=";
++    hash = "sha256-OBPaSbPAp7SvhEi2yycgT70yRfCtIEdkL4/GSR2YrO4=";
+   };
+ 
+   proxyVendor = true; # darwin/linux hash mismatch
+ 
+-  vendorHash = "sha256-y4f5gJSb/XI0PVZol8cXgurquwtMaOk6mrWNLfNxRFo=";
++  vendorHash = "sha256-aCoXzWnNsctxJmsfeUyVSLkUY59adtIn2JxxGKPBob8=";
+ 
+   subPackages = [ "filebeat" ];
+ 
