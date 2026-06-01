@@ -1,15 +1,15 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "alexyao2015" <alexyao2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lean4: update leanPackages and lean4 4.29.0/1 -> 4.30.0
-Date: Mon, 01 Jun 2026 14:23:22 +0000
-Message-ID: <526718.c4593488323@nixpkgs.nixlore.dev>
-In-Reply-To: <526718@nixpkgs.nixlore.dev>
-References: <526718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collabora-desktop: fix spreadsheet crash
+Date: Mon, 01 Jun 2026 14:23:55 +0000
+Message-ID: <526669.c4593492936@nixpkgs.nixlore.dev>
+In-Reply-To: <526669@nixpkgs.nixlore.dev>
+References: <526669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526718#issuecomment-4593488323
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526669#issuecomment-4593492936
+X-GitHub-Login: alexyao2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't it make sense to move `leangz` to its own package?
+That fixed it. Thanks!
