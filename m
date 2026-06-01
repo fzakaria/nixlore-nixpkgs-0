@@ -1,19 +1,23 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "k0pernicus" <k0pernicus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.legacy_580: 580.142 -> 580.159.04
-Date: Mon, 01 Jun 2026 19:28:14 +0000
-Message-ID: <525567.r4404037510@nixpkgs.nixlore.dev>
-In-Reply-To: <525567@nixpkgs.nixlore.dev>
-References: <525567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2026.3.1 -> 2026.5.0
+Date: Mon, 01 Jun 2026 19:53:02 +0000
+Message-ID: <525731.c4595968168@nixpkgs.nixlore.dev>
+In-Reply-To: <525731@nixpkgs.nixlore.dev>
+References: <525731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525567#pullrequestreview-4404037510
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525731#issuecomment-4595968168
+X-GitHub-Login: k0pernicus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hey @Erwyn,
 
-Looks correct and legacy versioning is confirmed by https://forums.developer.nvidia.com/t/current-graphics-driver-releases/28500
+If you want to update your system and not bitwarden-desktop you can it like that:
 
-Reviewed-by: Kiskae <Kiskae@users.noreply.github.com>
+1. Consider your current nixOS hash: `nixos-version --hash`
+2. Consider a temporary URL with this hash in your flake.nix: `nixpkgs-pinned.url = "github:NixOS/nixpkgs/<COMMIT_HASH>";`
+3. Pass this to your home-manager if needed, otherwise you can prefix `bitwarden-desktop` with `nixpkgs-pinned` and your system will not update the package.
+
+As soon as `bitwarden-desktop` is updated you can remove `nixpkgs-pinned` and your system will update to the latest version of the package.
