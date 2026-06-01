@@ -1,32 +1,28 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Aider-AI Aider AWS EC2 Metadata Endpoint api_docs.py requests.get server-side request forgery
-Date: Mon, 01 Jun 2026 09:38:33 +0000
-Message-ID: <526682@nixpkgs.nixlore.dev>
+Subject: Aider-AI Aider Pre-commit Hook args.py protection mechanism
+Date: Mon, 01 Jun 2026 09:38:36 +0000
+Message-ID: <526683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526683
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-10177](https://nvd.nist.gov/vuln/detail/CVE-2026-10177)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1810)
+- [CVE-2026-10174](https://nvd.nist.gov/vuln/detail/CVE-2026-10174)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1811)
 - affected package maintainers: cc @yzx9, @happysalada
 
 ## Description
 
-A security vulnerability has been detected in Aider-AI Aider 0.86.3. This affects the function requests.get of the file api_docs.py of the component AWS EC2 Metadata Endpoint. The manipulation leads to server-side request forgery. The attack is possible to be carried out remotely. The exploit has been disclosed publicly and may be used. It is suggested to install a patch to address this issue. The pull request to fix this issue awaits acceptance.
+A vulnerability was identified in Aider-AI Aider 0.86.3. Affected is an unknown function of the file aider/args.py of the component Pre-commit Hook Handler. Such manipulation of the argument git-commit-verify leads to protection mechanism failure. The attack may be launched remotely. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.
 
 ## References
 
-- [VDB-367458 | Aider-AI Aider AWS EC2 Metadata Endpoint api_docs.py requests.get server-side request forgery](https://vuldb.com/vuln/367458) (`vdb-entry`, `technical-description`)
-- [VDB-367458 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/367458/cti) (`signature`, `permissions-required`)
-- [CVE-2026-10177 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-10177) (`third-party-advisory`)
-- [Submit #819911 | paul-gauthier Aider 0.86.3 Server-Side Request Forgery](https://vuldb.com/submit/819911) (`third-party-advisory`)
-- https://github.com/Aider-AI/aider/issues/5075 (`issue-tracking`, `exploit`)
-- https://github.com/Aider-AI/aider/pull/5137 (`patch`, `issue-tracking`)
-- https://github.com/Aider-AI/aider/ (`product`)
+- [VDB-367455 | Aider-AI Aider Pre-commit Hook args.py protection mechanism](https://vuldb.com/vuln/367455) (`vdb-entry`, `technical-description`)
+- [Submit #819901 | disler aider 0.86.3  Security Bypass](https://vuldb.com/submit/819901) (`third-party-advisory`)
+- https://github.com/Aider-AI/aider/issues/5057 (`issue-tracking`, `exploit`)
 
 **2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
@@ -78,4 +74,4 @@ Affected packages
 - `pkgsRocm.aider-chat-with-playwright` (0.86.1@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/526682
+GitHub: https://github.com/NixOS/nixpkgs/issues/526683
