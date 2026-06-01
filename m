@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MarmaladeSky" <MarmaladeSky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: remove unnecessary bwrap wrapper
-Date: Mon, 01 Jun 2026 20:41:34 +0000
-Message-ID: <524488.c4596347996@nixpkgs.nixlore.dev>
-In-Reply-To: <524488@nixpkgs.nixlore.dev>
-References: <524488@nixpkgs.nixlore.dev>
+Subject: Re: awesome: build fails - lgi load_enum crashes
+Date: Mon, 01 Jun 2026 22:30:26 +0000
+Message-ID: <524540.c4597021240@nixpkgs.nixlore.dev>
+In-Reply-To: <524540@nixpkgs.nixlore.dev>
+References: <524540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524488#issuecomment-4596347996
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524540#issuecomment-4597021240
+X-GitHub-Login: MarmaladeSky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #526859
+@benaryorg 
+Yes, and the fix is [finally released](https://nixpk.gs/pr-tracker.html?pr=523825). This may be closed.
