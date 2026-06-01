@@ -1,45 +1,24 @@
-From: "birkb" <birkb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] samba: add `--version` tests for smbd, samba & samba-tool
-Date: Mon, 01 Jun 2026 05:16:39 +0000
-Message-ID: <526619.patch.6b7e4b04f3f5@nixpkgs.nixlore.dev>
-In-Reply-To: <526619@nixpkgs.nixlore.dev>
-References: <526619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] openvpn3: 25 -> 27
+Date: Mon, 01 Jun 2026 05:20:05 +0000
+Message-ID: <526620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526619/commits/6b7e4b04f3f5d228ae2ca6a081c0bd445d4a9c20
-X-GitHub-Login: birkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526620
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: birkb <birkb@users.noreply.github.com>
----
- pkgs/servers/samba/4.x.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #503803.
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 77a6963eb748..0374d91e23ff 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -345,9 +345,20 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config = testers.hasPkgConfigModules {
-       package = finalAttrs.finalPackage;
-     };
--    version = testers.testVersion {
-+    smbdVersion = testers.testVersion {
-       command = "${finalAttrs.finalPackage}/bin/smbd -V";
-       package = finalAttrs.finalPackage;
-+      version = "Version ${finalAttrs.version}";
-+    };
-+    sambaVersion = testers.testVersion {
-+      command = "${finalAttrs.finalPackage}/bin/samba --version";
-+      package = finalAttrs.finalPackage;
-+      version = "Version ${finalAttrs.version}";
-+    };
-+    sambatoolVersion = testers.testVersion {
-+      command = "${finalAttrs.finalPackage}/bin/samba-tool --version";
-+      package = finalAttrs.finalPackage;
-+      version = finalAttrs.version;
-     };
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526620
+base-commit: 1a57bbf99638988ae1a4fa62faff26af4a188bc7
