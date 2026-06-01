@@ -1,55 +1,55 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] s3fs: 1.95 -> 1.97
-Date: Mon, 01 Jun 2026 08:19:27 +0000
-Message-ID: <526659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] s3fs: 1.95 -> 1.97
+Date: Mon, 01 Jun 2026 08:19:28 +0000
+Message-ID: <526659.patch.c165a6ffc281@nixpkgs.nixlore.dev>
+In-Reply-To: <526659@nixpkgs.nixlore.dev>
+References: <526659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526659/commits/c165a6ffc28188381b6bb1372a0ee344a50364bf
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to #526161
-
 https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.97
-https://github.com/s3fs-fuse/s3fs-fuse/releases/tag/v1.96
-
 Diff: https://github.com/s3fs-fuse/s3fs-fuse/compare/v1.95...v1.97
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526659
-base-commit: 08c1c62dfae4964dd6283a313da16e330b3a5693
+ pkgs/by-name/s3/s3fs/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/s3/s3fs/package.nix b/pkgs/by-name/s3/s3fs/package.nix
+index 90efb7f25982..e9b4f107c48f 100644
+--- a/pkgs/by-name/s3/s3fs/package.nix
++++ b/pkgs/by-name/s3/s3fs/package.nix
+@@ -7,25 +7,25 @@
+   curl,
+   openssl,
+   libxml2,
+-  fuse,
++  fuse3,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "s3fs-fuse";
+-  version = "1.95";
++  version = "1.97";
+ 
+   src = fetchFromGitHub {
+     owner = "s3fs-fuse";
+     repo = "s3fs-fuse";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-wHszw3S+fuZRwTvJy+FkxQTR2BAvr8H924Wd4/C5heE=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-iggSIrmxnhINdzJm60yTWkmDwUWJRNNVqwHGd2Lb7lw=";
+   };
+ 
+   buildInputs = [
+     curl
+     openssl
+     libxml2
+-    fuse
++    fuse3
+   ];
+   nativeBuildInputs = [
+     autoreconfHook
