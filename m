@@ -1,225 +1,52 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wrapGAppsHook: add tests for multiple outputs
-Date: Mon, 01 Jun 2026 09:41:54 +0000
-Message-ID: <526688.patch.5767290bcd2e@nixpkgs.nixlore.dev>
-In-Reply-To: <526688@nixpkgs.nixlore.dev>
-References: <526688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cudaPackages.cudnn-frontend: 1.16.0 -> 1.24.0
+Date: Mon, 01 Jun 2026 09:43:55 +0000
+Message-ID: <526689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526688/commits/5767290bcd2e2c8d955006718324f26b8f688be5
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526689
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../setup-hooks/wrap-gapps-hook/default.nix   | 189 +++++++++++++++++-
- 1 file changed, 188 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-index 73c2782cfe07..7212578e7405 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-@@ -76,7 +76,136 @@ makeSetupHook {
-           ];
-         };
- 
--        # The wrapper for executable files should add path to dconf GIO module.
-+        # Simple derivation containing a program and a daemon, but split over multiple outputs.
-+        basic-multiple-outputs = stdenv.mkDerivation {
-+          name = "basic-multiple-outputs";
-+
-+          src = sample-project;
-+
-+          outputs = [
-+            "out"
-+            "lib"
-+          ];
-+
-+          strictDeps = true;
-+          nativeBuildInputs = [ wrapGAppsHook3 ];
-+
-+          installFlags = [
-+            "bin-foo"
-+            "libexec-bar"
-+          ];
-+
-+          postInstall = ''
-+            mkdir -p $lib
-+            mv $out/libexec $lib
-+            # Wrapper will want to append this to XDG_DATA_DIRS, but should not cause a cyclic dependency;
-+            # i.e. only "out" will be wrapped.
-+            mkdir -p $out/share
-+          '';
-+        };
-+
-+        # Simple derivation containing a program and a daemon, but using a non-default output
-+        # Executables in "bin" should be handled correctly automatically
-+        basic-bin-output = stdenv.mkDerivation {
-+          name = "basic-bin-output";
-+
-+          src = sample-project;
-+
-+          outputs = [
-+            "bin"
-+            "dev"
-+            "lib"
-+            "out"
-+          ];
-+
-+          strictDeps = true;
-+          nativeBuildInputs = [ wrapGAppsHook3 ];
-+
-+          installFlags = [
-+            "bin-foo"
-+            "libexec-bar"
-+          ];
-+
-+          postInstall = ''
-+            mkdir -p $lib
-+            mv $out/libexec $lib
-+            mkdir -p $bin
-+            mv $out/bin $bin
-+          '';
-+        };
-+
-+        # Simple derivation containing a program and a daemon, but using a non-default output
-+        basic-other-outputs = stdenv.mkDerivation {
-+          name = "basic-other-outputs";
-+
-+          src = sample-project;
-+
-+          outputs = [
-+            "dev"
-+            "lib"
-+            "out"
-+          ];
-+
-+          strictDeps = true;
-+          nativeBuildInputs = [ wrapGAppsHook3 ];
-+
-+          installFlags = [
-+            "bin-foo"
-+            "libexec-bar"
-+          ];
-+
-+          wrapGAppsInOutputs = [
-+            "dev"
-+            "lib"
-+          ];
-+
-+          postInstall = ''
-+            mkdir -p $lib
-+            mv $out/libexec $lib
-+            mkdir -p $dev
-+            mv $out/bin $dev
-+          '';
-+        };
-+
-+        # Simple derivation containing a program and a daemon, but using non-default outputs
-+        # that are explicitly referenced via wrapGAppsInOutputs
-+        basic-other-outputs-structuredattrs = stdenv.mkDerivation {
-+          name = "basic-other-outputs-structuredAttrs";
-+
-+          __structuredAttrs = true;
-+
-+          src = sample-project;
-+
-+          outputs = [
-+            "dev"
-+            "lib"
-+            "out"
-+          ];
-+
-+          strictDeps = true;
-+          nativeBuildInputs = [ wrapGAppsHook3 ];
-+
-+          installFlags = [
-+            "bin-foo"
-+            "libexec-bar"
-+          ];
-+
-+          wrapGAppsInOutputs = [
-+            "dev"
-+            "lib"
-+          ];
-+
-+          postInstall = ''
-+            mkdir -p $lib
-+            mv $out/libexec $lib
-+            mkdir -p $dev
-+            mv $out/bin $dev
-+          '';
-+        };
-+
-+        # Simple derivation containing a program and a daemon, but using non-default outputs
-+        # that are explicitly referenced via wrapGAppsInOutputs, while structuredAttrs are enabled
-+        # so that it is a proper array.
-         basic-contains-dconf =
-           let
-             tested = basic;
-@@ -92,6 +221,64 @@ makeSetupHook {
-             ''
-           );
- 
-+        # The wrapper for executable files should add path to dconf GIO module.
-+        basic-multiple-outputs-contains-dconf =
-+          let
-+            tested = basic-multiple-outputs;
-+          in
-+          testLib.runTest "basic-multiple-outputs-contains-dconf" (
-+            testLib.skip stdenv.hostPlatform.isDarwin ''
-+              ${expectSomeLineContainingYInFileXToMentionZ "${tested}/bin/foo" "GIO_EXTRA_MODULES"
-+                "${dconf.lib}/lib/gio/modules"
-+              }
-+            ''
-+          );
-+
-+        # The wrapper for executable files should add path to dconf GIO module.
-+        basic-bin-output-contains-dconf =
-+          let
-+            tested = basic-bin-output;
-+          in
-+          testLib.runTest "basic-bin-output-contains-dconf" (
-+            testLib.skip stdenv.hostPlatform.isDarwin ''
-+              ${expectSomeLineContainingYInFileXToMentionZ "${tested}/bin/foo" "GIO_EXTRA_MODULES"
-+                "${dconf.lib}/lib/gio/modules"
-+              }
-+            ''
-+          );
-+
-+        # The wrapper for executable files should add path to dconf GIO module.
-+        basic-other-outputs-contains-dconf =
-+          let
-+            tested = basic-other-outputs;
-+          in
-+          testLib.runTest "basic-other-outputs-contains-dconf" (
-+            testLib.skip stdenv.hostPlatform.isDarwin ''
-+              ${expectSomeLineContainingYInFileXToMentionZ "${tested.dev}/bin/foo" "GIO_EXTRA_MODULES"
-+                "${dconf.lib}/lib/gio/modules"
-+              }
-+              ${expectSomeLineContainingYInFileXToMentionZ "${tested.lib}/libexec/bar" "GIO_EXTRA_MODULES"
-+                "${dconf.lib}/lib/gio/modules"
-+              }
-+            ''
-+          );
-+
-+        # The wrapper for executable files should add path to dconf GIO module.
-+        basic-other-outputs-contains-dconf-structuredattrs =
-+          let
-+            tested = basic-other-outputs-structuredattrs;
-+          in
-+          testLib.runTest "basic-other-outputs-structuredattrs-contains-dconf" (
-+            testLib.skip stdenv.hostPlatform.isDarwin ''
-+              ${expectSomeLineContainingYInFileXToMentionZ "${tested.dev}/bin/foo" "GIO_EXTRA_MODULES"
-+                "${dconf.lib}/lib/gio/modules"
-+              }
-+              ${expectSomeLineContainingYInFileXToMentionZ "${tested.lib}/libexec/bar" "GIO_EXTRA_MODULES"
-+                "${dconf.lib}/lib/gio/modules"
-+              }
-+            ''
-+          );
-+
-         basic-contains-gdk-pixbuf =
-           let
-             tested = basic;
+Also added `python3Packages.nvidia-cudnn-frontend`.
+
+cc @NixOS/cuda-maintainers 
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526689
+base-commit: b073113db11a07083792e7d5aefaaae012246286
