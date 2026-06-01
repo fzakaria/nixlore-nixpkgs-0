@@ -1,48 +1,58 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hplip: 3.25.2 -> 3.26.4
-Date: Mon, 01 Jun 2026 04:45:23 +0000
-Message-ID: <526615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hplip: 3.25.2 -> 3.26.4
+Date: Mon, 01 Jun 2026 04:45:24 +0000
+Message-ID: <526615.patch.154d63c16c7a@nixpkgs.nixlore.dev>
+In-Reply-To: <526615@nixpkgs.nixlore.dev>
+References: <526615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526615/commits/154d63c16c7a8393752bfa09c79c9317e15fefb7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526615
-base-commit: 95441e6bca60dd523c40613156e97deee90479b9
+ pkgs/by-name/hp/hplip/package.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/hp/hplip/package.nix b/pkgs/by-name/hp/hplip/package.nix
+index 0c06677b14f5..a2bbe644a777 100644
+--- a/pkgs/by-name/hp/hplip/package.nix
++++ b/pkgs/by-name/hp/hplip/package.nix
+@@ -35,16 +35,21 @@
+ let
+ 
+   pname = "hplip";
+-  version = "3.25.2";
++  version = "3.26.4";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/hplip/${pname}-${version}.tar.gz";
+-    hash = "sha256-6HL/KOslF3Balfbhg576HlCnejOq6JBSeN8r2CCRllM=";
++    url = "mirror://sourceforge/hplip/hplip-${version}.tar.gz";
++    hash = "sha256-ucYSUnVPNbSiNzlsqJYeez4MVtt21mpnEre/PjDmlGM=";
+   };
+ 
+   plugin = fetchurl {
+-    url = "https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins/${pname}-${version}-plugin.run";
+-    hash = "sha256-miz41WYehGVI27tZUjGlRIpctjcpzJPfjR9lLf0WelQ=";
++    url = "https://developers.hp.com/sites/default/files/2026-05/hplip-${version}-plugin.run";
++    # HTTP 403 otherwise
++    curlOptsList = [
++      "--user-agent"
++      "Mozilla/5.0 Gecko/20100101 Firefox/150.0"
++    ];
++    hash = "sha256-GZ94+K9/NolNcYDpCQljziVQp17HAfikujdmWpdG/fA=";
+   };
+ 
+   hplipState = replaceVars ./hplip.state {
+@@ -85,7 +90,7 @@ python3Packages.buildPythonApplication {
+     sh "$curSrc" --noexec --keep
+   '';
+ 
+-  sourceRoot = "${pname}-${version}";
++  sourceRoot = "hplip-${version}";
+ 
+   buildInputs = [
+     libjpeg
