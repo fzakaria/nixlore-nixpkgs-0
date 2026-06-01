@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tor: 0.4.9.8 -> 0.4.9.9
-Date: Mon, 01 Jun 2026 18:52:22 +0000
-Message-ID: <526818.c4595539798@nixpkgs.nixlore.dev>
-In-Reply-To: <526818@nixpkgs.nixlore.dev>
-References: <526818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tor: 0.4.9.8 -> 0.4.9.9
+Date: Mon, 01 Jun 2026 18:52:34 +0000
+Message-ID: <526817.c4595541237@nixpkgs.nixlore.dev>
+In-Reply-To: <526817@nixpkgs.nixlore.dev>
+References: <526817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526818#issuecomment-4595539798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526817#issuecomment-4595541237
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 526818`
-Commit: [`8b751704ea80266192e33470b886187c0517bd6e`](https://github.com/NixOS/nixpkgs/commit/8b751704ea80266192e33470b886187c0517bd6e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b751704ea80266192e33470b886187c0517bd6e..pull/526818/head))
-Merge: [`cb5b63d7c1ad9c951e7ae039eb3a9000a4b97295`](https://github.com/NixOS/nixpkgs/commit/cb5b63d7c1ad9c951e7ae039eb3a9000a4b97295)
+Command: `nixpkgs-review pr 526817`
+Commit: [`758214ba77e4b79a85d00ef0980e9cb9b8b4c32c`](https://github.com/NixOS/nixpkgs/commit/758214ba77e4b79a85d00ef0980e9cb9b8b4c32c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/758214ba77e4b79a85d00ef0980e9cb9b8b4c32c..pull/526817/head))
+Merge: [`c73ddfe1c43f55c78bdd838686cf0c4dddd8a0e7`](https://github.com/NixOS/nixpkgs/commit/c73ddfe1c43f55c78bdd838686cf0c4dddd8a0e7)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/26773943158
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/26773913494
 
 ---
 ### `x86_64-linux`
@@ -97,9 +97,9 @@ Testsuite summary for tor 0.4.9.9
 See ./test-suite.log
 ============================================================================
 make[2]: *** [Makefile:23694: test-suite.log] Error 1
-make[2]: Leaving directory &#x27;/nix/build/nix-14270-1809743731/tor-0.4.9.9&#x27;
+make[2]: Leaving directory &#x27;/nix/build/nix-68176-1795640189/tor-0.4.9.9&#x27;
 make[1]: *** [Makefile:23802: check-TESTS] Error 2
-make[1]: Leaving directory &#x27;/nix/build/nix-14270-1809743731/tor-0.4.9.9&#x27;
+make[1]: Leaving directory &#x27;/nix/build/nix-68176-1795640189/tor-0.4.9.9&#x27;
 make: *** [Makefile:24232: check-am] Error 2</pre>
 
 ---
@@ -133,7 +133,7 @@ Testsuite summary for tor 0.4.9.9
 See ./test-suite.log
 ============================================================================
 make[2]: *** [Makefile:23694: test-suite.log] Error 1
-make[2]: Leaving directory &#x27;/nix/build/nix-3402-183006470/tor-0.4.9.9&#x27;
+make[2]: Leaving directory &#x27;/nix/build/nix-5204-4201550744/tor-0.4.9.9&#x27;
 make[1]: *** [Makefile:23802: check-TESTS] Error 2
-make[1]: Leaving directory &#x27;/nix/build/nix-3402-183006470/tor-0.4.9.9&#x27;
+make[1]: Leaving directory &#x27;/nix/build/nix-5204-4201550744/tor-0.4.9.9&#x27;
 make: *** [Makefile:24232: check-am] Error 2</pre>
