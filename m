@@ -1,54 +1,59 @@
-From: "ritishDas" <ritishDas@users.noreply.github.com>
+From: "ritishDas" <ritishdas116@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaak: add gsettings-desktop-schemas and dconf
-Date: Mon, 01 Jun 2026 08:25:45 +0000
-Message-ID: <526660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaak: refactor
+Date: Mon, 01 Jun 2026 08:25:46 +0000
+Message-ID: <526660.patch.e714aed6983b@nixpkgs.nixlore.dev>
+In-Reply-To: <526660@nixpkgs.nixlore.dev>
+References: <526660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526660/commits/e714aed6983b7fa2e00de2ec38cb991ca86dfd37
 X-GitHub-Login: ritishDas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yaak misbehaves on NixOS : The ui of yaak is not usable a lot of elements don't appear.
+yaak: refactor
 
-GLib-GIO-ERROR: Settings schema '...' is not installed
+yaak:refactor
 
-## Things done
-
-Add gsettings-desktop-schemas and dconf to provide the required GSettings backend and schemas.
-
-- Built on platform:
-  - [*] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [*] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [*] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [*] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+yaak: refactor
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526660
-base-commit: 9895c8670850490679f657b3a9e0b92d5c6b86eb
+ pkgs/by-name/ya/yaak/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/ya/yaak/package.nix b/pkgs/by-name/ya/yaak/package.nix
+index 61e5b734b3ab..ae1d3786afcb 100644
+--- a/pkgs/by-name/ya/yaak/package.nix
++++ b/pkgs/by-name/ya/yaak/package.nix
+@@ -18,6 +18,8 @@
+   librsvg,
+   gdk-pixbuf,
+   adwaita-icon-theme,
++  gsettings-desktop-schemas,
++  dconf,
+   protobuf,
+   perl,
+   makeWrapper,
+@@ -77,6 +79,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     webkitgtk_4_1
++    gsettings-desktop-schemas
++    dconf
+   ];
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+@@ -138,6 +142,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       popd
+     '';
+ 
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    wrapProgram $out/bin/yaak-app \
++      --inherit-argv0 \
++      --set-default WEBKIT_DISABLE_DMABUF_RENDERER 1 \
++      --set-default WEBKIT_DISABLE_COMPOSITING_MODE 1
++  '';
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
