@@ -1,48 +1,49 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ale-py: fix darwin build
-Date: Mon, 01 Jun 2026 10:23:07 +0000
-Message-ID: <526693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ale-py: fix darwin build
+Date: Mon, 01 Jun 2026 10:23:08 +0000
+Message-ID: <526693.patch.550360d98e59@nixpkgs.nixlore.dev>
+In-Reply-To: <526693@nixpkgs.nixlore.dev>
+References: <526693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526693/commits/550360d98e59300a23d52c182c5369fc12e491e9
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526693
-base-commit: 1d1f809facf87fcef89ce6771d66130d011f9a13
+ pkgs/development/python-modules/ale-py/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ale-py/default.nix b/pkgs/development/python-modules/ale-py/default.nix
+index 3282fd421f5d..ec10c5decc26 100644
+--- a/pkgs/development/python-modules/ale-py/default.nix
++++ b/pkgs/development/python-modules/ale-py/default.nix
+@@ -48,6 +48,15 @@ buildPythonPackage (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     jax
+   ];
++
++  # disable lto on darwin, cmake cannot find llvm-ar
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace src/ale/CMakeLists.txt \
++      --replace-fail \
++        'set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)' \
++        'set(CMAKE_INTERPROCEDURAL_OPTIMIZATION FALSE)'
++  '';
++
+   dontUseCmakeConfigure = true;
+ 
+   buildInputs = [
+@@ -104,10 +113,5 @@ buildPythonPackage (finalAttrs: {
+     changelog = "https://github.com/Farama-Foundation/Arcade-Learning-Environment/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl2;
+     maintainers = with lib.maintainers; [ billhuang ];
+-    badPlatforms = [
+-      # FAILED: src/ale/libale.a
+-      # /bin/sh: CMAKE_CXX_COMPILER_AR-NOTFOUND: command not found
+-      lib.systems.inspect.patterns.isDarwin
+-    ];
+   };
+ })
