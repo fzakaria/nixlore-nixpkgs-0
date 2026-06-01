@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] livebook: 0.18.6 -> 0.19.8; fix build
-Date: Mon, 01 Jun 2026 13:14:55 +0000
-Message-ID: <526444.merged.1780319695@nixpkgs.nixlore.dev>
-In-Reply-To: <526444@nixpkgs.nixlore.dev>
-References: <526444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghex: 50.0 -> 50.2
+Date: Mon, 01 Jun 2026 13:20:07 +0000
+Message-ID: <526483.merged.1780320007@nixpkgs.nixlore.dev>
+In-Reply-To: <526483@nixpkgs.nixlore.dev>
+References: <526483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526444
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526483
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51d3e39639350785a0eca8fe73037a825cedb23f.
+Merged into master as 7f7c3fc8e955737e67fb570cc56e78a3c7ff9915.
