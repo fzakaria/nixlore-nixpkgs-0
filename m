@@ -1,15 +1,15 @@
-From: "1nv0k32" <1nv0k32@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpaca-proxy: 2.0.12 -> 2.0.13
-Date: Mon, 01 Jun 2026 21:51:10 +0000
-Message-ID: <526637.c4596803150@nixpkgs.nixlore.dev>
-In-Reply-To: <526637@nixpkgs.nixlore.dev>
-References: <526637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] docker: default to docker_29
+Date: Mon, 01 Jun 2026 21:51:30 +0000
+Message-ID: <526879.c4596805115@nixpkgs.nixlore.dev>
+In-Reply-To: <526879@nixpkgs.nixlore.dev>
+References: <526879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526637#issuecomment-4596803150
-X-GitHub-Login: 1nv0k32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526879#issuecomment-4596805115
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+`tests.devShellTools.nixos` fails with `no space left on device`.
