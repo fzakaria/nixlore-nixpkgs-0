@@ -1,28 +1,52 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Samba4 missing python cryptography
-Date: Mon, 01 Jun 2026 08:58:25 +0000
-Message-ID: <526619.c4591053229@nixpkgs.nixlore.dev>
-In-Reply-To: <526619@nixpkgs.nixlore.dev>
-References: <526619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] collabora-desktop: fix spreadsheet crash
+Date: Mon, 01 Jun 2026 08:58:34 +0000
+Message-ID: <526669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526619#issuecomment-4591053229
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526669
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@birkb I'm sorry I was so blunt before. I haven't realized that we are talking this whole time about `sambaFull` attribute, and not `samba`. Still though, you need to make that clear in the commit messages. Here's a more positive proposal:
+- closes https://github.com/NixOS/nixpkgs/issues/526426
 
-1. Identify the `enable[A-Z]*` feature that makes `samba-tool` executable be distributed by the build of `sambaFull` - do that by playing with the `enable[A-Z]*` flags.
-2. Add `python3Packages.cryptography` to `pythonPath` using `lib.optionals` on the condition of that `enable[A-Z]*` flag, and explain that in a comment mentioning it is meant for `samba-tool` executable.
-3. Commit that change with: `sambaFull: fix pythonPath of samba-tool`.
-4. Add additional `passthru.tests` that check `samba-tool` is functional using:
-   - `lib.optionalAttrs` for `passthru.tests`, with the condition of the `enable[A-Z]*` flag you identified in step 1.
-   - Use also `lib.getBin finalAttrs.finalPackage` or `lib.getExe' finalAttrs.finalPackage "samba-tool"`.
-   - Commit this change with `sambaFull: add tests for samba-tool`.
-5. Put the `bin/samba` version check in a separate commit, as that's unrelated to the `sambaFull`/`samba-tool` changes.
+## Things done
 
-@birkb the commit messages are very important to communicate what is the problem and what is the fix to make it easier for reviewers to help with your PR. See also:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core"
+        functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in
+      `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and
+      other READMEs.
+- [x] Follows the [automation/AI policy].
 
-- https://github.com/NixOS/nixpkgs/pull/400934
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526669
+base-commit: ef3f1670a72ee667a74c82452d099c2b7adf7df3
