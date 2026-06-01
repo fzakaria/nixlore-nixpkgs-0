@@ -1,15 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] polyml: drop old versions, migrate to by-name and various fixes.
-Date: Mon, 01 Jun 2026 11:07:48 +0000
-Message-ID: <509550.reopened.1780312068@nixpkgs.nixlore.dev>
-In-Reply-To: <509550@nixpkgs.nixlore.dev>
-References: <509550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pacemaker: enable strictDeps, add versionCheckHook, add manpages
+Date: Mon, 01 Jun 2026 19:35:28 +0000
+Message-ID: <509354.merged.1780342528@nixpkgs.nixlore.dev>
+In-Reply-To: <509354@nixpkgs.nixlore.dev>
+References: <509354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509550
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509354
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 215ec638504bb3e7a654be267bc93b32987a2604.
