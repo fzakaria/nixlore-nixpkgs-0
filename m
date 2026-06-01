@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmediathekview: 0.2.1 -> 0.2.3
-Date: Mon, 01 Jun 2026 14:08:34 +0000
-Message-ID: <526207.c4593361754@nixpkgs.nixlore.dev>
-In-Reply-To: <526207@nixpkgs.nixlore.dev>
-References: <526207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3: move hooks definitions to python-packages.nix
+Date: Mon, 01 Jun 2026 14:12:28 +0000
+Message-ID: <526415.c4593396711@nixpkgs.nixlore.dev>
+In-Reply-To: <526415@nixpkgs.nixlore.dev>
+References: <526415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526207#issuecomment-4593361754
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526415#issuecomment-4593396711
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #526731
+Duplicate of https://github.com/NixOS/nixpkgs/pull/228139 ...
