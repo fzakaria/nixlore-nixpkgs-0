@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.svgdigitizer: 0.14.3 -> 0.14.4
-Date: Mon, 01 Jun 2026 06:21:07 +0000
-Message-ID: <526107.c4590054398@nixpkgs.nixlore.dev>
-In-Reply-To: <526107@nixpkgs.nixlore.dev>
-References: <526107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket: 9.1 -> 9.2
+Date: Mon, 01 Jun 2026 06:21:36 +0000
+Message-ID: <526214.c4590056564@nixpkgs.nixlore.dev>
+In-Reply-To: <526214@nixpkgs.nixlore.dev>
+References: <526214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526107#issuecomment-4590054398
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526214#issuecomment-4590056564
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream changes are so minor this version bump shouldn't be an issue.
+@NixOS/nixpkgs-merge-bot merge
