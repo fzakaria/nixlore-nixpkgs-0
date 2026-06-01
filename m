@@ -1,24 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Matthias J. Kannwischer" <matthias@zerorisc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] hol_light: build against the default OCaml (5.4)
-Date: Mon, 01 Jun 2026 19:09:55 +0000
-Message-ID: <526837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] camlp5: propagate findlib deps pcre2 and fmt
+Date: Mon, 01 Jun 2026 19:09:56 +0000
+Message-ID: <526837.patch.ada314f04a1a@nixpkgs.nixlore.dev>
+In-Reply-To: <526837@nixpkgs.nixlore.dev>
+References: <526837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526837/commits/ada314f04a1a002646a2d2ece67076299bdc3605
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525966.
+camlp5's META requires pcre2 and fmt, but they were only buildInputs, so
+findlib consumers of camlp5 could not resolve them. Move them to
+propagatedBuildInputs.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 74a82ccd8e8535d32afb1c3f0db9c97cdc088322)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526837
-base-commit: 9cb7933d64398c58af87c7bbfbc038be900e585d
+ pkgs/development/tools/ocaml/camlp5/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
+index 4a8cd807a53f..e2931d73ddc3 100644
+--- a/pkgs/development/tools/ocaml/camlp5/default.nix
++++ b/pkgs/development/tools/ocaml/camlp5/default.nix
+@@ -8,6 +8,7 @@
+   makeWrapper,
+   rresult,
+   bos,
++  fmt,
+   pcre2,
+   re,
+   camlp-streams,
+@@ -52,12 +53,15 @@ stdenv.mkDerivation (
+ 
+     buildInputs = lib.optionals recent [
+       bos
+-      pcre2
+       re
+       rresult
+     ];
+ 
+-    propagatedBuildInputs = lib.optional recent camlp-streams;
++    propagatedBuildInputs = lib.optionals recent [
++      camlp-streams
++      pcre2
++      fmt
++    ];
+ 
+     strictDeps = true;
+ 
