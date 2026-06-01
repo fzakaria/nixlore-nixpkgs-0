@@ -1,31 +1,16 @@
-From: "Andrew Gazelka" <andrew@ix.dev>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] journalist: fix malformed vendorHash (stray trailing "s")
-Date: Mon, 01 Jun 2026 21:57:30 +0000
-Message-ID: <526893.patch.a6fbdf684e77@nixpkgs.nixlore.dev>
-In-Reply-To: <526893@nixpkgs.nixlore.dev>
-References: <526893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] bodyclose: drop
+Date: Mon, 01 Jun 2026 21:57:39 +0000
+Message-ID: <526708.c4596839685@nixpkgs.nixlore.dev>
+In-Reply-To: <526708@nixpkgs.nixlore.dev>
+References: <526708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526893/commits/a6fbdf684e77e3c7a3f710bbde22fc0445b31cf5
-X-GitHub-Login: andrewgazelka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526708#issuecomment-4596839685
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/journalist/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/jo/journalist/package.nix b/pkgs/by-name/jo/journalist/package.nix
-index 55dfce15d4dd..4857d336fbfa 100644
---- a/pkgs/by-name/jo/journalist/package.nix
-+++ b/pkgs/by-name/jo/journalist/package.nix
-@@ -15,7 +15,7 @@ buildGoModule (finalAttrs: {
-     hash = "sha256-3MnkndG2c4P3oprIRbzj26oAutEmAgsUx8mjlaDLrkI=";
-   };
- 
--  vendorHash = "sha256-2EJ96dhhU7FZxMkHOmQo79WCHu8U1AGgFf47FIuQdek=s";
-+  vendorHash = "sha256-2EJ96dhhU7FZxMkHOmQo79WCHu8U1AGgFf47FIuQdek=";
- 
-   ldflags = [
-     "-s"
+> Broken for an entire release cycle, needs a Go version we don't package.
+>Marking for backport because it's broken (and has always been broken) on the other branches too.
