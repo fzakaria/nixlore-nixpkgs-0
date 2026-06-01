@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.yabause: 0-unstable-2026-04-20 -> 0-unstable-2026-05-30
-Date: Mon, 01 Jun 2026 19:42:26 +0000
-Message-ID: <526612.r4404130663@nixpkgs.nixlore.dev>
-In-Reply-To: <526612@nixpkgs.nixlore.dev>
-References: <526612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vespa-cli: 8.692.16 -> 8.697.20
+Date: Mon, 01 Jun 2026 19:42:44 +0000
+Message-ID: <526826.merged.1780342964@nixpkgs.nixlore.dev>
+In-Reply-To: <526826@nixpkgs.nixlore.dev>
+References: <526826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526612#pullrequestreview-4404130663
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526826
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 31310fa06dd4d20530e3275fd8bd068077feb6cb.
