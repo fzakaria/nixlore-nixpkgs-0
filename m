@@ -1,21 +1,31 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] biff: rename to bttf, init at 0.1.4
-Date: Mon, 01 Jun 2026 20:15:37 +0000
-Message-ID: <525261.r4404353363@nixpkgs.nixlore.dev>
-In-Reply-To: <525261@nixpkgs.nixlore.dev>
-References: <525261@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 20:17:01 +0000
+Message-ID: <525261.rc3336895538@nixpkgs.nixlore.dev>
+In-Reply-To: <525261.patch.451f9f558e8a@nixpkgs.nixlore.dev>
+References: <525261@nixpkgs.nixlore.dev> <525261.patch.451f9f558e8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525261#pullrequestreview-4404353363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525261#discussion_r3336895538
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bt/bttf/package.nix b/pkgs/by-name/bt/bttf/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  doInstallCheck = true;
+> +
+> +  meta = {
+> +    description = "A command line tool for datetime arithmetic, parsing, formatting and more. Replaces biff.";
 
-The package itself looks good to me. Tested the build and functionality locally. 
-Keep in mind that adding `passthru.updateScript` actually slows down updates made by `r-ryantm`, as it will have to go through the ~8 days cycle. Not adding it will make `r-ryantm` use its own which is much faster.
-If the author doesn't want to drop the package, that's totally fine. Those sorts of things can always be done later, no need to rush them in my opinion.
+```suggestion
+    description = "Command line tool for datetime arithmetic, parsing, formatting and more";
+```
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/blob/9c7ae0edfc94474e5dbe25949392c8a5161db363/pkgs/README.md?plain=1#L488-L494
