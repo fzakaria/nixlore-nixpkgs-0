@@ -1,27 +1,31 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] concord-tui: init at 2.2.2
-Date: Mon, 01 Jun 2026 17:37:39 +0000
-Message-ID: <525608.rc3336039620@nixpkgs.nixlore.dev>
-In-Reply-To: <525608.patch.12c24e84fd56@nixpkgs.nixlore.dev>
-References: <525608@nixpkgs.nixlore.dev> <525608.patch.12c24e84fd56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.haskell-ci: 0.18.1 -> 0.19.20260331
+Date: Mon, 01 Jun 2026 17:40:40 +0000
+Message-ID: <525918.c4595035351@nixpkgs.nixlore.dev>
+In-Reply-To: <525918@nixpkgs.nixlore.dev>
+References: <525918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525608#discussion_r3336039620
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525918#issuecomment-4595035351
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/concord-tui/package.nix b/pkgs/by-name/co/concord-tui/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-iwUzRHtOmFK8HSaOKPYGiN1dtk4oMXhoGnqTCrYURpc=";
-> +
-> +  cargoBuildFlags = [ "--features=voice-playback" ];
-> +
-> +  buildInputs = [
-> +    alsa-lib
+## `nixpkgs-review` result
 
-Does it hard depend on alsa, or is this an optional dependency for linux that can be `lib.optionals`'d away for non-linux platforms?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525918`
+Commit: `430963bdf1812d3f222dff9a741f001d41d92a40`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- haskell-ci
+- haskell.package-list
+- haskellPackages.ShellCheck_0_10_0
+- haskellPackages.ShellCheck_0_10_0.doc
+- haskellPackages.haskell-ci
