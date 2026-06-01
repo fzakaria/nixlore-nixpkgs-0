@@ -1,93 +1,38 @@
-From: =?utf-8?q?L=C6=B0=C6=A1ng_Vi=E1=BB=87t_Ho=C3=A0ng?= <tcm4095@gmail.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/getty: add `enable` option
-Date: Mon, 01 Jun 2026 09:56:40 +0000
-Message-ID: <526690.patch.ca1bd8079de8@nixpkgs.nixlore.dev>
-In-Reply-To: <526690@nixpkgs.nixlore.dev>
-References: <526690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parados: init at 2.26
+Date: Mon, 01 Jun 2026 09:57:18 +0000
+Message-ID: <526588.rc3333228895@nixpkgs.nixlore.dev>
+In-Reply-To: <526588.patch.479f33b26934@nixpkgs.nixlore.dev>
+References: <526588@nixpkgs.nixlore.dev> <526588.patch.479f33b26934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526690/commits/ca1bd8079de83f871e325d2434d43ce352dfc34e
-X-GitHub-Login: player131007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526588#discussion_r3333228895
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/console.nix       | 2 ++
- nixos/modules/services/ttys/getty.nix  | 5 ++++-
- nixos/modules/services/ttys/kmscon.nix | 9 +++------
- 3 files changed, 9 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/by-name/pa/parados/package.nix b/pkgs/by-name/pa/parados/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  pname = "parados";
+> +  version = "2.26";
+> +  src = fetchFromGitHub {
+> +    owner = "uint23";
+> +    repo = "parados";
+> +    rev = "r1.0";
+> +    hash = "sha256-NcMIW0XLk9f/jz8PUKExls7kOiW0hdnivkGNBwRQyxo=";
+> +  };
 
-diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
-index 2b8759a46e62..ebbe7300371c 100644
---- a/nixos/modules/config/console.nix
-+++ b/nixos/modules/config/console.nix
-@@ -162,6 +162,8 @@ in
-     (lib.mkIf cfg.enable (
-       lib.mkMerge [
-         {
-+          services.getty.enable = true;
-+
-           environment.systemPackages = [ pkgs.kbd ];
- 
-           # Let systemd-vconsole-setup.service do the work of setting up the
-diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
-index eca2b1e1add2..eba3167a7f66 100644
---- a/nixos/modules/services/ttys/getty.nix
-+++ b/nixos/modules/services/ttys/getty.nix
-@@ -10,6 +10,7 @@ let
-     literalExpression
-     maintainers
-     mkDefault
-+    mkEnableOption
-     mkIf
-     mkOption
-     mkRemovedOptionModule
-@@ -67,6 +68,8 @@ in
- 
-     services.getty = {
- 
-+      enable = mkEnableOption "getty";
-+
-       autologinUser = mkOption {
-         type = types.nullOr types.str;
-         default = null;
-@@ -143,7 +146,7 @@ in
- 
-   ###### implementation
- 
--  config = mkIf config.console.enable {
-+  config = mkIf cfg.enable {
-     # Note: this is set here rather than up there so that changing
-     # nixos.label would not rebuild manual pages
-     services.getty.greetingLine = mkDefault ''<<< Welcome to ${config.system.nixos.distroName} ${config.system.nixos.label} (\m) - \l >>>'';
-diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
-index 931fac1123c6..d9bc80c481f6 100644
---- a/nixos/modules/services/ttys/kmscon.nix
-+++ b/nixos/modules/services/ttys/kmscon.nix
-@@ -148,6 +148,8 @@ in
-       }
-     ];
- 
-+    services.getty.enable = true;
-+
-     services.kmscon.config = lib.mkIf cfg.useXkbConfig (
-       lib.mapAttrs (_: lib.mkDefault) (
-         lib.filterAttrs (_: v: v != "") {
-@@ -189,15 +191,10 @@ in
- 
-       restartIfChanged = false;
-       # logind spawns autovt@ttyN.service on VT switch; point it at kmscon
-+      # getty module also uses autovt@tty1 to pull tty1 in
-       aliases = [ "autovt@.service" ];
-     };
- 
--    # tty1 is special: logind does not spawn autovt@tty1, it expects a static
--    # pull-in via getty.target. With getty@ suppressed, we must replace it.
--    systemd.targets.getty.wants = lib.mkIf (!config.services.displayManager.enable) [
--      "kmsconvt@tty1.service"
--    ];
--
-     systemd.suppressedSystemUnits = [ "getty@.service" ];
- 
-     security.pam.services.kmscon = lib.mkIf cfg.config.libseat {
+It's really odd that there is only a release tagged "r1.0" but `parados -v` outputs `parados v2.26-r1.0-19-g053c1e1`. You can't really use the standard `tag = "v${finalAttrs.version}"
+```suggestion
+stdenv.mkDerivation {
+  pname = "parados";
+  version = "2.26";
+  src = fetchFromGitHub {
+    owner = "uint23";
+    repo = "parados";
+    tag = "r1.0";
+    hash = "sha256-NcMIW0XLk9f/jz8PUKExls7kOiW0hdnivkGNBwRQyxo=";
+  };
+```
