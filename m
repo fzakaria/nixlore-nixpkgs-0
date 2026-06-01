@@ -1,15 +1,30 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] highlight: 4.19 -> 4.20
-Date: Mon, 01 Jun 2026 04:25:51 +0000
-Message-ID: <523647.merged.1780287951@nixpkgs.nixlore.dev>
-In-Reply-To: <523647@nixpkgs.nixlore.dev>
-References: <523647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyphen: 2.8.8 -> 2.8.9, switch to github
+Date: Mon, 01 Jun 2026 05:09:46 +0000
+Message-ID: <523638.rc3331790320@nixpkgs.nixlore.dev>
+In-Reply-To: <523638.patch.857aca1e78b1@nixpkgs.nixlore.dev>
+References: <523638@nixpkgs.nixlore.dev> <523638.patch.857aca1e78b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523638#discussion_r3331790320
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7fab756f135908cbac30bd449ab92b2755ae4b5.
+> diff --git a/pkgs/development/libraries/hyphen/default.nix b/pkgs/development/libraries/hyphen/default.nix
+> @@ -36,19 +34,19 @@ stdenv.mkDerivation rec {
+> [...]
+>      # license
+> -    install -D -m644 COPYING "$out/share/licenses/${pname}/LICENSE"
+> +    install -D -m644 COPYING "$out/share/licenses/hyphen/LICENSE"
+>      runHook postInstall
+>    '';
+>  
+>    meta = {
+>      description = "Text hyphenation library";
+
+```suggestion
+    changelog = "https://github.com/hunspell/hyphen/blob/${finalAttrs.src.tag}/NEWS";
+    description = "Text hyphenation library";
+```
