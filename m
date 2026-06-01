@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openvino-genai: init at 2026.2.0.0
-Date: Mon, 01 Jun 2026 13:31:49 +0000
-Message-ID: <524922.c4593056491@nixpkgs.nixlore.dev>
-In-Reply-To: <524922@nixpkgs.nixlore.dev>
-References: <524922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rauthy: 0.35.1 -> 0.35.2
+Date: Mon, 01 Jun 2026 14:29:41 +0000
+Message-ID: <524822.c4593541772@nixpkgs.nixlore.dev>
+In-Reply-To: <524822@nixpkgs.nixlore.dev>
+References: <524822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524922#issuecomment-4593056491
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524822#issuecomment-4593541772
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you need to update to 2026.2.x now.
+Successfully created backport PR for `release-26.05`:
+- #526733
