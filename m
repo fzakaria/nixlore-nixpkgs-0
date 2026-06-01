@@ -1,27 +1,37 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] jextract: fix build on Darwin
-Date: Mon, 01 Jun 2026 02:56:07 +0000
-Message-ID: <526579.c4589194917@nixpkgs.nixlore.dev>
-In-Reply-To: <526579@nixpkgs.nixlore.dev>
-References: <526579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jextract: fix build on Darwin
+Date: Mon, 01 Jun 2026 02:57:16 +0000
+Message-ID: <526581.c4589198682@nixpkgs.nixlore.dev>
+In-Reply-To: <526581@nixpkgs.nixlore.dev>
+References: <526581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526579#issuecomment-4589194917
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526581#issuecomment-4589198682
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+FYI @msgilligan  for this and https://github.com/NixOS/nixpkgs/pull/526579 I get:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+Welcome to Gradle 8.14.4!
 
-Command: `nixpkgs-review pr 526579`
-Commit: `c1bbe8cbd9577a1effc62f1894e3ec956d0a8952`
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
 
----
-### `aarch64-darwin`
+For more details see https://docs.gradle.org/8.14.4/release-notes.html
 
-  :white_check_mark: 1 package built:
 
-- jextract
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Gradle could not start your build.
+> Could not create service of type FileLockContentionHandler using BasicGlobalScopeServices.createFileLockContentionHandler().
+   > java.net.SocketException: Operation not permitted
+```
+
+On the aarch64-darwin community builder. Not sure what's up with that but it happens on master too
