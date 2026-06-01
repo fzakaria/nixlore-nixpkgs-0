@@ -1,17 +1,25 @@
-From: "mihem" <mihem@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode: 1.119.0 -> 1.121.0
-Date: Mon, 01 Jun 2026 18:10:39 +0000
-Message-ID: <520603.c4595249516@nixpkgs.nixlore.dev>
-In-Reply-To: <520603@nixpkgs.nixlore.dev>
-References: <520603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbd: 2.9.0 -> 2.10-rc1
+Date: Mon, 01 Jun 2026 18:35:56 +0000
+Message-ID: <520630.rc3336356707@nixpkgs.nixlore.dev>
+In-Reply-To: <520630.patch.33425626161b@nixpkgs.nixlore.dev>
+References: <520630@nixpkgs.nixlore.dev> <520630.patch.33425626161b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520603#issuecomment-4595249516
-X-GitHub-Login: mihem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520630#discussion_r3336356707
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh really? On vacation this week but last week it worked locally and via gh actions with those fixes. In general we can of course use the other PR but it does not include the fix of the update script. Or does it work again?
+> diff --git a/pkgs/by-name/kb/kbd/package.nix b/pkgs/by-name/kb/kbd/package.nix
+> @@ -26,14 +26,14 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "kbd" + lib.optionalString withVlock "-vlock";
+> -  version = "2.9.0";
+> +  version = "2.10-rc1";
 
-Yeah I am also a little frustrated. We need some committer to manually merge this, this worked well the last few times I updated a package but this time ...
+```suggestion
+  version = "2.10.0";
+```
