@@ -1,15 +1,17 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.capstone{,_4}: migrate to pyproject
-Date: Mon, 01 Jun 2026 11:21:03 +0000
-Message-ID: <526704.reopened.1780312863@nixpkgs.nixlore.dev>
-In-Reply-To: <526704@nixpkgs.nixlore.dev>
-References: <526704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocryptfs: fuse -> fuse3
+Date: Mon, 01 Jun 2026 11:22:29 +0000
+Message-ID: <526670.c4592098001@nixpkgs.nixlore.dev>
+In-Reply-To: <526670@nixpkgs.nixlore.dev>
+References: <526670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526704
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526670#issuecomment-4592098001
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> I just successfully tested the fstab usecase locally aswell!
+
+And it works with and without the wrapper?
