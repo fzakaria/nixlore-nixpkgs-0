@@ -1,83 +1,29 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] livebook: 0.18.6 -> 0.19.8; fix build
-Date: Mon, 01 Jun 2026 14:35:49 +0000
-Message-ID: <526728.c4593594609@nixpkgs.nixlore.dev>
-In-Reply-To: <526728@nixpkgs.nixlore.dev>
-References: <526728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnumeric: 1.12.60 -> 1.12.61
+Date: Mon, 01 Jun 2026 14:37:12 +0000
+Message-ID: <526558.c4593607650@nixpkgs.nixlore.dev>
+In-Reply-To: <526558@nixpkgs.nixlore.dev>
+References: <526558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526728#issuecomment-4593594609
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526558#issuecomment-4593607650
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 526728`
-Commit: [`5dd42aa55e30aa30d13dc557c86d49166e9bc8ad`](https://github.com/NixOS/nixpkgs/commit/5dd42aa55e30aa30d13dc557c86d49166e9bc8ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5dd42aa55e30aa30d13dc557c86d49166e9bc8ad..pull/526728/head))
-Merge: [`2a7c978d2448137ffd05f0d52bd499b16240dca1`](https://github.com/NixOS/nixpkgs/commit/2a7c978d2448137ffd05f0d52bd499b16240dca1)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/26759754290
+Command: `nixpkgs-review pr 526558`
+Commit: `a8058cdc4f509b65d7b962c3d2c694f856bdc04a`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 3 packages built:
 
-- beam29Packages.livebook
-- beamMinimal29Packages.livebook
-
-  :white_check_mark: 4 packages built:
-
-- beam27Packages.livebook
-- beam28Packages.livebook
-- beamMinimal27Packages.livebook
-- livebook (beamMinimal28Packages.livebook)
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- beam29Packages.livebook
-- beamMinimal29Packages.livebook
-
-  :white_check_mark: 4 packages built:
-
-- beam27Packages.livebook
-- beam28Packages.livebook
-- beamMinimal27Packages.livebook
-- livebook (beamMinimal28Packages.livebook)
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- beam29Packages.livebook
-- beamMinimal29Packages.livebook
-
-  :white_check_mark: 4 packages built:
-
-- beam27Packages.livebook
-- beam28Packages.livebook
-- beamMinimal27Packages.livebook
-- livebook (beamMinimal28Packages.livebook)
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- beam29Packages.livebook
-- beamMinimal29Packages.livebook
-
-  :white_check_mark: 4 packages built:
-
-- beam27Packages.livebook
-- beam28Packages.livebook
-- beamMinimal27Packages.livebook
-- livebook (beamMinimal28Packages.livebook)
+- diffoscope
+- fzf-preview
+- gnumeric
