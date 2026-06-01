@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] wayle: 0.4.1 -> 0.6.0
-Date: Mon, 01 Jun 2026 08:51:08 +0000
-Message-ID: <526528.c4591001844@nixpkgs.nixlore.dev>
-In-Reply-To: <526528@nixpkgs.nixlore.dev>
-References: <526528@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Migrate from fuse (2.x) to fuse3 (3.x)
+Date: Mon, 01 Jun 2026 08:57:58 +0000
+Message-ID: <526161.c4591049916@nixpkgs.nixlore.dev>
+In-Reply-To: <526161@nixpkgs.nixlore.dev>
+References: <526161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526528#issuecomment-4591001844
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526161#issuecomment-4591049916
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+rshim-user-space fixed in #526668
