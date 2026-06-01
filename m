@@ -1,46 +1,72 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pims: fix broken testing
-Date: Mon, 01 Jun 2026 22:40:47 +0000
-Message-ID: <526910.patch.fef7815edff3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pims: modernize build
+Date: Mon, 01 Jun 2026 22:40:48 +0000
+Message-ID: <526910.patch.b4edc5795703@nixpkgs.nixlore.dev>
 In-Reply-To: <526910@nixpkgs.nixlore.dev>
 References: <526910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526910/commits/fef7815edff3736d4dac3571e3aeb20a3cf9124f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526910/commits/b4edc57957036934bdf856b08a54d2cbe77ef886
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pims/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../development/python-modules/pims/default.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pims/default.nix b/pkgs/development/python-modules/pims/default.nix
-index 402c179fe749..144fce7a6720 100644
+index 144fce7a6720..48ac98482d45 100644
 --- a/pkgs/development/python-modules/pims/default.nix
 +++ b/pkgs/development/python-modules/pims/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   imageio,
-+  matplotlib,
+@@ -7,21 +7,24 @@
    numpy,
    pytestCheckHook,
    scikit-image,
-@@ -28,6 +29,7 @@ buildPythonPackage rec {
++  setuptools,
+   slicerator,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pims";
+   version = "0.7";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "soft-matter";
+     repo = "pims";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-3SBZk11w6eTZFmETMRJaYncxY38CYne1KzoF5oRgzuY=";
+   };
+ 
++  build-system = [ setuptools ];
++
+   propagatedBuildInputs = [
+     slicerator
+     imageio
+@@ -40,6 +43,10 @@ buildPythonPackage rec {
+     "-Wignore::Warning"
    ];
  
-   nativeCheckInputs = [
-+    matplotlib
-     pytestCheckHook
-     scikit-image
-   ];
-@@ -46,6 +48,7 @@ buildPythonPackage rec {
-   disabledTestPaths = [
-     # AssertionError: Tuples differ: (377, 505, 4) != (384, 512, 4)
-     "pims/tests/test_display.py"
-+    "pims/tests/test_imseq.py"
-   ];
- 
++  enabledTestPaths = [
++    "pims/tests"
++  ];
++
+   disabledTests = [
+     # NotImplementedError: Do not know how to deal with infinite readers
+     "TestVideo_ImageIO"
+@@ -54,8 +61,8 @@ buildPythonPackage rec {
    meta = {
+     description = "Module to load video and sequential images in various formats";
+     homepage = "https://github.com/soft-matter/pims";
+-    changelog = "https://github.com/soft-matter/pims/releases/tag/v${version}";
++    changelog = "https://github.com/soft-matter/pims/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = [ ];
+   };
+-}
++})
