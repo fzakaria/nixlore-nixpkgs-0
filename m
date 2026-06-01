@@ -1,17 +1,15 @@
-From: "Sandesh282" <Sandesh282@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rhodium-libre, vt323, ostrich-sans, zilla-slab, drafting-mono: use installFonts hook
-Date: Mon, 01 Jun 2026 08:10:38 +0000
-Message-ID: <525524.c4590722457@nixpkgs.nixlore.dev>
-In-Reply-To: <525524@nixpkgs.nixlore.dev>
-References: <525524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [Backport release-25.11] electron_{40,41,42}: updates
+Date: Mon, 01 Jun 2026 08:37:28 +0000
+Message-ID: <525315.c4590906523@nixpkgs.nixlore.dev>
+In-Reply-To: <525315@nixpkgs.nixlore.dev>
+References: <525315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525524#issuecomment-4590722457
-X-GitHub-Login: Sandesh282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525315#issuecomment-4590906523
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `rhodium-libre` still has an installPhase it should not
-
-Sorry, I missed that. I'll update it shortly.
+Built electron_40, electron_41, electron_42 on aarch64-linux. :heavy_check_mark:
