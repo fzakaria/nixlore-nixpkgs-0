@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gearboy: 3.8.4 -> 3.8.6
-Date: Mon, 01 Jun 2026 20:36:27 +0000
-Message-ID: <526857.patch.c96b3b146f8c@nixpkgs.nixlore.dev>
-In-Reply-To: <526857@nixpkgs.nixlore.dev>
-References: <526857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] hol_light: build against the default OCaml (5.4)
+Date: Mon, 01 Jun 2026 20:36:51 +0000
+Message-ID: <526837.merged.1780346211@nixpkgs.nixlore.dev>
+In-Reply-To: <526837@nixpkgs.nixlore.dev>
+References: <526837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526857/commits/c96b3b146f8c809df329894a698f36ab2cfe79c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526837
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gearboy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ge/gearboy/package.nix b/pkgs/by-name/ge/gearboy/package.nix
-index 2cbc8b2c277f..c1c19d8a3a2f 100644
---- a/pkgs/by-name/ge/gearboy/package.nix
-+++ b/pkgs/by-name/ge/gearboy/package.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gearboy";
--  version = "3.8.4";
-+  version = "3.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "drhelius";
-     repo = "Gearboy";
-     tag = finalAttrs.version;
--    hash = "sha256-wgiUHOL55P9N/wXMy8ZOPq4KcAomPJoWEwukXuYRbGo=";
-+    hash = "sha256-HdTypXuIVMl3y83RbjNviAtgl2KwCU+faI6ZcG2P/LY=";
-   };
- 
-   __structuredAttrs = true;
+Merged into release-26.05 as 43c2b855c3b98b469b2fbc105dcf9c2bf38b48ca.
