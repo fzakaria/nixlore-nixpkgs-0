@@ -1,23 +1,39 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.triton: hardcode CC for runtime JIT compilation
-Date: Mon, 01 Jun 2026 15:46:54 +0000
-Message-ID: <526003.c4594196680@nixpkgs.nixlore.dev>
-In-Reply-To: <526003@nixpkgs.nixlore.dev>
-References: <526003@nixpkgs.nixlore.dev>
+Subject: Re: stevenblack-blocklist: entry "fe80::1%lo0 localhost" crashes dnsmasq, breaking DHCP on libvirt networks
+Date: Mon, 01 Jun 2026 16:01:22 +0000
+Message-ID: <525573.c4594305836@nixpkgs.nixlore.dev>
+In-Reply-To: <525573@nixpkgs.nixlore.dev>
+References: <525573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526003#issuecomment-4594196680
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525573#issuecomment-4594305836
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maaaaaaaaaaaan GitHub lost the Email reply again...
+I can confirm that there's an issue with libvirt's dnsmasq and stevenblack-blocklist. I think the issue is even weirder, in my case, dnsmasq gets aborted.
 
-> This probably came before though I'm not completely sure...
-> 
-> I don't care much at this point, but be mindful that this change:
-> 
-> 1 Means this GCC is forced into the closure even if the user wants to use a different toolchain at runtime
-> 2 You only remove it from to closure by rebuilding everything
-> 3 As is, this is linking the build platform's compiler instead of host platform's compiler, which is understandable since the buildPackages (EDIT: `targetPackages`) incantation is ugly and scary
+Here's a reproducer without `libvirt`:
+
+```bash
+nix build "nixpkgs#stevenblack-blocklist"
+nix run "nixpkgs#dnsmasq" -- -d -p 1234 -H ./result/hosts
+```
+
+Logs:
+
+```log
+dnsmasq: started, version 2.92rel2 cachesize 150
+dnsmasq: compile time options: IPv6 GNU-getopt DBus no-UBus no-i18n IDN DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+dnsmasq: reading /etc/resolv.conf
+dnsmasq: using nameserver XX.XX.XX.XX#53
+dnsmasq: read /etc/hosts - 4 names
+dnsmasq: bad address at ./result/hosts line 22
+*** buffer overflow detected ***: terminated
+fish: Job 1, 'nix run nixpkgs#dnsmasq -- -d -…' terminated by signal SIGABRT (Abort)
+```
+
+To me, it seems that the bad address isn't responsible for the error: I tried making a smaller `hosts` file, but with the `fe80::1%lo0 localhost` entry, and while I see the `dnsmasq: bad address at hosts line 22` error, dnsmasq does start.
+
+It seems the size of the hosts file and maybe an upstream bug is at play.
