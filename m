@@ -1,53 +1,37 @@
-From: "blackxored" <blackxored@users.noreply.github.com>
+From: "god464" <god464@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Backport_to_Stable:_=5F1password-gui_8.12.21_=E2=86=92_8.12.21_?= =?utf-8?q?(hash_mismatch)?=
-Date: Mon, 01 Jun 2026 23:30:55 +0000
-Message-ID: <526929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astro-language-server: 2.16.7 -> 2.16.10
+Date: Mon, 01 Jun 2026 23:32:19 +0000
+Message-ID: <526796.c4597326364@nixpkgs.nixlore.dev>
+In-Reply-To: <526796@nixpkgs.nixlore.dev>
+References: <526796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526929
-X-GitHub-Login: blackxored
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526796#issuecomment-4597326364
+X-GitHub-Login: god464
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Package name
+## `nixpkgs-review` result
 
-_1password-gui
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Version in unstable
+Command: `nixpkgs-review pr 526796`
+Commit: [`014df420fda1874fb5717f53b4b1c9a47314bcce`](https://github.com/NixOS/nixpkgs/commit/014df420fda1874fb5717f53b4b1c9a47314bcce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/014df420fda1874fb5717f53b4b1c9a47314bcce..pull/526796/head))
+Merge: [`c8179ac91cf6acd2399333e8bdbdf0b0f8680b4e`](https://github.com/NixOS/nixpkgs/commit/c8179ac91cf6acd2399333e8bdbdf0b0f8680b4e)
 
-8.12.21
-
-### Version in stable
-
-8.12.21
-
-### Reasoning for backport
-
-Apologies if I jumped the gun too early, but just in case it would get lost in a comment of a closed PR: #525089 needs to be on stable as well. It is the same version, but stable doesn't seem to have landed that PR.
-
-### Notify maintainers
-
-
+Logs: https://github.com/god464/nixpkgs-review-gha/actions/runs/26788457281
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :x: 1 package failed to build:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+port+to+stable%22+).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- astro-language-server
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/526929
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- astro-language-server
