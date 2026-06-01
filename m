@@ -1,10 +1,12 @@
-From: "erichelgeson" <erichelgeson@users.noreply.github.com>
+From: "Eric Helgeson" <erichelgeson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netatalk: enable Spotlight search
-Date: Mon, 01 Jun 2026 13:28:47 +0000
-Message-ID: <526722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netatalk: enable Spotlight search
+Date: Mon, 01 Jun 2026 13:28:48 +0000
+Message-ID: <526722.patch.8bc5acd2a035@nixpkgs.nixlore.dev>
+In-Reply-To: <526722@nixpkgs.nixlore.dev>
+References: <526722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526722/commits/8bc5acd2a035600acae7d833f0aeb7531f2adb00
 X-GitHub-Login: erichelgeson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,42 +21,82 @@ Also add opt-in flags for the heavier backends, both default off:
 
   - xapianSupport
   - localsearchSupport
-
-Upstream PR addressing the TODO comment: https://github.com/Netatalk/netatalk/pull/3058
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526722
-base-commit: 7f7c3fc8e955737e67fb570cc56e78a3c7ff9915
+ pkgs/by-name/ne/netatalk/package.nix | 41 ++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+
+diff --git a/pkgs/by-name/ne/netatalk/package.nix b/pkgs/by-name/ne/netatalk/package.nix
+index f7e1e66f5661..fcb58042bb8b 100644
+--- a/pkgs/by-name/ne/netatalk/package.nix
++++ b/pkgs/by-name/ne/netatalk/package.nix
+@@ -26,6 +26,15 @@
+   iniparser,
+   pandoc,
+   sqlite,
++  talloc,
++  xapian,
++  flex,
++  bison,
++  dconf,
++  localsearch,
++  tinysparql,
++  xapianSupport ? false,
++  localsearchSupport ? false,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -42,6 +51,10 @@ stdenv.mkDerivation (finalAttrs: {
+     meson
+     ninja
+     file
++  ]
++  ++ lib.optionals localsearchSupport [
++    flex
++    bison
+   ];
+ 
+   buildInputs = [
+@@ -64,6 +77,16 @@ stdenv.mkDerivation (finalAttrs: {
+     iniparser
+     pandoc
+     sqlite
++    talloc
++  ]
++  ++ lib.optionals xapianSupport [
++    xapian
++    file
++  ]
++  ++ lib.optionals localsearchSupport [
++    tinysparql
++    dconf
++    localsearch
+   ];
+ 
+   mesonFlags = [
+@@ -77,8 +100,26 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dwith-cracklib=true"
+     "-Dwith-cracklib-path=${cracklib.out}"
+     "-Dwith-statedir-creation=false"
++    "-Dwith-spotlight-backends=${
++      lib.concatStringsSep "," (
++        [ "cnid" ] ++ lib.optional xapianSupport "xapian" ++ lib.optional localsearchSupport "localsearch"
++      )
++    }"
+   ];
+ 
++  # TODO: drop once upstream makes this path configurable.
++  postPatch = lib.optionalString localsearchSupport ''
++    substituteInPlace meson.build \
++      --replace-fail "install_emptydir('/etc/dconf/db')" "install_emptydir('etc/dconf/db')"
++    substituteInPlace config/dconf/meson.build \
++      --replace-fail "install_dir: '/etc/dconf/profile'" "install_dir: 'etc/dconf/profile'"
++  '';
++
++  # netatalk probes for the LocalSearch schema at configure time.
++  preConfigure = lib.optionalString localsearchSupport ''
++    export XDG_DATA_DIRS="''${XDG_DATA_DIRS:+$XDG_DATA_DIRS:}${localsearch}/share/gsettings-schemas/localsearch-${localsearch.version}"
++  '';
++
+   enableParallelBuilding = true;
+ 
+   meta = {
