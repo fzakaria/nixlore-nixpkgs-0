@@ -1,19 +1,19 @@
-From: "ZZBaron" <ZZBaron@users.noreply.github.com>
+From: "Alexis-Fouquet" <Alexis-Fouquet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdp8: init at 8.0.1
-Date: Wed, 27 May 2026 01:40:27 +0000
-Message-ID: <478994.r4368773894@nixpkgs.nixlore.dev>
-In-Reply-To: <478994@nixpkgs.nixlore.dev>
-References: <478994@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dmd
+Date: Mon, 01 Jun 2026 14:25:44 +0000
+Message-ID: <479037.c4593508597@nixpkgs.nixlore.dev>
+In-Reply-To: <479037@nixpkgs.nixlore.dev>
+References: <479037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478994#pullrequestreview-4368773894
-X-GitHub-Login: ZZBaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479037#issuecomment-4593508597
+X-GitHub-Login: Alexis-Fouquet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi,
+Is there a workaround for this issue ?
+As the PR #479273 is not merged yet, I cannot download this package.
 
-I tested the programs locally and they all seem to work. 👍
-
-Reviewed-by: ZZBaron <ZZBaron@users.noreply.github.com>
+*After a small test, this was working in 25.11 so I used this branch to run the code and I have edited this message.*
