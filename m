@@ -1,19 +1,15 @@
-From: "wilhelmines" <wilhelmines@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versatiles: 4.1.2 -> 4.1.4
-Date: Mon, 01 Jun 2026 17:57:37 +0000
-Message-ID: <526517.r4403490328@nixpkgs.nixlore.dev>
-In-Reply-To: <526517@nixpkgs.nixlore.dev>
-References: <526517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] various: document `/dev/root` unavailability; provide migration steps
+Date: Mon, 01 Jun 2026 17:58:10 +0000
+Message-ID: <526310.merged.1780336690@nixpkgs.nixlore.dev>
+In-Reply-To: <526310@nixpkgs.nixlore.dev>
+References: <526310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526517#pullrequestreview-4403490328
-X-GitHub-Login: wilhelmines
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526310
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: wilhelmines <wilhelmines@users.noreply.github.com>
+Merged into master as e7f47da556936d6f678a4324ff28dc889f5f447e.
