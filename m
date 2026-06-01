@@ -1,23 +1,28 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: accept path-typed options
-Date: Mon, 01 Jun 2026 20:41:39 +0000
-Message-ID: <526839.rc3337052122@nixpkgs.nixlore.dev>
-In-Reply-To: <526839.rc3336867710@nixpkgs.nixlore.dev>
-References: <526839@nixpkgs.nixlore.dev> <526839.rc3336867710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/avahi-daemon: disable the full mDNS NSS module by default
+Date: Mon, 01 Jun 2026 20:41:59 +0000
+Message-ID: <526821.rc3337053661@nixpkgs.nixlore.dev>
+In-Reply-To: <526821.rc3336834942@nixpkgs.nixlore.dev>
+References: <526821@nixpkgs.nixlore.dev> <526821.rc3336834942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526839#discussion_r3337052122
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526821#discussion_r3337053661
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-> @@ -26,6 +26,8 @@ let
->            toString v
->          else if lib.isString v then
->            v
-> +        else if lib.isPath v then
-> +          v
+> diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
+> @@ -262,6 +262,28 @@ in
+>        '';
+>      };
+>  
+> +    nssmdns_full = lib.mkOption {
+> +      type = lib.types.bool;
+> +      default = false;
 
-Seems to work fine without the explicit stringification. As-is, specifying a relative file like `Banner = ./my-banner.txt` creates an sshd_config containing e.g. `Banner /nix/store/v63arlz8gx2vvpmvmky3mimqcigyyxyw-my-banner.txt`.
+As far as I understand it, `stateVersion` is for versioning state, not config. I.e., breaking changes on unstable are considered fine as long as they don't corrupt state in some way.
+
+From the README:
+
+> Use `lib.versionAtLeast config.system.stateVersion "24.05"` on backward incompatible changes which may corrupt, change or update the **state** stored on existing setups.
