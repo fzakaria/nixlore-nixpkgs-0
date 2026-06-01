@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.5.1 -> 1.5.2
-Date: Mon, 01 Jun 2026 13:01:41 +0000
-Message-ID: <526709.merged.1780318901@nixpkgs.nixlore.dev>
-In-Reply-To: <526709@nixpkgs.nixlore.dev>
-References: <526709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [backport 26.05] python3Packages.exllamav3: 0.0.26 -> 0.0.38; python3Packages.exllamav2: fix build after g++ bump; tabbyapi: 0-unstable-2026-01-20 -> 0-unstable-2026-05-29
+Date: Mon, 01 Jun 2026 13:01:51 +0000
+Message-ID: <526672.merged.1780318911@nixpkgs.nixlore.dev>
+In-Reply-To: <526672@nixpkgs.nixlore.dev>
+References: <526672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526709
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526672
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c86cab3c4ab814fec562d3f28433aa9159648128.
+Merged into release-26.05 as 17b154835a3a8efedae5711474b1c5d8d6ee9a42.
