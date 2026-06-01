@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "shikanime" <shikanime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapGAppsHook: prepare for structuredAttrs
-Date: Mon, 01 Jun 2026 06:48:36 +0000
-Message-ID: <511330.c4590198442@nixpkgs.nixlore.dev>
-In-Reply-To: <511330@nixpkgs.nixlore.dev>
-References: <511330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crc: 2.59.0 -> 2.61.0
+Date: Mon, 01 Jun 2026 08:56:15 +0000
+Message-ID: <511406.c4591037983@nixpkgs.nixlore.dev>
+In-Reply-To: <511406@nixpkgs.nixlore.dev>
+References: <511406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511330#issuecomment-4590198442
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511406#issuecomment-4591037983
+X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, maybe we want to skip `lib` output by default/handle only `out` & `bin` to prevent cycles like #526575.
+@NixOS/nixpkgs-merge-bot merge
