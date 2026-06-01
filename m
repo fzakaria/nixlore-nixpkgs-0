@@ -1,24 +1,25 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cudaPackages.cudnn-frontend: 1.16.0 -> 1.24.0
-Date: Mon, 01 Jun 2026 11:52:33 +0000
-Message-ID: <526689.rc3333886146@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 11:52:50 +0000
+Message-ID: <526689.rc3333887592@nixpkgs.nixlore.dev>
 In-Reply-To: <526689@nixpkgs.nixlore.dev>
 References: <526689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526689#discussion_r3333886146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526689#discussion_r3333887592
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nvidia-cudnn-frontend/build-system.patch b/pkgs/development/python-modules/nvidia-cudnn-frontend/build-system.patch
-> @@ -0,0 +1,9 @@
-> +--- a/pyproject.toml
-> ++++ b/pyproject.toml
-> +@@ -1,5 +1,5 @@
-> + [build-system]
-> +-requires = ["setuptools>=64", "cmake>=3.18", "ninja==1.11.1.1", "pybind11[global]>=2.13,<3"]
-> ++requires = ["setuptools>=64", "cmake>=3.18", "ninja", "pybind11"]
+> diff --git a/pkgs/development/python-modules/nvidia-cudnn-frontend/use-system-dlpack.patch b/pkgs/development/python-modules/nvidia-cudnn-frontend/use-system-dlpack.patch
+> @@ -0,0 +1,10 @@
+> +--- a/setup.py
+> ++++ b/setup.py
+> +@@ -40,6 +40,7 @@
+> +             # All these are handled by pip
+> +             f"-DCMAKE_LIBRARY_OUTPUT_DIRECTORY={extdir}{os.sep}",
+> +             f"-DCUDNN_FRONTEND_KEEP_PYBINDS_IN_BINARY_DIR=OFF",
+> ++            f"-DCUDNN_FRONTEND_USE_SYSTEM_DLPACK=ON",
 
-I'd rather use `substituteInPlace` for such a trivial patch.
+Here too, we could use `substituteInPlace`.
