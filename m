@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "rcambrj" <rcambrj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circumflex: 4.1.1 -> 4.3
-Date: Mon, 01 Jun 2026 19:12:30 +0000
-Message-ID: <526215.r4403946716@nixpkgs.nixlore.dev>
-In-Reply-To: <526215@nixpkgs.nixlore.dev>
-References: <526215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] various: document `/dev/root` unavailability; provide migration steps
+Date: Mon, 01 Jun 2026 19:12:36 +0000
+Message-ID: <526310.c4595684835@nixpkgs.nixlore.dev>
+In-Reply-To: <526310@nixpkgs.nixlore.dev>
+References: <526310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526215#pullrequestreview-4403946716
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526310#issuecomment-4595684835
+X-GitHub-Login: rcambrj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@yayayayaka I moved the notice to the backward incompatibilities section and added an assertion in #526820
