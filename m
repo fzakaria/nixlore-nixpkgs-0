@@ -1,32 +1,24 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.difftastic-nvim: init at 0.0.9
-Date: Mon, 01 Jun 2026 09:23:35 +0000
-Message-ID: <526605.rc3333025581@nixpkgs.nixlore.dev>
-In-Reply-To: <526605.patch.2fb8f5e5a4c3@nixpkgs.nixlore.dev>
-References: <526605@nixpkgs.nixlore.dev> <526605.patch.2fb8f5e5a4c3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_[Backport_release-26.05]_nixfmt:_1.2.0_=E2=86=92_1.?= =?utf-8?q?3.1?=
+Date: Mon, 01 Jun 2026 09:23:36 +0000
+Message-ID: <526674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526605#discussion_r3333025581
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526674
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/difftastic-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/difftastic-nvim/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +
-> +    # needed for the update script
-> +    inherit difftastic-nvim-lib;
-> +
-> +  };
-> +
-> +  meta = {
-> +    description = "A Neovim plugin that displays difftastic's structural diffs in a side-by-side view with syntax highlighting. ";
+Bot-based backport to `release-26.05`, triggered by a label in #526158.
 
-```suggestion
-    description = "Displays difftastic's structural diffs in a side-by-side view with syntax highlighting";
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-- The fact that it's in the `vimPlugins` set implies that it's a Neovim plugin.
-- Remove period.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526674
+base-commit: fa44f657ebb048c154518a6151ef034fb22da4e0
