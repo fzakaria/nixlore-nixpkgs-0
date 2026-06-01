@@ -1,29 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnumeric: 1.12.60 -> 1.12.61
-Date: Mon, 01 Jun 2026 14:37:12 +0000
-Message-ID: <526558.c4593607650@nixpkgs.nixlore.dev>
-In-Reply-To: <526558@nixpkgs.nixlore.dev>
-References: <526558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rauthy: 0.35.1 -> 0.35.2
+Date: Mon, 01 Jun 2026 14:38:14 +0000
+Message-ID: <526733.c4593616659@nixpkgs.nixlore.dev>
+In-Reply-To: <526733@nixpkgs.nixlore.dev>
+References: <526733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526558#issuecomment-4593607650
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526733#issuecomment-4593616659
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+According to the [release notes](https://github.com/sebadob/rauthy/releases/tag/v0.35.2): This version bumps several 3rd party dependencies to fix CVEs in them. A timely update is advised.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 526558`
-Commit: `a8058cdc4f509b65d7b962c3d2c694f856bdc04a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- diffoscope
-- fzf-preview
-- gnumeric
+Should we also trigger a backport to 25.11?
