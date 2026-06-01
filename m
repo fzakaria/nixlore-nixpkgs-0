@@ -1,15 +1,15 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [backport 26.05] python3Packages.exllamav3: 0.0.26 -> 0.0.38; python3Packages.exllamav2: fix build after g++ bump; tabbyapi: 0-unstable-2026-01-20 -> 0-unstable-2026-05-29
-Date: Mon, 01 Jun 2026 09:46:31 +0000
-Message-ID: <526672.reopened.1780307191@nixpkgs.nixlore.dev>
-In-Reply-To: <526672@nixpkgs.nixlore.dev>
-References: <526672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wrapGAppsHook: only wrap out/$outputBin by default
+Date: Mon, 01 Jun 2026 09:49:27 +0000
+Message-ID: <526688.c4591429470@nixpkgs.nixlore.dev>
+In-Reply-To: <526688@nixpkgs.nixlore.dev>
+References: <526688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526672
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526688#issuecomment-4591429470
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Seeing red crosses on all the top PRs, so I'm assuming these eval failures are spurious for now. I didn't even touch any nix expressions.
