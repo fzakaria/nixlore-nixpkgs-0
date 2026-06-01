@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frei0r: 2.5.1 -> 3.1.3
-Date: Sun, 31 May 2026 19:00:32 +0000
-Message-ID: <518837.c4587728497@nixpkgs.nixlore.dev>
-In-Reply-To: <518837@nixpkgs.nixlore.dev>
-References: <518837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shadow: enable upstream system tests
+Date: Mon, 01 Jun 2026 13:53:40 +0000
+Message-ID: <519044.c4593235181@nixpkgs.nixlore.dev>
+In-Reply-To: <519044@nixpkgs.nixlore.dev>
+References: <519044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518837#issuecomment-4587728497
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519044#issuecomment-4593235181
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please include https://github.com/NixOS/nixpkgs/pull/518832 in this PR.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519044`
+Commit: `93a392c44521b159117d28921ef76241cf490272`
