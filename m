@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [staging-25.11] avahi: Handle 5 security findings + 1 NixOS mitigation
-Date: Mon, 01 Jun 2026 18:39:47 +0000
-Message-ID: <526815.closed.1780339187@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 18:39:48 +0000
+Message-ID: <526815.reopened.1780339188@nixpkgs.nixlore.dev>
 In-Reply-To: <526815@nixpkgs.nixlore.dev>
 References: <526815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
