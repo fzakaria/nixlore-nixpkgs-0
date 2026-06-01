@@ -1,328 +1,263 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] lib/systems: unify ARMv5 platforms with stock kernel configuration
-Date: Mon, 01 Jun 2026 16:28:08 +0000
-Message-ID: <526774.patch.0c19eb3e5559@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_088/100]_makeInitrd{,NG}:_drop_legacy_U=E2=80=90Boot_ima?= =?utf-8?q?ge_support?=
+Date: Mon, 01 Jun 2026 16:28:09 +0000
+Message-ID: <526774.patch.38dec9fcff00@nixpkgs.nixlore.dev>
 In-Reply-To: <526774@nixpkgs.nixlore.dev>
 References: <526774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526774/commits/0c19eb3e5559a9e27a3402dda4357d0cd2b58dae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526774/commits/38dec9fcff007aac9f36e596f0740ae0dcad63b7
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `sheevaplug` kernel configuration was added a very long time
-ago and has not been adjusted for years. `pogoplug4` was identical
-to `sheevaplug` except for an even more stripped‐down kernel
-configuration, no device tree support, and a different load address
-for the uImage.
-
-These days, the stock kernel configuration builds and there has been
-an upstream device tree for the Pogoplug Series 4 for years; unify
-`sheevaplug` and `pogoplug4` into an `armv5tel-multiplatform` that
-uses the standard configuration.
-
-ARMv5 was also the only platform that defaulted to uImage, the [legacy
-U‐Boot image format] that is deprecated upstream. Our bootloader
-machinery in NixOS does not handle these images in any special way
-and even the original ARMv6 Raspberry Pi platform defaults to the
-standard zImage. We switch `armv5tel-multiplatform` to zImage to match.
-
-[legacy U‐Boot image format]: https://docs.u-boot.org/en/latest/usage/cmd/bootm.html#legacy-boot
-
-It is of course natural to worry about backwards compatibility
-here: this switches to a different kernel image format and drops
-support for root on NFS along with random oddities like KGDB and
-LatencyTOP. Renaming the platform is intended to help mitigate
-this risk.
-
-The reality, however, is that it is currently very
-difficult to build a configuration for ARMv5. I found
-<https://github.com/thefloweringash/sheevaplug-nix> online as
-an example configuration from many years ago; it already set
-`autoModules`, and builds U‐Boot using `CONFIG_DISTRO_DEFAULTS`,
-which should work out of the box without requiring the legacy U‐Boot
-image format.
-
-Even then, however, I confirmed with the author that it hasn’t
-been used in years, and I could barely get it to build with
-a modern Nixpkgs: OpenSSH is broken, Nix is broken, multiple
-default `environment.systemPackages` in the SD image profile
-are broken, `boot.initrd.includeDefaultModules` is broken, and
-`hardware.enableAllHardware` is broken.
-
-I conclude that if anyone is actively building systems on ARMv5, they
-have a forked Nixpkgs or a very custom setup. Given our general move
-to standard boot chains and no platform‐specific hacks, and the
-decaying state of our unofficial support for 32‐bit ARM, I think
-it is not worth maintaining support for the legacy image format for
-this one ancient platform.
-
-If anyone is running a heavily stripped‐down NixOS configuration on
-mission‐critical SheevaPlugs using a custom Nix‐free deployment
-setup relying on the legacy U‐Boot image format and somehow none
-of these kernel changes manage to loudly break their build, hopefully
-they’ll at least notice the release notes entry! Otherwise there’s
-always JTAG…
+Now that ARMv5 no longer uses `uImage`, there’s no point in keeping
+around support for this deprecated format that the rest of the NixOS
+infrastructure doesn’t handle. Modern U‐Boot setups should not
+be affected in any way by this.
 ---
- doc/release-notes/rl-2611.section.md          |   4 +
- lib/systems/examples.nix                      |  10 +-
- lib/systems/platforms.nix                     | 137 +-----------------
- .../linux/make-bootstrap-tools-cross.nix      |   2 +-
- pkgs/test/cross/default.nix                   |   2 +-
- pkgs/top-level/release-cross.nix              |   6 +-
- 6 files changed, 17 insertions(+), 144 deletions(-)
+ .../manual/release-notes/rl-2611.section.md   |  2 +
+ .../kernel/initrd-compressor-meta.nix         |  7 ----
+ pkgs/build-support/kernel/make-initrd-ng.nix  | 38 +++++--------------
+ pkgs/build-support/kernel/make-initrd.nix     | 33 +++++-----------
+ pkgs/build-support/kernel/make-initrd.sh      |  8 +---
+ 5 files changed, 21 insertions(+), 67 deletions(-)
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 6aa19f0952b7..4b36a630421d 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -19,6 +19,10 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 798e204a578d..8397e17792cf 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -18,6 +18,8 @@
  
- - `uhttpmock` providing 0.0 ABI was removed. `uhttpmock_1_0` providing 1.0 ABI was renamed to `uhttpmock` and `uhttpmock_1_0` was kept as an alias.
+ - `boot.vesa` has been removed. It was deprecated in 2020 because Xorg now works better with kernel modesetting. If you still need the legacy VESA 800x600 fallback, set `boot.kernelParams = [ "vga=0x317" "nomodeset" ];` directly.
  
-+- The ARMv5 Linux kernel build now uses a standard configuration and generates a standard compressed image instead of the deprecated legacy U‐Boot image format.
-+  `lib.systems.{examples,platforms}.{sheevaplug,pogoplug4}` have been unified into `lib.systems.examples.armv5tel-multiplatform`.
-+  Note that there is no official support for ARMv5 and it is not possible to build even a simple NixOS configuration out of the box.
++- Support for the legacy U‐Boot image format has been removed from the initrd generators, as it is deprecated upstream and no longer used by any platform in Nixpkgs.
 +
- - `requireFile` now sets `meta.license = lib.licenses.unfree` by default. Users of `requireFile`-based derivations that preserve this default will need to explicitly allow their evaluation as described in [](#sec-allow-unfree).
+ - Python 2 has been removed from the top-level package set, as it is long past end-of-life. The `python2`, `python27`, `python2Full`, `python27Full`, `python2Packages`, and `python27Packages` attributes, along with the legacy `python`, `pythonFull`, and `pythonPackages` aliases, now throw an error directing you to `python3`. The `isPy2` and `isPy27` package flags have been removed accordingly. The only remaining Python 2 interpreter is vendored inside the `resholve` package for its `oil` dependency and is not exposed for general use.
  
- - `librest` providing 0.7 ABI was removed. `librest_1_0` providing 1.0 ABI was renamed to `librest` and `librest_1_0` was kept as an alias.
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 18c954ffc06e..055f727d53c9 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -40,10 +40,9 @@ rec {
-     rust.rustcTarget = "powerpc-unknown-linux-gnu";
+ ## Other Notable Changes {#sec-release-26.11-notable-changes}
+diff --git a/pkgs/build-support/kernel/initrd-compressor-meta.nix b/pkgs/build-support/kernel/initrd-compressor-meta.nix
+index 52e009967b50..728b9291627f 100644
+--- a/pkgs/build-support/kernel/initrd-compressor-meta.nix
++++ b/pkgs/build-support/kernel/initrd-compressor-meta.nix
+@@ -1,18 +1,15 @@
+ rec {
+   cat = {
+     executable = pkgs: "cat";
+-    ubootName = "none";
+     extension = ".cpio";
    };
- 
--  sheevaplug = {
-+  armv5tel-multiplatform = {
-     config = "armv5tel-unknown-linux-gnueabi";
--  }
--  // platforms.sheevaplug;
-+  };
- 
-   raspberryPi = {
-     config = "armv6l-unknown-linux-gnueabihf";
-@@ -99,11 +98,6 @@ rec {
-     useLLVM = true;
+   gzip = {
+     executable = pkgs: "${pkgs.gzip}/bin/gzip";
+     defaultArgs = [ "-9n" ];
+-    ubootName = "gzip";
+     extension = ".gz";
    };
+   bzip2 = {
+     executable = pkgs: "${pkgs.bzip2}/bin/bzip2";
+-    ubootName = "bzip2";
+     extension = ".bz2";
+   };
+   xz = {
+@@ -29,24 +26,20 @@ rec {
+       "--check=crc32"
+       "--lzma1=dict=512KiB"
+     ];
+-    ubootName = "lzma";
+     extension = ".lzma";
+   };
+   lz4 = {
+     executable = pkgs: "${pkgs.lz4}/bin/lz4";
+     defaultArgs = [ "-l" ];
+-    ubootName = "lz4";
+     extension = ".lz4";
+   };
+   lzop = {
+     executable = pkgs: "${pkgs.lzop}/bin/lzop";
+-    ubootName = "lzo";
+     extension = ".lzo";
+   };
+   zstd = {
+     executable = pkgs: "${pkgs.zstd}/bin/zstd";
+     defaultArgs = [ "-10" ];
+-    ubootName = "zstd";
+     extension = ".zst";
+   };
+   pigz = gzip // {
+diff --git a/pkgs/build-support/kernel/make-initrd-ng.nix b/pkgs/build-support/kernel/make-initrd-ng.nix
+index 768af8f5c48d..8fe1f553c9ed 100644
+--- a/pkgs/build-support/kernel/make-initrd-ng.nix
++++ b/pkgs/build-support/kernel/make-initrd-ng.nix
+@@ -4,14 +4,13 @@ let
+   # from it.
+   compressors = import ./initrd-compressor-meta.nix;
+   # Get the basename of the actual compression program from the whole
+-  # compression command, for the purpose of guessing the u-boot
++  # compression command, for the purpose of guessing the
+   # compression type and filename extension.
+   compressorName = fullCommand: builtins.elemAt (builtins.match "([^ ]*/)?([^ ]+).*" fullCommand) 1;
+ in
+ {
+   stdenvNoCC,
+   cpio,
+-  ubootTools,
+   lib,
+   pkgsBuildHost,
+   makeInitrdNGTool,
+@@ -57,22 +56,13 @@ in
+   # symlinks to store paths.
+   prepend ? [ ],
  
--  pogoplug4 = {
--    config = "armv5tel-unknown-linux-gnueabi";
--  }
--  // platforms.pogoplug4;
+-  # Whether to wrap the initramfs in a u-boot image.
+-  makeUInitrd ? stdenvNoCC.hostPlatform.linux-kernel.target == "uImage",
 -
-   ben-nanonote = {
-     config = "mipsel-unknown-linux-uclibc";
-   }
-diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index ee220ce31cf2..b10c787728a0 100644
---- a/lib/systems/platforms.nix
-+++ b/lib/systems/platforms.nix
-@@ -46,138 +46,15 @@ rec {
-   ## ARM
-   ##
+-  # If generating a u-boot image, the architecture to use. The default
+-  # guess may not align with u-boot's nomenclature correctly, so it can
+-  # be overridden.
+-  # See https://gitlab.denx.de/u-boot/u-boot/-/blob/9bfb567e5f1bfe7de8eb41f8c6d00f49d2b9a426/common/image.c#L81-106 for a list.
+-  uInitrdArch ? stdenvNoCC.hostPlatform.ubootArch,
+-
+-  # The name of the compression, as recognised by u-boot.
+-  # See https://gitlab.denx.de/u-boot/u-boot/-/blob/9bfb567e5f1bfe7de8eb41f8c6d00f49d2b9a426/common/image.c#L195-204 for a list.
+-  # If this isn't guessed, you may want to complete the metadata above and send a PR :)
+-  uInitrdCompression ?
+-    _compressorMeta.ubootName
+-      or (throw "Unrecognised compressor ${_compressorName}, please specify uInitrdCompression"),
++  # Deprecated; remove in 27.05.
++  makeUInitrd ? null,
++  uInitrdArch ? null,
++  uInitrdCompression ? null,
+ }:
++assert lib.assertMsg (makeUInitrd == null && uInitrdArch == null && uInitrdCompression == null)
++  "makeInitrdNg: U‐Boot legacy image support has been removed as it is deprecated upstream and ARMv5 kernels no longer default to uImage";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
  
--  pogoplug4 = {
-+  armv5tel-multiplatform = {
-     linux-kernel = {
--      name = "pogoplug4";
-+      name = "armv5tel-multiplatform";
+@@ -83,11 +73,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   inherit
+     name
+     extension
+-    makeUInitrd
+-    uInitrdArch
+     prepend
+     ;
+-  ${if makeUInitrd then "uInitrdCompression" else null} = uInitrdCompression;
  
-       baseConfig = "multi_v5_defconfig";
--      autoModules = false;
--      extraConfig = ''
--        # Ubi for the mtd
--        MTD_UBI y
--        UBIFS_FS y
--        UBIFS_FS_XATTR y
--        UBIFS_FS_ADVANCED_COMPR y
--        UBIFS_FS_LZO y
--        UBIFS_FS_ZLIB y
--        UBIFS_FS_DEBUG n
--      '';
--      makeFlags = [ "LOADADDR=0x8000" ];
--      target = "uImage";
--      # TODO reenable once manual-config's config actually builds a .dtb and this is checked to be working
--      #DTB = true;
--    };
--    gcc = {
--      arch = "armv5te";
--    };
--  };
--
--  sheevaplug = {
--    linux-kernel = {
--      name = "sheevaplug";
--
--      baseConfig = "multi_v5_defconfig";
--      autoModules = false;
--      extraConfig = ''
--        BLK_DEV_RAM y
--        BLK_DEV_INITRD y
--        BLK_DEV_CRYPTOLOOP m
--        BLK_DEV_DM m
--        DM_CRYPT m
--        MD y
--        BTRFS_FS m
--        XFS_FS m
--        JFS_FS m
--        EXT4_FS m
--        USB_STORAGE_CYPRESS_ATACB m
--
--        # mv cesa requires this sw fallback, for mv-sha1
--        CRYPTO_SHA1 y
--        # Fast crypto
--        CRYPTO_TWOFISH y
--        CRYPTO_TWOFISH_COMMON y
--        CRYPTO_BLOWFISH y
--        CRYPTO_BLOWFISH_COMMON y
--
--        IP_PNP y
--        IP_PNP_DHCP y
--        NFS_FS y
--        ROOT_NFS y
--        TUN m
--        NFS_V4 y
--        NFS_V4_1 y
--        NFS_FSCACHE y
--        NFSD m
--        NFSD_V2_ACL y
--        NFSD_V3 y
--        NFSD_V3_ACL y
--        NFSD_V4 y
--        NETFILTER y
--        IP_NF_IPTABLES y
--        IP_NF_FILTER y
--        IP_NF_MATCH_ADDRTYPE y
--        IP_NF_TARGET_LOG y
--        IP_NF_MANGLE y
--        IPV6 m
--        VLAN_8021Q m
--
--        CIFS y
--        CIFS_XATTR y
--        CIFS_POSIX y
--        CIFS_FSCACHE y
--        CIFS_ACL y
--
--        WATCHDOG y
--        WATCHDOG_CORE y
--        ORION_WATCHDOG m
--
--        ZRAM m
--        NETCONSOLE m
--
--        # Disable OABI to have seccomp_filter (required for systemd)
--        # https://github.com/raspberrypi/firmware/issues/651
--        OABI_COMPAT n
--
--        # Fail to build
--        DRM n
--        SCSI_ADVANSYS n
--        USB_ISP1362_HCD n
--        SND_SOC n
--        SND_ALI5451 n
--        FB_SAVAGE n
--        SCSI_NSP32 n
--        ATA_SFF n
--        SUNGEM n
--        IRDA n
--        ATM_HE n
--        SCSI_ACARD n
--        BLK_DEV_CMD640_ENHANCED n
--
--        FUSE_FS m
--
--        # systemd uses cgroups
--        CGROUPS y
--
--        # Latencytop
--        LATENCYTOP y
--
--        # Ubi for the mtd
--        MTD_UBI y
--        UBIFS_FS y
--        UBIFS_FS_XATTR y
--        UBIFS_FS_ADVANCED_COMPR y
--        UBIFS_FS_LZO y
--        UBIFS_FS_ZLIB y
--        UBIFS_FS_DEBUG n
--
--        # Kdb, for kernel troubles
--        KGDB y
--        KGDB_SERIAL_CONSOLE y
--        KGDB_KDB y
--      '';
--      makeFlags = [ "LOADADDR=0x0200000" ];
--      target = "uImage";
--      DTB = true; # Beyond 3.10
-+      DTB = true;
-+      autoModules = true;
-+      preferBuiltin = true;
-+      target = "zImage";
-     };
-     gcc = {
-       arch = "armv5te";
-@@ -407,7 +284,7 @@ rec {
-       if version == null then
-         pc
-       else if lib.versionOlder version "6" then
--        sheevaplug
-+        armv5tel-multiplatform
-       else if lib.versionOlder version "7" then
-         raspberrypi
-       else
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-index d69cc836a19e..5b670400ef43 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-@@ -25,7 +25,7 @@ lib.mapAttrs (n: make) (
-     # on how to request an upload.
-     # Sort following the sorting in `./default.nix` `bootstrapFiles` argument.
+   compress = "${_compressorExecutable} ${lib.escapeShellArgs _compressorArgsReal}";
+   contentsJSON = builtins.toJSON contents;
+@@ -95,8 +82,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     makeInitrdNGTool
+     cpio
+-  ]
+-  ++ lib.optional makeUInitrd ubootTools;
++  ];
  
--    armv5tel-unknown-linux-gnueabi = sheevaplug;
-+    armv5tel-unknown-linux-gnueabi = armv5tel-multiplatform;
-     armv6l-unknown-linux-gnueabihf = raspberryPi;
-     armv7l-unknown-linux-gnueabihf = armv7l-hf-multiplatform;
-     aarch64-unknown-linux-gnu = aarch64-multiplatform;
-diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
-index c5320f72a4bc..b4a007fa17e2 100644
---- a/pkgs/test/cross/default.nix
-+++ b/pkgs/test/cross/default.nix
-@@ -189,7 +189,7 @@ let
-     pkgs.pkgsLLVM.stdenv
-     pkgs.pkgsStatic.bash
-     pkgs.pkgsCross.arm-embedded.stdenv
--    pkgs.pkgsCross.sheevaplug.stdenv # for armv5tel
-+    pkgs.pkgsCross.armv5tel-multiplatform.stdenv
-     pkgs.pkgsCross.raspberryPi.stdenv # for armv6l
-     pkgs.pkgsCross.armv7l-hf-multiplatform.stdenv
-     pkgs.pkgsCross.m68k.stdenv
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index e264d1cf8590..cc0ab49a8c40 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -197,8 +197,8 @@ in
+   buildCommand = ''
+     mkdir -p ./root/{run,tmp,var/empty}
+@@ -109,13 +95,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     done
+     (cd root && find . -print0 | sort -z | cpio --quiet -o -H newc -R +0:+0 --reproducible --null | eval -- $compress >> "$out/initrd")
  
-   crossIphone32 = mapTestOnCross systems.examples.iphone32 darwinCommon;
+-    if [ -n "$makeUInitrd" ]; then
+-      mkimage -A "$uInitrdArch" -O linux -T ramdisk -C "$uInitrdCompression" -d "$out/initrd" $out/initrd.img
+-      # Compatibility symlink
+-      ln -sf "initrd.img" "$out/initrd"
+-    else
+-      ln -s "initrd" "$out/initrd$extension"
+-    fi
++    ln -s "initrd" "$out/initrd$extension"
+   '';
  
--  # Test some cross builds to the Sheevaplug
--  crossSheevaplugLinux = mapTestOnCross systems.examples.sheevaplug (
-+  # Test some cross builds to ARMv5
-+  armv5tel = mapTestOnCross systems.examples.armv5tel-multiplatform (
-     linuxCommon
-     // {
-       ubootSheevaplug = nativePlatforms;
-@@ -235,8 +235,6 @@ in
-   # Linux on armv7l-hf
-   armv7l-hf = mapTestOnCross systems.examples.armv7l-hf-multiplatform linuxCommon;
+   passthru = {
+diff --git a/pkgs/build-support/kernel/make-initrd.nix b/pkgs/build-support/kernel/make-initrd.nix
+index 364507ba8e7e..a6624486ffbe 100644
+--- a/pkgs/build-support/kernel/make-initrd.nix
++++ b/pkgs/build-support/kernel/make-initrd.nix
+@@ -10,18 +10,16 @@
+ # of algorithms.
+ let
+   # Some metadata on various compression programs, relevant to naming
+-  # the initramfs file and, if applicable, generating a u-boot image
+-  # from it.
++  # the initramfs file.
+   compressors = import ./initrd-compressor-meta.nix;
+   # Get the basename of the actual compression program from the whole
+-  # compression command, for the purpose of guessing the u-boot
++  # compression command, for the purpose of guessing the
+   # compression type and filename extension.
+   compressorName = fullCommand: builtins.elemAt (builtins.match "([^ ]*/)?([^ ]+).*" fullCommand) 1;
+ in
+ {
+   stdenvNoCC,
+   cpio,
+-  ubootTools,
+   lib,
+   pkgsBuildHost,
+   # Name of the derivation (not of the resulting file!)
+@@ -65,22 +63,13 @@ in
+   # symlinks to store paths.
+   prepend ? [ ],
  
--  pogoplug4 = mapTestOnCross systems.examples.pogoplug4 linuxCommon;
+-  # Whether to wrap the initramfs in a u-boot image.
+-  makeUInitrd ? stdenvNoCC.hostPlatform.linux-kernel.target or "dummy" == "uImage",
 -
-   # Linux on aarch64
-   aarch64 = mapTestOnCross systems.examples.aarch64-multiplatform linuxCommon;
-   aarch64-musl = mapTestOnCross systems.examples.aarch64-multiplatform-musl linuxCommon;
+-  # If generating a u-boot image, the architecture to use. The default
+-  # guess may not align with u-boot's nomenclature correctly, so it can
+-  # be overridden.
+-  # See https://gitlab.denx.de/u-boot/u-boot/-/blob/9bfb567e5f1bfe7de8eb41f8c6d00f49d2b9a426/common/image.c#L81-106 for a list.
+-  uInitrdArch ? stdenvNoCC.hostPlatform.linuxArch,
+-
+-  # The name of the compression, as recognised by u-boot.
+-  # See https://gitlab.denx.de/u-boot/u-boot/-/blob/9bfb567e5f1bfe7de8eb41f8c6d00f49d2b9a426/common/image.c#L195-204 for a list.
+-  # If this isn't guessed, you may want to complete the metadata above and send a PR :)
+-  uInitrdCompression ?
+-    _compressorMeta.ubootName
+-      or (throw "Unrecognised compressor ${_compressorName}, please specify uInitrdCompression"),
++  # Deprecated; remove in 27.05.
++  makeUInitrd ? null,
++  uInitrdArch ? null,
++  uInitrdCompression ? null,
+ }:
++assert lib.assertMsg (makeUInitrd == null && uInitrdArch == null && uInitrdCompression == null)
++  "makeInitrd: U‐Boot legacy image support has been removed as it is deprecated upstream and ARMv5 kernels no longer default to uImage";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+ 
+@@ -91,18 +80,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   inherit
+     name
+     extension
+-    makeUInitrd
+-    uInitrdArch
+     prepend
+     ;
+-  ${if makeUInitrd then "uInitrdCompression" else null} = uInitrdCompression;
+ 
+   builder = ./make-initrd.sh;
+ 
+   nativeBuildInputs = [
+     cpio
+-  ]
+-  ++ lib.optional makeUInitrd ubootTools;
++  ];
+ 
+   compress = "${_compressorExecutable} ${lib.escapeShellArgs _compressorArgsReal}";
+ 
+diff --git a/pkgs/build-support/kernel/make-initrd.sh b/pkgs/build-support/kernel/make-initrd.sh
+index f3bc977279b5..cc30ba0175db 100644
+--- a/pkgs/build-support/kernel/make-initrd.sh
++++ b/pkgs/build-support/kernel/make-initrd.sh
+@@ -36,10 +36,4 @@ done
+ (cd root && find * .[^.*] -exec touch -h -d '@1' '{}' +)
+ (cd root && find * .[^.*] -print0 | sort -z | cpio --quiet -o -H newc -R +0:+0 --reproducible --null | eval -- $compress >> "$out/initrd")
+ 
+-if [ -n "$makeUInitrd" ]; then
+-  mkimage -A "$uInitrdArch" -O linux -T ramdisk -C "$uInitrdCompression" -d "$out/initrd" $out/initrd.img
+-  # Compatibility symlink
+-  ln -sf "initrd.img" "$out/initrd"
+-else
+-  ln -s "initrd" "$out/initrd$extension"
+-fi
++ln -s "initrd" "$out/initrd$extension"
