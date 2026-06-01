@@ -1,108 +1,50 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ronnn" <ronnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsoap: 2.8.108 -> 2.8.142
-Date: Mon, 01 Jun 2026 15:10:40 +0000
-Message-ID: <526594.c4593903896@nixpkgs.nixlore.dev>
-In-Reply-To: <526594@nixpkgs.nixlore.dev>
-References: <526594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nono: 0.53.0 -> 0.59.0
+Date: Mon, 01 Jun 2026 15:14:30 +0000
+Message-ID: <526743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526594#issuecomment-4593903896
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526743
+X-GitHub-Login: ronnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+My first very simple nixpkgs contribution. Thanks for your review! 🙂
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 526594`
-Commit: `c43688dc45b198799f7e7d47b3c4d57030620ba3`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :fast_forward: 1 package marked as broken and skipped:
-
-- htcondor
-
-  :x: 1 package failed to build:
-
-- ns-3
-
-  :white_check_mark: 48 packages built:
-
-- apfelgrid
-- applgrid
-- davix-copy
-- gfal2
-- gfal2-util (python313Packages.gfal2-util)
-- gfal2-util.dist (python313Packages.gfal2-util.dist)
-- gsoap
-- hepmc3
-- herwig
-- python313Packages.fsspec-xrootd
-- python313Packages.fsspec-xrootd.dist
-- python313Packages.gfal2-python
-- python313Packages.gfal2-python.dist
-- python313Packages.hepmc3
-- rivet (python313Packages.rivet)
-- python313Packages.root
-- python313Packages.snakemake-storage-plugin-xrootd
-- python313Packages.snakemake-storage-plugin-xrootd.dist
-- python313Packages.xrootd
-- python313Packages.xrootd.dist
-- python314Packages.fsspec-xrootd
-- python314Packages.fsspec-xrootd.dist
-- python314Packages.gfal2-python
-- python314Packages.gfal2-python.dist
-- python314Packages.gfal2-util
-- python314Packages.gfal2-util.dist
-- python314Packages.hepmc3
-- python314Packages.rivet
-- python314Packages.root
-- python314Packages.xrootd
-- python314Packages.xrootd.dist
-- root
-- root.debug
-- rucio
-- rucio.dist
-- thepeg
-- voms
-- voms.bin
-- voms.dev
-- voms.etc
-- voms.man
-- xfitter
-- xrootd
-- xrootd.bin
-- xrootd.dev
-- xrootd.etc
-- xrootd.man
-- yoda-with-root
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-Error logs: `x86_64-linux`
-
-ns-3
-<pre>[ 98%] Building CXX object src/dsr/CMakeFiles/dsr.dir/helper/dsr-main-helper.cc.o
-[ 98%] Building CXX object src/dsr/CMakeFiles/dsr.dir/model/dsr-errorbuff.cc.o
-[ 99%] Building CXX object src/dsr/CMakeFiles/dsr.dir/model/dsr-maintain-buff.cc.o
-[ 99%] Building CXX object src/dsr/CMakeFiles/dsr.dir/model/dsr-gratuitous-reply-table.cc.o
-[ 99%] Building CXX object src/dsr/CMakeFiles/dsr.dir/model/dsr-network-queue.cc.o
-[ 99%] Building CXX object src/dsr/CMakeFiles/dsr.dir/model/dsr-option-header.cc.o
-[ 99%] Building CXX object src/dsr/CMakeFiles/dsr.dir/model/dsr-options.cc.o
-[ 99%] Building CXX object src/dsr/CMakeFiles/dsr.dir/model/dsr-passive-buff.cc.o
-[ 99%] Building CXX object src/dsr/CMakeFiles/dsr.dir/model/dsr-rcache.cc.o
-[ 99%] Building CXX object src/dsr/CMakeFiles/dsr.dir/model/dsr-routing.cc.o
-[ 99%] Building CXX object src/dsr/CMakeFiles/dsr.dir/model/dsr-rsendbuff.cc.o
-[ 99%] Building CXX object src/dsr/CMakeFiles/dsr.dir/model/dsr-rreq-table.cc.o
-[ 99%] Linking CXX shared library ../../lib/libns3.44-aodv.so
-cc1plus: all warnings being treated as errors
-make[2]: *** [src/lte/CMakeFiles/lte.dir/build.make:1689: src/lte/CMakeFiles/lte.dir/model/lte-ue-rrc.cc.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:3786: src/lte/CMakeFiles/lte.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-[ 99%] Linking CXX shared library ../../lib/libns3.44-dsdv.so
-[ 99%] Linking CXX shared library ../../lib/libns3.44-dsr.so
-make: *** [Makefile:136: all] Error 2</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/526743
+base-commit: b073113db11a07083792e7d5aefaaae012246286
