@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphviz: 12.2.1 -> 14.1.2
-Date: Mon, 01 Jun 2026 14:18:29 +0000
-Message-ID: <526573.merged.1780323509@nixpkgs.nixlore.dev>
-In-Reply-To: <526573@nixpkgs.nixlore.dev>
-References: <526573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages: remove legacy uses of dune_3
+Date: Mon, 01 Jun 2026 14:21:01 +0000
+Message-ID: <526626.r4401979110@nixpkgs.nixlore.dev>
+In-Reply-To: <526626@nixpkgs.nixlore.dev>
+References: <526626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526573
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526626#pullrequestreview-4401979110
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7e3ea972641a59b4382b0553d7d4927b2500f418.
+Approved.
+
+clean!
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
