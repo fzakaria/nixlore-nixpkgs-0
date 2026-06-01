@@ -1,50 +1,43 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firebase-tools: 15.18.0 -> 15.19.0
-Date: Mon, 01 Jun 2026 19:46:44 +0000
-Message-ID: <526846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firebase-tools: 15.18.0 -> 15.19.0
+Date: Mon, 01 Jun 2026 19:46:45 +0000
+Message-ID: <526846.patch.cd37a9baadbf@nixpkgs.nixlore.dev>
+In-Reply-To: <526846@nixpkgs.nixlore.dev>
+References: <526846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526846/commits/cd37a9baadbfbd772d1dee2d5bf85f33d5c1a42f
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simple version bump
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526846
-base-commit: bd5013ff64c00fb0c6192a6e15ddc25a296913b9
+ pkgs/by-name/fi/firebase-tools/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fi/firebase-tools/package.nix b/pkgs/by-name/fi/firebase-tools/package.nix
+index 990743c533c3..d630bcd13632 100644
+--- a/pkgs/by-name/fi/firebase-tools/package.nix
++++ b/pkgs/by-name/fi/firebase-tools/package.nix
+@@ -11,17 +11,17 @@
+ 
+ buildNpmPackage rec {
+   pname = "firebase-tools";
+-  version = "15.18.0";
++  version = "15.19.0";
+   nodejs = nodejs_22;
+ 
+   src = fetchFromGitHub {
+     owner = "firebase";
+     repo = "firebase-tools";
+     tag = "v${version}";
+-    hash = "sha256-bsCBDiHOkov3OgjGy29wmZVXDBX6AmH34wNYOPve6uI=";
++    hash = "sha256-DTna7ILnAs35V5lAvYVHy0zoy6T60Xo6CSj/PbapxoI=";
+   };
+ 
+-  npmDepsHash = "sha256-qJezxPI1ao6/G4Ku7qjOFbdEaJohAH+7DWeP9QY/jOs=";
++  npmDepsHash = "sha256-h2YiTdzi36ozDmhxx15QqK7z13ofef4vhIcEj3R6Pwg=";
+ 
+   # No more package-lock.json in upstream src
+   postPatch = ''
