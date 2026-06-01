@@ -1,49 +1,49 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Aider-AI Aider Architect Mode auth.py editor_coder.run code injection
-Date: Mon, 01 Jun 2026 09:38:25 +0000
-Message-ID: <526678@nixpkgs.nixlore.dev>
+Subject: Assimp UV Channel FBXExporter.cpp WriteObjects divide by zero
+Date: Mon, 01 Jun 2026 09:38:27 +0000
+Message-ID: <526679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526679
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-10175](https://nvd.nist.gov/vuln/detail/CVE-2026-10175)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1806)
-- affected package maintainers: cc @yzx9, @happysalada
+- [CVE-2026-10201](https://nvd.nist.gov/vuln/detail/CVE-2026-10201)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1807)
 
 ## Description
 
-A security flaw has been discovered in Aider-AI Aider 0.86.3. Affected by this vulnerability is the function editor_coder.run of the file auth.py of the component Architect Mode. Performing a manipulation results in code injection. Remote exploitation of the attack is possible. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.
+A vulnerability was determined in Assimp up to 6.0.4. This vulnerability affects the function FBXExporter::WriteObjects of the file FBXExporter.cpp of the component UV Channel Handler. Executing a manipulation can lead to divide by zero. The attack needs to be launched locally. The exploit has been publicly disclosed and may be utilized. Applying a patch is advised to resolve this issue. The project tagged the reported issue as bug.
 
 ## References
 
-- [VDB-367456 | Aider-AI Aider Architect Mode auth.py editor_coder.run code injection](https://vuldb.com/vuln/367456) (`vdb-entry`, `technical-description`)
-- https://github.com/Aider-AI/aider/issues/5058 (`issue-tracking`, `exploit`)
+- [VDB-367481 | Assimp UV Channel FBXExporter.cpp WriteObjects divide by zero](https://vuldb.com/vuln/367481) (`vdb-entry`, `technical-description`)
+- https://github.com/assimp/assimp/issues/6613 (`issue-tracking`)
+- https://github.com/user-attachments/files/27153727/poc.zip (`exploit`)
 
-**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
+**1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Exploit Maturity (E): POC (P)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -59,18 +59,7 @@ A security flaw has been discovered in Aider-AI Aider 0.86.3. Affected by this v
 - Availability Req. (AR): Not Defined (X)
 
 Affected packages
-- `aider-chat` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
-- `aider-chat-full` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
-- `pkgsRocm.aider-chat` (0.86.1@nixos-unstable)
-- `aider-chat-with-help` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
-- `aider-chat-with-bedrock` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
-- `aider-chat-with-browser` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
-- `pkgsRocm.aider-chat-full` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
-- `aider-chat-with-playwright` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
-- `pkgsRocm.aider-chat-with-help` (0.86.1@nixos-25.11, 0.86.1@nixos-unstable)
-- `pkgsRocm.aider-chat-with-bedrock` (0.86.1@nixos-unstable)
-- `pkgsRocm.aider-chat-with-browser` (0.86.1@nixos-unstable)
-- `pkgsRocm.aider-chat-with-playwright` (0.86.1@nixos-unstable)
+- `assimp` (6.0.2@nixos-25.11, 6.0.4@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/526678
+GitHub: https://github.com/NixOS/nixpkgs/issues/526679
