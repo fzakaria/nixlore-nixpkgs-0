@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.proton-vpn-local-agent: 1.6.1 -> 1.6.2
-Date: Mon, 01 Jun 2026 19:10:22 +0000
-Message-ID: <526199.r4403934104@nixpkgs.nixlore.dev>
-In-Reply-To: <526199@nixpkgs.nixlore.dev>
-References: <526199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msgpack-c: 6.1.0 -> 7.0.0
+Date: Mon, 01 Jun 2026 19:10:25 +0000
+Message-ID: <526177.merged.1780341025@nixpkgs.nixlore.dev>
+In-Reply-To: <526177@nixpkgs.nixlore.dev>
+References: <526177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526199#pullrequestreview-4403934104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526177
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 717e6d007af0b462f3ffc5e0c36c46a8e1ea8bb4.
