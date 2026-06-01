@@ -1,24 +1,31 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] maintainers/github-teams.json: Automated sync
-Date: Mon, 01 Jun 2026 21:27:13 +0000
-Message-ID: <526881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 01 Jun 2026 21:27:14 +0000
+Message-ID: <526881.patch.191a89a79b8b@nixpkgs.nixlore.dev>
+In-Reply-To: <526881@nixpkgs.nixlore.dev>
+References: <526881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526881/commits/191a89a79b8bfe3cfd41b5b4837defadf327165d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #526866.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5dca05f1d0639ae5bf7140994aeb7a5732a61bd1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526881
-base-commit: fb1c79923b3fa69ee910711174c189181fdbc37f
+ maintainers/github-teams.json | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+index 6ef8ff8e70a9..baa4550e5f8a 100644
+--- a/maintainers/github-teams.json
++++ b/maintainers/github-teams.json
+@@ -935,6 +935,7 @@
+       "infinisil": 20525370
+     },
+     "members": {
++      "andir": 638836,
+       "pyrox0": 35778371
+     },
+     "name": "Security review"
