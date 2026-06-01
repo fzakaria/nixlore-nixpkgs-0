@@ -1,15 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_[Backport_release-25.11]_nixfmt:_1.2.0_?= =?utf-8?q?=E2=86=92_1.3.1?=
-Date: Mon, 01 Jun 2026 12:57:35 +0000
-Message-ID: <526673.merged.1780318655@nixpkgs.nixlore.dev>
-In-Reply-To: <526673@nixpkgs.nixlore.dev>
-References: <526673@nixpkgs.nixlore.dev>
+Subject: Re: eigen_5: unknown target install-doc on musl
+Date: Mon, 01 Jun 2026 12:59:21 +0000
+Message-ID: <526648.c4592803118@nixpkgs.nixlore.dev>
+In-Reply-To: <526648@nixpkgs.nixlore.dev>
+References: <526648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526673
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526648#issuecomment-4592803118
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 26c310a50f1ded4113410eaec08dfe35e2f90031.
+> [(lib.cmakeBool "EIGEN_BUILD_DOC" true)];
+
+Yes, that fixed the issue!
