@@ -1,33 +1,50 @@
-From: "sim" <sim@deuxfleurs.fr>
+From: "nelind3" <nelind3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onioncircuits: add missing dependency
-Date: Mon, 01 Jun 2026 21:41:02 +0000
-Message-ID: <526884.patch.fb4f51c5dc75@nixpkgs.nixlore.dev>
-In-Reply-To: <526884@nixpkgs.nixlore.dev>
-References: <526884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {tranquil-pds, tranquil-pds-frontend}: 0.6.3 -> 0.6.4
+Date: Mon, 01 Jun 2026 21:41:48 +0000
+Message-ID: <526885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526884/commits/fb4f51c5dc757457d5542218909dd41e29ecb83b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526885
+X-GitHub-Login: nelind3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missing `pycountry` dependency prevents the package to run.
+bump tranquil-pds and frontend to 0.6.4
 
-(cherry picked from commit a74c641b38ccb4ad6a7c50c121022016306d959b)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/on/onioncircuits/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/on/onioncircuits/package.nix b/pkgs/by-name/on/onioncircuits/package.nix
-index 40607c3f08a1..10b5fa1689f3 100644
---- a/pkgs/by-name/on/onioncircuits/package.nix
-+++ b/pkgs/by-name/on/onioncircuits/package.nix
-@@ -35,6 +35,7 @@ python3.pkgs.buildPythonApplication rec {
-   dependencies = with python3.pkgs; [
-     pygobject3
-     stem
-+    pycountry
-   ];
- 
-   postInstall = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/526885
+base-commit: 59a8d069a0734c763e712db48a0b7eab6a9c1a3f
