@@ -1,50 +1,50 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Assimp TF File glTF2Importer.cpp ImportEmbeddedTextures null pointer dereference
-Date: Mon, 01 Jun 2026 09:38:39 +0000
-Message-ID: <526685@nixpkgs.nixlore.dev>
+Subject: OFFIS DCMTK dcmqrscp dcmqrdbi.cc deleteOldestImages heap-based overflow
+Date: Mon, 01 Jun 2026 09:38:41 +0000
+Message-ID: <526686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526686
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-10197](https://nvd.nist.gov/vuln/detail/CVE-2026-10197)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1813)
+- [CVE-2026-10194](https://nvd.nist.gov/vuln/detail/CVE-2026-10194)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1814)
+- affected package maintainers: cc @iimog
 
 ## Description
 
-A vulnerability was detected in Assimp up to 6.0.4. Affected is the function glTF2Importer::ImportEmbeddedTextures in the library code/AssetLib/glTF2/glTF2Importer.cpp of the component TF File Handler. The manipulation results in null pointer dereference. The attack is only possible with local access. The exploit is now public and may be used. It is advisable to implement a patch to correct this issue. The pull request to fix this issue awaits acceptance.
+A weakness has been identified in OFFIS DCMTK 3.7.0. This affects the function DcmQueryRetrieveIndexDatabaseHandle::deleteOldestImages of the file dcmqrdb/libsrc/dcmqrdbi.cc of the component dcmqrscp. Executing a manipulation can lead to heap-based buffer overflow. The attack may be launched remotely. This patch is called 0f78a4ef6f645ea5530166e445e5436a5de58e75. A patch should be applied to remediate this issue.
 
 ## References
 
-- [VDB-367477 | Assimp TF File glTF2Importer.cpp ImportEmbeddedTextures null pointer dereference](https://vuldb.com/vuln/367477) (`vdb-entry`, `technical-description`)
-- https://github.com/assimp/assimp/issues/6608 (`issue-tracking`)
-- https://github.com/user-attachments/files/27193894/poc.zip (`exploit`)
-- https://github.com/assimp/assimp/pull/6645 (`patch`, `issue-tracking`)
+- [VDB-367475 | OFFIS DCMTK dcmqrscp dcmqrdbi.cc deleteOldestImages heap-based overflow](https://vuldb.com/vuln/367475) (`vdb-entry`, `technical-description`)
+- [Submit #821029 | DCMTK v3.7.0+ DEV Heap-based Buffer Overflow](https://vuldb.com/submit/821029) (`third-party-advisory`)
+- https://git.dcmtk.org/?p=dcmtk.git;a=commit;h=0f78a4ef6f645ea5530166e445e5436a5de58e75 (`patch`, `broken-link`)
 
-**1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:X
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
 - Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): POC (P)
-- Modified Attack Vector (MAV): Local (L)
+- Exploit Maturity (E): Not Defined (X)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
 - Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -60,7 +60,7 @@ A vulnerability was detected in Assimp up to 6.0.4. Affected is the function glT
 - Availability Req. (AR): Not Defined (X)
 
 Affected packages
-- `assimp` (6.0.2@nixos-25.11, 6.0.4@nixos-unstable)
+- `dcmtk` (3.6.9@nixos-25.11, 3.6.9@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/526685
+GitHub: https://github.com/NixOS/nixpkgs/issues/526686
