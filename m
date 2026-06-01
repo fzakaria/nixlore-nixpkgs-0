@@ -1,34 +1,27 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] linux_5_10: 5.10.257 -> 5.10.258
-Date: Mon, 01 Jun 2026 22:41:01 +0000
-Message-ID: <526911.patch.1bf4245a9b52@nixpkgs.nixlore.dev>
-In-Reply-To: <526911@nixpkgs.nixlore.dev>
-References: <526911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kotofetch: init at 0.2.22
+Date: Mon, 01 Jun 2026 22:42:24 +0000
+Message-ID: <526870.rc3337572390@nixpkgs.nixlore.dev>
+In-Reply-To: <526870.patch.cad2211b6741@nixpkgs.nixlore.dev>
+References: <526870@nixpkgs.nixlore.dev> <526870.patch.cad2211b6741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526911/commits/1bf4245a9b5237de8bba263aef5c58419ef40dfa
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526870#discussion_r3337572390
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d07b0d9dacbe69dd061c3d738b60c58e9a9db9f4)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ko/kotofetch/package.nix b/pkgs/by-name/ko/kotofetch/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    owner = "hxpe-dev";
+> +    repo = "kotofetch";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-aY8HRKSHLQKjl4b7v5q3SeNMc+GJPnE2XVrEsl+nGR0=";
+> +  };
+> +
+> +  cargoHash = "sha256-r36x/I/RaIWFEoDYXf3edpLeqGvEyozhT4EuCTSEe/k=";
+> +
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index eac04ed0a54b..f2e87f79b99c 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -15,8 +15,8 @@
-         "lts": true
-     },
-     "5.10": {
--        "version": "5.10.257",
--        "hash": "sha256:1lghcrxc1fqarvym03jrcda2a3labc887ci9yjqgbmv3nphzvc88",
-+        "version": "5.10.258",
-+        "hash": "sha256:1rdldzb3g33v6zvcmxafqpkjgqpp4n5qlxwb77wfd5jpzhgcnz4y",
-         "lts": true
-     },
-     "6.6": {
+sorry, meant to add this in the first round, but could you also add `versionCheckHook`? https://github.com/NixOS/nixpkgs/blob/master/doc/hooks/versionCheckHook.section.md
