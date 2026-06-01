@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
-Date: Mon, 01 Jun 2026 21:03:22 +0000
-Message-ID: <526866.patch.5dca05f1d063@nixpkgs.nixlore.dev>
-In-Reply-To: <526866@nixpkgs.nixlore.dev>
-References: <526866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moosefs: migrate fuse2 -> fuse3
+Date: Mon, 01 Jun 2026 21:06:10 +0000
+Message-ID: <526675.merged.1780347970@nixpkgs.nixlore.dev>
+In-Reply-To: <526675@nixpkgs.nixlore.dev>
+References: <526675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526866/commits/5dca05f1d0639ae5bf7140994aeb7a5732a61bd1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526675
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/github-teams.json | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 6ef8ff8e70a9..baa4550e5f8a 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -935,6 +935,7 @@
-       "infinisil": 20525370
-     },
-     "members": {
-+      "andir": 638836,
-       "pyrox0": 35778371
-     },
-     "name": "Security review"
+Merged into master as d034350f6970025f12cf69cf22520b480f671899.
