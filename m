@@ -1,27 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firebase-tools: 15.18.0 -> 15.19.0
-Date: Mon, 01 Jun 2026 19:55:59 +0000
-Message-ID: <526846.c4595989955@nixpkgs.nixlore.dev>
-In-Reply-To: <526846@nixpkgs.nixlore.dev>
-References: <526846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cantools: 41.4.3 -> 45.1.0
+Date: Mon, 01 Jun 2026 19:56:40 +0000
+Message-ID: <526845.r4404228539@nixpkgs.nixlore.dev>
+In-Reply-To: <526845@nixpkgs.nixlore.dev>
+References: <526845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526846#issuecomment-4595989955
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526845#pullrequestreview-4404228539
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 526846`
-Commit: `cd37a9baadbfbd772d1dee2d5bf85f33d5c1a42f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- firebase-tools
+diskcache is now optional.
