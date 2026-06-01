@@ -1,19 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ale-py: fix darwin build
-Date: Mon, 01 Jun 2026 22:32:10 +0000
-Message-ID: <526693.r4405120323@nixpkgs.nixlore.dev>
-In-Reply-To: <526693@nixpkgs.nixlore.dev>
-References: <526693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gearboy: 3.8.4 -> 3.8.6
+Date: Mon, 01 Jun 2026 22:33:21 +0000
+Message-ID: <526904.r4405124339@nixpkgs.nixlore.dev>
+In-Reply-To: <526904@nixpkgs.nixlore.dev>
+References: <526904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526693#pullrequestreview-4405120323
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526904#pullrequestreview-4405124339
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks!
+@NixOS/nixpkgs-merge-bot merge
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: nekowinston <nekowinston@users.noreply.github.com>
