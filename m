@@ -1,17 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pihole-ftl: fix setup script to add allow and block lists
-Date: Sat, 23 May 2026 21:47:51 +0000
-Message-ID: <501100.c4526610661@nixpkgs.nixlore.dev>
-In-Reply-To: <501100@nixpkgs.nixlore.dev>
-References: <501100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oscgoesbrrr: init at 2.1.20
+Date: Mon, 01 Jun 2026 01:05:33 +0000
+Message-ID: <501153.c4588829561@nixpkgs.nixlore.dev>
+In-Reply-To: <501153@nixpkgs.nixlore.dev>
+References: <501153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501100#issuecomment-4526610661
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501153#issuecomment-4588829561
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I deleted everything under /var/lib/pihole that starts with gravity and the first restart of pihole-ftl-setup works but the second does not and yields the same error.
-
-Same here
+Seems 2.1.15 is out, would be good to address the prior feedback as well
