@@ -1,17 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: eigen_5: unknown target install-doc on musl
-Date: Mon, 01 Jun 2026 07:59:51 +0000
-Message-ID: <526648.c4590639912@nixpkgs.nixlore.dev>
-In-Reply-To: <526648@nixpkgs.nixlore.dev>
-References: <526648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flash-attn-4: init at 4.0.0.beta15
+Date: Mon, 01 Jun 2026 08:08:44 +0000
+Message-ID: <526592.c4590706900@nixpkgs.nixlore.dev>
+In-Reply-To: <526592@nixpkgs.nixlore.dev>
+References: <526592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526648#issuecomment-4590639912
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526592#issuecomment-4590706900
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report. It seems that eigen detect cross compilation and deactivate doc generation in that case : https://gitlab.com/libeigen/eigen/-/blob/5.0.1/CMakeLists.txt?ref_type=tags#L77
-
-Can you try with `cmakeFlags = [(lib.cmakeBool "EIGEN_BUILD_DOC" true)];`, to see if that fix your use case ?
+Let's continue in https://github.com/NixOS/nixpkgs/pull/525633.
