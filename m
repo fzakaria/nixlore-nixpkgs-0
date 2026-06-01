@@ -1,15 +1,17 @@
-From: "sim-random" <sim-random@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onioncircuits: add missing dependency
-Date: Mon, 01 Jun 2026 09:54:00 +0000
-Message-ID: <516672.c4591469211@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jun 2026 09:59:00 +0000
+Message-ID: <516672.c4591513554@nixpkgs.nixlore.dev>
 In-Reply-To: <516672@nixpkgs.nixlore.dev>
 References: <516672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516672#issuecomment-4591469211
-X-GitHub-Login: sim-random
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516672#issuecomment-4591513554
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, what is the next step to get this merged?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6998
