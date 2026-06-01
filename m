@@ -1,29 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-python-client: 0.28.4 -> 0.29.0
-Date: Mon, 01 Jun 2026 09:31:24 +0000
-Message-ID: <526651.c4591293302@nixpkgs.nixlore.dev>
-In-Reply-To: <526651@nixpkgs.nixlore.dev>
-References: <526651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noiz2sa: init at 0.52
+Date: Mon, 01 Jun 2026 09:31:41 +0000
+Message-ID: <526632.r4399993053@nixpkgs.nixlore.dev>
+In-Reply-To: <526632@nixpkgs.nixlore.dev>
+References: <526632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526651#issuecomment-4591293302
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526632#pullrequestreview-4399993053
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@konradmalik wants to merge this PR.
+Changes requested.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: konradmalik is a maintainer of all touched packages on the master branch.
+This PR should consist of only two commits:
+1. `maintainers: add rattboi`
+2. `noiz2sa: init at 0.52`
+Squash accordignly
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+
+Few comments in case you want to go through with this PR. But I does seem to me that this package doesn't meet the requirements for nixpkgs (see https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package).
