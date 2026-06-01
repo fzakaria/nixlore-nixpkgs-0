@@ -1,54 +1,62 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mistral-vibe: 2.12.1 -> 2.13.0
-Date: Mon, 01 Jun 2026 16:35:11 +0000
-Message-ID: <526776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mistral-vibe: 2.12.1 -> 2.13.0
+Date: Mon, 01 Jun 2026 16:35:12 +0000
+Message-ID: <526776.patch.ce2e4f3b10eb@nixpkgs.nixlore.dev>
+In-Reply-To: <526776@nixpkgs.nixlore.dev>
+References: <526776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526776/commits/ce2e4f3b10eb5204d826f512821cbbac3adaebe1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/mistralai/mistral-vibe/compare/v2.12.1...v2.13.0
+
 Changelog: https://github.com/mistralai/mistral-vibe/blob/v2.13.0/CHANGELOG.md
-
-cc @shikanime @mana-byte
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526776
-base-commit: 825893e51ccb24ed441da13c8dae87e07729afaa
+ pkgs/by-name/mi/mistral-vibe/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
+index 3c8025e22034..04442dfcfe9c 100644
+--- a/pkgs/by-name/mi/mistral-vibe/package.nix
++++ b/pkgs/by-name/mi/mistral-vibe/package.nix
+@@ -28,7 +28,7 @@ let
+ in
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mistral-vibe";
+-  version = "2.12.1";
++  version = "2.13.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -36,7 +36,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "mistralai";
+     repo = "mistral-vibe";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-aMh1gVTsK8rDe9DVGjFci40OizCln4lDKCN/Vz+6vAs=";
++    hash = "sha256-N4VkqsqcjJfRJwShs5JGyoeGXgc8Ioa0M3UZbO68z0A=";
+   };
+ 
+   build-system = with python3Packages; [
+@@ -128,6 +128,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       tomli-w
+       tree-sitter
+       tree-sitter-bash
++      truststore
+       typing-extensions
+       typing-inspection
+       uc-micro-py
+@@ -159,6 +160,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   versionCheckKeepEnvironment = [ "HOME" ];
+ 
+   disabledTests = [
++    # vibe.core.llm.exceptions.BackendError: LLM backend error [mock-provider]
++    # reason: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Missing Authority Key Identifier (_ssl.c:1032)
++    "test_generic_backend_streaming_uses_ssl_cert_file"
++
+     # Fail in the sandbox
+     # vibe.core.audio_recorder.audio_recorder_port.NoAudioInputDeviceError: No audio input device available
+     "test_audio_stream_yields_chunks"
