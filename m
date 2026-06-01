@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: drop gnu64_simplekernel
-Date: Sun, 31 May 2026 22:50:34 +0000
-Message-ID: <525836.merged.1780267834@nixpkgs.nixlore.dev>
-In-Reply-To: <525836@nixpkgs.nixlore.dev>
-References: <525836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefoxpwa: fix build failure with wrapper
+Date: Mon, 01 Jun 2026 00:08:13 +0000
+Message-ID: <525720.c4588644664@nixpkgs.nixlore.dev>
+In-Reply-To: <525720@nixpkgs.nixlore.dev>
+References: <525720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525836
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525720#issuecomment-4588644664
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21c13a046274bf063e52fddb6fe55f351770c4d7.
+@woffs `thunderbird-bin` is fixed here https://github.com/NixOS/nixpkgs/pull/525433 (https://github.com/NixOS/nixpkgs/pull/525433/changes/0820f8c4f8673c16c8959949ff84d852291d4a6f)
+
+Setting `libName` might be better than creating an empty directory if we can.
