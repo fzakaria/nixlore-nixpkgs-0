@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python3Packages.unittestCheckHook: add some structural flag support
-Date: Mon, 01 Jun 2026 18:05:09 +0000
-Message-ID: <525430.r4403515817@nixpkgs.nixlore.dev>
-In-Reply-To: <525430@nixpkgs.nixlore.dev>
-References: <525430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_13_3: init at 13.3.0
+Date: Mon, 01 Jun 2026 18:22:02 +0000
+Message-ID: <525130.r4403645358@nixpkgs.nixlore.dev>
+In-Reply-To: <525130@nixpkgs.nixlore.dev>
+References: <525130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525430#pullrequestreview-4403515817
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525130#pullrequestreview-4403645358
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have the time to thoroughly review this, but gave it a quick readthrough.
+Approved.
 
-I think the concept makes sense, so :+1:.
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
