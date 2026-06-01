@@ -1,284 +1,140 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] nixos-rebuild-ng: introduce Elevator abstraction
-Date: Mon, 01 Jun 2026 16:27:27 +0000
-Message-ID: <526774.patch.59cdf0f127dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] nixos-rebuild-ng: run_wrapper: delegate sudo wrapping to Elevator
+Date: Mon, 01 Jun 2026 16:27:28 +0000
+Message-ID: <526774.patch.b9a7b55898b8@nixpkgs.nixlore.dev>
 In-Reply-To: <526774@nixpkgs.nixlore.dev>
 References: <526774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526774/commits/59cdf0f127dd6bbbcfe044bbe17f2b7ed951c9a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526774/commits/b9a7b55898b8d3a671694a60ba2a8b8634832c2c
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds elevate.py with an Elevator base, NoElevator and SudoElevator.
-Nothing uses it yet. This is a pure addition so the next commit can
-swap run_wrapper over without mixing new code with the move.
+Replaces the inline sudo command assembly with calls into the Elevator
+introduced in the previous commit. The `sudo: bool` parameter is kept
+as a temporary shim that constructs a SudoElevator internally, so no
+caller or test changes are needed and the existing test suite proves
+the move is behaviour-preserving.
 
-The SudoElevator wrapping is byte-for-byte what run_wrapper currently
-emits (including NIX_SUDOOPTS handling), so behaviour is unchanged
-once the switch happens.
-
-Motivated by #507054: threading a second `run0: bool` alongside
-`sudo: bool` through every signature does not scale and makes invalid
-combinations representable.
+The shim is removed in the next commit.
 ---
- .../src/nixos_rebuild/elevate.py              | 190 ++++++++++++++++++
- .../src/tests/test_elevate.py                 |  50 +++++
- 2 files changed, 240 insertions(+)
- create mode 100644 pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/elevate.py
- create mode 100644 pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_elevate.py
+ .../src/nixos_rebuild/process.py              | 57 ++++++++-----------
+ 1 file changed, 24 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/elevate.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/elevate.py
-new file mode 100644
-index 000000000000..e75fd099d678
---- /dev/null
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/elevate.py
-@@ -0,0 +1,190 @@
-+"""Privilege-elevation backends for activation commands.
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
+index 9f6baaa178a9..3a0bd047a5d9 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
+@@ -12,6 +12,7 @@ from ipaddress import AddressValueError, IPv6Address
+ from typing import Final, Literal, Self, TextIO, TypedDict, Unpack, override
+ 
+ from . import tmpdir
++from .elevate import NO_ELEVATOR, Elevator, SudoElevator
+ 
+ logger: Final = logging.getLogger(__name__)
+ 
+@@ -130,10 +131,16 @@ def run_wrapper(
+     env: Mapping[str, EnvValue] | None = None,
+     append_local_env: Mapping[str, str] | None = None,
+     remote: Remote | None = None,
++    elevate: Elevator = NO_ELEVATOR,
+     sudo: bool = False,
+     **kwargs: Unpack[RunKwargs],
+ ) -> subprocess.CompletedProcess[str]:
+     "Wrapper around `subprocess.run` that supports extra functionality."
++    # Back-compat shim while callers are migrated to ``elevate=``;
++    # removed in the next commit.
++    if sudo:
++        elevate = SudoElevator(password=remote.sudo_password if remote else None)
 +
-+An :class:`Elevator` describes how to wrap a command so it runs as root,
-+both on the local machine and on a remote target host over SSH (where no
-+controlling terminal is available), and how to feed it a pre-supplied
-+password when the backend supports that. ``run_wrapper`` and its callers
-+carry a single ``elevate: Elevator`` value and let it produce the command
-+prefix and stdin.
-+"""
-+
-+from __future__ import annotations
-+
-+import os
-+import shlex
-+from abc import ABC, abstractmethod
-+from dataclasses import dataclass, field, replace
-+from enum import Enum
-+from typing import Final, Self, override
-+
-+
-+@dataclass(frozen=True)
-+class Wrapped:
-+    """Result of wrapping a command for elevation."""
-+
-+    #: Arguments to prepend to the command. Kept as ``list[str]`` rather than
-+    #: the wider ``process.Args`` because elevators only ever prepend plain
-+    #: strings; callers splice this into their existing ``Args`` list.
-+    prefix: list[str]
-+    #: Text to send on the wrapped command's stdin (typically a password
-+    #: followed by a newline), or ``None`` to leave stdin alone.
-+    stdin: str | None = None
-+
-+
-+class Elevator(ABC):
-+    """How to gain root for activation commands."""
-+
-+    #: CLI name, e.g. ``sudo`` or ``run0``.
-+    name: str
-+
-+    @property
-+    def elevates(self) -> bool:
-+        """Whether this elevator actually changes privileges.
-+
-+        ``run_wrapper`` uses this to decide between passing ``env`` to
-+        :func:`subprocess.run` directly (unprivileged local case) and
-+        injecting it via ``env -i`` inside the wrapped command (where the
-+        elevator may otherwise scrub the environment).
-+        """
-+        return True
-+
-+    @abstractmethod
-+    def wrap_local(self) -> Wrapped:
-+        """Wrap a command run on the local machine."""
-+
-+    @abstractmethod
-+    def wrap_remote(self) -> Wrapped:
-+        """Wrap a command run on a target host over SSH.
-+
-+        The remote side has no controlling terminal, so backends that need
-+        interactive prompts must either accept a pre-supplied password
-+        (see :meth:`with_password`) or rely on a passwordless policy on
-+        the target.
-+        """
-+
-+    @abstractmethod
-+    def with_password(self, password: str) -> Self:
-+        """Return a copy that will feed *password* to the backend.
-+
-+        Backends that have no stdin path for credentials must raise
-+        :class:`ElevateError` with a hint pointing at the alternative
-+        (e.g. a polkit rule).
-+        """
-+
-+    def on_remote_failure(self) -> str | None:
-+        """Optional hint to print when a remote elevated command fails."""
-+        return None
-+
-+
-+class ElevateError(Exception):
-+    """Raised for invalid elevator/flag combinations."""
-+
-+
-+@dataclass(frozen=True)
-+class NoElevator(Elevator):
-+    name: str = "none"
-+
-+    @property
-+    @override
-+    def elevates(self) -> bool:
-+        return False
-+
-+    @override
-+    def wrap_local(self) -> Wrapped:
-+        return Wrapped(prefix=[])
-+
-+    @override
-+    def wrap_remote(self) -> Wrapped:
-+        return Wrapped(prefix=[])
-+
-+    @override
-+    def with_password(self, password: str) -> Self:
-+        raise ElevateError(
-+            "--ask-elevate-password requires --elevate to select an elevation method"
-+        )
-+
-+
-+@dataclass(frozen=True)
-+class SudoElevator(Elevator):
-+    """Wrap with ``sudo``, optionally feeding the password on stdin.
-+
-+    Extra arguments come from ``NIX_SUDOOPTS`` for backwards
-+    compatibility with the previous implementation in ``run_wrapper``.
-+    """
-+
-+    name: str = "sudo"
-+    password: str | None = None
-+    extra_opts: list[str] = field(
-+        default_factory=lambda: shlex.split(os.getenv("NIX_SUDOOPTS", ""))
-+    )
-+
-+    @override
-+    def wrap_local(self) -> Wrapped:
-+        # Local sudo can prompt on /dev/tty itself, so the password is
-+        # only piped when one was supplied explicitly.
-+        return self._wrap()
-+
-+    @override
-+    def wrap_remote(self) -> Wrapped:
-+        return self._wrap()
-+
-+    def _wrap(self) -> Wrapped:
-+        if self.password is not None:
-+            return Wrapped(
-+                prefix=["sudo", "--prompt=", "--stdin", *self.extra_opts],
-+                stdin=self.password + "\n",
-+            )
-+        return Wrapped(prefix=["sudo", *self.extra_opts])
-+
-+    @override
-+    def with_password(self, password: str) -> Self:
-+        return replace(self, password=password)
-+
-+    @override
-+    def on_remote_failure(self) -> str | None:
-+        if self.password is None:
-+            return (
-+                "while running command with remote sudo, did you forget to "
-+                "use --ask-elevate-password?"
-+            )
-+        return None
-+
-+
-+class ElevatorKind(Enum):
-+    """CLI-selectable elevation backends.
-+
-+    The enum *value* is the :class:`Elevator` subclass to instantiate,
-+    ``str(member)`` is what ``--elevate`` accepts on the command line.
-+    Extended by later commits.
-+    """
-+
-+    NONE = NoElevator
-+    SUDO = SudoElevator
-+
-+    @override
-+    def __str__(self) -> str:
-+        return self.name.lower()
-+
-+    def make(self) -> Elevator:
-+        """Instantiate a fresh, unparameterised elevator of this kind."""
-+        cls: type[Elevator] = self.value
-+        return cls()
-+
-+    @classmethod
-+    def choices(cls) -> list[str]:
-+        """All ``--elevate`` values, for argparse ``choices=``."""
-+        return [str(m) for m in cls]
-+
-+    @classmethod
-+    def from_name(cls, name: str) -> Elevator:
-+        try:
-+            return cls[name.upper()].make()
-+        except KeyError:
-+            raise ElevateError(
-+                f"unknown elevation method {name!r}, choose from: "
-+                + ", ".join(cls.choices())
-+            ) from None
-+
-+
-+#: Singleton used as the default ``elevate=`` argument throughout.
-+NO_ELEVATOR: Final[Elevator] = NoElevator()
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_elevate.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_elevate.py
-new file mode 100644
-index 000000000000..349d36827448
---- /dev/null
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_elevate.py
-@@ -0,0 +1,50 @@
-+import pytest
-+from pytest import MonkeyPatch
-+
-+import nixos_rebuild.elevate as e
-+
-+
-+def test_no_elevator() -> None:
-+    n = e.NoElevator()
-+    assert not n.elevates
-+    assert n.wrap_local() == e.Wrapped(prefix=[])
-+    assert n.wrap_remote() == e.Wrapped(prefix=[])
-+    with pytest.raises(e.ElevateError):
-+        n.with_password("x")
-+
-+
-+def test_sudo_elevator(monkeypatch: MonkeyPatch) -> None:
-+    monkeypatch.delenv("NIX_SUDOOPTS", raising=False)
-+
-+    s = e.SudoElevator()
-+    assert s.elevates
-+    assert s.wrap_local() == e.Wrapped(prefix=["sudo"])
-+    assert s.wrap_remote() == e.Wrapped(prefix=["sudo"])
-+    assert s.on_remote_failure() is not None
-+
-+    sp = s.with_password("hunter2")
-+    assert sp.wrap_remote() == e.Wrapped(
-+        prefix=["sudo", "--prompt=", "--stdin"],
-+        stdin="hunter2\n",
-+    )
-+    assert sp.on_remote_failure() is None
-+    # original unchanged
-+    assert s.password is None
-+
-+
-+def test_sudo_elevator_extra_opts(monkeypatch: MonkeyPatch) -> None:
-+    monkeypatch.setenv("NIX_SUDOOPTS", "--preserve-env=FOO -H")
-+    s = e.SudoElevator()
-+    assert s.wrap_local() == e.Wrapped(prefix=["sudo", "--preserve-env=FOO", "-H"])
-+    assert s.with_password("p").wrap_remote() == e.Wrapped(
-+        prefix=["sudo", "--prompt=", "--stdin", "--preserve-env=FOO", "-H"],
-+        stdin="p\n",
-+    )
-+
-+
-+def test_elevator_kind() -> None:
-+    assert isinstance(e.ElevatorKind.from_name("sudo"), e.SudoElevator)
-+    assert isinstance(e.ElevatorKind.from_name("none"), e.NoElevator)
-+    with pytest.raises(e.ElevateError):
-+        e.ElevatorKind.from_name("doas")
-+    assert set(e.ElevatorKind.choices()) == {"none", "sudo"}
+     process_input = None
+     run_args: list[Arg] = list(args)
+     final_args: list[Arg]
+@@ -142,7 +149,10 @@ def run_wrapper(
+     resolved_env = _resolve_env_local(normalized_env)
+ 
+     if remote:
++        wrapped = elevate.wrap_remote()
++        process_input = wrapped.stdin
+         remote_run_args: list[Arg] = [
++            *wrapped.prefix,
+             "/bin/sh",
+             "-c",
+             _remote_shell_script(normalized_env),
+@@ -150,20 +160,6 @@ def run_wrapper(
+             *run_args,
+         ]
+ 
+-        if sudo:
+-            sudo_args = shlex.split(os.getenv("NIX_SUDOOPTS", ""))
+-            if remote.sudo_password:
+-                remote_run_args = [
+-                    "sudo",
+-                    "--prompt=",
+-                    "--stdin",
+-                    *sudo_args,
+-                    *remote_run_args,
+-                ]
+-                process_input = remote.sudo_password + "\n"
+-            else:
+-                remote_run_args = ["sudo", *sudo_args, *remote_run_args]
+-
+         ssh_args: list[Arg] = [
+             "ssh",
+             *remote.opts,
+@@ -176,22 +172,19 @@ def run_wrapper(
+         popen_env = None  # keep ssh's environment normal
+ 
+     else:
+-        if sudo:
+-            # subprocess.run(env=...) would affect sudo, but sudo may drop env
+-            # for the target command.
+-            # So we inject env via `sudo env ... cmd`.
++        wrapped = elevate.wrap_local()
++        process_input = wrapped.stdin
++        if elevate.elevates:
++            # subprocess.run(env=...) would affect the elevator process,
++            # which may then drop env for the target command. Inject env
++            # via `env -i ... cmd` instead so it survives.
+             if env is not None and resolved_env:
+                 run_args = _prefix_env_cmd(run_args, resolved_env)
+-
+-            sudo_args = shlex.split(os.getenv("NIX_SUDOOPTS", ""))
+-            final_args = ["sudo", *sudo_args, *run_args]
+-
+-            # No need to pass env to subprocess.run; keep sudo's own env
+-            # default.
++            final_args = [*wrapped.prefix, *run_args]
+             popen_env = None
+         else:
+-            # Non-sudo local: we can fully control the environment with
+-            # subprocess.run(env=...)
++            # Unprivileged local: we can fully control the environment
++            # with subprocess.run(env=...)
+             final_args = run_args
+             popen_env = None if env is None else resolved_env
+ 
+@@ -225,16 +218,14 @@ def run_wrapper(
+ 
+         return r
+     except KeyboardInterrupt:
+-        # sudo commands are activation only and unlikely to be long running
+-        if remote and not sudo:
++        # elevated commands are activation only and unlikely to be long
++        # running
++        if remote and not elevate.elevates:
+             _kill_long_running_ssh_process(args, remote)
+         raise
+     except subprocess.CalledProcessError:
+-        if sudo and remote and remote.sudo_password is None:
+-            logger.error(
+-                "while running command with remote sudo, did you forget to use "
+-                "--ask-sudo-password?"
+-            )
++        if remote and (hint := elevate.on_remote_failure()):
++            logger.error(hint)
+         raise
+ 
+ 
