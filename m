@@ -1,74 +1,57 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bodyclose: drop
-Date: Mon, 01 Jun 2026 01:51:11 +0000
-Message-ID: <526572.patch.835756a3e32a@nixpkgs.nixlore.dev>
-In-Reply-To: <526572@nixpkgs.nixlore.dev>
-References: <526572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] graphviz: 12.2.1 -> 14.1.2
+Date: Mon, 01 Jun 2026 01:55:14 +0000
+Message-ID: <526573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526572/commits/835756a3e32a42f25e06a3ce64f56c9938d41ed3
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526573
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken for an entire release cycle, needs a Go version we don't package.
----
- pkgs/by-name/bo/bodyclose/package.nix | 35 ---------------------------
- pkgs/top-level/aliases.nix            |  1 +
- 2 files changed, 1 insertion(+), 35 deletions(-)
- delete mode 100644 pkgs/by-name/bo/bodyclose/package.nix
+Diff: https://gitlab.com/graphviz/graphviz/-/compare/12.2.1...14.1.2
 
-diff --git a/pkgs/by-name/bo/bodyclose/package.nix b/pkgs/by-name/bo/bodyclose/package.nix
-deleted file mode 100644
-index cdf353e7b586..000000000000
---- a/pkgs/by-name/bo/bodyclose/package.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{
--  lib,
--  buildGoModule,
--  fetchFromGitHub,
--  unstableGitUpdater,
--}:
--
--buildGoModule {
--  pname = "bodyclose";
--  version = "0-unstable-2024-12-22";
--
--  src = fetchFromGitHub {
--    owner = "timakin";
--    repo = "bodyclose";
--    rev = "1db5c5ca4d6719fe28430df1ae8d337ee2ac09c7";
--    hash = "sha256-s5bWvpV6gHGEsuiNXJl2ZuyDaffD82/rCbusov3zsyw=";
--  };
--
--  vendorHash = "sha256-8grdJuV8aSETsJr2VazC/3ctfnGh3UgjOWD4/xf3uC8=";
--
--  ldflags = [
--    "-s"
--    "-w"
--  ];
--
--  passthru.updateScript = unstableGitUpdater { };
--
--  meta = {
--    description = "Golang linter to check whether HTTP response body is closed and a re-use of TCP connection is not blocked";
--    mainProgram = "bodyclose";
--    homepage = "https://github.com/timakin/bodyclose";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ meain ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index bc8ede1d87e7..3b8070ff8e87 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -402,6 +402,7 @@ mapAliases {
-   blueberry = throw "'blueberry' has been removed as it is unmaintained upstream. Consider using blueman instead"; # Added 2026-03-09
-   bmap-tools = throw "'bmap-tools' has been renamed to/replaced by 'bmaptool'"; # Converted to throw 2025-10-27
-   bob = throw "'bob' has been removed as it is unmaintained upstream and has vulnerable dependencies."; # Added 2025-12-29
-+  bodyclose = throw "'bodyclose' has been removed because it was broken for an entire release cycle."; # Added 2026-05-31
-   boost177 = throw "Boost 1.77 has been removed as it is obsolete and no longer used by anything in Nixpkgs"; # Added 2026-04-20
-   botan2 = throw "botan2 has been removed as it is EOL"; # Added 2025-10-20
-   bower2nix = throw "bower2nix has been removed as bower was removed. It is recommended to migrate to yarn."; # Added 2025-09-17
+Changelog: https://gitlab.com/graphviz/graphviz/-/blob/14.1.2/CHANGELOG.md
+
+I also tried updating to 15.0.0 but that failed to build. Feel free to give it a try yourself.
+
+closes https://github.com/NixOS/nixpkgs/pull/415150
+closes https://github.com/NixOS/nixpkgs/pull/419859
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526573
+base-commit: 32d88931bdcc34a99d191be2cf189cd360a31508
