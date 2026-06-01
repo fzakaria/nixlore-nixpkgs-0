@@ -1,72 +1,24 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pims: modernize build
-Date: Mon, 01 Jun 2026 22:40:48 +0000
-Message-ID: <526910.patch.b4edc5795703@nixpkgs.nixlore.dev>
-In-Reply-To: <526910@nixpkgs.nixlore.dev>
-References: <526910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [Backport staging-nixos-25.11] kernel updates for 2026-06-01
+Date: Mon, 01 Jun 2026 22:40:53 +0000
+Message-ID: <526911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526910/commits/b4edc57957036934bdf856b08a54d2cbe77ef886
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526911
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pims/default.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+Bot-based backport to `staging-nixos-25.11`, triggered by a label in #526772.
 
-diff --git a/pkgs/development/python-modules/pims/default.nix b/pkgs/development/python-modules/pims/default.nix
-index 144fce7a6720..48ac98482d45 100644
---- a/pkgs/development/python-modules/pims/default.nix
-+++ b/pkgs/development/python-modules/pims/default.nix
-@@ -7,21 +7,24 @@
-   numpy,
-   pytestCheckHook,
-   scikit-image,
-+  setuptools,
-   slicerator,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pims";
-   version = "0.7";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "soft-matter";
-     repo = "pims";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-3SBZk11w6eTZFmETMRJaYncxY38CYne1KzoF5oRgzuY=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   propagatedBuildInputs = [
-     slicerator
-     imageio
-@@ -40,6 +43,10 @@ buildPythonPackage rec {
-     "-Wignore::Warning"
-   ];
- 
-+  enabledTestPaths = [
-+    "pims/tests"
-+  ];
-+
-   disabledTests = [
-     # NotImplementedError: Do not know how to deal with infinite readers
-     "TestVideo_ImageIO"
-@@ -54,8 +61,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module to load video and sequential images in various formats";
-     homepage = "https://github.com/soft-matter/pims";
--    changelog = "https://github.com/soft-matter/pims/releases/tag/v${version}";
-+    changelog = "https://github.com/soft-matter/pims/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = [ ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526911
+base-commit: c8e67061b4048aa4ea93bd34b7920aacb5f764d9
