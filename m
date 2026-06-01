@@ -1,15 +1,34 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/clamav: fix regression when used with TCP sockets
-Date: Tue, 26 May 2026 03:24:15 +0000
-Message-ID: <464614.c4539708879@nixpkgs.nixlore.dev>
-In-Reply-To: <464614@nixpkgs.nixlore.dev>
-References: <464614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peppercarrot-fonts: init at v1.0.0
+Date: Mon, 01 Jun 2026 22:23:51 +0000
+Message-ID: <464636.rc3337508608@nixpkgs.nixlore.dev>
+In-Reply-To: <464636.patch.cd3a7e4833e4@nixpkgs.nixlore.dev>
+References: <464636@nixpkgs.nixlore.dev> <464636.patch.cd3a7e4833e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464614#issuecomment-4539708879
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464636#discussion_r3337508608
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it still does not work, which is extremely annoying when someone wants to have a TCP service
+> diff --git a/pkgs/by-name/pe/peppercarrot-fonts/package.nix b/pkgs/by-name/pe/peppercarrot-fonts/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    installFonts
+> +  ];
+> +
+> +  # Those are only built as woff2
+> +  buildPhase = ''
+> +    fontforge -lang=ff -c 'Open("Latin/sources/Handserah.sfd"); Generate("Latin/Handserah.otf")'
+> +    fontforge -lang=ff -c 'Open("Latin/sources/PepperCarrot.sfd"); Generate("Latin/PepperCarrot.otf")'
+> +  '';
+
+```suggestion
+  buildPhase = ''
+    runHook preBuild
+    fontforge -lang=ff -c 'Open("Latin/sources/Handserah.sfd"); Generate("Latin/Handserah.otf")'
+    fontforge -lang=ff -c 'Open("Latin/sources/PepperCarrot.sfd"); Generate("Latin/PepperCarrot.otf")'
+    runHook postBuild
+  '';
+```
