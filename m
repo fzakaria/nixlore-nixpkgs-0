@@ -1,15 +1,27 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e57inspector: init at 0.3.1
-Date: Sun, 31 May 2026 12:11:41 +0000
-Message-ID: <518719.merged.1780229501@nixpkgs.nixlore.dev>
-In-Reply-To: <518719@nixpkgs.nixlore.dev>
-References: <518719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] din: init at 64.2
+Date: Tue, 02 Jun 2026 17:11:08 +0000
+Message-ID: <518626.c4604941135@nixpkgs.nixlore.dev>
+In-Reply-To: <518626@nixpkgs.nixlore.dev>
+References: <518626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518719
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518626#issuecomment-4604941135
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 305115578df5041316efa3f03f9f9e2bab07d2fe.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 518626 --skip-package-regex .*(tensor|torch|webengine).*`
+Commit: `b4ed80963203f2e58ce9a13c63423703ddbdb964`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- din
