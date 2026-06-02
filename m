@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "craigfurman" <craigfurman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/virtualisation: remove hard-coded virtio-gpu-pci device from aarch machines
-Date: Tue, 02 Jun 2026 08:19:24 +0000
-Message-ID: <517012.c4600156534@nixpkgs.nixlore.dev>
-In-Reply-To: <517012@nixpkgs.nixlore.dev>
-References: <517012@nixpkgs.nixlore.dev>
+Subject: Re: nixos/virtualisation/azure-image: disk images apparently corrupted by additionalSpace
+Date: Tue, 02 Jun 2026 12:09:53 +0000
+Message-ID: <516860.c4602235244@nixpkgs.nixlore.dev>
+In-Reply-To: <516860@nixpkgs.nixlore.dev>
+References: <516860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517012#issuecomment-4600156534
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516860#issuecomment-4602235244
+X-GitHub-Login: craigfurman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke `nixosTests.login` on aarch64-linux, which is a channel blocker. Reverting.
+Hi @ners, sorry to bother you, but you might be well-placed to judge whether there really is a bug in https://github.com/NixOS/nixpkgs/pull/485252 or if I'm holding it wrong! 🙏
