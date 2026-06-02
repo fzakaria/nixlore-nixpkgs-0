@@ -1,22 +1,24 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitwarden-desktop depends on EOL electron
-Date: Tue, 02 Jun 2026 03:00:12 +0000
-Message-ID: <526914.c4598327460@nixpkgs.nixlore.dev>
-In-Reply-To: <526914@nixpkgs.nixlore.dev>
-References: <526914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] stellar-core: fix PostgreSQL check on Hydra
+Date: Tue, 02 Jun 2026 03:01:56 +0000
+Message-ID: <526960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526914#issuecomment-4598327460
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526960
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, this is an upstream issue, and will not be fixed until upstream does so.
+Bot-based backport to `release-26.05`, triggered by a label in #523224.
 
-One possible (but not necessarily recommended) workaround to be done in one’s individual config would be:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-1. Updating `permittedInsecurePackages` to allow using EOL Electron (accepting the risk).
-2. Optionally, adding an overlay e.g. `bitwarden-desktop = prev.bitwarden-desktop.override { electron_39 = final.electron_39-bin; };` to avoid having to build Electron from source.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-FWIW the risk is effectively the same as changing to obtain bitwarden-desktop from some other source (since it will use the same EOL, insecure Electron).
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526960
+base-commit: be067390e70111e4fc0a4a1ce2651dc72387f6ca
