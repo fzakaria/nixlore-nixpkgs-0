@@ -1,15 +1,15 @@
-From: "wduo87391" <wduo87391@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] project-graph: 3.0.7 -> 3.0.8
-Date: Tue, 02 Jun 2026 11:32:40 +0000
-Message-ID: <527094.reopened.1780399960@nixpkgs.nixlore.dev>
-In-Reply-To: <527094@nixpkgs.nixlore.dev>
-References: <527094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actool: 2.1.2 -> 2.2.1
+Date: Tue, 02 Jun 2026 11:33:43 +0000
+Message-ID: <527073.c4601972116@nixpkgs.nixlore.dev>
+In-Reply-To: <527073@nixpkgs.nixlore.dev>
+References: <527073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527094
-X-GitHub-Login: wduo87391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527073#issuecomment-4601972116
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I think the app isn't made for Linux right? Just asking so that if so we add the `platforms` code to only work on Darwin.
