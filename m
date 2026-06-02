@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxedo: init at 2026.5.12
-Date: Tue, 02 Jun 2026 21:46:50 +0000
-Message-ID: <526577.r4413852002@nixpkgs.nixlore.dev>
-In-Reply-To: <526577@nixpkgs.nixlore.dev>
-References: <526577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] docker: default to docker_29
+Date: Tue, 02 Jun 2026 21:54:09 +0000
+Message-ID: <526879.closed.1780437249@nixpkgs.nixlore.dev>
+In-Reply-To: <526879@nixpkgs.nixlore.dev>
+References: <526879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526577#pullrequestreview-4413852002
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526879
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Closed without merging.
