@@ -1,52 +1,34 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gir-rs: 0.21.0 -> 0.22.1
-Date: Tue, 02 Jun 2026 08:47:20 +0000
-Message-ID: <527054.patch.018088eb9862@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: update anish
+Date: Tue, 02 Jun 2026 08:47:21 +0000
+Message-ID: <527054.patch.6036476b54dc@nixpkgs.nixlore.dev>
 In-Reply-To: <527054@nixpkgs.nixlore.dev>
 References: <527054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527054/commits/018088eb986210d81f8e0bee3c6f3e1cb04290ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527054/commits/6036476b54dcebe3d716c38c1925998a6a2329bf
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gir-rs/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gi/gir-rs/package.nix b/pkgs/by-name/gi/gir-rs/package.nix
-index aee506772c33..5bb5ce06c398 100644
---- a/pkgs/by-name/gi/gir-rs/package.nix
-+++ b/pkgs/by-name/gi/gir-rs/package.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  version = "0.21.0";
-+  version = "0.22.1";
- in
- rustPlatform.buildRustPackage {
-   pname = "gir";
-@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage {
-     owner = "gtk-rs";
-     repo = "gir";
-     rev = version;
--    sha256 = "sha256-fjfTB621DwnCRXTsoGxISk+4XblMbjX5dzY+M8uDZ80=";
-+    sha256 = "sha256-bR6tOKHJk6tG/Q41F4ZaqCo/LjCigRXpFQn1o+AlTbM=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 923a945becb7..f02361e12618 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1882,7 +1882,10 @@
+     github = "ap-1";
+     githubId = 67872951;
+     name = "Anish Pallati";
+-    keys = [ { fingerprint = "2A0A 16F5 E026 BE3B A47F B7A6 841A FB68 9A5B ACCB"; } ];
++    keys = [
++      { fingerprint = "2A0A 16F5 E026 BE3B A47F B7A6 841A FB68 9A5B ACCB"; }
++      { fingerprint = "B89E A3F3 16A7 411C B5B2 8A14 B1CA 8321 35A8 C503"; }
++    ];
    };
- 
--  cargoHash = "sha256-wT09qXGx4+oJ9MhZqpG9jZ1yMYT/JJ2bJ6z1CT7wqUQ=";
-+  cargoHash = "sha256-5FXw78dQJRkBVCn4hhU7+0kZ4pIYDsMAHwH5WrVwxuI=";
- 
-   postPatch = ''
-     rm build.rs
-@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage {
-     description = "Tool to generate rust bindings and user API for glib-based libraries";
-     homepage = "https://github.com/gtk-rs/gir/";
-     license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ anish ];
-     mainProgram = "gir";
-   };
- }
+   ankhers = {
+     email = "me@ankhers.dev";
