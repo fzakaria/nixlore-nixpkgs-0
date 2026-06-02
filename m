@@ -1,48 +1,39 @@
-From: "Dan Eidelman" <91460846+DanEidelman@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] memtier-benchmark: 2.2.2 -> 2.3.1
-Date: Tue, 02 Jun 2026 08:50:11 +0000
-Message-ID: <527057.patch.14acb2aa6af1@nixpkgs.nixlore.dev>
-In-Reply-To: <527057@nixpkgs.nixlore.dev>
-References: <527057@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] libaec: 1.1.6 -> 1.1.7
+Date: Tue, 02 Jun 2026 08:50:12 +0000
+Message-ID: <527056.patch.3d43ef28edfe@nixpkgs.nixlore.dev>
+In-Reply-To: <527056@nixpkgs.nixlore.dev>
+References: <527056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527057/commits/14acb2aa6af1aa58729e4da0f4132b074093ab89
-X-GitHub-Login: DanEidelman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527056/commits/3d43ef28edfeefbbd85aa9e197bb872a4a23e9bd
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 6a792a71bfd22611ad167767298bee9244d5c339)
 ---
- pkgs/by-name/me/memtier-benchmark/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/li/libaec/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/me/memtier-benchmark/package.nix b/pkgs/by-name/me/memtier-benchmark/package.nix
-index ff39333aca45..1a0384bfb14c 100644
---- a/pkgs/by-name/me/memtier-benchmark/package.nix
-+++ b/pkgs/by-name/me/memtier-benchmark/package.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/by-name/li/libaec/package.nix b/pkgs/by-name/li/libaec/package.nix
+index 3afa23d2b68c..33b08f34aa0f 100644
+--- a/pkgs/by-name/li/libaec/package.nix
++++ b/pkgs/by-name/li/libaec/package.nix
+@@ -7,13 +7,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "memtier-benchmark";
--  version = "2.2.2";
-+  version = "2.3.1";
+ stdenv.mkDerivation rec {
+   pname = "libaec";
+-  version = "1.1.6";
++  version = "1.1.7";
  
    src = fetchFromGitHub {
--    owner = "redislabs";
-+    owner = "redis";
-     repo = "memtier_benchmark";
-     tag = finalAttrs.version;
--    hash = "sha256-/t7OY3N9VBa9o2amOFb2/MUr5Y4ep4HGUil8OtwKkng=";
-+    hash = "sha256-N5oSAtlB8CSUSMQGxKHKHGakmUGJOq80LSkCdJw4H7U=";
+     owner = "Deutsches-Klimarechenzentrum";
+     repo = "libaec";
+     rev = "v${version}";
+-    sha256 = "sha256-cxDP+JNwokxgzH9hO2zw+rIcz8XG7E8ujbAbWpgUEW8=";
++    sha256 = "sha256-aBm+CXCq7sdJb6Qq9sNuTzNj0nRwTJI20HsqUg1Qi/8=";
    };
  
-   patchPhase = ''
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Redis and Memcached traffic generation and benchmarking tool";
--    homepage = "https://github.com/redislabs/memtier_benchmark";
-+    homepage = "https://github.com/redis/memtier_benchmark";
-     license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ thoughtpolice ];
+   nativeBuildInputs = [
