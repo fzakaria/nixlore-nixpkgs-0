@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "LAK132" <LAK132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/pantheon: screen recording does not work
-Date: Tue, 02 Jun 2026 02:16:02 +0000
-Message-ID: <476776.c4598136124@nixpkgs.nixlore.dev>
-In-Reply-To: <476776@nixpkgs.nixlore.dev>
-References: <476776@nixpkgs.nixlore.dev>
+Subject: Re: aspell: No modes
+Date: Tue, 02 Jun 2026 09:13:14 +0000
+Message-ID: <476684.c4600875109@nixpkgs.nixlore.dev>
+In-Reply-To: <476684@nixpkgs.nixlore.dev>
+References: <476684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476776#issuecomment-4598136124
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476684#issuecomment-4600875109
+X-GitHub-Login: LAK132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/elementary/portals/pull/190
+`aspell filters` is seemingly giving the correct output, but `aspell modes` still seems to produce no output even with https://github.com/NixOS/nixpkgs/pull/521876 (via `(aspellWithDicts (d: [d.en d.en-computers]))`). `aspell -t` is giving `Error: Unknown mode: "tex".`.
