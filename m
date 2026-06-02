@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.goodwe: init at 0.9.9.30
-Date: Tue, 02 Jun 2026 19:48:00 +0000
-Message-ID: <526973.merged.1780429680@nixpkgs.nixlore.dev>
-In-Reply-To: <526973@nixpkgs.nixlore.dev>
-References: <526973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.txtorcon: 24.8.0 -> 26.6.0
+Date: Tue, 02 Jun 2026 19:59:06 +0000
+Message-ID: <526773.r4413191468@nixpkgs.nixlore.dev>
+In-Reply-To: <526773@nixpkgs.nixlore.dev>
+References: <526773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526973
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526773#pullrequestreview-4413191468
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f976aac43284099799da2d94ac23e7f04d3b7eb.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
