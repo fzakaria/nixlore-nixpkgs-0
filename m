@@ -1,19 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.135.0 -> 0.136.0
-Date: Tue, 02 Jun 2026 20:35:37 +0000
-Message-ID: <526975.r4413437022@nixpkgs.nixlore.dev>
-In-Reply-To: <526975@nixpkgs.nixlore.dev>
-References: <526975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: disable flake auto-detection when --file or --attr is used
+Date: Tue, 02 Jun 2026 20:36:18 +0000
+Message-ID: <527046.r4413441072@nixpkgs.nixlore.dev>
+In-Reply-To: <527046@nixpkgs.nixlore.dev>
+References: <527046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526975#pullrequestreview-4413437022
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527046#pullrequestreview-4413441072
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: delafthi <delafthi@users.noreply.github.com>
+Can we add some tests here? I want to eventually rewrite the argument parser part but I will need a robust test suite to make sure nothing breaks.
