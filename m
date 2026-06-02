@@ -1,31 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.btsocket: add changelog to meta
-Date: Tue, 02 Jun 2026 21:59:47 +0000
-Message-ID: <527311.patch.8f8019724046@nixpkgs.nixlore.dev>
-In-Reply-To: <527311@nixpkgs.nixlore.dev>
-References: <527311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-06-02
+Date: Tue, 02 Jun 2026 21:59:51 +0000
+Message-ID: <527312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527311/commits/8f80197240468e09a8a20e14ffeebeff12712de0
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527312
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add changelog URL to btsocket package metadata.
----
- pkgs/development/python-modules/btsocket/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-25.11`, triggered by a label in #527241.
 
-diff --git a/pkgs/development/python-modules/btsocket/default.nix b/pkgs/development/python-modules/btsocket/default.nix
-index 5c247f3ae72e..37e31e92c204 100644
---- a/pkgs/development/python-modules/btsocket/default.nix
-+++ b/pkgs/development/python-modules/btsocket/default.nix
-@@ -27,6 +27,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Library to interact with the Bluez Bluetooth Management API";
-     homepage = "https://github.com/ukBaz/python-btsocket";
-+    changelog = "https://github.com/ukBaz/python-btsocket/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527312
+base-commit: 699d477829ea9c466c61d0dca667d2b47336d3fe
