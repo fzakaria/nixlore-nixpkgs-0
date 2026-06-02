@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytouchline-extended: 1.0.2 -> 1.1.2
-Date: Tue, 02 Jun 2026 17:57:44 +0000
-Message-ID: <526899.c4605535743@nixpkgs.nixlore.dev>
-In-Reply-To: <526899@nixpkgs.nixlore.dev>
-References: <526899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golazo: 0.24.0 -> 0.25.0
+Date: Tue, 02 Jun 2026 18:02:10 +0000
+Message-ID: <526990.c4605581818@nixpkgs.nixlore.dev>
+In-Reply-To: <526990@nixpkgs.nixlore.dev>
+References: <526990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526899#issuecomment-4605535743
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526990#issuecomment-4605581818
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 526899`
-Commit: `5f4db23213e2e567c1004257c69183a7609873fe`
+Command: `nixpkgs-review pr 526990`
+Commit: `434fc05cc2a9ab903675a61010e9089c994c470f`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.pytouchline-extended
-- python314Packages.pytouchline-extended
-- tests.home-assistant-components.touchline
+- golazo
