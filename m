@@ -1,27 +1,15 @@
-From: "gamebeaker" <gamebeaker@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Modelio: init at 5.4.1
-Date: Mon, 01 Jun 2026 15:28:54 +0000
-Message-ID: <508042.rc3335296028@nixpkgs.nixlore.dev>
-In-Reply-To: <508042.rc3096857067@nixpkgs.nixlore.dev>
-References: <508042@nixpkgs.nixlore.dev> <508042.rc3096857067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libcbor: 0.13.0 -> 0.14.0
+Date: Tue, 02 Jun 2026 04:30:28 +0000
+Message-ID: <507597.merged.1780374628@nixpkgs.nixlore.dev>
+In-Reply-To: <507597@nixpkgs.nixlore.dev>
+References: <507597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508042#discussion_r3335296028
-X-GitHub-Login: gamebeaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507597
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/modelio/package.nix b/pkgs/by-name/mo/modelio/package.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +    rm -rf usr/lib/modelio-open-source5.4/jre
-> +
-> +    mkdir -p $out/opt/modelio $out/bin
-> +    cp -r usr/lib/modelio-open-source5.4/* $out/opt/modelio
-> +
-> +    # Remove upstream's blanket TLS error suppression
-> +    substituteInPlace $out/opt/modelio/modelio.ini \
-> +      --replace-fail "-Dorg.eclipse.swt.internal.webkitgtk.ignoretlserrors=true" ""
-
-@SuperSandro2000 bump after 26.05 release.
+Merged into staging as 15558918e7b27a6d47163e0f2339893d5f46e2b7.
