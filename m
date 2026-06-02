@@ -1,10 +1,12 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg-server: 21.1.22 -> 21.1.23
-Date: Tue, 02 Jun 2026 02:55:54 +0000
-Message-ID: <526959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg-server: 21.1.22 -> 21.1.23
+Date: Tue, 02 Jun 2026 02:55:55 +0000
+Message-ID: <526959.patch.acd1fe491746@nixpkgs.nixlore.dev>
+In-Reply-To: <526959@nixpkgs.nixlore.dev>
+References: <526959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526959/commits/acd1fe491746c9c50f5fc60944fd203611ecce7e
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 Announcement: https://lists.x.org/archives/xorg-announce/2026-June/003703.html
 Advisory: https://lists.x.org/archives/xorg-announce/2026-June/003702.html
-
-Pulling the same rebuild avoidance trick as #510184. I can open revert PRs for xvfb on staging once this is merged and hits via periodic merges.
-25.11 will need a manual backport, ~~I'll try to prep that in a bit.~~ #526968
-
-xwayland: #526956
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests]. (`nixosTests.lxqt` and `nixosTests.xfce` on top of 33307bbc046b293540e3921610337f9d1213b7c6 to avoid kernel rebuilds)
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526959
-base-commit: 86613aa0ecb564543c462f1eedfa50fc84009a2f
+ pkgs/by-name/xo/xorg-server/package.nix | 4 ++--
+ pkgs/by-name/xv/xvfb/package.nix        | 9 ++++++++-
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/xo/xorg-server/package.nix b/pkgs/by-name/xo/xorg-server/package.nix
+index 5c63319bb74e..01e8f819be54 100644
+--- a/pkgs/by-name/xo/xorg-server/package.nix
++++ b/pkgs/by-name/xo/xorg-server/package.nix
+@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # `xvfb` inherits `version` and `src` from here, leading to many rebuilds. If
+   # necessary, these can be moved out of lockstep in order to merge updates
+   # quickly.
+-  version = "21.1.22";
++  version = "21.1.23";
+ 
+   outputs = [
+     "out"
+@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://xorg/individual/xserver/xorg-server-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-GiQsiRfEm6KczB9gIWE9iiuYBd0NJxpmrp0J9LC7BrM=";
++    hash = "sha256-45gy5WF9ra8HL9+fDhnl0uHCoTYHrCgLrBq6n4/hRjQ=";
+   };
+ 
+   patches = lib.optionals stdenv.hostPlatform.isDarwin [
+diff --git a/pkgs/by-name/xv/xvfb/package.nix b/pkgs/by-name/xv/xvfb/package.nix
+index f765440f13f6..d14e35338776 100644
+--- a/pkgs/by-name/xv/xvfb/package.nix
++++ b/pkgs/by-name/xv/xvfb/package.nix
+@@ -3,6 +3,7 @@
+ {
+   lib,
+   stdenv,
++  fetchurl,
+   meson,
+   ninja,
+   pkg-config,
+@@ -37,7 +38,13 @@
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xvfb";
+ 
+-  inherit (xorg-server) src version;
++  # TODO: rebuild avoidance. revert on staging.
++  # inherit (xorg-server) src version;
++  version = "21.1.22";
++  src = fetchurl {
++    url = "mirror://xorg/individual/xserver/xorg-server-${finalAttrs.version}.tar.xz";
++    hash = "sha256-GiQsiRfEm6KczB9gIWE9iiuYBd0NJxpmrp0J9LC7BrM=";
++  };
+ 
+   strictDeps = true;
+ 
