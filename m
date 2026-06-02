@@ -1,8 +1,8 @@
 From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
-Date: Tue, 02 Jun 2026 07:03:26 +0000
-Message-ID: <524420.closed.1780383806@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jun 2026 07:03:29 +0000
+Message-ID: <524420.reopened.1780383809@nixpkgs.nixlore.dev>
 In-Reply-To: <524420@nixpkgs.nixlore.dev>
 References: <524420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
