@@ -1,41 +1,47 @@
-From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libheif: 1.22.2 -> 1.23.0
-Date: Tue, 02 Jun 2026 14:38:18 +0000
-Message-ID: <527164.patch.536f85e8fc0b@nixpkgs.nixlore.dev>
-In-Reply-To: <527164@nixpkgs.nixlore.dev>
-References: <527164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/seerr: add PostgreSQL database support
+Date: Tue, 02 Jun 2026 14:39:52 +0000
+Message-ID: <527158.c4603520008@nixpkgs.nixlore.dev>
+In-Reply-To: <527158@nixpkgs.nixlore.dev>
+References: <527158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527164/commits/536f85e8fc0b8bcf2a341b973d2c1eb4c20077cd
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527158#issuecomment-4603520008
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/strukturag/libheif/releases/tag/v1.23.0
----
- pkgs/by-name/li/libheif/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
-index a24d7986b884..42171d469f5a 100644
---- a/pkgs/by-name/li/libheif/package.nix
-+++ b/pkgs/by-name/li/libheif/package.nix
-@@ -24,7 +24,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libheif";
--  version = "1.22.2";
-+  version = "1.23.0";
- 
-   outputs = [
-     "bin"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "strukturag";
-     repo = "libheif";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-z5vTfZATfwDn8Zwqt3piS7PaOQQ3UG+u20sR6j+dsUg=";
-+    hash = "sha256-+LbYwDSxixy4TaraUCN2LiCnn32dkMppCA8EOFXbvtg=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527158`
+Commit: [`7286bc555037e0051f0e2fdf30982780db5648fe`](https://github.com/NixOS/nixpkgs/commit/7286bc555037e0051f0e2fdf30982780db5648fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7286bc555037e0051f0e2fdf30982780db5648fe..pull/527158/head))
+Merge: [`6c89559a354348f921ee7fcf7663b1b620761869`](https://github.com/NixOS/nixpkgs/commit/6c89559a354348f921ee7fcf7663b1b620761869)
+
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/26826798215
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
