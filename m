@@ -1,15 +1,15 @@
-From: "arcuru" <arcuru@users.noreply.github.com>
+From: "ErrorNoInternet" <ErrorNoInternet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-ninja: 0-unstable-2026-05-10 -> 0.2.0.2-unstable-2026-05-10
-Date: Tue, 02 Jun 2026 18:34:51 +0000
-Message-ID: <526420.c4605893129@nixpkgs.nixlore.dev>
-In-Reply-To: <526420@nixpkgs.nixlore.dev>
-References: <526420@nixpkgs.nixlore.dev>
+Subject: Re: nixos/hyprland: wrapper drops TZDIR causing applications to fail to parse time zone
+Date: Tue, 02 Jun 2026 18:55:31 +0000
+Message-ID: <526193.c4606052794@nixpkgs.nixlore.dev>
+In-Reply-To: <526193@nixpkgs.nixlore.dev>
+References: <526193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526420#issuecomment-4605893129
-X-GitHub-Login: arcuru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526193#issuecomment-4606052794
+X-GitHub-Login: ErrorNoInternet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Should be fixed now with this: https://github.com/hyprwm/Hyprland/pull/14897
