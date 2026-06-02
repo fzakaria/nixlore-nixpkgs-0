@@ -1,15 +1,24 @@
-From: "Amronos" <Amronos@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.colcon: 0.20.1 -> 0.21.0
-Date: Tue, 02 Jun 2026 13:49:47 +0000
-Message-ID: <527127.c4603048145@nixpkgs.nixlore.dev>
-In-Reply-To: <527127@nixpkgs.nixlore.dev>
-References: <527127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] thunderbird-latest-bin-unwrapped: 150.0.2 -> 151.0.1
+Date: Tue, 02 Jun 2026 13:49:48 +0000
+Message-ID: <527141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527127#issuecomment-4603048145
-X-GitHub-Login: Amronos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527141
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.11`, triggered by a label in #523583.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527141
+base-commit: e10dd798a31c26cab67fa96cbd0e5dd864f3975d
