@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcdr: 0.1.8 -> 0.1.9
-Date: Tue, 02 Jun 2026 04:46:19 +0000
-Message-ID: <524675.merged.1780375579@nixpkgs.nixlore.dev>
-In-Reply-To: <524675@nixpkgs.nixlore.dev>
-References: <524675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ios-deploy: fix build
+Date: Tue, 02 Jun 2026 07:03:23 +0000
+Message-ID: <524848.merged.1780383803@nixpkgs.nixlore.dev>
+In-Reply-To: <524848@nixpkgs.nixlore.dev>
+References: <524848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524675
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524848
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56aa5837a1990874b7a86c3c6b0734f8dcfe82c2.
+Merged into master as a4421cecfb7c923d21da0100e0d40db046ed968a.
