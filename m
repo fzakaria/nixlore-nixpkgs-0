@@ -1,21 +1,36 @@
-From: "buggymcbugfix" <buggymcbugfix@users.noreply.github.com>
+From: "Vilem Liepelt" <17603372+buggymcbugfix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] urweb: add myself as maintainer
-Date: Tue, 02 Jun 2026 09:54:00 +0000
-Message-ID: <527070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add buggymcbugfix, Vilem Liepelt
+Date: Tue, 02 Jun 2026 09:54:01 +0000
+Message-ID: <527070.patch.cd2f95a405a7@nixpkgs.nixlore.dev>
+In-Reply-To: <527070@nixpkgs.nixlore.dev>
+References: <527070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527070/commits/cd2f95a405a7e90806e45dd8693dbcdc6194f8ec
 X-GitHub-Login: buggymcbugfix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To my best knowledge, I am pretty much the only person using nix + urweb in production (for https://liepelt.design). I am working with Nectry to upstream their internal changes to the Ur/Web compiler.
-
-@infinisil
-@thoughtpolice 
-@sheganinans
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527070
-base-commit: a61775778e5c3dad2b502423b989d86838ac1885
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 923a945becb7..195a184fd8b0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4175,6 +4175,13 @@
+     githubId = 18356186;
+     name = "Gabriela Moreira";
+   };
++  buggymcbugfix = {
++    email = "nix@vilem.net";
++    github = "buggymcbugfix";
++    matrix = "@buggymcbugfix:matrix.org";
++    githubId = 17603372;
++    name = "Vilem Liepelt";
++  };
+   bugworm = {
+     email = "bugworm@zoho.com";
+     github = "bugworm";
