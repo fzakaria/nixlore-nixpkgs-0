@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastcdr: 2.3.5 -> 2.3.6
-Date: Tue, 02 Jun 2026 15:10:09 +0000
-Message-ID: <527176.patch.48285ec24368@nixpkgs.nixlore.dev>
-In-Reply-To: <527176@nixpkgs.nixlore.dev>
-References: <527176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.colcon: 0.20.1 -> 0.21.0
+Date: Tue, 02 Jun 2026 15:10:38 +0000
+Message-ID: <527127.c4603810588@nixpkgs.nixlore.dev>
+In-Reply-To: <527127@nixpkgs.nixlore.dev>
+References: <527127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527176/commits/48285ec2436813d7270ad6da00d976fc3cfe1ee3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527127#issuecomment-4603810588
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastcdr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Amronos wants to merge this PR.
 
-diff --git a/pkgs/by-name/fa/fastcdr/package.nix b/pkgs/by-name/fa/fastcdr/package.nix
-index 51db946d878d..42f1749868d7 100644
---- a/pkgs/by-name/fa/fastcdr/package.nix
-+++ b/pkgs/by-name/fa/fastcdr/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fastcdr";
--  version = "2.3.5";
-+  version = "2.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "eProsima";
-     repo = "Fast-CDR";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-gWENB3zqnFll047Jv+GL4k497wrzNaIaVTbXY7feRNQ=";
-+    hash = "sha256-s0cIb/83dD5W8vN/2bEBxRD35NpfCSHEpsJQjtr94aE=";
-   };
- 
-   patches = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Amronos is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
