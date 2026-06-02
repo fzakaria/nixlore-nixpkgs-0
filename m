@@ -1,27 +1,29 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.torch-memory-saver: init at 0.0.9.post1
-Date: Tue, 02 Jun 2026 11:45:52 +0000
-Message-ID: <527095.rc3340907084@nixpkgs.nixlore.dev>
-In-Reply-To: <527095@nixpkgs.nixlore.dev>
-References: <527095@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jun 2026 11:46:09 +0000
+Message-ID: <527095.rc3340908640@nixpkgs.nixlore.dev>
+In-Reply-To: <527095.patch.a8e8c1d3bd43@nixpkgs.nixlore.dev>
+References: <527095@nixpkgs.nixlore.dev> <527095.patch.a8e8c1d3bd43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527095#discussion_r3340907084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527095#discussion_r3340908640
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch-memory-saver/cuda-library-dirs.patch b/pkgs/development/python-modules/torch-memory-saver/cuda-library-dirs.patch
-> @@ -0,0 +1,13 @@
+> diff --git a/pkgs/development/python-modules/torch-memory-saver/default.nix b/pkgs/development/python-modules/torch-memory-saver/default.nix
+> @@ -0,0 +1,83 @@
 > [...]
-> +@@ -105,8 +105,8 @@
-> +     else:  # cuda
-> +         include_dirs = [str((platform_home / 'include').resolve())]
-> +         library_dirs = [
-> +-            str((platform_home / 'lib64').resolve()),
-> +-            str((platform_home / 'lib64/stubs').resolve()),
-> ++            str((platform_home / 'lib').resolve()),
-> ++            str((platform_home / 'lib/stubs').resolve()),
+> +  torch,
+> +
+> +  # tests
+> +  nvidia-ml-py,
+> +  pytestCheckHook,
+> +  torch-memory-saver,
+> +}:
+> +buildPythonPackage (finalAttrs: {
 
-I think that we should be able to just nuke those paths and let setuptools find the libs from `buildInputs`.
+```suggestion
+buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+```
