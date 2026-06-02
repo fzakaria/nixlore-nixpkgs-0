@@ -1,63 +1,48 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "Dan Eidelman" <91460846+DanEidelman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libaec: switch source to github
+Subject: [PATCH 1/2] memtier-benchmark: 2.2.2 -> 2.3.1
 Date: Tue, 02 Jun 2026 08:50:11 +0000
-Message-ID: <527056.patch.010411ad771c@nixpkgs.nixlore.dev>
-In-Reply-To: <527056@nixpkgs.nixlore.dev>
-References: <527056@nixpkgs.nixlore.dev>
+Message-ID: <527057.patch.14acb2aa6af1@nixpkgs.nixlore.dev>
+In-Reply-To: <527057@nixpkgs.nixlore.dev>
+References: <527057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527056/commits/010411ad771c834a5b627b4b74d1581f950bf745
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527057/commits/14acb2aa6af1aa58729e4da0f4132b074093ab89
+X-GitHub-Login: DanEidelman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old source, https://gitlab.dkrz.de/k202009/libaec, is now a redirect
-to https://gitlab.dkrz.de/dkrz-sw/libaec, and the top of this README
-links to https://github.com/Deutsches-Klimarechenzentrum/libaec as the
-source before the GitLab. Additionally, pull requests are being made on
-GitHub (https://github.com/Deutsches-Klimarechenzentrum/libaec/pulls)
-and commits seem to be mirrored to GitLab. Thus, it seems like the
-GitHub is now the primary development repository, so we fetch the source
-from there instead.
-
-(cherry picked from commit 5e77f648880ea9bd450b073c16b076f097bf27c4)
 ---
- pkgs/by-name/li/libaec/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/me/memtier-benchmark/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/libaec/package.nix b/pkgs/by-name/li/libaec/package.nix
-index 9c1c5edd8b93..3afa23d2b68c 100644
---- a/pkgs/by-name/li/libaec/package.nix
-+++ b/pkgs/by-name/li/libaec/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitLab,
-+  fetchFromGitHub,
-   cmake,
- }:
+diff --git a/pkgs/by-name/me/memtier-benchmark/package.nix b/pkgs/by-name/me/memtier-benchmark/package.nix
+index ff39333aca45..1a0384bfb14c 100644
+--- a/pkgs/by-name/me/memtier-benchmark/package.nix
++++ b/pkgs/by-name/me/memtier-benchmark/package.nix
+@@ -12,13 +12,13 @@
  
-@@ -9,9 +9,8 @@ stdenv.mkDerivation rec {
-   pname = "libaec";
-   version = "1.1.6";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "memtier-benchmark";
+-  version = "2.2.2";
++  version = "2.3.1";
  
--  src = fetchFromGitLab {
--    domain = "gitlab.dkrz.de";
--    owner = "k202009";
-+  src = fetchFromGitHub {
-+    owner = "Deutsches-Klimarechenzentrum";
-     repo = "libaec";
-     rev = "v${version}";
-     sha256 = "sha256-cxDP+JNwokxgzH9hO2zw+rIcz8XG7E8ujbAbWpgUEW8=";
-@@ -24,7 +23,8 @@ stdenv.mkDerivation rec {
-   doCheck = true;
+   src = fetchFromGitHub {
+-    owner = "redislabs";
++    owner = "redis";
+     repo = "memtier_benchmark";
+     tag = finalAttrs.version;
+-    hash = "sha256-/t7OY3N9VBa9o2amOFb2/MUr5Y4ep4HGUil8OtwKkng=";
++    hash = "sha256-N5oSAtlB8CSUSMQGxKHKHGakmUGJOq80LSkCdJw4H7U=";
+   };
+ 
+   patchPhase = ''
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    meta = {
--    homepage = "https://gitlab.dkrz.de/k202009/libaec";
-+    changelog = "https://github.com/Deutsches-Klimarechenzentrum/libaec/blob/v${version}/CHANGELOG.md";
-+    homepage = "https://github.com/Deutsches-Klimarechenzentrum/libaec";
-     description = "Adaptive Entropy Coding library";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ tbenst ];
+     description = "Redis and Memcached traffic generation and benchmarking tool";
+-    homepage = "https://github.com/redislabs/memtier_benchmark";
++    homepage = "https://github.com/redis/memtier_benchmark";
+     license = lib.licenses.gpl2Only;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ thoughtpolice ];
