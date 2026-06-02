@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cmake: setup-hooks: take structural `cmakeEntries`
-Date: Tue, 02 Jun 2026 22:31:55 +0000
-Message-ID: <442017.rc3344851439@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jun 2026 22:33:38 +0000
+Message-ID: <442017.rc3344856668@nixpkgs.nixlore.dev>
 In-Reply-To: <442017.patch.2f1e987df5ba@nixpkgs.nixlore.dev>
 References: <442017@nixpkgs.nixlore.dev> <442017.patch.2f1e987df5ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#discussion_r3344851439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#discussion_r3344856668
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cm/cmake/setup-hook.sh b/pkgs/by-name/cm/cmake/setup-hook.sh
 > @@ -1,14 +1,146 @@
 > [...]
->      addToSearchPath NIXPKGS_CMAKE_PREFIX_PATH $1
->  }
->  
-> +# https://cmake.org/cmake/help/book/mastering-cmake/cmake/Help/guide/user-interaction/index.html#setting-variables-on-the-command-line
-> +# https://cmake.org/cmake/help/latest/manual/cmake-language.7.html#cmake-language-variables
-> +# https://cmake.org/cmake/help/latest/manual/cmake-variables.7.html
-> +# https://cmake.org/cmake/help/book/mastering-cmake/chapter/CMake%20Cache.html
-> +declare -gA cmakeEntries
+> +    local valCanonical
+> +    nop "${valCanonical=$(canonicalizeCMakeBool "$valIn")}" || exit 1
+> +    if [[ "$valCanonical" != ON ]]; then
+> +        false
+> +    fi
+> +}
+> +
+> +concatCMakeEntryFlagsTo() {
 
-Tbh not quite sure what these references being attached to the declaration of `cmakeEntries` are supposed to suggest. The hashmap `cmakeEntries` is a concept introduced in this PR, not upstream, right?
+As I express in https://discourse.nixos.org/t/structured-cmakeflags-attrs/6261/7?, I believe this soooort of would be one of those places that need to mutate the JSON file simultaneously with mutating the environment? But that's tangential to this PR of course
