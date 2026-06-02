@@ -1,24 +1,93 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Xiangyan Sun" <wishstudio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] brlcad: reduce bext source size
-Date: Tue, 02 Jun 2026 22:48:57 +0000
-Message-ID: <527325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brlcad: reduce bext source size
+Date: Tue, 02 Jun 2026 22:48:58 +0000
+Message-ID: <527325.patch.dca03c1e851d@nixpkgs.nixlore.dev>
+In-Reply-To: <527325@nixpkgs.nixlore.dev>
+References: <527325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527325/commits/dca03c1e851d013b1ce041fc62e578736cba01d2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #527198.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3527189bd9d7661b90faa8bf79e0e4a8412972d8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527325
-base-commit: 9dc2aba1d044d89a22392290b2316d90fe6aff68
+ pkgs/by-name/br/brlcad/package.nix | 62 +++++++++++++++++++++++++++++-
+ 1 file changed, 61 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/br/brlcad/package.nix b/pkgs/by-name/br/brlcad/package.nix
+index 73a9883bc26c..9629fc86897e 100644
+--- a/pkgs/by-name/br/brlcad/package.nix
++++ b/pkgs/by-name/br/brlcad/package.nix
+@@ -46,8 +46,68 @@ let
+     owner = "BRL-CAD";
+     repo = "bext";
+     rev = "f9074f84c87605f89d912069cee1b1e710ead635"; # must match brlcad_bext_init() in CMakeLists.txt
+-    hash = "sha256-jCBw4aDk/bmz2Woe9qIA88mgLRRZSu7zDYM5pi3MbP8=";
++    hash = "sha256-wOzrHiEA+IVUnchSRRUAzIwKkGWtyvnrInnADi3KgiI=";
+     fetchSubmodules = true;
++    # remove unneeded subprojects to reduce NAR size
++    postFetch =
++      let
++        subprojectsToRemove = toString [
++          "appleseed"
++          "astyle"
++          "boost"
++          "clipper2"
++          "deflate"
++          "eigen"
++          "embree"
++          "expat"
++          "flexbison"
++          "fmt"
++          "gdal"
++          "geogram"
++          "gte"
++          "icu"
++          "ispc"
++          "jpeg"
++          "lief"
++          "llvm"
++          "lmdb"
++          "lz4"
++          "minizip-ng"
++          "mmesh"
++          "ncurses"
++          "netpbm"
++          "onetbb"
++          "opencolorio"
++          "opencv"
++          "openexr"
++          "openimageio"
++          "openmesh"
++          "osl"
++          "ospray"
++          "patchelf"
++          "plief"
++          "png"
++          "poissonrecon"
++          "proj"
++          "pugixml"
++          "pystring"
++          "qt"
++          "rkcommon"
++          "sqlite3"
++          "stepcode"
++          "tiff"
++          "tinygltf"
++          "xerces-c"
++          "xmltools"
++          "yaml-cpp"
++          "zstd"
++        ];
++      in
++      ''
++        for name in ${subprojectsToRemove}; do
++          rm -r $out/$name
++        done
++      '';
+   };
+ in
+ 
