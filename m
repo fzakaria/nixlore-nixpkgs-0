@@ -1,17 +1,23 @@
-From: "gmacon" <gmacon@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openjdk: segfault in ObjectSynchronizer::inflate
-Date: Tue, 02 Jun 2026 01:47:13 +0000
-Message-ID: <526834.c4597997317@nixpkgs.nixlore.dev>
-In-Reply-To: <526834@nixpkgs.nixlore.dev>
-References: <526834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cgit: serve assets below `...nginx.location`
+Date: Tue, 02 Jun 2026 01:47:53 +0000
+Message-ID: <526873.r4405697669@nixpkgs.nixlore.dev>
+In-Reply-To: <526873@nixpkgs.nixlore.dev>
+References: <526873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526834#issuecomment-4597997317
-X-GitHub-Login: gmacon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526873#pullrequestreview-4405697669
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`git bisect --first-parent` fingers cad22e7d996aea55ecab064e84834289143e44a0 as the first bad commit. That's a staging-next merge, naturally.
+Changes requested.
 
-`git bisect --first-parent` between the parents of that merge is going more slowly since I'm spending more time building openjdk (or, really, *failing* to build openjdk on commits where the build was broken). I'll continue this tomorrow.
+I've left a few comments after a cursory glance.
+
+One of my major concerns is that this might break configurations running *cgit* either behind an extra layer of reverse proxying or with additional settings on the location (as would be likely when using *Anubis* for instance).
+It doesn't break my configuration but only because I was very particular about how I set up the thing using a UDS.
+So this should probably get some release notes for 26.11.
+
+Don't treat this as a full review please, I just happened to look at the two or three things I know will be affected in my configuration.
