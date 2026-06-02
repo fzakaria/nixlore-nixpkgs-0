@@ -1,17 +1,15 @@
 From: "Amronos" <Amronos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.colcon: 0.20.1 -> 0.21.0
-Date: Tue, 02 Jun 2026 13:47:55 +0000
-Message-ID: <527127.r4410235852@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jun 2026 13:49:47 +0000
+Message-ID: <527127.c4603048145@nixpkgs.nixlore.dev>
 In-Reply-To: <527127@nixpkgs.nixlore.dev>
 References: <527127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527127#pullrequestreview-4410235852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527127#issuecomment-4603048145
 X-GitHub-Login: Amronos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Amronos <Amronos@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
