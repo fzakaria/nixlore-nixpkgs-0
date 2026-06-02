@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscodium: `vscodium.vscodeVersion` should be set to 1.112.0, not 1.112.01907
-Date: Mon, 01 Jun 2026 14:37:29 +0000
-Message-ID: <505096.closed.1780324649@nixpkgs.nixlore.dev>
-In-Reply-To: <505096@nixpkgs.nixlore.dev>
-References: <505096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ibm-plex: 1.1.0 -> 0-unstable-2026-02-12, refactor, add maintainer magicquark
+Date: Tue, 02 Jun 2026 01:36:09 +0000
+Message-ID: <505549.r4405761078@nixpkgs.nixlore.dev>
+In-Reply-To: <505549@nixpkgs.nixlore.dev>
+References: <505549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505096
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505549#pullrequestreview-4405761078
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: pancaek <pancaek@users.noreply.github.com>
