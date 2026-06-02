@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] libxslt: fixup cmake so it can properly find lib outputs
-Date: Tue, 02 Jun 2026 22:12:36 +0000
-Message-ID: <527315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxslt: fixup cmake so it can properly find lib outputs
+Date: Tue, 02 Jun 2026 22:12:37 +0000
+Message-ID: <527315.patch.b0bed0e05f54@nixpkgs.nixlore.dev>
+In-Reply-To: <527315@nixpkgs.nixlore.dev>
+References: <527315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527315/commits/b0bed0e05f542c0daae59c6d7ea552f90c372ff9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #513315.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 02ddf0a084f082c1f9bdd8b8f16fae66d0f8ae14)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527315
-base-commit: 5c2688a6a208313e45e9d18040a1102e921ae1ae
+ pkgs/by-name/li/libxslt/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/li/libxslt/package.nix b/pkgs/by-name/li/libxslt/package.nix
+index 6de4895cf7bc..da39812157a4 100644
+--- a/pkgs/by-name/li/libxslt/package.nix
++++ b/pkgs/by-name/li/libxslt/package.nix
+@@ -78,6 +78,9 @@ stdenv.mkDerivation (finalAttrs: {
+   postFixup = ''
+     moveToOutput bin/xslt-config "$dev"
+     moveToOutput lib/xsltConf.sh "$dev"
++
++    substituteInPlace "$dev/lib/cmake/libxslt/libxslt-config.cmake" \
++      --replace-fail '"''${PACKAGE_PREFIX_DIR}/lib"' "\"$out/lib\""
+   ''
+   + lib.optionalString pythonSupport ''
+     mkdir -p $py/nix-support
