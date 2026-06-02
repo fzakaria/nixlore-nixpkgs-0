@@ -1,15 +1,17 @@
-From: "Yakkhini" <Yakkhini@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/clash-verge: relax `checkReversePath` in TUN mode
-Date: Tue, 02 Jun 2026 02:42:25 +0000
-Message-ID: <517118.c4598249361@nixpkgs.nixlore.dev>
-In-Reply-To: <517118@nixpkgs.nixlore.dev>
-References: <517118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-node-cert-exporter: 1.1.7-unstable-2025-03-10 -> node-cert-exporter-1.1.8-unstable-2025-03-10
+Date: Tue, 02 Jun 2026 07:09:29 +0000
+Message-ID: <517526.r4407369644@nixpkgs.nixlore.dev>
+In-Reply-To: <517526@nixpkgs.nixlore.dev>
+References: <517526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517118#issuecomment-4598249361
-X-GitHub-Login: Yakkhini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517526#pullrequestreview-4407369644
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa @Prince213 I changed the `tunMode`  to `mkEnableOption` and decided to use assertion, since the TUN mode is indeed unusable at most time in strict mode. Does it looks good to you?
+Approved.
+
+Reviewed-by: ibizaman <ibizaman@users.noreply.github.com>
