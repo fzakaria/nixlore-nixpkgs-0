@@ -1,148 +1,54 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apache-airflow: 3.2.1 -> 3.2.2
-Date: Tue, 02 Jun 2026 09:25:40 +0000
-Message-ID: <527066.patch.07da0308d486@nixpkgs.nixlore.dev>
-In-Reply-To: <527066@nixpkgs.nixlore.dev>
-References: <527066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] sideband: init at 1.9.6
+Date: Tue, 02 Jun 2026 09:30:29 +0000
+Message-ID: <527067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527066/commits/07da0308d486a6a5ef0f05117fee74bf6d6d6e42
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527067
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/apache/airflow/releases/tag/3.2.2
-Diff: https://github.com/apache/airflow/compare/3.2.1...3.2.2
----
- pkgs/by-name/ap/apache-airflow/providers.nix  |  7 +++++-
- .../ap/apache-airflow/python-package.nix      | 22 ++++++++++++++-----
- 2 files changed, 23 insertions(+), 6 deletions(-)
+Revival of #378373 and #421656, I actually need `sideband` :)
 
-diff --git a/pkgs/by-name/ap/apache-airflow/providers.nix b/pkgs/by-name/ap/apache-airflow/providers.nix
-index daeb8ea84589..db03b3269823 100644
---- a/pkgs/by-name/ap/apache-airflow/providers.nix
-+++ b/pkgs/by-name/ap/apache-airflow/providers.nix
-@@ -473,6 +473,7 @@
-       "kerberos"
-       "marshmallow"
-       "msgpack"
-+      "pyjwt"
-       "werkzeug"
-       "wtforms"
-     ];
-@@ -644,7 +645,10 @@
-   };
- 
-   jdbc = {
--    deps = [ "jaydebeapi" ];
-+    deps = [
-+      "jaydebeapi"
-+      "jpype1"
-+    ];
-     imports = [
-       "airflow.providers.jdbc"
-       "airflow.providers.jdbc.get_provider_info"
-@@ -754,6 +758,7 @@
-     deps = [
-       "aiomysql"
-       "mysqlclient"
-+      "pymysql"
-     ];
-     imports = [
-       "airflow.providers.mysql"
-diff --git a/pkgs/by-name/ap/apache-airflow/python-package.nix b/pkgs/by-name/ap/apache-airflow/python-package.nix
-index 1d6bee59763a..d77fa769c3c8 100644
---- a/pkgs/by-name/ap/apache-airflow/python-package.nix
-+++ b/pkgs/by-name/ap/apache-airflow/python-package.nix
-@@ -19,6 +19,7 @@
-   attrs,
-   babel,
-   buildPythonPackage,
-+  cachetools,
-   cadwyn,
-   colorlog,
-   cron-descriptor,
-@@ -88,13 +89,13 @@
-   enabledProviders,
- }:
- let
--  version = "3.2.1";
-+  version = "3.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "airflow";
-     tag = version;
--    hash = "sha256-jwWxH9fTTCFdLAaAN18/FUAbN0cTCPkkk9+0ZMYNXek=";
-+    hash = "sha256-nAFSLdcKmP2CNm3rx+/fwIsJnpju7wBl+fYWQV8p+sU=";
-   };
- 
-   pnpm = pnpm_10;
-@@ -119,7 +120,7 @@ let
-         pnpm
-         ;
-       fetcherVersion = 3;
--      hash = "sha256-OkSDQoWsHQ6w1vIoX5W9zXHghV0obvL6Wji0HYN6CSs=";
-+      hash = "sha256-wJ2u+y3umecL4IeVW/29/yDgYZ77ffOBQLHeplD3XlQ=";
-     };
- 
-     buildPhase = ''
-@@ -146,9 +147,14 @@ let
- 
-     pnpmDeps = fetchPnpmDeps {
-       pname = "simple-auth-manager-ui";
--      inherit sourceRoot src version;
-+      inherit
-+        sourceRoot
-+        src
-+        version
-+        pnpm
-+        ;
-       fetcherVersion = 3;
--      hash = "sha256-uQIVHzX0BcJuxgbPp6wqKhALbsfACSJjiMOdmrpuzOk=";
-+      hash = "sha256-AKaafmDjIlg4eFJT1JGyelXVjcId8f0iXTR3JK4ZMq0=";
-     };
- 
-     buildPhase = ''
-@@ -212,6 +218,7 @@ let
-       sed -i -E 's/"GitPython==[^"]+"/"GitPython"/' pyproject.toml
-       sed -i -E 's/"trove-classifiers==[^"]+"/"trove-classifiers"/' pyproject.toml
-       sed -i -E 's/"smmap==[^"]+"/"smmap"/' pyproject.toml
-+      sed -i -E 's/"pathspec==[^"]+"/"pathspec"/' pyproject.toml
- 
-       # Copy built UI assets
-       cp -r ${airflowUi}/share/airflow/ui/dist src/airflow/ui/
-@@ -235,6 +242,7 @@ let
-       argcomplete
-       asgiref
-       attrs
-+      cachetools
-       cadwyn
-       colorlog
-       cron-descriptor
-@@ -291,6 +299,8 @@ let
-       uvicorn
-     ]
-     ++ (map buildProvider requiredProviders);
-+
-+    pythonRelaxDeps = [ "starlette" ];
-   };
- 
-   taskSdk = buildPythonPackage {
-@@ -308,6 +318,7 @@ let
-       sed -i -E 's/"hatchling==[^"]+"/"hatchling"/' pyproject.toml
-       sed -i -E 's/"packaging==[^"]+"/"packaging"/' pyproject.toml
-       sed -i -E 's/"trove-classifiers==[^"]+"/"trove-classifiers"/' pyproject.toml
-+      sed -i -E 's/"pathspec==[^"]+"/"pathspec"/' pyproject.toml
- 
-       # task-sdk needs config.yml from core subpackage
-       mkdir -p src/airflow/config_templates
-@@ -354,6 +365,7 @@ buildPythonPackage rec {
-     sed -i -E 's/"hatchling==[^"]+"/"hatchling"/' pyproject.toml
-     sed -i -E 's/"packaging==[^"]+"/"packaging"/' pyproject.toml
-     sed -i -E 's/"trove-classifiers==[^"]+"/"trove-classifiers"/' pyproject.toml
-+    sed -i -E 's/"pathspec==[^"]+"/"pathspec"/' pyproject.toml
-   '';
- 
-   nativeBuildInputs = [ writableTmpDirAsHomeHook ];
+TODOs:
+ - ~~Fix pyobjus (broken at the moment)~~
+ - ~~Git Author Attributions~~
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527067
+base-commit: 73eb48b7542239c92a0c4f8b2e36280e8b124ce9
