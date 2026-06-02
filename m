@@ -1,31 +1,50 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.chacha20poly1305: update license
+Subject: [PATCH 0/3] python3Packages.cftime: migrate to pyproject
 Date: Tue, 02 Jun 2026 23:19:01 +0000
-Message-ID: <527328.patch.19469762502d@nixpkgs.nixlore.dev>
-In-Reply-To: <527328@nixpkgs.nixlore.dev>
-References: <527328@nixpkgs.nixlore.dev>
+Message-ID: <527329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527328/commits/19469762502da6205fbd8c9b747349d7b873e866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527329
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/chacha20poly1305/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- #515974
 
-diff --git a/pkgs/development/python-modules/chacha20poly1305/default.nix b/pkgs/development/python-modules/chacha20poly1305/default.nix
-index e41d6e3c9657..a0d49898578c 100644
---- a/pkgs/development/python-modules/chacha20poly1305/default.nix
-+++ b/pkgs/development/python-modules/chacha20poly1305/default.nix
-@@ -25,7 +25,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Module that implements ChaCha20Poly1305";
-     homepage = "https://github.com/ph4r05/py-chacha20poly1305";
--    license = lib.licenses.mit;
-+    license = lib.licenses.lgpl21;
-     maintainers = [ ];
-   };
- })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527329
+base-commit: 631e3ad27459970a90dfe0e1e326df3d0e818812
