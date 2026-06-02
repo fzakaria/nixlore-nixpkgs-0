@@ -1,76 +1,58 @@
-From: "Morgan Jones" <me@numin.it>
+From: "eljojo" <eljojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] util-linux: 2.42 -> 2.42.1
-Date: Tue, 02 Jun 2026 04:48:29 +0000
-Message-ID: <526976.patch.cc6bd63c630f@nixpkgs.nixlore.dev>
-In-Reply-To: <526976@nixpkgs.nixlore.dev>
-References: <526976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] komodo: fix core build by raising recursion_limit
+Date: Tue, 02 Jun 2026 04:53:49 +0000
+Message-ID: <526977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526976/commits/cc6bd63c630f6dd7b24ae870591b46e8f756eacd
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526977
+X-GitHub-Login: eljojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 28dd6b9df1650e52f3564ee98ec3ebea744b0ca8)
----
- pkgs/by-name/ut/util-linux/package.nix | 36 ++------------------------
- 1 file changed, 2 insertions(+), 34 deletions(-)
+This PR fixes komodo, which [has been broken since february](https://hydra.nixos.org/job/nixos/unstable/nixpkgs.komodo.x86_64-linux), including on [26.05](https://hydra.nixos.org/build/329806676).
 
-diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-index 0c9c7542a23c..3c26f7b0d780 100644
---- a/pkgs/by-name/ut/util-linux/package.nix
-+++ b/pkgs/by-name/ut/util-linux/package.nix
-@@ -43,11 +43,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "util-linux" + lib.optionalString isMinimal "-minimal";
--  version = "2.42";
-+  version = "2.42.1";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor finalAttrs.version}/util-linux-${finalAttrs.version}.tar.xz";
--    hash = "sha256-NFKyYLuqd11udJrDuyIRF4UAP8H0RJcAJcjaJt+nWOk=";
-+    hash = "sha256-gukVjrEqmwtWnYThaH/tndGP6JzNjvWsNCchinwNf38=";
-   };
- 
-   # Note: fetchpatch/fetchpatch2 cause infinite recursion with util-linuxMinimal.
-@@ -57,38 +57,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # which isn't valid on NixOS (and a compatibility link on most other modern
-     # distros anyway).
-     ./rtcwake-search-PATH-for-shutdown.patch
--
--    # Fix compile of 2.42+ on Darwin.
--    # https://lore.kernel.org/util-linux/CAEUYr6ZjVX1bd-xcBGtFN_ZYwQnXDYsw7d1-7sTpF2BbgfrR+g@mail.gmail.com/T/#u
--    # Different fix than originally proposed; we just don't compile that file on Darwin now and the previous patch was able to be reverted.
--    # See: https://github.com/util-linux/util-linux/commit/6ccf20d2fd8e45eed70bd1b915c0d16f646bf133
--    (fetchurl {
--      name = "pidfd-utils-linux-only.patch";
--      url = "https://github.com/util-linux/util-linux/commit/afdade4a3d8e4e6070343c5576470c575719b81f.patch";
--      hash = "sha256-EnHsIhU6jaS4Qm+kQMP2an7Ay08nKbIO0MbU7Y2pwkU=";
--    })
--
--    # Musl does not define AT_HANDLE_FID, hard-code it if left undefined.
--    # https://github.com/util-linux/util-linux/pull/4203
--    (fetchurl {
--      name = "fix-musl-nsenter.patch";
--      url = "https://github.com/util-linux/util-linux/commit/000aff333e5c3a23967280cb0d6451fbbfc9c91b.patch";
--      hash = "sha256-6K3jRr2RsAfHnweBOlMn2F0h8hD3xjZobJ1pSlCQHw8=";
--    })
--
--    # `script` is broken with options after non-option args and has new memory leaks
--    # https://lore.kernel.org/util-linux/adi3573O-5gr9m2q@per.namespace.at/T/#t
--    # https://github.com/util-linux/util-linux/pull/4201
--    (fetchurl {
--      name = "script-fix-backwards-compat.patch";
--      url = "https://github.com/util-linux/util-linux/commit/70507ab9eaed10b8dd77b77d4ea25c11ee726bed.patch";
--      hash = "sha256-PpFtv8XOK36npCVSvdgKcxGQmkJtgdyMmlN+4yQuWS8=";
--    })
--    (fetchurl {
--      name = "script-fix-memory-leaks.patch";
--      url = "https://github.com/util-linux/util-linux/commit/2f1c12a49500ca7ed9c3d5e80664c1622925456b.patch";
--      hash = "sha256-9ZwA6sZwM1rQDoxV5x1KHLWxsFpI5CGWJqubtdEHj/I=";
--    })
-   ];
- 
-   # We separate some of the utilities into their own outputs. This
+rustc 1.95 computes the listener router's async block layout deeply enough that komodo_core overflows the default recursion_limit (128):
+```
+  error: queries overflow the depth limit!
+    = note: query depth increased by 130 when computing layout of
+      `{async block@bin/core/src/listener/router.rs}`
+```
+Here we add a patch raising recursion_limit to 512 on the core crate so the binary compiles again.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526977
+base-commit: 56aa5837a1990874b7a86c3c6b0734f8dcfe82c2
