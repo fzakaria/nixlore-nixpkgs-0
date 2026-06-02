@@ -1,38 +1,15 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "rattboi" <rattboi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xwayland: 24.1.11 -> 24.1.12
-Date: Tue, 02 Jun 2026 02:44:10 +0000
-Message-ID: <526956.patch.7bf858875a54@nixpkgs.nixlore.dev>
-In-Reply-To: <526956@nixpkgs.nixlore.dev>
-References: <526956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noiz2sa: init at 0.52
+Date: Tue, 02 Jun 2026 02:45:22 +0000
+Message-ID: <526632.c4598262302@nixpkgs.nixlore.dev>
+In-Reply-To: <526632@nixpkgs.nixlore.dev>
+References: <526632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526956/commits/7bf858875a54708a06a67cb26a7d190f10e14395
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526632#issuecomment-4598262302
+X-GitHub-Login: rattboi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announcement: https://lists.x.org/archives/xorg-announce/2026-June/003704.html
-Advisory: https://lists.x.org/archives/xorg-announce/2026-June/003702.html
----
- pkgs/by-name/xw/xwayland/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/xw/xwayland/package.nix b/pkgs/by-name/xw/xwayland/package.nix
-index 0a36d9525919..3cbc38b3f223 100644
---- a/pkgs/by-name/xw/xwayland/package.nix
-+++ b/pkgs/by-name/xw/xwayland/package.nix
-@@ -56,11 +56,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xwayland";
--  version = "24.1.11";
-+  version = "24.1.12";
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/xserver/xwayland-${finalAttrs.version}.tar.xz";
--    hash = "sha256-JxFaGogZB4QJv2/s/rdyToE3vTZCbecAWls6rgohOP8=";
-+    hash = "sha256-bfAsURuSwbmEhzTZ0bA6TCT4N1ujytpE6WhKIbX3jiE=";
-   };
- 
-   postPatch = ''
+I wasn't sure the best way to go about it when the original code wasn't in git, so I started from a working port that I found. I'll refer to the others I linked (like rrootage, tumiki-fighter, etc), and try to follow that pattern. It looks like it's a combo of tarball for source + some QoL patches. I'll try that route instead.
