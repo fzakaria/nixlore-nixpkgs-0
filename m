@@ -1,12 +1,12 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.ffpyplayer: init at 4.5.3
-Date: Tue, 02 Jun 2026 09:30:31 +0000
-Message-ID: <527067.patch.b75595fc9ea7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.lxst: init at 0.4.4
+Date: Tue, 02 Jun 2026 09:30:32 +0000
+Message-ID: <527067.patch.4d9dd4d05f1f@nixpkgs.nixlore.dev>
 In-Reply-To: <527067@nixpkgs.nixlore.dev>
 References: <527067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527067/commits/b75595fc9ea779cdeb01e2259b7a3ddb51265658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527067/commits/4d9dd4d05f1f4a07f5d4aeec2c8fffba71d4d5a6
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,102 +15,77 @@ Content-Transfer-Encoding: 8bit
 Co-authored-by: Gaétan Lepage <gaetan@glepage.com>
 Co-authored-by: Benjamin Saunders <ben.e.saunders@gmail.com>
 ---
- .../python-modules/ffpyplayer/default.nix     | 75 +++++++++++++++++++
+ .../python-modules/lxst/default.nix           | 50 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/python-modules/ffpyplayer/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lxst/default.nix
 
-diff --git a/pkgs/development/python-modules/ffpyplayer/default.nix b/pkgs/development/python-modules/ffpyplayer/default.nix
+diff --git a/pkgs/development/python-modules/lxst/default.nix b/pkgs/development/python-modules/lxst/default.nix
 new file mode 100644
-index 000000000000..0661ecb99681
+index 000000000000..d50f6127098e
 --- /dev/null
-+++ b/pkgs/development/python-modules/ffpyplayer/default.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/development/python-modules/lxst/default.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  pkg-config,
-+
-+  # build-system
-+  cython,
 +  setuptools,
-+
-+  # buildInputs
-+  SDL2,
-+  # ffpyplayer is not compatible with ffmpeg 7
-+  # https://github.com/matham/ffpyplayer/issues/166
-+  ffmpeg_6,
++  audioop-lts,
++  lxmf,
++  numpy,
++  pycodec2,
++  rns,
++  soundcard,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "ffpyplayer";
-+  version = "4.5.3";
++  pname = "lxst";
++  version = "0.4.4";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "matham";
-+    repo = "ffpyplayer";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-dzSORPNXQ82d9fmfuQa8RcxDu5WbUBJEDG/SWQLJ6i0=";
++    owner = "markqvist";
++    repo = "lxst";
++    tag = finalAttrs.version;
++    hash = "sha256-MAJ1n6EUZ6FmIfKKuM2ppbTVrWkxpjC5KIICo5stc+k=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail \
-+        "cython~=3.0.11" \
-+        "cython"
-+    substituteInPlace setup.py \
-+      --replace-fail \
-+        "cython~=3.0.11" \
-+        "cython"
-+  '';
-+
 +  build-system = [
-+    cython
 +    setuptools
 +  ];
 +
-+  nativeBuildInputs = [
-+    pkg-config
++  dependencies = [
++    audioop-lts
++    pycodec2
++    numpy
++    rns
++    lxmf
++    soundcard
 +  ];
-+
-+  buildInputs = [
-+    (lib.getDev SDL2)
-+    (lib.getDev ffmpeg_6)
-+  ];
-+
-+  env = {
-+    NIX_CFLAGS_COMPILE = toString [
-+      "-Wno-error=implicit-function-declaration"
-+      "-Wno-error=incompatible-pointer-types"
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "ffpyplayer" ];
-+
-+  # No proper test suite
-+  doCheck = false;
 +
 +  meta = {
-+    changelog = "https://github.com/matham/ffpyplayer/releases/tag/v${finalAttrs.version}";
-+    description = "A cython implementation of an ffmpeg based player";
-+    homepage = "https://github.com/matham/ffpyplayer";
-+    license = lib.licenses.lgpl3Only;
-+    maintainers = with lib.maintainers; [ drupol ];
++    changelog = "https://github.com/markqvist/LXST/releases/tag/${finalAttrs.version}";
++    description = "Simple and flexible real-time streaming format and delivery protocol for Reticulum";
++    homepage = "https://github.com/markqvist/LXST";
++    license = lib.licenses.cc-by-nc-nd-40;
++    maintainers = with lib.maintainers; [
++      drupol
++    ];
++    mainProgram = "rnphone";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ec2e4389352c..be1cb5078a7a 100644
+index be1cb5078a7a..1883c287f7b8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5571,6 +5571,8 @@ self: super: with self; {
+@@ -9527,6 +9527,8 @@ self: super: with self; {
  
-   ffmpy = callPackage ../development/python-modules/ffmpy { };
+   lxml-html-clean = callPackage ../development/python-modules/lxml-html-clean { };
  
-+  ffpyplayer = callPackage ../development/python-modules/ffpyplayer { };
++  lxst = callPackage ../development/python-modules/lxst { };
 +
-   fhir-py = callPackage ../development/python-modules/fhir-py { };
+   lyricwikia = callPackage ../development/python-modules/lyricwikia { };
  
-   fiblary3-fork = callPackage ../development/python-modules/fiblary3-fork { };
+   lz4 = callPackage ../development/python-modules/lz4 { };
