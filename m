@@ -1,12 +1,12 @@
 From: "Marc Jakobi" <marc@jakobi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] vimPlugins.cmp-omni: add nvim-cmp to checkInputs
-Date: Tue, 02 Jun 2026 17:54:18 +0000
-Message-ID: <527228.patch.8050eaebd1a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] vimPlugins.cmp-spell: add nvim-cmp to checkInputs
+Date: Tue, 02 Jun 2026 17:54:19 +0000
+Message-ID: <527228.patch.a18ccd4fa497@nixpkgs.nixlore.dev>
 In-Reply-To: <527228@nixpkgs.nixlore.dev>
 References: <527228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527228/commits/8050eaebd1a15a23db2ccdbcc02fd139466db35b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527228/commits/a18ccd4fa4974d8ebd091936007ca9d72eab5206
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index b487e7728115..3ae27d5dec37 100644
+index 3ae27d5dec37..a9631ac7dc66 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -796,6 +796,10 @@ assertNoAdditions {
-     checkInputs = [ self.nvim-cmp ];
+@@ -822,6 +822,10 @@ assertNoAdditions {
+     dependencies = [ self.nvim-snippy ];
    };
  
-+  cmp-omni = super.cmp-omni.overrideAttrs {
++  cmp-spell = super.cmp-spell.overrideAttrs {
 +    checkInputs = [ self.nvim-cmp ];
 +  };
 +
-   cmp-pandoc-nvim = super.cmp-pandoc-nvim.overrideAttrs {
+   cmp-tabby = super.cmp-tabby.overrideAttrs {
      checkInputs = [ self.nvim-cmp ];
-     dependencies = [ self.plenary-nvim ];
+   };
