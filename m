@@ -1,53 +1,47 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/21] python3Packages.dramatiq-abort: fix tests with dramatiq 2.0
-Date: Tue, 02 Jun 2026 09:54:13 +0000
-Message-ID: <527071.patch.fa7fb3d73375@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/21] python3Packages.aiobroadlink: migrate to pyproject
+Date: Tue, 02 Jun 2026 09:54:14 +0000
+Message-ID: <527071.patch.939afbf2ba49@nixpkgs.nixlore.dev>
 In-Reply-To: <527071@nixpkgs.nixlore.dev>
 References: <527071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527071/commits/fa7fb3d73375ff9c66cf4717521d8c5f34084543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527071/commits/939afbf2ba496fc0b2d7900df2e6e69f0794edb5
 X-GitHub-Login: MachXNU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dramatiq-abort/default.nix         |  5 +++++
- .../dramatiq-2.0-stub-broker-fail-fast.patch          | 11 +++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/python-modules/dramatiq-abort/dramatiq-2.0-stub-broker-fail-fast.patch
+ pkgs/development/python-modules/aiobroadlink/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dramatiq-abort/default.nix b/pkgs/development/python-modules/dramatiq-abort/default.nix
-index b9a0d88c7086..3a8a5df6a215 100644
---- a/pkgs/development/python-modules/dramatiq-abort/default.nix
-+++ b/pkgs/development/python-modules/dramatiq-abort/default.nix
-@@ -22,6 +22,11 @@ buildPythonPackage rec {
-     hash = "sha256-i5vL9yjQQambG8m6RDByr7/j8+PhDdLsai3pDrH1A4Q=";
+diff --git a/pkgs/development/python-modules/aiobroadlink/default.nix b/pkgs/development/python-modules/aiobroadlink/default.nix
+index 6591c76a5c15..b2d5d62d60ac 100644
+--- a/pkgs/development/python-modules/aiobroadlink/default.nix
++++ b/pkgs/development/python-modules/aiobroadlink/default.nix
+@@ -3,19 +3,22 @@
+   buildPythonPackage,
+   cryptography,
+   fetchPypi,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiobroadlink";
+   version = "0.1.3";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-uTUtDhL9VtWZE+Y6ZJY4prmlE+Yh2UrCg5+eSyAQzMk=";
    };
  
-+  patches = [
-+    # https://github.com/Flared/dramatiq-abort/pull/38
-+    ./dramatiq-2.0-stub-broker-fail-fast.patch
-+  ];
+-  propagatedBuildInputs = [ cryptography ];
++  build-system = [ setuptools ];
 +
-   build-system = [ setuptools ];
++  dependencies = [ cryptography ];
  
-   dependencies = [
-diff --git a/pkgs/development/python-modules/dramatiq-abort/dramatiq-2.0-stub-broker-fail-fast.patch b/pkgs/development/python-modules/dramatiq-abort/dramatiq-2.0-stub-broker-fail-fast.patch
-new file mode 100644
-index 000000000000..d20fedffb651
---- /dev/null
-+++ b/pkgs/development/python-modules/dramatiq-abort/dramatiq-2.0-stub-broker-fail-fast.patch
-@@ -0,0 +1,11 @@
-+--- a/tests/conftest.py
-++++ b/tests/conftest.py
-+@@ -32,7 +32,7 @@ def check_redis(client: Any) -> None:
-+
-+ @pytest.fixture()
-+ def stub_broker() -> Generator[dramatiq.Broker, None, None]:
-+-    broker = StubBroker()
-++    broker = StubBroker(fail_fast_default=False)
-+     broker.emit_after("process_boot")
-+     dramatiq.set_broker(broker)
-+     yield broker
+   # Project has no tests
+   doCheck = false;
