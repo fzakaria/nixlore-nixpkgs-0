@@ -1,17 +1,29 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cuda-tile: init at 1.4.0
-Date: Tue, 02 Jun 2026 08:58:18 +0000
-Message-ID: <526920.r4408163297@nixpkgs.nixlore.dev>
-In-Reply-To: <526920@nixpkgs.nixlore.dev>
-References: <526920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shikane: 1.0.1 -> 1.1.0
+Date: Tue, 02 Jun 2026 09:00:35 +0000
+Message-ID: <526563.c4600688017@nixpkgs.nixlore.dev>
+In-Reply-To: <526563@nixpkgs.nixlore.dev>
+References: <526563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526920#pullrequestreview-4408163297
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526563#issuecomment-4600688017
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@MichaelPachec0 wants to merge this PR.
 
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: MichaelPachec0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MichaelPachec0 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
