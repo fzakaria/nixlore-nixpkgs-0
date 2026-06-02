@@ -1,17 +1,29 @@
-From: "u3kkasha" <u3kkasha@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] antigravity-cli: 1.0.5 -> 1.0.6
-Date: Tue, 02 Jun 2026 05:09:28 +0000
-Message-ID: <526763.c4598894376@nixpkgs.nixlore.dev>
-In-Reply-To: <526763@nixpkgs.nixlore.dev>
-References: <526763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.goodwe: init at 0.9.9.30
+Date: Tue, 02 Jun 2026 05:15:12 +0000
+Message-ID: <526973.rc3338833383@nixpkgs.nixlore.dev>
+In-Reply-To: <526973.r4406720850@nixpkgs.nixlore.dev>
+References: <526973@nixpkgs.nixlore.dev> <526973.r4406720850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526763#issuecomment-4598894376
-X-GitHub-Login: u3kkasha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526973#discussion_r3338833383
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AdrielVelazquez do you think we can use the [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/) to open PRs, then we can have it merged quickly!
-Is there a good way in your opinion of add a version resolver in the update script, should we fetch the metadata from the links in the agy installer script and compare?
-I have created a [PR](https://github.com/NixOS/nixpkgs/pull/527047) for improving the update script, I would be very grateful if you could provide your valuable insight if you find the time
+> diff --git a/pkgs/servers/home-assistant/custom-components/goodwe-inverter/package.nix b/pkgs/servers/home-assistant/custom-components/goodwe-inverter/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  dependencies = [
+> +    goodwe
+> +  ];
+> +
+> +  ignoreVersionRequirement = [ "goodwe" ];
+> +
+> +  meta = {
+> +    changelog = "https://github.com/mletenay/home-assistant-goodwe-inverter/releases/tag/v${version}";
+
+```suggestion
+    changelog = "https://github.com/mletenay/home-assistant-goodwe-inverter/releases/tag/${src.tag}";
+```
