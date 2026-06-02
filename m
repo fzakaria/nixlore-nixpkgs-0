@@ -1,15 +1,17 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] libheif: 1.22.2 -> 1.23.0
-Date: Tue, 02 Jun 2026 15:34:05 +0000
-Message-ID: <527179.c4604023411@nixpkgs.nixlore.dev>
-In-Reply-To: <527179@nixpkgs.nixlore.dev>
-References: <527179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _0xpropo: switch to finalAttrs pattern
+Date: Tue, 02 Jun 2026 15:35:00 +0000
+Message-ID: <527150.r4411251090@nixpkgs.nixlore.dev>
+In-Reply-To: <527150@nixpkgs.nixlore.dev>
+References: <527150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527179#issuecomment-4604023411
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527150#pullrequestreview-4411251090
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>
