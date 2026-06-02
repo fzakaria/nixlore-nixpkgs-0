@@ -1,17 +1,19 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli-extensions.storage-preview: 1.0.0b7 -> 1.0.0b8
-Date: Tue, 02 Jun 2026 05:55:59 +0000
-Message-ID: <526868.r4406924189@nixpkgs.nixlore.dev>
-In-Reply-To: <526868@nixpkgs.nixlore.dev>
-References: <526868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.mozc: fix mozc_emacs_helper path
+Date: Tue, 02 Jun 2026 05:58:10 +0000
+Message-ID: <526967.r4406935293@nixpkgs.nixlore.dev>
+In-Reply-To: <526967@nixpkgs.nixlore.dev>
+References: <526967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526868#pullrequestreview-4406924189
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526967#pullrequestreview-4406935293
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Thanks!
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
