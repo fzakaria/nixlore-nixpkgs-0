@@ -1,50 +1,47 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.btsmarthub-devicelist: migrate to pyproject
-Date: Tue, 02 Jun 2026 22:17:52 +0000
-Message-ID: <527318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.btsmarthub-devicelist: migrate to pyproject
+Date: Tue, 02 Jun 2026 22:17:53 +0000
+Message-ID: <527318.patch.ffd6df8706fb@nixpkgs.nixlore.dev>
+In-Reply-To: <527318@nixpkgs.nixlore.dev>
+References: <527318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527318/commits/ffd6df8706fbf9ed01fab720b6a61155f60f0102
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/515974
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527318
-base-commit: 7a2bc003b546bc500af7a778e4c7e24ae2574a8e
+ .../python-modules/btsmarthub-devicelist/default.nix       | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/btsmarthub-devicelist/default.nix b/pkgs/development/python-modules/btsmarthub-devicelist/default.nix
+index 9d4e290b4b78..8549dc57909f 100644
+--- a/pkgs/development/python-modules/btsmarthub-devicelist/default.nix
++++ b/pkgs/development/python-modules/btsmarthub-devicelist/default.nix
+@@ -5,11 +5,12 @@
+   pytestCheckHook,
+   requests,
+   responses,
++  setuptools,
+ }:
+ buildPythonPackage rec {
+   pname = "btsmarthub-devicelist";
+   version = "0.2.3";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jxwolstenholme";
+@@ -18,7 +19,9 @@ buildPythonPackage rec {
+     hash = "sha256-7ncxCpY+A2SuSFa3k21QchrmFs1dPRUMb1r1z/laa6M=";
+   };
+ 
+-  propagatedBuildInputs = [ requests ];
++  build-system = [ setuptools ];
++
++  dependencies = [ requests ];
+ 
+   nativeCheckInputs = [
+     responses
