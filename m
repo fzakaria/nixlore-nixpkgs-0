@@ -1,99 +1,48 @@
-From: "dvcorreia" <dvcorreia@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.docling-parse: 5.0.0 -> 6.2.0
-Date: Tue, 02 Jun 2026 14:44:14 +0000
-Message-ID: <527148.c4603563106@nixpkgs.nixlore.dev>
-In-Reply-To: <527148@nixpkgs.nixlore.dev>
-References: <527148@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_neomutt:_20260105_=E2=86=92_20260504?=
+Date: Tue, 02 Jun 2026 14:44:56 +0000
+Message-ID: <527165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527148#issuecomment-4603563106
-X-GitHub-Login: dvcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527165
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 527148`
-Commit: `6a0500ef9c0bab51a05fb8bc711d5cc0720f91a5`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `aarch64-darwin`
-
-  :x: 18 packages failed to build:
-
-- docling (python313Packages.docling)
-- docling-serve (python313Packages.docling-serve)
-- docling-serve.dist (python313Packages.docling-serve.dist)
-- docling.dist (python313Packages.docling.dist)
-- python313Packages.docling-jobkit
-- python313Packages.docling-jobkit.dist
-- python313Packages.docling-mcp
-- python313Packages.docling-mcp.dist
-- python313Packages.llama-index-readers-docling
-- python313Packages.llama-index-readers-docling.dist
-- python314Packages.docling
-- python314Packages.docling-jobkit
-- python314Packages.docling-jobkit.dist
-- python314Packages.docling-mcp
-- python314Packages.docling-mcp.dist
-- python314Packages.docling-serve
-- python314Packages.docling-serve.dist
-- python314Packages.docling.dist
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.docling-parse
-- python313Packages.docling-parse.dist
-- python314Packages.docling-parse
-- python314Packages.docling-parse.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-Error logs: `aarch64-darwin`
-
-docling
-<pre>adding &#x27;docling-2.69.1.dist-info/entry_points.txt&#x27;
-adding &#x27;docling-2.69.1.dist-info/top_level.txt&#x27;
-adding &#x27;docling-2.69.1.dist-info/RECORD&#x27;
-removing build/bdist.macosx-14.0-arm64/wheel
-Successfully built docling-2.69.1-py3-none-any.whl
-Finished creating a wheel...
-/nix/var/nix/builds/nix-25930-353309731/source/dist /nix/var/nix/builds/nix-25930-353309731/source
-Unpacking to: unpacked/docling-2.69.1...OK
-Repacking wheel as ./docling-2.69.1-py3-none-any.whl...OK
-/nix/var/nix/builds/nix-25930-353309731/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for docling-2.69.1-py3-none-any.whl
-  - docling-parse&lt;5.0.0,&gt;=4.7.0 not satisfied by version 6.2.0
-  - huggingface-hub&lt;1,&gt;=0.23 not satisfied by version 1.10.2
-  - ocrmac not installed
-  - typer&lt;0.20.0,&gt;=0.12.5 not satisfied by version 0.24.0
-  - polyfactory not installed</pre>
-
-python314Packages.docling
-<pre>adding &#x27;docling-2.69.1.dist-info/entry_points.txt&#x27;
-adding &#x27;docling-2.69.1.dist-info/top_level.txt&#x27;
-adding &#x27;docling-2.69.1.dist-info/RECORD&#x27;
-removing build/bdist.macosx-14.0-arm64/wheel
-Successfully built docling-2.69.1-py3-none-any.whl
-Finished creating a wheel...
-/nix/var/nix/builds/nix-25930-353309732/source/dist /nix/var/nix/builds/nix-25930-353309732/source
-Unpacking to: unpacked/docling-2.69.1...OK
-Repacking wheel as ./docling-2.69.1-py3-none-any.whl...OK
-/nix/var/nix/builds/nix-25930-353309732/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for docling-2.69.1-py3-none-any.whl
-  - docling-parse&lt;5.0.0,&gt;=4.7.0 not satisfied by version 6.2.0
-  - huggingface-hub&lt;1,&gt;=0.23 not satisfied by version 1.10.2
-  - ocrmac not installed
-  - typer&lt;0.20.0,&gt;=0.12.5 not satisfied by version 0.24.0
-  - polyfactory not installed</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/527165
+base-commit: c0535795e79a5d936539230ef418c03f5c586b7f
