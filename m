@@ -1,52 +1,52 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "fallenbagel" <fallenbagel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.lkrg: 1.0.0 -> 1.0.1
-Date: Tue, 02 Jun 2026 19:22:41 +0000
-Message-ID: <527259.c4606261687@nixpkgs.nixlore.dev>
-In-Reply-To: <527259@nixpkgs.nixlore.dev>
-References: <527259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] seerr: 3.2.0 -> 3.3.0
+Date: Tue, 02 Jun 2026 19:23:21 +0000
+Message-ID: <527263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527259#issuecomment-4606261687
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527263
+X-GitHub-Login: fallenbagel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Version bump for seerr 3.2.0 -> 3.3.0.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelog: https://github.com/seerr-team/seerr/releases/tag/v3.3.0
 
-Command: `nixpkgs-review pr 527259`
-Commit: [`71d9c5b5bb9219db41885c89aa151a834e062082`](https://github.com/NixOS/nixpkgs/commit/71d9c5b5bb9219db41885c89aa151a834e062082) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/71d9c5b5bb9219db41885c89aa151a834e062082..pull/527259/head))
-Merge: [`4a1870e87efd5889838bae0bf45f0853de9f9ef5`](https://github.com/NixOS/nixpkgs/commit/4a1870e87efd5889838bae0bf45f0853de9f9ef5)
+## Things done
 
-Logs: https://github.com/samestep/nixpkgs-review-gha/actions/runs/26842376792
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- linuxKernel.packages.linux_5_10.lkrg
-- linuxKernel.packages.linux_5_15.lkrg
-- linuxKernel.packages.linux_6_1.lkrg
-- linuxKernel.packages.linux_6_12.lkrg
-- linuxPackages.lkrg (linuxKernel.packages.linux_6_18.lkrg)
-- linuxKernel.packages.linux_6_6.lkrg
-- linuxPackages_latest.lkrg (linuxKernel.packages.linux_7_0.lkrg)
-- linuxPackages_xanmod.lkrg (linuxKernel.packages.linux_xanmod.lkrg)
-- linuxPackages_xanmod_latest.lkrg (linuxKernel.packages.linux_xanmod_latest.lkrg, linuxPackages_xanmod_stable.lkrg)
-- linuxPackages_zen.lkrg (linuxKernel.packages.linux_zen.lkrg)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- linuxKernel.packages.linux_5_10.lkrg
-- linuxKernel.packages.linux_5_15.lkrg
-- linuxKernel.packages.linux_6_1.lkrg
-- linuxKernel.packages.linux_6_12.lkrg
-- linuxPackages.lkrg (linuxKernel.packages.linux_6_18.lkrg)
-- linuxKernel.packages.linux_6_6.lkrg
-- linuxPackages_latest.lkrg (linuxKernel.packages.linux_7_0.lkrg)
+GitHub: https://github.com/NixOS/nixpkgs/pull/527263
+base-commit: 4cf1883cad0d101d769ebd82457cb91735259153
