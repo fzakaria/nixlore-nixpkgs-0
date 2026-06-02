@@ -1,53 +1,66 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] renderdoc: move custom_swig to passthru
-Date: Tue, 02 Jun 2026 23:25:32 +0000
-Message-ID: <527337.patch.5c5f57a290ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] renderdoc: pcre -> pcre2
+Date: Tue, 02 Jun 2026 23:25:33 +0000
+Message-ID: <527337.patch.d60e0155dbf2@nixpkgs.nixlore.dev>
 In-Reply-To: <527337@nixpkgs.nixlore.dev>
 References: <527337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527337/commits/5c5f57a290babb01f932adcf33a04bc3de1988fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527337/commits/d60e0155dbf26dc8cbd0bde85222eb6f70344a76
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Thanks ShyAssasin for discovering these patches
 ---
- pkgs/by-name/re/renderdoc/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/re/renderdoc/package.nix | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/re/renderdoc/package.nix b/pkgs/by-name/re/renderdoc/package.nix
-index e69d1581a1a2..ecd48c048c60 100644
+index ecd48c048c60..56f1d346026e 100644
 --- a/pkgs/by-name/re/renderdoc/package.nix
 +++ b/pkgs/by-name/re/renderdoc/package.nix
-@@ -24,6 +24,9 @@
- }:
+@@ -12,7 +12,7 @@
+   libpthread-stubs,
+   makeWrapper,
+   nix-update-script,
+-  pcre,
++  pcre2,
+   pkg-config,
+   python312Packages,
+   qt5,
+@@ -61,6 +61,24 @@ stdenv.mkDerivation (finalAttrs: {
+       revert = true;
+     })
+   ];
++  swig_patches = [
++    # use PCRE2 instead of PCRE
++    (fetchpatch {
++      name = "renderdoc-swig-pcre2-1.patch";
++      url = "https://src.fedoraproject.org/rpms/renderdoc/raw/19ce666d120a229e5c1ab62fc142610ab3b21b3c/f/renderdoc-swig-pcre2-1.patch";
++      hash = "sha256-xuqHu72vAbxFELNTfJT5SbQOsnG/ee++MZgpuEGLT/w=";
++    })
++    (fetchpatch {
++      name = "renderdoc-swig-pcre2-2.patch";
++      url = "https://src.fedoraproject.org/rpms/renderdoc/raw/19ce666d120a229e5c1ab62fc142610ab3b21b3c/f/renderdoc-swig-pcre2-2.patch";
++      hash = "sha256-LUm5Ekmccy4x+hR+iK49zJc75VxuhDhpNw8rkVnn4rc=";
++    })
++  ];
++  postPatch = ''
++    pushd ../swig
++    prePatch="" postPatch="" patches="$swig_patches" runPhase patchPhase
++    popd
++  '';
  
- let
-+  # forked from swig v3 in 2017
-+  # primarily to include https://github.com/swig/swig/pull/251
-+  # (cherry-picked as https://github.com/swig/swig/commit/8d79491a329825ad24294509fc6a0b0a0b8947c4)
-   custom_swig = fetchFromGitHub {
-     owner = "baldurk";
-     repo = "swig";
-@@ -101,7 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   postUnpack = ''
--    cp -r ${custom_swig} swig
-+    cp -r ${finalAttrs.passthru.custom_swig} swig
-     chmod -R +w swig
-     patchShebangs swig/autogen.sh
-   '';
-@@ -136,7 +139,10 @@ stdenv.mkDerivation (finalAttrs: {
-     addDriverRunpath $out/lib/librenderdoc.so
-   '';
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    inherit custom_swig;
-+    updateScript = nix-update-script { };
-+  };
- 
-   meta = {
-     homepage = "https://renderdoc.org/";
+   buildInputs = [
+     libxdmcp
+@@ -83,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
+     bison
+     cmake
+     makeWrapper
+-    pcre
++    pcre2
+     pkg-config
+     python312Packages.python
+     qt5.qtx11extras
