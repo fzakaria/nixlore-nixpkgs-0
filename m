@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] tail-tray: 0.2.32 -> 0.2.33
-Date: Tue, 02 Jun 2026 13:49:57 +0000
-Message-ID: <527142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tail-tray: 0.2.32 -> 0.2.33
+Date: Tue, 02 Jun 2026 13:49:58 +0000
+Message-ID: <527142.patch.8a7ee9521f19@nixpkgs.nixlore.dev>
+In-Reply-To: <527142@nixpkgs.nixlore.dev>
+References: <527142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527142/commits/8a7ee9521f197df18ba1ab3445546f6d0b33aea0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526945.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit da46288f516dbbbd23b7e9117eb22465f4f00266)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527142
-base-commit: 29f794b6d782113adbe16c4713f61090dfe08396
+ pkgs/by-name/ta/tail-tray/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tail-tray/package.nix b/pkgs/by-name/ta/tail-tray/package.nix
+index 8a5b9f20fe61..f437d4f5c554 100644
+--- a/pkgs/by-name/ta/tail-tray/package.nix
++++ b/pkgs/by-name/ta/tail-tray/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tail-tray";
+-  version = "0.2.32";
++  version = "0.2.33";
+ 
+   src = fetchFromGitHub {
+     owner = "SneWs";
+     repo = "tail-tray";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-e8xo+4k3bdEZ7RHPLvkEWTddIwkwd5GQ3c+rFfq5kAw=";
++    hash = "sha256-OCzvdD1b3Rwk+dI9gmuFkaOwvfjUzFVXpslvfwKtDyk=";
+   };
+ 
+   nativeBuildInputs = with kdePackages; [
