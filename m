@@ -1,15 +1,15 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] greenlight-stream: init at 2.4.2
-Date: Mon, 01 Jun 2026 19:56:48 +0000
-Message-ID: <521460.c4595996002@nixpkgs.nixlore.dev>
-In-Reply-To: <521460@nixpkgs.nixlore.dev>
-References: <521460@nixpkgs.nixlore.dev>
+Subject: Re: fzf-git-sh: support custom runtime providers for bat and fzf
+Date: Tue, 02 Jun 2026 11:30:23 +0000
+Message-ID: <521555.c4601948099@nixpkgs.nixlore.dev>
+In-Reply-To: <521555@nixpkgs.nixlore.dev>
+References: <521555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521460#issuecomment-4595996002
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521555#issuecomment-4601948099
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @SuperSandro2000 for review as you previously took a look at this for a source-based build.
+That would be nice in theory, but I don't think it works here, because this is a plugin that we source, not a script that we run. At least, I couldn't get it to work that way when I first made the derivation. But if it did work it would be better than the current approach, so I'd be happy to be proved wrong, and would approve a PR if someone got it working that way.
