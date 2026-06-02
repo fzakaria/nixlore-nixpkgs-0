@@ -1,48 +1,84 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/compsize: init
-Date: Tue, 02 Jun 2026 16:20:32 +0000
-Message-ID: <527199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/compsize: init
+Date: Tue, 02 Jun 2026 16:20:33 +0000
+Message-ID: <527199.patch.d40b16d624bf@nixpkgs.nixlore.dev>
+In-Reply-To: <527199@nixpkgs.nixlore.dev>
+References: <527199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527199/commits/d40b16d624bf9ea44b405187e34a543e86e15495
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527199
-base-commit: 2bd519b6cd560b90f36c803a0f5866cc99b9faae
+ .../manual/release-notes/rl-2611.section.md   |  2 ++
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/compsize.nix           | 32 +++++++++++++++++++
+ 3 files changed, 35 insertions(+)
+ create mode 100644 nixos/modules/programs/compsize.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index e2b0b56eed3c..dda481405dcc 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -30,6 +30,8 @@
+ 
+ - [btrfs-heatmap](https://github.com/knorrie/btrfs-heatmap), setcap wrapper for `btrfs-heatmap` package, a visualizer of how a btrfs filesystem is using the underlying disk space of the block devices. Available as [programs.btrfs-heatmap](#opt-programs.btrfs-heatmap.enable)
+ 
++- [compsize](https://github.com/kilobyte/compsize), setcap wrapper for `compsize` package, a cli utility to to inspect compression type/ratio on BTRFS filesystems. Available as [programs.compsize](#opt-programs.compsize.enable)
++
+ - [tranquil](https://tangled.org/tranquil.farm/tranquil-pds) is an ATProto PDS (personal data server) implementation in Rust. A featureful, spec conscious and community driven alternative to the Bluesky reference implementation PDS. Available as [services.tranquil-pds](#opt-services.tranquil-pds.enable).
+ 
+ - [Moonlight Qt](https://moonlight-stream.org/), a client for playing your PC games on almost any device. Available as [programs.moonlight-qt](#opt-programs.moonlight-qt.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 39d7777fb4b1..90db80ad643a 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -197,6 +197,7 @@
+   ./programs/cnping.nix
+   ./programs/comma.nix
+   ./programs/command-not-found/command-not-found.nix
++  ./programs/compsize.nix
+   ./programs/coolercontrol.nix
+   ./programs/corefreq.nix
+   ./programs/cpu-energy-meter.nix
+diff --git a/nixos/modules/programs/compsize.nix b/nixos/modules/programs/compsize.nix
+new file mode 100644
+index 000000000000..25cd531a65be
+--- /dev/null
++++ b/nixos/modules/programs/compsize.nix
+@@ -0,0 +1,32 @@
++{
++  config,
++  pkgs,
++  lib,
++  ...
++}:
++{
++  meta.maintainers = with lib.maintainers; [ sandarukasa ];
++
++  options = {
++    programs.compsize = {
++      enable = lib.mkEnableOption "compsize + setcap wrapper";
++      package = lib.mkPackageOption pkgs "compsize" { };
++    };
++  };
++
++  config =
++    let
++      cfg = config.programs.compsize;
++    in
++    lib.mkIf cfg.enable {
++      # for the man page
++      environment.systemPackages = [ cfg.package ];
++
++      security.wrappers.compsize = {
++        owner = config.users.users.root.name;
++        group = config.users.users.root.group;
++        capabilities = "cap_sys_admin+p";
++        source = lib.getExe cfg.package;
++      };
++    };
++}
