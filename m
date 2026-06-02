@@ -1,29 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tail-tray: 0.2.32 -> 0.2.33
-Date: Tue, 02 Jun 2026 15:11:02 +0000
-Message-ID: <527142.c4603815695@nixpkgs.nixlore.dev>
-In-Reply-To: <527142@nixpkgs.nixlore.dev>
-References: <527142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch-memory-saver: init at 0.0.9.post1
+Date: Tue, 02 Jun 2026 15:11:25 +0000
+Message-ID: <527095.rc3342295336@nixpkgs.nixlore.dev>
+In-Reply-To: <527095.patch.a8e8c1d3bd43@nixpkgs.nixlore.dev>
+References: <527095@nixpkgs.nixlore.dev> <527095.patch.a8e8c1d3bd43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527142#issuecomment-4603815695
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527095#discussion_r3342295336
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Svenum wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/torch-memory-saver/default.nix b/pkgs/development/python-modules/torch-memory-saver/default.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +    owner = "fzyzcjy";
+> +    repo = "torch_memory_saver";
+> +    # branch 0.0.9.post1
+> +    rev = "0c88c358824bd304daeec34ac792a55e3fa2c1f2";
+> +    hash = "sha256-xYkHhfCj3cOzAK5pmWCDfRw5FL8BzBkeUaDnqVlmSiY=";
+> +  };
+> +
+> +  postPatch = ''
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Svenum is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Svenum is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+```suggestion
+  # <comment explaining why we need to patch this (+ error message)>
+  postPatch = ''
+```
+Last nit and we should be good to go.
