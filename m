@@ -1,52 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swiftlint: 0.63.2 -> 0.63.3
-Date: Tue, 02 Jun 2026 08:03:09 +0000
-Message-ID: <527045.patch.7e54a3685254@nixpkgs.nixlore.dev>
-In-Reply-To: <527045@nixpkgs.nixlore.dev>
-References: <527045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos-rebuild-ng: disable flake auto-detection when --file or --attr is used
+Date: Tue, 02 Jun 2026 08:04:18 +0000
+Message-ID: <527046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527045/commits/7e54a3685254b8722bf17b3768320a77beb75dc1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527046
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swiftlint/sources.json | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+When --file or --attr is explicitly passed, flake auto-detection should not override the user's intent to use a non-flake configuration.
 
-diff --git a/pkgs/by-name/sw/swiftlint/sources.json b/pkgs/by-name/sw/swiftlint/sources.json
-index ef824e9e9828..88c75b7de05a 100644
---- a/pkgs/by-name/sw/swiftlint/sources.json
-+++ b/pkgs/by-name/sw/swiftlint/sources.json
-@@ -1,21 +1,21 @@
- {
--  "version": "0.63.2",
-+  "version": "0.63.3",
-   "platforms": {
--    "x86_64-linux": {
--      "filename": "swiftlint_linux_amd64.zip",
--      "hash": "sha256-3RAXz9IKFFfyZFkLy1h1pu4GzXW5qdT3fNQ6VSSZFDs="
--    },
-     "aarch64-linux": {
-       "filename": "swiftlint_linux_arm64.zip",
--      "hash": "sha256-EE3t/3YhV/XP93UvHMKiibYPPqZ35y1lHG86Mof92Ug="
-+      "hash": "sha256-1e/L7V7Byp63+DPf3Z+A9WKJdQtyWCx8Foa0Uo4YJFQ="
-+    },
-+    "x86_64-linux": {
-+      "filename": "swiftlint_linux_amd64.zip",
-+      "hash": "sha256-Jtt0HUPy8twmwM8WkREAo+GGw9HbtZ5VrTrIew3kU48="
-     },
-     "x86_64-darwin": {
-       "filename": "portable_swiftlint.zip",
--      "hash": "sha256-xZpAXIX5W5LO1nelAIBOCBWWpMrkpqSFr3YGVVfW7Sk="
-+      "hash": "sha256-+wRehefLM3T0KkhAtrhaAQYwKvppA1wMbymvSkTIELY="
-     },
-     "aarch64-darwin": {
-       "filename": "portable_swiftlint.zip",
--      "hash": "sha256-xZpAXIX5W5LO1nelAIBOCBWWpMrkpqSFr3YGVVfW7Sk="
-+      "hash": "sha256-+wRehefLM3T0KkhAtrhaAQYwKvppA1wMbymvSkTIELY="
-     }
-   }
- }
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527046
+base-commit: 6c241c7e70e507ee5475333f54c5e1d3e74dc13d
