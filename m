@@ -1,27 +1,39 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] warzone2100: add Darwin app bundle support
-Date: Tue, 02 Jun 2026 20:12:35 +0000
-Message-ID: <523847.rc3344124507@nixpkgs.nixlore.dev>
-In-Reply-To: <523847.rc3330404377@nixpkgs.nixlore.dev>
-References: <523847@nixpkgs.nixlore.dev> <523847.rc3330404377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchPnpmDeps: remove fetcherVersion = 1 and 2
+Date: Tue, 02 Jun 2026 22:16:18 +0000
+Message-ID: <523933.r4414062290@nixpkgs.nixlore.dev>
+In-Reply-To: <523933@nixpkgs.nixlore.dev>
+References: <523933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523847#discussion_r3344124507
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523933#pullrequestreview-4414062290
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/warzone2100/package.nix b/pkgs/by-name/wa/warzone2100/package.nix
-> @@ -143,9 +148,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> -  postInstall = lib.optionalString withVideos ''
-> -    ln -sn ${sequences} $out/share/warzone2100/sequences.wz
-> -  '';
-> +  postInstall =
-> +    (lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-> +      wrapProgram $out/bin/warzone2100 \
-> +        --prefix PATH : ${lib.makeBinPath [ which ]}
+Approved.
 
-Any feedback here?
+Diff looks good, thanks!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523933 --package tests.pnpm --package bash-language-server --package umami --package n8n`
+Commit: `3962275b5d93040a62d24e77afe21a0314837051`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- bash-language-server
+- n8n
+- tests.pnpm.pnpm-empty-lockfile
+- tests.pnpm.pnpm-fixup-state-db
+- tests.pnpm.pnpm_11_v3
+- tests.pnpm.pnpm_11_v4
+- umami
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
