@@ -1,53 +1,15 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/incus: pass package to releases config
-Date: Tue, 02 Jun 2026 17:36:33 +0000
-Message-ID: <527223.patch.9bebd8668055@nixpkgs.nixlore.dev>
-In-Reply-To: <527223@nixpkgs.nixlore.dev>
-References: <527223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.11] incus-lts: mark knownVulnerabilities
+Date: Tue, 02 Jun 2026 17:37:31 +0000
+Message-ID: <527134.c4605279181@nixpkgs.nixlore.dev>
+In-Reply-To: <527134@nixpkgs.nixlore.dev>
+References: <527134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527223/commits/9bebd8668055e7a245149d9e4040b7b54ae70e0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527134#issuecomment-4605279181
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-virtual-machine releases use virtualisation.incus.package to find
-where the agent-loader configuration is defined. In practice it's
-likely not a problem, but when marking lts v6 on 25.11 as vulnerable
-it exposed the mismatch. For correctness we should ensure the VM
-tests are using the agent loader from the relevant incus package.
----
- nixos/tests/incus/incus-tests-module.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/tests/incus/incus-tests-module.nix b/nixos/tests/incus/incus-tests-module.nix
-index e5318443670b..3eb00f46dd56 100644
---- a/nixos/tests/incus/incus-tests-module.nix
-+++ b/nixos/tests/incus/incus-tests-module.nix
-@@ -1,10 +1,12 @@
- {
-+  config,
-   lib,
-   pkgs,
-   ...
- }:
- let
-   jsonFormat = pkgs.formats.json { };
-+  cfg = config.tests.incus;
- in
- {
-   options.tests.incus = {
-@@ -74,7 +76,11 @@ in
-             config =
-               let
-                 releases = import ../../release.nix {
--                  configuration = config.nixosConfig;
-+                  configuration = lib.recursiveUpdate config.nixosConfig {
-+                    virtualisation.incus = {
-+                      inherit (cfg) package;
-+                    };
-+                  };
-                 };
- 
-                 images = {
+Yeah, it appears to just be the tests (and only the VM tests at that). Fixed in https://github.com/NixOS/nixpkgs/pull/527223 but won't backport to 25.11
