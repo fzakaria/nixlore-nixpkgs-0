@@ -1,58 +1,24 @@
-From: "netpleb" <netpleb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.goodwe: init at 0.9.9.30
-Date: Tue, 02 Jun 2026 04:39:22 +0000
-Message-ID: <526973.patch.434dee03acb0@nixpkgs.nixlore.dev>
-In-Reply-To: <526973@nixpkgs.nixlore.dev>
-References: <526973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bitwarden-desktop: 2026.3.1 -> 2026.5.0
+Date: Tue, 02 Jun 2026 04:40:58 +0000
+Message-ID: <526974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526973/commits/434dee03acb041255df772f6b52de6413ccd0deb
-X-GitHub-Login: netpleb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526974
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/goodwe/package.nix      | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/goodwe/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #525731.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/goodwe/package.nix b/pkgs/servers/home-assistant/custom-components/goodwe/package.nix
-new file mode 100644
-index 000000000000..7c969d1423dc
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/goodwe/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildHomeAssistantComponent,
-+  goodwe,
-+}:
-+
-+buildHomeAssistantComponent rec {
-+  owner = "mletenay";
-+  domain = "goodwe";
-+  version = "0.9.9.30";
-+
-+  src = fetchFromGitHub {
-+    owner = "mletenay";
-+    repo = "home-assistant-goodwe-inverter";
-+    tag = "v${version}";
-+    hash = "sha256-/R0HBR1369gjjdCInbFzUaBEclw4PJDmgRGHtlUNvCA=";
-+  };
-+
-+  dependencies = [
-+    goodwe
-+  ];
-+
-+  ignoreVersionRequirement = [ "goodwe" ];
-+
-+  meta = {
-+    changelog = "https://github.com/mletenay/home-assistant-goodwe-inverter/releases/tag/${src.tag}";
-+    description = "Experimental version of Home Assistant integration for Goodwe solar inverters";
-+    homepage = "https://github.com/mletenay/home-assistant-goodwe-inverter";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ netpleb ];
-+  };
-+}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526974
+base-commit: 60cf593c6c6574f42e7a59b06b91f1502d990317
