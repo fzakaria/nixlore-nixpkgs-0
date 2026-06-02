@@ -1,21 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libmamba: 2.4.0 -> 2.6.2
-Date: Tue, 02 Jun 2026 09:15:10 +0000
-Message-ID: <522767.c4600898328@nixpkgs.nixlore.dev>
-In-Reply-To: <522767@nixpkgs.nixlore.dev>
-References: <522767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaec: 1.1.6 -> 1.1.7
+Date: Tue, 02 Jun 2026 09:28:23 +0000
+Message-ID: <522876.c4601014487@nixpkgs.nixlore.dev>
+In-Reply-To: <522876@nixpkgs.nixlore.dev>
+References: <522876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522767#issuecomment-4600898328
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522876#issuecomment-4601014487
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the wrapper in this PR broke mamba:
-
-```
-Error unknown MAMBA_EXE: "/nix/store/rkz3mfiqcfw07p8zgybsxnnwi7kz0961-mamba-cpp-2.6.2/bin/.mamba-wrapped", filename must be mamba or micromamba
-```
-
-Edit: Indeed, removing the `postInstall` step makes mamba functional again. Adding `--inherit-argv0` to the wrapper might also work, but I haven't tested it as I don't need the fallback values.
+Did a possible manual backport in #527056 due to the security and failed backport label.
