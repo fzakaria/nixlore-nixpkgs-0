@@ -1,27 +1,27 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "fraggerfox" <fraggerfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oniri: add package
-Date: Tue, 02 Jun 2026 17:56:50 +0000
-Message-ID: <520461.rc3343342417@nixpkgs.nixlore.dev>
-In-Reply-To: <520461.patch.355c11b8ae45@nixpkgs.nixlore.dev>
-References: <520461@nixpkgs.nixlore.dev> <520461.patch.355c11b8ae45@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] annot: init at 0.19.0
+Date: Tue, 02 Jun 2026 18:27:12 +0000
+Message-ID: <520338.c4605832595@nixpkgs.nixlore.dev>
+In-Reply-To: <520338@nixpkgs.nixlore.dev>
+References: <520338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520461#discussion_r3343342417
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520338#issuecomment-4605832595
+X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/oniri/package.nix b/pkgs/by-name/on/oniri/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +}:
-> +
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "oniri";
-> +  version = "1.2.1";
-> +  rev = "v${finalAttrs.version}";
-> +  __structuredAttrs = true;
-> +  srcHash = "sha256-ficdMooufOXx2mUOGzn1R9YoxvySs4Tz9s0DMZ5crUM=";
+## `nixpkgs-review` result
 
-Why not just put these into `fetchFromGitHub`'s arg?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520338`
+Commit: `d69fc22a863b1dee526c2c337d0ea16b6baf8fae`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- annot
