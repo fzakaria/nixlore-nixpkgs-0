@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "benjajaja" <benjajaja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/virtualisation: remove hard-coded virtio-gpu-pci device from aarch machines
-Date: Tue, 02 Jun 2026 15:39:41 +0000
-Message-ID: <517012.c4604073274@nixpkgs.nixlore.dev>
-In-Reply-To: <517012@nixpkgs.nixlore.dev>
-References: <517012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdfried: 0.15.0 -> 0.20.1
+Date: Tue, 02 Jun 2026 19:10:25 +0000
+Message-ID: <516756.c4606162227@nixpkgs.nixlore.dev>
+In-Reply-To: <516756@nixpkgs.nixlore.dev>
+References: <516756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517012#issuecomment-4604073274
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516756#issuecomment-4606162227
+X-GitHub-Login: benjajaja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another attempt here:
-
-- https://github.com/NixOS/nixpkgs/pull/527160
+@ofborg build x86_64-darwin aarch64-darwin
