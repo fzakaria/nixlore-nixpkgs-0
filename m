@@ -1,15 +1,17 @@
-From: "Blind-Guess-Senior" <Blind-Guess-Senior@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.yltx.vscode-luogu: init at 4.13.0
-Date: Tue, 02 Jun 2026 15:06:02 +0000
-Message-ID: <527167.closed.1780412762@nixpkgs.nixlore.dev>
-In-Reply-To: <527167@nixpkgs.nixlore.dev>
-References: <527167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryzenadj: 0.17.0 -> 0.19.0
+Date: Tue, 02 Jun 2026 15:06:55 +0000
+Message-ID: <527120.r4411026577@nixpkgs.nixlore.dev>
+In-Reply-To: <527120@nixpkgs.nixlore.dev>
+References: <527120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527167
-X-GitHub-Login: Blind-Guess-Senior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527120#pullrequestreview-4411026577
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>
