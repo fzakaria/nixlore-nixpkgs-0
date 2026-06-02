@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polarity: 0-unstable-2026-05-20 -> latest-unstable-2026-08-10
-Date: Tue, 02 Jun 2026 05:45:35 +0000
-Message-ID: <526985.patch.be609d9dd836@nixpkgs.nixlore.dev>
-In-Reply-To: <526985@nixpkgs.nixlore.dev>
-References: <526985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] antigravity-cli: 1.0.5 -> 1.0.6
+Date: Tue, 02 Jun 2026 05:47:30 +0000
+Message-ID: <526763.c4599073220@nixpkgs.nixlore.dev>
+In-Reply-To: <526763@nixpkgs.nixlore.dev>
+References: <526763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526985/commits/be609d9dd8369884bc6d84af092abaa1d2b3b5f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526763#issuecomment-4599073220
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polarity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@u3kkasha wants to merge this PR.
 
-diff --git a/pkgs/by-name/po/polarity/package.nix b/pkgs/by-name/po/polarity/package.nix
-index 5537b7523aef..cd2d84447b55 100644
---- a/pkgs/by-name/po/polarity/package.nix
-+++ b/pkgs/by-name/po/polarity/package.nix
-@@ -7,13 +7,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "polarity";
--  version = "0-unstable-2026-05-20";
-+  version = "latest-unstable-2026-08-10";
- 
-   src = fetchFromGitHub {
-     owner = "polarity-lang";
-     repo = "polarity";
--    rev = "522f7a7b70608cda6ce3207c81d26bef17b0cdf9";
--    hash = "sha256-o2+tOrWr8Rjy+r05PX9C6qtx70HDyhWlvza2Ssw15mk=";
-+    rev = "2d8ad195effd61daa95e97aa3d1e172eefca5e9a";
-+    hash = "sha256-EagBLOqLrTKwCR/yQ5docjq2VFD1u907haQqs9bPM6M=";
-   };
- 
-   cargoHash = "sha256-7vBLZwUpZ/LQ4MO1JZhpErFvh5EQyS+7IN1U5wyAP/E=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: u3kkasha is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: u3kkasha is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
