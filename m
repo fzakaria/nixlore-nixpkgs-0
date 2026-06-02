@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libblockdev: 3.4.0 -> 3.5.0
-Date: Mon, 01 Jun 2026 19:54:35 +0000
-Message-ID: <515517.merged.1780343675@nixpkgs.nixlore.dev>
-In-Reply-To: <515517@nixpkgs.nixlore.dev>
-References: <515517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maddy: 0.8.2 -> 0.9.5
+Date: Tue, 02 Jun 2026 11:45:03 +0000
+Message-ID: <515244.merged.1780400703@nixpkgs.nixlore.dev>
+In-Reply-To: <515244@nixpkgs.nixlore.dev>
+References: <515244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515517
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515244
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf6a2dde97d226e3a85577560dae326e1f6d1ab5.
+Merged into master as 02cdda9b25384f1b9ad35d0004939fc31fe545a2.
