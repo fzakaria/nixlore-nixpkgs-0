@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.05] util-linux: 2.42 -> 2.42.1
-Date: Tue, 02 Jun 2026 04:48:27 +0000
-Message-ID: <526976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix: remove util-linux test special-casing
+Date: Tue, 02 Jun 2026 04:48:28 +0000
+Message-ID: <526976.patch.944df2d5a0c9@nixpkgs.nixlore.dev>
+In-Reply-To: <526976@nixpkgs.nixlore.dev>
+References: <526976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526976/commits/944df2d5a0c9e703c313690eea61b41ba18b13c2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #521603.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixed-by: https://lore.kernel.org/util-linux/dryjs4vfzzysrhuxa4khf7frezdmouv6ys5nqsx7u46nvk4mg6@z4o37akcrh6y/T/#u
+(cherry picked from commit a74e4f1c48e260b21410ca0143797b944f5eb9cf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526976
-base-commit: 17cff05caecbf5526c3d3f444e20c389ceae2ceb
+ .../nix/modular/tests/functional/package.nix              | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix/modular/tests/functional/package.nix b/pkgs/tools/package-management/nix/modular/tests/functional/package.nix
+index b8bf89d99f7f..597c89f08c4d 100644
+--- a/pkgs/tools/package-management/nix/modular/tests/functional/package.nix
++++ b/pkgs/tools/package-management/nix/modular/tests/functional/package.nix
+@@ -73,14 +73,6 @@ mkMesonDerivation (finalAttrs: {
+       echo $PWD | grep tests/functional
+     '';
+ 
+-  # Test contains invocation of `script` broken by util-linux regression:
+-  # https://github.com/util-linux/util-linux/commit/70507ab9eaed10b8dd77b77d4ea25c11ee726bed
+-  preCheck =
+-    assert util-linux.version == "2.42";
+-    ''
+-      echo "exit 77" > ../json.sh
+-    '';
+-
+   mesonCheckFlags = [
+     "--print-errorlogs"
+   ];
