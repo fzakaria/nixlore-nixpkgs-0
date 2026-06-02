@@ -1,144 +1,71 @@
 From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/seerr: use database.createLocally pattern
-Date: Tue, 02 Jun 2026 14:33:55 +0000
-Message-ID: <527158.patch.3e775e665582@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/seerr: fix local PostgreSQL ownership
+Date: Tue, 02 Jun 2026 14:33:56 +0000
+Message-ID: <527158.patch.745344928f75@nixpkgs.nixlore.dev>
 In-Reply-To: <527158@nixpkgs.nixlore.dev>
 References: <527158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527158/commits/3e775e665582ca698c1091d7d97493172bd27024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527158/commits/745344928f7573bfedcb6e52921f3322b27a62b9
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: OpenAI Codex (GPT-5)
 ---
- nixos/modules/services/misc/seerr.nix | 42 ++++++++++++++++++++++-----
- nixos/tests/seerr.nix                 | 17 +----------
- 2 files changed, 36 insertions(+), 23 deletions(-)
+ nixos/modules/services/misc/seerr.nix | 11 ++++++++++-
+ nixos/tests/seerr.nix                 |  8 ++++++++
+ 2 files changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/misc/seerr.nix b/nixos/modules/services/misc/seerr.nix
-index 4efc75c6ed9d..f960368902e8 100644
+index f960368902e8..76333788cb24 100644
 --- a/nixos/modules/services/misc/seerr.nix
 +++ b/nixos/modules/services/misc/seerr.nix
-@@ -11,6 +11,7 @@ let
-   # avoid breaking users.
-   useNewConfigLocation = cfg.stateRevision >= 1;
-   usePostgresql = cfg.database.type == "postgres";
-+  localPostgresql = usePostgresql && cfg.database.createLocally;
- in
- {
-   imports = [
-@@ -73,6 +74,14 @@ in
-     };
- 
-     database = {
-+      createLocally = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = ''
-+          Whether to automatically create a local PostgreSQL database and user.
-+        '';
-+      };
-+
-       type = lib.mkOption {
-         type = lib.types.enum [
-           "sqlite"
-@@ -105,7 +114,10 @@ in
- 
-       socketPath = lib.mkOption {
-         type = lib.types.nullOr lib.types.path;
--        default = null;
-+        default = if cfg.database.createLocally then "/run/postgresql" else null;
-+        defaultText = lib.literalExpression ''
-+          if config.services.seerr.database.createLocally then "/run/postgresql" else null
-+        '';
-         example = "/run/postgresql";
-         description = ''
-           Directory of the PostgreSQL Unix-domain socket to connect through. When
-@@ -121,10 +133,10 @@ in
-       };
- 
-       user = lib.mkOption {
--        type = lib.types.nullOr lib.types.str;
--        default = null;
-+        type = lib.types.str;
-+        default = "seerr";
-         example = "seerr";
--        description = "PostgreSQL user name. Required when {option}`services.seerr.database.type` is `postgres`.";
-+        description = "PostgreSQL user name.";
-       };
-     };
-   };
-@@ -132,18 +144,34 @@ in
-   config = lib.mkIf cfg.enable {
-     assertions = [
-       {
--        assertion = usePostgresql -> cfg.database.user != null;
--        message = "services.seerr.database.user must be set when services.seerr.database.type is \"postgres\".";
-+        assertion = cfg.database.createLocally -> usePostgresql;
-+        message = "services.seerr.database.createLocally requires services.seerr.database.type to be \"postgres\".";
-       }
-       {
-         assertion = usePostgresql -> (cfg.database.socketPath != null || cfg.database.host != null);
-         message = "services.seerr.database: set either socketPath (peer authentication) or host when type is \"postgres\".";
+@@ -155,6 +155,10 @@ in
+         assertion = localPostgresql -> cfg.database.user == "seerr";
+         message = "services.seerr.database.user must be \"seerr\" when services.seerr.database.createLocally is true.";
        }
 +      {
-+        assertion = localPostgresql -> cfg.database.user == "seerr";
-+        message = "services.seerr.database.user must be \"seerr\" when services.seerr.database.createLocally is true.";
++        assertion = localPostgresql -> builtins.match "[a-zA-Z_][a-zA-Z0-9_-]*" cfg.database.name != null;
++        message = "services.seerr.database.name must be a valid PostgreSQL identifier when services.seerr.database.createLocally is true.";
 +      }
      ];
  
-+    services.postgresql = lib.mkIf localPostgresql {
-+      enable = true;
-+      ensureDatabases = [ cfg.database.name ];
-+      ensureUsers = [
-+        {
-+          name = cfg.database.user;
-+          ensureDBOwnership = true;
-+        }
-+      ];
-+    };
+     services.postgresql = lib.mkIf localPostgresql {
+@@ -163,11 +167,16 @@ in
+       ensureUsers = [
+         {
+           name = cfg.database.user;
+-          ensureDBOwnership = true;
+         }
+       ];
+     };
+ 
++    systemd.services.postgresql-setup.postStart = lib.mkIf localPostgresql (
++      lib.mkAfter ''
++        psql -tAc 'ALTER DATABASE "${cfg.database.name}" OWNER TO "${cfg.database.user}";'
++      ''
++    );
 +
      systemd.services.seerr = {
        description = "Seerr, a requests manager for Jellyfin";
--      after = [ "network.target" ];
-+      after = [ "network.target" ] ++ lib.optional localPostgresql "postgresql.target";
-+      requires = lib.optional localPostgresql "postgresql.target";
-       wantedBy = [ "multi-user.target" ];
-       environment = {
-         PORT = toString cfg.port;
+       after = [ "network.target" ] ++ lib.optional localPostgresql "postgresql.target";
 diff --git a/nixos/tests/seerr.nix b/nixos/tests/seerr.nix
-index d44feafc478c..6f2576ef7b9f 100644
+index 6f2576ef7b9f..63bf3d18641a 100644
 --- a/nixos/tests/seerr.nix
 +++ b/nixos/tests/seerr.nix
-@@ -16,28 +16,13 @@
-     postgres =
-       { ... }:
-       {
--        services.postgresql = {
--          enable = true;
--          ensureDatabases = [ "seerr" ];
--          ensureUsers = [
--            {
--              name = "seerr";
--              ensureDBOwnership = true;
--            }
--          ];
--        };
--
-         services.seerr = {
-           enable = true;
-           database = {
-             type = "postgres";
--            socketPath = "/run/postgresql";
--            user = "seerr";
--            name = "seerr";
-+            createLocally = true;
-           };
-         };
--
--        systemd.services.seerr.after = [ "postgresql.service" ];
-       };
-   };
- 
+@@ -46,5 +46,13 @@
+             "test \"$(sudo -u postgres psql -tAc "
+             "\"select count(*) from information_schema.tables where table_schema = 'public'\" seerr)\" -gt 0"
+         )
++        postgres.succeed("systemctl restart seerr.service")
++        postgres.wait_for_unit("seerr.service")
++        postgres.wait_for_open_port(5055)
++        postgres.succeed(
++            "test \"$(sudo -u postgres psql -tAc "
++            "\"select count(*) from information_schema.tables where table_schema = 'public'\" seerr)\" -gt 0",
++            "curl --fail http://localhost:5055/",
++        )
+   '';
+ }
