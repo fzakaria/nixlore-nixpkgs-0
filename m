@@ -1,46 +1,17 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.btsmarthub-devicelist: use finalAttrs
-Date: Tue, 02 Jun 2026 22:17:54 +0000
-Message-ID: <527318.patch.256bcd350c19@nixpkgs.nixlore.dev>
-In-Reply-To: <527318@nixpkgs.nixlore.dev>
-References: <527318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] reaction: 2.4.0 -> 2.4.1
+Date: Tue, 02 Jun 2026 22:20:15 +0000
+Message-ID: <527140.r4414076928@nixpkgs.nixlore.dev>
+In-Reply-To: <527140@nixpkgs.nixlore.dev>
+References: <527140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527318/commits/256bcd350c198fbaa358a4e6622f4287cdfa0e7a
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527140#pullrequestreview-4414076928
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/btsmarthub-devicelist/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/btsmarthub-devicelist/default.nix b/pkgs/development/python-modules/btsmarthub-devicelist/default.nix
-index 8549dc57909f..755042729352 100644
---- a/pkgs/development/python-modules/btsmarthub-devicelist/default.nix
-+++ b/pkgs/development/python-modules/btsmarthub-devicelist/default.nix
-@@ -7,7 +7,7 @@
-   responses,
-   setuptools,
- }:
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "btsmarthub-devicelist";
-   version = "0.2.3";
-   pyproject = true;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "jxwolstenholme";
-     repo = "btsmarthub_devicelist";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-7ncxCpY+A2SuSFa3k21QchrmFs1dPRUMb1r1z/laa6M=";
-   };
- 
-@@ -37,4 +37,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ jamiemagee ];
-   };
--}
-+})
+Reviewed-by: ppom0 <ppom0@users.noreply.github.com>
