@@ -1,15 +1,17 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] fastcdr: 2.3.5 -> 2.3.6
-Date: Tue, 02 Jun 2026 22:04:40 +0000
-Message-ID: <527301.c4607372403@nixpkgs.nixlore.dev>
-In-Reply-To: <527301@nixpkgs.nixlore.dev>
-References: <527301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.btsocket: migrate to pyproject
+Date: Tue, 02 Jun 2026 22:04:44 +0000
+Message-ID: <527311.r4413999899@nixpkgs.nixlore.dev>
+In-Reply-To: <527311@nixpkgs.nixlore.dev>
+References: <527311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527301#issuecomment-4607372403
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527311#pullrequestreview-4413999899
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The PR's base branch is set to `master`, but this PR causes 1187 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
