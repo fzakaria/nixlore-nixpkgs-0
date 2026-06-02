@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] angie: 1.11.5 -> 1.11.8
-Date: Tue, 02 Jun 2026 12:14:47 +0000
-Message-ID: <527112.patch.6bfbf7b56fd0@nixpkgs.nixlore.dev>
-In-Reply-To: <527112@nixpkgs.nixlore.dev>
-References: <527112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli-bin: 0.42.0 -> 0.53.0 and deprecate
+Date: Tue, 02 Jun 2026 12:15:05 +0000
+Message-ID: <527065.c4602272966@nixpkgs.nixlore.dev>
+In-Reply-To: <527065@nixpkgs.nixlore.dev>
+References: <527065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527112/commits/6bfbf7b56fd032bf1b13830f052cfdce0a173f43
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527065#issuecomment-4602272966
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/angie/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/http/angie/default.nix b/pkgs/servers/http/angie/default.nix
-index ee4dd5c50979..fc468d763bdf 100644
---- a/pkgs/servers/http/angie/default.nix
-+++ b/pkgs/servers/http/angie/default.nix
-@@ -9,11 +9,11 @@
- 
- callPackage ../nginx/generic.nix args rec {
-   pname = "angie";
--  version = "1.11.5";
-+  version = "1.11.8";
- 
-   src = fetchurl {
-     url = "https://download.angie.software/files/angie-${version}.tar.gz";
--    hash = "sha256-tfKXxt8qdLnQCRp83XR//9LQ4dC+Q2MtphwcdTnbIEM=";
-+    hash = "sha256-hJiXx495w7BNA1d440mTqSGI5r0sDDuozjrV6xUF69M=";
-   };
- 
-   configureFlags = lib.optionals withAcme [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527065`
+Commit: [`c0225abbbeb9d495e323f841cc3a8a7096a663b8`](https://github.com/NixOS/nixpkgs/commit/c0225abbbeb9d495e323f841cc3a8a7096a663b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c0225abbbeb9d495e323f841cc3a8a7096a663b8..pull/527065/head))
+Merge: [`c1743c321945bb4b3f6cdcbcfb11efb42ed5dc30`](https://github.com/NixOS/nixpkgs/commit/c1743c321945bb4b3f6cdcbcfb11efb42ed5dc30)
+
+Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/26818741189
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
