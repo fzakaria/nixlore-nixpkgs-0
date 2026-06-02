@@ -1,21 +1,54 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stanza: 1.12.0 -> 1.12.1
-Date: Tue, 02 Jun 2026 15:49:19 +0000
-Message-ID: <527089.c4604160122@nixpkgs.nixlore.dev>
-In-Reply-To: <527089@nixpkgs.nixlore.dev>
-References: <527089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nono: 0.57.0 -> 0.61.1
+Date: Tue, 02 Jun 2026 15:49:29 +0000
+Message-ID: <527191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527089#issuecomment-4604160122
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527191
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marked for backporting and as a security PR because the release notes mention:
+Diff: https://github.com/always-further/nono/compare/v0.57.0...v0.61.1
 
-> Enforce weights_only=True when loading the lemma classifier, addressing part of the security advisory [GHSA-v5jw-96jm-7h2c](https://github.com/stanfordnlp/stanza/security/advisories/GHSA-v5jw-96jm-7h2c). This should already be the default in later versions of PyTorch, but is now explicitly enforced. https://github.com/stanfordnlp/stanza/pull/1584
+Changelog: https://github.com/always-further/nono/blob/refs/tags/v0.61.1/CHANGELOG.md
 
-This probably doesn't affect NixOS, but might if some user is using an older version of PyToch.
+supersedes #527051
 
-It's also a patch/bug-fix release so it's appropriate for backporting to stable anyways.
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527191
+base-commit: bccdf3bc0459d7fa84ed5c710d3901c7e993b7ca
