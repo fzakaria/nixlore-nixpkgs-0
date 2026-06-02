@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squashfuse: 0.6.1 -> 0.6.2
-Date: Tue, 02 Jun 2026 20:30:16 +0000
-Message-ID: <526982.merged.1780432216@nixpkgs.nixlore.dev>
-In-Reply-To: <526982@nixpkgs.nixlore.dev>
-References: <526982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bant: 0.2.8 -> 0.2.10
+Date: Tue, 02 Jun 2026 20:30:39 +0000
+Message-ID: <526897.merged.1780432239@nixpkgs.nixlore.dev>
+In-Reply-To: <526897@nixpkgs.nixlore.dev>
+References: <526897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526897
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e83bb25a2b05b984f1046413012f5301566f2c6.
+Merged into master as cccb56007aa5073392449f71aae54226c74da31a.
