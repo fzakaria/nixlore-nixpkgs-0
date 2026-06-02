@@ -1,27 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.goodwe: init at 0.9.9.30
-Date: Tue, 02 Jun 2026 16:44:35 +0000
-Message-ID: <526973.rc3342900705@nixpkgs.nixlore.dev>
-In-Reply-To: <526973.patch.434dee03acb0@nixpkgs.nixlore.dev>
-References: <526973@nixpkgs.nixlore.dev> <526973.patch.434dee03acb0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.grumphp: 2.20.0 -> 2.21.0
+Date: Tue, 02 Jun 2026 16:54:09 +0000
+Message-ID: <526875.c4604733930@nixpkgs.nixlore.dev>
+In-Reply-To: <526875@nixpkgs.nixlore.dev>
+References: <526875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526973#discussion_r3342900705
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526875#issuecomment-4604733930
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/goodwe/package.nix b/pkgs/servers/home-assistant/custom-components/goodwe/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  ignoreVersionRequirement = [ "goodwe" ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/mletenay/home-assistant-goodwe-inverter/releases/tag/${src.tag}";
-> +    description = "Experimental version of Home Assistant integration for Goodwe solar inverters";
-> +    homepage = "https://github.com/mletenay/home-assistant-goodwe-inverter";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ netpleb ];
+@piotrkwiecinski wants to merge this PR.
 
-You need to add yourself to `maintainers/maintainer-list.nix` in a separate commit called `maintainers: add netpleb`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: piotrkwiecinski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
