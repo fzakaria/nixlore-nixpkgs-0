@@ -1,15 +1,29 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.98.3 -> 1.98.5
-Date: Tue, 02 Jun 2026 16:02:35 +0000
-Message-ID: <526485.merged.1780416155@nixpkgs.nixlore.dev>
-In-Reply-To: <526485@nixpkgs.nixlore.dev>
-References: <526485@nixpkgs.nixlore.dev>
+Subject: Re: nixos/programs/ssh: unable to use libykcs11.so or opensc-pkcs11.so since NixOS 26.05
+Date: Tue, 02 Jun 2026 16:02:38 +0000
+Message-ID: <526515.c4604270844@nixpkgs.nixlore.dev>
+In-Reply-To: <526515@nixpkgs.nixlore.dev>
+References: <526515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526485
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526515#issuecomment-4604270844
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3cc188e10e8becf5ff632f5bf14b1384eac3e07.
+I tried with ssh-agent with your commands and confirm it is now working 🎉 
+So now the question is: what changed in NixOS modules that broke the following:
+```nix
+  programs.ssh = {
+     enableAskPassword = true;
+     startAgent = true;
+     agentTimeout = "1h";
+     agentPKCS11Whitelist = "${pkgs.opensc}/lib/opensc-pkcs11.so";
+     extraConfig = ''
+       PKCS11Provider ${pkgs.opensc}/lib/opensc-pkcs11.so
+     '';
+  };
+```
+
+I won't have much time until next week to diff the setups and debug.
