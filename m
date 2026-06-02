@@ -1,54 +1,92 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild-ng: add env var to allow use without systemd-run
-Date: Tue, 02 Jun 2026 23:54:27 +0000
-Message-ID: <527342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild-ng: add env var to allow use without systemd-run
+Date: Tue, 02 Jun 2026 23:54:28 +0000
+Message-ID: <527342.patch.095fb1767671@nixpkgs.nixlore.dev>
+In-Reply-To: <527342@nixpkgs.nixlore.dev>
+References: <527342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527342/commits/095fb1767671ffd83d05863feb30836c1115c199
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 useful if nixos-rebuild is already running under a systemd service, e.g. a pull deployment
-
-I used an env var l as I thought that it may be preferred to not expose this (similar to `NIXOS_REBUILD_I_UNDERSTAND_THE_CONSEQUENCES_PLEASE_BREAK_MY_SYSTEM`) but I'm fine with changing it.
-
-currently using this patch downstream: https://github.com/nix-community/infra/commit/d5eacf30e14c95b26167df582f1d664076052697
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`. (one of the VM tests is broken on master)
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527342
-base-commit: 820c4fb191bb24cdc56ed2766ef3f9a19a3dcff9
+ .../ni/nixos-rebuild-ng/nixos-rebuild.8.scd   |  4 +++
+ .../nixos-rebuild-ng/src/nixos_rebuild/nix.py |  2 ++
+ .../ni/nixos-rebuild-ng/src/tests/test_nix.py | 32 +++++++++++++++++++
+ 3 files changed, 38 insertions(+)
+
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd b/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
+index 7ec6def5ca21..84382292ce7c 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
+@@ -379,6 +379,10 @@ NIX_SSHOPTS
+ NIX_SUDOOPTS
+ 	Additional options to be passed to sudo on the command line.
+ 
++NIXOS_REBUILD_NO_SYSTEMD_RUN
++	If set, then *nixos-rebuild* will run without the
++	_systemd-run_ wrapper.
++
+ # FILES
+ 
+ /etc/nixos/system.nix
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+index c9d79868f8f4..4fbe7fbe2b9d 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+@@ -708,6 +708,8 @@ def switch_to_configuration(
+             "not working in target host"
+         )
+         cmd = []
++    elif os.environ.get("NIXOS_REBUILD_NO_SYSTEMD_RUN"):
++        cmd = []
+ 
+     run_wrapper(
+         [*cmd, path_to_config / "bin/switch-to-configuration", str(action)],
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+index 8100f396cdb7..1cdccc9a874e 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+@@ -819,6 +819,38 @@ def test_switch_to_configuration_without_systemd_run(
+     )
+ 
+ 
++@patch(get_qualified_name(n.run_wrapper, n), autospec=True)
++def test_switch_to_configuration_without_systemd_run_env_var(
++    mock_run: Any, monkeypatch: MonkeyPatch
++) -> None:
++    profile_path = Path("/path/to/profile")
++    mock_run.return_value = CompletedProcess([], 0)
++
++    with monkeypatch.context() as mp:
++        mp.setenv("LOCALE_ARCHIVE", "")
++        mp.setenv("NIXOS_REBUILD_NO_SYSTEMD_RUN", "1")
++
++        n.switch_to_configuration(
++            profile_path,
++            m.Action.SWITCH,
++            elevate=e.NO_ELEVATOR,
++            target_host=None,
++            specialisation=None,
++            install_bootloader=False,
++        )
++    mock_run.assert_called_with(
++        [profile_path / "bin/switch-to-configuration", "switch"],
++        env={
++            "LOCALE_ARCHIVE": e.PRESERVE_ENV,
++            "NIXOS_NO_CHECK": e.PRESERVE_ENV,
++            "NIXOS_INSTALL_BOOTLOADER": "0",
++        },
++        elevate=e.NO_ELEVATOR,
++        remote=None,
++        stdout=sys.stderr,
++    )
++
++
+ @patch(get_qualified_name(n.run_wrapper, n), autospec=True)
+ def test_switch_to_configuration_with_systemd_run(
+     mock_run: Mock, monkeypatch: MonkeyPatch
