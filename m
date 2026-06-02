@@ -1,46 +1,24 @@
-From: "Jhony Elmer Angulo Fabian" <leohjaf@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex: 0.135.0 -> 0.136.0
-Date: Tue, 02 Jun 2026 04:41:06 +0000
-Message-ID: <526975.patch.4007180d0a9f@nixpkgs.nixlore.dev>
-In-Reply-To: <526975@nixpkgs.nixlore.dev>
-References: <526975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.05] util-linux: 2.42 -> 2.42.1
+Date: Tue, 02 Jun 2026 04:48:27 +0000
+Message-ID: <526976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526975/commits/4007180d0a9f1cbacbb56b5b88eec16fe126802a
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526976
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codex/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #521603.
 
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 6f8fb50b84b3..801358b7f90d 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -25,18 +25,20 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex";
--  version = "0.135.0";
-+  version = "0.136.0";
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "codex";
-     tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-7Ak7rpogcN2kNezk7aMdMmkgNyPxH58f6lFdXOd/mgc=";
-+    hash = "sha256-MI9VrfMFuUOup0e8KECaFA8SbkrPLEG+6K/wqLA8rs8=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/codex-rs";
- 
--  cargoHash = "sha256-v1ggzNoncBVcOiJDQNNKPxYqWASNGjVjLMCXhsIbrVI=";
-+  cargoHash = "sha256-zHNOUHUnyNxYSWn13H77ZdIuv09kHSlJfQBatTugLUA=";
-+
-+  __structuredAttrs = true;
- 
-   # Match upstream's release build for the codex binary only.
-   cargoBuildFlags = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526976
+base-commit: 17cff05caecbf5526c3d3f444e20c389ceae2ceb
