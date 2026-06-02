@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ncaq" <ncaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.oxc.oxc-vscode: 1.56.0 -> 1.57.0
-Date: Tue, 02 Jun 2026 05:07:09 +0000
-Message-ID: <526922.merged.1780376829@nixpkgs.nixlore.dev>
-In-Reply-To: <526922@nixpkgs.nixlore.dev>
-References: <526922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.mozc: fix mozc_emacs_helper path
+Date: Tue, 02 Jun 2026 05:07:41 +0000
+Message-ID: <526967.c4598886739@nixpkgs.nixlore.dev>
+In-Reply-To: <526967@nixpkgs.nixlore.dev>
+References: <526967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526922
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526967#issuecomment-4598886739
+X-GitHub-Login: ncaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6404a3197b80aa127c6c8cd5ce376f5ab2df196a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526967`
+Commit: `c471e66f76ba0b2d9c6ba8a79b5f14732b2ac166`
