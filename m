@@ -1,37 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openimagedenoise: 2.4.1 -> 2.5.1
-Date: Tue, 02 Jun 2026 20:10:35 +0000
-Message-ID: <527277.patch.2a406b85cb92@nixpkgs.nixlore.dev>
-In-Reply-To: <527277@nixpkgs.nixlore.dev>
-References: <527277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/displayManager: interpolate option paths; improve `defaultSession` error
+Date: Tue, 02 Jun 2026 20:11:37 +0000
+Message-ID: <527225.rc3344118823@nixpkgs.nixlore.dev>
+In-Reply-To: <527225.rc3344073535@nixpkgs.nixlore.dev>
+References: <527225@nixpkgs.nixlore.dev> <527225.rc3344073535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527277/commits/2a406b85cb9290fb68ea3ce5131a30885f17f8a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527225#discussion_r3344118823
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openimagedenoise/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/display-managers/default.nix b/nixos/modules/services/display-managers/default.nix
+> @@ -185,15 +189,15 @@ in
+> [...]
+>          assertion = cfg.defaultSession == null || lib.elem cfg.defaultSession cfg.sessionData.sessionNames;
+>          message = ''
+> -          Default graphical session, '${toString cfg.defaultSession}', not found.
+> -          Valid names for 'services.displayManager.defaultSession' are:
+> -            ${lib.concatStringsSep "\n    " cfg.sessionData.sessionNames}
+> +          Default graphical session, ${toPretty cfg.defaultSession}, not found. Definitions:${lib.options.showDefs opts.defaultSession.definitionsWithLocations}.
+> +          Valid names for `${opts.defaultSession}` are:
+> +              ${lib.concatMapStringsSep "\n    " toPretty cfg.sessionData.sessionNames}
 
-diff --git a/pkgs/by-name/op/openimagedenoise/package.nix b/pkgs/by-name/op/openimagedenoise/package.nix
-index e6b1a921e519..86b6589341ef 100644
---- a/pkgs/by-name/op/openimagedenoise/package.nix
-+++ b/pkgs/by-name/op/openimagedenoise/package.nix
-@@ -14,12 +14,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openimagedenoise";
--  version = "2.4.1";
-+  version = "2.5.1";
- 
-   # The release tarballs include pretrained weights, which would otherwise need to be fetched with git-lfs
-   src = fetchzip {
-     url = "https://github.com/RenderKit/oidn/releases/download/v${finalAttrs.version}/oidn-${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-SM0Bn4qgeqRJAXr2MMjNjfWJVTcciERZxMHiyx4Z1hA=";
-+    hash = "sha256-9+ednBoFvkC1AHZxsGrwyfQTQqglV+F5bYR8VJX3K8w=";
-   };
- 
-   strictDeps = true;
+(For anyone reading, `join` is just an alias for `concatStringsSep`.)
+
+I believe this is mostly personal preference.
+
+I usually prefer a single call to the relevant `concatMapStrings`, `concatMap`, etc variant. I find the nested function calls get noisy otherwise.
