@@ -1,17 +1,16 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "LazyStability" <LazyStability@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu-mcp-server: init at 1.0.0
-Date: Tue, 02 Jun 2026 09:37:21 +0000
-Message-ID: <524062.r4408438931@nixpkgs.nixlore.dev>
-In-Reply-To: <524062@nixpkgs.nixlore.dev>
-References: <524062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Passage: Add plugin passthru
+Date: Tue, 02 Jun 2026 10:07:32 +0000
+Message-ID: <524417.c4601323008@nixpkgs.nixlore.dev>
+In-Reply-To: <524417@nixpkgs.nixlore.dev>
+References: <524417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524062#pullrequestreview-4408438931
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524417#issuecomment-4601323008
+X-GitHub-Login: LazyStability
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tomasriveral <tomasriveral@users.noreply.github.com>
+Does nixpkgs notify maintainers of pr concerning their packages? In case it doesn't. 
+@KAction @Ma27 do you want to have a look?
