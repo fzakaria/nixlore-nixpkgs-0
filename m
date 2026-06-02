@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.sonos-card: 10.6.8 -> 10.7.0
-Date: Tue, 02 Jun 2026 20:35:57 +0000
-Message-ID: <527286.patch.119b632a46ca@nixpkgs.nixlore.dev>
-In-Reply-To: <527286@nixpkgs.nixlore.dev>
-References: <527286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/tests/incus: pass package to releases config
+Date: Tue, 02 Jun 2026 20:36:09 +0000
+Message-ID: <527287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527286/commits/119b632a46ca52518ca2cae9e76ee6d8a3c0c2be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527287
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/sonos-card/package.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #527223.
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix
-index 55f0f7e61901..d0e890e75639 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/sonos-card/package.nix
-@@ -6,13 +6,13 @@
- 
- buildNpmPackage rec {
-   pname = "sonos-card";
--  version = "10.6.8";
-+  version = "10.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "punxaphil";
-     repo = "custom-sonos-card";
-     tag = "v${version}";
--    hash = "sha256-hs2NU/2m/PpjdX9Te5MnXwPoyYVruJbcCKdD004ARxc=";
-+    hash = "sha256-Qm/9U/STCqfQknbHr2F2YExwXfzh8TbWKtzA0KMCRhA=";
-   };
- 
-   postPatch = ''
-@@ -21,7 +21,7 @@ buildNpmPackage rec {
-       --replace-fail "&& bash create-dist-maxi-media-player.sh" ""
-   '';
- 
--  npmDepsHash = "sha256-dCxu4SKAzEI2sGyZMEMPxmrGA3LE1jppG4VAVq45vSs=";
-+  npmDepsHash = "sha256-rd1T8dUUr4XvWiRWf7PDEMAlNBzZ4fhL58pNUdcZERU=";
- 
-   installPhase = ''
-     runHook preInstall
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527287
+base-commit: 2b8f23acd342569baeadd3ceba8114560cc26586
