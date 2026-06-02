@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-plus: fix build
-Date: Tue, 02 Jun 2026 07:32:40 +0000
-Message-ID: <524021.rc3339437840@nixpkgs.nixlore.dev>
-In-Reply-To: <524021.patch.c0272d981a42@nixpkgs.nixlore.dev>
-References: <524021@nixpkgs.nixlore.dev> <524021.patch.c0272d981a42@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: ensure environment from display-manager.service is propagated
+Date: Tue, 02 Jun 2026 09:16:50 +0000
+Message-ID: <523948.r4408290907@nixpkgs.nixlore.dev>
+In-Reply-To: <523948@nixpkgs.nixlore.dev>
+References: <523948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524021#discussion_r3339437840
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523948#pullrequestreview-4408290907
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/warp-plus/package.nix b/pkgs/by-name/wa/warp-plus/package.nix
-> @@ -20,7 +18,24 @@ buildGoModule (finalAttrs: {
-> [...]
-> +    go mod edit -replace github.com/Psiphon-Labs/psiphon-tls=github.com/Psiphon-Labs/psiphon-tls@v0.0.0-20260429174135-190516348878
-> +    if [ -n "$goModules" ]; then
-> +      export GOPROXY="file://$goModules"
-> +    fi
-> +    #only built on windows
-> +    rm wireguard/ipc/namedpipe/namedpipe_test.go
-> +    go mod tidy
-> +  '';
+Approved.
 
-Can this be submitted as a PR usptream instead? As such, we could backport it here using `fetchpatch`.
+Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
