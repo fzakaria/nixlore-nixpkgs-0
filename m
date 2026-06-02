@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/fonts: add Noto CJK to default fonts
-Date: Mon, 01 Jun 2026 23:16:09 +0000
-Message-ID: <521738.c4597250199@nixpkgs.nixlore.dev>
-In-Reply-To: <521738@nixpkgs.nixlore.dev>
-References: <521738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] util-linux: 2.42 -> 2.42.1
+Date: Tue, 02 Jun 2026 04:48:23 +0000
+Message-ID: <521603.c4598803356@nixpkgs.nixlore.dev>
+In-Reply-To: <521603@nixpkgs.nixlore.dev>
+References: <521603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521738#issuecomment-4597250199
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521603#issuecomment-4598803356
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #526923
+Going to backport to 26.05 since it didn't hit the cycle
