@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DanEidelman" <DanEidelman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libaec: 1.1.5 -> 1.1.6
+Subject: [PATCH 0/2] memtier-benchmark: update to 2.3.1
 Date: Tue, 02 Jun 2026 08:50:10 +0000
-Message-ID: <527056.patch.b669759f0a60@nixpkgs.nixlore.dev>
-In-Reply-To: <527056@nixpkgs.nixlore.dev>
-References: <527056@nixpkgs.nixlore.dev>
+Message-ID: <527057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527056/commits/b669759f0a603317490cda17304c94f783491f2b
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527057
+X-GitHub-Login: DanEidelman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a118762ba59893f73ab9971a30fab4ea9f79d4f)
----
- pkgs/by-name/li/libaec/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/li/libaec/package.nix b/pkgs/by-name/li/libaec/package.nix
-index 9965920986ef..9c1c5edd8b93 100644
---- a/pkgs/by-name/li/libaec/package.nix
-+++ b/pkgs/by-name/li/libaec/package.nix
-@@ -7,14 +7,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libaec";
--  version = "1.1.5";
-+  version = "1.1.6";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.dkrz.de";
-     owner = "k202009";
-     repo = "libaec";
-     rev = "v${version}";
--    sha256 = "sha256-ADydaLu8fV0mKp3wZx10VS2I1GFwuLTpbxmRKCmgF0c=";
-+    sha256 = "sha256-cxDP+JNwokxgzH9hO2zw+rIcz8XG7E8ujbAbWpgUEW8=";
-   };
- 
-   nativeBuildInputs = [
+- Updated memtier-benchmark from 2.2.2 to 2.3.1.
+- Switched the source repository from redislabs/memtier_benchmark to redis/memtier_benchmark, reflecting the current upstream project location.
+- Updated the source hash accordingly.
+- Removed the configure.ac version patch, as upstream now correctly reports version 2.3.1.
+
+Release notes:
+- https://github.com/redis/memtier_benchmark/releases/tag/2.3.1
+
+### Testing
+
+- [x] Built successfully on x86_64-linux.
+- [x] Verified the resulting memtier_benchmark binary was produced and is executable.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests.
+  - [ ] Package tests at passthru.tests.
+  - [ ] Tests in lib/tests or pkgs/test.
+- [ ] Ran nixpkgs-review on this PR.
+- [x] Tested basic functionality of the package binary (memtier_benchmark).
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition.
+  - [ ] Module update.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+- [x] Follows the automation/AI policy.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527057
+base-commit: 3e1c1a3be76b09a651b53c7ad0eaafb8e54328a3
