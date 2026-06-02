@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ios-deploy: fix build
-Date: Tue, 02 Jun 2026 15:12:37 +0000
-Message-ID: <527177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ios-deploy: fix build
+Date: Tue, 02 Jun 2026 15:12:38 +0000
+Message-ID: <527177.patch.fa0382eccd2a@nixpkgs.nixlore.dev>
+In-Reply-To: <527177@nixpkgs.nixlore.dev>
+References: <527177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527177/commits/fa0382eccd2a9b4c1fea5c1c8338d458540affb5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #524848.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 16748537bbb4d2c5058cb48cdae745c842447a0f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527177
-base-commit: 42bbeb62542c9b4e909441afc98e99089878ce58
+ pkgs/by-name/io/ios-deploy/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/io/ios-deploy/package.nix b/pkgs/by-name/io/ios-deploy/package.nix
+index 21b6fc5b4f9c..ad7aed063795 100644
+--- a/pkgs/by-name/io/ios-deploy/package.nix
++++ b/pkgs/by-name/io/ios-deploy/package.nix
+@@ -6,7 +6,7 @@
+ }:
+ 
+ let
+-  privateFrameworks = "/Library/Apple/System/Library/PrivateFrameworks";
++  privateFrameworks = "/System/Library/PrivateFrameworks";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ios-deploy";
+@@ -23,9 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preBuild
+ 
+     awk '{ print "\""$0"\\n\""}' src/scripts/lldb.py >> src/ios-deploy/lldb.py.h
++    cp -RL ${privateFrameworks}/MobileDevice.framework MobileDevice.framework
+     clang src/ios-deploy/ios-deploy.m \
+       -framework Foundation \
+-      -F${privateFrameworks} -framework MobileDevice \
++      -F. -framework MobileDevice \
+       -o ios-deploy
+ 
+     runHook postBuild
