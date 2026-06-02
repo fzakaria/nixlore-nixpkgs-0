@@ -1,51 +1,46 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdtoolkit_4: migrate to pyproject
-Date: Tue, 02 Jun 2026 11:07:17 +0000
-Message-ID: <527090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdtoolkit_4: migrate to pyproject
+Date: Tue, 02 Jun 2026 11:07:18 +0000
+Message-ID: <527090.patch.8696c4a0f7a9@nixpkgs.nixlore.dev>
+In-Reply-To: <527090@nixpkgs.nixlore.dev>
+References: <527090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527090/commits/8696c4a0f7a9768d3dcad8126ec688794950bc5c
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/515974
-- Upstream has been using `docopt-ng` for [over two years](https://github.com/Scony/godot-gdscript-toolkit/commit/d6cbd9c022f9ba3337997db352e7e28610367ce4) and the package arguably shouldn't have been able to build without in the first place
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527090
-base-commit: b28d3bddfe48d9046f5dc2529625c58c20e804cc
+ pkgs/by-name/gd/gdtoolkit_4/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gd/gdtoolkit_4/package.nix b/pkgs/by-name/gd/gdtoolkit_4/package.nix
+index 253f4a131d93..e463136d2396 100644
+--- a/pkgs/by-name/gd/gdtoolkit_4/package.nix
++++ b/pkgs/by-name/gd/gdtoolkit_4/package.nix
+@@ -28,7 +28,7 @@ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "gdtoolkit";
+   version = "4.5.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Scony";
+@@ -37,8 +37,12 @@ python.pkgs.buildPythonApplication rec {
+     hash = "sha256-Jam7Txm+Fq5zEkJZMmbWW5Ok4ThsPyi6NIeawQot0RE=";
+   };
+ 
+-  propagatedBuildInputs = with python.pkgs; [
+-    docopt
++  build-system = with python.pkgs; [
++    setuptools
++  ];
++
++  dependencies = with python.pkgs; [
++    docopt-ng
+     lark
+     pyyaml
+     radon
