@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aashiks" <aashiks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regal: 0.40.0 -> 0.41.1
-Date: Tue, 02 Jun 2026 19:24:47 +0000
-Message-ID: <527264.patch.94acfd69c178@nixpkgs.nixlore.dev>
-In-Reply-To: <527264@nixpkgs.nixlore.dev>
-References: <527264@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] Malayalam fonts from Swathanthra Malayalam Computing
+Date: Tue, 02 Jun 2026 19:24:48 +0000
+Message-ID: <527265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527264/commits/94acfd69c17823b212a5200e9512427c33a3e2a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527265
+X-GitHub-Login: aashiks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR aims to add fonts specific to [Malayalam](https://en.wikipedia.org/wiki/Malayalam), one of the major Dravidian languages. These are fonts maintained by a language computing community called Swathanthra Malayalam Computing (https://smc.org.in/en/). Their volunteers maintain these fonts in other major distros such as Debian, Fedora.
 
-diff --git a/pkgs/by-name/re/regal/package.nix b/pkgs/by-name/re/regal/package.nix
-index 5099b31f616c..a1740942f85c 100644
---- a/pkgs/by-name/re/regal/package.nix
-+++ b/pkgs/by-name/re/regal/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "regal";
--  version = "0.40.0";
-+  version = "0.41.1";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "regal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iPbAlX/Mug4BT/Yn2h2XSpdOkkr8Mu2Th+8V005jzKs=";
-+    hash = "sha256-mrNdzzwgLmP3PNnoVI4vC05rq9vGCnlWHquwXh1HDX0=";
-   };
- 
--  vendorHash = "sha256-I+PmSyBe/j16yH1WaPFY/Ko6YRrwzpYeNKFesTp5t+Y=";
-+  vendorHash = "sha256-kp0EkieTIzC+nO9fFnUQMP4COCY9wxe4Nb2kSUgnInA=";
- 
-   # Only build the main binary, exclude build/lsp/main.go
-   subPackages = [ "." ];
+These pacakages are adapted from a flake here : https://gitlab.com/smc/smc-fonts-flake
+
+## Things done
+
+
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527265
+base-commit: 4cf1883cad0d101d769ebd82457cb91735259153
