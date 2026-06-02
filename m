@@ -1,12 +1,12 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] rPackages.poolr: fix hash
-Date: Tue, 02 Jun 2026 14:28:25 +0000
-Message-ID: <527156.patch.4389f0263b16@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] rPackages.prospectr: fix hash
+Date: Tue, 02 Jun 2026 14:28:26 +0000
+Message-ID: <527156.patch.ee7a29379ba7@nixpkgs.nixlore.dev>
 In-Reply-To: <527156@nixpkgs.nixlore.dev>
 References: <527156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527156/commits/4389f0263b1606fae3bc39ff7aea119129f422c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527156/commits/ee7a29379ba731543c03697645792a95117a92ad
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
-index a8c0a19c9b67..d74ff2efe18d 100644
+index d74ff2efe18d..e28d98b91649 100644
 --- a/pkgs/development/r-modules/cran-packages.json
 +++ b/pkgs/development/r-modules/cran-packages.json
-@@ -107530,7 +107530,7 @@
-     "poolr": {
-       "name": "poolr",
-       "version": "1.2-0",
--      "sha256": "0a08vak598cq11a2zaazq7iyvk1k8vc45jxsl9cf6fq4k5d5w3la",
-+      "sha256": "1i9il1vr8333yh8ip3ls3m4jywxgfkdbn6i2317503618m8vqjg3",
-       "depends": ["mathjaxr"]
+@@ -109228,7 +109228,7 @@
+     "prospectr": {
+       "name": "prospectr",
+       "version": "0.2.8",
+-      "sha256": "0hwiwlhz994mrhxr8billcrrpg79zl7b8hijfkxlb0sx2rvidy0l",
++      "sha256": "1vfmsl8s601ak3brikhk682wgf9axzxj7b93lqixss7q094ch8hn",
+       "depends": ["Rcpp", "RcppArmadillo", "foreach", "iterators", "lifecycle", "mathjaxr"]
      },
-     "poorman": {
+     "protHMM": {
