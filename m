@@ -1,57 +1,47 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "u3kkasha" <u3kkasha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.anthropic.claude-code: 2.1.158 -> 2.1.160
-Date: Tue, 02 Jun 2026 06:08:50 +0000
-Message-ID: <526986.patch.1f1109ee3ff0@nixpkgs.nixlore.dev>
-In-Reply-To: <526986@nixpkgs.nixlore.dev>
-References: <526986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] antigravity-cli: improve update script using official manifest
+Date: Tue, 02 Jun 2026 06:10:05 +0000
+Message-ID: <526987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526986/commits/1f1109ee3ff0353d9dec021952ed73d69cdc49f8
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526987
+X-GitHub-Login: u3kkasha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+Improve the automation for `antigravity-cli` by migrating the update script to use the official Google Cloud Storage manifest. This change incorporates feedback from previous PR discussions (specifically methodology used by AdrielVelazquez) to ensure direct, versioned URLs and verifiable integrity.
 
-Assisted-by: Claude Code (Claude Opus 4.8)
+This setup allows the `@r-ryantm` bot to autonomously discover, verify, and propose version updates.
+
+## Things done
+
+- [x] Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests` (verified via versionCheckHook).
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality (verified via maintainers/scripts/update.nix).
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../extensions/anthropic.claude-code/default.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index e5255aeb0f35..a5f477d713e7 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -21,26 +21,26 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
-       sources = {
-         "x86_64-linux" = {
-           arch = "linux-x64";
--          hash = "sha256-fiPj/rkwNevJC2bTjRBkuhwdI3Sqgj3xsQB1yp6KxEM=";
-+          hash = "sha256-GQwpahIPX53X3+qOQc/6Bbrt2pySoEcrxJSKzauhrTI=";
-         };
-         "aarch64-linux" = {
-           arch = "linux-arm64";
--          hash = "sha256-NZy2I3cNZBM2oXUJ/mf56QW1edvcKu0HICAZq6VVF6U=";
-+          hash = "sha256-Ev9WFO4UJ9exdNOO+C3fpF95PlRieZVRqHwmMwVJsq0=";
-         };
-         "x86_64-darwin" = {
-           arch = "darwin-x64";
--          hash = "sha256-admTed1OpngSd2BY368AkOQGWnVLX7KM4icgx2uNJYE=";
-+          hash = "sha256-0y6923yZBW3KmYFE+f7D52q+XGXCJCrCrFOMopf71hI=";
-         };
-         "aarch64-darwin" = {
-           arch = "darwin-arm64";
--          hash = "sha256-l39oH4LOgFrZ5598+YWvArIHrZHSz0NU9wOAMop7kNw=";
-+          hash = "sha256-9xF+s+DbJ/23nevcYlLBtwS9lqcsW8sQXyYmEAQUXJs=";
-         };
-       };
-     in
-     {
-       name = "claude-code";
-       publisher = "anthropic";
--      version = "2.1.158";
-+      version = "2.1.160";
-     }
-     // sources.${stdenvNoCC.hostPlatform.system}
-       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+GitHub: https://github.com/NixOS/nixpkgs/pull/526987
+base-commit: 81486c748608d35974cce04831a15a5a22a81a22
