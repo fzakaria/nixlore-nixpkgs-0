@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdtoolkit_4: migrate to pyproject
-Date: Tue, 02 Jun 2026 21:56:40 +0000
-Message-ID: <527090.merged.1780437400@nixpkgs.nixlore.dev>
-In-Reply-To: <527090@nixpkgs.nixlore.dev>
-References: <527090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-06-02
+Date: Tue, 02 Jun 2026 21:58:53 +0000
+Message-ID: <527241.merged.1780437533@nixpkgs.nixlore.dev>
+In-Reply-To: <527241@nixpkgs.nixlore.dev>
+References: <527241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527090
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527241
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bc4974332a15da8acb00d8c9bc5f3ec63941130.
+Merged into master as 79c28b88db4941256626ebb0b57d3d6454c9ac6d.
