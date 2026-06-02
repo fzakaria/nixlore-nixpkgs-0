@@ -1,50 +1,29 @@
-From: "Sam Estep" <sam@samestep.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.async-cache: 1.1.1 -> 2.0.3
-Date: Tue, 02 Jun 2026 16:54:51 +0000
-Message-ID: <527209.patch.7553c9741379@nixpkgs.nixlore.dev>
-In-Reply-To: <527209@nixpkgs.nixlore.dev>
-References: <527209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] libheif: 1.22.2 -> 1.23.0
+Date: Tue, 02 Jun 2026 16:55:00 +0000
+Message-ID: <527179.c4604742573@nixpkgs.nixlore.dev>
+In-Reply-To: <527179@nixpkgs.nixlore.dev>
+References: <527179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527209/commits/7553c974137912a7fce9957be89b72adcd021c65
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527179#issuecomment-4604742573
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:opus-4.8
----
- .../development/python-modules/async-cache/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+@kuflierl wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/async-cache/default.nix b/pkgs/development/python-modules/async-cache/default.nix
-index b6cdfbf3edc7..5be646ec1a62 100644
---- a/pkgs/development/python-modules/async-cache/default.nix
-+++ b/pkgs/development/python-modules/async-cache/default.nix
-@@ -6,16 +6,16 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage {
-+buildPythonPackage (finalAttrs: {
-   pname = "async-cache";
--  version = "1.1.1";
-+  version = "2.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "iamsinghrajat";
-     repo = "async-cache";
--    rev = "9925f07920e6b585dc6345f49b7f477b3e1b8c2c"; # doesn't tag releases :(
--    hash = "sha256-AVSdtWPs1c8AE5PNOq+BdXzBXkI0aeFVzxxPl/ATyU0=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-3SPepAlXJxufTgNqwxh/c2jhL/j9/omqOZElHhDiIIw=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -30,4 +30,4 @@ buildPythonPackage {
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.lukegb ];
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kuflierl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kuflierl is a maintainer of all touched packages on the staging-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging-26.05) for merge (#306934)
