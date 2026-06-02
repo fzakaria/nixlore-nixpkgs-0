@@ -1,105 +1,56 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] antigravity-cli: clean up updateScript
-Date: Tue, 02 Jun 2026 08:46:42 +0000
-Message-ID: <527053.patch.c8f28011f474@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] antigravity-cli: 1.0.6 -> 1.0.7
+Date: Tue, 02 Jun 2026 08:46:43 +0000
+Message-ID: <527053.patch.f09d7b7c24cc@nixpkgs.nixlore.dev>
 In-Reply-To: <527053@nixpkgs.nixlore.dev>
 References: <527053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527053/commits/c8f28011f474bcbe88c5a292c73d1734fff406e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527053/commits/f09d7b7c24cc91f09dc578dc5c35af94c3bd0ebd
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Original looks like AI slop.
-
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/an/antigravity-cli/update.sh | 69 +++++++----------------
- 1 file changed, 19 insertions(+), 50 deletions(-)
+ pkgs/by-name/an/antigravity-cli/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/an/antigravity-cli/update.sh b/pkgs/by-name/an/antigravity-cli/update.sh
-index 3b1801dfd22f..746a57dd87e7 100755
---- a/pkgs/by-name/an/antigravity-cli/update.sh
-+++ b/pkgs/by-name/an/antigravity-cli/update.sh
-@@ -1,60 +1,29 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p bash common-updater-scripts coreutils curl gnutar nix
--# shellcheck shell=bash
-+#!nix-shell -i bash -p bash nix-update common-updater-scripts nix jq
-+
- set -euo pipefail
+diff --git a/pkgs/by-name/an/antigravity-cli/package.nix b/pkgs/by-name/an/antigravity-cli/package.nix
+index e4b49081e5e4..f6d67358379d 100644
+--- a/pkgs/by-name/an/antigravity-cli/package.nix
++++ b/pkgs/by-name/an/antigravity-cli/package.nix
+@@ -6,7 +6,7 @@
+   versionCheckHook,
+ }:
+ let
+-  wholeVersion = "1.0.6-5359777384103936"; # unfortunately this has dumb versioning
++  wholeVersion = "1.0.7-5858071034068992"; # unfortunately this has dumb versioning
+   version = builtins.head (lib.splitString "-" wholeVersion);
  
--script_dir="$(cd -- "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
--nixpkgs_root="$(realpath "$script_dir/../../../..")"
--package_file="$script_dir/package.nix"
--tmpdir="$(mktemp -d)"
--trap 'rm -rf "$tmpdir"' EXIT
-+baseUrl=https://storage.googleapis.com/antigravity-public/antigravity-cli
- 
--cd -- "$nixpkgs_root"
-+currentVersion=$(nix-instantiate --eval --raw -E "with import ./. {}; antigravity-cli.version or (lib.getVersion antigravity-cli)")
-+latestVersion=$(curl $baseUrl/latest)
- 
--if (( $# < 3 || ($# - 1) % 2 != 0 )); then
--  echo "Usage: $0 <version> [<system> <url>]..." >&2
--  exit 1
-+if [[ "$currentVersion" == "$latestVersion" ]]; then
-+    echo "package is up-to-date: $currentVersion"
-+    exit 0
- fi
- 
--version="$1"
--shift
--
--export NIXPKGS_ALLOW_UNFREE=1
--
--hash_url() {
--  local system="$1"
--  local url="$2"
--  local archive="$tmpdir/$system.tar.gz"
--  local unpack_dir="$tmpdir/$system-unpack"
--
--  mkdir -p "$unpack_dir"
--  curl -fsSL "$url" -o "$archive" || return
--  tar -xzf "$archive" -C "$unpack_dir" || return
--
--  if [[ ! -x "$unpack_dir/antigravity" ]]; then
--    echo "Expected executable 'antigravity' in $url" >&2
--    exit 1
--  fi
--
--  nix hash path --type sha256 "$unpack_dir"
--}
--
--while (( $# > 0 )); do
--  system="$1"
--  url="$2"
--  shift 2
-+# urls unfortunately include a weird buildid that make it hard to get
-+latestWholeVersion=$(curl $baseUrl/$latestVersion/manifest.json | jq -r '.platforms."linux-x64".url' | cut -d/ -f6)
- 
--  if [[ "$url" != *"/antigravity-cli/$version-"* ]]; then
--    echo "URL for $system does not match package version $version: $url" >&2
--    exit 1
--  fi
-+update-source-version --version-key=wholeVersion antigravity-cli $latestWholeVersion || true
- 
--  echo "Hashing $system from $url"
--  hash="$(hash_url "$system" "$url")"
--  update-source-version antigravity-cli "$version" "$hash" \
--    --file="$package_file" \
--    --ignore-same-hash \
--    --ignore-same-version \
--    --source-key="sources.$system" \
--    --system="$system"
-+for system in \
-+    x86_64-linux \
-+    aarch64-linux \
-+    x86_64-darwin \
-+    aarch64-darwin; do
-+    hash=$(nix store prefetch-file --json --hash-type sha256 \
-+      $(nix-instantiate --eval --raw -E "with import ./. {}; antigravity-cli.src.url" --system "$system") | jq -r '.hash')
-+    update-source-version --version-key=wholeVersion antigravity-cli $latestWholeVersion $hash --system=$system --ignore-same-version
- done
+   throwSystem = throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}";
+@@ -14,19 +14,19 @@ let
+   sourceData = {
+     x86_64-linux = fetchurl {
+       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-x64/cli_linux_x64.tar.gz";
+-      hash = "sha256-ergNPn76DscF1zCrAOuRB+8Hv/6JrP4JCBoPAQRK574=";
++      hash = "sha256-8kaHmc0XPAPuATHb4rrkMhUzBqaLqi7n1UQPFcRB4Go=";
+     };
+     aarch64-linux = fetchurl {
+       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-arm/cli_linux_arm64.tar.gz";
+-      hash = "sha256-Q4vTm3hlxJxGPaegWi/PiuevnehmRmMV6+PS0aN5OVQ=";
++      hash = "sha256-3ylG6ZW/9AuKydzzyMLtqC1ec2NnixFG/CJih26S0K0=";
+     };
+     aarch64-darwin = fetchurl {
+       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/darwin-arm/cli_mac_arm64.tar.gz";
+-      hash = "sha256-8dNBpYlJ44d4B6JDSMHRGRyBEvmV4EogK6L3y9YEVGM=";
++      hash = "sha256-e4VhL/9rUNgE2XyW8REz8QXEbzwsUFg41xNpUHfNLK0=";
+     };
+     x86_64-darwin = fetchurl {
+       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/darwin-x64/cli_mac_x64.tar.gz";
+-      hash = "sha256-hM6YIKBMqlRnB71f+nIMzgKqh9Lek/ByYYcC8XmlDbM=";
++      hash = "sha256-SECE7bAd0VneVeAvBs14Ortkcqg8CJy9xcq3ZnuqfKY=";
+     };
+   };
+ in
