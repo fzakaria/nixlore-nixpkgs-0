@@ -1,18 +1,15 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkrunfw: fix build failure when cross compiling to aarch64-linux
-Date: Tue, 02 Jun 2026 02:57:36 +0000
-Message-ID: <526447.c4598317003@nixpkgs.nixlore.dev>
-In-Reply-To: <526447@nixpkgs.nixlore.dev>
-References: <526447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tango-icon-theme: enable strictDeps and structuredAttrs, use SRI hash
+Date: Tue, 02 Jun 2026 07:28:04 +0000
+Message-ID: <526292.c4599769486@nixpkgs.nixlore.dev>
+In-Reply-To: <526292@nixpkgs.nixlore.dev>
+References: <526292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526447#issuecomment-4598317003
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526292#issuecomment-4599769486
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What should the commit title be?
-I will add the changes tomorrow if possible.
-
-I looked at some reference commits in the history, I think this fits.
+Thanks for the extensive answer! I know I'm not the best at GUI/DE-related packages and I like to learn, but I was getting really worried if bitwise-identical outputs were no longer good enough (excepting anti-patterns in the nix expression)!
