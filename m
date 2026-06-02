@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _3270font: modernize derivation, add webfont output
-Date: Tue, 02 Jun 2026 21:31:04 +0000
-Message-ID: <527297.rc3344545965@nixpkgs.nixlore.dev>
-In-Reply-To: <527297.patch.49762deec59f@nixpkgs.nixlore.dev>
-References: <527297@nixpkgs.nixlore.dev> <527297.patch.49762deec59f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eslint: 10.4.0 -> 10.4.1
+Date: Tue, 02 Jun 2026 21:31:05 +0000
+Message-ID: <527291.r4413767903@nixpkgs.nixlore.dev>
+In-Reply-To: <527291@nixpkgs.nixlore.dev>
+References: <527291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527297#discussion_r3344545965
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527291#pullrequestreview-4413767903
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/_3/_3270font/package.nix b/pkgs/by-name/_3/_3270font/package.nix
+Approved.
 
-This could be replaced by `installFonts`
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
