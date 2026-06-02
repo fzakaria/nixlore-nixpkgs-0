@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gap: 4.15.1 -> 4.16.1
-Date: Tue, 02 Jun 2026 10:52:05 +0000
-Message-ID: <527087.patch.1b61c2561b2d@nixpkgs.nixlore.dev>
-In-Reply-To: <527087@nixpkgs.nixlore.dev>
-References: <527087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silver-searcher: fix package name in throw
+Date: Tue, 02 Jun 2026 10:58:28 +0000
+Message-ID: <527084.merged.1780397908@nixpkgs.nixlore.dev>
+In-Reply-To: <527084@nixpkgs.nixlore.dev>
+References: <527084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527087/commits/1b61c2561b2da5af493742e9ba9ac8cfd23e9736
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527084
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ga/gap/package.nix b/pkgs/by-name/ga/gap/package.nix
-index df79d66c0feb..a09405670634 100644
---- a/pkgs/by-name/ga/gap/package.nix
-+++ b/pkgs/by-name/ga/gap/package.nix
-@@ -71,11 +71,11 @@ in
- stdenv.mkDerivation rec {
-   pname = "gap";
-   # https://www.gap-system.org/Releases/
--  version = "4.15.1";
-+  version = "4.16.1";
- 
-   src = fetchurl {
-     url = "https://github.com/gap-system/gap/releases/download/v${version}/gap-${version}.tar.gz";
--    hash = "sha256-YEnVPpmxLiXC2EjbIaxKBjgKRv5MQVckPVVv4GkwBCw=";
-+    hash = "sha256-330RbwPEJtrCS/fHbqEUFrKcWkjqwS+XgR2A7CFff2k=";
-   };
- 
-   # remove all non-essential packages (which take up a lot of space)
+Merged into master as 710f990a78e69747f6cc68dc646f57a30e6b131d.
