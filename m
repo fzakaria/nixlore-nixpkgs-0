@@ -1,28 +1,29 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cgit: serve assets below `...nginx.location`
-Date: Tue, 02 Jun 2026 01:22:30 +0000
-Message-ID: <526873.rc3338053091@nixpkgs.nixlore.dev>
-In-Reply-To: <526873.patch.ba893d1e4381@nixpkgs.nixlore.dev>
-References: <526873@nixpkgs.nixlore.dev> <526873.patch.ba893d1e4381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishu-cli: 1.25.0 -> 1.29.0
+Date: Tue, 02 Jun 2026 01:28:57 +0000
+Message-ID: <526891.c4597904375@nixpkgs.nixlore.dev>
+In-Reply-To: <526891@nixpkgs.nixlore.dev>
+References: <526891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526873#discussion_r3338053091
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526891#issuecomment-4597904375
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
-> @@ -300,12 +309,27 @@ in
-> [...]
-> +                  logo = "cgit.png";
-> +                }
-> +              )
-> +            # robots.txt
-> +            // lib.optionalAttrs (cfg.nginx.location == "/") {
-> +              "= /robots.txt".alias = lib.mkDefault "${cfg.package}/cgit/robots.txt";
-> +            }
-> +            # Git HTTP backend
+@chillcicada wants to merge this PR.
 
-This might be my personal preference, but can we rewrite this as a list using *lib.pipe*?
-It is very hard to read this compared to a list of transformations IMHO.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
