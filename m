@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] kubelogin-oidc: 1.36.1 -> 1.36.2
-Date: Tue, 02 Jun 2026 17:01:03 +0000
-Message-ID: <527211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubelogin-oidc: 1.36.1 -> 1.36.2
+Date: Tue, 02 Jun 2026 17:01:04 +0000
+Message-ID: <527211.patch.b5c2ef75eaa9@nixpkgs.nixlore.dev>
+In-Reply-To: <527211@nixpkgs.nixlore.dev>
+References: <527211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527211/commits/b5c2ef75eaa9e711e7d814c304eec381c74a737c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526994.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6bb9c87befbf7300817b1e3266582f9f51710874)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527211
-base-commit: 57a721a2fffb7751bdcfa380a27b99620728f184
+ pkgs/by-name/ku/kubelogin-oidc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ku/kubelogin-oidc/package.nix b/pkgs/by-name/ku/kubelogin-oidc/package.nix
+index b6bd4fa19747..a89df667a57a 100644
+--- a/pkgs/by-name/ku/kubelogin-oidc/package.nix
++++ b/pkgs/by-name/ku/kubelogin-oidc/package.nix
+@@ -8,13 +8,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "kubelogin";
+-  version = "1.36.1";
++  version = "1.36.2";
+ 
+   src = fetchFromGitHub {
+     owner = "int128";
+     repo = "kubelogin";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-leM2C6Ba2H9AU916NAVKEk6zoAWCIn43URQ/SEA8Xwc=";
++    hash = "sha256-VzUnjqa3XnKSqcwd2jVwbQwGmyO5+YBwPIIxN0wj81A=";
+   };
+ 
+   subPackages = [ "." ];
+@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
+     "-X main.version=v${finalAttrs.version}"
+   ];
+ 
+-  vendorHash = "sha256-vAbPLlQEku9KySHpdTvQHYHtxyi7/mUvytuyrP9wkHE=";
++  vendorHash = "sha256-/30B7krXl0HYm+nUqGtbhNb4L8utdorjZNGkfMCYs3k=";
+ 
+   # test all packages
+   preCheck = ''
