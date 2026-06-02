@@ -1,50 +1,45 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "Benedikt Ritter" <beneritter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghidra: use finalAttrs in binary-file-toolkit derivation
-Date: Tue, 02 Jun 2026 14:10:46 +0000
-Message-ID: <527149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghidra: use finalAttrs in binary-file-toolkit derivation
+Date: Tue, 02 Jun 2026 14:10:47 +0000
+Message-ID: <527149.patch.155e0adb57cf@nixpkgs.nixlore.dev>
+In-Reply-To: <527149@nixpkgs.nixlore.dev>
+References: <527149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527149/commits/155e0adb57cfb7b8d8c554e896eb284d0ca55ad6
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds upon https://github.com/NixOS/nixpkgs/pull/513696.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527149
-base-commit: 1c0dad668277b71d48ea22df17b6968e04ca45cf
+ .../ghidra-delinker-extension/binary-file-toolkit.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/ghidra/extensions/ghidra-delinker-extension/binary-file-toolkit.nix b/pkgs/tools/security/ghidra/extensions/ghidra-delinker-extension/binary-file-toolkit.nix
+index 4db9aae029e5..4ed2ebf19e71 100644
+--- a/pkgs/tools/security/ghidra/extensions/ghidra-delinker-extension/binary-file-toolkit.nix
++++ b/pkgs/tools/security/ghidra/extensions/ghidra-delinker-extension/binary-file-toolkit.nix
+@@ -3,14 +3,14 @@
+   fetchFromGitHub,
+   maven,
+ }:
+-maven.buildMavenPackage rec {
++maven.buildMavenPackage (finalAttrs: {
+   pname = "binary-file-toolkit";
+   version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "boricj";
+     repo = "binary-file-toolkit";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-HMzRh/Q06Ik33mEkmh5U6qLiWk7ZCEstYq3Ll/pFhXM=";
+   };
+ 
+@@ -32,4 +32,4 @@ maven.buildMavenPackage rec {
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ timschumi ];
+   };
+-}
++})
