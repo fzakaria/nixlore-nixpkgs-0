@@ -1,15 +1,29 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: harden postExtract for app.asar layout
-Date: Tue, 02 Jun 2026 19:09:12 +0000
-Message-ID: <525470.c4606153262@nixpkgs.nixlore.dev>
-In-Reply-To: <525470@nixpkgs.nixlore.dev>
-References: <525470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] valkey: 9.0.4 -> 9.1.0
+Date: Tue, 02 Jun 2026 19:37:54 +0000
+Message-ID: <525338.c4606372014@nixpkgs.nixlore.dev>
+In-Reply-To: <525338@nixpkgs.nixlore.dev>
+References: <525338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525470#issuecomment-4606153262
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525338#issuecomment-4606372014
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4.2.892 came out today. I tested build + run locally, then amended the commit.
+@debtquity wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: debtquity is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: debtquity is a maintainer of all touched packages on the staging-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging-26.05) for merge (#306934)
