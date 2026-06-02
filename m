@@ -1,15 +1,21 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] excalidraw_export: fix builds on nodejs24
-Date: Tue, 02 Jun 2026 20:04:26 +0000
-Message-ID: <518250.c4606570272@nixpkgs.nixlore.dev>
-In-Reply-To: <518250@nixpkgs.nixlore.dev>
-References: <518250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambu-studio: 02.05.00.67 -> 02.08.00.50
+Date: Tue, 02 Jun 2026 21:39:09 +0000
+Message-ID: <518218.c4607225942@nixpkgs.nixlore.dev>
+In-Reply-To: <518218@nixpkgs.nixlore.dev>
+References: <518218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518250#issuecomment-4606570272
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518218#issuecomment-4607225942
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case it's useful context, those Darwin build failures predate this PR: https://hydra.nixos.org/build/329275086
+> The linked pull requests have been merged, so it would be nice if this could be re-visited
+
+Hi,
+
+I'll take a look tomorrow.
+
+Best Regards
