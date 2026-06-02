@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.huaweicloud_huaweicloud: 1.91.0 -> 1.92.0
-Date: Tue, 02 Jun 2026 09:43:49 +0000
-Message-ID: <527063.merged.1780393429@nixpkgs.nixlore.dev>
-In-Reply-To: <527063@nixpkgs.nixlore.dev>
-References: <527063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-airflow: 3.2.1 -> 3.2.2
+Date: Tue, 02 Jun 2026 09:53:31 +0000
+Message-ID: <527066.closed.1780394011@nixpkgs.nixlore.dev>
+In-Reply-To: <527066@nixpkgs.nixlore.dev>
+References: <527066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527063
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527066
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45b7cbe624e10051588587e50c2e5fb884caf42c.
+Closed without merging.
