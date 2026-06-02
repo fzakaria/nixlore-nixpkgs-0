@@ -1,20 +1,27 @@
-From: "mkannwischer" <mkannwischer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hol_light: move to by-name/
-Date: Tue, 02 Jun 2026 13:06:17 +0000
-Message-ID: <527115.c4602671214@nixpkgs.nixlore.dev>
-In-Reply-To: <527115@nixpkgs.nixlore.dev>
-References: <527115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch-memory-saver: init at 0.0.9.post1
+Date: Tue, 02 Jun 2026 13:06:24 +0000
+Message-ID: <527095.rc3341380686@nixpkgs.nixlore.dev>
+In-Reply-To: <527095.rc3340907084@nixpkgs.nixlore.dev>
+References: <527095@nixpkgs.nixlore.dev> <527095.rc3340907084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527115#issuecomment-4602671214
-X-GitHub-Login: mkannwischer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527095#discussion_r3341380686
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/torch-memory-saver/cuda-library-dirs.patch b/pkgs/development/python-modules/torch-memory-saver/cuda-library-dirs.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +@@ -105,8 +105,8 @@
+> +     else:  # cuda
+> +         include_dirs = [str((platform_home / 'include').resolve())]
+> +         library_dirs = [
+> +-            str((platform_home / 'lib64').resolve()),
+> +-            str((platform_home / 'lib64/stubs').resolve()),
+> ++            str((platform_home / 'lib').resolve()),
+> ++            str((platform_home / 'lib/stubs').resolve()),
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 527115`
-Commit: `58a1315c6188b0966b77700399614df7e3afd05d`
+Oh yes, there are so many workarounds for this issue in the tree... Let's keep that then.
