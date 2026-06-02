@@ -1,17 +1,24 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ibm-plex: 1.1.0 -> 0-unstable-2026-02-12, refactor, add maintainer magicquark
-Date: Tue, 02 Jun 2026 01:36:09 +0000
-Message-ID: <505549.r4405761078@nixpkgs.nixlore.dev>
-In-Reply-To: <505549@nixpkgs.nixlore.dev>
-References: <505549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fwts: 25.09.00 -> 26.07.00, remove kernel module, remove pcre
+Date: Tue, 02 Jun 2026 18:47:29 +0000
+Message-ID: <505060.rc3343642228@nixpkgs.nixlore.dev>
+In-Reply-To: <505060.rc3259400624@nixpkgs.nixlore.dev>
+References: <505060@nixpkgs.nixlore.dev> <505060.rc3259400624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505549#pullrequestreview-4405761078
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505060#discussion_r3343642228
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/fwts/default.nix b/pkgs/os-specific/linux/fwts/default.nix
+> @@ -55,6 +57,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      substituteInPlace src/lib/src/fwts_devicetree.c \
+>                        src/devicetree/dt_base/dt_base.c \
+>        --replace-fail "dtc -I" "${dtc}/bin/dtc -I"
+> +
+> +    substituteInPlace src/lib/src/Makefile.am \
+> +      --replace-fail "libfwts_la_LIBADD =" "libfwts_la_LIBADD = -lz"
 
-Reviewed-by: pancaek <pancaek@users.noreply.github.com>
+solved: use github release like https://wiki.ubuntu.com/FirmwareTestSuite (seems to be the official wiki) recommends
