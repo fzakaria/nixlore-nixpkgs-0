@@ -1,19 +1,27 @@
-From: "f8thl3ss" <f8thl3ss@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tableplus: 0.1.284 -> 0.1.296
-Date: Mon, 01 Jun 2026 22:17:58 +0000
-Message-ID: <508352.c4596948651@nixpkgs.nixlore.dev>
-In-Reply-To: <508352@nixpkgs.nixlore.dev>
-References: <508352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 1.16.6 -> 1.20.4
+Date: Tue, 02 Jun 2026 16:19:01 +0000
+Message-ID: <508497.c4604408325@nixpkgs.nixlore.dev>
+In-Reply-To: <508497@nixpkgs.nixlore.dev>
+References: <508497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508352#issuecomment-4596948651
-X-GitHub-Login: f8thl3ss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508497#issuecomment-4604408325
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry @f8thl3ss, I'm not on the list of people who can merge this. We're still waiting for an adult to enter the room and click the button. :) 
-> 
-> My experience of this is it can take a long time.
+## `nixpkgs-review` result
 
-Alright, thank you anyway! :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 508497`
+Commit: `af3091eccaf18eda979a26b951e556eb4ce232b8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- faugus-launcher
