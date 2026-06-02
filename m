@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-06-02
-Date: Tue, 02 Jun 2026 21:58:53 +0000
-Message-ID: <527241.merged.1780437533@nixpkgs.nixlore.dev>
-In-Reply-To: <527241@nixpkgs.nixlore.dev>
-References: <527241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.{podman,oci-containers}: use docker 29
+Date: Tue, 02 Jun 2026 21:58:54 +0000
+Message-ID: <527284.merged.1780437534@nixpkgs.nixlore.dev>
+In-Reply-To: <527284@nixpkgs.nixlore.dev>
+References: <527284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527241
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527284
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79c28b88db4941256626ebb0b57d3d6454c9ac6d.
+Merged into release-25.11 as 699d477829ea9c466c61d0dca667d2b47336d3fe.
