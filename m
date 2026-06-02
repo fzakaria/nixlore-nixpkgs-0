@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Peter Waller" <peter.waller@arm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] maintainers: add peterwaller-arm
-Date: Tue, 02 Jun 2026 15:24:16 +0000
-Message-ID: <527183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add peterwaller-arm
+Date: Tue, 02 Jun 2026 15:24:17 +0000
+Message-ID: <527183.patch.2cc0f52aec49@nixpkgs.nixlore.dev>
+In-Reply-To: <527183@nixpkgs.nixlore.dev>
+References: <527183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527183/commits/2cc0f52aec4975d6b4a0c9f0d33fbab96ba4b40d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #521691.
+Add myself as a maintainer for LLVM.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7fb867363239370369576d546dc92a0996cf2d4d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527183
-base-commit: e10dd798a31c26cab67fa96cbd0e5dd864f3975d
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 021e93dc1f2c..e074ce8eb8fe 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20436,6 +20436,12 @@
+     githubId = 7420227;
+     name = "Peter Tri Ho";
+   };
++  peterwaller-arm = {
++    email = "peter.waller@arm.com";
++    github = "peterwaller-arm";
++    githubId = 52030119;
++    name = "Peter Waller";
++  };
+   peterwilli = {
+     email = "peter@codebuffet.co";
+     github = "peterwilli";
