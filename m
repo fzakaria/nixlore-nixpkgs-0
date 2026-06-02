@@ -1,64 +1,126 @@
 From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] minilzo: init at 1.2
-Date: Tue, 02 Jun 2026 05:15:59 +0000
-Message-ID: <526979.patch.078ee4f94068@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vmlinux-to-elf: 0-unstable-2024-07-20 -> 1.4.0
+Date: Tue, 02 Jun 2026 05:16:00 +0000
+Message-ID: <526979.patch.cddc80baa34b@nixpkgs.nixlore.dev>
 In-Reply-To: <526979@nixpkgs.nixlore.dev>
 References: <526979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526979/commits/078ee4f940680150715f756a3d505c31718dd7e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526979/commits/cddc80baa34b2c091e04972164d186fd50ff730c
 X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/minilzo/default.nix        | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/minilzo/default.nix
+ pkgs/by-name/vm/vmlinux-to-elf/package.nix | 65 ++++++++++++++++++----
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/minilzo/default.nix b/pkgs/development/python-modules/minilzo/default.nix
-new file mode 100644
-index 000000000000..a17c6f084718
---- /dev/null
-+++ b/pkgs/development/python-modules/minilzo/default.nix
-@@ -0,0 +1,25 @@
-+{
+diff --git a/pkgs/by-name/vm/vmlinux-to-elf/package.nix b/pkgs/by-name/vm/vmlinux-to-elf/package.nix
+index 3fef7b3aa060..cceb196addc3 100644
+--- a/pkgs/by-name/vm/vmlinux-to-elf/package.nix
++++ b/pkgs/by-name/vm/vmlinux-to-elf/package.nix
+@@ -1,31 +1,72 @@
+ {
+-  lib,
+   fetchFromGitHub,
++  gobject-introspection,
++  gtk4,
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+}:
-+buildPythonPackage rec {
-+  pname = "minilzo";
-+  version = "1.2";
++  libadwaita,
+   python3Packages,
++  withGui ? false,
++  wrapGAppsHook4,
+ }:
+-python3Packages.buildPythonApplication {
++python3Packages.buildPythonApplication (finalAttrs: rec {
+   pname = "vmlinux-to-elf";
+-  version = "0-unstable-2024-07-20";
++  version = "1.4.0";
 +
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-TNzA3D6FWKKdim/tXGahrjyAFOEtCidVSJDEJI92sUE=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  meta = {
-+    description = "Library to deal with lzo files compressed with lzop";
-+    license = lib.licenses.gpl2;
-+    maintainers = [ lib.maintainers.fidgetingbits ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 031d2cbd591d..4c9f5c385143 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10972,6 +10972,8 @@ self: super: with self; {
+   pyproject = true;
  
-   minikerberos = callPackage ../development/python-modules/minikerberos { };
+   src = fetchFromGitHub {
+     owner = "marin-m";
+     repo = "vmlinux-to-elf";
+-    rev = "da14e789596d493f305688e221e9e34ebf63cbb8";
+-    hash = "sha256-GVoUIeJeLWCEFzrwiLX2h627ygQ7lX1qMp3hHT5O8O0=";
++    rev = version;
++    hash = "sha256-IYt0OsJHaVfEWNr6YbSJrH0Bm6y+kTrLz10rJkYcWCE=";
+   };
  
-+  minilzo = callPackage ../development/python-modules/minilzo { };
+   build-system = with python3Packages; [
+-    setuptools
++    setuptools-scm
++  ];
 +
-   minimal-snowplow-tracker = callPackage ../development/python-modules/minimal-snowplow-tracker { };
++  nativeBuildInputs =
++    (with python3Packages; [
++      pythonRelaxDepsHook
++    ])
++    ++ lib.optionals withGui [
++      wrapGAppsHook4
++      gobject-introspection
++    ];
++
++  buildInputs = lib.optionals withGui [
++    gtk4
++    libadwaita
+   ];
  
-   minimock = callPackage ../development/python-modules/minimock { };
+-  dependencies = with python3Packages; [
+-    setuptools
+-    python-lzo
+-    zstandard
+-    lz4
++  __structuredAttrs = true;
++
++  pythonRelaxDeps = [ "pygobject" ];
++
++  dependencies =
++    with python3Packages;
++    [
++      peewee
++      zstandard
++      lz4
++      minilzo
++    ]
++    ++ lib.optionals withGui optional-dependencies.gui;
++
++  optional-dependencies.gui = with python3Packages; [
++    pygobject3
+   ];
+ 
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  postInstall = lib.optionalString (!withGui) ''
++    rm -f $out/bin/vmlinux-to-elf-gui
++  '';
++
+   meta = {
+     homepage = "https://github.com/marin-m/vmlinux-to-elf";
+     description = "Converts a vmlinux/vmlinuz/bzImage/zImage kernel image to an ELF file";
+@@ -34,4 +75,4 @@ python3Packages.buildPythonApplication {
+     license = lib.licenses.gpl3;
+     maintainers = [ lib.maintainers.fidgetingbits ];
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 208af0a788d0..eb58773d04d2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10257,6 +10257,8 @@ with pkgs;
+       }
+     );
+ 
++  vmlinux-to-elf-gui = vmlinux-to-elf.override { withGui = true; };
++
+   py-wacz = with python3Packages; toPythonApplication wacz;
+ 
+   wibo = pkgsi686Linux.callPackage ../applications/emulators/wibo { };
