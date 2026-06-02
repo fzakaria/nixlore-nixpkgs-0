@@ -1,38 +1,48 @@
-From: "Peter Waller" <peter.waller@arm.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add peterwaller-arm
-Date: Tue, 02 Jun 2026 15:24:51 +0000
-Message-ID: <527184.patch.0589efee207b@nixpkgs.nixlore.dev>
-In-Reply-To: <527184@nixpkgs.nixlore.dev>
-References: <527184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] some-sass-language-server: init at 2.3.8
+Date: Tue, 02 Jun 2026 15:32:33 +0000
+Message-ID: <527185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527184/commits/0589efee207b1ece33a342b43e8e24abadd0d83a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527185
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add myself as a maintainer for LLVM.
+## Things done
 
-(cherry picked from commit 7fb867363239370369576d546dc92a0996cf2d4d)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2dc1fd8c93e2..573961b9e211 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21387,6 +21387,12 @@
-     githubId = 7420227;
-     name = "Peter Tri Ho";
-   };
-+  peterwaller-arm = {
-+    email = "peter.waller@arm.com";
-+    github = "peterwaller-arm";
-+    githubId = 52030119;
-+    name = "Peter Waller";
-+  };
-   peterwilli = {
-     email = "peter@codebuffet.co";
-     github = "peterwilli";
+GitHub: https://github.com/NixOS/nixpkgs/pull/527185
+base-commit: 1bef2a0842007dc211fccf2b70623679b329c7b6
