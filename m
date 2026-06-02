@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Migrate from fuse (2.x) to fuse3 (3.x)
-Date: Tue, 02 Jun 2026 14:09:04 +0000
-Message-ID: <526161.c4603229220@nixpkgs.nixlore.dev>
-In-Reply-To: <526161@nixpkgs.nixlore.dev>
-References: <526161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.pycharm: 2026.1.1 -> 2026.1.2
+Date: Tue, 02 Jun 2026 14:11:06 +0000
+Message-ID: <526056.r4410451499@nixpkgs.nixlore.dev>
+In-Reply-To: <526056@nixpkgs.nixlore.dev>
+References: <526056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526161#issuecomment-4603229220
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526056#pullrequestreview-4410451499
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re `chunkfs`: I am in discussion with the author about this.
+Approved.
+
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
