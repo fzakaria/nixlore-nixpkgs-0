@@ -1,13 +1,13 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] multi-scrobbler: init at 0.15.0
-Date: Tue, 02 Jun 2026 18:42:24 +0000
-Message-ID: <519119.rc3343609889@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jun 2026 18:46:17 +0000
+Message-ID: <519119.rc3343634108@nixpkgs.nixlore.dev>
 In-Reply-To: <519119.rc3343533546@nixpkgs.nixlore.dev>
 References: <519119@nixpkgs.nixlore.dev> <519119.rc3343533546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519119#discussion_r3343609889
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519119#discussion_r3343634108
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    cp ${./package-lock.json} package-lock.json
 
-I assumed that it was an issue with the tooling which makes it rather feindish because when more deps are added must we re-do this fix? Must they remember to use a workflow that isn't their default? Ideas welcome.
+its a fair concern i just saw https://github.com/cryptpad/cryptpad/pull/2296 referenced in the issue you linked. but i don't have issue with doing it this way.
