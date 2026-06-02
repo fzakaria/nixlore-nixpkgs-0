@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 4.19 -> 4.24
-Date: Tue, 02 Jun 2026 20:51:02 +0000
-Message-ID: <520007.merged.1780433462@nixpkgs.nixlore.dev>
-In-Reply-To: <520007@nixpkgs.nixlore.dev>
-References: <520007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python3Packages.triton: 3.6.0 -> 3.7.0; python3Packages.torch: 2.11.0 -> 2.12.0
+Date: Tue, 02 Jun 2026 22:18:59 +0000
+Message-ID: <519925.rc3344805348@nixpkgs.nixlore.dev>
+In-Reply-To: <519925.patch.30472d554438@nixpkgs.nixlore.dev>
+References: <519925@nixpkgs.nixlore.dev> <519925.patch.30472d554438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520007
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925#discussion_r3344805348
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97f29394bbfa1cb5c906771722fd567fca7bbf22.
+> diff --git a/pkgs/development/python-modules/triton/inject-nix-cmakeFlags.patch b/pkgs/development/python-modules/triton/inject-nix-cmakeFlags.patch
+
+Tbh I see this is as a regression compared to the impl I submitted earlier, but not a blocker
