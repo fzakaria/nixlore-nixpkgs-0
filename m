@@ -1,22 +1,43 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "chpohl" <chpohl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/programs/ssh: unable to use libykcs11.so or opensc-pkcs11.so since NixOS 26.05
-Date: Tue, 02 Jun 2026 08:49:39 +0000
-Message-ID: <526515.c4600533792@nixpkgs.nixlore.dev>
-In-Reply-To: <526515@nixpkgs.nixlore.dev>
-References: <526515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] redisearch: int at 8.8.0
+Date: Tue, 02 Jun 2026 09:01:00 +0000
+Message-ID: <526088.rc3339958736@nixpkgs.nixlore.dev>
+In-Reply-To: <526088.patch.84b882e0c0f4@nixpkgs.nixlore.dev>
+References: <526088@nixpkgs.nixlore.dev> <526088.patch.84b882e0c0f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526515#issuecomment-4600533792
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526088#discussion_r3339958736
+X-GitHub-Login: chpohl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, odd. The good news is that I don't think it's a general problem as it works on my machine (I'm on unstable but this isn't much different from 26.05). I'm using ssh-agent though. Could you try with ssh-agent? Something like that should set up the ssh-agent (adjust paths if necessary):
+> diff --git a/pkgs/by-name/re/redisearch/package.nix b/pkgs/by-name/re/redisearch/package.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +}:
+> +
+> +let
+> +  # ScalableVectorSearch requires a custom patched version of toml++.
+> +  # https://github.com/intel/ScalableVectorSearch/blob/main/cmake/patches/tomlplusplus_v330.patch
+> +  tomlplusplus' = (
+> +    tomlplusplus.overrideAttrs (final: prev: { patches = prev.patches ++ [ ./tomlplusplus.patch ]; })
+> +  );
 
-```sh
-PKCS11_SO=$(readlink -f /run/current-system/sw/lib/pkcs11/opensc-pkcs11.so)
-ssh-agent -a "$XDG_RUNTIME_DIR/ssh-agent" -P "$PKCS11_SO"
-export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent"
-ssh-add -s "$PKCS11_SO"
+The tomlplusplus.patch targets v3.3.0 (file path include/toml++/impl/make_node.hpp, specific code at line 134). nixpkgs currently has tomlplusplus 3.4.0 which likely has different code at that location. SVS specifically requires v3.3.0 with their vendor patch.
+
+Suggested fix: Fetch tomlplusplus v3.3.0 directly and apply the patch from the RediSearch source tree:
+```suggestion
+tomlplusplusSource = applyPatches {
+  src = fetchFromGitHub {
+    owner = "marzer";
+    repo = "tomlplusplus";
+    tag = "v3.3.0";
+    hash = "sha256-INX8TOEumz4B5coSxhiV7opc3rYJuQXT2k1BJ3Aje1M=";
+  };
+  patches = [
+    "${redisearchSrc}/deps/VectorSimilarity/deps/ScalableVectorSearch/cmake/patches/tomlplusplus_v330.patch"
+  ];
+};
 ```
+This avoids maintaining a separate patch copy and guarantees the correct tomlplusplus version.
