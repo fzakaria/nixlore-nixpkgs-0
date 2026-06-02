@@ -1,23 +1,50 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "leonklingele" <leonklingele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] neovim-require-check-hook: make sure plugin scripts are sourced
-Date: Tue, 02 Jun 2026 20:41:56 +0000
-Message-ID: <527228.rc3344289976@nixpkgs.nixlore.dev>
-In-Reply-To: <527228.rc3344283805@nixpkgs.nixlore.dev>
-References: <527228@nixpkgs.nixlore.dev> <527228.rc3344283805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_1_26: 1.26.3 -> 1.26.4
+Date: Tue, 02 Jun 2026 20:42:35 +0000
+Message-ID: <527289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527228#discussion_r3344289976
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527289
+X-GitHub-Login: leonklingele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -664,6 +665,14 @@ assertNoAdditions {
->      checkInputs = [ self.nvim-cmp ];
->    };
->  
-> +  cmp-buffer = super.cmp-buffer.overrideAttrs {
-> +    checkInputs = [ self.nvim-cmp ];
+Changelog: https://go.dev/doc/devel/release#go1.26.minor
 
-`nvim-cmp` can be replaced by `blink-cmp`, that's why `nvim-cmp` always goes to `checkInputs`
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527289
+base-commit: 5b2f924eeb5477badc751051f2860fd59b5c3263
