@@ -1,15 +1,23 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] par-lang: 0-unstable-2026-05-23 -> 0-unstable-2026-06-01
-Date: Tue, 02 Jun 2026 13:13:55 +0000
-Message-ID: <527039.merged.1780406035@nixpkgs.nixlore.dev>
-In-Reply-To: <527039@nixpkgs.nixlore.dev>
-References: <527039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] etcd*: bump
+Date: Tue, 02 Jun 2026 13:15:28 +0000
+Message-ID: <526883.r4409959167@nixpkgs.nixlore.dev>
+In-Reply-To: <526883@nixpkgs.nixlore.dev>
+References: <526883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527039
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526883#pullrequestreview-4409959167
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e8da321073e47ba0fab84bd236e5a33a207d05a.
+Approved.
+
+Feel free to ping me. Don't worry. If I am busy, I will ignore or not answer.
+More importantly feel free to go ahead **without** me.
+If something ever breaks, we can patch it next.
+
+Release URL is missing from commits.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
