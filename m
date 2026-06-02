@@ -1,69 +1,31 @@
 From: "Micha Ober" <git@ober-mail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/strichliste: fix typos in config keys
-Date: Tue, 02 Jun 2026 15:03:40 +0000
-Message-ID: <527170.patch.676238987401@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] strichliste: enable strict validation of composer.json
+Date: Tue, 02 Jun 2026 15:03:41 +0000
+Message-ID: <527170.patch.2fec1f1b4d30@nixpkgs.nixlore.dev>
 In-Reply-To: <527170@nixpkgs.nixlore.dev>
 References: <527170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527170/commits/67623898740162b5b8ea830a1b2776762d64a34a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527170/commits/2fec1f1b4d3094afc0b0a221d54abc4e91f920e8
 X-GitHub-Login: m-ober
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/web-apps/strichliste.nix | 32 ++++++++++---------
- 1 file changed, 17 insertions(+), 15 deletions(-)
+ pkgs/by-name/st/strichliste/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-apps/strichliste.nix b/nixos/modules/services/web-apps/strichliste.nix
-index e32a2a169169..44d0754460cc 100644
---- a/nixos/modules/services/web-apps/strichliste.nix
-+++ b/nixos/modules/services/web-apps/strichliste.nix
-@@ -128,21 +128,23 @@ in
-           };
+diff --git a/pkgs/by-name/st/strichliste/package.nix b/pkgs/by-name/st/strichliste/package.nix
+index f81fceed7452..ca9221531e91 100644
+--- a/pkgs/by-name/st/strichliste/package.nix
++++ b/pkgs/by-name/st/strichliste/package.nix
+@@ -21,7 +21,7 @@ php.buildComposerProject2 (finalAttrs: {
+   vendorHash = "sha256-PLq+XiZIJyyzVq+87timGO/jbPB4ZYQqSZilZMIE4Cw=";
+   composerNoDev = true;
+   composerNoPlugins = false;
+-  composerStrictValidation = false;
++  composerStrictValidation = true;
  
-           account = {
--            lower = mkOption {
--              type = types.int;
--              default = -200000;
--              example = 0;
--              description = ''
--                The credit limit for user accounts.
--              '';
--            };
-+            boundary = {
-+              lower = mkOption {
-+                type = types.int;
-+                default = -200000;
-+                example = 0;
-+                description = ''
-+                  The credit limit for user accounts.
-+                '';
-+              };
- 
--            upper = mkOption {
--              type = types.ints.positive;
--              default = 200000;
--              description = ''
--                The maximum balance on a user account.
--              '';
-+              upper = mkOption {
-+                type = types.ints.positive;
-+                default = 200000;
-+                description = ''
-+                  The maximum balance on a user account.
-+                '';
-+              };
-             };
-           };
- 
-@@ -256,7 +258,7 @@ in
-               };
-             };
- 
--            transaction = {
-+            transactions = {
-               enabled = mkOption {
-                 type = types.bool;
-                 default = true;
+   postPatch = ''
+     substituteInPlace config/services.yaml \
