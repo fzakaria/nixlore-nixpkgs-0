@@ -1,46 +1,48 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] python3Packages.aioemonitor: use finalAttrs
-Date: Tue, 02 Jun 2026 09:54:18 +0000
-Message-ID: <527071.patch.dea07ce81980@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] python3Packages.aladdin-connect: migrate to pyproject
+Date: Tue, 02 Jun 2026 09:54:19 +0000
+Message-ID: <527071.patch.59320e455084@nixpkgs.nixlore.dev>
 In-Reply-To: <527071@nixpkgs.nixlore.dev>
 References: <527071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527071/commits/dea07ce81980da22ff7bdd227126837ab4bfed51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527071/commits/59320e4550847a71fce2658617844d60292a8f87
 X-GitHub-Login: MachXNU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioemonitor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/aladdin-connect/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioemonitor/default.nix b/pkgs/development/python-modules/aioemonitor/default.nix
-index 068ee031381c..4ff606078d4b 100644
---- a/pkgs/development/python-modules/aioemonitor/default.nix
-+++ b/pkgs/development/python-modules/aioemonitor/default.nix
-@@ -11,7 +11,7 @@
-   xmltodict,
+diff --git a/pkgs/development/python-modules/aladdin-connect/default.nix b/pkgs/development/python-modules/aladdin-connect/default.nix
+index a1a6c4d8cd2a..e0c42ca468d1 100644
+--- a/pkgs/development/python-modules/aladdin-connect/default.nix
++++ b/pkgs/development/python-modules/aladdin-connect/default.nix
+@@ -3,12 +3,13 @@
+   requests,
+   buildPythonPackage,
+   fetchFromGitHub,
++  setuptools,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "aioemonitor";
-   version = "1.0.5";
-   pyproject = true;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "aladdin-connect";
+   version = "0.4";
+-  format = "setuptools";
++  pyproject = true;
+ 
    src = fetchFromGitHub {
-     owner = "bdraco";
-     repo = "aioemonitor";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "0h8zqqy8v8r1fl9bp3m8icr2sy44p0mbfl1hbb0zni17r9r50dhn";
+     owner = "shoejosh";
+@@ -17,7 +18,9 @@ buildPythonPackage rec {
+     hash = "sha256-kLvMpSGa5WyDOH3ejAJyFGsB9IiMXp+nvVxM/ZkxyFw=";
    };
  
-@@ -50,4 +50,4 @@ buildPythonPackage rec {
-     license = with lib.licenses; [ asl20 ];
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+-  propagatedBuildInputs = [ requests ];
++  build-system = [ setuptools ];
++
++  dependencies = [ requests ];
+ 
+   # Project has no tests
+   doCheck = false;
