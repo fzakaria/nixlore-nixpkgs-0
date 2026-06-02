@@ -1,92 +1,17 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brlcad: reduce bext source size
-Date: Tue, 02 Jun 2026 16:11:49 +0000
-Message-ID: <527198.patch.3527189bd9d7@nixpkgs.nixlore.dev>
-In-Reply-To: <527198@nixpkgs.nixlore.dev>
-References: <527198@nixpkgs.nixlore.dev>
+Subject: Re: bugwarrior: Transient dependency on taskwarrior2 via taskw breaks interaction with tasks
+Date: Tue, 02 Jun 2026 16:13:27 +0000
+Message-ID: <527137.c4604361104@nixpkgs.nixlore.dev>
+In-Reply-To: <527137@nixpkgs.nixlore.dev>
+References: <527137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527198/commits/3527189bd9d7661b90faa8bf79e0e4a8412972d8
-X-GitHub-Login: wishstudio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527137#issuecomment-4604361104
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brlcad/package.nix | 62 +++++++++++++++++++++++++++++-
- 1 file changed, 61 insertions(+), 1 deletion(-)
+I would be in favor of changing taskw's default input to taskwarrior3 which would resolve this. Any opposition @nbp?
 
-diff --git a/pkgs/by-name/br/brlcad/package.nix b/pkgs/by-name/br/brlcad/package.nix
-index 73a9883bc26c..9629fc86897e 100644
---- a/pkgs/by-name/br/brlcad/package.nix
-+++ b/pkgs/by-name/br/brlcad/package.nix
-@@ -46,8 +46,68 @@ let
-     owner = "BRL-CAD";
-     repo = "bext";
-     rev = "f9074f84c87605f89d912069cee1b1e710ead635"; # must match brlcad_bext_init() in CMakeLists.txt
--    hash = "sha256-jCBw4aDk/bmz2Woe9qIA88mgLRRZSu7zDYM5pi3MbP8=";
-+    hash = "sha256-wOzrHiEA+IVUnchSRRUAzIwKkGWtyvnrInnADi3KgiI=";
-     fetchSubmodules = true;
-+    # remove unneeded subprojects to reduce NAR size
-+    postFetch =
-+      let
-+        subprojectsToRemove = toString [
-+          "appleseed"
-+          "astyle"
-+          "boost"
-+          "clipper2"
-+          "deflate"
-+          "eigen"
-+          "embree"
-+          "expat"
-+          "flexbison"
-+          "fmt"
-+          "gdal"
-+          "geogram"
-+          "gte"
-+          "icu"
-+          "ispc"
-+          "jpeg"
-+          "lief"
-+          "llvm"
-+          "lmdb"
-+          "lz4"
-+          "minizip-ng"
-+          "mmesh"
-+          "ncurses"
-+          "netpbm"
-+          "onetbb"
-+          "opencolorio"
-+          "opencv"
-+          "openexr"
-+          "openimageio"
-+          "openmesh"
-+          "osl"
-+          "ospray"
-+          "patchelf"
-+          "plief"
-+          "png"
-+          "poissonrecon"
-+          "proj"
-+          "pugixml"
-+          "pystring"
-+          "qt"
-+          "rkcommon"
-+          "sqlite3"
-+          "stepcode"
-+          "tiff"
-+          "tinygltf"
-+          "xerces-c"
-+          "xmltools"
-+          "yaml-cpp"
-+          "zstd"
-+        ];
-+      in
-+      ''
-+        for name in ${subprojectsToRemove}; do
-+          rm -r $out/$name
-+        done
-+      '';
-   };
- in
- 
+A little context which may be relevant -- as the primary upstream bugwarrior maintainer I've been lazy about pushing this in nixpkgs in part because we plan to drop taskw as a hard dependency in favor of using the taskwarrior3 backend (taskchampion) directly. I would estimate this will be released in the next year. At that point taskw will probably only be useful for folks who want to continue using taskwarrior2.
