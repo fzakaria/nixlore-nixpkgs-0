@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnumeric: 1.12.60 -> 1.12.61
-Date: Tue, 02 Jun 2026 13:08:39 +0000
-Message-ID: <526558.rc3341395542@nixpkgs.nixlore.dev>
-In-Reply-To: <526558.patch.a8058cdc4f50@nixpkgs.nixlore.dev>
-References: <526558@nixpkgs.nixlore.dev> <526558.patch.a8058cdc4f50@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] par-lang: 0-unstable-2026-05-23 -> 0-unstable-2026-06-01
+Date: Tue, 02 Jun 2026 13:13:55 +0000
+Message-ID: <527039.merged.1780406035@nixpkgs.nixlore.dev>
+In-Reply-To: <527039@nixpkgs.nixlore.dev>
+References: <527039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526558#discussion_r3341395542
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527039
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnumeric/package.nix b/pkgs/by-name/gn/gnumeric/package.nix
-> @@ -96,6 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
->    };
->  
->    meta = {
-> +    changelog = "https://gitlab.gnome.org/GNOME/gnumeric/-/blob/${finalAttrs.src.tag}/ChangeLog";
-
-So I should have changed this url.
+Merged into master as 5e8da321073e47ba0fab84bd236e5a33a207d05a.
