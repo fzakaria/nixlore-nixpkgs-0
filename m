@@ -1,55 +1,41 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-25.11] xorg-server: 21.1.22 -> 21.1.23
-Date: Tue, 02 Jun 2026 04:12:17 +0000
-Message-ID: <526968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg-server: 21.1.22 -> 21.1.23
+Date: Tue, 02 Jun 2026 04:12:18 +0000
+Message-ID: <526968.patch.19cf2b1b0210@nixpkgs.nixlore.dev>
+In-Reply-To: <526968@nixpkgs.nixlore.dev>
+References: <526968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526968/commits/19cf2b1b02100ce6e58adca131106297aab694ad
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport of #526959
-
 announcement: https://lists.x.org/archives/xorg-announce/2026-June/003703.html
 advisory: https://lists.x.org/archives/xorg-announce/2026-June/003702.html
 
 Not-cherry-picked-because: package moved to by-name on unstable
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests]. (`nixosTests.lxqt` and `nixosTests.xfce` on top of 831ec04251c86be24b094547ebf08fbe4f3ae684 to avoid kernel rebuilds)
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526968
-base-commit: 8534b2360f84ff1277e113b495eacaaeaf91023d
+ pkgs/servers/x11/xorg/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 8e99c0208886..7790843c2fb3 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -3051,11 +3051,11 @@ self: with self; {
+     }:
+     stdenv.mkDerivation (finalAttrs: {
+       pname = "xorg-server";
+-      version = "21.1.22";
++      version = "21.1.23";
+       builder = ./builder.sh;
+       src = fetchurl {
+-        url = "mirror://xorg/individual/xserver/xorg-server-21.1.22.tar.xz";
+-        sha256 = "sha256-GiQsiRfEm6KczB9gIWE9iiuYBd0NJxpmrp0J9LC7BrM=";
++        url = "mirror://xorg/individual/xserver/xorg-server-21.1.23.tar.xz";
++        sha256 = "sha256-45gy5WF9ra8HL9+fDhnl0uHCoTYHrCgLrBq6n4/hRjQ=";
+       };
+       hardeningDisable = [
+         "bindnow"
