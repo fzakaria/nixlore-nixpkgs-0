@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioamazondevices: 13.8.1 -> 13.8.2
-Date: Tue, 02 Jun 2026 18:28:26 +0000
-Message-ID: <526966.c4605841784@nixpkgs.nixlore.dev>
-In-Reply-To: <526966@nixpkgs.nixlore.dev>
-References: <526966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esptool: 5.2.0 -> 5.3.0
+Date: Tue, 02 Jun 2026 18:28:36 +0000
+Message-ID: <526965.c4605843044@nixpkgs.nixlore.dev>
+In-Reply-To: <526965@nixpkgs.nixlore.dev>
+References: <526965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526966#issuecomment-4605841784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526965#issuecomment-4605843044
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 526966`
-Commit: `f67cd88924ecb96810c75dc346e11bf9c8eccac9`
+Command: `nixpkgs-review pr 526965`
+Commit: `9f19dd20c7845e48918b07be39df9bf391131a9d`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 8 packages built:
 
-- python313Packages.aioamazondevices
-- python314Packages.aioamazondevices
-- tests.home-assistant-components.alexa_devices
+- esphome
+- esptool
+- python313Packages.lxmf
+- python313Packages.nomadnet
+- rns (python313Packages.rns)
+- python314Packages.lxmf
+- python314Packages.nomadnet
+- python314Packages.rns
