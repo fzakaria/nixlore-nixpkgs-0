@@ -1,17 +1,29 @@
-From: "programmerHaaks" <programmerHaaks@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build fauilure due to url error
-Date: Tue, 02 Jun 2026 18:08:20 +0000
-Message-ID: <526915.c4605642430@nixpkgs.nixlore.dev>
-In-Reply-To: <526915@nixpkgs.nixlore.dev>
-References: <526915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golazo: 0.24.0 -> 0.25.0
+Date: Tue, 02 Jun 2026 18:17:24 +0000
+Message-ID: <526990.c4605739654@nixpkgs.nixlore.dev>
+In-Reply-To: <526990@nixpkgs.nixlore.dev>
+References: <526990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526915#issuecomment-4605642430
-X-GitHub-Login: programmerHaaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526990#issuecomment-4605739654
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's failing is pulling a patch from a PR on the VCVRack repo ( https://github.com/VCVRack/Rack/pull/1944.patch ). That PR is gone (and there are no PRs listed open or closed), so it will never work. The last commit in the VCV Rack repo is 7 months ago, so I don't know if the PR was merged or what the situation is.
+@rafaelrc7 wants to merge this PR.
 
-The commit in nixpkgs that introduced pulling a patch from that PR is https://github.com/NixOS/nixpkgs/commit/526f5a1c0c9a8c71be3924bbec2dd7aced355f63 by @afh
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: rafaelrc7 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rafaelrc7 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
