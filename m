@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenSC pkcs11-tool Key Generation pkcs11-tool.c test_kpgen_certwrite buffer overflow
-Date: Tue, 02 Jun 2026 08:47:37 +0000
-Message-ID: <527001.c4600506487@nixpkgs.nixlore.dev>
-In-Reply-To: <527001@nixpkgs.nixlore.dev>
-References: <527001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] cudaPackages_13_3: init at 13.3.0
+Date: Tue, 02 Jun 2026 08:48:51 +0000
+Message-ID: <527055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527001#issuecomment-4600506487
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527055
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are, the CVE description and metadata are wrong.  All published versions are impacted. The fix https://github.com/OpenSC/OpenSC/commit/814f745b3b6d100295f65f1935edd33d520d33ab is not present in a tagged release.
+Bot-based backport to `release-26.05`, triggered by a label in #525130.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527055
+base-commit: f3d70e6362ade27f5d433c57f13e1aed38d70e11
