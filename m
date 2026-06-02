@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 2025.0.5296 -> 2025.1.5524-1
-Date: Tue, 02 Jun 2026 12:37:53 +0000
-Message-ID: <525435.merged.1780403873@nixpkgs.nixlore.dev>
-In-Reply-To: <525435@nixpkgs.nixlore.dev>
-References: <525435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.fetchCargoVendor: remove duplicate fetcher
+Date: Tue, 02 Jun 2026 13:15:14 +0000
+Message-ID: <525487.c4602743935@nixpkgs.nixlore.dev>
+In-Reply-To: <525487@nixpkgs.nixlore.dev>
+References: <525487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525435
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525487#issuecomment-4602743935
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12fd79babe0002696e41b16a6484028cbb0e9e9b.
+Yeah, sorry for not making any followup PRs myself, I was pretty busy.
+Also, this was the first time when the issue was so urgent that we chose to have diverging FOD and non-FOD fetchers, so there was no prior practice AFAIK.
