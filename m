@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nkeys: 0.4.15 -> 0.4.16
-Date: Tue, 02 Jun 2026 20:00:41 +0000
-Message-ID: <527275.patch.f733b67a914c@nixpkgs.nixlore.dev>
-In-Reply-To: <527275@nixpkgs.nixlore.dev>
-References: <527275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/displayManager: interpolate option paths; improve `defaultSession` error
+Date: Tue, 02 Jun 2026 20:03:33 +0000
+Message-ID: <527225.rc3344073535@nixpkgs.nixlore.dev>
+In-Reply-To: <527225.patch.860db540f81d@nixpkgs.nixlore.dev>
+References: <527225@nixpkgs.nixlore.dev> <527225.patch.860db540f81d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527275/commits/f733b67a914c24354b8a64856ec6186b35153e68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527225#discussion_r3344073535
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nk/nkeys/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/display-managers/default.nix b/nixos/modules/services/display-managers/default.nix
+> @@ -185,15 +189,15 @@ in
+> [...]
+>          assertion = cfg.defaultSession == null || lib.elem cfg.defaultSession cfg.sessionData.sessionNames;
+>          message = ''
+> -          Default graphical session, '${toString cfg.defaultSession}', not found.
+> -          Valid names for 'services.displayManager.defaultSession' are:
+> -            ${lib.concatStringsSep "\n    " cfg.sessionData.sessionNames}
+> +          Default graphical session, ${toPretty cfg.defaultSession}, not found. Definitions:${lib.options.showDefs opts.defaultSession.definitionsWithLocations}.
+> +          Valid names for `${opts.defaultSession}` are:
+> +              ${lib.concatMapStringsSep "\n    " toPretty cfg.sessionData.sessionNames}
 
-diff --git a/pkgs/by-name/nk/nkeys/package.nix b/pkgs/by-name/nk/nkeys/package.nix
-index 0a5efee7ccae..13188c6b839f 100644
---- a/pkgs/by-name/nk/nkeys/package.nix
-+++ b/pkgs/by-name/nk/nkeys/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nkeys";
--  version = "0.4.15";
-+  version = "0.4.16";
- 
-   src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = "nkeys";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hlVPfL3ecEmqXRsV3skiOD7B1s2a0ZZ5RX6LV6ISEWI=";
-+    hash = "sha256-GR1OvyA8bjZRTPTn12izxQXjACIaXFbGsSquHucusRY=";
-   };
- 
--  vendorHash = "sha256-3gyWzCYpkXnEURKB05GtGJxDMk6oIzWS4u3U5OUd3p4=";
-+  vendorHash = "sha256-WszCsYEK0xOuSNI3UxJJLWKus8viVREaNj4xVQY6eBM=";
- 
-   meta = {
-     description = "Public-key signature system for NATS";
+nit: how about
+
+```suggestion
+              ${lib.join "\n    " (map toPretty cfg.sessionData.sessionNames)}
+```
