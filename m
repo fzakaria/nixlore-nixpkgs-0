@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualisation: (Aarch64) enable to remove -device virtio-gpu-pci
-Date: Tue, 02 Jun 2026 21:35:42 +0000
-Message-ID: <527160.c4607203907@nixpkgs.nixlore.dev>
-In-Reply-To: <527160@nixpkgs.nixlore.dev>
-References: <527160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 148.0.7778.215 -> 149.0.7827.53
+Date: Tue, 02 Jun 2026 21:36:26 +0000
+Message-ID: <527302.r4413793325@nixpkgs.nixlore.dev>
+In-Reply-To: <527302@nixpkgs.nixlore.dev>
+References: <527302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527160#issuecomment-4607203907
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527302#pullrequestreview-4413793325
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting suggestion @Patryk27 . I agree as for the `virtioGpuPci` naming, but I'm not sure it makes sense to allow a user to simply enable it for virtualization of e.g x86_64-linux hosts. I slightly tend to prefer making the option a no-op for x86_64-linux. What do you think?
+Approved.
+
+Tested on x86_64-linux.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
