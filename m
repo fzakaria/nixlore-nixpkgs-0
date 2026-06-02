@@ -1,50 +1,29 @@
-From: "Anish Pallati" <i@anish.land>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] playerctl: unbreak on darwin
-Date: Tue, 02 Jun 2026 21:46:06 +0000
-Message-ID: <527306.patch.baa15d55fd48@nixpkgs.nixlore.dev>
-In-Reply-To: <527306@nixpkgs.nixlore.dev>
-References: <527306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl2-compat: fix build on musl
+Date: Tue, 02 Jun 2026 21:46:59 +0000
+Message-ID: <527130.c4607271280@nixpkgs.nixlore.dev>
+In-Reply-To: <527130@nixpkgs.nixlore.dev>
+References: <527130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527306/commits/baa15d55fd4835f0cfbc3b78e99c53418003c18c
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527130#issuecomment-4607271280
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/playerctl/package.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+@jansol wants to merge this PR.
 
-diff --git a/pkgs/by-name/pl/playerctl/package.nix b/pkgs/by-name/pl/playerctl/package.nix
-index e5844afbbe90..b51be7163eab 100644
---- a/pkgs/by-name/pl/playerctl/package.nix
-+++ b/pkgs/by-name/pl/playerctl/package.nix
-@@ -25,6 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-OiGKUnsKX0ihDRceZoNkcZcEAnz17h2j2QUOSVcxQEY=";
-   };
- 
-+  # macOS's ld64 has no --version-script, so translate the data/playerctl.syms
-+  # filter to an -exported_symbols_list to keep the same symbols exported on darwin
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    printf '%s\n' '_Playerctl*' '_PLAYERCTL*' '_playerctl_*' '_pctl_*' > data/playerctl.syms
-+    substituteInPlace playerctl/meson.build \
-+      --replace-fail '--version-script' '-exported_symbols_list'
-+  '';
-+
-   nativeBuildInputs = [
-     docbook_xsl
-     gobject-introspection
-@@ -49,8 +57,10 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/acrisci/playerctl";
-     license = lib.licenses.lgpl3;
-     platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ puffnfresh ];
--    broken = stdenv.hostPlatform.isDarwin;
-+    maintainers = with lib.maintainers; [
-+      puffnfresh
-+      anish
-+    ];
-     mainProgram = "playerctl";
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jansol is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jansol is a maintainer of all touched packages on the staging branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
