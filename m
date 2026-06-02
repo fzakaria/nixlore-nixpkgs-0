@@ -1,50 +1,98 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reaction: 2.4.0 -> 2.4.1
-Date: Tue, 02 Jun 2026 02:31:42 +0000
-Message-ID: <526954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reaction: 2.4.0 -> 2.4.1
+Date: Tue, 02 Jun 2026 02:31:43 +0000
+Message-ID: <526954.patch.56d096ed9fcc@nixpkgs.nixlore.dev>
+In-Reply-To: <526954@nixpkgs.nixlore.dev>
+References: <526954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526954/commits/56d096ed9fccd5efd22059c395126ca36aa25c50
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core"
-        functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in
-      `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and
-      other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526954
-base-commit: 6bce0864a43e593dd4d9b43de70d859fc1679670
+ .../nftables-aarch64-linux-compat.patch       | 33 -------------------
+ pkgs/by-name/re/reaction/package.nix          | 12 ++-----
+ 2 files changed, 3 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/by-name/re/reaction/nftables-aarch64-linux-compat.patch
+
+diff --git a/pkgs/by-name/re/reaction/nftables-aarch64-linux-compat.patch b/pkgs/by-name/re/reaction/nftables-aarch64-linux-compat.patch
+deleted file mode 100644
+index bd25eb2122a4..000000000000
+--- a/pkgs/by-name/re/reaction/nftables-aarch64-linux-compat.patch
++++ /dev/null
+@@ -1,33 +0,0 @@
+-From 94fafae651077be5e7a6dfd29fc06327a2f218ed Mon Sep 17 00:00:00 2001
+-From: ppom <reaction@ppom.me>
+-Date: Thu, 28 May 2026 12:00:00 +0200
+-Subject: [PATCH] nftables: fix compilation on aarch64-linux
+-
+----
+- plugins/reaction-plugin-nftables/src/nft.rs | 3 ++-
+- 1 file changed, 2 insertions(+), 1 deletion(-)
+-
+-diff --git a/plugins/reaction-plugin-nftables/src/nft.rs b/plugins/reaction-plugin-nftables/src/nft.rs
+-index c234f77..2ac49df 100644
+---- a/plugins/reaction-plugin-nftables/src/nft.rs
+-+++ b/plugins/reaction-plugin-nftables/src/nft.rs
+-@@ -1,5 +1,6 @@
+- use std::{
+-     ffi::{CStr, CString},
+-+    os::raw::c_char,
+-     thread,
+- };
+- 
+-@@ -71,7 +72,7 @@ struct NftCommand {
+-     ret: oneshot::Sender<Result<String, String>>,
+- }
+- 
+--fn to_rust_string(c_ptr: *const i8) -> Option<String> {
+-+fn to_rust_string(c_ptr: *const c_char) -> Option<String> {
+-     if c_ptr.is_null() {
+-         None
+-     } else {
+--- 
+-GitLab
+-
+-
+diff --git a/pkgs/by-name/re/reaction/package.nix b/pkgs/by-name/re/reaction/package.nix
+index 4515bdc356dc..63a9af69be40 100644
+--- a/pkgs/by-name/re/reaction/package.nix
++++ b/pkgs/by-name/re/reaction/package.nix
+@@ -4,7 +4,6 @@
+   callPackage,
+   rustPlatform,
+   fetchFromGitLab,
+-  fetchpatch,
+ 
+   versionCheckHook,
+   installShellFiles,
+@@ -14,22 +13,17 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "reaction";
+-  version = "2.4.0";
++  version = "2.4.1";
+ 
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = "ppom";
+     repo = "reaction";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Y6scgbcwhg56SQ1DefNtdja+n89Gc5bJUHKHKn2EYwQ=";
++    hash = "sha256-1+kliU3TfXhAz/vRh/UamTdcv8UIXrcF1q+Qy1jsjD4=";
+   };
+ 
+-  patches = [
+-    # nftables: fix compilation on aarch64-linux; remove in 2.4.1
+-    ./nftables-aarch64-linux-compat.patch
+-  ];
+-
+-  cargoHash = "sha256-NAcMpASvphAqjBjbAPWLG5qZbSgdaFC3GvU25exCS3g=";
++  cargoHash = "sha256-FQCYCSKk8SLO2ddM6hklUuTvSK7+4dElaNQ3ZNnci3M=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
