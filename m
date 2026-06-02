@@ -1,45 +1,27 @@
-From: "Benedikt Ritter" <beneritter@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ki-shell: use finalAttrs
-Date: Tue, 02 Jun 2026 13:54:31 +0000
-Message-ID: <527146.patch.b7199482bc01@nixpkgs.nixlore.dev>
-In-Reply-To: <527146@nixpkgs.nixlore.dev>
-References: <527146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch-memory-saver: init at 0.0.9.post1
+Date: Tue, 02 Jun 2026 13:55:21 +0000
+Message-ID: <527095.rc3341715896@nixpkgs.nixlore.dev>
+In-Reply-To: <527095.rc3341687895@nixpkgs.nixlore.dev>
+References: <527095@nixpkgs.nixlore.dev> <527095.rc3341687895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527146/commits/b7199482bc01151563ee034bd9cd808aab30cfd7
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527095#discussion_r3341715896
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kotlin-interactive-shell/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/torch-memory-saver/default.nix b/pkgs/development/python-modules/torch-memory-saver/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace-fail lib64 lib
+> +  '';
+> +
+> +  build-system = [
+> +    setuptools
+> +  ];
 
-diff --git a/pkgs/by-name/ko/kotlin-interactive-shell/package.nix b/pkgs/by-name/ko/kotlin-interactive-shell/package.nix
-index df2374d16858..710a2d962e02 100644
---- a/pkgs/by-name/ko/kotlin-interactive-shell/package.nix
-+++ b/pkgs/by-name/ko/kotlin-interactive-shell/package.nix
-@@ -6,14 +6,14 @@
-   jre,
- }:
- 
--maven.buildMavenPackage rec {
-+maven.buildMavenPackage (finalAttrs: {
-   pname = "kotlin-interactive-shell";
-   version = "0.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "Kotlin";
-     repo = "kotlin-interactive-shell";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-3DTyo7rPswpEVzFkcprT6FD+ITGJ+qCXFKXEGoCK+oE=";
-   };
- 
-@@ -50,4 +50,4 @@ maven.buildMavenPackage rec {
-     platforms = jre.meta.platforms;
-     mainProgram = "ki";
-   };
--}
-+})
+Nope, didn't work.
