@@ -1,23 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] neovim-require-check-hook: make sure plugin scripts are sourced
-Date: Tue, 02 Jun 2026 20:49:24 +0000
-Message-ID: <527228.rc3344330762@nixpkgs.nixlore.dev>
-In-Reply-To: <527228.rc3344283805@nixpkgs.nixlore.dev>
-References: <527228@nixpkgs.nixlore.dev> <527228.rc3344283805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fn-cli: 0.6.58 -> 0.6.60
+Date: Tue, 02 Jun 2026 20:49:25 +0000
+Message-ID: <527174.r4413521007@nixpkgs.nixlore.dev>
+In-Reply-To: <527174@nixpkgs.nixlore.dev>
+References: <527174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527228#discussion_r3344330762
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527174#pullrequestreview-4413521007
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -664,6 +665,14 @@ assertNoAdditions {
->      checkInputs = [ self.nvim-cmp ];
->    };
->  
-> +  cmp-buffer = super.cmp-buffer.overrideAttrs {
-> +    checkInputs = [ self.nvim-cmp ];
+Approved.
 
-Oh right. Forgot some might not have been migrated to native blink completions.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
