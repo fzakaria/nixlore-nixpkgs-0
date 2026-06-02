@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 2.101.0 -> 2.102.0
-Date: Tue, 02 Jun 2026 02:34:54 +0000
-Message-ID: <526524.merged.1780367694@nixpkgs.nixlore.dev>
-In-Reply-To: <526524@nixpkgs.nixlore.dev>
-References: <526524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbit-manage: 4.7.1 -> 4.8.0
+Date: Tue, 02 Jun 2026 02:36:08 +0000
+Message-ID: <526081.r4406027044@nixpkgs.nixlore.dev>
+In-Reply-To: <526081@nixpkgs.nixlore.dev>
+References: <526081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526524
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526081#pullrequestreview-4406027044
+X-GitHub-Login: CaptainJawZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b92c0554e4520dcfec2eb466e9e3a613f203778.
+Approved.
+
+all good
+
+Reviewed-by: CaptainJawZ <CaptainJawZ@users.noreply.github.com>
