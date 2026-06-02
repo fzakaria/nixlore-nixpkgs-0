@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.paddleocr: 3.5.0 -> 3.6.0
-Date: Tue, 02 Jun 2026 17:44:11 +0000
-Message-ID: <527078.merged.1780422251@nixpkgs.nixlore.dev>
-In-Reply-To: <527078@nixpkgs.nixlore.dev>
-References: <527078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.11] incus-lts: mark knownVulnerabilities
+Date: Tue, 02 Jun 2026 17:44:38 +0000
+Message-ID: <527134.c4605378431@nixpkgs.nixlore.dev>
+In-Reply-To: <527134@nixpkgs.nixlore.dev>
+References: <527134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527078
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527134#issuecomment-4605378431
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0926311e08d43b41a58b27d956aff34f5f90c13d.
+Actually, this breaks the images too. I tried to remove it from the merge queue, but stupid fucking github refused to honor multiple requests.
