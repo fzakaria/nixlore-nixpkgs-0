@@ -1,19 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {libtiff, fontconfig}: add missing libraries to propagatedBuildInputs
-Date: Tue, 02 Jun 2026 22:46:25 +0000
-Message-ID: <527320.r4414178009@nixpkgs.nixlore.dev>
-In-Reply-To: <527320@nixpkgs.nixlore.dev>
-References: <527320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brlcad: reduce bext source size
+Date: Tue, 02 Jun 2026 22:48:22 +0000
+Message-ID: <527198.merged.1780440502@nixpkgs.nixlore.dev>
+In-Reply-To: <527198@nixpkgs.nixlore.dev>
+References: <527198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527320#pullrequestreview-4414178009
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527198
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM; minor suggestion. Untested.
-
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+Merged into master as 476c3ef72e65b4f06c50a8da45ccb7e9e6a1a60e.
