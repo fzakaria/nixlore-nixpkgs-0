@@ -1,16 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "programmerHaaks" <programmerHaaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: musescore: crash on startup
-Date: Tue, 02 Jun 2026 19:35:28 +0000
-Message-ID: <526825.c4606355289@nixpkgs.nixlore.dev>
-In-Reply-To: <526825@nixpkgs.nixlore.dev>
-References: <526825@nixpkgs.nixlore.dev>
+Subject: Re: Build fauilure due to url error
+Date: Tue, 02 Jun 2026 19:38:51 +0000
+Message-ID: <526915.c4606379027@nixpkgs.nixlore.dev>
+In-Reply-To: <526915@nixpkgs.nixlore.dev>
+References: <526915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526825#issuecomment-4606355289
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526915#issuecomment-4606379027
+X-GitHub-Login: programmerHaaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your analysis.
-Lets wait now !
+Great! I didn't see that other issue. Thanks for your work! (I saw that wasn't your fix, but thanks for your work in general)
