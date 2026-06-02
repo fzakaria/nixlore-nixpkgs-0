@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] smithy-language-server: init at 0.9.0
-Date: Tue, 02 Jun 2026 10:57:32 +0000
-Message-ID: <523679.rc3340646168@nixpkgs.nixlore.dev>
-In-Reply-To: <523679.patch.6c274a62bed5@nixpkgs.nixlore.dev>
-References: <523679@nixpkgs.nixlore.dev> <523679.patch.6c274a62bed5@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jun 2026 11:02:28 +0000
+Message-ID: <523679.rc3340673390@nixpkgs.nixlore.dev>
+In-Reply-To: <523679.rc3340646168@nixpkgs.nixlore.dev>
+References: <523679@nixpkgs.nixlore.dev> <523679.rc3340646168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523679#discussion_r3340646168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523679#discussion_r3340673390
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "smithy-language-server";
 > +    rev = finalAttrs.version;
 
-```suggestion
-    tag = finalAttrs.version;
-```
+I am not very familiar with Java's build support, so this is the only thing I can recommend right now 😅
