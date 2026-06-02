@@ -1,52 +1,52 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gir-rs: 0.21.0 -> 0.22.1
-Date: Tue, 02 Jun 2026 08:47:19 +0000
-Message-ID: <527054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gir-rs: 0.21.0 -> 0.22.1
+Date: Tue, 02 Jun 2026 08:47:20 +0000
+Message-ID: <527054.patch.018088eb9862@nixpkgs.nixlore.dev>
+In-Reply-To: <527054@nixpkgs.nixlore.dev>
+References: <527054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527054/commits/018088eb986210d81f8e0bee3c6f3e1cb04290ec
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gtk-rs/gir/compare/0.21.0...0.22.1
-
-Also adds myself (anish) to gir-rs maintainers, and adds my ed25519 key to my maintainer entry.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527054
-base-commit: 9ad99deda7c38cc4d40a7b8f18904e94a818bcd1
+ pkgs/by-name/gi/gir-rs/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gir-rs/package.nix b/pkgs/by-name/gi/gir-rs/package.nix
+index aee506772c33..5bb5ce06c398 100644
+--- a/pkgs/by-name/gi/gir-rs/package.nix
++++ b/pkgs/by-name/gi/gir-rs/package.nix
+@@ -5,7 +5,7 @@
+ }:
+ 
+ let
+-  version = "0.21.0";
++  version = "0.22.1";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "gir";
+@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage {
+     owner = "gtk-rs";
+     repo = "gir";
+     rev = version;
+-    sha256 = "sha256-fjfTB621DwnCRXTsoGxISk+4XblMbjX5dzY+M8uDZ80=";
++    sha256 = "sha256-bR6tOKHJk6tG/Q41F4ZaqCo/LjCigRXpFQn1o+AlTbM=";
+   };
+ 
+-  cargoHash = "sha256-wT09qXGx4+oJ9MhZqpG9jZ1yMYT/JJ2bJ6z1CT7wqUQ=";
++  cargoHash = "sha256-5FXw78dQJRkBVCn4hhU7+0kZ4pIYDsMAHwH5WrVwxuI=";
+ 
+   postPatch = ''
+     rm build.rs
+@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage {
+     description = "Tool to generate rust bindings and user API for glib-based libraries";
+     homepage = "https://github.com/gtk-rs/gir/";
+     license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ anish ];
+     mainProgram = "gir";
+   };
+ }
