@@ -1,70 +1,15 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg-server: 21.1.22 -> 21.1.23
-Date: Tue, 02 Jun 2026 02:55:55 +0000
-Message-ID: <526959.patch.acd1fe491746@nixpkgs.nixlore.dev>
-In-Reply-To: <526959@nixpkgs.nixlore.dev>
-References: <526959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.temporalio_temporalcloud: 1.3.0 -> 1.5.0
+Date: Tue, 02 Jun 2026 02:56:00 +0000
+Message-ID: <526953.merged.1780368960@nixpkgs.nixlore.dev>
+In-Reply-To: <526953@nixpkgs.nixlore.dev>
+References: <526953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526959/commits/acd1fe491746c9c50f5fc60944fd203611ecce7e
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526953
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announcement: https://lists.x.org/archives/xorg-announce/2026-June/003703.html
-Advisory: https://lists.x.org/archives/xorg-announce/2026-June/003702.html
----
- pkgs/by-name/xo/xorg-server/package.nix | 4 ++--
- pkgs/by-name/xv/xvfb/package.nix        | 9 ++++++++-
- 2 files changed, 10 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/xo/xorg-server/package.nix b/pkgs/by-name/xo/xorg-server/package.nix
-index 5c63319bb74e..01e8f819be54 100644
---- a/pkgs/by-name/xo/xorg-server/package.nix
-+++ b/pkgs/by-name/xo/xorg-server/package.nix
-@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # `xvfb` inherits `version` and `src` from here, leading to many rebuilds. If
-   # necessary, these can be moved out of lockstep in order to merge updates
-   # quickly.
--  version = "21.1.22";
-+  version = "21.1.23";
- 
-   outputs = [
-     "out"
-@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/xserver/xorg-server-${finalAttrs.version}.tar.xz";
--    hash = "sha256-GiQsiRfEm6KczB9gIWE9iiuYBd0NJxpmrp0J9LC7BrM=";
-+    hash = "sha256-45gy5WF9ra8HL9+fDhnl0uHCoTYHrCgLrBq6n4/hRjQ=";
-   };
- 
-   patches = lib.optionals stdenv.hostPlatform.isDarwin [
-diff --git a/pkgs/by-name/xv/xvfb/package.nix b/pkgs/by-name/xv/xvfb/package.nix
-index f765440f13f6..d14e35338776 100644
---- a/pkgs/by-name/xv/xvfb/package.nix
-+++ b/pkgs/by-name/xv/xvfb/package.nix
-@@ -3,6 +3,7 @@
- {
-   lib,
-   stdenv,
-+  fetchurl,
-   meson,
-   ninja,
-   pkg-config,
-@@ -37,7 +38,13 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xvfb";
- 
--  inherit (xorg-server) src version;
-+  # TODO: rebuild avoidance. revert on staging.
-+  # inherit (xorg-server) src version;
-+  version = "21.1.22";
-+  src = fetchurl {
-+    url = "mirror://xorg/individual/xserver/xorg-server-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-GiQsiRfEm6KczB9gIWE9iiuYBd0NJxpmrp0J9LC7BrM=";
-+  };
- 
-   strictDeps = true;
- 
+Merged into master as 86613aa0ecb564543c462f1eedfa50fc84009a2f.
