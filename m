@@ -1,13 +1,13 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] multi-scrobbler: init at 0.15.0
-Date: Tue, 02 Jun 2026 18:30:49 +0000
-Message-ID: <519119.rc3343540020@nixpkgs.nixlore.dev>
-In-Reply-To: <519119.patch.c01ad2d366d1@nixpkgs.nixlore.dev>
-References: <519119@nixpkgs.nixlore.dev> <519119.patch.c01ad2d366d1@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jun 2026 18:41:07 +0000
+Message-ID: <519119.rc3343601595@nixpkgs.nixlore.dev>
+In-Reply-To: <519119.rc3343540020@nixpkgs.nixlore.dev>
+References: <519119@nixpkgs.nixlore.dev> <519119.rc3343540020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519119#discussion_r3343540020
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519119#discussion_r3343601595
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    owner = "FoxxMD";
 > +    repo = finalAttrs.pname;
 
-though enticing we should not reuse pname like this
-```suggestion
-    repo = "multi-scrobbler";
-```
+Yes in the time I have been away I have learned my lesson. So juicy though... 😋
