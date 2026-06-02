@@ -1,13 +1,13 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.grumphp: 2.20.0 -> 2.21.0
-Date: Tue, 02 Jun 2026 15:24:41 +0000
-Message-ID: <526875.c4603942284@nixpkgs.nixlore.dev>
-In-Reply-To: <526875@nixpkgs.nixlore.dev>
-References: <526875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubelogin-oidc: 1.36.1 -> 1.36.2
+Date: Tue, 02 Jun 2026 15:28:43 +0000
+Message-ID: <526994.c4603976752@nixpkgs.nixlore.dev>
+In-Reply-To: <526994@nixpkgs.nixlore.dev>
+References: <526994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526875#issuecomment-4603942284
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526994#issuecomment-4603976752
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
