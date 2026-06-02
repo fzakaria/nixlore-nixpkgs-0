@@ -1,19 +1,17 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "xhalo32" <xhalo32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3-shadercross: 0-unstable-2026-04-24 -> 0-unstable-2026-06-01
-Date: Tue, 02 Jun 2026 15:44:34 +0000
-Message-ID: <526950.r4411327394@nixpkgs.nixlore.dev>
-In-Reply-To: <526950@nixpkgs.nixlore.dev>
-References: <526950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lean4: update leanPackages and lean4 4.29.0/1 -> 4.30.0
+Date: Tue, 02 Jun 2026 15:52:54 +0000
+Message-ID: <526718.c4604190677@nixpkgs.nixlore.dev>
+In-Reply-To: <526718@nixpkgs.nixlore.dev>
+References: <526718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526950#pullrequestreview-4411327394
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526718#issuecomment-4604190677
+X-GitHub-Login: xhalo32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sorry about that! The fixes related to cadical and batteries static facets were indeed from https://github.com/NixOS/nixpkgs/pull/511524 by @nadja-y and they should get full credit for those.
 
-The only upstream changes are version bumps of vendored dependencies.
-
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+I will remember to add the Co-authored-by line in the future when using other people's code.
