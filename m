@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Dan Eidelman" <91460846+DanEidelman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] libaec: 1.1.6 -> 1.1.7
+Subject: [PATCH 2/2] memtier-benchmark: 2.2.2 -> 2.3.1
 Date: Tue, 02 Jun 2026 08:50:12 +0000
-Message-ID: <527056.patch.3d43ef28edfe@nixpkgs.nixlore.dev>
-In-Reply-To: <527056@nixpkgs.nixlore.dev>
-References: <527056@nixpkgs.nixlore.dev>
+Message-ID: <527057.patch.3c26bfdda84e@nixpkgs.nixlore.dev>
+In-Reply-To: <527057@nixpkgs.nixlore.dev>
+References: <527057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527056/commits/3d43ef28edfeefbbd85aa9e197bb872a4a23e9bd
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527057/commits/3c26bfdda84e1c7b582398136d35b644727afe6d
+X-GitHub-Login: DanEidelman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6a792a71bfd22611ad167767298bee9244d5c339)
 ---
- pkgs/by-name/li/libaec/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/me/memtier-benchmark/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/by-name/li/libaec/package.nix b/pkgs/by-name/li/libaec/package.nix
-index 3afa23d2b68c..33b08f34aa0f 100644
---- a/pkgs/by-name/li/libaec/package.nix
-+++ b/pkgs/by-name/li/libaec/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libaec";
--  version = "1.1.6";
-+  version = "1.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "Deutsches-Klimarechenzentrum";
-     repo = "libaec";
-     rev = "v${version}";
--    sha256 = "sha256-cxDP+JNwokxgzH9hO2zw+rIcz8XG7E8ujbAbWpgUEW8=";
-+    sha256 = "sha256-aBm+CXCq7sdJb6Qq9sNuTzNj0nRwTJI20HsqUg1Qi/8=";
+diff --git a/pkgs/by-name/me/memtier-benchmark/package.nix b/pkgs/by-name/me/memtier-benchmark/package.nix
+index 1a0384bfb14c..b8e9dec45ae7 100644
+--- a/pkgs/by-name/me/memtier-benchmark/package.nix
++++ b/pkgs/by-name/me/memtier-benchmark/package.nix
+@@ -21,11 +21,6 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-N5oSAtlB8CSUSMQGxKHKHGakmUGJOq80LSkCdJw4H7U=";
    };
  
+-  patchPhase = ''
+-    substituteInPlace ./configure.ac \
+-      --replace '1.2.8' '${finalAttrs.version}'
+-  '';
+-
    nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
