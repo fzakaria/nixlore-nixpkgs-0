@@ -1,31 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datalad-gooey: unstable-2024-02-20 -> 0.2.0
-Date: Tue, 02 Jun 2026 18:37:03 +0000
-Message-ID: <527248.patch.68a437266401@nixpkgs.nixlore.dev>
-In-Reply-To: <527248@nixpkgs.nixlore.dev>
-References: <527248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsmn: init at 1.1.0
+Date: Tue, 02 Jun 2026 18:38:35 +0000
+Message-ID: <527226.merged.1780425515@nixpkgs.nixlore.dev>
+In-Reply-To: <527226@nixpkgs.nixlore.dev>
+References: <527226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527248/commits/68a437266401c3247fdd5ec34b4a4a624f0889bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527226
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datalad-gooey/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/datalad-gooey/default.nix b/pkgs/development/python-modules/datalad-gooey/default.nix
-index df045bd99945..6069fdd509f4 100644
---- a/pkgs/development/python-modules/datalad-gooey/default.nix
-+++ b/pkgs/development/python-modules/datalad-gooey/default.nix
-@@ -18,7 +18,7 @@
- buildPythonPackage {
-   pname = "datalad-gooey";
-   # many bug fixes on `master` but no new release
--  version = "unstable-2024-02-20";
-+  version = "0.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Merged into master as 0969ea1336afe08007d6a5cf792336539a438e9e.
