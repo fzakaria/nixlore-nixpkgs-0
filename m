@@ -1,40 +1,30 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "dvcorreia" <dvcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.nomadnet: 1.1.0 -> 1.2.0
-Date: Tue, 02 Jun 2026 17:56:13 +0000
-Message-ID: <527229.patch.039c29ab19e6@nixpkgs.nixlore.dev>
-In-Reply-To: <527229@nixpkgs.nixlore.dev>
-References: <527229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.docling-parse: 5.0.0 -> 6.2.0
+Date: Tue, 02 Jun 2026 17:56:43 +0000
+Message-ID: <527148.rc3343341688@nixpkgs.nixlore.dev>
+In-Reply-To: <527148.rc3342568959@nixpkgs.nixlore.dev>
+References: <527148@nixpkgs.nixlore.dev> <527148.rc3342568959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527229/commits/039c29ab19e6710a2f37be83f6af5407a1261348
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527148#discussion_r3343341688
+X-GitHub-Login: dvcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nomadnet/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/docling-parse/default.nix b/pkgs/development/python-modules/docling-parse/default.nix
+> @@ -13,24 +13,26 @@
+> [...]
+>    tabulate,
+>    pillow,
+>    pydantic,
+>    docling-core,
+> -  pytestCheckHook,
+>  }:
+>  
+>  buildPythonPackage rec {
 
-diff --git a/pkgs/development/python-modules/nomadnet/default.nix b/pkgs/development/python-modules/nomadnet/default.nix
-index f37a7c5f67eb..9e6de6ffc886 100644
---- a/pkgs/development/python-modules/nomadnet/default.nix
-+++ b/pkgs/development/python-modules/nomadnet/default.nix
-@@ -12,14 +12,15 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "nomadnet";
--  version = "1.1.0";
-+  version = "1.2.0";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "markqvist";
-     repo = "NomadNet";
-     tag = finalAttrs.version;
--    hash = "sha256-2XbEJfB9Qj58u3rdTQA4DY2ZsVk/6FBhvlggBdrwRBk=";
-+    hash = "sha256-BaRZfqQ9oNpWQc5uQ0PvVduauW3+gTnDljYeBXlmJ9w=";
-   };
- 
-   build-system = [ setuptools ];
+For `docling-parse` there are no missing dependencies. The issue is in packages consuming `docling-parse`. 
+Just to double check, is it fine to change consumer packages in this PR? There will be some significant changes. If yes, how do you usually name this kind of PRs?
+
+TBH, I thought about refactoring to the `finalAttrs` here, but I was intentionally keeping changes to a minimum and panning to come back to it in subsequent PR, but I'm being dumb. I will adjust it shortly, thanks a lot for the review 🙇
