@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/tests/incus: pass package to releases config
-Date: Tue, 02 Jun 2026 20:51:15 +0000
-Message-ID: <527287.merged.1780433475@nixpkgs.nixlore.dev>
-In-Reply-To: <527287@nixpkgs.nixlore.dev>
-References: <527287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netfoil: 0.2.1 -> 0.3.1
+Date: Tue, 02 Jun 2026 20:51:30 +0000
+Message-ID: <527197.r4413532690@nixpkgs.nixlore.dev>
+In-Reply-To: <527197@nixpkgs.nixlore.dev>
+References: <527197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527287
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527197#pullrequestreview-4413532690
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 26c7178ea579e8d8e76f03d976b75e0ddf152f30.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
