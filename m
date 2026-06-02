@@ -1,39 +1,36 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] semgrep: 1.161.0 -> 1.164.0
-Date: Tue, 02 Jun 2026 21:26:05 +0000
-Message-ID: <527300.r4413744929@nixpkgs.nixlore.dev>
-In-Reply-To: <527300@nixpkgs.nixlore.dev>
-References: <527300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _3270font: modernize derivation, add webfont output
+Date: Tue, 02 Jun 2026 21:26:45 +0000
+Message-ID: <527297.c4607151031@nixpkgs.nixlore.dev>
+In-Reply-To: <527297@nixpkgs.nixlore.dev>
+References: <527297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527300#pullrequestreview-4413744929
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527297#issuecomment-4607151031
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+## `nixpkgs-review` result
 
-> [!NOTE]
-> Copilot was unable to run its full agentic suite in this review.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Updates the Semgrep Python package set to a newer release and refreshes related build/test inputs and vendored component pins.
+Command: `nixpkgs-review pr 527297`
+Commit: [`c4c910dbcd416981d609fe519466be7152d26467`](https://github.com/NixOS/nixpkgs/commit/c4c910dbcd416981d609fe519466be7152d26467) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c4c910dbcd416981d609fe519466be7152d26467..pull/527297/head))
+Merge: [`1ac78771e1071d9c80cc489219ede071040de32c`](https://github.com/NixOS/nixpkgs/commit/1ac78771e1071d9c80cc489219ede071040de32c)
 
-**Changes:**
-- Bump `semgrep` version to `1.164.0` and update hashes/pins (including semgrep-interfaces and platform wheel metadata).
-- Reorganize Semgrep runtime vs check dependencies and expand `nativeCheckInputs` for the test suite.
-- Minor formatting/argument ordering adjustments in Semgrep core Nix expression.
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26848780660
 
-### Reviewed changes
-
-Copilot reviewed 3 out of 3 changed files in this pull request and generated no comments.
-
-| File | Description |
-| ---- | ----------- |
-| pkgs/development/python-modules/semgrep/semgrep-core.nix | Minor argument list formatting/order adjustment. |
-| pkgs/development/python-modules/semgrep/default.nix | Reclassifies runtime vs check deps; updates/extends pytest-related check inputs; tweaks disabled tests ordering/comments. |
-| pkgs/development/python-modules/semgrep/common.nix | Version bump to 1.164.0 with updated source hashes, interface pin, and core wheel platform/hash metadata. |
 
 ---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
