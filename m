@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xhalo32" <xhalo32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.11] docker: default to docker_29
-Date: Tue, 02 Jun 2026 05:00:34 +0000
-Message-ID: <526879.c4598855272@nixpkgs.nixlore.dev>
-In-Reply-To: <526879@nixpkgs.nixlore.dev>
-References: <526879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lean4: update leanPackages and lean4 4.29.0/1 -> 4.30.0
+Date: Tue, 02 Jun 2026 05:06:15 +0000
+Message-ID: <526718.c4598880446@nixpkgs.nixlore.dev>
+In-Reply-To: <526718@nixpkgs.nixlore.dev>
+References: <526718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526879#issuecomment-4598855272
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526718#issuecomment-4598880446
+X-GitHub-Login: xhalo32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc the other docker maintainer: @vdemeester
+Everything builds. I have tested bumping a few of my projects to 4.30.0 and ran into no issues.
