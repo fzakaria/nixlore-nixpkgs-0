@@ -1,17 +1,15 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia: option for open kernel modules is no longer nullable
-Date: Mon, 01 Jun 2026 23:26:52 +0000
-Message-ID: <521084.c4597301365@nixpkgs.nixlore.dev>
-In-Reply-To: <521084@nixpkgs.nixlore.dev>
-References: <521084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.biopandas: fix numpy 2.4 compatibility
+Date: Tue, 02 Jun 2026 06:34:20 +0000
+Message-ID: <521225.merged.1780382060@nixpkgs.nixlore.dev>
+In-Reply-To: <521225@nixpkgs.nixlore.dev>
+References: <521225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521084#issuecomment-4597301365
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521225
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumping this
-
-@getchoo @Kiskae the rules around this option seem to have been primarily developed by you two. I think that #339025 may have interacted weirdly with the option's type without realizing it. This PR might just be misguided though. Let me know!
+Merged into master as 8db3262ac5154267e6fc2cf33192ce5f99a042f1.
