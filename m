@@ -1,63 +1,76 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/incus: add storage.truenas.enable option
-Date: Tue, 02 Jun 2026 14:20:38 +0000
-Message-ID: <527154.patch.0a03e5aed7e1@nixpkgs.nixlore.dev>
-In-Reply-To: <527154@nixpkgs.nixlore.dev>
-References: <527154@nixpkgs.nixlore.dev>
+Subject: Build failure: rustdesk
+Date: Tue, 02 Jun 2026 14:27:18 +0000
+Message-ID: <527155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527154/commits/0a03e5aed7e17b67732b5ca9f036b6fb193863ce
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527155
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-based on https://github.com/NixOS/nixpkgs/pull/522004#issuecomment-4585131794
----
- nixos/modules/virtualisation/incus.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+### Nixpkgs version
 
-diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-index 83a5a731ccb7..6c05bbb65f5e 100644
---- a/nixos/modules/virtualisation/incus.nix
-+++ b/nixos/modules/virtualisation/incus.nix
-@@ -93,6 +93,9 @@ let
-     ]
-     ++ lib.optionals nvidiaEnabled [
-       libnvidia-container
-+    ]
-+    ++ lib.optionals cfg.storage.truenas.enable [
-+      truenas-incus-ctl
-     ];
- 
-   # https://github.com/lxc/incus/blob/cff35a29ee3d7a2af1f937cbb6cf23776941854b/internal/server/instance/drivers/driver_qemu.go#L123
-@@ -284,6 +287,8 @@ in
-         '';
-       };
- 
-+      storage.truenas.enable = lib.mkEnableOption "TrueNAS storage driver support";
-+
-       ui = {
-         enable = lib.mkEnableOption "Incus Web UI";
- 
-@@ -314,6 +319,10 @@ in
-           );
-         message = "Incus on NixOS is unsupported using iptables. Set `networking.nftables.enable = true;`";
-       }
-+      {
-+        assertion = cfg.storage.truenas.enable -> config.services.openiscsi.enable;
-+        messages = "`virtualisation.incus.storage.truenas.enable` requires `services.openiscsi.enable`";
-+      }
-     ];
- 
-     # https://github.com/lxc/incus/blob/f145309929f849b9951658ad2ba3b8f10cbe69d1/doc/reference/server_settings.md
-@@ -346,6 +355,9 @@ in
- 
-       # gui console support
-       pkgs.spice-gtk
-+    ]
-+    ++ lib.optionals cfg.storage.truenas.enable [
-+      pkgs.truenas-incus-ctl
-     ];
- 
-     # Note: the following options are also declared in virtualisation.lxc, but
+- Stable (26.05)
+
+### Steps to reproduce
+
+Try to build Rustdesk.
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+error: hash mismatch in fixed-output derivation '/nix/store/6rcddyab81mdf9984b83jsp205yf8a1l-rustdesk-1.4.6-vendor-stagi…
+         specified: sha256-BYVqeuARE+B1AZLH0s5KlYz2/4qTB18LzzgiGBLXRYg=
+            got:    sha256-UV+bvD6/u+1IvpFExZx+Uydel9cFwpcTYizvHUDMFnE=
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.0.9, NixOS, 25.11 (Xantusia), 25.11.20260518.687f05a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.5`
+ - channels(root): `"nixos-25.11, nixos-unstable"`
+ - nixpkgs: `/nix/store/0mrdxm84242xz3anvbrvdllp3p24b1jy-source`
+
+
+### Notify maintainers
+
+@ocfox @Leixb
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/527155
