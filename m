@@ -1,15 +1,27 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roon-server: 2.66.1658 -> 2.67.1661
-Date: Tue, 02 Jun 2026 11:01:48 +0000
-Message-ID: <527069.c4601724539@nixpkgs.nixlore.dev>
-In-Reply-To: <527069@nixpkgs.nixlore.dev>
-References: <527069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] python3Packages.trsfile: init at 2.2.5
+Date: Tue, 02 Jun 2026 11:04:11 +0000
+Message-ID: <527071.rc3340682481@nixpkgs.nixlore.dev>
+In-Reply-To: <527071.patch.a6bc7b93b08a@nixpkgs.nixlore.dev>
+References: <527071@nixpkgs.nixlore.dev> <527071.patch.a6bc7b93b08a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527069#issuecomment-4601724539
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527071#discussion_r3340682481
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/python-modules/trsfile/default.nix b/pkgs/development/python-modules/trsfile/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    "trsfile"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Python library for reading/writing .trs files used by Riscure Inspector";
+> +    homepage = "https://github.com/Keysight/python-trsfile";
+> +    license = licenses.bsd3;
+> +    maintainers = [ mach ];
+
+mach is undefined, maybe `lib.maintainers.mach`
