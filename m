@@ -1,38 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vsure: 2.6.9 -> 2.7.0
-Date: Tue, 02 Jun 2026 18:03:33 +0000
-Message-ID: <527236.patch.7e66e944a0f8@nixpkgs.nixlore.dev>
-In-Reply-To: <527236@nixpkgs.nixlore.dev>
-References: <527236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.05] bzip2: patch CVE-2026-42250
+Date: Tue, 02 Jun 2026 18:03:45 +0000
+Message-ID: <527237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527236/commits/7e66e944a0f805cb08e6d2326b04eb82af784c5c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527237
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/persandstrom/python-verisure#version-history
----
- pkgs/development/python-modules/vsure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #526529.
 
-diff --git a/pkgs/development/python-modules/vsure/default.nix b/pkgs/development/python-modules/vsure/default.nix
-index 65c2463df0e9..c3fcff7771f5 100644
---- a/pkgs/development/python-modules/vsure/default.nix
-+++ b/pkgs/development/python-modules/vsure/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "vsure";
--  version = "2.6.9";
-+  version = "2.7.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-BdUQB7usj1UwMS4AewUtaWWTl1otamCviX2MF/+x9ic=";
-+    hash = "sha256-Ca5jczYTDWr7bX8vEUX6OGVFKGZWBuok0PNVLvjIZpY=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527237
+base-commit: 090ca7c81e7f9a0972bac69aac799bce9c11ee03
