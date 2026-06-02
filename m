@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.timescaledb-apache: 2.27.1 -> 2.27.2
-Date: Tue, 02 Jun 2026 13:41:39 +0000
-Message-ID: <527138.patch.96faf597347b@nixpkgs.nixlore.dev>
-In-Reply-To: <527138@nixpkgs.nixlore.dev>
-References: <527138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.btrfsutil: migrate to pyproject and update homepage
+Date: Tue, 02 Jun 2026 13:42:47 +0000
+Message-ID: <527068.c4602981067@nixpkgs.nixlore.dev>
+In-Reply-To: <527068@nixpkgs.nixlore.dev>
+References: <527068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527138/commits/96faf597347bedee8e3346037ce45d3ddcf4d940
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527068#issuecomment-4602981067
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 2e22c9998142..69917cfbd15d 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -13,13 +13,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
--  version = "2.27.1";
-+  version = "2.27.2";
- 
-   src = fetchFromGitHub {
-     owner = "timescale";
-     repo = "timescaledb";
-     tag = finalAttrs.version;
--    hash = "sha256-wZGb2UPYUi0lQ7S+kjhlkVCIAP+JZ/8uSJUkIf357a8=";
-+    hash = "sha256-/z8qr+56svxnUrnmh0uetPPttXdc1B8aDKZ5mtZpTt4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527068`
+Commit: [`5d833cec52078fcea43cdf57a92101ea90158f3a`](https://github.com/NixOS/nixpkgs/commit/5d833cec52078fcea43cdf57a92101ea90158f3a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d833cec52078fcea43cdf57a92101ea90158f3a..pull/527068/head))
+Merge: [`42a8c7e3fdbf7916b4d2d43a467b93cacdd348c7`](https://github.com/NixOS/nixpkgs/commit/42a8c7e3fdbf7916b4d2d43a467b93cacdd348c7)
+
+Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/26823614893
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.btrfsutil
+- python313Packages.btrfsutil.dist
+- python314Packages.btrfsutil
+- python314Packages.btrfsutil.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.btrfsutil
+- python313Packages.btrfsutil.dist
+- python314Packages.btrfsutil
+- python314Packages.btrfsutil.dist
