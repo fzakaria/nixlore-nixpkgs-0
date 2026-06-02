@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryzenadj: 0.17.0 -> 0.19.0
-Date: Tue, 02 Jun 2026 16:03:15 +0000
-Message-ID: <527120.c4604275675@nixpkgs.nixlore.dev>
-In-Reply-To: <527120@nixpkgs.nixlore.dev>
-References: <527120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] some-sass-language-server: init at 2.3.8
+Date: Tue, 02 Jun 2026 16:03:58 +0000
+Message-ID: <527185.c4604281465@nixpkgs.nixlore.dev>
+In-Reply-To: <527185@nixpkgs.nixlore.dev>
+References: <527185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527120#issuecomment-4604275675
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527185#issuecomment-4604281465
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result for [#527185](https://github.com/NixOS/nixpkgs/pull/527185)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-527120-to-release-25.11 origin/release-25.11
-cd .worktree/backport-527120-to-release-25.11
-git switch --create backport-527120-to-release-25.11
-git cherry-pick -x 1ca91f43b10f883bd826c40ba009ff50b61b0fdd
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527185`
+Commit: [`56b5334d7743757d852534db9dfef47b8f380e3b`](https://github.com/NixOS/nixpkgs/commit/56b5334d7743757d852534db9dfef47b8f380e3b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56b5334d7743757d852534db9dfef47b8f380e3b..pull/527185/head))
+Merge: [`05465cc8577b83e3033e66a27bdf9e81971d83fa`](https://github.com/NixOS/nixpkgs/commit/05465cc8577b83e3033e66a27bdf9e81971d83fa)
+
+Logs: https://github.com/bandithedoge/nixpkgs-review-gha/actions/runs/26830354783
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- some-sass-language-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- some-sass-language-server
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- some-sass-language-server
