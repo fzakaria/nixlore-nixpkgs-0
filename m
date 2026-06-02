@@ -1,26 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.diffview-plus-nvim: init at 0.34
-Date: Tue, 02 Jun 2026 15:29:02 +0000
-Message-ID: <524851.rc3342420853@nixpkgs.nixlore.dev>
-In-Reply-To: <524851.rc3341150152@nixpkgs.nixlore.dev>
-References: <524851@nixpkgs.nixlore.dev> <524851.rc3341150152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] fftw: 3.3.10 -> 3.3.11
+Date: Tue, 02 Jun 2026 15:29:30 +0000
+Message-ID: <524931.merged.1780414170@nixpkgs.nixlore.dev>
+In-Reply-To: <524931@nixpkgs.nixlore.dev>
+References: <524931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524851#discussion_r3342420853
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524931
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -1366,6 +1366,51 @@ assertNoAdditions {
->      };
->    });
->  
-> +  diffview-plus-nvim = super.diffview-plus-nvim.overrideAttrs (old: {
-> +    dependencies = [ self.plenary-nvim ];
-> +
-> +    nvimSkipModules = [
-> +      # https://github.com/sindrets/diffview.nvim/issues/498
-
-I guess that means we can try removing some of the modules from this list?
+Merged into staging-26.05 as 29e1b74b872b6415ac5977970943a5fa29c9ad98.
