@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerva: 1.4.0 -> 1.4.2
-Date: Tue, 02 Jun 2026 11:17:35 +0000
-Message-ID: <526961.merged.1780399055@nixpkgs.nixlore.dev>
-In-Reply-To: <526961@nixpkgs.nixlore.dev>
-References: <526961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0-unstable-2026-05-23 -> 0.31.0-unstable-2026-06-01
+Date: Tue, 02 Jun 2026 11:42:06 +0000
+Message-ID: <526930.r4409302314@nixpkgs.nixlore.dev>
+In-Reply-To: <526930@nixpkgs.nixlore.dev>
+References: <526930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526961
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526930#pullrequestreview-4409302314
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee6e043e286b4eb058da9a471cee6648dcaee31f.
+Approved.
+
+Tested
+
+Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
