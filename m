@@ -1,21 +1,21 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] xorg-server: 21.1.22 -> 21.1.23
-Date: Tue, 02 Jun 2026 17:46:03 +0000
-Message-ID: <527038.r4412234671@nixpkgs.nixlore.dev>
-In-Reply-To: <527038@nixpkgs.nixlore.dev>
-References: <527038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.goodwe: init at 0.9.9.30
+Date: Tue, 02 Jun 2026 17:49:59 +0000
+Message-ID: <526973.rc3343297465@nixpkgs.nixlore.dev>
+In-Reply-To: <526973.patch.434dee03acb0@nixpkgs.nixlore.dev>
+References: <526973@nixpkgs.nixlore.dev> <526973.patch.434dee03acb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527038#pullrequestreview-4412234671
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526973#discussion_r3343297465
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/home-assistant/custom-components/goodwe/package.nix b/pkgs/servers/home-assistant/custom-components/goodwe/package.nix
 
-Built `xorg-server` on x86_64-linux and aarch64-linux, as well as `nixosTests.xfce` and `nixosTests.lxqt` on x86_64-linux. Also tested basic xfce usage in a VM, and everything seems to work.
+Sorry, one more thing:
 
-Once this is merged and reaches staging-26.05 via periodic merges, #527213 should be backported to staging-26.05 as well to drop the rebuild avoidance for `xvfb`.
+> The attribute name must reflect the domain as seen in the `manifest.json`, which in turn will match the python module name below in the `custom_components/` directory.
 
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+So the directory should be called `goodwe` rather than `goodwe-inverter`.
