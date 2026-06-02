@@ -1,15 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 148.0.7778.215 -> 149.0.7827.53
-Date: Tue, 02 Jun 2026 21:42:04 +0000
-Message-ID: <527302.merged.1780436524@nixpkgs.nixlore.dev>
-In-Reply-To: <527302@nixpkgs.nixlore.dev>
-References: <527302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 148.0.7778.215 -> 149.0.7827.53
+Date: Tue, 02 Jun 2026 21:42:56 +0000
+Message-ID: <527303.merged.1780436576@nixpkgs.nixlore.dev>
+In-Reply-To: <527303@nixpkgs.nixlore.dev>
+References: <527303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527303
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 8f90cfc8c4138c5582e63118f86110fe7ff69391.
+Merged into release-26.05 as 5cd10c382d4728567cb44c18fd45dc7792eccacd.
