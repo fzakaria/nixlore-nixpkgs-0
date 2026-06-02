@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdl3-shadercross: 0-unstable-2026-04-24 -> 0-unstable-2026-06-01
-Date: Tue, 02 Jun 2026 01:18:57 +0000
-Message-ID: <526950.patch.3f470cb574c6@nixpkgs.nixlore.dev>
-In-Reply-To: <526950@nixpkgs.nixlore.dev>
-References: <526950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cgit: serve assets below `...nginx.location`
+Date: Tue, 02 Jun 2026 01:20:18 +0000
+Message-ID: <526873.rc3338045921@nixpkgs.nixlore.dev>
+In-Reply-To: <526873.patch.ba893d1e4381@nixpkgs.nixlore.dev>
+References: <526873@nixpkgs.nixlore.dev> <526873.patch.ba893d1e4381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526950/commits/3f470cb574c6e3fe4e844ab895faa04d0138f61a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526873#discussion_r3338045921
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl3-shadercross/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
+> @@ -94,7 +94,16 @@ let
+> [...]
+> +            {
+> +              virtual-root = cfg.nginx.location;
+> +              css = "${stripLocation cfg}/cgit.css";
+> +              favicon = "${stripLocation cfg}/favicon.ico";
+> +              js = "${stripLocation cfg}/cgit.js";
+> +              logo = "${stripLocation cfg}/cgit.png";
+> +            }
+> +            // cfg.settings
 
-diff --git a/pkgs/by-name/sd/sdl3-shadercross/package.nix b/pkgs/by-name/sd/sdl3-shadercross/package.nix
-index 878bb8af0cb3..b544ae359863 100644
---- a/pkgs/by-name/sd/sdl3-shadercross/package.nix
-+++ b/pkgs/by-name/sd/sdl3-shadercross/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sdl3-shadercross";
--  version = "0-unstable-2026-04-24";
-+  version = "0-unstable-2026-06-01";
- 
-   outputs = [
-     "out"
-@@ -24,8 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "libsdl-org";
-     repo = "SDL_shadercross";
--    rev = "6b06e55c7c5d7e7a09a8a14f76e866dcfad5ab99";
--    hash = "sha256-DvgMnE0QedInYRdcZQuVOlasri79kVl0ACGvNC1cq8o=";
-+    rev = "631641c39db42a2e67c9af7cf6a4e52d7250bb39";
-+    hash = "sha256-Bjc2ksy4B3Vk6pgHE5nZ74FQ4ER/XpPt30OBerRkWOY=";
-   };
- 
-   strictDeps = true;
+As far as I can tell the defaults are already a freeform settings field, so why not use their respective *default* flag or *lib.mkDefault* to set their configuration values in the settings system?
+That would make it more visible to a user wanting to override these.
+[Overriding the *css* setting in *cgit* will make the code-path diverge from the default](https://git.zx2c4.com/cgit/tree/ui-shared.c?id=044821677c774cd24f25f1818ea51d09cc64b006#n825), which is fine by itself, however if a user wanted to *add* additional entries then they would have to add `"/cgit.css"` to their own list, without having any point of reference for that requirement on the NixOS module level.
+Adding these settings to the defaults allows to document their use by the module, as well as serve as both an example and direct entrypoint for modification by users.
