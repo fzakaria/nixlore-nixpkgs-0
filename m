@@ -1,29 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 348.260519.0 -> 348.260529.2
-Date: Tue, 02 Jun 2026 18:17:27 +0000
-Message-ID: <526998.c4605740162@nixpkgs.nixlore.dev>
-In-Reply-To: <526998@nixpkgs.nixlore.dev>
-References: <526998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golazo: 0.24.0 -> 0.25.0
+Date: Tue, 02 Jun 2026 18:22:39 +0000
+Message-ID: <526990.merged.1780424559@nixpkgs.nixlore.dev>
+In-Reply-To: <526990@nixpkgs.nixlore.dev>
+References: <526990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526998#issuecomment-4605740162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526990
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@s0ssh wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: s0ssh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: s0ssh is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 767a14f214b4ed7db479ffa8caed0c95ed8dc448.
