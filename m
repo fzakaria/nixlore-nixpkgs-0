@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubelogin-oidc: 1.36.1 -> 1.36.2
-Date: Tue, 02 Jun 2026 17:01:05 +0000
-Message-ID: <526994.c4604814492@nixpkgs.nixlore.dev>
-In-Reply-To: <526994@nixpkgs.nixlore.dev>
-References: <526994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0-unstable-2026-05-23 -> 0.31.0-unstable-2026-06-01
+Date: Tue, 02 Jun 2026 17:09:56 +0000
+Message-ID: <526930.merged.1780420196@nixpkgs.nixlore.dev>
+In-Reply-To: <526930@nixpkgs.nixlore.dev>
+References: <526930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526994#issuecomment-4604814492
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526930
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #527211
+Merged into master as 3428007a7f01977b37f5af7cdaef503235354bfa.
