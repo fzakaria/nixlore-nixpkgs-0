@@ -1,15 +1,42 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mprocs: 0.9.2 -> 0.9.3
-Date: Tue, 02 Jun 2026 16:12:44 +0000
-Message-ID: <524660.c4604352734@nixpkgs.nixlore.dev>
-In-Reply-To: <524660@nixpkgs.nixlore.dev>
-References: <524660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.diffview-plus-nvim: init at 0.34
+Date: Tue, 02 Jun 2026 16:15:09 +0000
+Message-ID: <524851.rc3342712688@nixpkgs.nixlore.dev>
+In-Reply-To: <524851.rc3341150152@nixpkgs.nixlore.dev>
+References: <524851@nixpkgs.nixlore.dev> <524851.rc3341150152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524660#issuecomment-4604352734
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524851#discussion_r3342712688
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hclsys, the PR summary checklist here is non-standard. If you produced this PR with an LLM, please disclose this per [the automation policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1366,6 +1366,51 @@ assertNoAdditions {
+>      };
+>    });
+>  
+> +  diffview-plus-nvim = super.diffview-plus-nvim.overrideAttrs (old: {
+> +    dependencies = [ self.plenary-nvim ];
+> +
+> +    nvimSkipModules = [
+> +      # https://github.com/sindrets/diffview.nvim/issues/498
+
+Removing `vim.schedule` from that MRE gives the same error that we get in our check phase, so we probably should add that to our tests. This fixes all disabled modules
+
+```patch
+diff --git a/pkgs/applications/editors/vim/plugins/hooks/neovim-require-check-hook.sh b/pkgs/applications/editors/vim/plugins/hooks/neovim-require-check-hook.sh
+index fcbec2d6afb4..3e2ce13c3311 100644
+--- a/pkgs/applications/editors/vim/plugins/hooks/neovim-require-check-hook.sh
++++ b/pkgs/applications/editors/vim/plugins/hooks/neovim-require-check-hook.sh
+@@ -76,7 +76,7 @@ run_require_checks() {
+                 --cmd "set rtp+=$out,${deps// /,}" \
+                 --cmd "set rtp+=$out,${nativeCheckInputs// /,}" \
+                 --cmd "set rtp+=$out,${checkInputs// /,}" \
+-                --cmd "lua require('$name')"; then
++                --cmd "lua vim.schedule(function() require('$name') end)"; then
+                 check_passed=true
+                 successful_modules+=("$name")
+                 echo "Successfully required module: $name"
+```
