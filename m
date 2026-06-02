@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jemand771" <jemand771@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vcv-rack
-Date: Tue, 02 Jun 2026 14:54:51 +0000
-Message-ID: <527168.c4603662510@nixpkgs.nixlore.dev>
-In-Reply-To: <527168@nixpkgs.nixlore.dev>
-References: <527168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.molecule-plugins: 23.5.3 -> 25.8.12, fetch from github
+Date: Tue, 02 Jun 2026 14:55:10 +0000
+Message-ID: <527166.c4603665435@nixpkgs.nixlore.dev>
+In-Reply-To: <527166@nixpkgs.nixlore.dev>
+References: <527166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527168#issuecomment-4603662510
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527166#issuecomment-4603665435
+X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/building-error-issue-with-url/78001/7
+actually, the latest release notes say they're switching to calver (which looks odd given the format and the previous release being 23.x, but w/e), and no breaking changes are mentioned, so this would even be acceptable to backport despite the """major""" version bump
