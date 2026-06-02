@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] pihole-ftl: 6.6.1 -> 6.6.2
-Date: Tue, 02 Jun 2026 07:37:02 +0000
-Message-ID: <527037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pihole-ftl: 6.6.1 -> 6.6.2
+Date: Tue, 02 Jun 2026 07:37:03 +0000
+Message-ID: <527037.patch.3196d31f4eff@nixpkgs.nixlore.dev>
+In-Reply-To: <527037@nixpkgs.nixlore.dev>
+References: <527037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527037/commits/3196d31f4eff79c0bcd006364be8604942aa787b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #523335.
+Diff: https://github.com/pi-hole/FTL/compare/v6.6.1...v6.6.2
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/pi-hole/FTL/releases/tag/v6.6.2
+(cherry picked from commit dccf109b4854755f054d43d59a384c9600951c9c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527037
-base-commit: b28b6a2fe08ae0aadbe15ab217fb7bfa46c47084
+ pkgs/by-name/pi/pihole-ftl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pihole-ftl/package.nix b/pkgs/by-name/pi/pihole-ftl/package.nix
+index f33a2e2200d7..14150b0df6e3 100644
+--- a/pkgs/by-name/pi/pihole-ftl/package.nix
++++ b/pkgs/by-name/pi/pihole-ftl/package.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pihole-ftl";
+-  version = "6.6.1";
++  version = "6.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "pi-hole";
+     repo = "FTL";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UMLTym9LSx8rlWKkFtHGtSEM0Stdpkfkz/7Iy/05jf8=";
++    hash = "sha256-dYeW5r96xGt0wkR8CeWJUHEn+BCS8fIBAjSVtRdsDkM=";
+   };
+ 
+   nativeBuildInputs = [
