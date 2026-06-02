@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.40 -> 0.0.42
-Date: Tue, 02 Jun 2026 07:32:54 +0000
-Message-ID: <526719.merged.1780385574@nixpkgs.nixlore.dev>
-In-Reply-To: <526719@nixpkgs.nixlore.dev>
-References: <526719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: 4.39.0 -> 4.40.0
+Date: Tue, 02 Jun 2026 07:36:17 +0000
+Message-ID: <527036.merged.1780385777@nixpkgs.nixlore.dev>
+In-Reply-To: <527036@nixpkgs.nixlore.dev>
+References: <527036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526719
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527036
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 323460b6b60bb544b4b35a0a21d5fc7cab152982.
+Merged into master as 8ecc96581bf846b8aa6a91cc9122a7834a1dd01b.
