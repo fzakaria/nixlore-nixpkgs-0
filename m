@@ -1,15 +1,15 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torrserver: 141 -> 141.4
-Date: Tue, 02 Jun 2026 04:21:32 +0000
-Message-ID: <526943.c4598687477@nixpkgs.nixlore.dev>
-In-Reply-To: <526943@nixpkgs.nixlore.dev>
-References: <526943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland: 24.1.11 -> 24.1.12
+Date: Tue, 02 Jun 2026 04:28:08 +0000
+Message-ID: <526956.merged.1780374488@nixpkgs.nixlore.dev>
+In-Reply-To: <526956@nixpkgs.nixlore.dev>
+References: <526956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526943#issuecomment-4598687477
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526956
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 3aa43af1b81f66734e5d2389d5e07ae1435f16bc.
