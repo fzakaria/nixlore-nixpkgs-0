@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "BastianAsmussen" <BastianAsmussen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell-plugin-hcl: 0.112.2 -> 0.113.1
-Date: Tue, 02 Jun 2026 05:47:52 +0000
-Message-ID: <526978.c4599074985@nixpkgs.nixlore.dev>
-In-Reply-To: <526978@nixpkgs.nixlore.dev>
-References: <526978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo: init at 2026.5.12
+Date: Tue, 02 Jun 2026 05:48:33 +0000
+Message-ID: <526577.c4599078301@nixpkgs.nixlore.dev>
+In-Reply-To: <526577@nixpkgs.nixlore.dev>
+References: <526577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526978#issuecomment-4599074985
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526577#issuecomment-4599078301
+X-GitHub-Login: BastianAsmussen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Yethal wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Yethal is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Yethal is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+LGTM!
