@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.netbox-contract: 2.4.5 -> 2.4.6
-Date: Tue, 02 Jun 2026 00:53:35 +0000
-Message-ID: <526948.patch.96ba26bdc473@nixpkgs.nixlore.dev>
-In-Reply-To: <526948@nixpkgs.nixlore.dev>
-References: <526948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: support cross-compilation of Rust build.rs script
+Date: Tue, 02 Jun 2026 00:53:38 +0000
+Message-ID: <526944.r4405615858@nixpkgs.nixlore.dev>
+In-Reply-To: <526944@nixpkgs.nixlore.dev>
+References: <526944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526948/commits/96ba26bdc47374b8916297592f7cda3447d040bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526944#pullrequestreview-4405615858
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/ne/netbox_4_5/plugins/netbox-contract/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-contract/package.nix b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-contract/package.nix
-index 701489f505d3..d7c2427f9529 100644
---- a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-contract/package.nix
-+++ b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-contract/package.nix
-@@ -11,7 +11,7 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "netbox-contract";
--  version = "2.4.5";
-+  version = "2.4.6";
-   pyproject = true;
- 
-   disabled = python.pythonVersion != netbox.python.pythonVersion;
-@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "mlebreuil";
-     repo = "netbox-contract";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+6dw8vPDNItZRfExL0C5ul2XghoToMHotEAH90B3CmE=";
-+    hash = "sha256-e8DYjU2UtlWu044e4b5eJWOA/fXDRKLl5AVtaepG0sg=";
-   };
- 
-   build-system = [ setuptools ];
+The PR's base branch is set to `master`, but this PR causes 4321 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
