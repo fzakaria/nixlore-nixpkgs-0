@@ -1,90 +1,15 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/displayManager: replace ad-hoc type // { check } overrides
-Date: Tue, 02 Jun 2026 17:11:16 +0000
-Message-ID: <527215.patch.7d688f236e81@nixpkgs.nixlore.dev>
-In-Reply-To: <527215@nixpkgs.nixlore.dev>
-References: <527215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] kubelogin-oidc: 1.36.1 -> 1.36.2
+Date: Tue, 02 Jun 2026 17:12:56 +0000
+Message-ID: <527211.c4604962564@nixpkgs.nixlore.dev>
+In-Reply-To: <527211@nixpkgs.nixlore.dev>
+References: <527211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527215/commits/7d688f236e81baeb551a2fd784fe70082fdb4665
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527211#issuecomment-4604962564
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace ad-hoc `type // { check }` overrides, which are incompatible
-with the v2 merge mechanism (see #454964).
-
-(cherry picked from commit e26bb57b735d4ce3e931d5632ea1a3f0c7fbfcf4)
----
- .../services/display-managers/default.nix     | 41 ++++++-------------
- 1 file changed, 13 insertions(+), 28 deletions(-)
-
-diff --git a/nixos/modules/services/display-managers/default.nix b/nixos/modules/services/display-managers/default.nix
-index 9b9937900b3b..418db90e7cc6 100644
---- a/nixos/modules/services/display-managers/default.nix
-+++ b/nixos/modules/services/display-managers/default.nix
-@@ -101,16 +101,7 @@ in
-       };
- 
-       defaultSession = lib.mkOption {
--        type = lib.types.nullOr lib.types.str // {
--          description = "session name";
--          check =
--            d:
--            lib.assertMsg (d != null -> (lib.types.str.check d && lib.elem d cfg.sessionData.sessionNames)) ''
--              Default graphical session, '${d}', not found.
--              Valid names for 'services.displayManager.defaultSession' are:
--                ${lib.concatStringsSep "\n  " cfg.sessionData.sessionNames}
--            '';
--        };
-+        type = lib.types.nullOr (lib.types.str // { description = "session name"; });
-         default = null;
-         example = "gnome";
-         description = ''
-@@ -130,26 +121,12 @@ in
- 
-       sessionPackages = lib.mkOption {
-         type = lib.types.listOf (
--          lib.types.package
-+          lib.types.addCheck lib.types.package (
-+            p: p ? providedSessions && p.providedSessions != [ ] && lib.all lib.isString p.providedSessions
-+          )
-           // {
-             description = "package with provided sessions";
--            check =
--              p:
--              lib.assertMsg
--                (
--                  lib.types.package.check p
--                  && p ? providedSessions
--                  && p.providedSessions != [ ]
--                  && lib.all lib.isString p.providedSessions
--                )
--                ''
--                  Package, '${p.name}', did not specify any session names, as strings, in
--                  'passthru.providedSessions'. This is required when used as a session package.
--
--                  The session names can be looked up in:
--                    ${p}/share/xsessions
--                    ${p}/share/wayland-sessions
--                '';
-+            descriptionClass = "composite";
-           }
-         );
-         default = [ ];
-@@ -211,6 +188,14 @@ in
-           services.displayManager.autoLogin.enable requires services.displayManager.autoLogin.user to be set
-         '';
-       }
-+      {
-+        assertion = cfg.defaultSession == null || lib.elem cfg.defaultSession cfg.sessionData.sessionNames;
-+        message = ''
-+          Default graphical session, '${toString cfg.defaultSession}', not found.
-+          Valid names for 'services.displayManager.defaultSession' are:
-+            ${lib.concatStringsSep "\n    " cfg.sessionData.sessionNames}
-+        '';
-+      }
-     ];
- 
-     # Make xsessions and wayland sessions available in XDG_DATA_DIRS
+@NixOS/nixpkgs-merge-bot merge
