@@ -1,48 +1,86 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: =?utf-8?q?Kristoffer_Plagborg_Bak_S=C3=B8rensen?= <kristoffer.plagborgbak.soerensen@beumer.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diffyml: init at 1.6.1
-Date: Tue, 02 Jun 2026 12:18:26 +0000
-Message-ID: <527113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffyml: init at 1.6.1
+Date: Tue, 02 Jun 2026 12:18:27 +0000
+Message-ID: <527113.patch.5e3e20cf909c@nixpkgs.nixlore.dev>
+In-Reply-To: <527113@nixpkgs.nixlore.dev>
+References: <527113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527113/commits/5e3e20cf909c6c4c42f32fc56aa36b15c70f5a92
 X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527113
-base-commit: 9f75d5091465ddea480c8a416f30e2a6c31c749f
+ pkgs/by-name/di/diffyml/package.nix | 61 +++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/di/diffyml/package.nix
+
+diff --git a/pkgs/by-name/di/diffyml/package.nix b/pkgs/by-name/di/diffyml/package.nix
+new file mode 100644
+index 000000000000..47d5248ab881
+--- /dev/null
++++ b/pkgs/by-name/di/diffyml/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "diffyml";
++  version = "1.6.1";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "szhekpisov";
++    repo = "diffyml";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Kv1+bC4oyjKXfbC6cS9OPyByqp4kELta43JZ0sGMyjM=";
++  };
++
++  vendorHash = "sha256-QE/EwVzMqUO24ZAl0WBibGx6x0kNo1AUTZtfnQvX50k=";
++
++  ldflags = [
++    "-s"
++    "-X=main.version=${finalAttrs.version}"
++    "-X=main.commit=${finalAttrs.src.rev}"
++    "-X=main.buildDate=1970-01-01T00:00:00Z"
++  ];
++
++  excludedPackages = [
++    "bench"
++    "doc/gen-cli-ref"
++  ];
++
++  checkFlags =
++    let
++      # Skip tests that tries to do module lookup
++      skippedTests = [
++        "TestProperty3_GoModuleValidity"
++        "TestProperty5_DependencyIntegrity_BuildWithVerify"
++        "TestProperty5_DependencyIntegrity"
++        "TestProperty5_DependencyIntegrity_WithGoModCheck"
++      ];
++    in
++    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Structural YAML diff tool with Kubernetes support";
++    homepage = "https://szhekpisov.github.io/diffyml";
++    downloadPage = "https://github.com/szhekpisov/diffyml";
++    changelog = "https://github.com/szhekpisov/diffyml/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kpbaks ];
++    mainProgram = "diffyml";
++  };
++})
