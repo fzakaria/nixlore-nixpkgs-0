@@ -1,15 +1,17 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "u3kkasha" <u3kkasha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.46.3 -> 1.47.0
-Date: Tue, 02 Jun 2026 09:42:35 +0000
-Message-ID: <527032.c4601130141@nixpkgs.nixlore.dev>
-In-Reply-To: <527032@nixpkgs.nixlore.dev>
-References: <527032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] antigravity-cli: clean up derivation and updateScript
+Date: Tue, 02 Jun 2026 09:46:01 +0000
+Message-ID: <527053.r4408509661@nixpkgs.nixlore.dev>
+In-Reply-To: <527053@nixpkgs.nixlore.dev>
+References: <527053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527032#issuecomment-4601130141
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527053#pullrequestreview-4408509661
+X-GitHub-Login: u3kkasha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: u3kkasha <u3kkasha@users.noreply.github.com>
