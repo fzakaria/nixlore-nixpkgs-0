@@ -1,34 +1,36 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Assimp ASE File scene.cpp ~aiNode use after free
-Date: Tue, 02 Jun 2026 07:01:53 +0000
-Message-ID: <527021@nixpkgs.nixlore.dev>
+Subject: Open5GS NGAP PathSwitchRequest Message ngap-handler.c improper authentication
+Date: Tue, 02 Jun 2026 07:01:55 +0000
+Message-ID: <527022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527022
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-10232](https://nvd.nist.gov/vuln/detail/CVE-2026-10232)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1837)
+- [CVE-2026-10157](https://nvd.nist.gov/vuln/detail/CVE-2026-10157)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1838)
+- affected package maintainers: cc @xddxdd, @Bot-wxt1221
 
 ## Description
 
-A weakness has been identified in Assimp up to 6.0.4. Affected by this vulnerability is the function aiNode::~aiNode of the file scene.cpp of the component ASE File Parser. Executing a manipulation can lead to use after free. The attack needs to be launched locally. The exploit has been made available to the public and could be used for attacks. The project tagged the reported issue as bug.
+A vulnerability was identified in Open5GS up to 2.7.6. This impacts an unknown function of the file src/amf/ngap-handler.c of the component NGAP PathSwitchRequest Message Handler. The manipulation leads to improper authentication. It is possible to initiate the attack remotely. The exploit is publicly available and might be used. The identifier of the patch is a188e36b1741ffc2252133f59b1bda4f14d3cb5c. It is suggested to install a patch to address this issue.
 
 ## References
 
-- [VDB-367511 | Assimp ASE File scene.cpp ~aiNode use after free](https://vuldb.com/vuln/367511) (`vdb-entry`, `technical-description`)
-- https://github.com/assimp/assimp/issues/6617 (`issue-tracking`)
-- https://github.com/user-attachments/files/27200601/poc.zip (`exploit`)
+- [VDB-367410 | Open5GS NGAP PathSwitchRequest Message ngap-handler.c improper authentication](https://vuldb.com/vuln/367410) (`vdb-entry`)
+- https://github.com/open5gs/open5gs/issues/4393 (`issue-tracking`, `exploit`)
+- https://github.com/open5gs/open5gs/pull/4557 (`patch`, `issue-tracking`)
+- https://github.com/open5gs/open5gs/commit/a188e36b1741ffc2252133f59b1bda4f14d3cb5c (`patch`)
 
-**1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
+**5.5 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): Low (L)
 - Vulnerable System Impact Integrity (VI): Low (L)
@@ -37,10 +39,10 @@ A weakness has been identified in Assimp up to 6.0.4. Affected by this vulnerabi
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Exploit Maturity (E): POC (P)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
 - Modified Vulnerable System Impact Integrity (MVI): Low (L)
@@ -59,7 +61,7 @@ A weakness has been identified in Assimp up to 6.0.4. Affected by this vulnerabi
 - Availability Req. (AR): Not Defined (X)
 
 Affected packages
-- `assimp` (6.0.2@nixos-25.11, 6.0.4@nixos-unstable)
+- `open5gs` (2.7.7@nixos-25.11, 2.7.7@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/527021
+GitHub: https://github.com/NixOS/nixpkgs/issues/527022
