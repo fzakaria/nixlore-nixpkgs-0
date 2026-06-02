@@ -1,27 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch-memory-saver: init at 0.0.9.post1
-Date: Tue, 02 Jun 2026 13:38:13 +0000
-Message-ID: <527095.rc3341596743@nixpkgs.nixlore.dev>
-In-Reply-To: <527095.rc3341390793@nixpkgs.nixlore.dev>
-References: <527095@nixpkgs.nixlore.dev> <527095.rc3341390793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] rustPlatform.fetchCargoVendor: remove duplicate fetcher
+Date: Tue, 02 Jun 2026 13:39:28 +0000
+Message-ID: <527133.r4410161214@nixpkgs.nixlore.dev>
+In-Reply-To: <527133@nixpkgs.nixlore.dev>
+References: <527133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527095#discussion_r3341596743
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527133#pullrequestreview-4410161214
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch-memory-saver/default.nix b/pkgs/development/python-modules/torch-memory-saver/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    torch
-> +  ];
-> +
-> +  pythonImportsCheck = [ "torch_memory_saver" ];
-> +
-> +  preCheck = ''
-> +    ln -s build/*/*.so .
-> +  '';
+Approved.
 
-I wish this is documented somewhere.  Maybe I've missed it?
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
