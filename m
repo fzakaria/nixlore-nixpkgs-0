@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerva: 1.4.0 -> 1.4.2
-Date: Tue, 02 Jun 2026 11:11:42 +0000
-Message-ID: <526961.r4409102117@nixpkgs.nixlore.dev>
-In-Reply-To: <526961@nixpkgs.nixlore.dev>
-References: <526961@nixpkgs.nixlore.dev>
+Subject: Re: eigen_5: unknown target install-doc on musl
+Date: Tue, 02 Jun 2026 11:13:19 +0000
+Message-ID: <526648.c4601804887@nixpkgs.nixlore.dev>
+In-Reply-To: <526648@nixpkgs.nixlore.dev>
+References: <526648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526961#pullrequestreview-4409102117
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526648#issuecomment-4601804887
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+fix is in https://github.com/NixOS/nixpkgs/pull/526787
