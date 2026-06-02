@@ -1,35 +1,40 @@
-From: "Matej Urbas" <matej.urbas@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-compontents.mypyllant: disable failing tests
-Date: Tue, 02 Jun 2026 13:51:21 +0000
-Message-ID: <527144.patch.9deabf686fa9@nixpkgs.nixlore.dev>
-In-Reply-To: <527144@nixpkgs.nixlore.dev>
-References: <527144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch-memory-saver: init at 0.0.9.post1
+Date: Tue, 02 Jun 2026 13:51:24 +0000
+Message-ID: <527095.rc3341687895@nixpkgs.nixlore.dev>
+In-Reply-To: <527095.patch.a8e8c1d3bd43@nixpkgs.nixlore.dev>
+References: <527095@nixpkgs.nixlore.dev> <527095.patch.a8e8c1d3bd43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527144/commits/9deabf686fa918f75278a0ba05c3539185959454
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527095#discussion_r3341687895
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/mypyllant/package.nix  | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/python-modules/torch-memory-saver/default.nix b/pkgs/development/python-modules/torch-memory-saver/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace-fail lib64 lib
+> +  '';
+> +
+> +  build-system = [
+> +    setuptools
+> +  ];
 
-diff --git a/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix b/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix
-index 5a4dd545c493..d2245047d0aa 100644
---- a/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix
-@@ -42,6 +42,12 @@ buildHomeAssistantComponent rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = [
-+    # Re-enable these tests once fixed upstream (see https://github.com/signalkraft/mypyllant-component/pull/448)
-+    "test_service_export[test_data6]"
-+    "test_service_generate_test_data[test_data6]"
-+  ];
-+
-   meta = {
-     description = "Unofficial Home Assistant integration for interacting with myVAILLANT";
-     changelog = "https://github.com/signalkraft/mypyllant-component/releases/tag/${src.tag}";
+```suggestion
+  ];
+  
+  nativeBuildInputs = [
+    autoAddDriverRunpath
+  ];
+```
+Otherwise, it tries to dlopen the stubs at runtime, instead of the driver-provided libs:
+```
+  File "/nix/store/291svvk6bn3mfw0k57lp8d2plhdb1k46-python3.13-torch-2.11.0/lib/python3.13/site-packages/torch/cuda/__init__.py", line 478, in _lazy_init
+    torch._C._cuda_init()
+    ~~~~~~~~~~~~~~~~~~~^^
+RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 34: CUDA driver is a stub library
+```
