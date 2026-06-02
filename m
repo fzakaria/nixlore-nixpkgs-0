@@ -1,66 +1,89 @@
-From: "dunv" <dunv@users.noreply.github.com>
+From: "Daniel Unverricht" <daniel@unverricht.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vscode-extensions.ms-python.vscode-python-envs: switch to platform specific binaries
-Date: Tue, 02 Jun 2026 09:12:52 +0000
-Message-ID: <527062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vscode-extensions.ms-python.vscode-python-envs: use platform-specific VSIX
+Date: Tue, 02 Jun 2026 09:12:53 +0000
+Message-ID: <527062.patch.5864e0df74dc@nixpkgs.nixlore.dev>
+In-Reply-To: <527062@nixpkgs.nixlore.dev>
+References: <527062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527062/commits/5864e0df74dcdc5c61ee8f5f99892ec8aef93c78
 X-GitHub-Login: dunv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes degraded Python environment discovery from `ms-python.vscode-python-envs`
-on non-Windows-ARM platforms.
+The extension bundles a native `pet` (python-env-tools) helper used for
+fast Python environment discovery. The generic marketplace VSIX resolves
+to the win32-arm64 artifact, so only `pet.exe` was shipped and the helper
+was unusable on every supported platform, leaving discovery degraded with
+a "PET binary missing" warning.
 
-The extension bundles a native `pet` (python-env-tools) helper for fast
-environment discovery, but the package fetched the generic marketplace VSIX,
-which the gallery resolves to the **win32-arm64** artifact — so only `pet.exe`
-shipped and the helper was unusable on every supported platform. VS Code logs
-a "PET binary missing" warning and falls back to slow JS-based discovery.
+Select the platform-specific VSIX per system so the matching native `pet`
+binary ships on Linux and Darwin.
 
-This selects the platform-specific VSIX per system (linux/darwin × x64/arm64),
-so the matching native `pet` binary ships, and bumps to the current release.
-
-Changelog: https://marketplace.visualstudio.com/items/ms-python.vscode-python-envs/changelog
-
-> Disclosure: this PR and its commits were prepared with the assistance of
-> Claude Code (Claude Opus 4.8); the changes were reviewed and verified by me
-> before submission (`Assisted-by:` trailers are present on both commits).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 4.8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527062
-base-commit: 02930866e8ed21b0ee752302aad01234a27fcee2
+ .../ms-python.vscode-python-envs/default.nix  | 41 ++++++++++++++++---
+ 1 file changed, 35 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.vscode-python-envs/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.vscode-python-envs/default.nix
+index a0b49680da49..c7fc43b3d614 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-python.vscode-python-envs/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-python.vscode-python-envs/default.nix
+@@ -1,15 +1,38 @@
+ {
++  stdenvNoCC,
+   lib,
+   vscode-utils,
+ }:
+ 
+ vscode-utils.buildVscodeMarketplaceExtension {
+-  mktplcRef = {
+-    name = "vscode-python-envs";
+-    publisher = "ms-python";
+-    version = "1.33.2026051501";
+-    hash = "sha256-V5anlwzLt0V08HsO6TCBIUPD3VPhyohg7YnSc/1++GE=";
+-  };
++  mktplcRef =
++    let
++      sources = {
++        "x86_64-linux" = {
++          arch = "linux-x64";
++          hash = "sha256-wIwNH57ABWXGHLzQWplrfdI075W/LXocscOJ0Pycev4=";
++        };
++        "aarch64-linux" = {
++          arch = "linux-arm64";
++          hash = "sha256-R4YLYHVeQOYvjaCJQajZ6+OPOqIWiCZjXmiAwfSJOFo=";
++        };
++        "x86_64-darwin" = {
++          arch = "darwin-x64";
++          hash = "sha256-t9XjC7oMd2Kpd8nXcdlnWB58A6NRU2hUA6g2c9IFaTw=";
++        };
++        "aarch64-darwin" = {
++          arch = "darwin-arm64";
++          hash = "sha256-PN4sV5qu+PhDB5TeDir51cmE3yYW1HdHRvE+950ty3k=";
++        };
++      };
++    in
++    {
++      name = "vscode-python-envs";
++      publisher = "ms-python";
++      version = "1.33.2026051501";
++    }
++    // sources.${stdenvNoCC.hostPlatform.system}
++      or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+ 
+   meta = {
+     description = "Provides a unified python environment experience";
+@@ -19,5 +42,11 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     maintainers = with lib.maintainers; [
+       Zocker1999NET
+     ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "x86_64-darwin"
++      "aarch64-darwin"
++    ];
+   };
+ }
