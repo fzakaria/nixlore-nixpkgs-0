@@ -1,26 +1,31 @@
-From: "msuadOf" <msuadOf@users.noreply.github.com>
+From: "msuad" <1445617868@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode: append commandLineArgs after user args
-Date: Tue, 02 Jun 2026 05:26:11 +0000
-Message-ID: <526983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode: append commandLineArgs after user args
+Date: Tue, 02 Jun 2026 05:26:12 +0000
+Message-ID: <526983.patch.b575d12f87a0@nixpkgs.nixlore.dev>
+In-Reply-To: <526983@nixpkgs.nixlore.dev>
+References: <526983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526983/commits/b575d12f87a0483a8a477711185c9810d071d3b2
 X-GitHub-Login: msuadOf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This changes the VS Code wrapper to append user-configured commandLineArgs after arguments passed at invocation time.
-
-make-wrapper's --add-flags prepends arguments before "", so commandLineArgs currently appear before paths such as `code .`. With Electron/VS Code flags in commandLineArgs, this can cause VS Code to open an empty window instead of the requested folder.
-
-Using --append-flags preserves user-provided paths first while still passing commandLineArgs to VS Code.
-
-Tested:
-- nix fmt pkgs/applications/editors/vscode/generic.nix
-- NIXPKGS_ALLOW_UNFREE=1 nix build .#vscode --impure --no-link --print-out-paths
-- NIXPKGS_ALLOW_UNFREE=1 nix build --impure --no-link --print-out-paths --expr '(import ./. { config.allowUnfree = true; }).vscode.override { commandLineArgs = [ "--enable-zero-copy" ]; }'
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526983
-base-commit: 6404a3197b80aa127c6c8cd5ce376f5ab2df196a
+ pkgs/applications/editors/vscode/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 7f1b627c5ef0..666a42c456fe 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -373,7 +373,7 @@ stdenv.mkDerivation (
+           )
+         }
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}"
+-        --add-flags ${lib.escapeShellArg commandLineArgs}
++        --append-flags ${lib.escapeShellArg commandLineArgs}
+       )
+     '';
+ 
