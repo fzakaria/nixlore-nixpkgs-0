@@ -1,27 +1,29 @@
-From: "mara004" <mara004@users.noreply.github.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] pdfium: init at 7749; pdfium-binaries: alias to pdfium; pdfium-binaries-v8: drop
-Date: Tue, 02 Jun 2026 08:44:42 +0000
-Message-ID: <513864.rc3339857307@nixpkgs.nixlore.dev>
-In-Reply-To: <513864.rc3293611307@nixpkgs.nixlore.dev>
-References: <513864@nixpkgs.nixlore.dev> <513864.rc3293611307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fastflowlm: init at 1.0.15
+Date: Tue, 02 Jun 2026 14:31:02 +0000
+Message-ID: <513841.rc3341995861@nixpkgs.nixlore.dev>
+In-Reply-To: <513841.patch.3e93e86619f2@nixpkgs.nixlore.dev>
+References: <513841@nixpkgs.nixlore.dev> <513841.patch.3e93e86619f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513864#discussion_r3339857307
-X-GitHub-Login: mara004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#discussion_r3341995861
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdfium/package.nix b/pkgs/by-name/pd/pdfium/package.nix
-> @@ -0,0 +1,707 @@
+> diff --git a/pkgs/by-name/xr/xrt/xdna.nix b/pkgs/by-name/xr/xrt/xdna.nix
+> @@ -0,0 +1,134 @@
 > [...]
-> +  gnFlags = [
-> +    # Build a release-style shared library rather than GN's default
-> +    # unofficial debug configuration.
-> +    "is_debug=false"
+> +  xrt-amdxdna-plugin = stdenv.mkDerivation {
+> +    pname = "xrt-amdxdna-plugin";
+> +    version = xrt.version;
 > +
-> +    # Pick the Chromium toolchain that matches the host platform.
-> +    "custom_toolchain=\"${chromiumToolchain}\""
-> +    "host_toolchain=\"${chromiumHostToolchain}\""
+> +    src = fetchFromGitHub {
+> +      owner = "amd";
+> +      repo = "xdna-driver";
+> +      tagv = xrt.version;
 
-Oh, right, I see. Nevermind then.
+```suggestion
+      tag = xrt.version;
+```
