@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lute: init at 1.0.0
-Date: Tue, 02 Jun 2026 11:58:16 +0000
-Message-ID: <511134.c4602152842@nixpkgs.nixlore.dev>
-In-Reply-To: <511134@nixpkgs.nixlore.dev>
-References: <511134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] leanPackages.lean4: 4.29.0 -> 4.30.0
+Date: Tue, 02 Jun 2026 12:28:22 +0000
+Message-ID: <511524.c4602370320@nixpkgs.nixlore.dev>
+In-Reply-To: <511524@nixpkgs.nixlore.dev>
+References: <511524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511134#issuecomment-4602152842
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511524#issuecomment-4602370320
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7006
+Sorry, I merged #526718 before seeing this one, but this looks like it contains a lot of nice improvements. If you rebase it, ping me and I will try to review it quickly. Truly sorry for merging the other PR before looking at this one.
