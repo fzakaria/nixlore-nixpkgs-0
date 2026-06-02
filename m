@@ -1,35 +1,55 @@
-From: "Sam Estep" <sam@samestep.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.md-toc: fix build
-Date: Tue, 02 Jun 2026 19:44:25 +0000
-Message-ID: <527272.patch.728d61cb51a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.md-toc: fix build
+Date: Tue, 02 Jun 2026 19:55:32 +0000
+Message-ID: <527272.c4606507697@nixpkgs.nixlore.dev>
 In-Reply-To: <527272@nixpkgs.nixlore.dev>
 References: <527272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527272/commits/728d61cb51a219b448321ef35f05808a454b7b42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527272#issuecomment-4606507697
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:opus-4.8
----
- pkgs/development/python-modules/md-toc/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/md-toc/default.nix b/pkgs/development/python-modules/md-toc/default.nix
-index ac469ca14ea4..14d7e327a72d 100644
---- a/pkgs/development/python-modules/md-toc/default.nix
-+++ b/pkgs/development/python-modules/md-toc/default.nix
-@@ -29,7 +29,10 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  enabledTestPaths = [ "md_toc/tests/*.py" ];
-+  # Only run the real unit-test module; the over-broad glob also collected
-+  # md_toc/tests/fuzzer.py, which imports the unpackaged `atheris` engine.
-+  # https://github.com/frnmst/md-toc/blob/9.0.0/md_toc/tests/fuzzer.py#L22
-+  enabledTestPaths = [ "md_toc/tests/tests.py" ];
- 
-   pythonImportsCheck = [ "md_toc" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527272`
+Commit: [`728d61cb51a219b448321ef35f05808a454b7b42`](https://github.com/NixOS/nixpkgs/commit/728d61cb51a219b448321ef35f05808a454b7b42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/728d61cb51a219b448321ef35f05808a454b7b42..pull/527272/head))
+Merge: [`f1d17a225d09d27c771886dfc86fd9e4e7b0d5ee`](https://github.com/NixOS/nixpkgs/commit/f1d17a225d09d27c771886dfc86fd9e4e7b0d5ee)
+
+Logs: https://github.com/samestep/nixpkgs-review-gha/actions/runs/26844155108
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.md-toc
+- python314Packages.md-toc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.md-toc
+- python314Packages.md-toc
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.md-toc
+- python314Packages.md-toc
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.md-toc
+- python314Packages.md-toc
