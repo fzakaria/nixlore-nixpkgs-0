@@ -1,37 +1,29 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 7.0.10 -> 7.0.11
-Date: Tue, 02 Jun 2026 22:00:26 +0000
-Message-ID: <527313.patch.e39c90c01183@nixpkgs.nixlore.dev>
-In-Reply-To: <527313@nixpkgs.nixlore.dev>
-References: <527313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deptry: init at 0.25.1
+Date: Tue, 02 Jun 2026 22:02:45 +0000
+Message-ID: <527307.c4607361518@nixpkgs.nixlore.dev>
+In-Reply-To: <527307@nixpkgs.nixlore.dev>
+References: <527307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527313/commits/e39c90c011832c3c30897ea200172859b9425703
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527307#issuecomment-4607361518
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/7.0/ChangeLog-7.0.11-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/7.0.10-xanmod1..7.0.11-xanmod1?from_project_id=51590166
+## `nixpkgs-review` result
 
-(cherry picked from commit c8806da706cbde613b83af24903d7513ed4595e7)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527307`
+Commit: `c5409117ebaa27021dd1e6b344d7591ae7d49d11`
+
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 3d288353d324..4c3518feb4ea 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -21,8 +21,8 @@ let
-     };
-     # ./update-xanmod.sh main
-     main = {
--      version = "7.0.10";
--      hash = "sha256-6sanwas9XXjeGVHe7WvLOVnbHJ6g0RXek9sfOCE8080=";
-+      version = "7.0.11";
-+      hash = "sha256-33/oVWqVRITtYeGfOATSe9Wckm/PeI1mioDrTPe8OmY=";
-     };
-   };
- 
+  :white_check_mark: 3 packages built:
+
+- deptry
+- python313Packages.deptry
+- python314Packages.deptry
