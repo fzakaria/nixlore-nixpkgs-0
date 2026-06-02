@@ -1,15 +1,17 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "oskarwires" <oskarwires@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: eigen_5: unknown target install-doc on musl
-Date: Tue, 02 Jun 2026 11:13:19 +0000
-Message-ID: <526648.c4601804887@nixpkgs.nixlore.dev>
-In-Reply-To: <526648@nixpkgs.nixlore.dev>
-References: <526648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.158 -> 2.1.160
+Date: Tue, 02 Jun 2026 11:15:39 +0000
+Message-ID: <526986.r4409130246@nixpkgs.nixlore.dev>
+In-Reply-To: <526986@nixpkgs.nixlore.dev>
+References: <526986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526648#issuecomment-4601804887
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526986#pullrequestreview-4409130246
+X-GitHub-Login: oskarwires
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix is in https://github.com/NixOS/nixpkgs/pull/526787
+Approved.
+
+Reviewed-by: oskarwires <oskarwires@users.noreply.github.com>
