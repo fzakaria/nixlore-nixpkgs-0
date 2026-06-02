@@ -1,15 +1,17 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenSC pkcs11-tool Key Generation pkcs11-tool.c test_kpgen_certwrite buffer overflow
-Date: Tue, 02 Jun 2026 08:51:38 +0000
-Message-ID: <527001.c4600562342@nixpkgs.nixlore.dev>
-In-Reply-To: <527001@nixpkgs.nixlore.dev>
-References: <527001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guix: set meta.donationPage
+Date: Tue, 02 Jun 2026 08:52:09 +0000
+Message-ID: <526919.r4408117038@nixpkgs.nixlore.dev>
+In-Reply-To: <526919@nixpkgs.nixlore.dev>
+References: <526919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527001#issuecomment-4600562342
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526919#pullrequestreview-4408117038
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gotcha. I'll prepare a fix.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
