@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] stellar-core: fix PostgreSQL check on Hydra
-Date: Tue, 02 Jun 2026 03:01:56 +0000
-Message-ID: <526960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stellar-core: fix PostgreSQL check on Hydra
+Date: Tue, 02 Jun 2026 03:01:57 +0000
+Message-ID: <526960.patch.5dcb31c19ac7@nixpkgs.nixlore.dev>
+In-Reply-To: <526960@nixpkgs.nixlore.dev>
+References: <526960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526960/commits/5dcb31c19ac763901c0689db9254e3045030ff57
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523224.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8e41f7b8d79df8de66b994014d59930ffdfe1a2a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/526960
-base-commit: be067390e70111e4fc0a4a1ce2651dc72387f6ca
+ pkgs/by-name/st/stellar-core/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/st/stellar-core/package.nix b/pkgs/by-name/st/stellar-core/package.nix
+index 95c12b74233c..72d45fb2346d 100644
+--- a/pkgs/by-name/st/stellar-core/package.nix
++++ b/pkgs/by-name/st/stellar-core/package.nix
+@@ -129,10 +129,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
+-  postgresqlTestUserOptions = "LOGIN CREATEDB";
++  postgresqlTestUserOptions = "LOGIN SUPERUSER";
+ 
+   postgresqlTestSetupPost = ''
+-    for database in $(seq 0 15); do
++    for database in $(seq 0 3); do
+       createdb "test$database"
+     done
+   '';
