@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6: 6.11.0 -> 6.11.1
-Date: Tue, 02 Jun 2026 15:43:33 +0000
-Message-ID: <523329.c4604111074@nixpkgs.nixlore.dev>
-In-Reply-To: <523329@nixpkgs.nixlore.dev>
-References: <523329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mos: 4.0.2 -> 4.2.0, drop broken update script
+Date: Tue, 02 Jun 2026 16:05:16 +0000
+Message-ID: <523115.r4411479866@nixpkgs.nixlore.dev>
+In-Reply-To: <523115@nixpkgs.nixlore.dev>
+References: <523115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523329#issuecomment-4604111074
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523115#pullrequestreview-4411479866
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to submit a PR.
+Approved.
+
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
