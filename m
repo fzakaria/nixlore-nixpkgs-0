@@ -1,50 +1,58 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Apache Airflow: DAG authorization bypass on /ui/structure/structure_data
-Date: Tue, 02 Jun 2026 07:01:21 +0000
-Message-ID: <527014@nixpkgs.nixlore.dev>
+Subject: Poppler: integer overflow in poppler splashoutputdev::tilingpatternfill leads to heap buffer overflow via unchecked dimension multiplication
+Date: Tue, 02 Jun 2026 07:01:24 +0000
+Message-ID: <527015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527015
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-40963](https://nvd.nist.gov/vuln/detail/CVE-2026-40963)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1830)
-- affected package maintainers: cc @taranarmo
+- [CVE-2026-10118](https://nvd.nist.gov/vuln/detail/CVE-2026-10118)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1831)
+- affected package maintainers: cc @jtojnar, @ttuegel
 
 ## Description
 
-The structure_data endpoint in the Airflow UI returned external dependency graph nodes for linked Dags without checking whether the caller had read permission on those linked Dags. An authenticated UI/API user authorized for one Dag could enumerate linked Dag IDs and dependency metadata for other Dags they were not authorized to read. Affects deployments that rely on per-Dag read scoping to keep Dag dependency topology private across teams. Users are advised to upgrade to `apache-airflow` 3.2.2 or later.
+A flaw was found in Poppler's Splash backend. A remote attacker could exploit this vulnerability by crafting a malicious PDF file that, when rendered, triggers an integer overflow in the `tilingPatternFill` function. This overflow leads to an undersized heap memory allocation, allowing a subsequent out-of-bounds write. Successful exploitation could result in arbitrary code execution, information disclosure, or denial of service within the context of the application processing the PDF.
 
 ## References
 
-- https://github.com/apache/airflow/pull/65342 (`patch`)
-- https://lists.apache.org/thread/s907bhsksc37m59f0loqjcp1ryobrr60 (`vendor-advisory`)
-- http://www.openwall.com/lists/oss-security/2026/05/31/3
+- https://access.redhat.com/security/cve/CVE-2026-10118 (`vdb-entry`, `x_refsource_REDHAT`)
+- [RHBZ#2460428](https://bugzilla.redhat.com/show_bug.cgi?id=2460428) (`issue-tracking`, `x_refsource_REDHAT`)
+- https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1715
 
-**3.1 LOW** | CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N
+**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): None (N)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): Low (L)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): None (N)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
 Affected packages
-- `apache-airflow` (2.7.3@nixos-25.11, 3.2.1@nixos-unstable)
+- `poppler` (25.10.0@nixos-25.11, 25.10.0@nixos-unstable)
+- `poppler_gi` (25.10.0@nixos-25.11, 25.10.0@nixos-unstable)
+- `poppler_min` (25.10.0@nixos-25.11, 25.10.0@nixos-unstable)
+- `poppler-utils` (25.10.0@nixos-25.11, 25.10.0@nixos-unstable)
+
+## Additional comment
+```
+Patch: https://gitlab.freedesktop.org/poppler/poppler/-/commit/8352264766652b98336e92359a70b3161a9ab97a
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/527014
+GitHub: https://github.com/NixOS/nixpkgs/issues/527015
