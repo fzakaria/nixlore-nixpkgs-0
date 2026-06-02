@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turingdb: 1.32 -> 1.33
-Date: Tue, 02 Jun 2026 19:22:21 +0000
-Message-ID: <527262.patch.fb4c18ade772@nixpkgs.nixlore.dev>
-In-Reply-To: <527262@nixpkgs.nixlore.dev>
-References: <527262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.lkrg: 1.0.0 -> 1.0.1
+Date: Tue, 02 Jun 2026 19:22:41 +0000
+Message-ID: <527259.c4606261687@nixpkgs.nixlore.dev>
+In-Reply-To: <527259@nixpkgs.nixlore.dev>
+References: <527259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527262/commits/fb4c18ade77232d84a754963e3aa2b75d16abb08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527259#issuecomment-4606261687
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/turingdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tu/turingdb/package.nix b/pkgs/by-name/tu/turingdb/package.nix
-index 58eb893f508e..a4f33feb50a9 100644
---- a/pkgs/by-name/tu/turingdb/package.nix
-+++ b/pkgs/by-name/tu/turingdb/package.nix
-@@ -28,13 +28,13 @@ let
- in
- turingstdenv.mkDerivation (finalAttrs: {
-   pname = "turingdb";
--  version = "1.32";
-+  version = "1.33";
- 
-   src = fetchFromGitHub {
-     owner = "turing-db";
-     repo = "turingdb";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cpaMX7TUdUl6hJTFz1UQ7cmgE6cb7sKIMdT55jRO5Bo=";
-+    hash = "sha256-osxz5x8lxMZM5/qTc5Xx3YDMMPeGYyN2aO9pX+kERgo=";
- 
-     fetchSubmodules = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527259`
+Commit: [`71d9c5b5bb9219db41885c89aa151a834e062082`](https://github.com/NixOS/nixpkgs/commit/71d9c5b5bb9219db41885c89aa151a834e062082) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/71d9c5b5bb9219db41885c89aa151a834e062082..pull/527259/head))
+Merge: [`4a1870e87efd5889838bae0bf45f0853de9f9ef5`](https://github.com/NixOS/nixpkgs/commit/4a1870e87efd5889838bae0bf45f0853de9f9ef5)
+
+Logs: https://github.com/samestep/nixpkgs-review-gha/actions/runs/26842376792
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- linuxKernel.packages.linux_5_10.lkrg
+- linuxKernel.packages.linux_5_15.lkrg
+- linuxKernel.packages.linux_6_1.lkrg
+- linuxKernel.packages.linux_6_12.lkrg
+- linuxPackages.lkrg (linuxKernel.packages.linux_6_18.lkrg)
+- linuxKernel.packages.linux_6_6.lkrg
+- linuxPackages_latest.lkrg (linuxKernel.packages.linux_7_0.lkrg)
+- linuxPackages_xanmod.lkrg (linuxKernel.packages.linux_xanmod.lkrg)
+- linuxPackages_xanmod_latest.lkrg (linuxKernel.packages.linux_xanmod_latest.lkrg, linuxPackages_xanmod_stable.lkrg)
+- linuxPackages_zen.lkrg (linuxKernel.packages.linux_zen.lkrg)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- linuxKernel.packages.linux_5_10.lkrg
+- linuxKernel.packages.linux_5_15.lkrg
+- linuxKernel.packages.linux_6_1.lkrg
+- linuxKernel.packages.linux_6_12.lkrg
+- linuxPackages.lkrg (linuxKernel.packages.linux_6_18.lkrg)
+- linuxKernel.packages.linux_6_6.lkrg
+- linuxPackages_latest.lkrg (linuxKernel.packages.linux_7_0.lkrg)
