@@ -1,50 +1,49 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Apache Airflow: Incomplete Redaction of Sensitive Fields in Connection Extra API Response
-Date: Tue, 02 Jun 2026 07:01:58 +0000
-Message-ID: <527023@nixpkgs.nixlore.dev>
+Subject: WordPress WP Statistics plugin <= 14.16.6 - Cross Site Scripting (XSS) vulnerability
+Date: Tue, 02 Jun 2026 07:01:59 +0000
+Message-ID: <527024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527024
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-45192](https://nvd.nist.gov/vuln/detail/CVE-2026-45192)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1839)
-- affected package maintainers: cc @taranarmo
+- [CVE-2026-48839](https://nvd.nist.gov/vuln/detail/CVE-2026-48839)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1840)
 
 ## Description
 
-A bug in the GET `/api/v2/connections/{connection_id}` REST API endpoint in Apache Airflow allowed an authenticated UI/API user with Connection-read permission to retrieve secrets stored in a Connection's `extra` JSON blob under field names not present in the redaction allowlist (`DEFAULT_SENSITIVE_FIELDS`) — for example, official Slack-provider credential field names were returned in plaintext. Affects deployments that store credentials in Connection `extra` blobs and grant Connection-read access to multiple users. Users are advised to upgrade to `apache-airflow` 3.2.2 or later. As a defense-in-depth mitigation, deployment operators can store sensitive credential values in a secret-backend rather than inlined into the Connection's `extra` field.
+Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in VeronaLabs WP Statistics allows DOM-Based XSS.
+
+This issue affects WP Statistics: from n/a through 14.16.6.
 
 ## References
 
-- https://github.com/apache/airflow/pull/66673 (`patch`)
-- https://lists.apache.org/thread/r2q93dg2wp5h9sd9vh6y4y5ljqd9crdd (`vendor-advisory`)
-- http://www.openwall.com/lists/oss-security/2026/06/01/3
+- https://patchstack.com/database/wordpress/plugin/wp-statistics/vulnerability/wordpress-wp-statistics-plugin-14-16-6-cross-site-scripting-xss-vulnerability?_s_id=cve (`vdb-entry`)
 
-**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
+**7.1 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): Low (L)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): Low (L)
 
 Affected packages
-- `apache-airflow` (2.7.3@nixos-25.11, 3.2.1@nixos-unstable)
+- `wordpressPackages.plugins.wp-statistics` (14.13.1@nixos-25.11, 14.16@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/527023
+GitHub: https://github.com/NixOS/nixpkgs/issues/527024
