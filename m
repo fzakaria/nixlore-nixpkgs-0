@@ -1,38 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/wireless: restrict chown /etc/wpa_supplicant scope
-Date: Tue, 02 Jun 2026 13:36:36 +0000
-Message-ID: <527135.patch.197a055a025d@nixpkgs.nixlore.dev>
-In-Reply-To: <527135@nixpkgs.nixlore.dev>
-References: <527135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] flap-alerted: init at 4.5.0; nixos/flap-alerted: init module
+Date: Tue, 02 Jun 2026 13:37:25 +0000
+Message-ID: <527136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527135/commits/197a055a025d2e5ae987c4da201cb1f031102fd0
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527136
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise the recursive chown can fail, hence wpa_supplicant doesn't
-start, if some read-only file has been bind-mounted into
-/etc/wpa_supplicant.
+Bot-based backport to `release-26.05`, triggered by a label in #524652.
 
-This can happen if one uses `extraConfigFile` to add a file that is
-under /etc/wpa_supplicant.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/modules/services/networking/wpa_supplicant.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 0e092de5e609..2c3c0a62b18d 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -123,7 +123,8 @@ let
-             # set up imperative config file
-             "+${pkgs.coreutils}/bin/touch /etc/wpa_supplicant/imperative.conf"
-             "+${pkgs.coreutils}/bin/chmod 664 /etc/wpa_supplicant/imperative.conf"
--            "+${pkgs.coreutils}/bin/chown -R wpa_supplicant:wpa_supplicant /etc/wpa_supplicant"
-+            "+${pkgs.coreutils}/bin/chown wpa_supplicant:wpa_supplicant /etc/wpa_supplicant"
-+            "+${pkgs.coreutils}/bin/chown wpa_supplicant:wpa_supplicant /etc/wpa_supplicant/imperative.conf"
-           ]
-           ++ lib.optionals cfg.userControlled [
-             # set up client sockets directory
+GitHub: https://github.com/NixOS/nixpkgs/pull/527136
+base-commit: 18823ecee30498ae09bca0373fb80760b7507cdc
