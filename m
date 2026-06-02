@@ -1,13 +1,13 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/seerr: add PostgreSQL database support
-Date: Tue, 02 Jun 2026 14:39:52 +0000
-Message-ID: <527158.c4603520008@nixpkgs.nixlore.dev>
-In-Reply-To: <527158@nixpkgs.nixlore.dev>
-References: <527158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-nixos: fix darwin build
+Date: Tue, 02 Jun 2026 14:40:55 +0000
+Message-ID: <527159.c4603529905@nixpkgs.nixlore.dev>
+In-Reply-To: <527159@nixpkgs.nixlore.dev>
+References: <527159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527158#issuecomment-4603520008
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527159#issuecomment-4603529905
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,32 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 527158`
-Commit: [`7286bc555037e0051f0e2fdf30982780db5648fe`](https://github.com/NixOS/nixpkgs/commit/7286bc555037e0051f0e2fdf30982780db5648fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7286bc555037e0051f0e2fdf30982780db5648fe..pull/527158/head))
-Merge: [`6c89559a354348f921ee7fcf7663b1b620761869`](https://github.com/NixOS/nixpkgs/commit/6c89559a354348f921ee7fcf7663b1b620761869)
+Command: `nixpkgs-review pr 527159`
+Commit: [`76aab004931967f92110d5ec798c000a7e3ab08d`](https://github.com/NixOS/nixpkgs/commit/76aab004931967f92110d5ec798c000a7e3ab08d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/76aab004931967f92110d5ec798c000a7e3ab08d..pull/527159/head))
+Merge: [`9f4e095b396c43ade72d162de09872a9dfe71bfb`](https://github.com/NixOS/nixpkgs/commit/9f4e095b396c43ade72d162de09872a9dfe71bfb)
 
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/26826798215
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/26826830880
 
 ---
 ### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+:white_check_mark: *No rebuilds*
 
 ---
 ### `x86_64-darwin`
 :white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mcp-nixos
