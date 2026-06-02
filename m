@@ -1,22 +1,19 @@
-From: "nicdumz" <nicdumz@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: niri: black screen/no output when started from display manager
-Date: Mon, 01 Jun 2026 21:13:01 +0000
-Message-ID: <518280.c4596562694@nixpkgs.nixlore.dev>
-In-Reply-To: <518280@nixpkgs.nixlore.dev>
-References: <518280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] positron-bin: 2026.02.1-5 -> 2026.06.0-211
+Date: Tue, 02 Jun 2026 04:50:16 +0000
+Message-ID: <518396.r4406600669@nixpkgs.nixlore.dev>
+In-Reply-To: <518396@nixpkgs.nixlore.dev>
+References: <518396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518280#issuecomment-4596562694
-X-GitHub-Login: nicdumz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518396#pullrequestreview-4406600669
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sddm+hyprland is also hosed as of 26.05, with no particularly glaring error messages (AMD RX 7900 XTX)
+Approved.
 
-Some things I've noticed:
+All working on both aarch64-linux and aarch64-darwin, thanks!
 
-* `programs.hyprland.withUWSM = true;` is an efficient workaround
-* Catppuccin third-party theme uses LUA for hyprland so `catppuccin.hyprland.enable = false;` or a full conversion of hyprland from hyprlang to lua is needed to avoid hyprland errors/warning (but this doesnt break hyprland)
-
-https://github.com/nixos/nixpkgs/issues/523332 feels somewhat related.
+Reviewed-by: b-rodrigues <b-rodrigues@users.noreply.github.com>
