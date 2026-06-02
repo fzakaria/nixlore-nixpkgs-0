@@ -1,42 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyschlage: 2025.9.0 -> 2026.5.0
-Date: Tue, 02 Jun 2026 18:02:52 +0000
-Message-ID: <527233.patch.da8b127a612a@nixpkgs.nixlore.dev>
-In-Reply-To: <527233@nixpkgs.nixlore.dev>
-References: <527233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-25.11] bzip2: patch CVE-2026-42250
+Date: Tue, 02 Jun 2026 18:03:06 +0000
+Message-ID: <527234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527233/commits/da8b127a612a48b655d4942c814fe7e251221be7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527234
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dknowles2/pyschlage/compare/2025.9.0...2026.5.0
+Bot-based backport to `staging-25.11`, triggered by a label in #526529.
 
-Changelog: https://github.com/dknowles2/pyschlage/releases/tag/2026.5.0
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/python-modules/pyschlage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyschlage/default.nix b/pkgs/development/python-modules/pyschlage/default.nix
-index 4cc4a8247a84..a8198b5a11bb 100644
---- a/pkgs/development/python-modules/pyschlage/default.nix
-+++ b/pkgs/development/python-modules/pyschlage/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyschlage";
--  version = "2025.9.0";
-+  version = "2026.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dknowles2";
-     repo = "pyschlage";
-     tag = version;
--    hash = "sha256-ROLtRN/J6LdL67CQ/Ui60RLMLNStb1CZlvQGt8xerOA=";
-+    hash = "sha256-N4eL+SJleCEn9wk7Tk4/K1Unt8hfvsIG1Votn4eYUd4=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/527234
+base-commit: a9965894f180eb5f996366813eb702b9dc07a1d8
