@@ -1,54 +1,45 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] azimuth: 1.0.3 -> 1.0.4; enabled for darwin
-Date: Tue, 02 Jun 2026 18:17:02 +0000
-Message-ID: <527242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] azimuth: 1.0.3 -> 1.0.4
+Date: Tue, 02 Jun 2026 18:17:03 +0000
+Message-ID: <527242.patch.56ed81e5067d@nixpkgs.nixlore.dev>
+In-Reply-To: <527242@nixpkgs.nixlore.dev>
+References: <527242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527242/commits/56ed81e5067d792e9f693be7cddb9a3c4ffd7ccb
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 azimuth: migrate from SDL to SDL2
-
-## Things done
-- Got this working on macos!
-- This includes a migration to the latest version which also compelled an SDL migration.
-- Some changes were made to the meta section for completeness purposes. (description was changed because i felt the old one was too brief.
-- Big changes were made to the actual build process, including enabling the test suite and other nice things.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527242
-base-commit: f2ba6229a375bd22e2523ede1351f22217127a89
+ pkgs/by-name/az/azimuth/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/az/azimuth/package.nix b/pkgs/by-name/az/azimuth/package.nix
+index ab5634674e8e..ffa28ad915c6 100644
+--- a/pkgs/by-name/az/azimuth/package.nix
++++ b/pkgs/by-name/az/azimuth/package.nix
+@@ -2,10 +2,10 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  libGL,
+   SDL2,
+-  which,
+   pkg-config,
++  libGL,
++  which,
+   installTool ? false,
+ }:
+ 
+@@ -33,8 +33,6 @@ stdenv.mkDerivation (finalAttrs: {
+     SDL2
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error=maybe-uninitialized" ];
+-
+   makeFlags = [
+     "BUILDTYPE=release"
+     "PREFIX=${placeholder "out"}"
