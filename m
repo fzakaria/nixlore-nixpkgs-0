@@ -1,296 +1,34 @@
-From: "chillcicada" <2210227279@qq.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/21] labplot: move to by-name
-Date: Tue, 02 Jun 2026 09:54:10 +0000
-Message-ID: <527071.patch.d61ad2797a87@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/21] python3Packages.httpx-auth: fix tests with pyjwt 2.11+
+Date: Tue, 02 Jun 2026 09:54:11 +0000
+Message-ID: <527071.patch.eac8eda2bf1d@nixpkgs.nixlore.dev>
 In-Reply-To: <527071@nixpkgs.nixlore.dev>
 References: <527071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527071/commits/d61ad2797a87a2e7dbb00f8aa5093598b0daf70e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527071/commits/eac8eda2bf1d0bf1f5921dc76a66629ad5eff552
 X-GitHub-Login: MachXNU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/labplot/default.nix          | 134 ------------------
- pkgs/by-name/la/labplot/package.nix           | 115 +++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 115 insertions(+), 136 deletions(-)
- delete mode 100644 pkgs/applications/science/math/labplot/default.nix
- create mode 100644 pkgs/by-name/la/labplot/package.nix
+ pkgs/development/python-modules/httpx-auth/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/science/math/labplot/default.nix b/pkgs/applications/science/math/labplot/default.nix
-deleted file mode 100644
-index 30a86b541f61..000000000000
---- a/pkgs/applications/science/math/labplot/default.nix
-+++ /dev/null
-@@ -1,134 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  fetchpatch,
--  cmake,
--  pkg-config,
--  extra-cmake-modules,
--  shared-mime-info,
--  bison,
--  flex,
--  wrapQtAppsHook,
--
--  qtbase,
--
--  karchive,
--  kcompletion,
--  kconfig,
--  kcoreaddons,
--  kcrash,
--  kdoctools,
--  ki18n,
--  kiconthemes,
--  kio,
--  knewstuff,
--  kparts,
--  ktextwidgets,
--  kxmlgui,
--  syntax-highlighting,
--
--  gsl,
--
--  poppler,
--  fftw,
--  hdf5,
--  netcdf,
--  cfitsio,
--  libcerf,
--  cantor,
--  zlib,
--  lz4,
--  readstat,
--  matio,
--  qtserialport,
--  discount,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "labplot";
--  version = "2.12.1";
--
--  src = fetchurl {
--    url = "mirror://kde/stable/labplot/labplot-${version}.tar.xz";
--    hash = "sha256-4oFVv930DltvfEeRMTVW0eSBOARPIW8hDVFbn21sEGo=";
--  };
--
--  patches = [
--    # backport build fix
--    # FIXME: remove in next update
--    (fetchpatch {
--      url = "https://invent.kde.org/education/labplot/-/commit/c2db2ec28aa8958f7041ae5cd03ddae9f44e5aa3.diff";
--      hash = "sha256-0biKZXWMs5y1U9phAivEAbd2N4C/CiOKvk/QRAaPimo=";
--    })
--  ];
--
--  cmakeFlags = [
--    "-DQT_FIND_PRIVATE_MODULES=ON"
--  ];
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    extra-cmake-modules
--    shared-mime-info
--    bison
--    flex
--    wrapQtAppsHook
--  ];
--
--  buildInputs = [
--    qtbase
--
--    karchive
--    kcompletion
--    kconfig
--    kcoreaddons
--    kcrash
--    kdoctools
--    ki18n
--    kiconthemes
--    kio
--    knewstuff
--    kparts
--    ktextwidgets
--    kxmlgui
--
--    syntax-highlighting
--    gsl
--
--    poppler
--    fftw
--    hdf5
--    netcdf
--    cfitsio
--    libcerf
--    cantor
--    zlib
--    lz4
--    readstat
--    matio
--    qtserialport
--    discount
--  ];
--
--  meta = {
--    description = "Free, open source and cross-platform data visualization and analysis software accessible to everyone";
--    homepage = "https://labplot.kde.org";
--    license = with lib.licenses; [
--      asl20
--      bsd3
--      cc-by-30
--      cc0
--      gpl2Only
--      gpl2Plus
--      gpl3Only
--      gpl3Plus
--      lgpl3Plus
--      mit
--    ];
--    maintainers = [ ];
--    mainProgram = "labplot2";
--    platforms = lib.platforms.unix;
--  };
--}
-diff --git a/pkgs/by-name/la/labplot/package.nix b/pkgs/by-name/la/labplot/package.nix
-new file mode 100644
-index 000000000000..83fb62803d2c
---- /dev/null
-+++ b/pkgs/by-name/la/labplot/package.nix
-@@ -0,0 +1,115 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  fetchpatch,
-+  cmake,
-+  pkg-config,
-+  kdePackages,
-+  qt6,
-+  shared-mime-info,
-+  bison,
-+  flex,
-+
-+  gsl,
-+
-+  poppler,
-+  fftw,
-+  hdf5,
-+  netcdf,
-+  cfitsio,
-+  libcerf,
-+  zlib,
-+  lz4,
-+  readstat,
-+  matio,
-+  discount,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "labplot";
-+  version = "2.12.1";
-+
-+  src = fetchurl {
-+    url = "mirror://kde/stable/labplot/labplot-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-4oFVv930DltvfEeRMTVW0eSBOARPIW8hDVFbn21sEGo=";
-+  };
-+
-+  patches = [
-+    # backport build fix
-+    # FIXME: remove in next update
-+    (fetchpatch {
-+      url = "https://invent.kde.org/education/labplot/-/commit/c2db2ec28aa8958f7041ae5cd03ddae9f44e5aa3.diff";
-+      hash = "sha256-0biKZXWMs5y1U9phAivEAbd2N4C/CiOKvk/QRAaPimo=";
-+    })
-+  ];
-+
-+  cmakeFlags = [
-+    "-DQT_FIND_PRIVATE_MODULES=ON"
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    kdePackages.extra-cmake-modules
-+    shared-mime-info
-+    bison
-+    flex
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+
-+    kdePackages.karchive
-+    kdePackages.kcompletion
-+    kdePackages.kconfig
-+    kdePackages.kcoreaddons
-+    kdePackages.kcrash
-+    kdePackages.kdoctools
-+    kdePackages.ki18n
-+    kdePackages.kiconthemes
-+    kdePackages.kio
-+    kdePackages.knewstuff
-+    kdePackages.kparts
-+    kdePackages.ktextwidgets
-+    kdePackages.kxmlgui
-+
-+    kdePackages.syntax-highlighting
-+    gsl
-+
-+    kdePackages.poppler
-+    fftw
-+    hdf5
-+    netcdf
-+    cfitsio
-+    libcerf
-+    kdePackages.cantor
-+    zlib
-+    lz4
-+    readstat
-+    matio
-+    qt6.qtserialport
-+    discount
-+  ];
-+
-+  meta = {
-+    description = "Free, open source and cross-platform data visualization and analysis software accessible to everyone";
-+    homepage = "https://labplot.kde.org";
-+    license = with lib.licenses; [
-+      asl20
-+      bsd3
-+      cc-by-30
-+      cc0
-+      gpl2Only
-+      gpl2Plus
-+      gpl3Only
-+      gpl3Plus
-+      lgpl3Plus
-+      mit
-+    ];
-+    maintainers = [ ];
-+    mainProgram = "labplot2";
-+    platforms = lib.platforms.unix;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8d0e11e21108..8acde5818395 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10949,8 +10949,6 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/httpx-auth/default.nix b/pkgs/development/python-modules/httpx-auth/default.nix
+index beb1ee9db360..9a8a27956598 100644
+--- a/pkgs/development/python-modules/httpx-auth/default.nix
++++ b/pkgs/development/python-modules/httpx-auth/default.nix
+@@ -39,6 +39,11 @@ buildPythonPackage rec {
+     time-machine
+   ];
  
-   blas-ilp64 = blas.override { isILP64 = true; };
++  pytestFlags = [
++    # tests use a 6-byte HMAC key; pyjwt 2.11+ warns and upstream sets filterwarnings=error.
++    "-Wignore::jwt.warnings.InsecureKeyLengthWarning"
++  ];
++
+   pythonImportsCheck = [ "httpx_auth" ];
  
--  labplot = kdePackages.callPackage ../applications/science/math/labplot { };
--
-   lapack-ilp64 = lapack.override { isILP64 = true; };
- 
-   liblapack = lapack-reference;
+   __darwinAllowLocalNetworking = true;
