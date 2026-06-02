@@ -1,27 +1,50 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "brokenglasszero" <brokenglasszero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch-memory-saver: init at 0.0.9.post1
-Date: Tue, 02 Jun 2026 12:08:15 +0000
-Message-ID: <527095.rc3341031701@nixpkgs.nixlore.dev>
-In-Reply-To: <527095.rc3340907084@nixpkgs.nixlore.dev>
-References: <527095@nixpkgs.nixlore.dev> <527095.rc3340907084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pokemini: Add pokemini libretro core
+Date: Tue, 02 Jun 2026 12:09:04 +0000
+Message-ID: <527111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527095#discussion_r3341031701
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527111
+X-GitHub-Login: brokenglasszero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch-memory-saver/cuda-library-dirs.patch b/pkgs/development/python-modules/torch-memory-saver/cuda-library-dirs.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +@@ -105,8 +105,8 @@
-> +     else:  # cuda
-> +         include_dirs = [str((platform_home / 'include').resolve())]
-> +         library_dirs = [
-> +-            str((platform_home / 'lib64').resolve()),
-> +-            str((platform_home / 'lib64/stubs').resolve()),
-> ++            str((platform_home / 'lib').resolve()),
-> ++            str((platform_home / 'lib/stubs').resolve()),
+Add the pokemini libretro core for Retroarch
 
-Tried to remove these two lines and the compile commands no longer contain any -L entries, and ld can't find -lcuda or -lcudart.
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [X] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527111
+base-commit: 02cdda9b25384f1b9ad35d0004939fc31fe545a2
