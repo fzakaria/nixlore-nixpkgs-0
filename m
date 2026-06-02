@@ -1,27 +1,27 @@
 From: "puttaalu" <ashik@inflo.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/18] font-smc-raghumalayalamsans: init at 20241013
-Date: Tue, 02 Jun 2026 19:25:01 +0000
-Message-ID: <527265.patch.3dc90bde44c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/18] font-smc-suruma: init at 20241013
+Date: Tue, 02 Jun 2026 19:25:02 +0000
+Message-ID: <527265.patch.218e94164ed3@nixpkgs.nixlore.dev>
 In-Reply-To: <527265@nixpkgs.nixlore.dev>
 References: <527265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527265/commits/3dc90bde44c919186f8468d18895477502771bb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527265/commits/218e94164ed3d2f39b544be07fac2f52f0d65692
 X-GitHub-Login: aashiks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../font-smc-raghumalayalamsans/package.nix   | 35 +++++++++++++++++++
+ pkgs/by-name/fo/font-smc-suruma/package.nix | 35 +++++++++++++++++++++
  1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/fo/font-smc-raghumalayalamsans/package.nix
+ create mode 100644 pkgs/by-name/fo/font-smc-suruma/package.nix
 
-diff --git a/pkgs/by-name/fo/font-smc-raghumalayalamsans/package.nix b/pkgs/by-name/fo/font-smc-raghumalayalamsans/package.nix
+diff --git a/pkgs/by-name/fo/font-smc-suruma/package.nix b/pkgs/by-name/fo/font-smc-suruma/package.nix
 new file mode 100644
-index 000000000000..ed13bf3946c2
+index 000000000000..37c5b1be26cb
 --- /dev/null
-+++ b/pkgs/by-name/fo/font-smc-raghumalayalamsans/package.nix
++++ b/pkgs/by-name/fo/font-smc-suruma/package.nix
 @@ -0,0 +1,35 @@
 +{
 +  lib,
@@ -30,12 +30,12 @@ index 000000000000..ed13bf3946c2
 +}:
 +
 +stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "font-smc-raghumalayalamsans";
++  pname = "font-smc-suruma";
 +  version = "20241013";
 +
 +  src = fetchzip {
-+    url = "https://smc.org.in/downloads/fonts/raghumalayalamsans/raghumalayalamsans.zip";
-+    hash = "sha256-rSM77MiFqRzs67mme8xkJZkw13esB9eG13j8OzytCaA=";
++    url = "https://smc.org.in/downloads/fonts/suruma/suruma.zip";
++    hash = "sha256-x4ybBr5oCwD5Stu8rRGndOYRzaV6ikE+VnLJ/src+1U=";
 +    stripRoot = false;
 +  };
 +
@@ -51,8 +51,8 @@ index 000000000000..ed13bf3946c2
 +  '';
 +
 +  meta = {
-+    description = "Malayalam sans-serif typeface by SMC";
-+    homepage = "https://smc.org.in/fonts/raghumalayalamsans";
++    description = "Malayalam typeface for body text by SMC";
++    homepage = "https://smc.org.in/fonts/suruma";
 +    license = lib.licenses.ofl;
 +    platforms = lib.platforms.all;
 +    maintainers = with lib.maintainers; [ aashiks ];
