@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plyfile: 1.1.3 -> 1.1.4
-Date: Tue, 02 Jun 2026 20:37:19 +0000
-Message-ID: <526869.merged.1780432639@nixpkgs.nixlore.dev>
-In-Reply-To: <526869@nixpkgs.nixlore.dev>
-References: <526869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] docker: default to docker_29
+Date: Tue, 02 Jun 2026 20:37:47 +0000
+Message-ID: <526879.c4606815387@nixpkgs.nixlore.dev>
+In-Reply-To: <526879@nixpkgs.nixlore.dev>
+References: <526879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526869
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526879#issuecomment-4606815387
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6560dd3640b089ff065b080437baf8fd3ad3535.
+I still don't like changing the default. I created an alternative PR that changes the remaining two tests I found. This should unblock the channel: https://github.com/NixOS/nixpkgs/pull/527284. If you like this more, I won't block it however.
