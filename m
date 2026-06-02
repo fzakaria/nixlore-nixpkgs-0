@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mapserver: 8.6.3 -> 8.6.4
-Date: Tue, 02 Jun 2026 00:52:33 +0000
-Message-ID: <526947.patch.f97f28c74555@nixpkgs.nixlore.dev>
-In-Reply-To: <526947@nixpkgs.nixlore.dev>
-References: <526947@nixpkgs.nixlore.dev>
+Subject: Re: faugus-launcher: Steam shortcuts use the .wrapped binary path
+Date: Tue, 02 Jun 2026 00:53:04 +0000
+Message-ID: <526939.c4597723702@nixpkgs.nixlore.dev>
+In-Reply-To: <526939@nixpkgs.nixlore.dev>
+References: <526939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526947/commits/f97f28c74555e2373749252745418b2ebcc116ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526939#issuecomment-4597723702
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mapserver/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mapserver/package.nix b/pkgs/by-name/ma/mapserver/package.nix
-index 6d15836e8ad0..b075c21c6e20 100644
---- a/pkgs/by-name/ma/mapserver/package.nix
-+++ b/pkgs/by-name/ma/mapserver/package.nix
-@@ -30,13 +30,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mapserver";
--  version = "8.6.3";
-+  version = "8.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "MapServer";
-     repo = "MapServer";
-     rev = "rel-${lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version}";
--    hash = "sha256-PVuoljsDXxDFSB+VVCEmOsSQw8fGR0RaFcaom+W5B2E=";
-+    hash = "sha256-kqCP0QZ8gNqS54B8nL8M9Wr9WyMQnORCs42O1eiMtRw=";
-   };
- 
-   nativeBuildInputs = [
+The latest PR #508497 doesn't have this issue and doesn't require any patches like this. It still uses absolute paths for either the steam or desktop shortcuts, but it doesn't point to the wrapped version.
