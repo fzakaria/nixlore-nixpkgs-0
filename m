@@ -1,38 +1,37 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] angie: 1.10.2 -> 1.10.3
-Date: Tue, 02 Jun 2026 06:43:56 +0000
-Message-ID: <526997.patch.c66a375917be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] angie: 1.10.3 -> 1.11.0
+Date: Tue, 02 Jun 2026 06:43:57 +0000
+Message-ID: <526997.patch.7223cb0db3b8@nixpkgs.nixlore.dev>
 In-Reply-To: <526997@nixpkgs.nixlore.dev>
 References: <526997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526997/commits/c66a375917be81745fa5eebf6767f1cc9d1cb69d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526997/commits/7223cb0db3b82a9bbd6444dff6bfa2fe3369d092
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 72600f7dda3fb2dca8abcc5ea811c802ca666259)
+(cherry picked from commit a500db743e9d99f22e93004e2c12b87d26b3fb98)
 ---
  pkgs/servers/http/angie/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/http/angie/default.nix b/pkgs/servers/http/angie/default.nix
-index 4fab1346b188..0c93f80766be 100644
+index 0c93f80766be..5f21a0cf943a 100644
 --- a/pkgs/servers/http/angie/default.nix
 +++ b/pkgs/servers/http/angie/default.nix
-@@ -8,12 +8,12 @@
- }@args:
+@@ -9,11 +9,11 @@
  
  callPackage ../nginx/generic.nix args rec {
--  version = "1.10.2";
    pname = "angie";
-+  version = "1.10.3";
+-  version = "1.10.3";
++  version = "1.11.0";
  
    src = fetchurl {
      url = "https://download.angie.software/files/angie-${version}.tar.gz";
--    hash = "sha256-pcKrk33ySoDnhq9WOJIvRuqKc9FhQYPIyQKYrocwlLg=";
-+    hash = "sha256-/4IOydx6yLDoc8Ut3EizQX9QVPFXtdLfXBuO1637IlY=";
+-    hash = "sha256-/4IOydx6yLDoc8Ut3EizQX9QVPFXtdLfXBuO1637IlY=";
++    hash = "sha256-6ZR8gJZVufdGpyuQxbrcW3Us70rMiHztwGQImVlEVrM=";
    };
  
    configureFlags = lib.optionals withAcme [
