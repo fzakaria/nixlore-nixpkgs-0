@@ -1,37 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Assimp Half-Life 1 MDL Loader HL1MDLLoader.cpp extract_anim_value heap-based overflow
-Date: Tue, 02 Jun 2026 07:01:29 +0000
-Message-ID: <527018@nixpkgs.nixlore.dev>
+Subject: janet-lang janet marsh.c unmarshal_one_fiber integer overflow
+Date: Tue, 02 Jun 2026 07:01:31 +0000
+Message-ID: <527019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527019
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-10231](https://nvd.nist.gov/vuln/detail/CVE-2026-10231)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1834)
+- [CVE-2026-10268](https://nvd.nist.gov/vuln/detail/CVE-2026-10268)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1835)
+- affected package maintainers: cc @peterhoeg
 
 ## Description
 
-A security flaw has been discovered in Assimp up to 6.0.4. Affected is the function HL1MDLLoader::extract_anim_value of the file HL1MDLLoader.cpp of the component Half-Life 1 MDL Loader. Performing a manipulation of the argument num.total results in heap-based buffer overflow. The attack must be initiated from a local position. The exploit has been released to the public and may be used for attacks. The project tagged the reported issue as bug.
+A weakness has been identified in janet-lang janet up to 1.41.0. This vulnerability affects the function unmarshal_one_fiber of the file src/core/marsh.c. Executing a manipulation can lead to integer overflow. It is possible to launch the attack on the local host. The exploit has been made available to the public and could be used for attacks. This patch is called d9b1d711ea1fde52ac73a82088b512a3e17bad0d. A patch should be applied to remediate this issue.
 
 ## References
 
-- [VDB-367510 | Assimp Half-Life 1 MDL Loader HL1MDLLoader.cpp extract_anim_value heap-based overflow](https://vuldb.com/vuln/367510) (`vdb-entry`, `technical-description`)
-- https://github.com/assimp/assimp/issues/6616 (`issue-tracking`)
-- https://github.com/user-attachments/files/27195744/poc.zip (`exploit`)
+- [VDB-367547 | janet-lang janet marsh.c unmarshal_one_fiber integer overflow](https://vuldb.com/vuln/367547) (`vdb-entry`, `technical-description`)
+- https://github.com/janet-lang/janet/issues/1744 (`issue-tracking`)
+- https://github.com/biniamf/pocs/tree/main/janet-marsh-unmarshal-intovf (`exploit`)
+- https://github.com/janet-lang/janet/commit/d9b1d711ea1fde52ac73a82088b512a3e17bad0d (`patch`)
 
-**1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
+**1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
@@ -42,8 +44,8 @@ A security flaw has been discovered in Assimp up to 6.0.4. Affected is the funct
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -59,7 +61,7 @@ A security flaw has been discovered in Assimp up to 6.0.4. Affected is the funct
 - Availability Req. (AR): Not Defined (X)
 
 Affected packages
-- `assimp` (6.0.2@nixos-25.11, 6.0.4@nixos-unstable)
+- `janet` (1.41.2@nixos-25.11, 1.41.2@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/527018
+GitHub: https://github.com/NixOS/nixpkgs/issues/527019
