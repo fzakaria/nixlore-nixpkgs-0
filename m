@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ebuild-mode: 1.82 -> 1.83
-Date: Tue, 02 Jun 2026 05:41:03 +0000
-Message-ID: <526569.merged.1780378863@nixpkgs.nixlore.dev>
-In-Reply-To: <526569@nixpkgs.nixlore.dev>
-References: <526569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-contract: 2.4.5 -> 2.4.6
+Date: Tue, 02 Jun 2026 05:42:28 +0000
+Message-ID: <526948.r4406863356@nixpkgs.nixlore.dev>
+In-Reply-To: <526948@nixpkgs.nixlore.dev>
+References: <526948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526569
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526948#pullrequestreview-4406863356
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcf5122f9de819dce9e43dbaba1d55c01815d3cd.
+Approved.
+
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>
