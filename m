@@ -1,70 +1,50 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] renderdoc: avoid building pyrenderdoc
-Date: Tue, 02 Jun 2026 23:25:34 +0000
-Message-ID: <527337.patch.eadecdb0c1eb@nixpkgs.nixlore.dev>
-In-Reply-To: <527337@nixpkgs.nixlore.dev>
-References: <527337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] actool: 2.1.2 -> 2.2.4
+Date: Tue, 02 Jun 2026 23:26:01 +0000
+Message-ID: <527338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527337/commits/eadecdb0c1ebad40fa1becc2ff4937afb9cfa18b
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527338
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it never got installed correctly anyway, and the required dependencies are unmaintained
----
- pkgs/by-name/re/renderdoc/package.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+Better glass icon support
 
-diff --git a/pkgs/by-name/re/renderdoc/package.nix b/pkgs/by-name/re/renderdoc/package.nix
-index 56f1d346026e..73e4c2fdc868 100644
---- a/pkgs/by-name/re/renderdoc/package.nix
-+++ b/pkgs/by-name/re/renderdoc/package.nix
-@@ -14,7 +14,7 @@
-   nix-update-script,
-   pcre2,
-   pkg-config,
--  python312Packages,
-+  python3,
-   qt5,
-   stdenv,
-   vulkan-loader,
-@@ -83,12 +83,14 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     libxdmcp
-     libpthread-stubs
--    python312Packages.pyside2
--    python312Packages.pyside2-tools
--    python312Packages.shiboken2
-     qt5.qtbase
-     qt5.qtsvg
-     vulkan-loader
-+    # TODO: make sure pyrenderdoc is installed properly
-+    # TODO: unbreak shiboken2 on python>3.12
-+    # python312Packages.pyside2
-+    # python312Packages.pyside2-tools
-+    # python312Packages.shiboken2
-   ]
-   ++ lib.optionals waylandSupport [
-     wayland
-@@ -103,7 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
-     makeWrapper
-     pcre2
-     pkg-config
--    python312Packages.python
-+    python3
-     qt5.qtx11extras
-     qt5.wrapQtAppsHook
-   ];
-@@ -115,6 +117,10 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "BUILD_VERSION_DIST_CONTACT" "https://github.com/NixOS/nixpkgs/")
-     (lib.cmakeBool "BUILD_VERSION_STABLE" true)
-     (lib.cmakeBool "ENABLE_UNSUPPORTED_EXPERIMENTAL_POSSIBLY_BROKEN_WAYLAND" waylandSupport)
-+    # TODO: build python bindings
-+    # https://github.com/NixOS/nixpkgs/issues/525939
-+    (lib.cmakeBool "ENABLE_PYRENDERDOC" false)
-+    (lib.cmakeBool "QRENDERDOC_ENABLE_PYSIDE2" false)
-   ];
- 
-   dontWrapQtApps = true;
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527338
+base-commit: e04fc82ec580e52facfc53431a7c9943277ae2da
