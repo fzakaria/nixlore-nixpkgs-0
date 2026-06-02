@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.46.3 -> 1.47.0
-Date: Tue, 02 Jun 2026 10:48:15 +0000
-Message-ID: <527032.merged.1780397295@nixpkgs.nixlore.dev>
-In-Reply-To: <527032@nixpkgs.nixlore.dev>
-References: <527032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: append commandLineArgs after user args
+Date: Tue, 02 Jun 2026 10:51:42 +0000
+Message-ID: <526983.r4408981293@nixpkgs.nixlore.dev>
+In-Reply-To: <526983@nixpkgs.nixlore.dev>
+References: <526983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527032
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526983#pullrequestreview-4408981293
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87acd851a3c77826f3b4cc8e585fbbcbfc6ac256.
+Approved.
+
+Change looks reasonable
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
