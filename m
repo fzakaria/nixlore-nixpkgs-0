@@ -1,17 +1,17 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: add meta.donationPage
-Date: Tue, 02 Jun 2026 12:45:19 +0000
-Message-ID: <526650.r4409729541@nixpkgs.nixlore.dev>
-In-Reply-To: <526650@nixpkgs.nixlore.dev>
-References: <526650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.158 -> 2.1.160
+Date: Tue, 02 Jun 2026 12:48:15 +0000
+Message-ID: <526986.r4409754702@nixpkgs.nixlore.dev>
+In-Reply-To: <526986@nixpkgs.nixlore.dev>
+References: <526986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526650#pullrequestreview-4409729541
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526986#pullrequestreview-4409754702
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Reviewed-by: omarjatoi <omarjatoi@users.noreply.github.com>
