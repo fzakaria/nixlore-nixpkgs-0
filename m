@@ -1,46 +1,36 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] afsctool: switch to finalAttrs
-Date: Wed, 03 Jun 2026 18:23:22 +0000
-Message-ID: <527681.patch.2f9b57bbabe6@nixpkgs.nixlore.dev>
-In-Reply-To: <527681@nixpkgs.nixlore.dev>
-References: <527681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adr-tools: switch to finalAttrs
+Date: Wed, 03 Jun 2026 18:24:21 +0000
+Message-ID: <527680.c4615503905@nixpkgs.nixlore.dev>
+In-Reply-To: <527680@nixpkgs.nixlore.dev>
+References: <527680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527681/commits/2f9b57bbabe6f7bffed354e5194d80b297d68bc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527680#issuecomment-4615503905
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Cursor Composer 2.5
----
- pkgs/by-name/af/afsctool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/af/afsctool/package.nix b/pkgs/by-name/af/afsctool/package.nix
-index 2879be3d1ab9..67d1d48865ee 100644
---- a/pkgs/by-name/af/afsctool/package.nix
-+++ b/pkgs/by-name/af/afsctool/package.nix
-@@ -9,14 +9,14 @@
-   sparsehash,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "afsctool";
-   version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "RJVB";
-     repo = "afsctool";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
-     gitConfigFile = builtins.toFile "gitconfig" ''
-       [url "https://github.com/"]
-@@ -46,4 +46,4 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.darwin;
-     homepage = "https://github.com/RJVB/afsctool";
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527680`
+Commit: [`0a0622b3d9d06ff9261be5c75d22e5deab379208`](https://github.com/NixOS/nixpkgs/commit/0a0622b3d9d06ff9261be5c75d22e5deab379208) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a0622b3d9d06ff9261be5c75d22e5deab379208..pull/527680/head))
+Merge: [`f35722faa0976d8b417d62018540e75c04557c0f`](https://github.com/NixOS/nixpkgs/commit/f35722faa0976d8b417d62018540e75c04557c0f)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26904310757
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
