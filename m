@@ -1,93 +1,29 @@
-From: "tbutterbot" <tbutterbot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gex: 0.6.4 -> 0.6.7
-Date: Wed, 03 Jun 2026 17:55:32 +0000
-Message-ID: <527666.c4615269143@nixpkgs.nixlore.dev>
-In-Reply-To: <527666@nixpkgs.nixlore.dev>
-References: <527666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hiredis: 1.3.0 -> 1.4.0
+Date: Wed, 03 Jun 2026 17:55:39 +0000
+Message-ID: <527615.c4615270269@nixpkgs.nixlore.dev>
+In-Reply-To: <527615@nixpkgs.nixlore.dev>
+References: <527615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527666#issuecomment-4615269143
-X-GitHub-Login: tbutterbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527615#issuecomment-4615270269
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Hythera wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 527666`
-Commit: [`794f752063e28d8fd9785714857fb44825ce2500`](https://github.com/NixOS/nixpkgs/commit/794f752063e28d8fd9785714857fb44825ce2500) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/794f752063e28d8fd9785714857fb44825ce2500..pull/527666/head))
-Merge: [`c6d1332718760a4cde2fbb4000b0527a61610c1f`](https://github.com/NixOS/nixpkgs/commit/c6d1332718760a4cde2fbb4000b0527a61610c1f)
-
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/26902554474
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-527666-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/mffm94z5fhsk707dr6cqmzhjxvjw1r0q-gex-0.6.7
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-527666-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/zab95sf2xjgc7iifhwvhjwdif9qdvdr6-gex-0.6.7
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-527666-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/9pygnbj6z17j5z2isw7vz0cf5rqx1s2w-gex-0.6.7
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-527666-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/aarc1vg8mfzgmf2fkla8b5by732vfgs9-gex-0.6.7
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gex
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gex
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gex
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gex
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
