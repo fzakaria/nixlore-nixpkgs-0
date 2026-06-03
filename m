@@ -1,50 +1,30 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "ash" <x-hv2j5m@keysmash.solutions>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rink: add keysmashes to maintainers
-Date: Wed, 03 Jun 2026 16:31:11 +0000
-Message-ID: <527652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rink: add keysmashes to maintainers
+Date: Wed, 03 Jun 2026 16:31:12 +0000
+Message-ID: <527652.patch.df320ab8eaaa@nixpkgs.nixlore.dev>
+In-Reply-To: <527652@nixpkgs.nixlore.dev>
+References: <527652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527652/commits/df320ab8eaaa53e12514cf2bd21d363a52b72c57
 X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package has had an update (https://github.com/NixOS/nixpkgs/pull/513322) pending merge for over a month; I use it actively and would like to maintain it.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527652
-base-commit: 556c4bdf22e21da64953d952eb4ea7691fd68c79
+ pkgs/by-name/ri/rink/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ri/rink/package.nix b/pkgs/by-name/ri/rink/package.nix
+index 7048b12c028a..6a7e5ba16062 100644
+--- a/pkgs/by-name/ri/rink/package.nix
++++ b/pkgs/by-name/ri/rink/package.nix
+@@ -64,6 +64,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ];
+     maintainers = with lib.maintainers; [
+       sb0
++      keysmashes
+     ];
+   };
+ })
