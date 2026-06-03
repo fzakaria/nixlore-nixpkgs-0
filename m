@@ -1,57 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/91] home-assistant.python3Packages.pytest-homeassistant-custom-component: 0.13.333 -> 0.13.336
-Date: Wed, 03 Jun 2026 02:54:00 +0000
-Message-ID: <527384.patch.47a8799c70fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/91] home-assistant-custom-components.closest_intent: 0.1.0 -> 0.2.0
+Date: Wed, 03 Jun 2026 02:54:01 +0000
+Message-ID: <527384.patch.f8be5ca65b64@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/47a8799c70fe176078642f419f7911999b9afaa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/f8be5ca65b64cd1eaeb7729fc7e6a5f28de58c2a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/0.13.336/CHANGELOG.md
+https://github.com/charludo/hass-closest-intent/releases/tag/v0.2.0
 ---
- .../pytest-homeassistant-custom-component.nix               | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../custom-components/closest_intent/package.nix              | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-index 43bb5b244499..f296b07d107f 100644
---- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-+++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-@@ -8,6 +8,7 @@
-   bcrypt,
-   freezegun,
-   homeassistant,
-+  paho-mqtt,
-   pytest-asyncio,
-   pytest-socket,
-   requests-mock,
-@@ -18,7 +19,7 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/closest_intent/package.nix b/pkgs/servers/home-assistant/custom-components/closest_intent/package.nix
+index 11c480e8954e..9f76fec4c9bd 100644
+--- a/pkgs/servers/home-assistant/custom-components/closest_intent/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/closest_intent/package.nix
+@@ -12,13 +12,13 @@
+ buildHomeAssistantComponent (finalAttrs: {
+   owner = "charludo";
+   domain = "closest_intent";
+-  version = "0.1.0";
++  version = "0.2.0";
  
- buildPythonPackage rec {
-   pname = "pytest-homeassistant-custom-component";
--  version = "0.13.333";
-+  version = "0.13.336";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -27,7 +28,7 @@ buildPythonPackage rec {
-     owner = "MatthewFlamm";
-     repo = "pytest-homeassistant-custom-component";
-     tag = version;
--    hash = "sha256-zSssvqYxgGguKUanzpAYzammeWrBOi0bZrLIfg8NwC0=";
-+    hash = "sha256-TyU9w1bqCJ780AIUgvNa3XO6pYxrGAKuD28WxBvbink=";
+   src = fetchFromGitHub {
+     inherit (finalAttrs) owner;
+     repo = "hass-closest-intent";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8ST+xYqmDwovDqNLnDsoIvIoPIDussAswGOOvMhRQWk=";
++    hash = "sha256-AvI9vX2RnN3ALQY4Q2mF3E9mkEV9VBOvk9HOH6i7RbQ=";
    };
  
-   build-system = [ setuptools ];
-@@ -39,6 +40,7 @@ buildPythonPackage rec {
-     bcrypt
-     freezegun
-     homeassistant
-+    paho-mqtt
-     pytest-asyncio
-     pytest-socket
-     requests-mock
+   dependencies = [
