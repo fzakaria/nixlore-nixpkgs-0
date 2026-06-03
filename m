@@ -1,61 +1,27 @@
-From: "MoltenMonster" <MoltenMonster@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_songrec_0.6.7_=E2=86=92_0.7.3?=
-Date: Wed, 03 Jun 2026 14:45:23 +0000
-Message-ID: <527593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leo-editor: 6.8.8 -> 6.8.10
+Date: Wed, 03 Jun 2026 14:47:19 +0000
+Message-ID: <527587.c4613621168@nixpkgs.nixlore.dev>
+In-Reply-To: <527587@nixpkgs.nixlore.dev>
+References: <527587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527593
-X-GitHub-Login: MoltenMonster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527587#issuecomment-4613621168
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+leo
+qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
+qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
+setting leoID from os.getenv('USER'): 'mypc'
+read only: /nix/store/fz9hz0kskwqy5dcgyqr65fx8vv45wf9c-leo-editor-6.8.8/share/leo-editor/leo/config/leoSettings.leo
+Leo 6.8.8, April 14, 2026
+Python 3.13.13, PyQt version 6.11.0
+linux
+SessionManager.load_snapshot: no previous session
+qt.qpa.wayland.textinput: virtual void QtWaylandClient::QWaylandTextInputv3::zwp_text_input_v3_leave(wl_surface*) Got leave event for surface 0x0 with focusing surface 0x633178b344a0
 
-- Unstable (26.11)
-
-### Package name
-
-songrec
-
-### Upstream version
-
-0.7.3
-
-### Nixpkgs version
-
-0.6.7
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@tcbravo
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/527593
+(python3.13:168008): GLib-GIO-ERROR **: 15:45:44.617: Settings schema 'org.gtk.Settings.FileChooser' is not installed
+Aborted                    (core dumped) leo
