@@ -1,18 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hesprs" <hesprs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.triton: 3.6.0 -> 3.7.0; python3Packages.torch: 2.11.0 -> 2.12.0
-Date: Wed, 03 Jun 2026 08:35:01 +0000
-Message-ID: <519925.c4610509536@nixpkgs.nixlore.dev>
-In-Reply-To: <519925@nixpkgs.nixlore.dev>
-References: <519925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.3.13 -> 1.4.0
+Date: Wed, 03 Jun 2026 12:32:23 +0000
+Message-ID: <519796.c4612327265@nixpkgs.nixlore.dev>
+In-Reply-To: <519796@nixpkgs.nixlore.dev>
+References: <519796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519925#issuecomment-4610509536
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519796#issuecomment-4612327265
+X-GitHub-Login: hesprs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot @LunNova !
-I think that we're now good to merge.
+Why this has been a draft for weeks? The bump is urgently needed.
 
-cc @NickCao @ConnorBaker for TheFinalStamp ™️
+I tried to build OpenCode from its official flakes, and it failed due to bun version mismatch. Then I tried to install Oh My Pi, but it also requires Bun 1.3.14.
