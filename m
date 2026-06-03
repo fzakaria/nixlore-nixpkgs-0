@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garnet: 1.1.9 -> 1.1.10
-Date: Wed, 03 Jun 2026 14:18:31 +0000
-Message-ID: <527378.c4613325240@nixpkgs.nixlore.dev>
-In-Reply-To: <527378@nixpkgs.nixlore.dev>
-References: <527378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-rpxy: 0.11.3 -> 0.12.0
+Date: Wed, 03 Jun 2026 14:18:36 +0000
+Message-ID: <527385.c4613326136@nixpkgs.nixlore.dev>
+In-Reply-To: <527385@nixpkgs.nixlore.dev>
+References: <527385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527378#issuecomment-4613325240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527385#issuecomment-4613326136
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera wants to merge this PR.
+@jpteb wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Hythera is a maintainer of all touched packages on the master branch.
+- :white_check_mark: jpteb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jpteb is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
