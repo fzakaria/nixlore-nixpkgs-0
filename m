@@ -1,15 +1,24 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] rPackages: fix changed hashes
-Date: Wed, 03 Jun 2026 00:53:42 +0000
-Message-ID: <527156.merged.1780448022@nixpkgs.nixlore.dev>
-In-Reply-To: <527156@nixpkgs.nixlore.dev>
-References: <527156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] hash_extender: add Darwin to badPlatforms
+Date: Wed, 03 Jun 2026 00:54:42 +0000
+Message-ID: <527357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527156
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527357
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as 476399fb33381f22e0db46b7672ddc48a4249d07.
+Bot-based backport to `release-26.05`, triggered by a label in #521438.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527357
+base-commit: 745d8c3099fca723eb124cde4e1b782b65190a94
