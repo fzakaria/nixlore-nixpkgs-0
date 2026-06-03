@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openlist: remove fuse; 4.2.1 -> 4.2.2
-Date: Wed, 03 Jun 2026 11:32:13 +0000
-Message-ID: <526264.c4611866331@nixpkgs.nixlore.dev>
-In-Reply-To: <526264@nixpkgs.nixlore.dev>
-References: <526264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.hdf5plugin: build using system libraries; bzip2_1_1: drop
+Date: Wed, 03 Jun 2026 11:49:04 +0000
+Message-ID: <526391.c4611988532@nixpkgs.nixlore.dev>
+In-Reply-To: <526391@nixpkgs.nixlore.dev>
+References: <526391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526264#issuecomment-4611866331
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526391#issuecomment-4611988532
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #527523
+I read the commits, i'm onboard with the changes conceptually. Please address the merge conflict so we can eval this
