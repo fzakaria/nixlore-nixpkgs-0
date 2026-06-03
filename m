@@ -1,54 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/91] python3Packages.dbus-fast: 4.0.4 -> 5.0.17
-Date: Wed, 03 Jun 2026 02:53:00 +0000
-Message-ID: <527384.patch.178b94da8bba@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/91] python3Packages.bluetooth-data-tools: 1.28.4 -> 1.29.18
+Date: Wed, 03 Jun 2026 02:53:01 +0000
+Message-ID: <527384.patch.a2f3c1748b15@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/178b94da8bba50120abc5e8a3464f6154e1c16bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/a2f3c1748b15853d48f4c11a937e7f96a74115ac
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Bluetooth-Devices/dbus-fast/releases/tag/v5.0.17
+https://github.com/Bluetooth-Devices/bluetooth-data-tools/blob/v1.29.18/CHANGELOG.md
 ---
- .../development/python-modules/dbus-fast/default.nix | 12 ++++++------
+ .../python-modules/bluetooth-data-tools/default.nix  | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
-index 03772e3e51a6..3c2836d28232 100644
---- a/pkgs/development/python-modules/dbus-fast/default.nix
-+++ b/pkgs/development/python-modules/dbus-fast/default.nix
-@@ -13,16 +13,16 @@
+diff --git a/pkgs/development/python-modules/bluetooth-data-tools/default.nix b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
+index c5f281c34f25..0e3ddd271c9f 100644
+--- a/pkgs/development/python-modules/bluetooth-data-tools/default.nix
++++ b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
+@@ -11,16 +11,16 @@
    setuptools,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "dbus-fast";
--  version = "4.0.4";
-+  version = "5.0.17";
+   pname = "bluetooth-data-tools";
+-  version = "1.28.4";
++  version = "1.29.18";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "Bluetooth-Devices";
-     repo = "dbus-fast";
+     repo = "bluetooth-data-tools";
 -    tag = "v${version}";
--    hash = "sha256-lfAG17R33YsU8HYbnM9te0H7YoVUUpB6TtqQrWbhR6Q=";
+-    hash = "sha256-IAGlM1B/PAPyaBIfHG3RScn8odboZMg3YmQJSfoyKR4=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-wZ4ufGua56weOuaOkyjBIzDex/gjmLeAczYzeLQRFwo=";
++    hash = "sha256-hY0b9wJa9qBVDJ+Ve0KhX8TXx770Ep+3sp6+UQrYgJI=";
    };
  
-   postPatch = ''
-@@ -69,8 +69,8 @@ buildPythonPackage rec {
+   # The project can build both an optimized cython version and an unoptimized
+@@ -46,8 +46,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Faster version of dbus-next";
-     homepage = "https://github.com/bluetooth-devices/dbus-fast";
--    changelog = "https://github.com/Bluetooth-Devices/dbus-fast/releases/tag/${src.tag}";
-+    changelog = "https://github.com/Bluetooth-Devices/dbus-fast/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
+     description = "Library for converting bluetooth data and packets";
+     homepage = "https://github.com/Bluetooth-Devices/bluetooth-data-tools";
+-    changelog = "https://github.com/Bluetooth-Devices/bluetooth-data-tools/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/Bluetooth-Devices/bluetooth-data-tools/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
      maintainers = with lib.maintainers; [ fab ];
    };
 -}
