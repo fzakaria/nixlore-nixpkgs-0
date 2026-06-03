@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] usb-modeswitch: fix systemd service
-Date: Wed, 03 Jun 2026 13:22:26 +0000
-Message-ID: <481179.c4612766191@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 13:23:07 +0000
+Message-ID: <481179.c4612772634@nixpkgs.nixlore.dev>
 In-Reply-To: <481179@nixpkgs.nixlore.dev>
 References: <481179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481179#issuecomment-4612766191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481179#issuecomment-4612772634
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-481179-to-release-25.11 origin/release-25.11
-cd .worktree/backport-481179-to-release-25.11
-git switch --create backport-481179-to-release-25.11
-git cherry-pick -x e5dd8d7ee483824bcbaee5f9b3f3ee24c2a5519f
-```
+Successfully created backport PR for `release-26.05`:
+- #527559
