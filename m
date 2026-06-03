@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "drafolin" <drafolin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] irpf: 2026-1.2 -> 2026-1.4
-Date: Wed, 03 Jun 2026 08:29:43 +0000
-Message-ID: <527391.merged.1780475383@nixpkgs.nixlore.dev>
-In-Reply-To: <527391@nixpkgs.nixlore.dev>
-References: <527391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tonearm: 1.4.0 -> 1.4.1
+Date: Wed, 03 Jun 2026 08:31:35 +0000
+Message-ID: <527123.c4610484960@nixpkgs.nixlore.dev>
+In-Reply-To: <527123@nixpkgs.nixlore.dev>
+References: <527123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527391
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527123#issuecomment-4610484960
+X-GitHub-Login: drafolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as f3bd9b98fa88f3cf25fc6a3c69eef1f266061fbe.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527123`
+Commit: `a2a53eaa6b8afa904cf80fba9abc9e6636830eb8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tonearm
