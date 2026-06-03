@@ -1,55 +1,106 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/91] python3Packages.bluetooth-data-tools: 1.28.4 -> 1.29.18
-Date: Wed, 03 Jun 2026 02:53:01 +0000
-Message-ID: <527384.patch.a2f3c1748b15@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/91] python3Packages.bleak: 2.1.1 -> 3.0.2
+Date: Wed, 03 Jun 2026 02:53:02 +0000
+Message-ID: <527384.patch.3549319e9ef6@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/a2f3c1748b15853d48f4c11a937e7f96a74115ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/3549319e9ef68983e3e6bef5dcb57c94a85f6af6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Bluetooth-Devices/bluetooth-data-tools/blob/v1.29.18/CHANGELOG.md
----
- .../python-modules/bluetooth-data-tools/default.nix  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Diff: https://github.com/hbldh/bleak/compare/v2.1.1...v3.0.2
 
-diff --git a/pkgs/development/python-modules/bluetooth-data-tools/default.nix b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-index c5f281c34f25..0e3ddd271c9f 100644
---- a/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-@@ -11,16 +11,16 @@
-   setuptools,
+Changelog: https://github.com/hbldh/bleak/blob/v3.0.2/CHANGELOG.rst
+---
+ .../python-modules/bleak/default.nix          | 31 +++++++------------
+ 1 file changed, 11 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
+index 9da47d95301b..b3be05444068 100644
+--- a/pkgs/development/python-modules/bleak/default.nix
++++ b/pkgs/development/python-modules/bleak/default.nix
+@@ -1,41 +1,35 @@
+ {
+   lib,
+   stdenv,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+   bluez,
+-  pythonOlder,
+-
+-  # build-system
+-  poetry-core,
+-
+-  # dependencies
++  buildPythonPackage,
+   bumble,
+   dbus-fast,
++  fetchFromGitHub,
+   pyobjc-core,
+   pyobjc-framework-CoreBluetooth,
+   pyobjc-framework-libdispatch,
+-  typing-extensions,
+-
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytestCheckHook,
++  uv-build,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "bluetooth-data-tools";
--  version = "1.28.4";
-+  version = "1.29.18";
+   pname = "bleak";
+-  version = "2.1.1";
++  version = "3.0.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Bluetooth-Devices";
-     repo = "bluetooth-data-tools";
+     owner = "hbldh";
+     repo = "bleak";
 -    tag = "v${version}";
--    hash = "sha256-IAGlM1B/PAPyaBIfHG3RScn8odboZMg3YmQJSfoyKR4=";
+-    hash = "sha256-zplCwm0LxDTbNvjWK6VYEFe0Azd2ginkoPZpV7Tpv20=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hY0b9wJa9qBVDJ+Ve0KhX8TXx770Ep+3sp6+UQrYgJI=";
++    hash = "sha256-I+nN3/KKF0PC9TO8SULXX1oOGUokYa2tlPVfEJ/0mbY=";
    };
  
-   # The project can build both an optimized cython version and an unoptimized
-@@ -46,8 +46,8 @@ buildPythonPackage rec {
+   postPatch = ''
+     substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.10.9,<0.11.0" "uv_build" \
+       --replace-fail "ignore:Couldn't import C tracer:coverage.exceptions.CoverageWarning" ""
+   ''
+   # bleak checks BlueZ's version with a call to `bluetoothctl --version`
+@@ -46,7 +40,7 @@ buildPythonPackage rec {
+         '"${lib.getExe' bluez "bluetoothctl"}"'
+   '';
+ 
+-  build-system = [ poetry-core ];
++  build-system = [ uv-build ];
+ 
+   dependencies = [
+   ]
+@@ -57,9 +51,6 @@ buildPythonPackage rec {
+     pyobjc-core
+     pyobjc-framework-CoreBluetooth
+     pyobjc-framework-libdispatch
+-  ]
+-  ++ lib.optionals (pythonOlder "3.12") [
+-    typing-extensions
+   ];
+ 
+   nativeCheckInputs = [
+@@ -74,9 +65,9 @@ buildPythonPackage rec {
    meta = {
-     description = "Library for converting bluetooth data and packets";
-     homepage = "https://github.com/Bluetooth-Devices/bluetooth-data-tools";
--    changelog = "https://github.com/Bluetooth-Devices/bluetooth-data-tools/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/Bluetooth-Devices/bluetooth-data-tools/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
+     description = "Bluetooth Low Energy platform agnostic client";
+     homepage = "https://github.com/hbldh/bleak";
+-    changelog = "https://github.com/hbldh/bleak/blob/${src.tag}/CHANGELOG.rst";
++    changelog = "https://github.com/hbldh/bleak/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     maintainers = [ ];
    };
 -}
 +})
