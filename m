@@ -1,51 +1,56 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roapi-http: build from source
-Date: Wed, 03 Jun 2026 22:53:42 +0000
-Message-ID: <527760.c4617374284@nixpkgs.nixlore.dev>
-In-Reply-To: <527760@nixpkgs.nixlore.dev>
-References: <527760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {lomiri,lomiri-qt6}.lomiri-thumbnailer: 3.1.0 -> 3.1.1
+Date: Wed, 03 Jun 2026 22:53:49 +0000
+Message-ID: <527770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527760#issuecomment-4617374284
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527770
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://gitlab.com/ubports/development/core/lomiri-thumbnailer/-/blob/3.1.1/ChangeLog
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 527760`
-Commit: [`f878ee282d6d6cee055b90d24873db433e8c4d22`](https://github.com/NixOS/nixpkgs/commit/f878ee282d6d6cee055b90d24873db433e8c4d22) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f878ee282d6d6cee055b90d24873db433e8c4d22..pull/527760/head))
-Merge: [`8b741184fd7bb687c8436108601466f2028a39dd`](https://github.com/NixOS/nixpkgs/commit/8b741184fd7bb687c8436108601466f2028a39dd)
-
-Logs: https://github.com/samestep/nixpkgs-review-gha/actions/runs/26916713486
+Ran `lomiri.lomiri-thumbnailer.passthru.updateScript` for `version` and `src.hash` updates.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+~~Qt6 version still fails on #520537~~ Qt6 failure resolved for now.
 
-- roapi-http
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- roapi-http
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- roapi-http
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- roapi-http
+GitHub: https://github.com/NixOS/nixpkgs/pull/527770
+base-commit: 0e4cf8ed43fcc223570d960cbd7806bbc251303c
