@@ -1,29 +1,48 @@
-From: "talal" <talal@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] losange: init at 0.10.1
-Date: Wed, 03 Jun 2026 11:18:09 +0000
-Message-ID: <526191.rc3348010034@nixpkgs.nixlore.dev>
-In-Reply-To: <526191.rc3347986165@nixpkgs.nixlore.dev>
-References: <526191@nixpkgs.nixlore.dev> <526191.rc3347986165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openlist: remove fuse; 4.2.1 -> 4.2.2
+Date: Wed, 03 Jun 2026 11:23:12 +0000
+Message-ID: <526264.c4611799721@nixpkgs.nixlore.dev>
+In-Reply-To: <526264@nixpkgs.nixlore.dev>
+References: <526264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526191#discussion_r3348010034
-X-GitHub-Login: talal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526264#issuecomment-4611799721
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/losange/package.nix b/pkgs/by-name/lo/losange/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    )
-> +  '';
-> +
-> +  meta = {
-> +    mainProgram = "losange";
-> +    description = "A simple Stremio client for GNOME";
-> +    homepage = "https://github.com/tymmesyde/Losange";
-> +    license = lib.licenses.gpl3Only;
+## `nixpkgs-review` result
 
-Hmm, I thought about that too and left it out because we're packaging only the app which is FOSS. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-What the app does at runtime is not part of the packaging.
+Command: `nixpkgs-review pr 526264`
+Commit: `c90c46c3cf1dcfdf834192073e2304621d8151a0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openlist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openlist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- openlist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- openlist
