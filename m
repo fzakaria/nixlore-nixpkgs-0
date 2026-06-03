@@ -1,12 +1,12 @@
 From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aapt: switch to finalAttrs pattern
-Date: Wed, 03 Jun 2026 15:25:27 +0000
-Message-ID: <527619.c4614005393@nixpkgs.nixlore.dev>
-In-Reply-To: <527619@nixpkgs.nixlore.dev>
-References: <527619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abaddon: switch to finalAttrs pattern
+Date: Wed, 03 Jun 2026 15:25:59 +0000
+Message-ID: <527623.c4614010765@nixpkgs.nixlore.dev>
+In-Reply-To: <527623@nixpkgs.nixlore.dev>
+References: <527623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527619#issuecomment-4614005393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527623#issuecomment-4614010765
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 527619`
-Commit: [`78712fff043f11062c63ae0ae81b15ecd3783569`](https://github.com/NixOS/nixpkgs/commit/78712fff043f11062c63ae0ae81b15ecd3783569) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78712fff043f11062c63ae0ae81b15ecd3783569..pull/527619/head))
-Merge: [`73834f4fcdf318e59cf5b0f69bd0e30bcde585be`](https://github.com/NixOS/nixpkgs/commit/73834f4fcdf318e59cf5b0f69bd0e30bcde585be)
+Command: `nixpkgs-review pr 527623`
+Commit: [`3831af75079bf0931555353a73ac28620cb745ac`](https://github.com/NixOS/nixpkgs/commit/3831af75079bf0931555353a73ac28620cb745ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3831af75079bf0931555353a73ac28620cb745ac..pull/527623/head))
+Merge: [`4125171ece209b0e12e9eb859e1b691feb2640e6`](https://github.com/NixOS/nixpkgs/commit/4125171ece209b0e12e9eb859e1b691feb2640e6)
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26894284737
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26894581156
 
 
 ---
