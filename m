@@ -1,15 +1,32 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.diffview-nvim: remove `nvimSkipModules`
-Date: Wed, 03 Jun 2026 11:21:35 +0000
-Message-ID: <527473.merged.1780485695@nixpkgs.nixlore.dev>
-In-Reply-To: <527473@nixpkgs.nixlore.dev>
-References: <527473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] boringssl: 0.20260508.0 -> 0.20260526.0
+Date: Wed, 03 Jun 2026 11:24:22 +0000
+Message-ID: <527514.c4611807892@nixpkgs.nixlore.dev>
+In-Reply-To: <527514@nixpkgs.nixlore.dev>
+References: <527514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527473
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527514#issuecomment-4611807892
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34e2cc63a57613fa493d8f3d26b0463e7cb52339.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527514`
+Commit: `ee88a54b33eb0e67d5fa5e0f94562c9113077c43`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- boringssl
+- janus-gateway
+- libsignal-ffi
+- mautrix-signal
+- signal-desktop
+- ustreamer
