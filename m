@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 595.71.05 -> 595.80
-Date: Wed, 03 Jun 2026 22:25:11 +0000
-Message-ID: <524944.merged.1780525511@nixpkgs.nixlore.dev>
-In-Reply-To: <524944@nixpkgs.nixlore.dev>
-References: <524944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/caddy: drop `withPlugins` test path
+Date: Wed, 03 Jun 2026 22:54:42 +0000
+Message-ID: <524860.c4617379061@nixpkgs.nixlore.dev>
+In-Reply-To: <524860@nixpkgs.nixlore.dev>
+References: <524860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524860#issuecomment-4617379061
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2367c5f81f2faf2342527aa7d83aabcfd9a09a07.
+Or convert it to a passthru build test, otherwise there's a pretty high chance of bitrot.
