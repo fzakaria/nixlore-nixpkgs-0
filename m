@@ -1,15 +1,24 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boringssl: 0.20260508.0 -> 0.20260526.0
-Date: Wed, 03 Jun 2026 10:41:49 +0000
-Message-ID: <527188.merged.1780483309@nixpkgs.nixlore.dev>
-In-Reply-To: <527188@nixpkgs.nixlore.dev>
-References: <527188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] boringssl: 0.20260508.0 -> 0.20260526.0
+Date: Wed, 03 Jun 2026 10:42:32 +0000
+Message-ID: <527512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527188
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527512
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f022bce5e80737d78b9b43955bcc53755bc1a678.
+Bot-based backport to `release-26.05`, triggered by a label in #527188.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527512
+base-commit: 0cec9ccdec49f9387b94c47c35014db2a9ae9d61
