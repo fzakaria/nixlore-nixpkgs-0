@@ -1,18 +1,19 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: musescore: crash on startup
-Date: Wed, 03 Jun 2026 08:15:16 +0000
-Message-ID: <526825.c4610367044@nixpkgs.nixlore.dev>
-In-Reply-To: <526825@nixpkgs.nixlore.dev>
-References: <526825@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_23.0.0-unstable-2026-05-24_?= =?utf-8?q?->_23.0.0-unstable-2026-=E2=80=A6?=
+Date: Wed, 03 Jun 2026 08:17:55 +0000
+Message-ID: <526627.r4416701357@nixpkgs.nixlore.dev>
+In-Reply-To: <526627@nixpkgs.nixlore.dev>
+References: <526627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526825#issuecomment-4610367044
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526627#pullrequestreview-4416701357
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you really think that the patch for MuseScore might be merged faster than the one on QT ?
-I don't know enough nix to understand exactly what you do in the MuseScore fix while the Qt patch seems trivial.
+Approved.
 
-P.S.: I don't have my PC for now; I'll try both of them ASAP.
+This still makes me think about the need to get upstream's cmake fixed. I'm wondering about resurrecting something for that. (It would supersede your https://github.com/llvm/llvm-project/pull/125376).
+
+Reviewed-by: peterwaller-arm <peterwaller-arm@users.noreply.github.com>
