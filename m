@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "nadja-y" <nadja-y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] leanPackages.lean4: 4.29.0 -> 4.30.0
-Date: Wed, 03 Jun 2026 18:37:34 +0000
-Message-ID: <511524.c4615610073@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 19:01:51 +0000
+Message-ID: <511524.c4615799726@nixpkgs.nixlore.dev>
 In-Reply-To: <511524@nixpkgs.nixlore.dev>
 References: <511524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511524#issuecomment-4615610073
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511524#issuecomment-4615799726
+X-GitHub-Login: nadja-y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that leangz is packaged, I wonder if it would be possible to compress/decompress mathlib with leangz instead of xz. This would match the way mathlib is used outside Nixpkgs.
+I am not sure leantar would necessarily be better here — we already deviate from the Lake cache system by design, and leantar archives are unpacked upon distribution anyway. If leantar achieves a substantially better compression ratio it might be worth reimplementing the unpacking, but otherwise xz is what Hydra uses natively.
