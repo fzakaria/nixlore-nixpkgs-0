@@ -1,182 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.capa: init at 9.4.0
-Date: Wed, 03 Jun 2026 14:42:51 +0000
-Message-ID: <527591.patch.6f63d84b1118@nixpkgs.nixlore.dev>
-In-Reply-To: <527591@nixpkgs.nixlore.dev>
-References: <527591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miracle-wm: 0.9.0 -> 0.9.1
+Date: Wed, 03 Jun 2026 14:43:22 +0000
+Message-ID: <527592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527591/commits/6f63d84b1118f200b1c1a09612d6a5f954a528f7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527592
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool to identify capabilities in executable files
+https://github.com/miracle-wm-org/miracle-wm/releases/tag/v0.9.1
 
-https://github.com/mandiant/capa
+Ran `miracle-wm.passthru.updateScript` for `version` and `src.hash` updates.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ca/capa/package.nix              |   1 +
- .../python-modules/capa/default.nix           | 131 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 3 files changed, 134 insertions(+)
- create mode 100644 pkgs/by-name/ca/capa/package.nix
- create mode 100644 pkgs/development/python-modules/capa/default.nix
-
-diff --git a/pkgs/by-name/ca/capa/package.nix b/pkgs/by-name/ca/capa/package.nix
-new file mode 100644
-index 000000000000..fad27bfb2801
---- /dev/null
-+++ b/pkgs/by-name/ca/capa/package.nix
-@@ -0,0 +1 @@
-+{ python3Packages }: with python3Packages; toPythonApplication capa
-diff --git a/pkgs/development/python-modules/capa/default.nix b/pkgs/development/python-modules/capa/default.nix
-new file mode 100644
-index 000000000000..4aeb280f6ad1
---- /dev/null
-+++ b/pkgs/development/python-modules/capa/default.nix
-@@ -0,0 +1,131 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  colorama,
-+  deptry,
-+  dncil,
-+  dnfile,
-+  fetchFromGitHub,
-+  humanize,
-+  ida-netnode,
-+  ida-settings,
-+  jschema-to-python,
-+  msgspec,
-+  mypy-protobuf,
-+  mypy,
-+  networkx,
-+  pefile,
-+  protobuf,
-+  psutil,
-+  pydantic,
-+  pyelftools,
-+  pyghidra,
-+  pygithub,
-+  pytest-instafail,
-+  pytest-sugar,
-+  pytestCheckHook,
-+  python-flirt,
-+  pyyaml,
-+  requests,
-+  rich,
-+  ruamel-yaml,
-+  sarif-om,
-+  setuptools-scm,
-+  setuptools,
-+  stix2,
-+  types-colorama,
-+  types-protobuf,
-+  types-psutil,
-+  types-pyyaml,
-+  types-requests,
-+  viv-utils,
-+  vivisect,
-+  writableTmpDirAsHomeHook,
-+  xmltodict,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "capa";
-+  version = "9.4.0";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mandiant";
-+    repo = "capa";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-h9ML+TJe9NprBEy4W7XKahmUTM0d4vY0zIFs6MxYzZ8=";
-+    fetchSubmodules = true;
-+  };
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [
-+    colorama
-+    dncil
-+    dnfile
-+    humanize
-+    ida-netnode
-+    ida-settings
-+    msgspec
-+    networkx
-+    pefile
-+    protobuf
-+    pydantic
-+    pyelftools
-+    python-flirt
-+    pyyaml
-+    rich
-+    ruamel-yaml
-+    viv-utils
-+    vivisect
-+    xmltodict
-+  ];
-+
-+  optional-dependencies = {
-+    ghidra = [ pyghidra ];
-+    scripts = [
-+      jschema-to-python
-+      psutil
-+      requests
-+      sarif-om
-+      stix2
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pygithub
-+    pytestCheckHook
-+    pytest-instafail
-+    pytest-sugar
-+    types-colorama
-+    types-protobuf
-+    types-psutil
-+    types-pyyaml
-+    types-requests
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  pythonImportsCheck = [ "capa" ];
-+
-+  disabledTests = [
-+    # AssertionError
-+    "test_is_dev_environment"
-+    "test_rule_cache_dev_environment"
-+    "test_scripts"
-+    "test_binexport_scripts"
-+  ];
-+
-+  meta = {
-+    description = "Tool to identify capabilities in executable files";
-+    homepage = "https://github.com/mandiant/capa";
-+    changelog = "https://github.com/mandiant/capa/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "capa";
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 226b9a9593ab..e5da98b403e0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2508,6 +2508,8 @@ self: super: with self; {
- 
-   cantools = callPackage ../development/python-modules/cantools { };
- 
-+  capa = callPackage ../development/python-modules/capa { };
-+
-   capstone = callPackage ../development/python-modules/capstone { inherit (pkgs) capstone; };
- 
-   capstone_4 = callPackage ../development/python-modules/capstone/4.nix {
+GitHub: https://github.com/NixOS/nixpkgs/pull/527592
+base-commit: 13431a172abc01f65a98eecdead9565257603d4c
