@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libical: 3.0.20 -> 4.0.2
-Date: Wed, 03 Jun 2026 17:38:46 +0000
-Message-ID: <527664.reopened.1780508326@nixpkgs.nixlore.dev>
-In-Reply-To: <527664@nixpkgs.nixlore.dev>
-References: <527664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aapt: switch to finalAttrs pattern
+Date: Wed, 03 Jun 2026 17:40:30 +0000
+Message-ID: <527619.r4421175431@nixpkgs.nixlore.dev>
+In-Reply-To: <527619@nixpkgs.nixlore.dev>
+References: <527619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527664
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527619#pullrequestreview-4421175431
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
