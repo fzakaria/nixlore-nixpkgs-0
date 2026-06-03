@@ -1,54 +1,53 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.augeas: migrate to pyproject
-Date: Wed, 03 Jun 2026 14:59:52 +0000
-Message-ID: <527606.patch.51e463b04620@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.augeas: convert to finalAttrs
+Date: Wed, 03 Jun 2026 14:59:53 +0000
+Message-ID: <527606.patch.212e75a8b427@nixpkgs.nixlore.dev>
 In-Reply-To: <527606@nixpkgs.nixlore.dev>
 References: <527606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527606/commits/51e463b04620c4f14778b9a67814dd2ed485e987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527606/commits/212e75a8b427bdaa063935c593df5ea91f4f7947
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/augeas/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/augeas/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/augeas/default.nix b/pkgs/development/python-modules/augeas/default.nix
-index fe208bb26a78..bc3345864013 100644
+index bc3345864013..fb8f8fbf3252 100644
 --- a/pkgs/development/python-modules/augeas/default.nix
 +++ b/pkgs/development/python-modules/augeas/default.nix
-@@ -7,11 +7,12 @@
-   augeas,
-   cffi,
+@@ -9,7 +9,7 @@
    pkgs, # for libxml2
-+  setuptools,
+   setuptools,
  }:
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "augeas";
    version = "1.2.0";
--  format = "setuptools";
-+  pyproject = true;
- 
+   pyproject = true;
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "hercules-team";
-@@ -20,6 +21,8 @@ buildPythonPackage rec {
+     repo = "python-augeas";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
      hash = "sha256-Lq8ckra3sqN38zo1d5JsEq6U5TtLKRmqysoWNwR9J9A=";
    };
  
-+  build-system = [ setuptools ];
-+
-   nativeBuildInputs = [ pkg-config ];
+@@ -37,10 +37,10 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "augeas" ];
  
-   buildInputs = [
-@@ -27,7 +30,7 @@ buildPythonPackage rec {
-     pkgs.libxml2
-   ];
- 
--  propagatedBuildInputs = [ cffi ];
-+  dependencies = [ cffi ];
- 
-   nativeCheckInputs = [ unittestCheckHook ];
- 
+   meta = {
+-    changelog = "https://github.com/hercules-team/python-augeas/releases/tag/v${version}";
++    changelog = "https://github.com/hercules-team/python-augeas/releases/tag/v${finalAttrs.version}";
+     description = "Pure python bindings for augeas";
+     homepage = "https://github.com/hercules-team/python-augeas";
+     license = lib.licenses.lgpl2Plus;
+     platforms = lib.platforms.unix;
+   };
+-}
++})
