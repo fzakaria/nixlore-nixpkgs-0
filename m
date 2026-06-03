@@ -1,37 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gsasl: 2.2.2 -> 2.2.3
+Subject: [PATCH 1/1] isolate: 2.3 -> 2.5
 Date: Wed, 03 Jun 2026 18:00:36 +0000
-Message-ID: <527673.patch.0804b469356e@nixpkgs.nixlore.dev>
-In-Reply-To: <527673@nixpkgs.nixlore.dev>
-References: <527673@nixpkgs.nixlore.dev>
+Message-ID: <527674.patch.91052f123336@nixpkgs.nixlore.dev>
+In-Reply-To: <527674@nixpkgs.nixlore.dev>
+References: <527674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527673/commits/0804b469356ea66d67aff99f5a96a03fa0a04c6e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527674/commits/91052f123336bfaca0afa2164c9ca6b55d310708
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 51fa6640319cf2e3acdac60f21e4e555fd1f2793)
 ---
- pkgs/by-name/gs/gsasl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/is/isolate/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gs/gsasl/package.nix b/pkgs/by-name/gs/gsasl/package.nix
-index eb7fccdd294f..c34d638c5163 100644
---- a/pkgs/by-name/gs/gsasl/package.nix
-+++ b/pkgs/by-name/gs/gsasl/package.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/by-name/is/isolate/package.nix b/pkgs/by-name/is/isolate/package.nix
+index 69891ad0a845..f06812ddb73d 100644
+--- a/pkgs/by-name/is/isolate/package.nix
++++ b/pkgs/by-name/is/isolate/package.nix
+@@ -8,17 +8,18 @@
+   systemdLibs,
+   installShellFiles,
+   nixosTests,
++  libseccomp,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gsasl";
--  version = "2.2.2";
-+  version = "2.2.3";
+   pname = "isolate";
+-  version = "2.3";
++  version = "2.5";
  
-   src = fetchurl {
-     url = "mirror://gnu/gsasl/gsasl-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-QejkQmSOzK9kWdmtk9SxhTC5bI6vUOPzQlMu8nXv87o=";
-+    sha256 = "sha256-/uNsZqwS0y078pp7Na2PREt5lv42m52l02/WrmScaOs=";
+   src = fetchFromGitHub {
+     owner = "ioi";
+     repo = "isolate";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-z/23k6F9XHbJDFld9tjIafUZzbUDEWAnbLvAoaEAilQ=";
++    hash = "sha256-a6FQxyClE9cXB0wHV0Z4kjYY6S1+mUE4ReroOifNjKg=";
    };
  
+   nativeBuildInputs = [
+@@ -30,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
    buildInputs = [
+     libcap.dev
+     systemdLibs.dev
++    libseccomp
+   ];
+ 
+   patches = [
