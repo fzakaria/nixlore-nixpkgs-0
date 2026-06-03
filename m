@@ -1,52 +1,52 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dosbox-x: 2026.05.02 -> 2026.06.02
-Date: Wed, 03 Jun 2026 13:46:08 +0000
-Message-ID: <527572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dosbox-x: 2026.05.02 -> 2026.06.02
+Date: Wed, 03 Jun 2026 13:46:09 +0000
+Message-ID: <527572.patch.0f13fa609357@nixpkgs.nixlore.dev>
+In-Reply-To: <527572@nixpkgs.nixlore.dev>
+References: <527572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527572/commits/0f13fa609357d9dac40804daaf17e820a69f4b45
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/joncampbell123/dosbox-x/releases/tag/dosbox-x-v2026.06.02
-
-Ran `dosbox-x.passthru.updateScript` for `version` and `src.hash` updates.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527572
-base-commit: 970a6817ad2924d24001d8c49322e92291963305
+ pkgs/by-name/do/dosbox-x/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/do/dosbox-x/package.nix b/pkgs/by-name/do/dosbox-x/package.nix
+index 2eccc69103a0..c09e3235c70f 100644
+--- a/pkgs/by-name/do/dosbox-x/package.nix
++++ b/pkgs/by-name/do/dosbox-x/package.nix
+@@ -29,13 +29,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dosbox-x";
+-  version = "2026.05.02";
++  version = "2026.06.02";
+ 
+   src = fetchFromGitHub {
+     owner = "joncampbell123";
+     repo = "dosbox-x";
+     rev = "dosbox-x-v${finalAttrs.version}";
+-    hash = "sha256-4P6NH3LZgnV3CpakdKQhW+29hQl2Q30N5fScZgdk84E=";
++    hash = "sha256-60ZMaevTqYjHq6WrhKVQ8T8kfrQV7Auy59y3JFMHi5w=";
+   };
+ 
+   # sips is unavailable in sandbox, replacing with imagemagick breaks build due to wrong Foundation propagation(?) so don't generate resolution variants
+@@ -88,12 +88,10 @@ stdenv.mkDerivation (finalAttrs: {
+   # Tests for SDL_net.h for modem & IPX support, not automatically picked up due to being in SDL2 subdirectory
+   env.NIX_CFLAGS_COMPILE = "-I${lib.getDev SDL2_net}/include/SDL2";
+ 
+-  configureFlags = [ "--enable-sdl2" ];
++  configureFlags = [ (lib.strings.enableFeature true "sdl2") ];
+ 
+   enableParallelBuilding = true;
+ 
+-  hardeningDisable = [ "format" ]; # https://github.com/joncampbell123/dosbox-x/issues/4436
+-
+   # Build optional App Bundle target, which needs at least one arch-suffixed binary
+   postBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     cp src/dosbox-x src/dosbox-x-$(uname -m)
