@@ -1,15 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3-net: init at 3.2.0
-Date: Wed, 03 Jun 2026 20:51:11 +0000
-Message-ID: <527705.r4422691189@nixpkgs.nixlore.dev>
-In-Reply-To: <527705@nixpkgs.nixlore.dev>
-References: <527705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mastodon: 4.5.10 -> 4.5.11
+Date: Wed, 03 Jun 2026 20:51:14 +0000
+Message-ID: <527728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527705#pullrequestreview-4422691189
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527728
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overall looks sensible, will poke builds tomorrow when my builder is free again
+Bot-based backport to `release-26.05`, triggered by a label in #527548.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527728
+base-commit: 10beee49cb8246b3a8696c9debcc570fd38acfc4
