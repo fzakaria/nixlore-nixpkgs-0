@@ -1,43 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.kagglehub: 1.0.1 -> 1.0.2
-Date: Wed, 03 Jun 2026 01:49:49 +0000
-Message-ID: <527370.patch.760357d1cf46@nixpkgs.nixlore.dev>
-In-Reply-To: <527370@nixpkgs.nixlore.dev>
-References: <527370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] direwolf-unstable: 1.8.1-unstable-2026-03-18 -> 1.8.1-unstable-2026-05-27
+Date: Wed, 03 Jun 2026 01:51:06 +0000
+Message-ID: <527371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527370/commits/760357d1cf460c51594dc9fcf53c3d7a8c89faab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527371
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kaggle/kagglehub/compare/v1.0.1...v1.0.2
+Bot-based backport to `staging-26.05`, triggered by a label in #527343.
 
-Changelog: https://github.com/Kaggle/kagglehub/blob/v1.0.2/CHANGELOG.md
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/python-modules/kagglehub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/kagglehub/default.nix b/pkgs/development/python-modules/kagglehub/default.nix
-index d6a217d5dbea..db88d1797753 100644
---- a/pkgs/development/python-modules/kagglehub/default.nix
-+++ b/pkgs/development/python-modules/kagglehub/default.nix
-@@ -38,7 +38,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "kagglehub";
--  version = "1.0.1";
-+  version = "1.0.2";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -46,7 +46,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "Kaggle";
-     repo = "kagglehub";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HyPFGde1v++7Ef5dSLHLA2u2RfnlwM+63RAV+lulTjw=";
-+    hash = "sha256-a21HFUNU7zWGb0ZpXx8MSDVpgu7Ykx6SLbLaIO6wRm8=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/527371
+base-commit: 984b5ac11324f5245e24c670a6a388d8f99963d5
