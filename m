@@ -1,36 +1,61 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acpilight: migrate to finalAttrs, switch from sha256 to hash
+Subject: [PATCH 1/1] {palemoon-bin,palemoon-gtk2-bin}: 34.2.2 -> 34.3.0
 Date: Wed, 03 Jun 2026 18:01:08 +0000
-Message-ID: <527671.c4615316013@nixpkgs.nixlore.dev>
-In-Reply-To: <527671@nixpkgs.nixlore.dev>
-References: <527671@nixpkgs.nixlore.dev>
+Message-ID: <527675.patch.b765e8c67820@nixpkgs.nixlore.dev>
+In-Reply-To: <527675@nixpkgs.nixlore.dev>
+References: <527675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527671#issuecomment-4615316013
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527675/commits/b765e8c67820868f0f7412f0094211abe0371fc7
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 527671`
-Commit: [`3bdd947b4e93b9ea400e51c855cadd7c69cb3bc8`](https://github.com/NixOS/nixpkgs/commit/3bdd947b4e93b9ea400e51c855cadd7c69cb3bc8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bdd947b4e93b9ea400e51c855cadd7c69cb3bc8..pull/527671/head))
-Merge: [`5f742feb819d7a72129524749930abad129f1d7e`](https://github.com/NixOS/nixpkgs/commit/5f742feb819d7a72129524749930abad129f1d7e)
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26903091272
-
-
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+ pkgs/by-name/pa/palemoon-bin/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+diff --git a/pkgs/by-name/pa/palemoon-bin/package.nix b/pkgs/by-name/pa/palemoon-bin/package.nix
+index a64a54e92602..c43324e7d19a 100644
+--- a/pkgs/by-name/pa/palemoon-bin/package.nix
++++ b/pkgs/by-name/pa/palemoon-bin/package.nix
+@@ -5,7 +5,6 @@
+   alsa-lib,
+   autoPatchelfHook,
+   copyDesktopItems,
+-  dbus-glib,
+   # ffmpeg 7 not supported yet, results in MP4 playback being unavailable
+   # https://repo.palemoon.org/MoonchildProductions/UXP/issues/2523
+   ffmpeg_6,
+@@ -23,7 +22,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "palemoon-bin";
+-  version = "34.2.2";
++  version = "34.3.0";
+ 
+   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
+ 
+@@ -39,7 +38,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     alsa-lib
+-    dbus-glib
+     gtk2-x11
+     libxt
+     (lib.getLib stdenv.cc.cc)
+@@ -173,11 +171,11 @@ stdenv.mkDerivation (finalAttrs: {
+       {
+         gtk3 = fetchzip {
+           urls = urlRegionVariants "gtk3";
+-          hash = "sha256-KUlok5T+gf1qgRdivCx2uLijyO0bfurLHfrIgELK//A=";
++          hash = "sha256-yoZqZJLxgDIxIeyrn6VW6c6iKpU84ZDsJbCz3yf4gdU=";
+         };
+         gtk2 = fetchzip {
+           urls = urlRegionVariants "gtk2";
+-          hash = "sha256-iSQDrlLkTxHNFFZC5X/OKMem2Zk213it1Ki7ADw+Opg=";
++          hash = "sha256-QhrW1ZD1ouPvWJLvnIEMHgTViGNBshFlT6Ax0l0xGv8=";
+         };
+       };
+ 
