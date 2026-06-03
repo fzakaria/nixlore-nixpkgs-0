@@ -1,15 +1,21 @@
-From: "pinarruiz" <pinarruiz@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.12-3.12.13-doc
-Date: Wed, 03 Jun 2026 06:41:22 +0000
-Message-ID: <499166.c4609762394@nixpkgs.nixlore.dev>
-In-Reply-To: <499166@nixpkgs.nixlore.dev>
-References: <499166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] appium: init at 3.3.0
+Date: Wed, 03 Jun 2026 11:29:29 +0000
+Message-ID: <499472.c4611846950@nixpkgs.nixlore.dev>
+In-Reply-To: <499472@nixpkgs.nixlore.dev>
+References: <499472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499166#issuecomment-4609762394
-X-GitHub-Login: pinarruiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499472#issuecomment-4611846950
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be the cause of https://github.com/cachix/nixpkgs-python/issues/133 ?
+> hi @eyJhb, now I have!
+> 
+> I'll close this since your PR is better structured and older than this one. Let me know if there's anything I can help with on the pull request.
+> 
+> Regards!
+
+It would be cool if you could try it out, and see if it works for you as well. I have some plans on updating it to the latest version soon-ish. But until then, it would still be nice to know that potentially other people are using it. I should really rebase it against master again.
