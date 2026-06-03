@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.11] bettercap: 2.41.4 -> 2.41.7
-Date: Wed, 03 Jun 2026 08:28:29 +0000
-Message-ID: <522657.merged.1780475309@nixpkgs.nixlore.dev>
-In-Reply-To: <522657@nixpkgs.nixlore.dev>
-References: <522657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graphite: 0-unstable-2026-05-02 -> 0-unstable-2026-05-17
+Date: Wed, 03 Jun 2026 11:25:35 +0000
+Message-ID: <522711.merged.1780485935@nixpkgs.nixlore.dev>
+In-Reply-To: <522711@nixpkgs.nixlore.dev>
+References: <522711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522657
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522711
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 1e20d7f402b539dc998dc4e3b64dc6673d231884.
+Merged into master as af7bb79b4af945f6f095098afad880639053b32e.
