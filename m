@@ -1,51 +1,61 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "MoltenMonster" <MoltenMonster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code-log: init at 1.4.0
-Date: Wed, 03 Jun 2026 14:44:49 +0000
-Message-ID: <527586.c4613594844@nixpkgs.nixlore.dev>
-In-Reply-To: <527586@nixpkgs.nixlore.dev>
-References: <527586@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_songrec_0.6.7_=E2=86=92_0.7.3?=
+Date: Wed, 03 Jun 2026 14:45:23 +0000
+Message-ID: <527593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527586#issuecomment-4613594844
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527593
+X-GitHub-Login: MoltenMonster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 527586`
-Commit: [`be4282b91e78d9518257a7cfc72f0ddddbfa9e6e`](https://github.com/NixOS/nixpkgs/commit/be4282b91e78d9518257a7cfc72f0ddddbfa9e6e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/be4282b91e78d9518257a7cfc72f0ddddbfa9e6e..pull/527586/head))
-Merge: [`defd20c95aca2c4fe1c5ca15eff8452d0539b879`](https://github.com/NixOS/nixpkgs/commit/defd20c95aca2c4fe1c5ca15eff8452d0539b879)
+### Package name
 
-Logs: https://github.com/samestep/nixpkgs-review-gha/actions/runs/26892054252
+songrec
 
----
-### `x86_64-linux`
+### Upstream version
 
-  :white_check_mark: 1 package built:
+0.7.3
 
-- claude-code-log
+### Nixpkgs version
 
----
-### `aarch64-linux`
+0.6.7
 
-  :white_check_mark: 1 package built:
+### Changelog
 
-- claude-code-log
+_No response_
 
----
-### `x86_64-darwin` (sandbox = false)
+### Additional context
 
-  :white_check_mark: 1 package built:
+_No response_
 
-- claude-code-log
+### Notify maintainers
+
+@tcbravo
 
 ---
-### `aarch64-darwin` (sandbox = false)
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- claude-code-log
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/527593
