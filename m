@@ -1,106 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/91] python3Packages.bleak: 2.1.1 -> 3.0.2
-Date: Wed, 03 Jun 2026 02:53:02 +0000
-Message-ID: <527384.patch.3549319e9ef6@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/91] python3Packages.bluetooth-adapters: 2.1.1 -> 2.3.0
+Date: Wed, 03 Jun 2026 02:53:03 +0000
+Message-ID: <527384.patch.070ba5eb78a9@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/3549319e9ef68983e3e6bef5dcb57c94a85f6af6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/070ba5eb78a97963fa17a4dbc428e5318c7ac64f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hbldh/bleak/compare/v2.1.1...v3.0.2
-
-Changelog: https://github.com/hbldh/bleak/blob/v3.0.2/CHANGELOG.rst
+https://github.com/Bluetooth-Devices/bluetooth-adapters/releases/tag/v2.3.0
 ---
- .../python-modules/bleak/default.nix          | 31 +++++++------------
- 1 file changed, 11 insertions(+), 20 deletions(-)
+ .../python-modules/bluetooth-adapters/default.nix    | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
-index 9da47d95301b..b3be05444068 100644
---- a/pkgs/development/python-modules/bleak/default.nix
-+++ b/pkgs/development/python-modules/bleak/default.nix
-@@ -1,41 +1,35 @@
- {
-   lib,
-   stdenv,
--  buildPythonPackage,
--  fetchFromGitHub,
-   bluez,
--  pythonOlder,
--
--  # build-system
--  poetry-core,
--
--  # dependencies
-+  buildPythonPackage,
-   bumble,
-   dbus-fast,
-+  fetchFromGitHub,
-   pyobjc-core,
-   pyobjc-framework-CoreBluetooth,
-   pyobjc-framework-libdispatch,
--  typing-extensions,
--
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytestCheckHook,
-+  uv-build,
+diff --git a/pkgs/development/python-modules/bluetooth-adapters/default.nix b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+index 094a148bfeb0..2dc949d75601 100644
+--- a/pkgs/development/python-modules/bluetooth-adapters/default.nix
++++ b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+@@ -19,16 +19,16 @@
+   usb-devices,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "bleak";
+   pname = "bluetooth-adapters";
 -  version = "2.1.1";
-+  version = "3.0.2";
++  version = "2.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "hbldh";
-     repo = "bleak";
+     owner = "Bluetooth-Devices";
+     repo = "bluetooth-adapters";
 -    tag = "v${version}";
--    hash = "sha256-zplCwm0LxDTbNvjWK6VYEFe0Azd2ginkoPZpV7Tpv20=";
+-    hash = "sha256-M9Me+fTaw//wGVd9Ss9iYB7RMgfkxJZz2lT60lHe3Vg=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-I+nN3/KKF0PC9TO8SULXX1oOGUokYa2tlPVfEJ/0mbY=";
++    hash = "sha256-r/qDwlIVa7VBkhepmuFqwtlJ7WYUTiYRKikhURTgLH8=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.10.9,<0.11.0" "uv_build" \
-       --replace-fail "ignore:Couldn't import C tracer:coverage.exceptions.CoverageWarning" ""
-   ''
-   # bleak checks BlueZ's version with a call to `bluetoothctl --version`
-@@ -46,7 +40,7 @@ buildPythonPackage rec {
-         '"${lib.getExe' bluez "bluetoothctl"}"'
-   '';
- 
--  build-system = [ poetry-core ];
-+  build-system = [ uv-build ];
- 
-   dependencies = [
-   ]
-@@ -57,9 +51,6 @@ buildPythonPackage rec {
-     pyobjc-core
-     pyobjc-framework-CoreBluetooth
-     pyobjc-framework-libdispatch
--  ]
--  ++ lib.optionals (pythonOlder "3.12") [
--    typing-extensions
-   ];
- 
-   nativeCheckInputs = [
-@@ -74,9 +65,9 @@ buildPythonPackage rec {
+   outputs = [
+@@ -68,8 +68,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Bluetooth Low Energy platform agnostic client";
-     homepage = "https://github.com/hbldh/bleak";
--    changelog = "https://github.com/hbldh/bleak/blob/${src.tag}/CHANGELOG.rst";
-+    changelog = "https://github.com/hbldh/bleak/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     maintainers = [ ];
+     description = "Tools to enumerate and find Bluetooth Adapters";
+     homepage = "https://github.com/Bluetooth-Devices/bluetooth-adapters";
+-    changelog = "https://github.com/Bluetooth-Devices/bluetooth-adapters/releases/tag/${src.tag}";
++    changelog = "https://github.com/Bluetooth-Devices/bluetooth-adapters/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     teams = [ lib.teams.home-assistant ];
    };
 -}
 +})
