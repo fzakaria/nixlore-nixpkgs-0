@@ -1,43 +1,24 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencloud.idp-web: fix after #487046
-Date: Wed, 03 Jun 2026 10:48:44 +0000
-Message-ID: <527513.patch.064da749a3b2@nixpkgs.nixlore.dev>
-In-Reply-To: <527513@nixpkgs.nixlore.dev>
-References: <527513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] boringssl: 0.20260508.0 -> 0.20260526.0
+Date: Wed, 03 Jun 2026 10:48:56 +0000
+Message-ID: <527514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527513/commits/064da749a3b2e5bfc46f10c1a53a9a1a42e9eb5e
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527514
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencloud/idp-web.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #527188.
 
-diff --git a/pkgs/by-name/op/opencloud/idp-web.nix b/pkgs/by-name/op/opencloud/idp-web.nix
-index 45b2a07eaf65..0b31c9cbc460 100644
---- a/pkgs/by-name/op/opencloud/idp-web.nix
-+++ b/pkgs/by-name/op/opencloud/idp-web.nix
-@@ -31,16 +31,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   ];
- 
-   postBuild = ''
--    mkdir -p assets/identifier/static
--    cp -v src/images/favicon.svg assets/identifier/static/favicon.svg
--    cp -v src/images/icon-lilac.svg assets/identifier/static/icon-lilac.svg
-+    mkdir -p services/idp/assets/identifier/static
-+    cp -v services/idp/src/images/favicon.svg services/idp/assets/identifier/static/favicon.svg
-+    cp -v services/idp/src/images/icon-lilac.svg services/idp/assets/identifier/static/icon-lilac.svg
-   '';
- 
-   installPhase = ''
-     runHook preInstall
- 
-     mkdir $out
--    cp -r assets $out
-+    cp -r services/idp/assets $out
- 
-     runHook postInstall
-   '';
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527514
+base-commit: e648a594e08390d2d19ed917e4a5c2d3bb59dc9c
