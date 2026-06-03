@@ -1,72 +1,85 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/91] home-assistant.intents: 2026.5.5 -> 2026.6.1
-Date: Wed, 03 Jun 2026 02:53:57 +0000
-Message-ID: <527384.patch.cf9390a2aebc@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/91] python3Packages.konnected: drop
+Date: Wed, 03 Jun 2026 02:53:58 +0000
+Message-ID: <527384.patch.f58d9581abb2@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/cf9390a2aebc1f16f2b5ed3cb7531d0dccd55eb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/f58d9581abb28f7feaa3a897ed0022082fddfb9e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We hack around the missing release. I don't expect the actual relase to
-differ.
+https://www.home-assistant.io/blog/2026/06/03/release-20266/#farewell-to-the-following
+https://support.konnected.io/migrating-from-konnected-legacy-home-assistant-integration-to-esphome
 ---
- pkgs/servers/home-assistant/intents.nix | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ .../python-modules/konnected/default.nix      | 31 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 33 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/konnected/default.nix
 
-diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
-index cf44ab63cb3b..98b12fd38dbb 100644
---- a/pkgs/servers/home-assistant/intents.nix
-+++ b/pkgs/servers/home-assistant/intents.nix
-@@ -19,19 +19,37 @@
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/konnected/default.nix b/pkgs/development/python-modules/konnected/default.nix
+deleted file mode 100644
+index c2e11edc4e83..000000000000
+--- a/pkgs/development/python-modules/konnected/default.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  aiohttp,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "konnected";
+-  version = "1.2.0";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "b8b4e15c3228b01c9fad3651e09fea1654357ae8c333096e759a1b7d0eb4e789";
+-  };
+-
+-  propagatedBuildInputs = [ aiohttp ];
+-
+-  # no tests implemented
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "konnected" ];
+-
+-  meta = {
+-    description = "Async Python library for interacting with Konnected home automation controllers";
+-    homepage = "https://github.com/konnected-io/konnected-py";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ dotlambda ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 956e0c98dd1c..73cd88b2530f 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -301,6 +301,7 @@ mapAliases {
+   Keras = throw "'Keras' has been renamed to/replaced by 'keras'"; # Converted to throw 2025-10-29
+   keyrings-passwordstore = throw "keyrings-passwordstore has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-03
+   kivy-garden-modernmenu = throw "kivy-garden-modernmenu has been removed as it's abandoned since 2019"; # added 2025-05-25
++  konnected = throw "konnected has been removed, because the home-assistant integration that required it has been deprecated and removed. See https://support.konnected.io/migrating-from-konnected-legacy-home-assistant-integration-to-esphome."; # Added 2026-06-04
+   langchain-standard-tests = throw "'langchain-standard-tests' has been renamed to/replaced by 'langchain-tests'"; # Converted to throw 2025-10-29
+   langchainplus-sdk = throw "'langchainplus-sdk' has been renamed to/replaced by 'langsmith'"; # Converted to throw 2025-10-29
+   lazr_config = throw "'lazr_config' has been renamed to/replaced by 'lazr-config'"; # Converted to throw 2025-10-29
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 934d1890bda9..0a520d04c1f0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8507,8 +8507,6 @@ self: super: with self; {
  
-+let
-+  intents = fetchFromGitHub {
-+    owner = "OHF-Voice";
-+    repo = "intents";
-+    rev = "4178d174018d408209879c44e98aa150335a1656";
-+    hash = "sha256-xMH3lZaI4sSvicSMFaGCeYlcr5SrhA8nB/krrN0kyQo=";
-+  };
-+in
-+
- buildPythonPackage (finalAttrs: {
-   pname = "home-assistant-intents";
--  version = "2026.5.5";
-+  version = "2026.6.1";
-   pyproject = true;
+   kombu = callPackage ../development/python-modules/kombu { };
  
-   src = fetchFromGitHub {
-     owner = "OHF-Voice";
-     repo = "intents-package";
--    tag = finalAttrs.version;
-+    # https://github.com/OHF-Voice/intents-package/issues/14
-+    tag = "2026.5.5";
-     fetchSubmodules = true;
-     hash = "sha256-R6PPZSiDiFvB+lNxyuIHwMIgpQvVI0oqrucnw4jnYNU=";
-   };
+-  konnected = callPackage ../development/python-modules/konnected { };
+-
+   kopf = callPackage ../development/python-modules/kopf { };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '2026.5.5' '2026.6.1'
-+
-+    rm -rf intents
-+    ln -sf ${intents} intents
-+  '';
-+
-   build-system = [
-     setuptools
- 
-@@ -63,6 +81,7 @@ buildPythonPackage (finalAttrs: {
-     changelog = "https://github.com/OHF-Voice/intents-package/releases/tag/${finalAttrs.src.tag}";
-     description = "Intents to be used with Home Assistant";
-     homepage = "https://github.com/OHF-Voice/intents-package";
-+    # https://github.com/OHF-Voice/intents-package/issues/12
-     license = lib.licenses.cc-by-40;
-     teams = [ lib.teams.home-assistant ];
-   };
+   korean-lunar-calendar = callPackage ../development/python-modules/korean-lunar-calendar { };
