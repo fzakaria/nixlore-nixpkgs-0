@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro-cli: 2.4.1 -> 2.5.1
-Date: Wed, 03 Jun 2026 11:01:54 +0000
-Message-ID: <527495.c4611637723@nixpkgs.nixlore.dev>
-In-Reply-To: <527495@nixpkgs.nixlore.dev>
-References: <527495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.scp: migrate to pyproject
+Date: Wed, 03 Jun 2026 11:02:46 +0000
+Message-ID: <527468.rc3347926763@nixpkgs.nixlore.dev>
+In-Reply-To: <527468.rc3347447391@nixpkgs.nixlore.dev>
+References: <527468@nixpkgs.nixlore.dev> <527468.rc3347447391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527495#issuecomment-4611637723
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527468#discussion_r3347926763
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jamesward wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/scp/default.nix b/pkgs/development/python-modules/scp/default.nix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jamesward is a maintainer of all touched packages on the master branch.
+This is something I've seen multiple times. If think the declaration of the test server more as a documentation purpose...weirdly.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+In this case, I would prefer to have a `passthru.test` exposed that we could actually run
