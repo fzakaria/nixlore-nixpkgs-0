@@ -1,51 +1,32 @@
-From: "andrew-field" <andrew-field@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revive: 1.11.0 -> 1.15.0
-Date: Sun, 31 May 2026 09:48:07 +0000
-Message-ID: <510296.c4586333565@nixpkgs.nixlore.dev>
-In-Reply-To: <510296@nixpkgs.nixlore.dev>
-References: <510296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inventree: 1.2.6 -> 1.3.0
+Date: Wed, 03 Jun 2026 09:00:32 +0000
+Message-ID: <510271.r4416998322@nixpkgs.nixlore.dev>
+In-Reply-To: <510271@nixpkgs.nixlore.dev>
+References: <510271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510296#issuecomment-4586333565
-X-GitHub-Login: andrew-field
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510271#pullrequestreview-4416998322
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 510296`
-Commit: [`f983beed685b64db591e5c36dd053678813b5da1`](https://github.com/NixOS/nixpkgs/commit/f983beed685b64db591e5c36dd053678813b5da1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f983beed685b64db591e5c36dd053678813b5da1..pull/510296/head))
-Merge: [`c6bd61ffabd13d7577fc154baacc2f875c9b7309`](https://github.com/NixOS/nixpkgs/commit/c6bd61ffabd13d7577fc154baacc2f875c9b7309)
-
-Logs: https://github.com/andrew-field/nixpkgs-review-gha/actions/runs/26709173376
+Command: `nixpkgs-review pr 510271`
+Commit: `183ac51d1f7d559bfadefede0c1efb7a54d282a0`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- revive
+- inventree
+- inventree.dist
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- revive
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- revive
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- revive
+Reviewed-by: numinit <numinit@users.noreply.github.com>
