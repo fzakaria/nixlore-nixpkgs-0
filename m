@@ -1,73 +1,58 @@
 From: "Ian Mitchell" <mitchell.ian.2001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] supercollider: add convert KeyboardModifiers to an integer type patch
-Date: Wed, 03 Jun 2026 18:30:19 +0000
-Message-ID: <527684.patch.068cd9dfef91@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] sc3-plugins: 3.13.0 -> 3.14.0
+Date: Wed, 03 Jun 2026 18:30:20 +0000
+Message-ID: <527684.patch.2a72e808cd85@nixpkgs.nixlore.dev>
 In-Reply-To: <527684@nixpkgs.nixlore.dev>
 References: <527684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527684/commits/068cd9dfef9125286705fba3fdf24b84c497293b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527684/commits/2a72e808cd854b429ed2b8ad4317dff217396d8f
 X-GitHub-Login: pretentiousUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to an update with Qt 6.10, SuperCollider 3.14 is technically only
-able to work with 6.2 <= Qt <= 6.9. This patch allows SC 3.14.1 to work
-with Qt 6.11, which is the current version in the nixpkgs repository.
+https://github.com/supercollider/sc3-plugins/releases/tag/Version-3.14.0
 ---
- .../interpreters/supercollider/default.nix    | 30 +++++++++++--------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+ .../supercollider/plugins/sc3-plugins.nix     | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
-index 28cfcbcaa568..877cf34ccb2b 100644
---- a/pkgs/development/interpreters/supercollider/default.nix
-+++ b/pkgs/development/interpreters/supercollider/default.nix
-@@ -30,29 +30,35 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix b/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
+index b3d5df6ac587..5dd3e9695392 100644
+--- a/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
++++ b/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
+@@ -11,24 +11,24 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sc3-plugins";
+-  version = "3.13.0";
++  version = "3.14.0";
  
    src = fetchurl {
-     url = "https://github.com/supercollider/supercollider/releases/download/Version-${version}/SuperCollider-${version}-Source.tar.bz2";
--    sha256 = "sha256:ee640c68777ae697682066ce5c4a8b7e56c5b223e76c79c13b5be5387ee55bb2";
-+    sha256 = "sha256-7mQMaHd65pdoIGbOXEqLflbFsiPnbHnBO1vlOH7lW7I=";
+     url = "https://github.com/supercollider/sc3-plugins/releases/download/Version-${version}/sc3-plugins-${version}-Source.tar.bz2";
+-    sha256 = "sha256-+N7rhh1ALipy21HUC0jEQ2kCYbWlOveJg9TPe6dnF6I=";
++    sha256 = "sha256-CW9JVVdgeITg2/0TLprw1V8WW4VhBmCN2Ns8XmiZKh0=";
    };
  
    patches = [
-     # add support for SC_DATA_DIR and SC_PLUGIN_DIR env vars to override compile-time values
-     # ./supercollider-3.12.0-env-dirs.patch
- 
--    # Fixes the build with CMake 4
-+    # add support for Qt 6.11 in SuperCollider 3.14.1
-     (fetchpatch {
--      url = "https://github.com/supercollider/supercollider/commit/7d1f3fbe54e122889489a2f60bbc6cd6bb3bce28.patch";
--      hash = "sha256-gyE0B2qTbj0ppbLlYTMa2ooY3FHzzIrdrpWYr81Hy1Y=";
-+      url = "https://github.com/supercollider/supercollider/commit/e997e47890a9cee137756dede664811a58dbf85a.patch";
-+      hash = "sha256-Koh5CwkedDEXwvSFyZSrdKyVIKpX7nPrIcsr2FXaejo=";
-     })
- 
--    # Fixes the build with GCC 15
--    (fetchpatch {
--      url = "https://github.com/supercollider/supercollider/commit/edfac5e24959b12286938a9402326e521c2d2b63.patch";
--      hash = "sha256-8DNCO5VEX6V0Q29A/v5tFC7u835bwNHvcNlZzmS0ADg=";
+-    (fetchpatch2 {
+-      url = "https://github.com/supercollider/sc3-plugins/commit/3dc56bf7fcc1f2261afc13f96da762b78bcbfa51.patch";
+-      hash = "sha256-lvXvGunfmjt6i+XPog14IKdnH1Qk8vefxplSDkXXXHU=";
 -    })
-+    # # Fixes the build with CMake 4
-+    # (fetchpatch {
-+    #   url = "https://github.com/supercollider/supercollider/commit/7d1f3fbe54e122889489a2f60bbc6cd6bb3bce28.patch";
-+    #   hash = "sha256-gyE0B2qTbj0ppbLlYTMa2ooY3FHzzIrdrpWYr81Hy1Y=";
++    # (fetchpatch2 {
++    #   url = "https://github.com/supercollider/sc3-plugins/commit/3dc56bf7fcc1f2261afc13f96da762b78bcbfa51.patch";
++    #   hash = "sha256-lvXvGunfmjt6i+XPog14IKdnH1Qk8vefxplSDkXXXHU=";
 +    # })
-+
-+    # # Fixes the build with GCC 15
-+    # (fetchpatch {
-+    #   url = "https://github.com/supercollider/supercollider/commit/edfac5e24959b12286938a9402326e521c2d2b63.patch";
-+    #   hash = "sha256-8DNCO5VEX6V0Q29A/v5tFC7u835bwNHvcNlZzmS0ADg=";
+ 
+     # Fix build with GCC 15
+-    (fetchpatch2 {
+-      url = "https://github.com/supercollider/sc3-plugins/commit/deaa55a7204bedf65a2000a463ae87a481bf3eb8.patch";
+-      hash = "sha256-d8+4ZmedAwVt/AlU/YKqQF+80shEa8DiPnvMwJtW/RM=";
+-    })
++    # (fetchpatch2 {
++    #   url = "https://github.com/supercollider/sc3-plugins/commit/deaa55a7204bedf65a2000a463ae87a481bf3eb8.patch";
++    #   hash = "sha256-d8+4ZmedAwVt/AlU/YKqQF+80shEa8DiPnvMwJtW/RM=";
 +    # })
    ];
  
--  # postPatch = ''
--  #   substituteInPlace common/sc_popen.cpp --replace '/bin/sh' '${runtimeShell}'
--  # '';
-+  postPatch = ''
-+    substituteInPlace common/sc_popen.cpp --replace '/bin/sh' '${runtimeShell}'
-+  '';
- 
    strictDeps = true;
- 
