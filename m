@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jianpu-ly: 1.868 -> 1.869
-Date: Wed, 03 Jun 2026 19:57:17 +0000
-Message-ID: <527471.r4422261527@nixpkgs.nixlore.dev>
-In-Reply-To: <527471@nixpkgs.nixlore.dev>
-References: <527471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nosql-workbench: 3.13.0 -> 3.20.2
+Date: Wed, 03 Jun 2026 20:01:56 +0000
+Message-ID: <527192.c4616244557@nixpkgs.nixlore.dev>
+In-Reply-To: <527192@nixpkgs.nixlore.dev>
+References: <527192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527471#pullrequestreview-4422261527
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527192#issuecomment-4616244557
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 527192`
+Commit: `866f98103b693a2ebec63d240ae22c0c575ec1ab`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nosql-workbench
