@@ -1,60 +1,73 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/91] python3Packages.python-bsblan: 5.2.1 -> 6.0.1
-Date: Wed, 03 Jun 2026 02:53:32 +0000
-Message-ID: <527384.patch.257c9f43347c@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/91] python3Packages.python-join-api: 0.0.9 -> 0.1.1
+Date: Wed, 03 Jun 2026 02:53:33 +0000
+Message-ID: <527384.patch.322427c365e2@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/257c9f43347cf4d9b7ebd29c301a859101f26c7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/322427c365e206915ddc6a98cbf75349cf5306b8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/liudger/python-bsblan/releases/tag/v6.0.1
+https://github.com/nkgilley/python-join-api/releases/tag/0.1.1
 ---
- pkgs/development/python-modules/python-bsblan/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-join-api/default.nix               | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-bsblan/default.nix b/pkgs/development/python-modules/python-bsblan/default.nix
-index efcce1b04d49..9ddb062c5429 100644
---- a/pkgs/development/python-modules/python-bsblan/default.nix
-+++ b/pkgs/development/python-modules/python-bsblan/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/python-join-api/default.nix b/pkgs/development/python-modules/python-join-api/default.nix
+index 7d40949ba733..b27ac6795a2f 100644
+--- a/pkgs/development/python-modules/python-join-api/default.nix
++++ b/pkgs/development/python-modules/python-join-api/default.nix
+@@ -1,20 +1,23 @@
+ {
    lib,
-   aiohttp,
-   aresponses,
--  backoff,
-+  python-backoff,
    buildPythonPackage,
-   fetchFromGitHub,
-   hatchling,
-@@ -19,14 +19,14 @@
+-  fetchPypi,
++  fetchFromGitHub,
+   setuptools,
+   flask,
+   requests,
++  yarl,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "python-bsblan";
--  version = "5.2.1";
-+  version = "6.0.1";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "python-join-api";
+-  version = "0.0.9";
++  version = "0.1.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "liudger";
-     repo = "python-bsblan";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wK6r1fWXpbPVpUqLaLRjKKB2beXftdHujRL4pq3bhjc=";
-+    hash = "sha256-4ds/zYedmdLA7zLe2KoJ4DMzHJC8459KjZIJlHrfWEQ=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-FGqOqOd9VVH9hxMqYH7M10W+g5tpImxs+K4AHJJZRaE=";
++  src = fetchFromGitHub {
++    owner = "nkgilley";
++    repo = "python-join-api";
++    tag = finalAttrs.version;
++    hash = "sha256-sT/IS7UshXSVaonegvcn4u2a8CNCRiiovcQ8uAyfU1Q=";
    };
  
-   postPatch = ''
-@@ -40,9 +40,9 @@ buildPythonPackage (finalAttrs: {
- 
+   build-system = [ setuptools ];
+@@ -22,6 +25,7 @@ buildPythonPackage rec {
    dependencies = [
-     aiohttp
--    backoff
-     packaging
-     pydantic
-+    python-backoff
-     yarl
+     flask
+     requests
++    yarl
    ];
  
+   pythonImportsCheck = [ "pyjoin" ];
+@@ -30,9 +34,10 @@ buildPythonPackage rec {
+   doCheck = false;
+ 
+   meta = {
++    changelog = "https://github.com/nkgilley/python-join-api/releases/tag/${finalAttrs.src.tag}";
+     description = "Python API for interacting with Join by joaoapps";
+     homepage = "https://github.com/nkgilley/python-join-api";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.jamiemagee ];
+   };
+-}
++})
