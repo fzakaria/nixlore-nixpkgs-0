@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] linux/common-config: drop X86_AMD_PSTATE_DYNAMIC_EPP
-Date: Wed, 03 Jun 2026 10:29:32 +0000
-Message-ID: <527506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux/common-config: drop X86_AMD_PSTATE_DYNAMIC_EPP
+Date: Wed, 03 Jun 2026 10:29:33 +0000
+Message-ID: <527506.patch.62f3b525b24b@nixpkgs.nixlore.dev>
+In-Reply-To: <527506@nixpkgs.nixlore.dev>
+References: <527506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527506/commits/62f3b525b24ba30949084f8e8d88965c4d0c58fb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #527504.
+was removed in https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=e4e9b7b38d5db2cc6a8770bc0596bb8b36b92b1f
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ac21d7583b0af61081c41eb0f5988d371f81bf36)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527506
-base-commit: b3d6cbd55fa3348de8a559aa5cfaa2e7d3c84af1
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index d1734a2b32c5..840e8ab5861b 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -185,7 +185,6 @@ let
+       X86_INTEL_LPSS = yes;
+       X86_INTEL_PSTATE = yes;
+       X86_AMD_PSTATE = whenAtLeast "5.17" yes;
+-      X86_AMD_PSTATE_DYNAMIC_EPP = whenAtLeast "7.1" yes;
+       # Intel DPTF (Dynamic Platform and Thermal Framework) Support
+       ACPI_DPTF = yes;
+ 
