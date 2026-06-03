@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pims: fix tests
-Date: Wed, 03 Jun 2026 00:16:20 +0000
-Message-ID: <526365.merged.1780445780@nixpkgs.nixlore.dev>
-In-Reply-To: <526365@nixpkgs.nixlore.dev>
-References: <526365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _1password-gui: update.sh - Linux version check and macOS beta handling improvements
+Date: Wed, 03 Jun 2026 00:35:50 +0000
+Message-ID: <526473.c4608095351@nixpkgs.nixlore.dev>
+In-Reply-To: <526473@nixpkgs.nixlore.dev>
+References: <526473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526365
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526473#issuecomment-4608095351
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a570f5d1362a1534d5ebbb3981bc2696658356d.
+@khaneliman gentle ping on this as well.
