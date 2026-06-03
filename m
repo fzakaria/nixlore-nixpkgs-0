@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syswatch: 0.7.0 -> 0.7.1
-Date: Wed, 03 Jun 2026 19:47:17 +0000
-Message-ID: <527551.merged.1780516037@nixpkgs.nixlore.dev>
-In-Reply-To: <527551@nixpkgs.nixlore.dev>
-References: <527551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: use finalAttrs in binary-file-toolkit derivation
+Date: Wed, 03 Jun 2026 19:48:15 +0000
+Message-ID: <527149.r4422195708@nixpkgs.nixlore.dev>
+In-Reply-To: <527149@nixpkgs.nixlore.dev>
+References: <527149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527551
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527149#pullrequestreview-4422195708
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 131b9b8de95b09b4566c872904323cf52a661e60.
+Approved.
+
+Looks good, although I don't think I can merge this.
+
+Reviewed-by: timschumi <timschumi@users.noreply.github.com>
