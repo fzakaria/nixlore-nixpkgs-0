@@ -1,13 +1,13 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pnpm: switch to nodejs-slim
-Date: Wed, 03 Jun 2026 10:49:57 +0000
-Message-ID: <514575.rc3347849816@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 11:36:33 +0000
+Message-ID: <514575.rc3348113819@nixpkgs.nixlore.dev>
 In-Reply-To: <514575.rc3347340028@nixpkgs.nixlore.dev>
 References: <514575@nixpkgs.nixlore.dev> <514575.rc3347340028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514575#discussion_r3347849816
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514575#discussion_r3348113819
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,5 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +      nodejs_24
 > +    ];
 
-I'm leaning towards separating it to a new PR, but probably either is fine.
-For the new PR case, I can open it after this, please but back `nodejs_24` for now.
+> please but back `nodejs_24` for now.
+
+Not sure what you mean, I think I've reverted all the changes in that file
