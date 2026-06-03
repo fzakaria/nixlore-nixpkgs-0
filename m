@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: 20.3.2 -> 20.3.3
-Date: Tue, 02 Jun 2026 23:26:26 +0000
-Message-ID: <523454.merged.1780442786@nixpkgs.nixlore.dev>
-In-Reply-To: <523454@nixpkgs.nixlore.dev>
-References: <523454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt: 1.11.2 -> 1.12.2
+Date: Wed, 03 Jun 2026 05:20:46 +0000
+Message-ID: <523208.c4609321551@nixpkgs.nixlore.dev>
+In-Reply-To: <523208@nixpkgs.nixlore.dev>
+References: <523208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523454
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523208#issuecomment-4609321551
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e55e69a3819a20558d3c5d03576678d749c3dd94.
+We might want to update 26.11 to 1.11.3 instead.
