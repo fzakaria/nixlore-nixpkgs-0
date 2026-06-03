@@ -1,67 +1,93 @@
-From: "tbutterbot" <tbutterbot@users.noreply.github.com>
+From: "rokokol" <rokokol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isolate: 2.3 -> 2.5
-Date: Wed, 03 Jun 2026 18:06:54 +0000
-Message-ID: <527674.c4615363313@nixpkgs.nixlore.dev>
-In-Reply-To: <527674@nixpkgs.nixlore.dev>
-References: <527674@nixpkgs.nixlore.dev>
+Subject: bambu-studio: crash when dragging .stl onto plate (hyprland)
+Date: Wed, 03 Jun 2026 18:10:46 +0000
+Message-ID: <527678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527674#issuecomment-4615363313
-X-GitHub-Login: tbutterbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527678
+X-GitHub-Login: rokokol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 527674`
-Commit: [`91052f123336bfaca0afa2164c9ca6b55d310708`](https://github.com/NixOS/nixpkgs/commit/91052f123336bfaca0afa2164c9ca6b55d310708) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91052f123336bfaca0afa2164c9ca6b55d310708..pull/527674/head))
-Merge: [`47e8b9f3565eb54bcc0c04670c1dd384c1f8c86f`](https://github.com/NixOS/nixpkgs/commit/47e8b9f3565eb54bcc0c04670c1dd384c1f8c86f)
+### Describe the bug
 
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/26903384252
+When I try to drag a .stl or .svg file onto the plate, the program first hangs, then crashes in ~10 seconds. If I use the button to add the file, everything works fine
 
-Download packages from cache:
+### Steps to reproduce
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-527674-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/skfrp4c23f8f5iykg9jd3d65vcy0244z-isolate-2.5
+1. Open  bambu-studio
+2. Drag any file onto the plate
+
+### Expected behaviour
+
+The file appears on the plate
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+❯  bambu-studio                                on  master [!] took 7s330ms 󱎫 at 21:08 󰃰 
+[2026-06-03 21:08:49.702820] [0x00007b38540fe9c0] [trace]   Initializing StaticPrintConfigs
+
+(bambu-studio:41665): Gtk-WARNING **: 21:08:50.173: Theme parsing error: gtk.css:1048:16: 'border-spacing' is not a valid property name
+
+(bambu-studio:41665): Gtk-CRITICAL **: 21:08:52.475: gtk_window_resize: assertion 'width > 0' failed
+
+(bambu-studio:41665): Gtk-CRITICAL **: 21:08:52.480: gtk_window_resize: assertion 'width > 0' failed
+
+(bambu-studio:41665): Gtk-CRITICAL **: 21:08:52.480: gtk_window_resize: assertion 'width > 0' failed
+1. lo    : 127.0.0.1
+2. eno1  : 192.168.0.106
+3. docker0: 10.10.0.1
+4. amn0  : 10.8.1.4
+
+use_count = 4
+[1]    41665 segmentation fault (core dumped)  bambu-studio
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-527674-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/k9lcfvbmqqkvlvy3w2v4mh5cq41qp5sw-isolate-2.5
-```
----
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+### Additional context
 
-- isolate
+_No response_
 
----
-### `aarch64-linux`
+### System metadata
 
-  :white_check_mark: 1 package built:
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.33, NixOS, 26.11 (Zokor), 26.11.20260531.331800d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - nixpkgs: `/nix/store/3a2vdn5i7vd2wl654xs8nb52jf1v6cbh-source`
 
-- isolate
+### Notify maintainers
+
+@zhaofengli @dsluijk @MiniHarinn
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/issues/527678
