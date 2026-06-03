@@ -1,85 +1,52 @@
-From: "Jules Lamur" <contact@juleslamur.fr>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/qemu-vm: expose only the store closure in VMs with nix-substore
-Date: Wed, 03 Jun 2026 21:51:08 +0000
-Message-ID: <527752.patch.0de4d3c0a15e@nixpkgs.nixlore.dev>
-In-Reply-To: <527752@nixpkgs.nixlore.dev>
-References: <527752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] installIconsHook: init
+Date: Wed, 03 Jun 2026 21:54:03 +0000
+Message-ID: <527753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527752/commits/0de4d3c0a15e69bfeba076436e8532098c33f742
-X-GitHub-Login: jlamur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527753
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduce a new `virtualisation.mountHostNixStoreClosureOnly` boolean
-option.
+## Things done
 
-This option makes use of `nix-substore` to bind-mount, at runtime, the
-closure of the VM in a user and mount namespace.
+There are so many ad-hoc icon installation things in various postInstall hooks. So here's my take on a hook for automating it.
 
-It is a great security / privacy improvement as a VM built this way can
-no longer access the host's store.
+I picked transito as an example package just by luck of the draw after a ripgrep.
 
-In the future, NixOS containers could also use `nix-substore` in the same
-way to improve their security.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 38 +++++++++++++++++++++++-
- 1 file changed, 37 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 895c503bf558..e3681f25de80 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -339,7 +339,30 @@ let
- 
-     # Start virtiofsd workers.
-     # Note: using --sandboxing namespace would break permissions.
--    ${lib.concatLines (lib.mapAttrsToList (tag: share: ''
-+    # TODO: Use "--nix-store ${builtins.storeDir}" once its implemented
-+    ${lib.concatLines (lib.mapAttrsToList (tag: share:
-+    if (tag == "nix-store" && cfg.mountHostNixStoreClosureOnly) then ''
-+      # For the nix-store, we use unshare to create a user namespace. That
-+      # makes the store owned by nobody:nogroup (65534:65534).
-+      # Some services fail to start and Nix would certainly fail at some point
-+      # if we left the store that way.
-+      # We use virtiofsd to translate nobody:nogroup to 0:0, so that the store
-+      # files are owned by root in the guest.
-+      unshare -U -m -r -- \
-+        ${pkgs.nix-substore}/bin/nix-substore \
-+          --mount-path "$TMPDIR/nix-substore" \
-+          --closure-file "${regInfo}/store-paths" -- \
-+          ${pkgs.virtiofsd}/bin/virtiofsd \
-+            --socket-path "$TMPDIR/virtiofsd-${tag}.sock" \
-+            --shared-dir "$TMPDIR/nix-substore" \
-+            --thread-pool-size "$(nproc)" \
-+            --translate-uid "host:65534:0:1" \
-+            --translate-gid "host:65534:0:1" \
-+            --sandbox none \
-+            ${lib.optionalString share.readOnly "--readonly"} \
-+            --no-announce-submounts \
-+              &
-+    '' else ''
-       ${pkgs.virtiofsd}/bin/virtiofsd \
-         --socket-path "$TMPDIR/virtiofsd-${tag}.sock" \
-         --shared-dir "${share.source}" \
-@@ -900,6 +923,19 @@ in
-       defaultText = literalExpression "!cfg.useNixStoreImage && !cfg.useBootLoader";
-       description = ''
-         Mount the host Nix store as a virtiofsd mount.
-+
-+        Enable the option {option}`virtualisation.mountHostNixStoreClosureOnly`
-+        to mount only the closure used by the VM.
-+      '';
-+    };
-+
-+    virtualisation.mountHostNixStoreClosureOnly = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Expose only the closure referenced by the VM in the Nix store mounted
-+        from the host.
-+        This avoids exposing store paths unrelated to the VM inside the guest.
-       '';
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/527753
+base-commit: f1f4412c829e58998131c6b17c3051fe64ca0b81
