@@ -1,17 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strictdoc: 0.21.1 -> 0.22.0
-Date: Wed, 03 Jun 2026 08:33:19 +0000
-Message-ID: <527445.c4610498061@nixpkgs.nixlore.dev>
-In-Reply-To: <527445@nixpkgs.nixlore.dev>
-References: <527445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: add patches for user limit and free banner removal
+Date: Wed, 03 Jun 2026 08:35:08 +0000
+Message-ID: <527064.merged.1780475708@nixpkgs.nixlore.dev>
+In-Reply-To: <527064@nixpkgs.nixlore.dev>
+References: <527064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527445#issuecomment-4610498061
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527064
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`strictdoc` binary does what it is supposed to.
-
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as c8560a2e8ad260841c482fe30731087b92f2223e.
