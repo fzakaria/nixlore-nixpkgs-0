@@ -1,15 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] musescore: fix qtdeclarative crash
-Date: Wed, 03 Jun 2026 13:34:11 +0000
-Message-ID: <527324.merged.1780493651@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 13:37:07 +0000
+Message-ID: <527324.c4612909877@nixpkgs.nixlore.dev>
 In-Reply-To: <527324@nixpkgs.nixlore.dev>
 References: <527324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527324
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527324#issuecomment-4612909877
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 246aad81ad0617d8400ba89509755f15848cfbc1.
+Haha I have a nixpkgs-review comming :upside_down_face: 
+https://github.com/hatch01/nixpkgs-review-gha/actions/runs/26887734123/job/79304686065
