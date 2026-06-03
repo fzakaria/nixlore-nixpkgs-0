@@ -1,343 +1,117 @@
 From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/mautrix-telegram: migrate to bridgev2
-Date: Wed, 03 Jun 2026 15:12:29 +0000
-Message-ID: <527617.patch.335ba73f4f00@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/mautrix-telegram: document removal of Python-based bridge
+Date: Wed, 03 Jun 2026 15:12:30 +0000
+Message-ID: <527617.patch.7a6d7aa39f9a@nixpkgs.nixlore.dev>
 In-Reply-To: <527617@nixpkgs.nixlore.dev>
 References: <527617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527617/commits/335ba73f4f002430b37829a8378b25ccb93599bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527617/commits/7a6d7aa39f9aad45c1c84e56622dc7dc59d15a64
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/matrix/mautrix-telegram.nix      | 281 ++++++------------
- 1 file changed, 95 insertions(+), 186 deletions(-)
+ doc/release-notes/rl-2605.section.md          |  2 ++
+ nixos/doc/manual/redirects.json               |  9 ++++++++
+ .../manual/release-notes/rl-2605.section.md   |  1 +
+ .../services/matrix/mautrix-telegram.md       | 22 +++++++++++++++++++
+ .../services/matrix/mautrix-telegram.nix      | 12 ++++++----
+ 5 files changed, 42 insertions(+), 4 deletions(-)
+ create mode 100644 nixos/modules/services/matrix/mautrix-telegram.md
 
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index a4a436186729..2959df535db2 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -260,6 +260,8 @@
+ 
+ - The `man-pages` package's outputs have been split. The manual pages are installed into the `man` output, which is installed by default. Binaries (including `diffman-git`, `mansect`, `pdfman`, and `sortman`) are installed into the `out` output, which is not installed by default.
+ 
++- The `mautrix-telegram` package has been upgraded to the new bridgev2 implementation of Mautrix bridges. This is not a drop-in replacement and will need manual reconfiguration to set up. Refer to [the official release announcement](https://mau.fi/blog/2026-04-mautrix-release/). The old Python bridge has been dropped from nixpkgs as it has not been maintained for a while.
++
+ - All Log4Shell vulnerability scanners were removed, as they were all unmaintained upstream and are no longer relevant given that the vulnerability has been fixed upstream for several years.
+ 
+ - Plugins for the JetBrains IDEs have been removed from Nixpkgs.
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 5f9265ab667d..88d81d8a294d 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -65,6 +65,15 @@
+   "module-services-keycloak-unix-socket": [
+     "index.html#module-services-keycloak-unix-socket"
+   ],
++  "module-services-mautrix-telegram": [
++    "index.html#module-services-mautrix-telegram"
++  ],
++  "module-services-mautrix-telegram-configuration": [
++    "index.html#module-services-mautrix-telegram-configuration"
++  ],
++  "module-services-mautrix-telegram-migrate": [
++    "index.html#module-services-mautrix-telegram-migrate"
++  ],
+   "module-services-tandoor-recipes-migrating-media-option-move": [
+     "index.html#module-services-tandoor-recipes-migrating-media-option-move",
+     "index.html#module-services-tandoor-recipes-migrating-media-option-1"
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index 70c6cdd2d0d6..cc04104dc084 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -290,6 +290,7 @@ of pulling the upstream container image from Docker Hub. If you want the old beh
+ - `services.eintopf` has been renamed to [services.lauti](#opt-services.lauti.enable) to align with upstream re-brand as a community online calendar.
+ 
+ - `services.oauth2-proxy.clientSecret` and `services.oauth2-proxy.cookie.secret` have been replaced with [](#opt-services.oauth2-proxy.clientSecretFile) and [](#opt-services.oauth2-proxy.cookie.secretFile) respectively. This was done to ensure secrets don't get made world-readable.
++- `services.mautrix-telegram` has been adapted to support the new Go implementation of Mautrix-Telegram. Reconfiguration of the bridge is neccesary. Support for the old Python bridge has been dropped from NixOS as it has not been maintained for a while. Refer to [the official release announcement](https://mau.fi/blog/2026-04-mautrix-release/).
+ 
+ - [`services.grafana.settings.security.secret_key`](#opt-services.grafana.settings.security.secret_key) doesn't have a
+   default value anymore. Please generate your own key or hard-code the old one ("SW2YcwTIb9zpOOhoPsMm") explicitly.
+diff --git a/nixos/modules/services/matrix/mautrix-telegram.md b/nixos/modules/services/matrix/mautrix-telegram.md
+new file mode 100644
+index 000000000000..9b178b3b7e65
+--- /dev/null
++++ b/nixos/modules/services/matrix/mautrix-telegram.md
+@@ -0,0 +1,22 @@
++# Mautrix-Telegram {#module-services-mautrix-telegram}
++
++[Mautrix-Telegram](https://github.com/mautrix/telegram) is a Matrix-Telegram puppeting bridge.
++
++## Configuration {#module-services-mautrix-telegram-configuration}
++
++1. Set [](#opt-services.mautrix-telegram.enable) to `true`. The service will use
++   SQLite by default.
++2. To create your configuration check the default configuration for
++   [](#opt-services.mautrix-telegram.settings). To obtain the complete default
++   configuration, run `nix-shell -p mautrix-telegram --run "mautrix-telegram -e"`.
++
++::: {.warning}
++Mautrix-Telegram allows for some options like `network.api_hash`,
++`appservice.as_token`, and `appservice.hs_token`. Since these values should
++not be world-readable, set them using [](#opt-services.mautrix-telegram.environmentFile).
++:::
++
++## Migrating from the Python version {#module-services-mautrix-telegram-migrate}
++
++Migrating from a pre-bridgev2 setup is not possible. See also:
++[the official release announcement](https://mau.fi/blog/2026-04-mautrix-release/).
 diff --git a/nixos/modules/services/matrix/mautrix-telegram.nix b/nixos/modules/services/matrix/mautrix-telegram.nix
-index efb966223136..9f4c14e5f275 100644
+index 9f4c14e5f275..fefb49308ed5 100644
 --- a/nixos/modules/services/matrix/mautrix-telegram.nix
 +++ b/nixos/modules/services/matrix/mautrix-telegram.nix
-@@ -4,147 +4,93 @@
-   lib,
-   ...
- }:
-+
- let
-   dataDir = "/var/lib/mautrix-telegram";
-   registrationFile = "${dataDir}/telegram-registration.yaml";
-+
-   cfg = config.services.mautrix-telegram;
--  settingsFormat = pkgs.formats.json { };
--  settingsFileUnsubstituted = settingsFormat.generate "mautrix-telegram-config.json" cfg.settings;
--  settingsFile = "${dataDir}/config.json";
- 
-+  settingsFormat = pkgs.formats.yaml { };
-+  settingsFile = settingsFormat.generate "mautrix-telegram-config.yaml" cfg.settings;
-+  runtimeSettingsFile = "${dataDir}/config.yaml";
- in
- {
--  options = {
--    services.mautrix-telegram = {
--      enable = lib.mkEnableOption "Mautrix-Telegram, a Matrix-Telegram hybrid puppeting/relaybot bridge";
--
--      package = lib.mkPackageOption pkgs "mautrix-telegram" { };
--
--      settings = lib.mkOption rec {
--        apply = lib.recursiveUpdate default;
--        inherit (settingsFormat) type;
--        default = {
--          homeserver = {
--            software = "standard";
--          };
--
--          appservice = rec {
--            database = "sqlite:///${dataDir}/mautrix-telegram.db";
--            database_opts = { };
--            hostname = "0.0.0.0";
--            port = 8080;
--            address = "http://localhost:${toString port}";
--          };
--
--          bridge = {
--            permissions."*" = "relaybot";
--            relaybot.whitelist = [ ];
--            double_puppet_server_map = { };
--            login_shared_secret_map = { };
--          };
--
--          logging = {
--            version = 1;
--
--            formatters.precise.format = "[%(levelname)s@%(name)s] %(message)s";
--
--            handlers.console = {
--              class = "logging.StreamHandler";
--              formatter = "precise";
--            };
--
--            loggers = {
--              mau.level = "INFO";
--              telethon.level = "INFO";
--
--              # prevent tokens from leaking in the logs:
--              # https://github.com/tulir/mautrix-telegram/issues/351
--              aiohttp.level = "WARNING";
--            };
--
--            # log to console/systemd instead of file
--            root = {
--              level = "INFO";
--              handlers = [ "console" ];
--            };
--          };
-+  options.services.mautrix-telegram = {
-+    enable = lib.mkEnableOption "Mautrix-Telegram, a Matrix-Telegram hybrid puppeting/relaybot bridge";
-+
-+    package = lib.mkPackageOption pkgs "mautrix-telegram" { };
-+
-+    settings = lib.mkOption rec {
-+      apply = lib.recursiveUpdate default;
-+      inherit (settingsFormat) type;
-+      default = {
-+        homeserver.software = "standard";
-+
-+        appservice = rec {
-+          database = "sqlite:///${dataDir}/mautrix-telegram.db?_txlock=immediate";
-+          database_opts = { };
-+          hostname = "127.0.0.1";
-+          port = 29317;
-+          address = "http://${hostname}:${toString port}";
-         };
--        example = lib.literalExpression ''
--          {
--            homeserver = {
--              address = "http://localhost:8008";
--              domain = "public-domain.tld";
--            };
--
--            appservice.public = {
--              prefix = "/public";
--              external = "https://public-appservice-address/public";
--            };
--
--            bridge.permissions = {
--              "example.com" = "full";
--              "@admin:example.com" = "admin";
--            };
--            telegram = {
--              connection.use_ipv6 = true;
--            };
--          }
--        '';
--        description = ''
--          {file}`config.yaml` configuration as a Nix attribute set.
--          Configuration options should match those described in
--          [example-config.yaml](https://github.com/mautrix/telegram/blob/master/mautrix_telegram/example-config.yaml).
- 
--          Secret tokens should be specified using {option}`environmentFile`
--          instead of this world-readable attribute set.
--        '';
-+        env_config_prefix = "MAUTRIX_TELEGRAM_";
-       };
-+      description = ''
-+        {file}`config.yaml` configuration as a Nix attribute set.
- 
--      environmentFile = lib.mkOption {
--        type = lib.types.nullOr lib.types.path;
--        default = null;
--        description = ''
--          File containing environment variables to be passed to the mautrix-telegram service,
--          in which secret tokens can be specified securely by defining values for e.g.
--          `MAUTRIX_TELEGRAM_APPSERVICE_AS_TOKEN`,
--          `MAUTRIX_TELEGRAM_APPSERVICE_HS_TOKEN`,
--          `MAUTRIX_TELEGRAM_TELEGRAM_API_ID`,
--          `MAUTRIX_TELEGRAM_TELEGRAM_API_HASH` and optionally
--          `MAUTRIX_TELEGRAM_TELEGRAM_BOT_TOKEN`.
-+        Secret tokens should be specified using {option}`environmentFile`
-+        instead of this world-readable attribute set.
- 
--          These environment variables can also be used to set other options by
--          replacing hierarchy levels by `.`, converting the name to uppercase
--          and prepending `MAUTRIX_TELEGRAM_`.
--          For example, the first value above maps to
--          {option}`settings.appservice.as_token`.
-+        You can find an example of this configuration by running
-+        `nix-shell -p mautrix-signal --run "mautrix-signal -e"`.
-+        Alternatively, you can combine the [bridgev2 example config](https://github.com/mautrix/go/blob/main/bridgev2/matrix/mxmain/example-config.yaml)
-+        and the [Telegram-specific example config](https://github.com/mautrix/telegram/blob/main/pkg/connector/example-config.yaml) yourself,
-+        but it's better to let the bridge do the combining.
-+      '';
-+    };
- 
--          The environment variable values can be prefixed with `json::` to have
--          them be parsed as JSON. For example, `login_shared_secret_map` can be
--          set as follows:
--          `MAUTRIX_TELEGRAM_BRIDGE_LOGIN_SHARED_SECRET_MAP=json::{"example.com":"secret"}`.
--        '';
--      };
-+    environmentFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-+      default = null;
-+      description = ''
-+        File containing environment variables to be passed to the mautrix-telegram service,
-+        in which secret tokens can be specified securely by defining values for e.g.
-+        `MAUTRIX_TELEGRAM_APPSERVICE__AS_TOKEN`,
-+        `MAUTRIX_TELEGRAM_APPSERVICE__HS_TOKEN`,
-+        `MAUTRIX_TELEGRAM_NETWORK__API_ID` and
-+        `MAUTRIX_TELEGRAM_NETWORK__API_HASH`.
-+
-+        {option}`settings.env_config_prefix` controls the prefix of the environment variables
-+        as shown above. All variables with this prefix must map to valid config fields, otherwise
-+        the bridge will not start. Nesting in variable names is represented with a dot (`.`).
-+        If there are no dots in the name, two underscores (`__`) are replaced with a dot, e.g.
-+        if the prefix is set to `BRIDGE_`, then `BRIDGE_APPSERVICE__AS_TOKEN` will set
-+        `appservice.as_token`. `BRIDGE_appservice.as_token` would work as well, but can't be set
-+        in a shell as easily.
-+      '';
-+    };
- 
--      serviceDependencies = lib.mkOption {
--        type = with lib.types; listOf str;
--        default = lib.optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit;
--        defaultText = lib.literalExpression ''
--          lib.optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit
--        '';
--        description = ''
--          List of Systemd services to require and wait for when starting the application service.
--        '';
--      };
-+    serviceDependencies = lib.mkOption {
-+      type = with lib.types; listOf str;
-+      default = lib.optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit;
-+      defaultText = lib.literalExpression ''
-+        lib.optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit
-+      '';
-+      description = ''
-+        List of Systemd services to require and wait for when starting the application service.
-+      '';
-+    };
- 
--      registerToSynapse = lib.mkOption {
--        type = lib.types.bool;
--        default = config.services.matrix-synapse.enable;
--        defaultText = lib.literalExpression "config.services.matrix-synapse.enable";
--        description = ''
--          Whether to add the bridge's app service registration file to
--          `services.matrix-synapse.settings.app_service_config_files`.
--        '';
--      };
-+    registerToSynapse = lib.mkOption {
-+      type = lib.types.bool;
-+      default = config.services.matrix-synapse.enable;
-+      defaultText = lib.literalExpression "config.services.matrix-synapse.enable";
-+      description = ''
-+        Whether to add the bridge's app service registration file to
-+        `services.matrix-synapse.settings.app_service_config_files`.
-+      '';
+@@ -161,8 +161,12 @@ in
      };
    };
  
-@@ -177,53 +123,10 @@ in
-         pkgs.ffmpeg-headless
-       ];
- 
--      # mautrix-telegram tries to generate a dotfile in the home directory of
--      # the running user if using a postgresql database:
--      #
--      #  File "python3.10/site-packages/asyncpg/connect_utils.py", line 257, in _dot_postgre>
--      #    return (pathlib.Path.home() / '.postgresql' / filename).resolve()
--      #  File "python3.10/pathlib.py", line 1000, in home
--      #    return cls("~").expanduser()
--      #  File "python3.10/pathlib.py", line 1440, in expanduser
--      #    raise RuntimeError("Could not determine home directory.")
--      # RuntimeError: Could not determine home directory.
--      environment.HOME = dataDir;
--
-+      # The settings file needs to be writable at runtime, otherwise the bridge will not start
-       preStart = ''
--        # substitute the settings file by environment variables
--        # in this case read from EnvironmentFile
--        test -f '${settingsFile}' && rm -f '${settingsFile}'
--        old_umask=$(umask)
--        umask 0177
--        ${pkgs.envsubst}/bin/envsubst \
--          -o '${settingsFile}' \
--          -i '${settingsFileUnsubstituted}'
--        umask $old_umask
--
--        # generate the appservice's registration file if absent
--        if [ ! -f '${registrationFile}' ]; then
--          ${cfg.package}/bin/mautrix-telegram \
--            --generate-registration \
--            --config='${settingsFile}' \
--            --registration='${registrationFile}'
--        fi
--
--        old_umask=$(umask)
--        umask 0177
--        # 1. Overwrite registration tokens in config
--        #    is set, set it as the login shared secret value for the configured
--        #    homeserver domain.
--        ${pkgs.yq}/bin/yq -s '.[0].appservice.as_token = .[1].as_token
--          | .[0].appservice.hs_token = .[1].hs_token
--          | .[0]' \
--          '${settingsFile}' '${registrationFile}' > '${settingsFile}.tmp'
--        mv '${settingsFile}.tmp' '${settingsFile}'
--
--        umask $old_umask
--      ''
--      + lib.optionalString (cfg.package ? alembic) ''
--        # run automatic database init and migration scripts
--        ${cfg.package.alembic}/bin/alembic -x config='${settingsFile}' upgrade head
-+        cp ${settingsFile} ${runtimeSettingsFile}
-+        chmod 660 ${runtimeSettingsFile}
-       '';
- 
-       serviceConfig = {
-@@ -231,23 +134,29 @@ in
-         Group = "mautrix-telegram";
-         Type = "simple";
-         Restart = "always";
--
--        ProtectSystem = "strict";
--        ProtectHome = true;
--        ProtectKernelTunables = true;
--        ProtectKernelModules = true;
--        ProtectControlGroups = true;
--
--        PrivateTmp = true;
--        WorkingDirectory = cfg.package; # necessary for the database migration scripts to be found
-+        WorkingDirectory = dataDir;
-         StateDirectory = baseNameOf dataDir;
-         UMask = "0027";
-         EnvironmentFile = cfg.environmentFile;
--
--        ExecStart = ''
--          ${cfg.package}/bin/mautrix-telegram \
--            --config='${settingsFile}'
--        '';
-+        ExecStart = "${lib.getExe cfg.package} --config='${runtimeSettingsFile}'";
-+        MemoryDenyWriteExecute = true;
-+        PrivateDevices = true;
-+        PrivateTmp = true;
-+        ProtectHome = true;
-+        ProtectSystem = "strict";
-+        ProtectControlGroups = true;
-+        RestrictSUIDSGID = true;
-+        RestrictRealtime = true;
-+        LockPersonality = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelTunables = true;
-+        ProtectHostname = true;
-+        ProtectKernelModules = true;
-+        PrivateUsers = true;
-+        ProtectClock = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallErrorNumber = "EPERM";
-+        SystemCallFilter = "@system-service";
-       };
-     };
-   };
+-  meta.maintainers = with lib.maintainers; [
+-    euxane
+-    vskilet
+-  ];
++  meta = {
++    doc = ./mautrix-telegram.md;
++    maintainers = with lib.maintainers; [
++      bartoostveen
++      euxane
++      vskilet
++    ];
++  };
+ }
