@@ -1,15 +1,17 @@
-From: "leonklingele" <leonklingele@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-25.11 iteration 7 - 2026-05-25
-Date: Wed, 03 Jun 2026 10:22:32 +0000
-Message-ID: <524014.c4611338676@nixpkgs.nixlore.dev>
-In-Reply-To: <524014@nixpkgs.nixlore.dev>
-References: <524014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: create uninitialized /etc/machine-id with readonly /etc/
+Date: Wed, 03 Jun 2026 11:47:16 +0000
+Message-ID: <523894.r4418168325@nixpkgs.nixlore.dev>
+In-Reply-To: <523894@nixpkgs.nixlore.dev>
+References: <523894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014#issuecomment-4611338676
-X-GitHub-Login: leonklingele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523894#pullrequestreview-4418168325
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we get https://github.com/NixOS/nixpkgs/pull/527289 included? @vcunat
+Approved.
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
