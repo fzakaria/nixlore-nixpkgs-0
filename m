@@ -1,67 +1,71 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/91] python3Packages.uiprotect: 10.4.1 -> 10.17.0
-Date: Wed, 03 Jun 2026 02:53:40 +0000
-Message-ID: <527384.patch.63827e7b4a49@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/91] python3Packages.upb-lib: 0.6.1 -> 0.7.2
+Date: Wed, 03 Jun 2026 02:53:41 +0000
+Message-ID: <527384.patch.b9ab8c9d32d9@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/63827e7b4a4925a6f6fae9ca66adf94e15058f9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/b9ab8c9d32d9b45a37bede547253ced552ee286f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/uilibs/uiprotect/blob/v10.17.0/CHANGELOG.md
+https://github.com/gwww/upb-lib/releases/tag/0.7.0
+https://github.com/gwww/upb-lib/releases/tag/0.7.1
+https://github.com/gwww/upb-lib/releases/tag/0.7.2
 ---
- .../development/python-modules/uiprotect/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ .../python-modules/upb-lib/default.nix           | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
-index 76410087c29f..44222a54167b 100644
---- a/pkgs/development/python-modules/uiprotect/default.nix
-+++ b/pkgs/development/python-modules/uiprotect/default.nix
-@@ -9,6 +9,7 @@
-   # dependencies
-   aiofiles,
-   aiohttp,
-+  aiozoneinfo,
-   av,
-   convertertools,
-   dateparser,
-@@ -38,26 +39,33 @@
+diff --git a/pkgs/development/python-modules/upb-lib/default.nix b/pkgs/development/python-modules/upb-lib/default.nix
+index 49755902d145..aa7de4d10ca3 100644
+--- a/pkgs/development/python-modules/upb-lib/default.nix
++++ b/pkgs/development/python-modules/upb-lib/default.nix
+@@ -3,28 +3,28 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   hatchling,
+-  pyserial-asyncio-fast,
+   pytestCheckHook,
+   pytz,
++  serialx,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "uiprotect";
--  version = "10.4.1";
-+  version = "10.17.0";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "upb-lib";
+-  version = "0.6.1";
++  version = "0.7.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "uilibs";
-     repo = "uiprotect";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-J9SVsExFQMxUQSONsB6G8rb0nIu3sNKtHmiMdy6jpqk=";
-+    hash = "sha256-q02gSnEruUM1sF4LnMWwqNRzbFhZRRxTZ3pAuRb+XDc=";
+     owner = "gwww";
+     repo = "upb-lib";
+-    tag = version;
+-    hash = "sha256-tjmsg8t2/WEjnRHyqN2lxsAgfISV1uAnhmq2dXAG15A=";
++    tag = finalAttrs.version;
++    hash = "sha256-J7jE/r+NkuzZxI4EnECH0HSnje2RqkZanEL8L5rUP1k=";
    };
  
-   build-system = [ poetry-core ];
- 
-   pythonRelaxDeps = [
-+    "orjson"
-+    "packaging"
-     "platformdirs"
-+    "propcache"
-     "pydantic"
-+    "pyjwt"
-+    "rich"
-+    "typer"
-   ];
+   build-system = [ hatchling ];
  
    dependencies = [
-     aiofiles
-     aiohttp
-+    aiozoneinfo
-     av
-     convertertools
-     dateparser
+-    pyserial-asyncio-fast
+     pytz
++    serialx
+   ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+@@ -34,8 +34,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library for interacting with UPB PIM";
+     homepage = "https://github.com/gwww/upb-lib";
+-    changelog = "https://github.com/gwww/upb-lib/releases/tag/${src.tag}";
++    changelog = "https://github.com/gwww/upb-lib/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
