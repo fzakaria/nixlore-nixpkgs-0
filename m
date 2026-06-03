@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Oostveen" <tomoostveen.06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] github-desktop: link libexec/git-core into git wrapper
-Date: Wed, 03 Jun 2026 18:56:43 +0000
-Message-ID: <527690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] github-desktop: link libexec/git-core into git wrapper
+Date: Wed, 03 Jun 2026 18:56:44 +0000
+Message-ID: <527690.patch.1ce3eb217363@nixpkgs.nixlore.dev>
+In-Reply-To: <527690@nixpkgs.nixlore.dev>
+References: <527690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527690/commits/1ce3eb217363eed43e8e1a570614ed2125bfd4fa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #524960.
+needed so github-desktop's git wrapper (dugite) can find subcommands
+like `git-submodule` etc. Retrieve the full list with `ls -l $(nix build
+--print-out-paths nixpkgs#git)/libexec/git-core | grep -vE '( -> )?git$'
+| awk '{ print $7 }'`.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes #524797
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3fd65b2bc8d7de36d27d8a914e1ee7eb60506650)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527690
-base-commit: 2736f0d23ff9f690e5fc55c6ac4eae4040a234d0
+ pkgs/by-name/gi/github-desktop/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gi/github-desktop/package.nix b/pkgs/by-name/gi/github-desktop/package.nix
+index 9d08e9e35d65..faf4c121f472 100644
+--- a/pkgs/by-name/gi/github-desktop/package.nix
++++ b/pkgs/by-name/gi/github-desktop/package.nix
+@@ -101,9 +101,15 @@ stdenv.mkDerivation (finalAttrs: {
+     yarn --cwd app/node_modules/desktop-notifications run install
+ 
+     # use git from nixpkgs instead of an automatically downloaded one by dugite
+-    makeWrapper ${lib.getExe git} app/node_modules/dugite/git/bin/git \
++    gitRoot=app/node_modules/dugite/git
++    makeWrapper ${lib.getExe git} "$gitRoot/bin/git" \
+       --prefix PATH : ${lib.makeBinPath [ git-lfs ]}
+ 
++    mkdir -p "$gitRoot/libexec/git-core"
++
++    for script in ${git}/libexec/git-core/*; do
++      ln -s "$script" "$gitRoot/libexec/git-core/$(basename "$script")"
++    done
+ 
+     # exception: printenvz needs `node-gyp` configure first for some reason
+     pushd node_modules/printenvz
