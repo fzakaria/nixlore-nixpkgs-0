@@ -1,13 +1,13 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] beeper: harden postExtract for app.asar layout
-Date: Wed, 03 Jun 2026 20:15:59 +0000
-Message-ID: <525470.rc3351603409@nixpkgs.nixlore.dev>
-In-Reply-To: <525470.patch.affa33b18f6d@nixpkgs.nixlore.dev>
-References: <525470@nixpkgs.nixlore.dev> <525470.patch.affa33b18f6d@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 20:54:24 +0000
+Message-ID: <525470.rc3351861664@nixpkgs.nixlore.dev>
+In-Reply-To: <525470.rc3351603409@nixpkgs.nixlore.dev>
+References: <525470@nixpkgs.nixlore.dev> <525470.rc3351603409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525470#discussion_r3351603409
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525470#discussion_r3351861664
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    pkgs.libsecret
 > +    stdenv.cc.cc.lib
 
-why is this needed? for whatever reason i removed this the app still launches no problem
+you're absolutely right - removed
