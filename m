@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fjaraskupan: 2.3.3 -> 2.3.4
-Date: Wed, 03 Jun 2026 19:29:54 +0000
-Message-ID: <527366.r4422054697@nixpkgs.nixlore.dev>
-In-Reply-To: <527366@nixpkgs.nixlore.dev>
-References: <527366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 13.11.0 -> 13.21.0
+Date: Wed, 03 Jun 2026 19:34:18 +0000
+Message-ID: <527534.r4422090946@nixpkgs.nixlore.dev>
+In-Reply-To: <527534@nixpkgs.nixlore.dev>
+References: <527534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527366#pullrequestreview-4422054697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527534#pullrequestreview-4422090946
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
