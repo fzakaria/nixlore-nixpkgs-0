@@ -1,50 +1,55 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amiri: switch to finalAttrs
-Date: Wed, 03 Jun 2026 21:06:13 +0000
-Message-ID: <527737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amiri: switch to finalAttrs
+Date: Wed, 03 Jun 2026 21:06:14 +0000
+Message-ID: <527737.patch.ebc376c44519@nixpkgs.nixlore.dev>
+In-Reply-To: <527737@nixpkgs.nixlore.dev>
+References: <527737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527737/commits/ebc376c445199e2dbf2b074442cb74d3b773234d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-switch to finalAttrs, move out of treewide PR #524874
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Cursor Composer 2.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527737
-base-commit: 88a50f76803ce52b8a0623fbed134f03d86a55be
+ pkgs/by-name/am/amiri/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/am/amiri/package.nix b/pkgs/by-name/am/amiri/package.nix
+index 3419dd996661..d6dccaa14eee 100644
+--- a/pkgs/by-name/am/amiri/package.nix
++++ b/pkgs/by-name/am/amiri/package.nix
+@@ -4,12 +4,12 @@
+   fetchzip,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "amiri";
+   version = "1.003";
+ 
+   src = fetchzip {
+-    url = "https://github.com/aliftype/amiri/releases/download/${version}/Amiri-${version}.zip";
++    url = "https://github.com/aliftype/amiri/releases/download/${finalAttrs.version}/Amiri-${finalAttrs.version}.zip";
+     hash = "sha256-BsYPMBlRdzlkvyleZIxGDuGjmqhDlEJ4udj8zoKUSzA=";
+   };
+ 
+@@ -18,8 +18,8 @@ stdenvNoCC.mkDerivation rec {
+ 
+     mkdir -p $out/share/fonts/truetype
+     mv *.ttf $out/share/fonts/truetype/
+-    mkdir -p $out/share/doc/${pname}-${version}
+-    mv {*.html,*.txt,*.md} $out/share/doc/${pname}-${version}/
++    mkdir -p $out/share/doc/amiri-${finalAttrs.version}
++    mv {*.html,*.txt,*.md} $out/share/doc/amiri-${finalAttrs.version}/
+ 
+     runHook postInstall
+   '';
+@@ -31,4 +31,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ lib.maintainers.vbgl ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
