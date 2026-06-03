@@ -1,12 +1,12 @@
 From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] linuxPackages.nvidiaPackages: move the driver derivation into binaries.nix, find nvidia-settings data via XDG
-Date: Wed, 03 Jun 2026 15:51:20 +0000
-Message-ID: <519313.rc3349965148@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 16:04:59 +0000
+Message-ID: <519313.rc3350067895@nixpkgs.nixlore.dev>
 In-Reply-To: <519313.rc3325835772@nixpkgs.nixlore.dev>
 References: <519313@nixpkgs.nixlore.dev> <519313.rc3325835772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#discussion_r3349965148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#discussion_r3350067895
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      fetchFromGitHub {
 > +      fetchFromGithubOrNvidia {
 
-I can add a version number: 1 uses the old fetcher, 2 uses the new one, and the default is the former.
+I think a switch might be better.
