@@ -1,31 +1,19 @@
-From: "Drew Smirnoff" <me@andrinoff.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix: use buildGoLatestModule for matcha
-Date: Wed, 03 Jun 2026 13:09:18 +0000
-Message-ID: <527552.patch.e3861183e96e@nixpkgs.nixlore.dev>
-In-Reply-To: <527552@nixpkgs.nixlore.dev>
-References: <527552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] OpenRCT2: Allow Overriding Asset Sources
+Date: Wed, 03 Jun 2026 13:09:19 +0000
+Message-ID: <527361.r4418801536@nixpkgs.nixlore.dev>
+In-Reply-To: <527361@nixpkgs.nixlore.dev>
+References: <527361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527552/commits/e3861183e96e92bcc96bbab5fbe6c94ef54b26eb
-X-GitHub-Login: andrinoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527361#pullrequestreview-4418801536
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matcha/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/ma/matcha/package.nix b/pkgs/by-name/ma/matcha/package.nix
-index d53765f5df02..aebae96a5f20 100644
---- a/pkgs/by-name/ma/matcha/package.nix
-+++ b/pkgs/by-name/ma/matcha/package.nix
-@@ -10,7 +10,7 @@
-   versionCheckHook,
- }:
- 
--buildGoModule (finalAttrs: {
-+buildLatestGoModule (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "matcha";
+Thanks again!
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
