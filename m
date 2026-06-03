@@ -1,19 +1,31 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 9.8.0 -> 9.9.0
-Date: Wed, 03 Jun 2026 04:18:19 +0000
-Message-ID: <526902.r4415410521@nixpkgs.nixlore.dev>
-In-Reply-To: <526902@nixpkgs.nixlore.dev>
-References: <526902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] antigravity-cli: clean up derivation and updateScript
+Date: Wed, 03 Jun 2026 05:15:28 +0000
+Message-ID: <527053.rc3346079898@nixpkgs.nixlore.dev>
+In-Reply-To: <527053.patch.f09d7b7c24cc@nixpkgs.nixlore.dev>
+References: <527053@nixpkgs.nixlore.dev> <527053.patch.f09d7b7c24cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526902#pullrequestreview-4415410521
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527053#discussion_r3346079898
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/an/antigravity-cli/package.nix b/pkgs/by-name/an/antigravity-cli/package.nix
+> @@ -1,58 +1,53 @@
+> [...]
+>  
+> -  src = source;
+> -
+>    strictDeps = true;
+>    __structuredAttrs = true;
+>  
+> -  nativeBuildInputs = lib.optionals stdenv.isLinux [ autoPatchelfHook ];
+> +  inherit src;
 
-LGTM, change log sees no change in dependencies (other than a few version bumps) and calibre still runs as expected and opens books. Patch hashes are also good.
+looks like src is only used once, therefore there's no need to have it in the let in clause. 
 
-Reviewed-by: sempiternal-aurora <sempiternal-aurora@users.noreply.github.com>
+Use directly :
+
+  src = sourceData.${stdenvNoCC.hostPlatform.system} or throwSystem;
