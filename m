@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.atlassian-python-api: migrate to pyproject
-Date: Wed, 03 Jun 2026 23:49:48 +0000
-Message-ID: <527602.r4423600815@nixpkgs.nixlore.dev>
-In-Reply-To: <527602@nixpkgs.nixlore.dev>
-References: <527602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plotnine: 0.15.4 -> 0.15.5
+Date: Wed, 03 Jun 2026 23:50:54 +0000
+Message-ID: <527766.r4423605426@nixpkgs.nixlore.dev>
+In-Reply-To: <527766@nixpkgs.nixlore.dev>
+References: <527766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527602#pullrequestreview-4423600815
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527766#pullrequestreview-4423605426
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
