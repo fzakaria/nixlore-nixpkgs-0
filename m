@@ -1,31 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202606021 -> 0.1.202606031
-Date: Wed, 03 Jun 2026 20:00:31 +0000
-Message-ID: <527702.c4616234516@nixpkgs.nixlore.dev>
-In-Reply-To: <527702@nixpkgs.nixlore.dev>
-References: <527702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] showtime: drop unreproducible __pycache__ hack
+Date: Wed, 03 Jun 2026 20:00:37 +0000
+Message-ID: <527677.r4422285337@nixpkgs.nixlore.dev>
+In-Reply-To: <527677@nixpkgs.nixlore.dev>
+References: <527677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527702#issuecomment-4616234516
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527677#pullrequestreview-4422285337
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+sweet!
 
-Command: `nixpkgs-review pr 527702`
-Commit: `dfbdba376cb7a52e2a9e6d3a1bc5df01f825489f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- prowler
-- python313Packages.iamdata
-- python313Packages.py-iam-expand
-- python314Packages.iamdata
-- python314Packages.py-iam-expand
+Reviewed-by: raboof <raboof@users.noreply.github.com>
