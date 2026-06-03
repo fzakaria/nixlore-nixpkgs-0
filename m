@@ -1,52 +1,40 @@
-From: "jujb233" <jujb233@users.noreply.github.com>
+From: "jujb233" <jujb233@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sdl3-mixer: 3.2.2 -> 3.2.4
-Date: Wed, 03 Jun 2026 02:23:47 +0000
-Message-ID: <527379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdl3-mixer: 3.2.2 -> 3.2.4
+Date: Wed, 03 Jun 2026 02:23:48 +0000
+Message-ID: <527379.patch.66e58d1578ad@nixpkgs.nixlore.dev>
+In-Reply-To: <527379@nixpkgs.nixlore.dev>
+References: <527379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527379/commits/66e58d1578adb61a2bb2694c26497fa069e4e9b9
 X-GitHub-Login: jujb233
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sdl3-mixer: 3.2.2 -> 3.2.4
-
-https://github.com/libsdl-org/SDL_mixer/releases/tag/release-3.2.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527379
-base-commit: 7882697465d4a762de23d338803825c9c8be1bfb
+ pkgs/by-name/sd/sdl3-mixer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sd/sdl3-mixer/package.nix b/pkgs/by-name/sd/sdl3-mixer/package.nix
+index 1b17fd932e2a..ab8fcdb6f393 100644
+--- a/pkgs/by-name/sd/sdl3-mixer/package.nix
++++ b/pkgs/by-name/sd/sdl3-mixer/package.nix
+@@ -24,7 +24,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdl3-mixer";
+-  version = "3.2.2";
++  version = "3.2.4";
+   __structuredAttrs = true;
+ 
+   outputs = [
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libsdl-org";
+     repo = "SDL_mixer";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-J4qyb5zeeDowile8p2qJzBWP0lnBR8nYSF0fuZUshiM=";
++    hash = "sha256-mPk6xU1/GkBtWgF8S9ttha7/PNxcBEiSxpzo6ARLC9I=";
+   };
+ 
+   strictDeps = true;
