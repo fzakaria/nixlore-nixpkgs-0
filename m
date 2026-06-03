@@ -1,24 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij-unwrapped: split out from zellij wrapper
-Date: Wed, 03 Jun 2026 16:43:31 +0000
-Message-ID: <527096.c4614697467@nixpkgs.nixlore.dev>
-In-Reply-To: <527096@nixpkgs.nixlore.dev>
-References: <527096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-cache: 1.1.1 -> 2.0.3
+Date: Wed, 03 Jun 2026 16:50:51 +0000
+Message-ID: <527209.r4420770427@nixpkgs.nixlore.dev>
+In-Reply-To: <527209@nixpkgs.nixlore.dev>
+References: <527209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527096#issuecomment-4614697467
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527209#pullrequestreview-4420770427
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-527096-to-release-26.05 origin/release-26.05
-cd .worktree/backport-527096-to-release-26.05
-git switch --create backport-527096-to-release-26.05
-git cherry-pick -x a5f62e1a28e7cd37807d2bf447dab391e94dbcd2
-```
+diff: https://github.com/iamsinghrajat/async-cache/compare/9925f07920e6b585dc6345f49b7f477b3e1b8c2c..2.0.3
+
+Changes LGTM, did some small testing.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
