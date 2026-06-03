@@ -1,27 +1,22 @@
 From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] osu-lazer: add Darwin app bundle support
-Date: Wed, 03 Jun 2026 20:38:24 +0000
-Message-ID: <521962.rc3351750876@nixpkgs.nixlore.dev>
-In-Reply-To: <521962.rc3351497608@nixpkgs.nixlore.dev>
-References: <521962@nixpkgs.nixlore.dev> <521962.rc3351497608@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 20:40:05 +0000
+Message-ID: <521962.c4616521391@nixpkgs.nixlore.dev>
+In-Reply-To: <521962@nixpkgs.nixlore.dev>
+References: <521962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521962#discussion_r3351750876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521962#issuecomment-4616521391
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
-> @@ -70,15 +76,46 @@ buildDotnetModule rec {
-> [...]
-> +      OSU_CONTENTS="$OSU_APP/Contents"
-> +      mkdir -p "$OSU_CONTENTS/MacOS" "$OSU_CONTENTS/Resources"
-> +
-> +      # Move game in but keep a symlink so $out/bin/osu! still resolves
-> +      mv "$out/lib/osu-lazer" "$OSU_CONTENTS/Frameworks"
-> +      ln -s "$OSU_CONTENTS/Frameworks" "$out/lib/osu-lazer"
-> +
-> +      cp osu.iOS/Info.plist "$OSU_CONTENTS/Info.plist"
+So what exactly is it that you're saying isn't functional about this? I don't play osu! But I did try all of the input events,  and ran through a game! Keyboard input is working:
+https://github.com/user-attachments/assets/2684f038-4714-4071-9035-4b871986a04a
 
-See in below comment, but info.plist really isn't going to effect this, and if it did, it should be in the opposite direction (plist files were invented for desktop, it would be repititive to have there be a key to declare a desktop app needs keyboard access)
+Is there an in-game keyboard event that isn't being triggered? The language here is a bit confusing to me as a non-osu player.
+
+The tilde error is almost certainly some kind of shell expansion error. (do you use relative paths for XDG_*?)
+
+I will swap around the final output binary for osu! so the icon remains when running nix run, however.
