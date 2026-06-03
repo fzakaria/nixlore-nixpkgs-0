@@ -1,18 +1,27 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cmake: setup-hooks: take structural `cmakeEntries`
-Date: Wed, 03 Jun 2026 07:54:16 +0000
-Message-ID: <442017.c4610224213@nixpkgs.nixlore.dev>
-In-Reply-To: <442017@nixpkgs.nixlore.dev>
-References: <442017@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 14:29:43 +0000
+Message-ID: <442017.rc3349300977@nixpkgs.nixlore.dev>
+In-Reply-To: <442017.rc3344851439@nixpkgs.nixlore.dev>
+References: <442017@nixpkgs.nixlore.dev> <442017.rc3344851439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#issuecomment-4610224213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#discussion_r3349300977
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This implementation no longer depends on jq. Instead, it eats its own dog food and parse "$NIX_ATTRS_JSON_FILE" with a CMake script.
+> diff --git a/pkgs/by-name/cm/cmake/setup-hook.sh b/pkgs/by-name/cm/cmake/setup-hook.sh
+> @@ -1,14 +1,146 @@
+> [...]
+>      addToSearchPath NIXPKGS_CMAKE_PREFIX_PATH $1
+>  }
+>  
+> +# https://cmake.org/cmake/help/book/mastering-cmake/cmake/Help/guide/user-interaction/index.html#setting-variables-on-the-command-line
+> +# https://cmake.org/cmake/help/latest/manual/cmake-language.7.html#cmake-language-variables
+> +# https://cmake.org/cmake/help/latest/manual/cmake-variables.7.html
+> +# https://cmake.org/cmake/help/book/mastering-cmake/chapter/CMake%20Cache.html
+> +declare -gA cmakeEntries
 
-BTW, the tests are in PR #512469
-- #512469
+I added two lines of comment explaining what `cmakeEntries` holds and what the documentation links are about.
