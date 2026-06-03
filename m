@@ -1,68 +1,80 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/91] python3Packages.zha: 1.3.1 -> 1.4.1
-Date: Wed, 03 Jun 2026 02:53:49 +0000
-Message-ID: <527384.patch.5ba2d1ffb4d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/91] python3Packages.pysmartthings: 3.7.3 -> 4.0.0
+Date: Wed, 03 Jun 2026 02:53:50 +0000
+Message-ID: <527384.patch.b7aabb010be2@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/5ba2d1ffb4d9b02082590675f13b70f7500dcc44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/b7aabb010be2c57a263149fe44af3099e15e7d6c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zha/releases/tag/1.4.1
+https://github.com/andrewsayre/pysmartthings/releases/tag/v4.0.0
 ---
- pkgs/development/python-modules/zha/default.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ .../python-modules/pysmartthings/default.nix  | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
-index d494ad4ed2e2..8dcea3a357d6 100644
---- a/pkgs/development/python-modules/zha/default.nix
-+++ b/pkgs/development/python-modules/zha/default.nix
-@@ -21,9 +21,9 @@
-   zigpy-znp,
+diff --git a/pkgs/development/python-modules/pysmartthings/default.nix b/pkgs/development/python-modules/pysmartthings/default.nix
+index de4d913d8891..8dd1172bb57a 100644
+--- a/pkgs/development/python-modules/pysmartthings/default.nix
++++ b/pkgs/development/python-modules/pysmartthings/default.nix
+@@ -1,13 +1,12 @@
+ {
+   lib,
+   aiohttp,
+-  aiohttp-sse-client2,
+   aioresponses,
+   buildPythonPackage,
+   fetchFromGitHub,
+   mashumaro,
+   orjson,
+-  poetry-core,
++  hatchling,
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytestCheckHook,
+@@ -16,25 +15,24 @@
+   yarl,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "zha";
--  version = "1.3.1";
-+  version = "1.4.1";
+   pname = "pysmartthings";
+-  version = "3.7.3";
++  version = "4.0.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -31,14 +31,14 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.12";
++  disabled = pythonOlder "3.13";
+ 
    src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = "zha";
--    tag = version;
--    hash = "sha256-JYwTDD3YmHPgSSwFTGhoL9MY5SZ2jLBlgGqQDEnvF1k=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Jf8k/4z7eERiV2jwDzhV990sLBebasEKe5/0WbX1hYc=";
+     owner = "andrewsayre";
+     repo = "pysmartthings";
+-    tag = "v${version}";
+-    hash = "sha256-Z3E+7z/4P08OI/pgMe0g5vnzfNLLTd712jFdUqgBFXc=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ls+b37/m20CHVerl5wb6LIH0ttuN7H8Mr8cKNdk2+t0=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail '"setuptools-git-versioning<3"' "" \
--      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
-+      --replace-fail 'dynamic = ["version"]' 'version = "${finalAttrs.version}"'
-   '';
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
  
-   build-system = [
-@@ -96,13 +96,11 @@ buildPythonPackage rec {
-     "test_gateway_startup_failure" # Failed first attempt, passed second, flaky
-   ];
- 
--  disabledTestPaths = [ "tests/test_cluster_handlers.py" ];
--
+   dependencies = [
+     aiohttp
+-    aiohttp-sse-client2
+     mashumaro
+     orjson
+     yarl
+@@ -53,8 +51,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Zigbee Home Automation";
-     homepage = "https://github.com/zigpy/zha";
--    changelog = "https://github.com/zigpy/zha/releases/tag/${version}";
-+    changelog = "https://github.com/zigpy/zha/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.asl20;
+     description = "Python library for interacting with the SmartThings cloud API";
+     homepage = "https://github.com/andrewsayre/pysmartthings";
+-    changelog = "https://github.com/andrewsayre/pysmartthings/releases/tag/${src.tag}";
++    changelog = "https://github.com/andrewsayre/pysmartthings/releases/tag/${finalAttrs.src.tag}";
+     license = with lib.licenses; [ mit ];
      maintainers = with lib.maintainers; [ fab ];
    };
 -}
