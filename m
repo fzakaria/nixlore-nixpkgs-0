@@ -1,16 +1,17 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulip: electron 39 -> 40, ref #521305
-Date: Wed, 03 Jun 2026 12:08:06 +0000
-Message-ID: <526892.c4612136444@nixpkgs.nixlore.dev>
-In-Reply-To: <526892@nixpkgs.nixlore.dev>
-References: <526892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-kyodialog: 9.4 -> 10.1
+Date: Wed, 03 Jun 2026 12:10:47 +0000
+Message-ID: <526756.c4612156571@nixpkgs.nixlore.dev>
+In-Reply-To: <526756@nixpkgs.nixlore.dev>
+References: <526756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526892#issuecomment-4612136444
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526756#issuecomment-4612156571
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream still has it pinned to 39: https://github.com/zulip/zulip-desktop/blob/4571d11e7abd8f6faa6c9dc15351de32d31b7366/package.json#L178
-The upstream PR to update it is: https://github.com/zulip/zulip-desktop/pull/1495
+Would it also be possible to fix this module so that it's easier to override from an overlay?  I've attached a patch for your consideration.
+
+[cups-kyodialog.txt](https://github.com/user-attachments/files/28550216/cups-kyodialog.txt)
