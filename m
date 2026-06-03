@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pythonkuma: 0.5.0 -> 0.5.1
-Date: Wed, 03 Jun 2026 01:35:45 +0000
-Message-ID: <515365.closed.1780450545@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 01:35:46 +0000
+Message-ID: <515365.reopened.1780450546@nixpkgs.nixlore.dev>
 In-Reply-To: <515365@nixpkgs.nixlore.dev>
 References: <515365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
