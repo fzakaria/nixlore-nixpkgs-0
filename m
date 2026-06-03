@@ -1,44 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JoePricey" <JoePricey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-bird-exporter: 1.4.5 -> 1.5.0
-Date: Wed, 03 Jun 2026 21:11:48 +0000
-Message-ID: <527743.patch.eacae01bdbbf@nixpkgs.nixlore.dev>
-In-Reply-To: <527743@nixpkgs.nixlore.dev>
-References: <527743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextcloud32: 32.0.10 -> 32.0.11, nextcloud33: 33.0.4 -> 33.0.5
+Date: Wed, 03 Jun 2026 21:12:08 +0000
+Message-ID: <527740.c4616756514@nixpkgs.nixlore.dev>
+In-Reply-To: <527740@nixpkgs.nixlore.dev>
+References: <527740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527743/commits/eacae01bdbbfc3338d7d18ce4c475e0b99b33bc0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527740#issuecomment-4616756514
+X-GitHub-Login: JoePricey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-bird-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Is there a guide or automation on how to prepare this update, or is it always achieved mostly manually?
 
-diff --git a/pkgs/by-name/pr/prometheus-bird-exporter/package.nix b/pkgs/by-name/pr/prometheus-bird-exporter/package.nix
-index 2659ec8fdb34..ec9b490e199b 100644
---- a/pkgs/by-name/pr/prometheus-bird-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-bird-exporter/package.nix
-@@ -7,7 +7,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "bird-exporter";
--  version = "1.4.5";
-+  version = "1.5.0";
- 
-   __structuredAttrs = true;
- 
-@@ -15,10 +15,10 @@ buildGoModule (finalAttrs: {
-     owner = "czerwonk";
-     repo = "bird_exporter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uR3/2ktVxzEZOy57eFopLFsAuiw03e9WZn2QC4/GNVc=";
-+    hash = "sha256-rSZFSIg17t1gcWYVHLEW54dSnqx889TC0R4UAZoBHMQ=";
-   };
- 
--  vendorHash = "sha256-seTykqpdYQiWp8CoTAJ62rzxDaLFqjWe8y5YMu8Ypm8=";
-+  vendorHash = "sha256-anmrvgKfcuzky3tnniVvqdJs8SuJcJJStusVY3q9ago=";
- 
-   passthru.tests = { inherit (nixosTests.prometheus-exporters) bird; };
- 
+I'm missing something when updating `news` & `sociallogin` - the old version remains installed.
+
+I've tested 32 & 33 separately through build-vm of a basic install with all apps and a very basic click around once launched.
