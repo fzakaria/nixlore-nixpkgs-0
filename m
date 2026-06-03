@@ -1,77 +1,52 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "pretentiousUsername" <pretentiousUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 1.4.4 -> 1.5.4
-Date: Wed, 03 Jun 2026 18:29:57 +0000
-Message-ID: <527683.patch.859423608ff0@nixpkgs.nixlore.dev>
-In-Reply-To: <527683@nixpkgs.nixlore.dev>
-References: <527683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] supercollider: 3.13.1 -> 3.14.1
+Date: Wed, 03 Jun 2026 18:30:17 +0000
+Message-ID: <527684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527683/commits/859423608ff043d0d9bb86e021413baf7614e054
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527684
+X-GitHub-Login: pretentiousUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/package.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+I've updated SuperCollider from version 3.13.1 to version 3.14.1, and updated the SC community plugins to version 3.14.0 as well. With this update, I had to remove some of the patches used for 3.13.1, including the patch to change `SC_DATA_DIR` and `SC_PLUGIN_DIR`, and applied [a patch](https://github.com/supercollider/supercollider/pull/7290/changes) to let SC compile with Qt 6.11. (Thanks to dscheiber on the SC forums for [pointing this out](https://scsynth.org/t/building-supercollider-3-14-1-in-nixos/13344) to me.)
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 6908ceaf96fd..a1ffef86f5ec 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -31,6 +31,7 @@
-   libx11,
-   libxext,
-   livekit-libwebrtc,
-+  lld,
-   testers,
-   writableTmpDirAsHomeHook,
- 
-@@ -97,7 +98,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "1.4.4";
-+  version = "1.5.4";
- 
-   outputs = [
-     "out"
-@@ -110,7 +111,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ALK/ZffZ+sqMaZi5dy40nzE1dLqZrbgbxRcQaYL6AkI=";
-+    hash = "sha256-I9+v5qeubBA9bAS4OU7V/BsxxfP5rj9aS4xvopbF578=";
-   };
- 
-   postPatch = ''
-@@ -139,7 +140,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rm -r $out/git/*/candle-book/
-   '';
- 
--  cargoHash = "sha256-XHkQ9jrOsDbpt+zC96QrBqvCzEeuzC/WY4cjRdYVr9Q=";
-+  cargoHash = "sha256-x40nSnpksKX+JFuN1RSsVm3OrrArb0rtalQplLstAd8=";
- 
-   __structuredAttrs = true;
- 
-@@ -152,6 +153,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ++ lib.optionals stdenv.hostPlatform.isLinux [ makeBinaryWrapper ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     cargo-bundle
-+    lld
-     rustPlatform.bindgenHook
-   ];
- 
-@@ -208,6 +210,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # Used by `zed --version`
-     RELEASE_VERSION = finalAttrs.version;
-     LK_CUSTOM_WEBRTC = livekit-libwebrtc;
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    # Link with lld on Darwin. nixpkgs' classic open-source ld64 fails to insert
-+    # ARM64 branch thunks for this binary, producing `b(l) ARM64 branch out of range`.
-+    NIX_CFLAGS_LINK = "-fuse-ld=lld";
-   };
- 
-   preBuild = ''
+The goal now is to get SC to compile with `QtWebEngine`, which was disabled a few months ago.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527684
+base-commit: ee7c17dbafce8a6a1697a8848eae94cb0cd959f6
