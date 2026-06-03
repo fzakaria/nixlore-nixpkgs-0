@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jujb233" <jujb233@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] sdl3-mixer: 3.2.2 -> 3.2.4
-Date: Wed, 03 Jun 2026 15:48:07 +0000
-Message-ID: <527638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdl3-mixer: 3.2.2 -> 3.2.4
+Date: Wed, 03 Jun 2026 15:48:08 +0000
+Message-ID: <527638.patch.2cbfd1eab4f0@nixpkgs.nixlore.dev>
+In-Reply-To: <527638@nixpkgs.nixlore.dev>
+References: <527638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527638/commits/2cbfd1eab4f02d4ec5ceff671524d379e60e58d2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #527379.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 66e58d1578adb61a2bb2694c26497fa069e4e9b9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527638
-base-commit: 5860264a887dbd8897143f8b963b84f81c5a83d9
+ pkgs/by-name/sd/sdl3-mixer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sd/sdl3-mixer/package.nix b/pkgs/by-name/sd/sdl3-mixer/package.nix
+index 1b17fd932e2a..ab8fcdb6f393 100644
+--- a/pkgs/by-name/sd/sdl3-mixer/package.nix
++++ b/pkgs/by-name/sd/sdl3-mixer/package.nix
+@@ -24,7 +24,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdl3-mixer";
+-  version = "3.2.2";
++  version = "3.2.4";
+   __structuredAttrs = true;
+ 
+   outputs = [
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libsdl-org";
+     repo = "SDL_mixer";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-J4qyb5zeeDowile8p2qJzBWP0lnBR8nYSF0fuZUshiM=";
++    hash = "sha256-mPk6xU1/GkBtWgF8S9ttha7/PNxcBEiSxpzo6ARLC9I=";
+   };
+ 
+   strictDeps = true;
