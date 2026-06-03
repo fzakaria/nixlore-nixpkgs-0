@@ -1,63 +1,82 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/91] python3Packages.onvif-zeep-async: 4.0.4 -> 4.1.1
-Date: Wed, 03 Jun 2026 02:53:26 +0000
-Message-ID: <527384.patch.ec9829f8e427@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/91] python3Packages.epaper-dithering: 0.6.4 -> 5.0.6
+Date: Wed, 03 Jun 2026 02:53:27 +0000
+Message-ID: <527384.patch.ad8945c77966@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/ec9829f8e42793c0966f5557611a94f899783e62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/ad8945c779669c425214a5424ee12fef840fca31
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openvideolibs/python-onvif-zeep-async/releases/tag/v4.1.1
----
- .../python-modules/onvif-zeep-async/default.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+https://github.com/OpenDisplay/epaper-dithering/releases/tag/epaper-dithering-v5.0.6
 
-diff --git a/pkgs/development/python-modules/onvif-zeep-async/default.nix b/pkgs/development/python-modules/onvif-zeep-async/default.nix
-index 6cee4bfa2f75..9be3c675d3b0 100644
---- a/pkgs/development/python-modules/onvif-zeep-async/default.nix
-+++ b/pkgs/development/python-modules/onvif-zeep-async/default.nix
-@@ -9,18 +9,23 @@
-   zeep,
+Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
+---
+ .../epaper-dithering/default.nix              | 29 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/epaper-dithering/default.nix b/pkgs/development/python-modules/epaper-dithering/default.nix
+index d8344051d611..7738fce8cfef 100644
+--- a/pkgs/development/python-modules/epaper-dithering/default.nix
++++ b/pkgs/development/python-modules/epaper-dithering/default.nix
+@@ -2,34 +2,49 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  hatchling,
+   numpy,
+   pillow,
+   pytestCheckHook,
++  rustPlatform,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "onvif-zeep-async";
--  version = "4.0.4";
-+  version = "4.1.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "epaper-dithering";
+-  version = "0.6.4";
++  version = "5.0.6";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "openvideolibs";
-     repo = "python-onvif-zeep-async";
--    tag = "v${version}";
--    hash = "sha256-IZ48CB4+C+XS/Qt51hohurdQoJ1uANus/PodtZ9ZpCY=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-RpQakXzJ52OkKZP2RTabpCTFRC+JeNqURI3+Nz3Kips=";
+     owner = "OpenDisplay";
+     repo = "epaper-dithering";
+-    tag = "python-v${finalAttrs.version}";
+-    hash = "sha256-GWILjyzPg5mCDQ6jQw5o3v+gkbdxiHzSSVQkW3dC01I=";
++    tag = "epaper-dithering-v${finalAttrs.version}";
++    hash = "sha256-8xkgKOHS68aQWrJLNwUusZzXK7oAyjDvxd9c5aUDA84=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools>=82.0.1" setuptools
-+  '';
+   sourceRoot = "${finalAttrs.src.name}/packages/python";
+ 
+-  build-system = [ hatchling ];
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      sourceRoot
++      ;
++    hash = "sha256-RBOULCydXgTR8Snc1cecvW4KqGDLYjZsYwlJovuvN2I=";
++  };
 +
-   build-system = [ setuptools ];
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
  
    dependencies = [
-@@ -39,9 +44,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "ONVIF Client Implementation in Python";
-     homepage = "https://github.com/hunterjm/python-onvif-zeep-async";
--    changelog = "https://github.com/openvideolibs/python-onvif-zeep-async/releases/tag/${src.tag}";
-+    changelog = "https://github.com/openvideolibs/python-onvif-zeep-async/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "onvif-cli";
-   };
--}
-+})
+-    numpy
+     pillow
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    numpy
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "epaper_dithering" ];
+ 
