@@ -1,27 +1,34 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium,chromedriver: 148.0.7778.215 -> 149.0.7827.53
-Date: Wed, 03 Jun 2026 10:20:07 +0000
-Message-ID: <527283.rc3347661849@nixpkgs.nixlore.dev>
-In-Reply-To: <527283.patch.abfe209eeca4@nixpkgs.nixlore.dev>
-References: <527283@nixpkgs.nixlore.dev> <527283.patch.abfe209eeca4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] weechat-unwrapped: 4.9.0 -> 4.9.1
+Date: Wed, 03 Jun 2026 10:21:09 +0000
+Message-ID: <527446.r4417567805@nixpkgs.nixlore.dev>
+In-Reply-To: <527446@nixpkgs.nixlore.dev>
+References: <527446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527283#discussion_r3347661849
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527446#pullrequestreview-4417567805
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-> @@ -973,7 +994,11 @@ let
-> [...]
->      # our Clang is always older than Chromium's and the build logs have a size
->      # of approx. 25 MB without this option (and this saves e.g. 66 %).
-> -    env.NIX_CFLAGS_COMPILE = "-Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-shadow";
-> +    env.NIX_CFLAGS_COMPILE =
-> +      "-Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-shadow"
-> +      # warning: '_LIBCPP_HARDENING_MODE' macro redefined [-Wmacro-redefined]
-> +      # because of hardeningDisable = [ "strictflexarrays1" ];
-> +      + lib.optionalString (chromiumVersionAtLeast "149") " -Wno-macro-redefined";
+Approved.
 
-Seems like every current source build of electron is also spamming this warning. Probably shouldn't be conditional on version. (I checked the normal chromium 148 build as well, it's also spamming it)
+Looks also good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527446`
+Commit: `5eae24458e7b877d250e2f287e0a8348a5af6386`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- weechat
+- weechat-unwrapped
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
