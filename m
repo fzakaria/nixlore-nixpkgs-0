@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgdiplus: 6.1 -> 6.2
-Date: Wed, 03 Jun 2026 05:36:11 +0000
-Message-ID: <527418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgdiplus: 6.1 -> 6.2
+Date: Wed, 03 Jun 2026 05:36:12 +0000
+Message-ID: <527418.patch.8621913229c0@nixpkgs.nixlore.dev>
+In-Reply-To: <527418@nixpkgs.nixlore.dev>
+References: <527418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527418/commits/8621913229c00d87488c5d5d664ee3a77efd2f06
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,61 @@ Content-Transfer-Encoding: 8bit
 Diff: https://gitlab.winehq.org/mono/libgdiplus/-/compare/6.1...6.2
 
 Changelog: https://gitlab.winehq.org/mono/libgdiplus/-/releases/6.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527418
-base-commit: b8ffcd9ed9b1ac2d81cd4b82ed33f312a5ed2b37
+ pkgs/by-name/li/libgdiplus/package.nix | 21 ++++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/li/libgdiplus/package.nix b/pkgs/by-name/li/libgdiplus/package.nix
+index f2eec9d2dd0e..08159c3b4197 100644
+--- a/pkgs/by-name/li/libgdiplus/package.nix
++++ b/pkgs/by-name/li/libgdiplus/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchzip,
++  fetchFromGitLab,
+   pkg-config,
+   glib,
+   cairo,
+@@ -17,13 +17,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libgdiplus";
+-  version = "6.1";
++  version = "6.2";
+ 
+-  # Using source archive to avoid fetching Git submodules.
+-  # Git repo: https://github.com/mono/libgdiplus
+-  src = fetchzip {
+-    url = "https://download.mono-project.com/sources/libgdiplus/libgdiplus-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-+lP9ETlw3s0RUliQT1uBWZ2j6o3V9EECBQSppOYFq4Q=";
++  src = fetchFromGitLab {
++    domain = "gitlab.winehq.org";
++    owner = "mono";
++    repo = "libgdiplus";
++    tag = finalAttrs.version;
++    hash = "sha256-otWdHiS/Ws+2tq5wQlcSfBUOc8Mfhpz5PLmMDgtld1Q=";
+   };
+ 
+   patches = [
+@@ -31,6 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
+     ./configure-pkg-config.patch
+   ];
+ 
++  postPatch = ''
++    substituteInPlace Makefile.am \
++      --replace-fail "all: update_submodules" "all:"
++  '';
++
+   env.NIX_LDFLAGS = "-lgif";
+ 
+   outputs = [
+@@ -70,6 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   meta = {
++    changelog = "https://gitlab.winehq.org/mono/libgdiplus/-/releases/${finalAttrs.src.tag}";
+     description = "Mono library that provides a GDI+-compatible API on non-Windows operating systems";
+     homepage = "https://www.mono-project.com/docs/gui/libgdiplus/";
+     platforms = lib.platforms.unix;
