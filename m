@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] primecount: 8.2 -> 8.5
-Date: Fri, 29 May 2026 11:48:26 +0000
-Message-ID: <501048.closed.1780055306@nixpkgs.nixlore.dev>
-In-Reply-To: <501048@nixpkgs.nixlore.dev>
-References: <501048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission_4-{mac,qt,qt5}: enable mac gui
+Date: Wed, 03 Jun 2026 23:21:38 +0000
+Message-ID: <500850.c4617513145@nixpkgs.nixlore.dev>
+In-Reply-To: <500850@nixpkgs.nixlore.dev>
+References: <500850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501048
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500850#issuecomment-4617513145
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+yup, tested. It's time!
