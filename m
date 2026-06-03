@@ -1,49 +1,57 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dosis: use installFonts
-Date: Wed, 03 Jun 2026 23:09:02 +0000
-Message-ID: <527776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dosis: use installFonts
+Date: Wed, 03 Jun 2026 23:09:03 +0000
+Message-ID: <527776.patch.becda899660b@nixpkgs.nixlore.dev>
+In-Reply-To: <527776@nixpkgs.nixlore.dev>
+References: <527776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527776/commits/becda899660bc28e89a59ec4457be3132d330bd0
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #495640
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527776
-base-commit: 614df70a23f2e79b0e8d8a7aeae1a926be23f64e
+ pkgs/by-name/do/dosis/package.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/do/dosis/package.nix b/pkgs/by-name/do/dosis/package.nix
+index da8a0e4a2076..7fca8052f3be 100644
+--- a/pkgs/by-name/do/dosis/package.nix
++++ b/pkgs/by-name/do/dosis/package.nix
+@@ -2,9 +2,10 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  installFonts,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "dosis";
+   version = "1.007";
+ 
+@@ -15,13 +16,10 @@ stdenvNoCC.mkDerivation rec {
+     hash = "sha256-rZ49uNBlI+NWkiZykpyXzOonXlbVB6Vf6a/8A56Plj4=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
++  nativeBuildInputs = [ installFonts ];
+ 
+-    find . -name '*.otf' -exec install -m444 -Dt $out/share/fonts/opentype {} \;
+-    install -m444 -Dt $out/share/doc/${pname}-${version} README.md FONTLOG.txt
+-
+-    runHook postInstall
++  postInstall = ''
++    install -m444 -Dt $out/share/doc/${finalAttrs.pname}-${finalAttrs.version} README.md FONTLOG.txt
+   '';
+ 
+   meta = {
+@@ -42,4 +40,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
