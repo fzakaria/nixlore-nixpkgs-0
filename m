@@ -1,72 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamMinimal27Packages.erlang: use upstream doc target patch
-Date: Wed, 03 Jun 2026 18:01:20 +0000
-Message-ID: <527665.c4615317376@nixpkgs.nixlore.dev>
-In-Reply-To: <527665@nixpkgs.nixlore.dev>
-References: <527665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] hiredis: 1.3.0 -> 1.4.0
+Date: Wed, 03 Jun 2026 18:01:29 +0000
+Message-ID: <527676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527665#issuecomment-4615317376
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527676
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #527615.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 527665`
-Commit: `5be70b956429efbe0b42fcb4b1f36222156b8432`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 20 packages built:
-
-- akkoma
-- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
-- beamMinimal27Packages.elixir-ls
-- beamMinimal27Packages.elixir_1_17
-- beamMinimal27Packages.elixir_1_19
-- beamMinimal27Packages.elixir_1_20
-- beamMinimal27Packages.elvis-erlang
-- beamMinimal27Packages.erlang
-- beamMinimal27Packages.erlfmt
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.lfe
-- beamMinimal27Packages.livebook
-- beamMinimal27Packages.pc
-- beamMinimal27Packages.rebar
-- beamMinimal27Packages.rebar3
-- beamMinimal27Packages.rebar3-nix
-- beamMinimal27Packages.rebar3-proper
-- beamMinimal27Packages.webdriver
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 20 packages built:
-
-- akkoma
-- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
-- beamMinimal27Packages.elixir-ls
-- beamMinimal27Packages.elixir_1_17
-- beamMinimal27Packages.elixir_1_19
-- beamMinimal27Packages.elixir_1_20
-- beamMinimal27Packages.elvis-erlang
-- beamMinimal27Packages.erlang
-- beamMinimal27Packages.erlfmt
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.lfe
-- beamMinimal27Packages.livebook
-- beamMinimal27Packages.pc
-- beamMinimal27Packages.rebar
-- beamMinimal27Packages.rebar3
-- beamMinimal27Packages.rebar3-nix
-- beamMinimal27Packages.rebar3-proper
-- beamMinimal27Packages.webdriver
+GitHub: https://github.com/NixOS/nixpkgs/pull/527676
+base-commit: 82b6949a1af310559384a936bdd4bb4efc18c345
