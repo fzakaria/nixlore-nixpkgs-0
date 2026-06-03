@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leon Klingele" <git@leonklingele.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] go_1_26: 1.26.3 -> 1.26.4
-Date: Wed, 03 Jun 2026 07:40:40 +0000
-Message-ID: <527463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go_1_26: 1.26.3 -> 1.26.4
+Date: Wed, 03 Jun 2026 07:40:41 +0000
+Message-ID: <527463.patch.f16209a21ec4@nixpkgs.nixlore.dev>
+In-Reply-To: <527463@nixpkgs.nixlore.dev>
+References: <527463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527463/commits/f16209a21ec4da1743f1137e02a62b93c4fe10cd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #527289.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b359a44a033e0c805540f60c26d9834357ba341c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527463
-base-commit: 58fee98a7f1396260fe3681e11f6906809a1728d
+ pkgs/development/compilers/go/1.26.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.26.nix b/pkgs/development/compilers/go/1.26.nix
+index 01704593ad77..242fa4c91de8 100644
+--- a/pkgs/development/compilers/go/1.26.nix
++++ b/pkgs/development/compilers/go/1.26.nix
+@@ -25,11 +25,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "go";
+-  version = "1.26.3";
++  version = "1.26.4";
+ 
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-HGRoddCqh5kTMYTtV895/yS97+jIggRwYCqdPW2Rkrg=";
++    hash = "sha256-T2aKMvv8ETLmqIH7lowvHa2mMUkqM5IRc1+7JVpCYC0=";
+   };
+ 
+   strictDeps = true;
