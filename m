@@ -1,48 +1,58 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] proton-vpn: 4.15.3 -> 4.16.5
-Date: Wed, 03 Jun 2026 12:53:07 +0000
-Message-ID: <527543.patch.ea2c7ee70bf1@nixpkgs.nixlore.dev>
-In-Reply-To: <527543@nixpkgs.nixlore.dev>
-References: <527543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser: 15.0.14 -> 15.0.15
+Date: Wed, 03 Jun 2026 12:53:29 +0000
+Message-ID: <527544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527543/commits/ea2c7ee70bf1a22cc265a4464fae85dcdb2b8ce0
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527544
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-vpn/linux.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+release announcement: https://blog.torproject.org/new-release-tor-browser-15015/
+changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/tbb-15.0.15-build1/projects/browser/Bundle-Data/Docs-TBB/ChangeLog.txt
+tor changelog: https://gitlab.torproject.org/tpo/core/tor/-/raw/tor-0.4.9.9/ReleaseNotes
+trove: https://gitlab.torproject.org/tpo/core/team/-/wikis/NetworkTeam/TROVE
 
-diff --git a/pkgs/by-name/pr/proton-vpn/linux.nix b/pkgs/by-name/pr/proton-vpn/linux.nix
-index 1423a4cfffb8..15e9bea8e78d 100644
---- a/pkgs/by-name/pr/proton-vpn/linux.nix
-+++ b/pkgs/by-name/pr/proton-vpn/linux.nix
-@@ -14,14 +14,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "proton-vpn";
--  version = "4.15.3";
-+  version = "4.16.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = "proton-vpn-gtk-app";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2v8BckNmm7Ecw+uAgOyfofHDPWgXkJJ8DmhMszb0tg0=";
-+    hash = "sha256-wClBUF5bz+bVt9w7LQGfU3mKnEtgax8GXnGNyH2/obU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -85,6 +85,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   disabledTestPaths = [
-     # Segmentation fault during widgets tests
-     "tests/unit/widgets"
-+    # Segmentation fault during GObject signal test
-+    "tests/unit/utils/test_safe_signal_connect.py"
-   ];
- 
-   passthru.updateScript = nix-update-script { };
+Fixes: TROVE-2026-013, TROVE-2026-014, TROVE-2026-015, TROVE-2026-016, TROVE-2026-017, TROVE-2026-018, TROVE-2026-019, TROVE-2026-020, TROVE-2026-021, TROVE-2026-022
+
+this is primarily a security release for updating little t-tor.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] i686-linux
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527544
+base-commit: 56512ae9293619a89136121ea994fdd9dbd4794b
