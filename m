@@ -1,15 +1,17 @@
-From: "Whodiduexpect" <Whodiduexpect@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/jitterentropy-rngd: crashes on startup due to seccomp blocking mlock
-Date: Wed, 03 Jun 2026 20:34:11 +0000
-Message-ID: <519723.closed.1780518851@nixpkgs.nixlore.dev>
-In-Reply-To: <519723@nixpkgs.nixlore.dev>
-References: <519723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: distinguish stdenvNoCC name from stdenv
+Date: Wed, 03 Jun 2026 21:48:28 +0000
+Message-ID: <519967.r4423069269@nixpkgs.nixlore.dev>
+In-Reply-To: <519967@nixpkgs.nixlore.dev>
+References: <519967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519723
-X-GitHub-Login: Whodiduexpect
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519967#pullrequestreview-4423069269
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
