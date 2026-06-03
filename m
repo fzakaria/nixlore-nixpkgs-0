@@ -1,64 +1,67 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Open-Seachest/Seachest show SCSI Defect List Vulnerability
-Date: Wed, 03 Jun 2026 06:34:14 +0000
-Message-ID: <527443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] alsa-{lib,utils,ucm-conf}: 1.2.15.x -> 1.2.16
+Date: Wed, 03 Jun 2026 06:35:54 +0000
+Message-ID: <527444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527443
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527444
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-10717](https://nvd.nist.gov/vuln/detail/CVE-2026-10717)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1862)
+### Summary
+Bumps the ALSA suite to 1.2.16, released 2 days ago upstream.
 
-## Description
+- alsa-lib: 1.2.15.3 -> 1.2.16
+- alsa-utils: 1.2.15.2 -> 1.2.16
+- alsa-ucm-conf: 1.2.15.3 -> 1.2.16
 
-Out of bounds write and reads in openSeaChest’s --showSCSIDefects in Seagate’s openSeaChest v25.05.3 on all supported platforms allows for writing defect information out of bounds for very large defects lists via a very bad drive with lots of defects or a maliciously crafted SCSI device’s defect response length.
+### Changelogs
 
-## References
+- alsa-lib: https://github.com/alsa-project/alsa-lib/releases/tag/v1.2.16
+- alsa-utils: https://github.com/alsa-project/alsa-utils/releases/tag/v1.2.16
+- alsa-ucm-conf: https://github.com/alsa-project/alsa-ucm-conf/releases/tag/v1.2.16
 
-- https://www.seagate.com/product-security/#security-advisories
-- https://www.seagate.com/support/software/seachest/
+### Security
+Fixes: #488125 (CVE-2026-25068) Without Patch
 
-**1.8 LOW** | CVSS:4.0/AV:L/AC:H/AT:P/PR:H/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/S:N/AU:Y/R:A/V:D/RE:L/U:Clear
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): High (H)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): Low (L)
-- Subsequent System Impact Integrity (SI): Low (L)
-- Subsequent System Impact Availability (SA): Low (L)
-- Safety (S): Negligible (N)
-- Automatable (AU): Yes (Y)
-- Recovery (R): Automatic (A)
-- Value Density (V): Diffuse (D)
-- Vulnerability Response Effort (RE): Low (L)
-- Provider Urgency (U): Clear (Clear)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): High (H)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
-- Modified Subsequent System Impact Integrity (MSI): Low (L)
-- Modified Subsequent System Impact Availability (MSA): Low (L)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+The CVE-2026-25068 fetchpatch previously applied against 1.2.15.3 has
+been dropped as this is now native
+(topology: decoder - add boundary check for channel mixer count).
 
-Affected packages
-- `openseachest` (25.05.3@nixos-25.11, 25.05.3@nixos-unstable)
+### Additional cleanup
+The alsa-ucm-conf typo fix patch (95377000) carried against 1.2.15.3
+with the comment "remove with subsequent release" has been dropped as
+intended
+
+### Testing
+- Built and tested on x86_64-linux
+- alsa-lib multilib patch applies just fine
+
+### Notes
+Targeting staging due to the large rebuild footprint of alsa-lib. Since the patch was in the package when it hit stable release I did not see it necessary to add a backport label
+
+### Things done
+Built on platform:
+- [x] x86_64-linux
+- [ ] aarch64-linux
+- [ ] x86_64-darwin
+- [ ] aarch64-darwin
+Tested, as applicable:
+- [ ] NixOS tests in nixos/tests
+- [ ] Package tests at passthru.tests
+- [ ] Tests in lib/tests or pkgs/test
+- [ ] Ran nixpkgs-review on this PR
+- [x] Tested basic functionality of all binary files, usually in ./result/bin/
+Nixpkgs Release Notes
+- [ ] Package update: when the change is major or breaking
+NixOS Release Notes
+- [ ] Module addition: when adding a new NixOS module
+- [ ] Module update: when the change is significant
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs
+- [x] Follows the automation/AI policy
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/527443
+GitHub: https://github.com/NixOS/nixpkgs/pull/527444
+base-commit: 6c221462aa7c0ddead337f30d781b1b81085b5c4
