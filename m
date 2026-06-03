@@ -1,40 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/91] python3Packages.bleak-esphome: 3.7.5 -> 3.9.1
-Date: Wed, 03 Jun 2026 02:53:08 +0000
-Message-ID: <527384.patch.3ba38cb3b2e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/91] python3Packages.cookidoo-api: 0.15.0 -> 0.17.2
+Date: Wed, 03 Jun 2026 02:53:09 +0000
+Message-ID: <527384.patch.b35d808f2334@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/3ba38cb3b2e57396f8d8b34574677371d4f4875b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/b35d808f23346d9de6a51e290cc23ba029039321
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bluetooth-devices/bleak-esphome/blob/v3.9.1/CHANGELOG.md
+https://github.com/miaucl/cookidoo-api/releases/tag/0.17.2
 ---
- pkgs/development/python-modules/bleak-esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/cookidoo-api/default.nix          | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak-esphome/default.nix b/pkgs/development/python-modules/bleak-esphome/default.nix
-index 460949f309e7..1e88ad92ffb5 100644
---- a/pkgs/development/python-modules/bleak-esphome/default.nix
-+++ b/pkgs/development/python-modules/bleak-esphome/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/cookidoo-api/default.nix b/pkgs/development/python-modules/cookidoo-api/default.nix
+index 4c019677f204..ed3fa1faaf0c 100644
+--- a/pkgs/development/python-modules/cookidoo-api/default.nix
++++ b/pkgs/development/python-modules/cookidoo-api/default.nix
+@@ -12,16 +12,16 @@
+   setuptools,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "bleak-esphome";
--  version = "3.7.5";
-+  version = "3.9.1";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "cookidoo-api";
+-  version = "0.15.0";
++  version = "0.17.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "bluetooth-devices";
-     repo = "bleak-esphome";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZV7C+ohEbRXYpAUmZ4wVbv8Ng4eZcLofc+o9Q5Rqp2E=";
-+    hash = "sha256-6qwg6jI9zFf3x0Yfp03C62f+LMO/RIDju+/ykoiOCI4=";
+     owner = "miaucl";
+     repo = "cookidoo-api";
+-    tag = version;
+-    hash = "sha256-oMosKW6MjeKPqSjF0+dc7CrNp4/5qlRoEY01HZ4sqog=";
++    tag = finalAttrs.version;
++    hash = "sha256-3o+UZmS2Mfymqgl7qa1MSani2O/fiEfvQ0GQp7MBOOg=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
+@@ -42,10 +42,10 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = {
+-    changelog = "https://github.com/miaucl/cookidoo-api/releases/tag/${src.tag}";
++    changelog = "https://github.com/miaucl/cookidoo-api/releases/tag/${finalAttrs.src.tag}";
+     description = "Unofficial package to access Cookidoo";
+     homepage = "https://github.com/miaucl/cookidoo-api";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
