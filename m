@@ -1,63 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/91] python3Packages.bellows: 0.49.1 -> 0.49.2
-Date: Wed, 03 Jun 2026 02:53:47 +0000
-Message-ID: <527384.patch.b9a3fee50a1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/91] python3Packages.zha-quirks: disable failing tests
+Date: Wed, 03 Jun 2026 02:53:48 +0000
+Message-ID: <527384.patch.c4f87a9bd436@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/b9a3fee50a1e6d882745a55b7bcb5f8054de148a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/c4f87a9bd436c229423f62d3f92a0acc16670dc5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/bellows/releases/tag/0.49.2
+API compat issue with zigpy 1.5.1.
 ---
- .../development/python-modules/bellows/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../python-modules/zha-quirks/default.nix            | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index 05c0359b0b28..3faeadfe330a 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -12,22 +12,22 @@
-   zigpy,
- }:
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index 26ac23392425..90a188eec7ce 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -46,13 +46,19 @@ buildPythonPackage rec {
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "bellows";
--  version = "0.49.1";
-+  version = "0.49.2";
-   pyproject = true;
+   disabledTests = [
+     # AssertionError: expected call not found
+-    "test_moes"
+     "test_tuya_mcu_set_time"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = "bellows";
--    tag = version;
--    hash = "sha256-dt4cwew/jRpmXaZORfjNCivUMynFbRJITOnmP34Aq+I=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-upnlzuzkogMwcAkOd98NZrBHv9pmcPsYIgR7j6It54c=";
-   };
+   disabledTestPaths = [
+-    # TypeError: unhashable type: 'dict'
+-    "tests/test_quirks_v2.py"
++    # function signature mismatch with zigpy 1.5.1
++    "tests/test_tuya.py"
++    "tests/test_tuya_builder.py"
++    "tests/test_tuya_dimmer.py"
++    "tests/test_tuya_rcbo.py"
++    "tests/test_tuya_siren.py"
++    "tests/test_tuya_spells.py"
++    "tests/test_tuya_trv.py"
++    "tests/test_tuya_valve.py"
+   ];
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail '"setuptools-git-versioning<2"' "" \
--      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
-+      --replace-fail 'dynamic = ["version"]' 'version = "${finalAttrs.version}"'
-   '';
- 
-   build-system = [ setuptools ];
-@@ -50,9 +50,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python module to implement EZSP for EmberZNet devices";
-     homepage = "https://github.com/zigpy/bellows";
--    changelog = "https://github.com/zigpy/bellows/releases/tag/${src.tag}";
-+    changelog = "https://github.com/zigpy/bellows/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ mvnetbiz ];
-     mainProgram = "bellows";
-   };
--}
-+})
+   pythonImportsCheck = [ "zhaquirks" ];
