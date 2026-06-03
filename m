@@ -1,15 +1,27 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "lewismiddleton" <lewismiddleton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minecraft-server: 1.21.11 -> 26.1
-Date: Mon, 01 Jun 2026 23:43:58 +0000
-Message-ID: <504757.c4597381909@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 17:23:46 +0000
+Message-ID: <504757.c4615017278@nixpkgs.nixlore.dev>
 In-Reply-To: <504757@nixpkgs.nixlore.dev>
 References: <504757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504757#issuecomment-4597381909
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504757#issuecomment-4615017278
+X-GitHub-Login: lewismiddleton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lewismiddleton can you fix the merge conflict?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504757`
+Commit: `dc157bb778adbb3063119435877e18c67ffc10fb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- minecraft-server (minecraftServers.vanilla, minecraftServers.vanilla-26-1)
