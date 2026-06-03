@@ -1,36 +1,24 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpine-make-rootfs: switch to finalAttrs
-Date: Wed, 03 Jun 2026 20:49:38 +0000
-Message-ID: <527723.c4616587056@nixpkgs.nixlore.dev>
-In-Reply-To: <527723@nixpkgs.nixlore.dev>
-References: <527723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mastodon: 4.5.10 -> 4.5.11
+Date: Wed, 03 Jun 2026 20:50:36 +0000
+Message-ID: <527727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527723#issuecomment-4616587056
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527727
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #527548.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 527723`
-Commit: [`70055d2ca5551707d3cf1383faf60ef5dcde56d0`](https://github.com/NixOS/nixpkgs/commit/70055d2ca5551707d3cf1383faf60ef5dcde56d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/70055d2ca5551707d3cf1383faf60ef5dcde56d0..pull/527723/head))
-Merge: [`8e7292a73e244261511796e4ca1bc6556b0d7663`](https://github.com/NixOS/nixpkgs/commit/8e7292a73e244261511796e4ca1bc6556b0d7663)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26911978764
-
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/527727
+base-commit: 535f3e6942cb1cead3929c604320d3db54b542b9
