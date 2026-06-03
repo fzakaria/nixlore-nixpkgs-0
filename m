@@ -1,19 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "crueter" <crueter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-channel: move stale-channel warning to preSwitchChecks
-Date: Wed, 03 Jun 2026 19:55:52 +0000
-Message-ID: <527658.rc3351476579@nixpkgs.nixlore.dev>
-In-Reply-To: <527658.patch.d0b9fc367207@nixpkgs.nixlore.dev>
-References: <527658@nixpkgs.nixlore.dev> <527658.patch.d0b9fc367207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eden: 0.2.0 -> 0.2.1
+Date: Wed, 03 Jun 2026 19:56:59 +0000
+Message-ID: <527691.r4422259327@nixpkgs.nixlore.dev>
+In-Reply-To: <527691@nixpkgs.nixlore.dev>
+References: <527691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527658#discussion_r3351476579
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527691#pullrequestreview-4422259327
+X-GitHub-Login: crueter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/nix-channel/pre-switch-check.sh b/nixos/modules/config/nix-channel/pre-switch-check.sh
-> @@ -1,4 +1,6 @@
-> -# shellcheck shell=bash
+Approved.
 
-is the pragma not needed anymore?
+Reviewed-by: crueter <crueter@users.noreply.github.com>
