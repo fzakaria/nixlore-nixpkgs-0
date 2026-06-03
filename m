@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/91] home-assistant: 2026.5.4 -> 2026.6.0
-Date: Wed, 03 Jun 2026 21:17:12 +0000
-Message-ID: <527384.c4616792065@nixpkgs.nixlore.dev>
-In-Reply-To: <527384@nixpkgs.nixlore.dev>
-References: <527384@nixpkgs.nixlore.dev>
+Subject: Re: netdata: no local dashboard
+Date: Wed, 03 Jun 2026 21:22:20 +0000
+Message-ID: <527521.c4616824394@nixpkgs.nixlore.dev>
+In-Reply-To: <527521@nixpkgs.nixlore.dev>
+References: <527521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384#issuecomment-4616792065
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527521#issuecomment-4616824394
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd rather increase the limit than bypass CI.
+Side note, you can disable the rust build like this.
+
+```nix
+services.netdata.package = pkgs.netdata.override {
+  withOtel = false;
+  withSystemdJournal = false;
+};
+```
+
+https://github.com/NixOS/nixpkgs/blob/59a8d069a0734c763e712db48a0b7eab6a9c1a3f/pkgs/tools/system/netdata/default.nix#L356-L378
