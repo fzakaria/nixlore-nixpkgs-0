@@ -1,27 +1,31 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cmake: setup-hooks: take structural `cmakeEntries`
-Date: Tue, 02 Jun 2026 22:33:38 +0000
-Message-ID: <442017.rc3344856668@nixpkgs.nixlore.dev>
-In-Reply-To: <442017.patch.2f1e987df5ba@nixpkgs.nixlore.dev>
-References: <442017@nixpkgs.nixlore.dev> <442017.patch.2f1e987df5ba@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 07:40:19 +0000
+Message-ID: <442017.rc3346741569@nixpkgs.nixlore.dev>
+In-Reply-To: <442017.rc3344831212@nixpkgs.nixlore.dev>
+References: <442017@nixpkgs.nixlore.dev> <442017.rc3344831212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#discussion_r3344856668
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442017#discussion_r3346741569
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake/setup-hook.sh b/pkgs/by-name/cm/cmake/setup-hook.sh
-> @@ -1,14 +1,146 @@
+> diff --git a/doc/hooks/cmake.section.md b/doc/hooks/cmake.section.md
+> @@ -16,9 +16,22 @@ You can disable this hook’s behavior by setting `configurePhase` to a custom v
 > [...]
-> +    local valCanonical
-> +    nop "${valCanonical=$(canonicalizeCMakeBool "$valIn")}" || exit 1
-> +    if [[ "$valCanonical" != ON ]]; then
-> +        false
-> +    fi
-> +}
 > +
-> +concatCMakeEntryFlagsTo() {
+> +We choose `ON` and `OFF` as the canonical CMake boolean values for consistency in this setup hook.
+> +Nevertheless, we don't strictly enforce this policy, but accommodate other CMake-supported boolean values with a set of helper Bash functions, such as [`canonicalizeCMakeBool`](#cmake-bash-helper-canonicalizeCMakeBool), [`cmakeBoolToBash`](#cmake-bash-helper-cmakeBoolToBash), and [`testCMakeBool`](#cmake-bash-helper-testCMakeBool).
+> +
+> +Boolean values from the `stdenv.mkDerivation` argument are automatically canonicalized when the command `jq` is available.
+> +To enable such canonicalization, non-minimal-build `cmake` packages propagate the `jq` native build inputs.
+> +To opt out such propagation, override as `cmake.override { jq = null; }` or use `cmakeMinimal`.
+> +
 
-As I express in https://discourse.nixos.org/t/structured-cmakeflags-attrs/6261/7?, I believe this soooort of would be one of those places that need to mutate the JSON file simultaneously with mutating the environment? But that's tangential to this PR of course
+Thank you for pointing out!
+
+I'm reimplementing the JSON parsing and canonicalisation with a CMake script. This way we don't need to bring `jq` around.
+
+Even if we would like to use `jq`, we should hard-code its path inside the setup hook with `replaceVars` or `makeSetupHook`.
