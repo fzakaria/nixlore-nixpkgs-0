@@ -1,82 +1,101 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.idapro: init at 0.0.9
-Date: Wed, 03 Jun 2026 14:42:45 +0000
-Message-ID: <527591.patch.27932f37b937@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.ida-domain: init at 0.5.0
+Date: Wed, 03 Jun 2026 14:42:46 +0000
+Message-ID: <527591.patch.0c4de8f4ae93@nixpkgs.nixlore.dev>
 In-Reply-To: <527591@nixpkgs.nixlore.dev>
 References: <527591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527591/commits/27932f37b9374f0d388ca1f96d956d13a2ea38a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527591/commits/0c4de8f4ae939dd765b8ad82e767904d4a9f9c27
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IDA Library Python module
+Python interface for IDA Pro reverse engineering platform
 
-https://pypi.org/project/idapro
+https://github.com/HexRaysSA/ida-domain
 ---
- .../python-modules/idapro/default.nix         | 40 +++++++++++++++++++
+ .../python-modules/ida-domain/default.nix     | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/idapro/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ida-domain/default.nix
 
-diff --git a/pkgs/development/python-modules/idapro/default.nix b/pkgs/development/python-modules/idapro/default.nix
+diff --git a/pkgs/development/python-modules/ida-domain/default.nix b/pkgs/development/python-modules/ida-domain/default.nix
 new file mode 100644
-index 000000000000..76f5c11b1004
+index 000000000000..3574a4ee0c93
 --- /dev/null
-+++ b/pkgs/development/python-modules/idapro/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/ida-domain/default.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
++  graphviz,
++  idapro,
 +  nix-update-script,
++  packaging,
++  pytest-cov-stub,
++  pytestCheckHook,
 +  setuptools,
++  typing-extensions,
 +  writableTmpDirAsHomeHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "idapro";
-+  version = "0.0.9";
++  pname = "ida-domain";
++  version = "0.5.0";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-igQ6ic5QdTPlAuj2WBpPtYut4l6PpgSVRbeexjZ5LjU=";
++  src = fetchFromGitHub {
++    owner = "HexRaysSA";
++    repo = "ida-domain";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-oa3VQgWDEr4tPQ166EugfS7QrW1DlRb/hwypwKP+Xv4=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  nativeBuildInputs = [ writableTmpDirAsHomeHook ];
++  dependencies = [
++    idapro
++    packaging
++    typing-extensions
++  ];
 +
-+  # Module has no tests
-+  doCheck = false;
++  nativeCheckInputs = [
++    graphviz
++    pytest-cov-stub
++    pytestCheckHook
++    writableTmpDirAsHomeHook
++  ];
 +
 +  # Requires IDE to be installed
-+  # pythonImportsCheck = [ "idapro" ];
++  doCheck = false;
++
++  # pythonImportsCheck = [ "ida_domain" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "IDA Library Python module";
-+    homepage = "https://pypi.org/project/idapro";
++    description = "Python interface for IDA Pro reverse engineering platform";
++    homepage = "https://github.com/HexRaysSA/ida-domain";
++    changelog = "https://github.com/HexRaysSA/ida-domain/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 42f7e233afab..135ce8ef887d 100644
+index 135ce8ef887d..af9ef012f7fd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -7493,6 +7493,8 @@ self: super: with self; {
  
    id = callPackage ../development/python-modules/id { };
  
-+  idapro = callPackage ../development/python-modules/idapro { };
++  ida-domain = callPackage ../development/python-modules/ida-domain { };
 +
-   idasen = callPackage ../development/python-modules/idasen { };
+   idapro = callPackage ../development/python-modules/idapro { };
  
-   idasen-ha = callPackage ../development/python-modules/idasen-ha { };
+   idasen = callPackage ../development/python-modules/idasen { };
