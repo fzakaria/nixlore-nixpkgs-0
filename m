@@ -1,19 +1,17 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ut1999: provide ISO file sources as passthru
-Date: Wed, 03 Jun 2026 10:05:25 +0000
-Message-ID: <525481.r4417459689@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 10:06:09 +0000
+Message-ID: <525481.c4611201075@nixpkgs.nixlore.dev>
 In-Reply-To: <525481@nixpkgs.nixlore.dev>
 References: <525481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525481#pullrequestreview-4417459689
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525481#issuecomment-4611201075
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Merging for now, would like to get an improvement from @TLATER later.
-
-Reviewed-by: dwt <dwt@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3059
