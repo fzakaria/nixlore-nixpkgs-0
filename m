@@ -1,29 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.gocryptfs: fix test
-Date: Wed, 03 Jun 2026 10:21:56 +0000
-Message-ID: <527254.c4611333069@nixpkgs.nixlore.dev>
-In-Reply-To: <527254@nixpkgs.nixlore.dev>
-References: <527254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] weechat-unwrapped: 4.9.0 -> 4.9.1
+Date: Wed, 03 Jun 2026 10:22:02 +0000
+Message-ID: <527447.merged.1780482122@nixpkgs.nixlore.dev>
+In-Reply-To: <527447@nixpkgs.nixlore.dev>
+References: <527447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527254#issuecomment-4611333069
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527447
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 527254 --package nixosTests.gocryptfs`
-Commit: `d31f1369fb6e76feac0b96bdd6ff563010927b69`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.gocryptfs
-
-Ran the test, looked at the code. Seems good.
+Merged into release-26.05 as b3d6cbd55fa3348de8a559aa5cfaa2e7d3c84af1.
