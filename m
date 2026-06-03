@@ -1,39 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 78/91] home-assistant-custom-components.battery_notes: 3.4.6 -> 3.4.7
-Date: Wed, 03 Jun 2026 02:54:13 +0000
-Message-ID: <527384.patch.a30b2c1b75c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 79/91] home-assistant-custom-components.browser-mod: 2.13.4 -> 2.13.5
+Date: Wed, 03 Jun 2026 02:54:14 +0000
+Message-ID: <527384.patch.1e3a6b04074a@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/a30b2c1b75c7f06f586427e692e657537aa858af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/1e3a6b04074abfcf69811cb3b310ae961d4647cd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/andrew-codechimp/HA-Battery-Notes/releases/tag/3.4.7
+https://github.com/thomasloven/hass-browser_mod/blob/v2.13.5/CHANGELOG.md
 ---
- .../custom-components/battery_notes/package.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../custom-components/browser-mod/package.nix               | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix b/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
-index 900324fc1c0e..cd7fab37282d 100644
---- a/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix b/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
+index 67460224ab93..9b9a4bb81b55 100644
+--- a/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
+@@ -10,13 +10,13 @@
  buildHomeAssistantComponent rec {
-   owner = "andrew-codechimp";
-   domain = "battery_notes";
--  version = "3.4.6";
-+  version = "3.4.7";
+   owner = "thomasloven";
+   domain = "browser_mod";
+-  version = "2.13.4";
++  version = "2.13.5";
  
    src = fetchFromGitHub {
      inherit owner;
-     repo = "HA-Battery-Notes";
-     tag = version;
--    hash = "sha256-KcMQLwIm0rr5cEAKLXte/F/Iar3qnznDv76S+bsX9Ok=";
-+    hash = "sha256-28yWBODUDJXSmuHgBI5+kLsPjpRM2OxUQnU1nGz83v0=";
+     repo = "hass-browser_mod";
+     tag = "v${version}";
+-    hash = "sha256-AE23WTzVt3nF3oLeUdQ9p0kr+4q/Ymko82OOIxaNOcQ=";
++    hash = "sha256-uVMefvOiw0CMcpOSo8dJn4NazZxACvPscV4GqtyQXSY=";
    };
  
-   # has no tests
+   nativeBuildInputs = [
+@@ -27,7 +27,7 @@ buildHomeAssistantComponent rec {
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;
+-    hash = "sha256-1MlUUYkLBSsoeJRH56LXLwXWcrMVKYzW4HcayrR1tI8=";
++    hash = "sha256-eX7dyDxcaPMhTOAhAbcw7beP3cwBKRz457OZgp3LRAA=";
+   };
+ 
+   npmBuildScript = "build";
