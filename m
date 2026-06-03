@@ -1,15 +1,17 @@
-From: "AlexNabokikh" <AlexNabokikh@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-shell-extension-pop-shell: 1.2.0-unstable-2025-10-01 -> 1.2.0-unstable-2026-03-31
-Date: Wed, 03 Jun 2026 18:10:20 +0000
-Message-ID: <527132.c4615390177@nixpkgs.nixlore.dev>
-In-Reply-To: <527132@nixpkgs.nixlore.dev>
-References: <527132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] renderdoc: pcre -> pcre2
+Date: Wed, 03 Jun 2026 18:12:09 +0000
+Message-ID: <527337.r4421449203@nixpkgs.nixlore.dev>
+In-Reply-To: <527337@nixpkgs.nixlore.dev>
+References: <527337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527132#issuecomment-4615390177
-X-GitHub-Login: AlexNabokikh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527337#pullrequestreview-4421449203
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate https://github.com/NixOS/nixpkgs/pull/506387
+Approved.
+
+Reviewed-by: ShyAssassin <ShyAssassin@users.noreply.github.com>
