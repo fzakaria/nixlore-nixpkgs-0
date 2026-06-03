@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lixPackageSets.*.nixpkgs-review: use lix's nix-eval-jobs
-Date: Wed, 03 Jun 2026 21:20:57 +0000
-Message-ID: <526938.c4616815420@nixpkgs.nixlore.dev>
-In-Reply-To: <526938@nixpkgs.nixlore.dev>
-References: <526938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picocrypt-ng: 2.09 -> 2.10
+Date: Wed, 03 Jun 2026 21:42:48 +0000
+Message-ID: <526924.c4616964166@nixpkgs.nixlore.dev>
+In-Reply-To: <526924@nixpkgs.nixlore.dev>
+References: <526924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526938#issuecomment-4616815420
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526924#issuecomment-4616964166
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I had missed that somehow. Yeah, let's not merge then.
+> Change looks good to me and seems to work.
+> 
+> The posted changelog says both tags have an unrelated commit history. Any idea what happened at upstream?
+
+Not entirely sure, the tag was updated though
