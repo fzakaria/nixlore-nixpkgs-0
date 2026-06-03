@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] krb5: 1.22.1 -> 1.22.2
-Date: Wed, 03 Jun 2026 21:16:01 +0000
-Message-ID: <526827.c4616782994@nixpkgs.nixlore.dev>
-In-Reply-To: <526827@nixpkgs.nixlore.dev>
-References: <526827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lixPackageSets.*.nixpkgs-review: use lix's nix-eval-jobs
+Date: Wed, 03 Jun 2026 21:20:57 +0000
+Message-ID: <526938.c4616815420@nixpkgs.nixlore.dev>
+In-Reply-To: <526938@nixpkgs.nixlore.dev>
+References: <526938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526827#issuecomment-4616782994
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526938#issuecomment-4616815420
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we just ask upstream to tag a new version?
+Sorry, I had missed that somehow. Yeah, let's not merge then.
