@@ -1,34 +1,28 @@
-From: "rinx" <rinx@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regal: 0.40.0 -> 0.41.1
-Date: Wed, 03 Jun 2026 05:07:12 +0000
-Message-ID: <527264.r4415602466@nixpkgs.nixlore.dev>
-In-Reply-To: <527264@nixpkgs.nixlore.dev>
-References: <527264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: 2.11.3 -> 2.11.4
+Date: Wed, 03 Jun 2026 05:07:33 +0000
+Message-ID: <527408.c4609260350@nixpkgs.nixlore.dev>
+In-Reply-To: <527408@nixpkgs.nixlore.dev>
+References: <527408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527264#pullrequestreview-4415602466
-X-GitHub-Login: rinx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527408#issuecomment-4609260350
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-tested on aarch64-linux.
+Command: `nixpkgs-review pr 527408`
+Commit: `ceb82b9eb1b6be0d42c3a1258bd48409cbef5bf8`
 
-```bash
-❯ nix build github:r-ryantm/nixpkgs/94acfd69c17823b212a5200e9512427c33a3e2a8#regal
+---
+### `x86_64-linux`
 
-❯ ./result/bin/regal version  
-Version:       0.41.1
-Go Version:    go1.26.3
-OPA Version:   1.17.0
-Platform:      linux/arm64
-Commit:        0.41.1
-Timestamp:     unknown
-Installed via: unknown
-```
+  :white_check_mark: 2 packages built:
 
-Reviewed-by: rinx <rinx@users.noreply.github.com>
+- caddy
+- styx
