@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.stanza: 1.12.0 -> 1.12.1
-Date: Wed, 03 Jun 2026 09:01:06 +0000
-Message-ID: <527485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.stanza: 1.12.0 -> 1.12.1
+Date: Wed, 03 Jun 2026 09:01:07 +0000
+Message-ID: <527485.patch.2c18330c02ee@nixpkgs.nixlore.dev>
+In-Reply-To: <527485@nixpkgs.nixlore.dev>
+References: <527485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527485/commits/2c18330c02ee770f59389d2fb9d625c6256d1766
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #527089.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9b0958c0cb800e8d96604fb3211188465aa6197d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527485
-base-commit: 52b537fbea4c1188ae1823e7d4ffbc353aa1e86d
+ pkgs/development/python-modules/stanza/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/stanza/default.nix b/pkgs/development/python-modules/stanza/default.nix
+index ce4d4d1003f5..6b598f1dbd96 100644
+--- a/pkgs/development/python-modules/stanza/default.nix
++++ b/pkgs/development/python-modules/stanza/default.nix
+@@ -20,14 +20,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "stanza";
+-  version = "1.12.0";
++  version = "1.12.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "stanfordnlp";
+     repo = "stanza";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-uarx5HY6sxm2Fr12Vti4IluqOhFosf8QYIP2WMxdFfI=";
++    hash = "sha256-e4f/Th9zCVBe05v7NI+IXiSbCfcKVZvDFAKq8ZrsQjA=";
+   };
+ 
+   build-system = [ setuptools ];
