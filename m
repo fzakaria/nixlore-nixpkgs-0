@@ -1,42 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushell: 0.113.0 -> 0.113.1
-Date: Wed, 03 Jun 2026 06:25:07 +0000
-Message-ID: <527438.patch.3d63ac35d2aa@nixpkgs.nixlore.dev>
-In-Reply-To: <527438@nixpkgs.nixlore.dev>
-References: <527438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.158 -> 2.1.161
+Date: Wed, 03 Jun 2026 06:29:11 +0000
+Message-ID: <527425.c4609696572@nixpkgs.nixlore.dev>
+In-Reply-To: <527425@nixpkgs.nixlore.dev>
+References: <527425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527438/commits/3d63ac35d2aa79deac7dd14294b9e5c59bcb1b83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527425#issuecomment-4609696572
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nushell/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nu/nushell/package.nix b/pkgs/by-name/nu/nushell/package.nix
-index 82f6c4a939eb..730352af67e0 100644
---- a/pkgs/by-name/nu/nushell/package.nix
-+++ b/pkgs/by-name/nu/nushell/package.nix
-@@ -24,16 +24,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # NOTE: when updating this to a new non-patch version, please also try to
-   # update the plugins. Plugins only work if they are compiled for the same
-   # major/minor version.
--  version = "0.113.0";
-+  version = "0.113.1";
- 
-   src = fetchFromGitHub {
-     owner = "nushell";
-     repo = "nushell";
-     tag = finalAttrs.version;
--    hash = "sha256-qIiPEW2XO2gf9pMDHhGEvCfSU5iiOKMwi+9wAQEfjjw=";
-+    hash = "sha256-sV2fN9TOWQVyPVFSWdNLPOtOdLuynPTvt9+uqJsgtds=";
-   };
- 
--  cargoHash = "sha256-E7xO6oTw4uWh41g92AqkQ5iIr/uD6RCc2kBAYUP3Flg=";
-+  cargoHash = "sha256-yfJPhx+Y+Y3vkIQU/w3DCKJpH4LsEmzDzyEuyor5PDc=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527425`
+Commit: [`0ec78cf1f12a11d05d5058da86e07480ffab1a47`](https://github.com/NixOS/nixpkgs/commit/0ec78cf1f12a11d05d5058da86e07480ffab1a47) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ec78cf1f12a11d05d5058da86e07480ffab1a47..pull/527425/head))
+Merge: [`d15ba5ed0ac4bdc43895bf4b65953bdbcac47445`](https://github.com/NixOS/nixpkgs/commit/d15ba5ed0ac4bdc43895bf4b65953bdbcac47445)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/26867477760
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
