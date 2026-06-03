@@ -1,41 +1,135 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] webkitgtk_6_0: fix build with system malloc
-Date: Wed, 03 Jun 2026 16:11:20 +0000
-Message-ID: <527646.patch.574b4010164b@nixpkgs.nixlore.dev>
-In-Reply-To: <527646@nixpkgs.nixlore.dev>
-References: <527646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hiredis: 1.3.0 -> 1.4.0
+Date: Wed, 03 Jun 2026 16:13:17 +0000
+Message-ID: <527615.c4614445672@nixpkgs.nixlore.dev>
+In-Reply-To: <527615@nixpkgs.nixlore.dev>
+References: <527615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527646/commits/574b4010164bba6149435cbb31e5d51442413d95
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527615#issuecomment-4614445672
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a9f0eb1c7936649cbe8908e35bf056a414e112c9)
----
- pkgs/development/libraries/webkitgtk/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 8348aff49d55..e042326ba5ff 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -103,7 +103,16 @@ clangStdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-z0B2ocoqZHiO3KjEUtjrto1eKWXliP5Go4igFlE+3OQ=";
-   };
- 
--  patches = lib.optionals clangStdenv.hostPlatform.isLinux [
-+  patches = [
-+    # Fix build with system malloc
-+    # See: https://bugs.webkit.org/show_bug.cgi?id=316083
-+    (fetchpatch {
-+      url = "https://github.com/WebKit/WebKit/commit/a6bc685a685c8f16c919dc6310a62a26971d396e.patch";
-+      hash = "sha256-X3E9SYykYomoBeAL4vS1Iuw2fPdO8fI7MvAW/kEhTMc=";
-+      name = "fix-build-with-system-malloc.patch";
-+    })
-+  ]
-+  ++ lib.optionals clangStdenv.hostPlatform.isLinux [
-     (replaceVars ./fix-bubblewrap-paths.patch {
-       inherit (builtins) storeDir;
-       inherit (addDriverRunpath) driverLink;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527615`
+Commit: [`825a9ca101b10a44969b6f98196d7a5e14c9eff6`](https://github.com/NixOS/nixpkgs/commit/825a9ca101b10a44969b6f98196d7a5e14c9eff6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/825a9ca101b10a44969b6f98196d7a5e14c9eff6..pull/527615/head))
+Merge: [`16ce0ce1fc874dfcb6d8a5baf0797dfcc74a907f`](https://github.com/NixOS/nixpkgs/commit/16ce0ce1fc874dfcb6d8a5baf0797dfcc74a907f)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26894549832
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 31 packages built:
+
+- alive2
+- ccache
+- ccacheStdenv
+- ccacheWrapper
+- collectd
+- gawk-with-extensions
+- gawkextlib.redis
+- gvm-libs
+- hiredis
+- libjson-rpc-cpp
+- luanti
+- luanti-server
+- ntopng
+- ollama-vulkan
+- opensmtpd-table-redis
+- openvas-scanner
+- php82Extensions.relay
+- php83Extensions.relay
+- phpExtensions.relay (php84Extensions.relay)
+- php85Extensions.relay
+- postgresql14Packages.pg-gvm
+- postgresql15Packages.pg-gvm
+- postgresql16Packages.pg-gvm
+- postgresqlPackages.pg-gvm (postgresql17Packages.pg-gvm)
+- postgresql18Packages.pg-gvm
+- redis-plus-plus
+- rsyslog
+- suricata
+- syslogng
+- unbound-full
+- webdis
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 31 packages built:
+
+- alive2
+- ccache
+- ccacheStdenv
+- ccacheWrapper
+- collectd
+- gawk-with-extensions
+- gawkextlib.redis
+- gvm-libs
+- hiredis
+- libjson-rpc-cpp
+- luanti
+- luanti-server
+- ntopng
+- ollama-vulkan
+- opensmtpd-table-redis
+- openvas-scanner
+- php82Extensions.relay
+- php83Extensions.relay
+- phpExtensions.relay (php84Extensions.relay)
+- php85Extensions.relay
+- postgresql14Packages.pg-gvm
+- postgresql15Packages.pg-gvm
+- postgresql16Packages.pg-gvm
+- postgresqlPackages.pg-gvm (postgresql17Packages.pg-gvm)
+- postgresql18Packages.pg-gvm
+- redis-plus-plus
+- rsyslog
+- suricata
+- syslogng
+- unbound-full
+- webdis
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 11 packages built:
+
+- alive2
+- ccache
+- ccacheStdenv
+- ccacheWrapper
+- gawk-with-extensions
+- gawkextlib.redis
+- hiredis
+- luanti
+- luanti-server
+- redis-plus-plus
+- webdis
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 15 packages built:
+
+- alive2
+- ccache
+- ccacheStdenv
+- ccacheWrapper
+- gawk-with-extensions
+- gawkextlib.redis
+- hiredis
+- luanti
+- luanti-server
+- php82Extensions.relay
+- php83Extensions.relay
+- phpExtensions.relay (php84Extensions.relay)
+- php85Extensions.relay
+- redis-plus-plus
+- webdis
