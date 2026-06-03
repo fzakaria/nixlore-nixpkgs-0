@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.elixir_1_20: 1.20.0-rc.6 -> 1.20.0
-Date: Wed, 03 Jun 2026 20:01:31 +0000
-Message-ID: <527710.c4616241529@nixpkgs.nixlore.dev>
-In-Reply-To: <527710@nixpkgs.nixlore.dev>
-References: <527710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-channel: move stale-channel warning to preSwitchChecks
+Date: Wed, 03 Jun 2026 20:01:35 +0000
+Message-ID: <527658.rc3351509141@nixpkgs.nixlore.dev>
+In-Reply-To: <527658.rc3351476579@nixpkgs.nixlore.dev>
+References: <527658@nixpkgs.nixlore.dev> <527658.rc3351476579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527710#issuecomment-4616241529
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527658#discussion_r3351509141
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64-linux failed due to an error in the webkitgtk package.
+> diff --git a/nixos/modules/config/nix-channel/pre-switch-check.sh b/nixos/modules/config/nix-channel/pre-switch-check.sh
+> @@ -1,4 +1,6 @@
+> -# shellcheck shell=bash
+
+No, the pre-switch checks are passed through `writeShellApplication` which calls shellcheck and adds a proper she-bang that let's shellcheck detect the shell. This is also why the separate test is no longer needed, the script now gets checked at build-time.
