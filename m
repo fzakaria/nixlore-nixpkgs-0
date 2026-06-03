@@ -1,47 +1,15 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adl: switch to finalAttrs
-Date: Wed, 03 Jun 2026 18:12:16 +0000
-Message-ID: <527679.patch.99bbb65d766b@nixpkgs.nixlore.dev>
-In-Reply-To: <527679@nixpkgs.nixlore.dev>
-References: <527679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/calamares-plasma6: replace activation script with tmpfiles
+Date: Wed, 03 Jun 2026 18:14:04 +0000
+Message-ID: <527639.merged.1780510444@nixpkgs.nixlore.dev>
+In-Reply-To: <527639@nixpkgs.nixlore.dev>
+References: <527639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527679/commits/99bbb65d766b6888d52eb55b664e4c1ad2568b1e
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527639
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Cursor Composer 2.5
----
- pkgs/by-name/ad/adl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ad/adl/package.nix b/pkgs/by-name/ad/adl/package.nix
-index 1f4559144f4f..8d9afd647c21 100644
---- a/pkgs/by-name/ad/adl/package.nix
-+++ b/pkgs/by-name/ad/adl/package.nix
-@@ -11,7 +11,7 @@
-   trackma,
-   ueberzug,
- }:
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "adl";
-   version = "3.2.8";
- 
-@@ -41,7 +41,7 @@ stdenvNoCC.mkDerivation rec {
-     mkdir -p $out/bin
-     cp $src/adl $out/bin
-     wrapProgram $out/bin/adl \
--      --prefix PATH : ${lib.makeBinPath buildInputs}
-+      --prefix PATH : ${lib.makeBinPath finalAttrs.buildInputs}
-   '';
- 
-   meta = {
-@@ -52,4 +52,4 @@ stdenvNoCC.mkDerivation rec {
-     maintainers = with lib.maintainers; [ weathercold ];
-     mainProgram = "adl";
-   };
--}
-+})
+Merged into master as 80a70a464e8140030342c55482ee1e912472d232.
