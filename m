@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/etc: no handling of /etc/machine-id with readonly /etc
-Date: Wed, 03 Jun 2026 12:25:51 +0000
-Message-ID: <523878.closed.1780489551@nixpkgs.nixlore.dev>
-In-Reply-To: <523878@nixpkgs.nixlore.dev>
-References: <523878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-25.11 iteration 7 - 2026-05-25
+Date: Wed, 03 Jun 2026 12:35:19 +0000
+Message-ID: <524014.c4612352125@nixpkgs.nixlore.dev>
+In-Reply-To: <524014@nixpkgs.nixlore.dev>
+References: <524014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523878
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524014#issuecomment-4612352125
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+No, I don't think so.  We already have almost all binaries in https://hydra.nixos.org/jobset/nixpkgs/staging-next-25.11
