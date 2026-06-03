@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.zwave-js-server-python: 0.69.0 -> 0.71.0
-Date: Wed, 03 Jun 2026 01:37:37 +0000
-Message-ID: <517143.closed.1780450657@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 01:37:38 +0000
+Message-ID: <517143.reopened.1780450658@nixpkgs.nixlore.dev>
 In-Reply-To: <517143@nixpkgs.nixlore.dev>
 References: <517143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
