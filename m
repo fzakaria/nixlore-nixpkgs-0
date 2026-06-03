@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dot2tex: migrate to pyproject
-Date: Wed, 03 Jun 2026 16:12:04 +0000
-Message-ID: <522814.c4614435459@nixpkgs.nixlore.dev>
-In-Reply-To: <522814@nixpkgs.nixlore.dev>
-References: <522814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.progressbar33: modernize and migrate to pyproject
+Date: Wed, 03 Jun 2026 18:45:29 +0000
+Message-ID: <523002.r4421695573@nixpkgs.nixlore.dev>
+In-Reply-To: <523002@nixpkgs.nixlore.dev>
+References: <523002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522814#issuecomment-4614435459
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523002#pullrequestreview-4421695573
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to tackle this into another pr then! a quick check give me `45 failed, 29 passed, 1 skipped in 3.72s`
+Approved.
+
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>
