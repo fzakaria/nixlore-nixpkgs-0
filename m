@@ -1,42 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/91] python3Packages.qingping-ble: 1.1.1 -> 1.1.5
-Date: Wed, 03 Jun 2026 02:53:36 +0000
-Message-ID: <527384.patch.787f5a1fdd89@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/91] python3Packages.renault-api: 0.5.10 -> 0.5.11
+Date: Wed, 03 Jun 2026 02:53:37 +0000
+Message-ID: <527384.patch.f3fda092c24f@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/787f5a1fdd89183eb17ec6f778689f8aae400c63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/f3fda092c24f9ab5469dc1c7b08d5b42a69880aa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bluetooth-devices/qingping-ble/compare/v1.1.1...v1.1.5
-
-Changelog: https://github.com/Bluetooth-Devices/qingping-ble/blob/v1.1.5/CHANGELOG.md
+https://github.com/hacf-fr/renault-api/releases/tag/v0.5.11
 ---
- pkgs/development/python-modules/qingping-ble/default.nix | 4 ++--
+ pkgs/development/python-modules/renault-api/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qingping-ble/default.nix b/pkgs/development/python-modules/qingping-ble/default.nix
-index 351a4aa97b6e..771ac965e82e 100644
---- a/pkgs/development/python-modules/qingping-ble/default.nix
-+++ b/pkgs/development/python-modules/qingping-ble/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/renault-api/default.nix b/pkgs/development/python-modules/renault-api/default.nix
+index 5302b73e4355..04c5c5e1be50 100644
+--- a/pkgs/development/python-modules/renault-api/default.nix
++++ b/pkgs/development/python-modules/renault-api/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "qingping-ble";
--  version = "1.1.1";
-+  version = "1.1.5";
+   pname = "renault-api";
+-  version = "0.5.10";
++  version = "0.5.11";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "bluetooth-devices";
-     repo = "qingping-ble";
+     owner = "hacf-fr";
+     repo = "renault-api";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-cLlb/VwyQzpoP/Dqh0LOQZFq8E/9k5o6CeGRj+RUGv8=";
-+    hash = "sha256-mUlOSagQADaHDiJkyFdEz3voh8a/zGb1RwqCI3PywYU=";
+-    hash = "sha256-1ym2xDJo8Ax76jC7rvVYI+EADKkdjGiKKvtiyE/rk/4=";
++    hash = "sha256-rIUG+HuHf5MXxPtOPjMRtRfurm1yUoNuqG494im2dQw=";
    };
  
    build-system = [ poetry-core ];
