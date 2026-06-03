@@ -1,15 +1,35 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/programs/ssh: unable to use libykcs11.so or opensc-pkcs11.so since NixOS 26.05
-Date: Wed, 03 Jun 2026 06:02:27 +0000
-Message-ID: <526515.c4609552684@nixpkgs.nixlore.dev>
-In-Reply-To: <526515@nixpkgs.nixlore.dev>
-References: <526515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat-unwrapped: 4.9.0 -> 4.9.1
+Date: Wed, 03 Jun 2026 06:45:02 +0000
+Message-ID: <526428.r4416143657@nixpkgs.nixlore.dev>
+In-Reply-To: <526428@nixpkgs.nixlore.dev>
+References: <526428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526515#issuecomment-4609552684
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526428#pullrequestreview-4416143657
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good question. Try running in extra verbose mode `-vvv`. The logs indicate that the key was found and SSH wants to offer it. My guess is that it somehow fails to run the askpass helper and thus proceeds with the next key. If `-vvv` doesn't help, try strace to see why that might fail.
+Approved.
+
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526428`
+Commit: `fa1b9981ef937e907e4d48af8e4fb0e81105783b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- weechat
+- weechat-matrix-rs
+- weechat-unwrapped
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
