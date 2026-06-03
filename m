@@ -1,21 +1,29 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.easyjump: init at 2.0.0
-Date: Wed, 03 Jun 2026 03:29:10 +0000
-Message-ID: <527285.rc3345731740@nixpkgs.nixlore.dev>
-In-Reply-To: <527285.patch.42f976700d06@nixpkgs.nixlore.dev>
-References: <527285@nixpkgs.nixlore.dev> <527285.patch.42f976700d06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manpages-l10n: init at 4.30.2
+Date: Wed, 03 Jun 2026 03:31:04 +0000
+Message-ID: <527380.rc3345736890@nixpkgs.nixlore.dev>
+In-Reply-To: <527380.patch.7f6f73d6f704@nixpkgs.nixlore.dev>
+References: <527380@nixpkgs.nixlore.dev> <527380.patch.7f6f73d6f704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527285#discussion_r3345731740
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527380#discussion_r3345736890
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yazi/plugins/easyjump/default.nix b/pkgs/by-name/ya/yazi/plugins/easyjump/default.nix
-
-I don't think [update.py](https://github.com/philocalyst/nixpkgs/blob/5fb1eb791b92a2920938684be57fb307bfc1d25d/pkgs/by-name/ya/yazi/plugins/update.py) support this syntax.
+> diff --git a/pkgs/by-name/ma/manpages-l10n/package.nix b/pkgs/by-name/ma/manpages-l10n/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  version = "4.30.2";
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "salsa.debian.org";
+> +    owner = "manpages-l10n-team";
+> +    repo = "manpages-l10n";
+> +    tag = finalAttrs.version;
+> +    sha256 = "sha256-M1Br3+S6UEQUKV3kZOvkMat53khzdObQyTYX+E+lmtM=";
 
 ```suggestion
-    tag = "v2.0.0";
+    hash = "sha256-M1Br3+S6UEQUKV3kZOvkMat53khzdObQyTYX+E+lmtM=";
 ```
