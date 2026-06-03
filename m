@@ -1,32 +1,29 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] boringssl: 0.20260508.0 -> 0.20260526.0
-Date: Wed, 03 Jun 2026 11:00:49 +0000
-Message-ID: <527512.c4611630210@nixpkgs.nixlore.dev>
-In-Reply-To: <527512@nixpkgs.nixlore.dev>
-References: <527512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seconlay: 0-unstable-2026-05-21 -> 0-unstable-2026-05-29
+Date: Wed, 03 Jun 2026 11:01:34 +0000
+Message-ID: <527322.c4611635109@nixpkgs.nixlore.dev>
+In-Reply-To: <527322@nixpkgs.nixlore.dev>
+References: <527322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527512#issuecomment-4611630210
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527322#issuecomment-4611635109
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@malikwirin wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: malikwirin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: malikwirin is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 527512`
-Commit: `deb4c366da30944d54b9b6a4f12b31c6be0314f6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- boringssl
-- janus-gateway
-- libsignal-ffi
-- mautrix-signal
-- signal-desktop
-- ustreamer
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
