@@ -1,19 +1,15 @@
 From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-imerge: switch to pyproject
-Date: Wed, 03 Jun 2026 15:41:32 +0000
-Message-ID: <522897.r4420198538@nixpkgs.nixlore.dev>
-In-Reply-To: <522897@nixpkgs.nixlore.dev>
-References: <522897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dot2tex: migrate to pyproject
+Date: Wed, 03 Jun 2026 15:47:45 +0000
+Message-ID: <522814.r4420257095@nixpkgs.nixlore.dev>
+In-Reply-To: <522814@nixpkgs.nixlore.dev>
+References: <522814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522897#pullrequestreview-4420198538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522814#pullrequestreview-4420257095
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
+There's a [new release](https://pypi.org/project/dot2tex/2.12.0/) (after 7 years !)
