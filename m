@@ -1,30 +1,71 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] weblate: relax hiredis dependency
-Date: Wed, 03 Jun 2026 15:17:58 +0000
-Message-ID: <527620.patch.9eea4b07a036@nixpkgs.nixlore.dev>
-In-Reply-To: <527620@nixpkgs.nixlore.dev>
-References: <527620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.atlassian-python-api: migrate to pyproject
+Date: Wed, 03 Jun 2026 15:18:13 +0000
+Message-ID: <527602.c4613931341@nixpkgs.nixlore.dev>
+In-Reply-To: <527602@nixpkgs.nixlore.dev>
+References: <527602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527620/commits/9eea4b07a036acd90b9a98bab244703a80fbe591
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527602#issuecomment-4613931341
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/weblate/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
-index eeeaf2c02ea2..00ab7b20626d 100644
---- a/pkgs/by-name/we/weblate/package.nix
-+++ b/pkgs/by-name/we/weblate/package.nix
-@@ -97,6 +97,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "requests"
-     "pygobject"
-     "certifi"
-+    "hiredis"
-   ];
- 
-   dependencies =
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527602`
+Commit: [`da11be8d76749a6c63a17129aa77b5b7fbcdeb04`](https://github.com/NixOS/nixpkgs/commit/da11be8d76749a6c63a17129aa77b5b7fbcdeb04) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da11be8d76749a6c63a17129aa77b5b7fbcdeb04..pull/527602/head))
+Merge: [`1bd6bda47b4c4228ff1624b36561a42a9a956950`](https://github.com/NixOS/nixpkgs/commit/1bd6bda47b4c4228ff1624b36561a42a9a956950)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26893170054
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- conkeyscan
+- conkeyscan.dist
+- python313Packages.atlassian-python-api
+- python313Packages.atlassian-python-api.dist
+- python314Packages.atlassian-python-api
+- python314Packages.atlassian-python-api.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- conkeyscan
+- conkeyscan.dist
+- python313Packages.atlassian-python-api
+- python313Packages.atlassian-python-api.dist
+- python314Packages.atlassian-python-api
+- python314Packages.atlassian-python-api.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- conkeyscan
+- conkeyscan.dist
+- python313Packages.atlassian-python-api
+- python313Packages.atlassian-python-api.dist
+- python314Packages.atlassian-python-api
+- python314Packages.atlassian-python-api.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- conkeyscan
+- conkeyscan.dist
+- python313Packages.atlassian-python-api
+- python313Packages.atlassian-python-api.dist
+- python314Packages.atlassian-python-api
+- python314Packages.atlassian-python-api.dist
