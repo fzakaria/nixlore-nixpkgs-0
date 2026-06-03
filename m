@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.braintree: 4.43.0 -> 4.44.0
-Date: Wed, 03 Jun 2026 08:14:44 +0000
-Message-ID: <527475.patch.e32c147f12bc@nixpkgs.nixlore.dev>
-In-Reply-To: <527475@nixpkgs.nixlore.dev>
-References: <527475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.microsoft-kiota-abstractions: 1.10.1 -> 1.10.2
+Date: Wed, 03 Jun 2026 08:15:02 +0000
+Message-ID: <527416.merged.1780474502@nixpkgs.nixlore.dev>
+In-Reply-To: <527416@nixpkgs.nixlore.dev>
+References: <527416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527475/commits/e32c147f12bc8ac941b879c23bb4592a395e14dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527416
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/braintree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/braintree/default.nix b/pkgs/development/python-modules/braintree/default.nix
-index 8f35bed97761..c8be23e5c54c 100644
---- a/pkgs/development/python-modules/braintree/default.nix
-+++ b/pkgs/development/python-modules/braintree/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "braintree";
--  version = "4.43.0";
-+  version = "4.44.0";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -18,7 +18,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "braintree";
-     repo = "braintree_python";
-     tag = finalAttrs.version;
--    hash = "sha256-4qLi6MplXaIT8+Us3Yb9fTph74XntagBNzyS//4K5Fk=";
-+    hash = "sha256-Dsmfqy/thftJe3ovh/Y71gIz7w+mv/lDUhlsb1CsjtA=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as c8a19e8b7a15f9c968aee31f5b4c43ec16f8c1cc.
