@@ -1,22 +1,21 @@
-From: "Kirottu" <Kirottu@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/keycloak: Add option for configuring a vault
-Date: Wed, 03 Jun 2026 14:20:40 +0000
-Message-ID: <513785.rc3349232360@nixpkgs.nixlore.dev>
-In-Reply-To: <513785.rc3347254407@nixpkgs.nixlore.dev>
-References: <513785@nixpkgs.nixlore.dev> <513785.rc3347254407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs-lib/formats: reimplement toml.generate with Rust
+Date: Wed, 03 Jun 2026 15:03:02 +0000
+Message-ID: <513796.c4613771656@nixpkgs.nixlore.dev>
+In-Reply-To: <513796@nixpkgs.nixlore.dev>
+References: <513796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513785#discussion_r3349232360
-X-GitHub-Login: Kirottu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513796#issuecomment-4613771656
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/keycloak.md b/nixos/modules/services/web-apps/keycloak.md
-> @@ -128,6 +128,15 @@ Keycloak through [](#opt-services.keycloak.themes). See the
->  ) and the description of the aforementioned NixOS option for
->  more information.
->  
-> +## Secret vault {#module-services-keycloak-vault}
+> builtins.fromJSON ''"\u001d"''
 
-Done
+That worked good enough for me, but I commented one of the keybindings because it used to attach to `"\u0000"` which sadly triggers:
+
+> `error: input string '␀' cannot be represented as Nix string because it contains null byte`
+
+But I don't think I ever used that binding anyway.
