@@ -1,81 +1,15 @@
-From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] whichllm: init at 0.5.7
-Date: Wed, 03 Jun 2026 21:22:28 +0000
-Message-ID: <527747.patch.b4a4823fc940@nixpkgs.nixlore.dev>
-In-Reply-To: <527747@nixpkgs.nixlore.dev>
-References: <527747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.4.4 -> 1.5.4
+Date: Wed, 03 Jun 2026 21:22:46 +0000
+Message-ID: <527683.c4616827501@nixpkgs.nixlore.dev>
+In-Reply-To: <527683@nixpkgs.nixlore.dev>
+References: <527683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527747/commits/b4a4823fc940da3f669211ed01dad7be28cb0973
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527683#issuecomment-4616827501
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 68be53ef08b8358cf768d26e854ec97dd9a98fe8)
----
- pkgs/by-name/wh/whichllm/package.nix | 55 ++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/wh/whichllm/package.nix
-
-diff --git a/pkgs/by-name/wh/whichllm/package.nix b/pkgs/by-name/wh/whichllm/package.nix
-new file mode 100644
-index 000000000000..8bdf145dd472
---- /dev/null
-+++ b/pkgs/by-name/wh/whichllm/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "whichllm";
-+  version = "0.5.7";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Andyyyy64";
-+    repo = "whichllm";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-UvhCSC9tKpdgXFCMGn0HWM0kuHhXSauEr/ys/9PUIRs=";
-+  };
-+
-+  build-system = with python3Packages; [ hatchling ];
-+
-+  dependencies =
-+    with python3Packages;
-+    [
-+      dbgpu
-+      httpx
-+      nvidia-ml-py
-+      psutil
-+      rich
-+      typer
-+    ]
-+    ++ python3Packages.dbgpu.optional-dependencies.fuzz;
-+
-+  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
-+
-+  disabledTests = [
-+    # require network access
-+    "test_plan_no_model_found_shows_error"
-+    "test_snippet_no_model_found"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  pythonImportsCheck = [ "whichllm" ];
-+
-+  meta = {
-+    description = "Find the local LLM that actually runs and performs best on your hardware. Ranked by real, recency-aware benchmarks, not parameter count. One command, run it instantly";
-+    homepage = "https://github.com/Andyyyy64/whichllm";
-+    changelog = "https://github.com/Andyyyy64/whichllm/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ jaredmontoya ];
-+    mainProgram = "whichllm";
-+  };
-+})
+Oh wow that's a weird error :')
