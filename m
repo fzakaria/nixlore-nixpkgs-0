@@ -1,27 +1,15 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] osu-lazer: add Darwin app bundle support
-Date: Wed, 03 Jun 2026 20:41:54 +0000
-Message-ID: <521962.rc3351776199@nixpkgs.nixlore.dev>
-In-Reply-To: <521962.rc3351511970@nixpkgs.nixlore.dev>
-References: <521962@nixpkgs.nixlore.dev> <521962.rc3351511970@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 20:43:44 +0000
+Message-ID: <521962.c4616545988@nixpkgs.nixlore.dev>
+In-Reply-To: <521962@nixpkgs.nixlore.dev>
+References: <521962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521962#discussion_r3351776199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521962#issuecomment-4616545988
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
-> @@ -70,15 +76,46 @@ buildDotnetModule rec {
-> [...]
-> +      cp osu.iOS/Info.plist "$OSU_CONTENTS/Info.plist"
-> +      chmod +w "$OSU_CONTENTS/Info.plist"
-> +
-> +      substituteInPlace "$OSU_CONTENTS/Info.plist" \
-> +        --replace-fail "sh.ppy.osulazer" "sh.ppy.osu.lazer" \
-> +        --replace-fail "<key>CFBundleIdentifier</key>" "<key>CFBundleExecutable</key><string>osu!</string><key>CFBundleIconFile</key><string>AppIcon</string><key>NSHighResolutionCapable</key><true/><key>CFBundleIdentifier</key>"
-> +
-> +      cp ./assets/lazer.png "$OSU_CONTENTS/Resources/AppIcon.png"
-
-i was able to verify this with a few other apps. feel free to mark as resolved
+are you able to open the game by double clicking on the application bundle (the .app) or `open ./result/Applications/osu!.app`?
