@@ -1,15 +1,20 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/zfs: services.zfs.zed.enableMail now requires sendmail wrapper
-Date: Wed, 03 Jun 2026 14:46:12 +0000
-Message-ID: <527500.closed.1780497972@nixpkgs.nixlore.dev>
-In-Reply-To: <527500@nixpkgs.nixlore.dev>
-References: <527500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turbo-unwrapped: 2.9.14 -> 2.9.16
+Date: Wed, 03 Jun 2026 14:46:38 +0000
+Message-ID: <527464.c4613613979@nixpkgs.nixlore.dev>
+In-Reply-To: <527464@nixpkgs.nixlore.dev>
+References: <527464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527500
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527464#issuecomment-4613613979
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+changelog: https://github.com/vercel/turborepo/releases/tag/v2.9.16
+diff: https://github.com/vercel/turborepo/compare/v2.9.14...v2.9.16
+
+LGTM.
+
+@NixOS/nixpkgs-merge-bot merge
