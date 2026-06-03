@@ -1,27 +1,17 @@
 From: "antaz" <antaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] labwc: 0.9.7 -> 0.20.0
-Date: Wed, 03 Jun 2026 11:15:33 +0000
-Message-ID: <526832.c4611745825@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 11:17:33 +0000
+Message-ID: <526832.r4417971006@nixpkgs.nixlore.dev>
 In-Reply-To: <526832@nixpkgs.nixlore.dev>
 References: <526832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526832#issuecomment-4611745825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526832#pullrequestreview-4417971006
 X-GitHub-Login: antaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 526832`
-Commit: `c270fe249df5258b2d40771465a67e1794f808fb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- labwc
+Reviewed-by: antaz <antaz@users.noreply.github.com>
