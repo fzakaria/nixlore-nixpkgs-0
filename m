@@ -1,55 +1,24 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cm-rgb: drop
-Date: Wed, 03 Jun 2026 12:40:26 +0000
-Message-ID: <527533.c4612392523@nixpkgs.nixlore.dev>
-In-Reply-To: <527533@nixpkgs.nixlore.dev>
-References: <527533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] opensc: fix CVE-2026-10275
+Date: Wed, 03 Jun 2026 12:40:41 +0000
+Message-ID: <527537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527533#issuecomment-4612392523
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527537
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #527058.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 527533`
-Commit: [`c4854f15ad293cb785b335bd75277f3348e6d50e`](https://github.com/NixOS/nixpkgs/commit/c4854f15ad293cb785b335bd75277f3348e6d50e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c4854f15ad293cb785b335bd75277f3348e6d50e..pull/527533/head))
-Merge: [`d64a9eef99453bdd40445d2c5d798c31f0c51a21`](https://github.com/NixOS/nixpkgs/commit/d64a9eef99453bdd40445d2c5d798c31f0c51a21)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26884980253
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cm-rgb
-- cm-rgb.dist
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cm-rgb
-- cm-rgb.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- cm-rgb
-- cm-rgb.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- cm-rgb
-- cm-rgb.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/527537
+base-commit: 90adaa1297426927d7f3c4380e999737c4421950
