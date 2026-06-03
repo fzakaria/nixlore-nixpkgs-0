@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "lasantosr" <lasantosr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Build Failures with CMake 4
-Date: Sat, 23 May 2026 02:30:36 +0000
-Message-ID: <445447.closed.1779503436@nixpkgs.nixlore.dev>
-In-Reply-To: <445447@nixpkgs.nixlore.dev>
-References: <445447@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_intelli-shell:_0.2.7_=E2=86=92_3.1.0?=
+Date: Wed, 03 Jun 2026 08:35:20 +0000
+Message-ID: <445490.closed.1780475720@nixpkgs.nixlore.dev>
+In-Reply-To: <445490@nixpkgs.nixlore.dev>
+References: <445490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445447
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445490
+X-GitHub-Login: lasantosr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
