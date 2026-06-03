@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fjaraskupan: 2.3.3 -> 2.3.4
-Date: Wed, 03 Jun 2026 19:35:26 +0000
-Message-ID: <527366.merged.1780515326@nixpkgs.nixlore.dev>
-In-Reply-To: <527366@nixpkgs.nixlore.dev>
-References: <527366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.life360: 7.1.0 -> 7.2.0
+Date: Wed, 03 Jun 2026 19:35:43 +0000
+Message-ID: <527486.r4422103638@nixpkgs.nixlore.dev>
+In-Reply-To: <527486@nixpkgs.nixlore.dev>
+References: <527486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527486#pullrequestreview-4422103638
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e33bb31589a9af91670c863c906cd7afc4c43a63.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
