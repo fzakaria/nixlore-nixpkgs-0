@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flash-mla: 0-unstable-2026-03-31 -> 0-unstable-2026-04-29
-Date: Wed, 03 Jun 2026 11:17:10 +0000
-Message-ID: <527487.merged.1780485430@nixpkgs.nixlore.dev>
-In-Reply-To: <527487@nixpkgs.nixlore.dev>
-References: <527487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 26.1.1 -> 26.1.2
+Date: Wed, 03 Jun 2026 11:20:05 +0000
+Message-ID: <527516.merged.1780485605@nixpkgs.nixlore.dev>
+In-Reply-To: <527516@nixpkgs.nixlore.dev>
+References: <527516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527487
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527516
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11337daf58d52e332cd0d7f0288079955940ec53.
+Merged into master as 817d849e1f9161f868440c28cffee581e5864303.
