@@ -1,31 +1,63 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.avro-python3: use SRI hash format
-Date: Wed, 03 Jun 2026 15:38:56 +0000
-Message-ID: <527629.patch.bf3176a89afa@nixpkgs.nixlore.dev>
-In-Reply-To: <527629@nixpkgs.nixlore.dev>
-References: <527629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.autologging: migrate to pyproject
+Date: Wed, 03 Jun 2026 15:39:34 +0000
+Message-ID: <527611.c4614139337@nixpkgs.nixlore.dev>
+In-Reply-To: <527611@nixpkgs.nixlore.dev>
+References: <527611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527629/commits/bf3176a89afad73058be3aad4a88ceff314561e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527611#issuecomment-4614139337
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/avro-python3/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/avro-python3/default.nix b/pkgs/development/python-modules/avro-python3/default.nix
-index a727b6b33cb7..63aec09a8efb 100644
---- a/pkgs/development/python-modules/avro-python3/default.nix
-+++ b/pkgs/development/python-modules/avro-python3/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    sha256 = "3b63f24e6b04368c3e4a6f923f484be0230d821aad65ac36108edbff29e9aaab";
-+    hash = "sha256-O2PyTmsENow+Sm+SP0hL4CMNghqtZaw2EI7b/ynpqqs=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527611`
+Commit: [`e292e0cfb8b202a0723964d16c4ff66bca421435`](https://github.com/NixOS/nixpkgs/commit/e292e0cfb8b202a0723964d16c4ff66bca421435) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e292e0cfb8b202a0723964d16c4ff66bca421435..pull/527611/head))
+Merge: [`65d29d6cb09588acb8fb267c9757accdf8f81d7f`](https://github.com/NixOS/nixpkgs/commit/65d29d6cb09588acb8fb267c9757accdf8f81d7f)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26893474845
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.autologging
+- python313Packages.autologging.dist
+- python314Packages.autologging
+- python314Packages.autologging.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.autologging
+- python313Packages.autologging.dist
+- python314Packages.autologging
+- python314Packages.autologging.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.autologging
+- python313Packages.autologging.dist
+- python314Packages.autologging
+- python314Packages.autologging.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.autologging
+- python313Packages.autologging.dist
+- python314Packages.autologging
+- python314Packages.autologging.dist
