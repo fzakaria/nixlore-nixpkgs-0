@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] embedxpl: 3.1.0 -> 3.4.0
-Date: Wed, 03 Jun 2026 10:07:21 +0000
-Message-ID: <527501.patch.469a2155bb6b@nixpkgs.nixlore.dev>
-In-Reply-To: <527501@nixpkgs.nixlore.dev>
-References: <527501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] gmic: 3.6.3 -> 3.7.6
+Date: Wed, 03 Jun 2026 10:08:49 +0000
+Message-ID: <527502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527501/commits/469a2155bb6bc43065c1a00de83c442be42bca9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527502
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/em/embedxpl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #526547.
 
-diff --git a/pkgs/by-name/em/embedxpl/package.nix b/pkgs/by-name/em/embedxpl/package.nix
-index f01cb4bd46fe..5a4b59fb776f 100644
---- a/pkgs/by-name/em/embedxpl/package.nix
-+++ b/pkgs/by-name/em/embedxpl/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "embedxpl";
--  version = "3.1.0";
-+  version = "3.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mrhenrike";
-     repo = "EmbedXPL-Forge";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-C7BTFRvhIjUePXxVmUbZXN2EKi+D/nE220/6ms30yAs=";
-+    hash = "sha256-UzlJFg/30xwUmWDoRBlTbHKgLvCudHOGeqyfBYQO2qQ=";
-   };
- 
-   __structuredAttrs = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527502
+base-commit: 0094a214458b1b4ee54e4dbfdcd946071d079cab
