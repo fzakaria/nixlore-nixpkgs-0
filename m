@@ -1,46 +1,87 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "voronind-com" <voronind-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bittensor-wallet: 4.0.1 -> 4.1.0
-Date: Wed, 03 Jun 2026 10:06:44 +0000
-Message-ID: <527499.patch.fd9a8523fceb@nixpkgs.nixlore.dev>
-In-Reply-To: <527499@nixpkgs.nixlore.dev>
-References: <527499@nixpkgs.nixlore.dev>
+Subject: nixos/zfs: services.zfs.zed.enableMail now requires sendmail wrapper
+Date: Wed, 03 Jun 2026 10:06:48 +0000
+Message-ID: <527500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527499/commits/fd9a8523fceb7252e19882dea384e2f932a94f3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527500
+X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/bittensor-wallet/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/bittensor-wallet/default.nix b/pkgs/development/python-modules/bittensor-wallet/default.nix
-index ea8f04d4356e..508fc635930c 100644
---- a/pkgs/development/python-modules/bittensor-wallet/default.nix
-+++ b/pkgs/development/python-modules/bittensor-wallet/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "bittensor-wallet";
--  version = "4.0.1";
-+  version = "4.1.0";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -24,12 +24,12 @@ buildPythonPackage (finalAttrs: {
-     owner = "latent-to";
-     repo = "btwallet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-L774RPoasixvW+0Z4WuJ6eLuazLQscckRU++VCAiFug=";
-+    hash = "sha256-XjDldS3B3d9cR21M7HElqTAIyWjCdhSw1yBWHarVOcI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-ETr7XhSmUTqtWDGzJMq5ijaLL8+tqmLJa/ngmzwWiFg=";
-+    hash = "sha256-Dy9/yD/dT7cjKpM7S+h0iaXQUBnqYDMtQVZfIuaY1Ck=";
-   };
- 
-   nativeBuildInputs = [
+- Stable (26.05)
+
+### Describe the bug
+
+Hello. I've been using `services.zfs.zed.enableMail` to send messages to my Ntfy server (NOT email) with that. Now there's an assertion that requires me to pull opensmtpd just to keep the functionality. I am talking about this assertion: https://github.com/NixOS/nixpkgs/blob/b51242d7d43689db2f3be91bd05d5b24fbb469c4/nixos/modules/tasks/filesystems/zfs.nix#L695
+And there's no easy way to disable assertions.
+
+Also people could just use other means to send an email, not via nixos-managed modules.
+
+Thanks.
+
+### Steps to reproduce
+
+```nix
+services.zfs = {
+    zed = {
+      enableMail = true;
+      settings = {
+        ZED_EMAIL_ADDR = [ "void@void" ];
+        ZED_EMAIL_PROG = lib.getExe notify;
+        ZED_EMAIL_OPTS = "@SUBJECT@ @ADDRESS@";
+      };
+    };
+};
+```
+
+### Expected behaviour
+
+Not requiring this.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+-
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/527500
