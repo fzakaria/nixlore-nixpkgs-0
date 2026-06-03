@@ -1,55 +1,72 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.cached-ipaddress: 1.1.1 -> 1.1.2
-Date: Wed, 03 Jun 2026 21:11:41 +0000
-Message-ID: <527742.patch.4b8dda45af20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aiodiscover: 3.2.3 -> 3.3.1
+Date: Wed, 03 Jun 2026 21:11:42 +0000
+Message-ID: <527742.patch.52e1f1876cea@nixpkgs.nixlore.dev>
 In-Reply-To: <527742@nixpkgs.nixlore.dev>
 References: <527742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527742/commits/4b8dda45af20d2c061db78767a4d6e708804b649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527742/commits/52e1f1876ceacf3c5aea6781ee9b7ab5ac7116bf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bdraco/cached-ipaddress/blob/refs/tags/v1.1.2/CHANGELOG.md
+https://github.com/bdraco/aiodiscover/releases/tag/v3.3.1
 ---
- .../python-modules/cached-ipaddress/default.nix      | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../python-modules/aiodiscover/default.nix       | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cached-ipaddress/default.nix b/pkgs/development/python-modules/cached-ipaddress/default.nix
-index 820d3dfe2448..9ceac5ab6c9d 100644
---- a/pkgs/development/python-modules/cached-ipaddress/default.nix
-+++ b/pkgs/development/python-modules/cached-ipaddress/default.nix
-@@ -11,16 +11,16 @@
-   propcache,
- }:
+diff --git a/pkgs/development/python-modules/aiodiscover/default.nix b/pkgs/development/python-modules/aiodiscover/default.nix
+index d222735ca5cc..21ca19213e6c 100644
+--- a/pkgs/development/python-modules/aiodiscover/default.nix
++++ b/pkgs/development/python-modules/aiodiscover/default.nix
+@@ -5,6 +5,7 @@
+   cached-ipaddress,
+   fetchFromGitHub,
+   ifaddr,
++  libredirect,
+   netifaces,
+   poetry-core,
+   pyroute2,
+@@ -15,14 +16,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "cached-ipaddress";
--  version = "1.1.1";
-+  version = "1.1.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "aiodiscover";
+-  version = "3.2.3";
++  version = "3.3.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "bdraco";
-     repo = "cached-ipaddress";
--    tag = "v${version}";
--    hash = "sha256-VIIcScaZwd5BAidgG30edYsAQaFnqxEQX+F/t+HR278=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+A1kMD1L2K+dAWrZJ96qJpx0udRGMWbWApyWtMrE7lk=";
+     repo = "aiodiscover";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GivEYa0/i/ufudYSHWQwYRhTEpzmwhlOyPHWH/JpdfU=";
++    hash = "sha256-QQwEYxflOzNN+J0lCIp+LzwB7m000PgZH8MSsKTUEMw=";
    };
  
-   build-system = [
-@@ -42,8 +42,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Cache construction of ipaddress objects";
-     homepage = "https://github.com/bdraco/cached-ipaddress";
--    changelog = "https://github.com/bdraco/cached-ipaddress/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/bdraco/cached-ipaddress/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+   build-system = [ poetry-core ];
+@@ -35,16 +36,19 @@ buildPythonPackage (finalAttrs: {
+     pyroute2
+   ];
+ 
++  pythonRelaxDeps = [ "aiodns" ];
++
+   nativeCheckInputs = [
++    libredirect.hook
+     pytest-asyncio
+     pytest-cov-stub
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = [
+-    # Tests require access to /etc/resolv.conf
+-    "test_async_discover_hosts"
+-  ];
++  preCheck = ''
++    echo "nameserver 127.0.0.1" > resolv.conf
++    export NIX_REDIRECTS=/etc/resolv.conf=$(realpath resolv.conf)
++  '';
+ 
+   pythonImportsCheck = [ "aiodiscover" ];
+ 
