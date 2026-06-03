@@ -1,26 +1,15 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensc: fix CVE-2026-10275
-Date: Wed, 03 Jun 2026 10:26:27 +0000
-Message-ID: <527058.rc3347700258@nixpkgs.nixlore.dev>
-In-Reply-To: <527058.rc3347627481@nixpkgs.nixlore.dev>
-References: <527058@nixpkgs.nixlore.dev> <527058.rc3347627481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: drop X86_AMD_PSTATE_DYNAMIC_EPP
+Date: Wed, 03 Jun 2026 10:28:09 +0000
+Message-ID: <527504.merged.1780482489@nixpkgs.nixlore.dev>
+In-Reply-To: <527504@nixpkgs.nixlore.dev>
+References: <527504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527058#discussion_r3347700258
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527504
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opensc/package.nix b/pkgs/by-name/op/opensc/package.nix
-> @@ -28,6 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-s/3bIhPGa3+SKjMh0CNgsU3nOkhEaxPTpmEbc6VIn3Q=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "CVE-2026-10275.patch";
-> +      url = "https://github.com/OpenSC/OpenSC/commit/814f745b3b6d100295f65f1935edd33d520d33ab.patch";
-> +      hash = "sha256-ANfSpNMGznwVDV2Qh9ktE9c7cunGMG3kEzZnI7Twhjs=";
-
-Fixed, sorry about that. Not sure what went wrong there.
+Merged into master as 83b98b23a02375bf5bc98025f648317e8555bbe2.
