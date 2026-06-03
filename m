@@ -1,48 +1,39 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] timetrap: use default ruby
-Date: Wed, 03 Jun 2026 06:03:47 +0000
-Message-ID: <527421.patch.bb1ade717520@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] zammad: pin to ruby 3.4
+Date: Wed, 03 Jun 2026 06:03:48 +0000
+Message-ID: <527421.patch.4040e5cf48ba@nixpkgs.nixlore.dev>
 In-Reply-To: <527421@nixpkgs.nixlore.dev>
 References: <527421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421/commits/bb1ade717520eac49ac7318d9c514abd7ea76ef1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421/commits/4040e5cf48ba63960005eb1a49beac01ba522f61
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/timetrap/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/za/zammad/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ti/timetrap/package.nix b/pkgs/by-name/ti/timetrap/package.nix
-index 08f983baa1d7..599403501ea1 100644
---- a/pkgs/by-name/ti/timetrap/package.nix
-+++ b/pkgs/by-name/ti/timetrap/package.nix
-@@ -1,7 +1,6 @@
- {
-   stdenv,
-   lib,
--  ruby_3_4,
+diff --git a/pkgs/by-name/za/zammad/package.nix b/pkgs/by-name/za/zammad/package.nix
+index afe919ab1a8c..edb197e95615 100644
+--- a/pkgs/by-name/za/zammad/package.nix
++++ b/pkgs/by-name/za/zammad/package.nix
+@@ -8,7 +8,7 @@
    bundlerEnv,
-   bundlerApp,
-   bundlerUpdateScript,
-@@ -11,7 +10,7 @@
+   callPackage,
+   procps,
+-  ruby,
++  ruby_3_4,
+   postgresql,
+   jq,
+   moreutils,
+@@ -24,6 +24,7 @@
  let
-   pname = "timetrap";
+   pname = "zammad";
+   version = "7.2.2";
++  ruby = ruby_3_4;
  
--  ttBundlerApp = (bundlerApp.override { ruby = ruby_3_4; }) {
-+  ttBundlerApp = bundlerApp {
-     inherit pname;
-     gemdir = ./.;
-     exes = [
-@@ -22,7 +21,7 @@ let
-     passthru.updateScript = bundlerUpdateScript "timetrap";
-   };
- 
--  ttGem = (bundlerEnv.override { ruby = ruby_3_4; }) {
-+  ttGem = bundlerEnv {
-     inherit pname;
-     gemdir = ./.;
-   };
+   src = applyPatches {
+     src = fetchFromGitHub (lib.importJSON ./source.json);
