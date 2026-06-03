@@ -1,46 +1,45 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.autologging: migrate to pyproject
-Date: Wed, 03 Jun 2026 15:01:33 +0000
-Message-ID: <527611.patch.018adeb9821b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.autologging: convert to finalAttrs
+Date: Wed, 03 Jun 2026 15:01:34 +0000
+Message-ID: <527611.patch.d241d2dcdbe7@nixpkgs.nixlore.dev>
 In-Reply-To: <527611@nixpkgs.nixlore.dev>
 References: <527611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527611/commits/018adeb9821b5df25eea0be5875ee05341e31133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527611/commits/d241d2dcdbe72c4dd9ae7b0b4f078d0acf583915
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/autologging/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/autologging/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/autologging/default.nix b/pkgs/development/python-modules/autologging/default.nix
-index c95735bb0ced..71e1184a5636 100644
+index 71e1184a5636..daa29a4a73fb 100644
 --- a/pkgs/development/python-modules/autologging/default.nix
 +++ b/pkgs/development/python-modules/autologging/default.nix
-@@ -2,12 +2,13 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
+@@ -5,14 +5,14 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "autologging";
    version = "1.3.2";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
    src = fetchPypi {
      pname = "Autologging";
-@@ -16,6 +17,8 @@ buildPythonPackage rec {
+-    inherit version;
++    inherit (finalAttrs) version;
+     sha256 = "117659584d8aab8cf62046f682f8e57b54d958b8571c737fa8bf15c32937fbb6";
      extension = "zip";
    };
- 
-+  build-system = [ setuptools ];
-+
-   meta = {
-     homepage = "https://ninthtest.info/python-autologging/";
-     description = "Easier logging and tracing for Python classes";
+@@ -25,4 +25,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ twey ];
+   };
+-}
++})
