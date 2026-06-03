@@ -1,19 +1,27 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite2: 1.3.14 -> 1.3.15
-Date: Wed, 03 Jun 2026 05:16:54 +0000
-Message-ID: <527280.c4609303684@nixpkgs.nixlore.dev>
-In-Reply-To: <527280@nixpkgs.nixlore.dev>
-References: <527280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypaper-engine: init at 3.0.0
+Date: Wed, 03 Jun 2026 05:20:25 +0000
+Message-ID: <527401.rc3346094270@nixpkgs.nixlore.dev>
+In-Reply-To: <527401.patch.98ada3a54202@nixpkgs.nixlore.dev>
+References: <527401@nixpkgs.nixlore.dev> <527401.patch.98ada3a54202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527280#issuecomment-4609303684
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527401#discussion_r3346094270
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seeing as the issue 98 in the graphite repo is resolved, I think these changes are good.
+> diff --git a/pkgs/by-name/wa/waypaper-engine/package.nix b/pkgs/by-name/wa/waypaper-engine/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +    '';
+> +    homepage = "https://github.com/0bCdian/Waypaper-Engine";
+> +    license = lib.licenses.gpl3Plus;
+> +    changelog = "https://github.com/0bCdian/Waypaper-Engine/releases/tag/v${version}";
+> +    maintainers = [ lib.maintainers.zainkergaye ];
+> +    platforms = [
+> +      "x86_64-linux"
+> +    ];
 
-I am awaiting `nixpkgs-review` results, and will auto approve.
-
-Thanks trofi! o7
+Is this mentioned somewhere in the project readme? That only this platform is supported?
