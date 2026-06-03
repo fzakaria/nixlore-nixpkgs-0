@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-require-check-hook: requiredLuaModules available during check
-Date: Wed, 03 Jun 2026 13:26:30 +0000
-Message-ID: <527390.merged.1780493190@nixpkgs.nixlore.dev>
-In-Reply-To: <527390@nixpkgs.nixlore.dev>
-References: <527390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.asgiref: 3.11.0 -> 3.11.1; migrate to pyproject
+Date: Wed, 03 Jun 2026 13:27:29 +0000
+Message-ID: <527554.closed.1780493249@nixpkgs.nixlore.dev>
+In-Reply-To: <527554@nixpkgs.nixlore.dev>
+References: <527554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527390
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527554
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bccdf3bc0459d7fa84ed5c710d3901c7e993b7ca.
+Closed without merging.
