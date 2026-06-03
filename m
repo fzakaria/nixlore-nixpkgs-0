@@ -1,19 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/boot: system no longer boots with systemd stage 1
-Date: Wed, 03 Jun 2026 15:30:17 +0000
-Message-ID: <527478.c4614051543@nixpkgs.nixlore.dev>
-In-Reply-To: <527478@nixpkgs.nixlore.dev>
-References: <527478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] apache-airflow: 3.2.1 -> 3.2.2
+Date: Wed, 03 Jun 2026 15:45:06 +0000
+Message-ID: <527488.c4614193489@nixpkgs.nixlore.dev>
+In-Reply-To: <527488@nixpkgs.nixlore.dev>
+References: <527488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527478#issuecomment-4614051543
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527488#issuecomment-4614193489
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are there any other good solutions for this setup with systemd stage 1, that would maybe avoid the cryptkey partition altogether?
-
-You could invert the whole logic. Right now you're unlocking a LUKS2 volume for a key that you then use of your ZFS and your swap.
-
-Instead, you could store the keyfile for your swap on your root ZFS volume, e.g. at `/.swap.key` and then use this key from the ZFS volume for your swap. This is also what I suggested in the comment I linked above. As also described in the comment, you could also put an fs on /dev/mapper/cryptkey, mount this to something like `/keys` store the key there (.e.g `/key/.root.key`) and use that to unlock both your swap and your ZFS.
+Is that specific to 26.05 or do we also have the issue on the unstable PR I merged a few hours ago? :/
