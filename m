@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeipmi: 1.6.17 -> 1.6.18
-Date: Wed, 03 Jun 2026 00:53:16 +0000
-Message-ID: <527356.patch.e4cf177fa460@nixpkgs.nixlore.dev>
-In-Reply-To: <527356@nixpkgs.nixlore.dev>
-References: <527356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] rPackages: fix changed hashes
+Date: Wed, 03 Jun 2026 00:53:42 +0000
+Message-ID: <527156.merged.1780448022@nixpkgs.nixlore.dev>
+In-Reply-To: <527156@nixpkgs.nixlore.dev>
+References: <527156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527356/commits/e4cf177fa4607a36db5165f81ef70168d88a5bf5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527156
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freeipmi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fr/freeipmi/package.nix b/pkgs/by-name/fr/freeipmi/package.nix
-index f8dccc9f2844..90131d86d1ca 100644
---- a/pkgs/by-name/fr/freeipmi/package.nix
-+++ b/pkgs/by-name/fr/freeipmi/package.nix
-@@ -10,12 +10,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.6.17";
-+  version = "1.6.18";
-   pname = "freeipmi";
- 
-   src = fetchurl {
-     url = "mirror://gnu/freeipmi/freeipmi-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-Fng9EPqiiEenlczgv4be6qcrj75x0fDcEQHROmtQHsE=";
-+    sha256 = "sha256-gJiyOCADitCqOavw+aAS4kaD04TZ+R52CssqaLRl4P4=";
-   };
- 
-   postPatch = lib.optionalString stdenv.cc.isClang ''
+Merged into r-updates as 476399fb33381f22e0db46b7672ddc48a4249d07.
