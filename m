@@ -1,40 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 84/91] python3Packages.tinytuya: 1.18.0 -> 1.18.1
-Date: Wed, 03 Jun 2026 02:54:19 +0000
-Message-ID: <527384.patch.37e2ca848853@nixpkgs.nixlore.dev>
+Subject: [PATCH 85/91] home-assistant-custom-components.tuya_local: 2026.5.2 -> 2026.6.1
+Date: Wed, 03 Jun 2026 02:54:20 +0000
+Message-ID: <527384.patch.c1e4aacd6886@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/37e2ca84885367b853c67450a06d68592211073e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/c1e4aacd68861b55b08b0a625053bc17ed07ac60
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jasonacox/tinytuya/releases/tag/v1.18.1
+https://github.com/make-all/tuya-local/releases/tag/2026.5.3
+https://github.com/make-all/tuya-local/releases/tag/2026.5.4
+https://github.com/make-all/tuya-local/releases/tag/2026.6.0
+https://github.com/make-all/tuya-local/releases/tag/2026.6.1
 ---
- pkgs/development/python-modules/tinytuya/default.nix | 4 ++--
+ .../home-assistant/custom-components/tuya_local/package.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tinytuya/default.nix b/pkgs/development/python-modules/tinytuya/default.nix
-index 62af65c94588..a940f99f06c0 100644
---- a/pkgs/development/python-modules/tinytuya/default.nix
-+++ b/pkgs/development/python-modules/tinytuya/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "tinytuya";
--  version = "1.18.0";
-+  version = "1.18.1";
-   pyproject = true;
+diff --git a/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix b/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
+index 3daec3d3d3e7..1589ba238f21 100644
+--- a/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
+@@ -11,13 +11,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "make-all";
+   domain = "tuya_local";
+-  version = "2026.5.2";
++  version = "2026.6.1";
  
    src = fetchFromGitHub {
-     owner = "jasonacox";
-     repo = "tinytuya";
-     tag = "v${version}";
--    hash = "sha256-0tY2O8OQ6hYZKF/2I6DehYygtNfZCJKIZiyW0iI8VQc=";
-+    hash = "sha256-skDCQ1ubsOGfPH0DPdTH1n5mIHGAkB/rSCnmVIoIl18=";
+     inherit owner;
+     repo = "tuya-local";
+     tag = version;
+-    hash = "sha256-UyuoPTqwnbXXCPzKA3BiT1aUoUKhIQrOq9Bq2L22faQ=";
++    hash = "sha256-guZEslmDKsQr/wcjLqpHNLZo1qrKqmz4i8dTlGsiL2k=";
    };
  
-   build-system = [ setuptools ];
+   dependencies = [
