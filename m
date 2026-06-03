@@ -1,53 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Berk D. Demir" <bdd@mindcast.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/31] mirrord: 3.211.0 -> 3.213.0
-Date: Wed, 03 Jun 2026 06:17:51 +0000
-Message-ID: <527424.patch.8ace6ec10141@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/31] _1password-gui: update.sh - simplify macOS Beta handling
+Date: Wed, 03 Jun 2026 06:17:52 +0000
+Message-ID: <527424.patch.e391e72ce85a@nixpkgs.nixlore.dev>
 In-Reply-To: <527424@nixpkgs.nixlore.dev>
 References: <527424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527424/commits/8ace6ec10141c3c6e814e9fe32efccc08cd149d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527424/commits/e391e72ce85ae7c0f44f781b5eb7c614da0c8a02
 X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/mirrord/manifest.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/by-name/_1/_1password-gui/update.sh | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mirrord/manifest.json b/pkgs/by-name/mi/mirrord/manifest.json
-index d0919eeffcf3..74781ac8546b 100644
---- a/pkgs/by-name/mi/mirrord/manifest.json
-+++ b/pkgs/by-name/mi/mirrord/manifest.json
-@@ -1,21 +1,21 @@
- {
--  "version": "3.211.0",
-+  "version": "3.213.0",
-   "assets": {
-     "x86_64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.211.0/mirrord_linux_x86_64",
--      "hash": "sha256-5ke7ZXbqGAWcwUNW5ofrc0Ez7XS9oekHFuVagFeMwKA="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.213.0/mirrord_linux_x86_64",
-+      "hash": "sha256-Bm4dLCd4u6WouFfgfMlyrM9HxiL1u3V+i31H0DDYYRE="
-     },
-     "aarch64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.211.0/mirrord_linux_aarch64",
--      "hash": "sha256-o9Hu5TqPzcOmbwAG40f6CDw5VE/3v3ggXJ6/2RPuReU="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.213.0/mirrord_linux_aarch64",
-+      "hash": "sha256-5GhBdNgd60WGlaZmGM/Ck4qxbna6E07p9dxx9CfgDRg="
-     },
-     "aarch64-darwin": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.211.0/mirrord_mac_universal",
--      "hash": "sha256-aOPjhsMAVP5Jn8pjxRyr/92HXlMB5nix9BwHoc2uf8A="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.213.0/mirrord_mac_universal",
-+      "hash": "sha256-iW22NPH2cwiWRMlc+fOWkkn3OCbRmzYL4oFkau9QtFQ="
-     },
-     "x86_64-darwin": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.211.0/mirrord_mac_universal",
--      "hash": "sha256-aOPjhsMAVP5Jn8pjxRyr/92HXlMB5nix9BwHoc2uf8A="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.213.0/mirrord_mac_universal",
-+      "hash": "sha256-iW22NPH2cwiWRMlc+fOWkkn3OCbRmzYL4oFkau9QtFQ="
-     }
-   }
+diff --git a/pkgs/by-name/_1/_1password-gui/update.sh b/pkgs/by-name/_1/_1password-gui/update.sh
+index b4a2fb91f1f2..6013eddf18ab 100755
+--- a/pkgs/by-name/_1/_1password-gui/update.sh
++++ b/pkgs/by-name/_1/_1password-gui/update.sh
+@@ -17,11 +17,7 @@ CURL=(
+   "-H" "user-agent: nixpkgs#_1password-gui update.sh" # repology requires a descriptive user-agent
+ )
+ 
+-JQ=(
+-  "jq"
+-  "--raw-output"
+-  "--exit-status" # exit non-zero if no output is produced
+-)
++JQ=("jq" "--raw-output")
+ 
+ 
+ read_local_versions() {
+@@ -37,7 +33,7 @@ read_local_versions() {
+ 
+ read_remote_versions() {
+   local channel="$1"
+-  local darwin_beta_maybe
++  local chan_os ver
+ 
+   if [[ ${channel} == "stable" ]]; then
+     remote_versions["stable/linux"]=$(
+@@ -60,13 +56,15 @@ read_remote_versions() {
+     # Handle macOS Beta app-update feed quirk.
+     # If there is a newer release in the stable channel, queries for beta
+     # channel will return the stable channel version; masking the current beta.
+-    darwin_beta_maybe=$(
++    chan_os="${channel}/darwin"
++    ver=$(
+       "${CURL[@]}" "${APP_UPDATES_URI_BASE}/Y" \
+-        | "${JQ[@]}" 'select(.available == "1") | .version'
++        | "${JQ[@]}" 'select(.available == "1" and (.version | endswith(".BETA"))) | .version'
+     )
+-    # Only consider versions that end with '.BETA'
+-    if [[ ${darwin_beta_maybe} =~ \.BETA$ ]]; then
+-      remote_versions["beta/darwin"]=${darwin_beta_maybe}
++    if [[ -n ${ver} ]]; then
++      remote_versions["${chan_os}"]="${ver}"
++    else
++      echo "No remote version for ${chan_os}" >&2
+     fi
+   fi
  }
