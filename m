@@ -1,36 +1,15 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abaddon: switch to finalAttrs pattern
-Date: Wed, 03 Jun 2026 15:25:59 +0000
-Message-ID: <527623.c4614010765@nixpkgs.nixlore.dev>
-In-Reply-To: <527623@nixpkgs.nixlore.dev>
-References: <527623@nixpkgs.nixlore.dev>
+Subject: Re: python pysdl3: import attempts to write to nix store and the import is very slow
+Date: Wed, 03 Jun 2026 15:27:00 +0000
+Message-ID: <527580.c4614020528@nixpkgs.nixlore.dev>
+In-Reply-To: <527580@nixpkgs.nixlore.dev>
+References: <527580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527623#issuecomment-4614010765
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527580#issuecomment-4614020528
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 527623`
-Commit: [`3831af75079bf0931555353a73ac28620cb745ac`](https://github.com/NixOS/nixpkgs/commit/3831af75079bf0931555353a73ac28620cb745ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3831af75079bf0931555353a73ac28620cb745ac..pull/527623/head))
-Merge: [`4125171ece209b0e12e9eb859e1b691feb2640e6`](https://github.com/NixOS/nixpkgs/commit/4125171ece209b0e12e9eb859e1b691feb2640e6)
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26894581156
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Uuugh not this bs again. Possibly caused by https://github.com/NixOS/nixpkgs/pull/518496 not updating the doc file hashes?
