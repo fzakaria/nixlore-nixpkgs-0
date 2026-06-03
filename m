@@ -1,82 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/91] python3Packages.epaper-dithering: 0.6.4 -> 5.0.6
-Date: Wed, 03 Jun 2026 02:53:27 +0000
-Message-ID: <527384.patch.ad8945c77966@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/91] python3Packages.py-opendisplay: 5.9.0 -> 7.2.3
+Date: Wed, 03 Jun 2026 02:53:28 +0000
+Message-ID: <527384.patch.446469747a25@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/ad8945c779669c425214a5424ee12fef840fca31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/446469747a2572d04f78b88c665354875a4406e7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OpenDisplay/epaper-dithering/releases/tag/epaper-dithering-v5.0.6
-
-Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
+https://github.com/OpenDisplay/py-opendisplay/releases/tag/v7.2.3
 ---
- .../epaper-dithering/default.nix              | 29 ++++++++++++++-----
- 1 file changed, 22 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/py-opendisplay/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/epaper-dithering/default.nix b/pkgs/development/python-modules/epaper-dithering/default.nix
-index d8344051d611..7738fce8cfef 100644
---- a/pkgs/development/python-modules/epaper-dithering/default.nix
-+++ b/pkgs/development/python-modules/epaper-dithering/default.nix
-@@ -2,34 +2,49 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  hatchling,
-   numpy,
-   pillow,
-   pytestCheckHook,
-+  rustPlatform,
- }:
+diff --git a/pkgs/development/python-modules/py-opendisplay/default.nix b/pkgs/development/python-modules/py-opendisplay/default.nix
+index 13c8252a8884..ae19b5d4cf9e 100644
+--- a/pkgs/development/python-modules/py-opendisplay/default.nix
++++ b/pkgs/development/python-modules/py-opendisplay/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "epaper-dithering";
--  version = "0.6.4";
-+  version = "5.0.6";
+   pname = "py-opendisplay";
+-  version = "5.9.0";
++  version = "7.2.3";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "OpenDisplay";
-     repo = "epaper-dithering";
--    tag = "python-v${finalAttrs.version}";
--    hash = "sha256-GWILjyzPg5mCDQ6jQw5o3v+gkbdxiHzSSVQkW3dC01I=";
-+    tag = "epaper-dithering-v${finalAttrs.version}";
-+    hash = "sha256-8xkgKOHS68aQWrJLNwUusZzXK7oAyjDvxd9c5aUDA84=";
+     repo = "py-opendisplay";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7YR+VPCsmuDJaWdToCytg8zsIDkKVRiQnVlmWtBzqrA=";
++    hash = "sha256-ByLbrsIbyCHNvzJuMy7kat6gWoU8Bb42adH03CH+G+g=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/packages/python";
- 
--  build-system = [ hatchling ];
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      sourceRoot
-+      ;
-+    hash = "sha256-RBOULCydXgTR8Snc1cecvW4KqGDLYjZsYwlJovuvN2I=";
-+  };
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+  ];
- 
-   dependencies = [
--    numpy
-     pillow
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    numpy
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "epaper_dithering" ];
- 
+   build-system = [ hatchling ];
