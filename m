@@ -1,15 +1,31 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirrord: 3.211.0 -> 3.213.0
-Date: Wed, 03 Jun 2026 00:48:13 +0000
-Message-ID: <526311.c4608146960@nixpkgs.nixlore.dev>
-In-Reply-To: <526311@nixpkgs.nixlore.dev>
-References: <526311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dovecot: place globals first in rendered config
+Date: Wed, 03 Jun 2026 01:02:03 +0000
+Message-ID: <526068.rc3345336044@nixpkgs.nixlore.dev>
+In-Reply-To: <526068.patch.baf28478fc0b@nixpkgs.nixlore.dev>
+References: <526068@nixpkgs.nixlore.dev> <526068.patch.baf28478fc0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526311#issuecomment-4608146960
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526068#discussion_r3345336044
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -98,6 +99,16 @@ let
+> [...]
+> +    v:
+> +    v == null
+> +    || isInt v
+> +    || isBool v
+> +    || isString v
+> +    || isPath v
+> +    || isDerivation v
+> +    || (isList v && all isString v);
+
+```suggestion
+    || (isList v && all isPrimitive v);
+```
+
+This would get it to work for all but the qqq case.
