@@ -1,16 +1,15 @@
-From: "cromachina" <cromachina@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python pysdl3: import attempts to write to nix store and the import is very slow
-Date: Wed, 03 Jun 2026 16:18:18 +0000
-Message-ID: <527580.c4614487186@nixpkgs.nixlore.dev>
-In-Reply-To: <527580@nixpkgs.nixlore.dev>
-References: <527580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] sdl3-mixer: 3.2.2 -> 3.2.4
+Date: Wed, 03 Jun 2026 16:20:01 +0000
+Message-ID: <527638.merged.1780503601@nixpkgs.nixlore.dev>
+In-Reply-To: <527638@nixpkgs.nixlore.dev>
+References: <527638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527580#issuecomment-4614487186
-X-GitHub-Login: cromachina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527638
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The auto-updating by default behavior of pysdl3 is not a nice feature, honestly 😔
-I think the pysdl3 maintainer should just freeze versions and package the platform specific SDL shared objects right in the git repo, by default, then nobody has to worry about ABI mismatch, doc fetching, etc. And then all we have to do on nix is `autopatchelf` it (or make sure to override with correct the nixpkgs SDL shared object, which actually seems more finicky if the ABI slightly changes in any way).
+Merged into release-26.05 as 53fad5c4edb068d51a1baee708b0c543c7bb1772.
