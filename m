@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libical: 3.0.20 -> 4.0.2
-Date: Wed, 03 Jun 2026 17:32:08 +0000
-Message-ID: <527664.r4421105958@nixpkgs.nixlore.dev>
-In-Reply-To: <527664@nixpkgs.nixlore.dev>
-References: <527664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages.cutlass: 3.9.2 -> 4.5.1
+Date: Wed, 03 Jun 2026 17:32:51 +0000
+Message-ID: <527582.merged.1780507971@nixpkgs.nixlore.dev>
+In-Reply-To: <527582@nixpkgs.nixlore.dev>
+References: <527582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527664#pullrequestreview-4421105958
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527582
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 6568 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as 952326d61356dcc6981a1482e6cde9f7804d55dc.
