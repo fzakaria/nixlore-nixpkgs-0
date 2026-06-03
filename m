@@ -1,50 +1,39 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hwdata: 0.407 -> 0.408
-Date: Wed, 03 Jun 2026 20:27:19 +0000
-Message-ID: <527720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hwdata: 0.407 -> 0.408
+Date: Wed, 03 Jun 2026 20:27:20 +0000
+Message-ID: <527720.patch.3cea6f05bd8a@nixpkgs.nixlore.dev>
+In-Reply-To: <527720@nixpkgs.nixlore.dev>
+References: <527720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527720/commits/3cea6f05bd8acb21e4d0c135f69c8c8a669d195d
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://github.com/vcrhonek/hwdata/compare/v0.407...v0.408
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527720
-base-commit: 3ee3da169d32fea3908058200c153b659ef39193
+ pkgs/by-name/hw/hwdata/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/hw/hwdata/package.nix b/pkgs/by-name/hw/hwdata/package.nix
+index 9624dc7a05c6..0fc7c9022a62 100644
+--- a/pkgs/by-name/hw/hwdata/package.nix
++++ b/pkgs/by-name/hw/hwdata/package.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hwdata";
+-  version = "0.407";
++  version = "0.408";
+ 
+   src = fetchFromGitHub {
+     owner = "vcrhonek";
+     repo = "hwdata";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-JrEUmXH1/fua6EJjHHwny19QS0HvYGRPelKF0UroDhc=";
++    hash = "sha256-fgKOvVGAdB3uBFuKfGPFfF9wQEdLtnlMdQrLNIr3teo=";
+   };
+ 
+   doCheck = false; # this does build machine-specific checks (e.g. enumerates PCI bus)
