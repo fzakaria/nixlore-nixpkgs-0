@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/boot: system no longer boots with systemd stage 1
-Date: Wed, 03 Jun 2026 12:59:34 +0000
-Message-ID: <527478.c4612551651@nixpkgs.nixlore.dev>
-In-Reply-To: <527478@nixpkgs.nixlore.dev>
-References: <527478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] libgcrypt: 1.11.2 -> 1.12.2
+Date: Wed, 03 Jun 2026 13:00:05 +0000
+Message-ID: <527414.c4612555847@nixpkgs.nixlore.dev>
+In-Reply-To: <527414@nixpkgs.nixlore.dev>
+References: <527414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527478#issuecomment-4612551651
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527414#issuecomment-4612555847
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are there any other good solutions for this setup with systemd stage 1, that would maybe avoid the `cryptkey` partition altogether?
-
-Yes, upstreaming: https://github.com/NixOS/nixpkgs/pull/525118#issuecomment-4570882980. And using systemd.package to carry such patch locally until it landed.
+Not going to bother reviewing this one. There won't be another staging-next-25.11 cycle, so the change can't make it to 25.11 anyway.
