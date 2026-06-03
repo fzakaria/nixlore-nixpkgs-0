@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyjwt: 2.12.1 -> 2.13.0
-Date: Wed, 03 Jun 2026 20:39:32 +0000
-Message-ID: <526526.c4616517827@nixpkgs.nixlore.dev>
-In-Reply-To: <526526@nixpkgs.nixlore.dev>
-References: <526526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] redisearch: int at 8.8.0
+Date: Wed, 03 Jun 2026 21:14:41 +0000
+Message-ID: <526088.c4616773522@nixpkgs.nixlore.dev>
+In-Reply-To: <526088@nixpkgs.nixlore.dev>
+References: <526088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526526#issuecomment-4616517827
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526088#issuecomment-4616773522
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #527722
+yeah honestly I think the best thing to do is packaging dependencies as their own derivations rather than vendoring them in.
+
+I don't have much context for this app, but the overall Nix looks good
