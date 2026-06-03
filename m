@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotatui: enable cover-art feature
-Date: Wed, 03 Jun 2026 17:43:35 +0000
-Message-ID: <524078.merged.1780508615@nixpkgs.nixlore.dev>
-In-Reply-To: <524078@nixpkgs.nixlore.dev>
-References: <524078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.vidstab: migrate to pyproject
+Date: Wed, 03 Jun 2026 18:44:34 +0000
+Message-ID: <524162.r4421689970@nixpkgs.nixlore.dev>
+In-Reply-To: <524162@nixpkgs.nixlore.dev>
+References: <524162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524078
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524162#pullrequestreview-4421689970
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c8caf34ca3334448d83cacedb5a1885dc30dd26.
+Approved.
+
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>
