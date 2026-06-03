@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] mesa: fix timeout on Darwin
-Date: Wed, 03 Jun 2026 11:15:25 +0000
-Message-ID: <527517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mesa: fix timeout on Darwin
+Date: Wed, 03 Jun 2026 11:15:26 +0000
+Message-ID: <527517.patch.668a3af6913e@nixpkgs.nixlore.dev>
+In-Reply-To: <527517@nixpkgs.nixlore.dev>
+References: <527517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527517/commits/668a3af6913e3af5394d0c883043da28adae7602
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #519195.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a8778fc470dd5ad5292cb4fcd4faf425abab3af4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527517
-base-commit: 0cec9ccdec49f9387b94c47c35014db2a9ae9d61
+ pkgs/development/libraries/mesa/darwin.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/libraries/mesa/darwin.nix b/pkgs/development/libraries/mesa/darwin.nix
+index fb64f9e70d60..4487094b5ac0 100644
+--- a/pkgs/development/libraries/mesa/darwin.nix
++++ b/pkgs/development/libraries/mesa/darwin.nix
+@@ -59,6 +59,17 @@ stdenv.mkDerivation {
+     ./opencl.patch
+   ];
+ 
++  postPatch = ''
++    # Darwin only installs `swrast_dri.so`. It is symlinked to `libdril_dri.dylib`, but the script never terminates
++    # checking for `swrast_dri.dylib`, which isn’t what will be created.
++    substituteInPlace bin/install_megadrivers.py \
++      --replace-fail "            while ext != '.' + args.libname_suffix" "            while ext != '.so'"
++
++    # Use `st_mtimespec` on Darwin instead of `st_mtim`.
++    substituteInPlace src/gallium/drivers/llvmpipe/lp_context.c \
++      --replace-fail 'st_mtim.' 'st_mtimespec.'
++  '';
++
+   outputs = [
+     "out"
+     "dev"
