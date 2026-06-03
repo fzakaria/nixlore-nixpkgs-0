@@ -1,51 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 76/91] home-assistant-custom-components.volkswagencarnet: 5.4.5 -> 5.4.11
-Date: Wed, 03 Jun 2026 02:54:11 +0000
-Message-ID: <527384.patch.3fd5c66ce732@nixpkgs.nixlore.dev>
+Subject: [PATCH 77/91] home-assistant-custom-components.homematicip_local: disable failing test
+Date: Wed, 03 Jun 2026 02:54:12 +0000
+Message-ID: <527384.patch.6bf11ff3ae84@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/3fd5c66ce7324458f145d4e32410e6229f45a181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/6bf11ff3ae8410d5a2be99acbbfa239989415de6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/robinostlund/homeassistant-volkswagencarnet/compare/v5.4.5...v5.4.11
-
-Changelog: https://github.com/robinostlund/homeassistant-volkswagencarnet/releases/tag/v5.4.11
 ---
- .../custom-components/volkswagencarnet/package.nix         | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ .../custom-components/homematicip_local/package.nix             | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix b/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix
-index 02183f329bf2..2b86460d333a 100644
---- a/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix
-@@ -10,13 +10,13 @@
- buildHomeAssistantComponent rec {
-   owner = "robinostlund";
-   domain = "volkswagencarnet";
--  version = "5.4.5";
-+  version = "5.4.11";
- 
-   src = fetchFromGitHub {
-     owner = "robinostlund";
-     repo = "homeassistant-volkswagencarnet";
-     tag = "v${version}";
--    hash = "sha256-Ye++ialp9ryC6J+ZXrRqLkuLct6sbk3+NknZo4sx4hc=";
-+    hash = "sha256-soSTa6FYnNpzsl5goKS9xcSnubiXXUUGOJ3tDgbFDc8=";
-   };
- 
-   postPatch = ''
-@@ -30,9 +30,6 @@ buildHomeAssistantComponent rec {
-     pytestCheckHook
+diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+index 2a1bf4d58c7d..60dc275ef585 100644
+--- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+@@ -45,6 +45,8 @@ buildHomeAssistantComponent rec {
+   disabledTests = [
+     # custom_components.homematicip_local.support.InvalidConfig: C
+     "test_async_validate_config_and_get_system_information"
++    # Failed: Lingering timer after test <TimerHandle when=3043632.864116499 Store._async_schedule_callback_delayed_write() created at /nix/store/5rh57mhaihd9wff1rqnskvs8nxh9sv3z-homeassistant-2026.6.0/lib/python3.14/site-packages/homeassistant/helpers/storage.py:516>
++    "test_reauth_flow_success"
    ];
  
--  # https://github.com/robinostlund/homeassistant-volkswagencarnet/issues/651
--  doCheck = false;
--
    meta = {
-     changelog = "https://github.com/robinostlund/homeassistant-volkswagencarnet/releases/tag/${src.tag}";
-     description = "Volkswagen Connect component for Home Assistant";
