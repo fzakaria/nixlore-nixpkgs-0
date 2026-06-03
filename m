@@ -1,15 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incus OVN TLS verification accepts peer-supplied roots and permits endpoint impersonation
-Date: Tue, 02 Jun 2026 19:38:57 +0000
-Message-ID: <517660.closed.1780429137@nixpkgs.nixlore.dev>
-In-Reply-To: <517660@nixpkgs.nixlore.dev>
-References: <517660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyisy: 3.4.1 -> 3.6.1
+Date: Wed, 03 Jun 2026 01:36:49 +0000
+Message-ID: <517625.merged.1780450609@nixpkgs.nixlore.dev>
+In-Reply-To: <517625@nixpkgs.nixlore.dev>
+References: <517625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517660
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517625
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into wip-home-assistant as 7a8d88a7e10f5d4ec25a70d9a09e9cfc4527588a.
