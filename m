@@ -1,73 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/91] python3Packages.pysml: 0.1.5 -> 0.1.8
-Date: Wed, 03 Jun 2026 02:53:31 +0000
-Message-ID: <527384.patch.6a77322d30a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/91] python3Packages.python-bsblan: 5.2.1 -> 6.0.1
+Date: Wed, 03 Jun 2026 02:53:32 +0000
+Message-ID: <527384.patch.257c9f43347c@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/6a77322d30a442d0282d5b0f9fd9b994da61ac85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/257c9f43347cf4d9b7ebd29c301a859101f26c7e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/liudger/python-bsblan/releases/tag/v6.0.1
 ---
- .../python-modules/pysml/default.nix          | 23 +++++++++----------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/python-bsblan/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysml/default.nix b/pkgs/development/python-modules/pysml/default.nix
-index e59b5a018ebf..c563f28ec314 100644
---- a/pkgs/development/python-modules/pysml/default.nix
-+++ b/pkgs/development/python-modules/pysml/default.nix
-@@ -3,21 +3,21 @@
+diff --git a/pkgs/development/python-modules/python-bsblan/default.nix b/pkgs/development/python-modules/python-bsblan/default.nix
+index efcce1b04d49..9ddb062c5429 100644
+--- a/pkgs/development/python-modules/python-bsblan/default.nix
++++ b/pkgs/development/python-modules/python-bsblan/default.nix
+@@ -2,7 +2,7 @@
+   lib,
    aiohttp,
-   bitstring,
+   aresponses,
+-  backoff,
++  python-backoff,
    buildPythonPackage,
--  fetchFromGitHub,
-+  fetchFromCodeberg,
-   poetry-core,
--  pyserial-asyncio-fast,
-+  serialx,
- }:
+   fetchFromGitHub,
+   hatchling,
+@@ -19,14 +19,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pysml";
--  version = "0.1.5";
-+  version = "0.1.8";
+ buildPythonPackage (finalAttrs: {
+   pname = "python-bsblan";
+-  version = "5.2.1";
++  version = "6.0.1";
    pyproject = true;
  
--  src = fetchFromGitHub {
--    owner = "mtdcr";
-+  src = fetchFromCodeberg {
-+    owner = "obi";
-     repo = "pysml";
--    tag = version;
--    hash = "sha256-cJOf+O/Q+CfX26XQixHEZ/+N7+YsoPadxk/0Zeob2f8=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-EdFpRQar5C40GCficd+JH/hcumn9YOdkviONG39HdlE=";
+   src = fetchFromGitHub {
+     owner = "liudger";
+     repo = "python-bsblan";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wK6r1fWXpbPVpUqLaLRjKKB2beXftdHujRL4pq3bhjc=";
++    hash = "sha256-4ds/zYedmdLA7zLe2KoJ4DMzHJC8459KjZIJlHrfWEQ=";
    };
  
-   build-system = [ poetry-core ];
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
+   postPatch = ''
+@@ -40,9 +40,9 @@ buildPythonPackage (finalAttrs: {
+ 
    dependencies = [
      aiohttp
-     bitstring
--    pyserial-asyncio-fast
-+    serialx
+-    backoff
+     packaging
+     pydantic
++    python-backoff
+     yarl
    ];
  
-   # Module has no tests
-@@ -35,9 +35,8 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "Python library for EDL21 smart meters using Smart Message Language (SML)";
--    homepage = "https://github.com/mtdcr/pysml";
--    changelog = "https://github.com/mtdcr/pysml/releases/tag/${src.tag}";
-+    homepage = "https://codeberg.org/obi/pysml";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
