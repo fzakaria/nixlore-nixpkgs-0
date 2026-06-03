@@ -1,15 +1,17 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulip: electron 39 -> 40, ref #521305
-Date: Wed, 03 Jun 2026 12:17:52 +0000
-Message-ID: <526892.c4612212422@nixpkgs.nixlore.dev>
-In-Reply-To: <526892@nixpkgs.nixlore.dev>
-References: <526892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc: 0.9.7 -> 0.20.0
+Date: Wed, 03 Jun 2026 12:18:45 +0000
+Message-ID: <526832.r4418400631@nixpkgs.nixlore.dev>
+In-Reply-To: <526832@nixpkgs.nixlore.dev>
+References: <526832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526892#issuecomment-4612212422
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526832#pullrequestreview-4418400631
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, yes, my bad. I did look for this in https://github.com/zulip/zulip/ not https://github.com/zulip/zulip-desktop
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
