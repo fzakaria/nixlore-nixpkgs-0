@@ -1,61 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblangtag: 0.6.7 -> 0.6.8
-Date: Wed, 03 Jun 2026 19:13:31 +0000
-Message-ID: <527697.patch.361e93dd2245@nixpkgs.nixlore.dev>
-In-Reply-To: <527697@nixpkgs.nixlore.dev>
-References: <527697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] hiredis: 1.3.0 -> 1.4.0
+Date: Wed, 03 Jun 2026 19:13:54 +0000
+Message-ID: <527676.c4615892205@nixpkgs.nixlore.dev>
+In-Reply-To: <527676@nixpkgs.nixlore.dev>
+References: <527676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527697/commits/361e93dd22459110c163724b482a8f35db27a1f3
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527676#issuecomment-4615892205
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://gitlab.com/tagoh/liblangtag/-/blob/0.6.8/NEWS
----
- pkgs/by-name/li/liblangtag/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/liblangtag/package.nix b/pkgs/by-name/li/liblangtag/package.nix
-index c1139daa7bd6..86243172cf54 100644
---- a/pkgs/by-name/li/liblangtag/package.nix
-+++ b/pkgs/by-name/li/liblangtag/package.nix
-@@ -16,18 +16,18 @@
- 
- stdenv.mkDerivation rec {
-   pname = "liblangtag";
--  version = "0.6.7";
-+  version = "0.6.8";
- 
-   # Artifact tarball contains lt-localealias.h needed for darwin
-   src = fetchurl {
--    url = "https://bitbucket.org/tagoh/liblangtag/downloads/liblangtag-${version}.tar.bz2";
--    hash = "sha256-Xta81K4/PAXJEuYvIWzRpEEjhGFH9ymkn7VmjaUeAw4=";
-+    url = "https://gitlab.com/tagoh/liblangtag/-/releases/${version}/downloads/liblangtag-${version}.tar.bz2";
-+    hash = "sha256-qWl1t53dj+9tkpXAg/4/GvoaiJilcjXUBpJVreROXPI=";
-   };
- 
-   core_zip = fetchurl {
-     # please update if an update is available
--    url = "http://www.unicode.org/Public/cldr/46/core.zip";
--    hash = "sha256-+86cInWGKtJmaPs0eD/mwznz2S3f61oQoXdftYGBoV0=";
-+    url = "http://www.unicode.org/Public/cldr/48/core.zip";
-+    hash = "sha256-BsfGmNb9jWfO+sFaAgawEJsA4O8WNvhvhESfqVlWH3Q=";
-   };
- 
-   language_subtag_registry = fetchurl {
-@@ -66,11 +66,11 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = {
-+    changelog = "https://gitlab.com/tagoh/liblangtag/-/blob/${version}/NEWS";
-     description = "Interface library to access tags for identifying languages";
-     license = lib.licenses.mpl20;
-     maintainers = [ lib.maintainers.raskin ];
-     platforms = lib.platforms.unix;
--    # There are links to a homepage that are broken by a BitBucket change
--    homepage = "https://bitbucket.org/tagoh/liblangtag/overview";
-+    homepage = "https://gitlab.com/tagoh/liblangtag";
-   };
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
