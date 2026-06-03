@@ -1,51 +1,22 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garnet: 1.1.9 -> 1.1.10
-Date: Wed, 03 Jun 2026 13:23:36 +0000
-Message-ID: <527378.c4612777097@nixpkgs.nixlore.dev>
-In-Reply-To: <527378@nixpkgs.nixlore.dev>
-References: <527378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] musescore: fix qtdeclarative crash
+Date: Wed, 03 Jun 2026 13:24:07 +0000
+Message-ID: <527324.c4612781985@nixpkgs.nixlore.dev>
+In-Reply-To: <527324@nixpkgs.nixlore.dev>
+References: <527324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527378#issuecomment-4612777097
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527324#issuecomment-4612781985
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#527378](https://github.com/NixOS/nixpkgs/pull/527378)
+I built it, and it runs perfectly on my PC.
+However, I don't think it is very useful to get this merged quickly to be faster than #527323.
+I think so because:
+- MuseScore has been broken since 2026-04-07 (as you analyzed), and no one opened an issue before
+- This adds more builds for the Hydra server and more cache to store
+- This would probably be reverted when #527323 comes to master
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 527378`
-Commit: [`0782919d1fec0142a532abc6a52a8dd421d30177`](https://github.com/NixOS/nixpkgs/commit/0782919d1fec0142a532abc6a52a8dd421d30177) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0782919d1fec0142a532abc6a52a8dd421d30177..pull/527378/head))
-Merge: [`771fe9b0ec95b97fe8097b07ef6e0862d406e934`](https://github.com/NixOS/nixpkgs/commit/771fe9b0ec95b97fe8097b07ef6e0862d406e934)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/26882342472
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- garnet
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- garnet
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- garnet
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- garnet
+Otherwise, it builds and runs fine on x86_64 Linux.
