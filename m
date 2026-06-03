@@ -1,15 +1,17 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openimageio: 3.1.13.1 -> 3.1.14.0
-Date: Wed, 03 Jun 2026 06:52:53 +0000
-Message-ID: <526748.closed.1780469573@nixpkgs.nixlore.dev>
-In-Reply-To: <526748@nixpkgs.nixlore.dev>
-References: <526748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: disable flake auto-detection when --file or --attr is used
+Date: Wed, 03 Jun 2026 06:56:52 +0000
+Message-ID: <527046.r4416227255@nixpkgs.nixlore.dev>
+In-Reply-To: <527046@nixpkgs.nixlore.dev>
+References: <527046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526748
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527046#pullrequestreview-4416227255
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
