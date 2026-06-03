@@ -1,27 +1,21 @@
-From: "jpteb" <jpteb@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-rpxy: 0.11.3 -> 0.12.0
-Date: Wed, 03 Jun 2026 13:27:47 +0000
-Message-ID: <527385.c4612818600@nixpkgs.nixlore.dev>
-In-Reply-To: <527385@nixpkgs.nixlore.dev>
-References: <527385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] musescore: fix qtdeclarative crash
+Date: Wed, 03 Jun 2026 13:28:29 +0000
+Message-ID: <527324.c4612825352@nixpkgs.nixlore.dev>
+In-Reply-To: <527324@nixpkgs.nixlore.dev>
+References: <527324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527385#issuecomment-4612818600
-X-GitHub-Login: jpteb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527324#issuecomment-4612825352
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> * MuseScore has been broken since 2026-04-07 (as you analyzed), and no one opened an issue before
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I think this is a strong reason to do merge this :) So at least for a month or so it will work properly.
 
-Command: `nixpkgs-review pr 527385`
-Commit: `6a95f447f4daf3efeac96bffb41507aa563befc7`
+> * This would probably be reverted when #527323 comes to master
 
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rust-rpxy
+Yes I agree, and naturally I will revert the commit here which will cause the patch to fail to apply.
