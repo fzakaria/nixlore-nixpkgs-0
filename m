@@ -1,17 +1,16 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changedetection-io options - Update Playwright driver URL and image source
-Date: Wed, 03 Jun 2026 22:19:53 +0000
-Message-ID: <527758.r4423226809@nixpkgs.nixlore.dev>
-In-Reply-To: <527758@nixpkgs.nixlore.dev>
-References: <527758@nixpkgs.nixlore.dev>
+Subject: Re: bitwarden-desktop: can't build compiler-rt-libc-18.1.8
+Date: Wed, 03 Jun 2026 22:20:34 +0000
+Message-ID: <527724.c4617195412@nixpkgs.nixlore.dev>
+In-Reply-To: <527724@nixpkgs.nixlore.dev>
+References: <527724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527758#pullrequestreview-4423226809
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527724#issuecomment-4617195412
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
-
-Please target `release-26.05` instead.
+Related Hydra build: https://hydra.nixos.org/build/329337675
+Edit: Fixed in #523142
