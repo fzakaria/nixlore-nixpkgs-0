@@ -1,40 +1,37 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isolate: 2.3 -> 2.5
-Date: Wed, 03 Jun 2026 18:00:35 +0000
-Message-ID: <527674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gsasl: 2.2.2 -> 2.2.3
+Date: Wed, 03 Jun 2026 18:00:36 +0000
+Message-ID: <527673.patch.0804b469356e@nixpkgs.nixlore.dev>
+In-Reply-To: <527673@nixpkgs.nixlore.dev>
+References: <527673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527674
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527673/commits/0804b469356ea66d67aff99f5a96a03fa0a04c6e
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 2.5
-
-add libseccomp dependency
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
+(cherry picked from commit 51fa6640319cf2e3acdac60f21e4e555fd1f2793)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527674
-base-commit: e3d979238e1f52e2f03ce88e54d663d13f60f4f8
+ pkgs/by-name/gs/gsasl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gs/gsasl/package.nix b/pkgs/by-name/gs/gsasl/package.nix
+index eb7fccdd294f..c34d638c5163 100644
+--- a/pkgs/by-name/gs/gsasl/package.nix
++++ b/pkgs/by-name/gs/gsasl/package.nix
+@@ -9,11 +9,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gsasl";
+-  version = "2.2.2";
++  version = "2.2.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gsasl/gsasl-${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-QejkQmSOzK9kWdmtk9SxhTC5bI6vUOPzQlMu8nXv87o=";
++    sha256 = "sha256-/uNsZqwS0y078pp7Na2PREt5lv42m52l02/WrmScaOs=";
+   };
+ 
+   buildInputs = [
