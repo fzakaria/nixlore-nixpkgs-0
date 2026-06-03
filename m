@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Azd325" <Azd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] hiredis: 1.3.0 -> 1.4.0
-Date: Wed, 03 Jun 2026 19:19:06 +0000
-Message-ID: <527676.merged.1780514346@nixpkgs.nixlore.dev>
-In-Reply-To: <527676@nixpkgs.nixlore.dev>
-References: <527676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gex: 0.6.4 -> 0.6.7
+Date: Wed, 03 Jun 2026 19:20:07 +0000
+Message-ID: <527666.r4421963662@nixpkgs.nixlore.dev>
+In-Reply-To: <527666@nixpkgs.nixlore.dev>
+References: <527666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527676
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527666#pullrequestreview-4421963662
+X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d09c2f71c70bac1f3c11c93b6d5b8d49f274aa3f.
+Approved.
+
+Reviewed-by: Azd325 <Azd325@users.noreply.github.com>
