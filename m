@@ -1,33 +1,46 @@
-From: "winston" <hey@winston.sh>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] onnxruntime: always enable RTTI with OpenVINO
-Date: Wed, 03 Jun 2026 20:03:53 +0000
-Message-ID: <527714.patch.34b22c7d81dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.ai-edge-litert: fix build
+Date: Wed, 03 Jun 2026 20:03:54 +0000
+Message-ID: <527714.patch.389603ab8a4e@nixpkgs.nixlore.dev>
 In-Reply-To: <527714@nixpkgs.nixlore.dev>
 References: <527714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527714/commits/34b22c7d81ddc6b158c4b97bc6f3d6a71b92ed26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527714/commits/389603ab8a4ef14b6a530d69d828b42f869b1279
 X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needed for `{ openvinoSupport = true; pythonSupport = false; }`
+With the normalized install paths for openvino the autopatchElfHook can
+now find libopenvino.so.2620 from the lib output by itself.
 ---
- pkgs/by-name/on/onnxruntime/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../development/python-modules/ai-edge-litert/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-index 9f0668874d96..01bd2b82e828 100644
---- a/pkgs/by-name/on/onnxruntime/package.nix
-+++ b/pkgs/by-name/on/onnxruntime/package.nix
-@@ -310,6 +310,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-       effectiveStdenv.hostPlatform.system == "x86_64-linux"
-     ))
-     (lib.cmakeFeature "OpenVINO_DIR" "${lib.getDev openvino}/runtime/cmake")
-+    # RTTI is disabled in default non-python builds (https://onnxruntime.ai/docs/build/custom.html#basic),
-+    # but disabling it with OpenVINO will fail with `error: cannot use 'typeid' with '-fno-rtti'`
-+    (lib.cmakeBool "onnxruntime_DISABLE_RTTI" false)
-   ]
-   ++ lib.optionals pythonSupport [
-     (lib.cmakeBool "onnxruntime_ENABLE_PYTHON" true)
+diff --git a/pkgs/development/python-modules/ai-edge-litert/default.nix b/pkgs/development/python-modules/ai-edge-litert/default.nix
+index a3a177b28e39..2ff94fab2e96 100644
+--- a/pkgs/development/python-modules/ai-edge-litert/default.nix
++++ b/pkgs/development/python-modules/ai-edge-litert/default.nix
+@@ -49,6 +49,10 @@ buildPythonPackage {
+ 
+   nativeBuildInputs = [ autoPatchelfHook ];
+ 
++  buildInputs = [
++    openvino-native
++  ];
++
+   dependencies = [
+     backports-strenum
+     flatbuffers
+@@ -72,10 +76,6 @@ buildPythonPackage {
+     "backports.strenum"
+   ];
+ 
+-  postFixup = ''
+-    addAutoPatchelfSearchPath ${openvino-native}/runtime/lib/
+-  '';
+-
+   pythonImportsCheck = [
+     "ai_edge_litert"
+     "ai_edge_litert.interpreter"
