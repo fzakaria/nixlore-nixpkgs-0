@@ -1,501 +1,468 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: "Sebastian Kowalak" <sebastian@skowalak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/matrix-authentication-service: init
-Date: Wed, 03 Jun 2026 15:18:24 +0000
-Message-ID: <527621.patch.0bb6415b550b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/matrix-authentication-service: add test
+Date: Wed, 03 Jun 2026 15:18:25 +0000
+Message-ID: <527621.patch.4017d57fd9fb@nixpkgs.nixlore.dev>
 In-Reply-To: <527621@nixpkgs.nixlore.dev>
 References: <527621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527621/commits/0bb6415b550b2dda31e2e7a037696583412b8e32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527621/commits/4017d57fd9fba615e2a0d6aabd0a0905de14c72c
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: mkoppmann <dev@mkoppmann.at>
-Co-authored-by: teutat3s <10206665+teutat3s@users.noreply.github.com>
-Co-authored-by: FlashOnFire_ <flashonfire@proton.me>
-Assisted-by: gemini-cli
 ---
- .../manual/release-notes/rl-2611.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- .../matrix/matrix-authentication-service.nix  | 445 ++++++++++++++++++
- 3 files changed, 448 insertions(+)
- create mode 100644 nixos/modules/services/matrix/matrix-authentication-service.nix
+ nixos/tests/all-tests.nix                     |   1 +
+ .../matrix/matrix-authentication-service.nix  | 430 ++++++++++++++++++
+ 2 files changed, 431 insertions(+)
+ create mode 100644 nixos/tests/matrix/matrix-authentication-service.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 314044b1b2c6..f8631605cc3a 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -24,6 +24,8 @@
- 
- - [Unpackerr](https://unpackerr.zip), extracts downloads for Radarr, Sonarr, Lidarr, Readarr, and/or a Watch folder. Available as [services.unpackerr](#opt-services.unpackerr.enable).
- 
-+- [Matrix Authentication Service](https://github.com/element-hq/matrix-authentication-service) is an OAuth2.0 and OpenID Connect provider for Matrix homeservers (such as Synapse). It replaces standard password authentication with modern OpenID Connect flows, and can delegate authentication to upstream OIDC providers. Available as [services.matrix-authentication-service](#opt-services.matrix-authentication-service.enable).
-+
- ## Backward Incompatibilities {#sec-release-26.11-incompatibilities}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 507eeb3a9ff0..d5016c6e7f0e 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -809,6 +809,7 @@
-   ./services/matrix/hookshot.nix
-   ./services/matrix/lk-jwt-service.nix
-   ./services/matrix/matrix-alertmanager.nix
-+  ./services/matrix/matrix-authentication-service.nix
-   ./services/matrix/maubot.nix
-   ./services/matrix/mautrix-discord.nix
-   ./services/matrix/mautrix-meta.nix
-diff --git a/nixos/modules/services/matrix/matrix-authentication-service.nix b/nixos/modules/services/matrix/matrix-authentication-service.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 09b0a4632d28..4cf5cca65f04 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -980,6 +980,7 @@ in
+   matomo = runTest ./matomo.nix;
+   matrix-alertmanager = runTest ./matrix/matrix-alertmanager.nix;
+   matrix-appservice-irc = runTest ./matrix/appservice-irc.nix;
++  matrix-authentication-service = runTest ./matrix/matrix-authentication-service.nix;
+   matrix-conduit = runTest ./matrix/conduit.nix;
+   matrix-continuwuity = runTest ./matrix/continuwuity.nix;
+   matrix-synapse = runTest ./matrix/synapse.nix;
+diff --git a/nixos/tests/matrix/matrix-authentication-service.nix b/nixos/tests/matrix/matrix-authentication-service.nix
 new file mode 100644
-index 000000000000..8ff62f0dbf28
+index 000000000000..7fac403e8421
 --- /dev/null
-+++ b/nixos/modules/services/matrix/matrix-authentication-service.nix
-@@ -0,0 +1,445 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
++++ b/nixos/tests/matrix/matrix-authentication-service.nix
+@@ -0,0 +1,430 @@
++{ pkgs, lib, ... }:
 +let
-+  inherit (lib)
-+    concatMapStringsSep
-+    filter
-+    filterAttrs
-+    getExe
-+    isAttrs
-+    isList
-+    mapAttrs
-+    mkDefault
-+    mkEnableOption
-+    mkIf
-+    mkOption
-+    mkPackageOption
-+    optional
-+    optionalAttrs
-+    types
-+    ;
++  mailerCerts = import ../common/acme/server/snakeoil-certs.nix;
++  ca_key = mailerCerts.ca.key;
++  ca_pem = mailerCerts.ca.cert;
 +
-+  cfg = config.services.matrix-authentication-service;
-+  format = pkgs.formats.yaml { };
-+  filterRecursiveNull =
-+    o:
-+    if isAttrs o then
-+      mapAttrs (_: v: filterRecursiveNull v) (filterAttrs (_: v: v != null) o)
-+    else if isList o then
-+      map filterRecursiveNull (filter (v: v != null) o)
-+    else
-+      o;
++  mkBundle =
++    domain:
++    pkgs.runCommand "bundle-${domain}"
++      {
++        nativeBuildInputs = [ pkgs.minica ];
++      }
++      ''
++        minica -ca-cert ${ca_pem} -ca-key ${ca_key} \
++          -domains ${domain}
++        install -Dm444 -t $out ${domain}/{key,cert}.pem
++      '';
 +
-+  # remove null values from the final configuration
-+  finalSettings =
++  mkDexConfig =
++    domain: primaryIP:
 +    let
-+      pruned = filterRecursiveNull cfg.settings;
++      bundle = mkBundle domain;
 +    in
-+    if pruned ? upstream_oauth2 && pruned.upstream_oauth2 == { } then
-+      removeAttrs pruned [ "upstream_oauth2" ]
-+    else
-+      pruned;
-+  configFile = format.generate "config.yaml" finalSettings;
++    {
++      enable = true;
++      settings = {
++        issuer = "https://${dexDomain}:5556";
++        storage.type = "sqlite3";
++        web = {
++          https = "${primaryIP}:5556";
++          tlsCert = "${bundle}/cert.pem";
++          tlsKey = "${bundle}/key.pem";
++        };
++        oauth2.skipApprovalScreen = true;
++        connectors = [
++          {
++            type = "mockPassword";
++            id = "mock";
++            name = "Example";
++            config = {
++              username = "${testUser}";
++              password = "${testPassword}";
++            };
++          }
++        ];
++      };
++    };
++
++  testUser = "alice";
++  testPassword = "AliceSuperSecretPassword123!";
++
++  matrixSecret = "test_matrix_shared_secret_0123456789abcdef";
++
++  synapseDomain = "hs1.test";
++
++  masDomain = "mas1.test";
++  masULID = "01KVT6DSNT2MWD7WYMT2FY4SH5";
++
++  dexDomain = "dex1.test";
++  oidcClientID = "matrix-authentication-service";
++  oidcClientSecret = "lalalalalala";
++
++  loginCodeVerifier = "5kaYTTNVVehUrtJ8xi72ogdfwX8vxHMb3jEUBjyWcXQ";
++  loginCodeChallenge = "FbNLCROaJHe4LJQ7FEm7XjqDoWazb3emTE89x6Nx0Ng";
 +in
 +{
-+  meta.maintainers = with lib.maintainers; [
-+    eymeric
-+    flashonfire
-+    mkoppmann
-+    skowalak
-+  ];
-+  meta.teams = [ lib.teams.matrix ];
 +
-+  options.services.matrix-authentication-service = {
-+    enable = mkEnableOption "Matrix Authentication Service";
++  name = "matrix-authentication-service-upstream";
++  meta = {
++    maintainers = pkgs.matrix-authentication-service.meta.maintainers ++ lib.teams.matrix.members;
++  };
 +
-+    package = mkPackageOption pkgs "matrix-authentication-service" { };
++  nodes = {
++    hs1 =
++      {
++        lib,
++        config,
++        pkgs,
++        nodes,
++        ...
++      }:
++      let
++        bundle = mkBundle synapseDomain;
++      in
++      {
++        networking = {
++          hostName = lib.head (lib.strings.splitString "." synapseDomain);
++          domain = lib.last (lib.strings.splitString "." synapseDomain);
++          firewall.allowedTCPPorts = [
++            80
++            443
++            8448
++          ];
++        };
 +
-+    settings = mkOption {
-+      default = { };
-+      description = ''
-+        The primary mas configuration. See the
-+        [configuration reference](https://element-hq.github.io/matrix-authentication-service/usage/configuration.html)
-+        for possible values.
-+
-+        Secrets should be passed in by using the `extraConfigFiles` option.
-+      '';
-+      type = types.submodule {
-+        freeformType = format.type;
-+
-+        options = {
-+          http.public_base = mkOption {
-+            type = types.str;
-+            default = "http://[::]:8080/";
-+            description = ''
-+              Public URL base used when building absolute public URLs.
-+            '';
-+          };
-+          http.trusted_proxies = mkOption {
-+            type = types.listOf types.str;
-+            default = [
-+              "127.0.0.1/8"
-+              "::1/128"
-+            ];
-+            description = ''
-+              MAS can infer the client IP address from the X-Forwarded-For header. It will trust the value for this header only if the request comes from a trusted reverse proxy listed here.
-+            '';
-+          };
-+          http.listeners = mkOption {
-+            type = types.listOf (
-+              types.submodule {
-+                freeformType = format.type;
-+                options = {
-+                  name = mkOption {
-+                    type = types.str;
-+                    example = "web";
-+                    description = ''
-+                      The name of the listener, used in logs and metrics.
-+                    '';
-+                  };
-+                  proxy_protocol = mkOption {
-+                    type = types.bool;
-+                    default = false;
-+                    description = ''
-+                      Whether to enable the PROXY protocol on the listener.
-+                    '';
-+                  };
-+                  resources = mkOption {
-+                    type = types.listOf (
-+                      types.submodule {
-+                        freeformType = format.type;
-+                        options = {
-+                          name = mkOption {
-+                            type = types.str;
-+                            description = ''
-+                              Serve the given resource.
-+                            '';
-+                          };
-+                        };
-+                      }
-+                    );
-+                    description = ''
-+                      List of resources to serve.
-+                    '';
-+                  };
-+                  binds = mkOption {
-+                    type = types.listOf (
-+                      types.submodule {
-+                        freeformType = format.type;
-+                        options = {
-+                          host = mkOption {
-+                            type = types.nullOr types.str;
-+                            description = ''
-+                              Listen on the given host.
-+                            '';
-+                          };
-+                          port = mkOption {
-+                            type = types.nullOr types.port;
-+                            description = ''
-+                              Listen on the given port.
-+                            '';
-+                          };
-+                        };
-+                      }
-+                    );
-+                    description = ''
-+                      List of addresses and ports to listen to.
-+                    '';
-+                  };
-+                };
-+              }
-+            );
-+            default = [
++        services.matrix-synapse = {
++          enable = true;
++          extras = [ "oidc" ];
++          settings = {
++            listeners = [
 +              {
-+                name = "web";
-+                resources = [
-+                  { name = "discovery"; }
-+                  { name = "human"; }
-+                  { name = "oauth"; }
-+                  { name = "compat"; }
-+                  { name = "graphql"; }
-+                  { name = "assets"; }
++                port = 8448;
++                bind_addresses = [
++                  config.networking.primaryIPAddress
 +                ];
-+                binds = [
++                type = "http";
++                tls = true;
++                x_forwarded = false;
++                resources = [
 +                  {
-+                    host = "0.0.0.0";
-+                    port = 8080;
++                    names = [
++                      "client"
++                    ];
++                    compress = true;
++                  }
++                  {
++                    names = [
++                      "federation"
++                    ];
++                    compress = false;
 +                  }
 +                ];
-+                proxy_protocol = false;
-+              }
-+              {
-+                name = "internal";
-+                resources = [
-+                  { name = "health"; }
-+                ];
-+                binds = [
-+                  {
-+                    host = "0.0.0.0";
-+                    port = 8081;
-+                  }
-+                ];
-+                proxy_protocol = false;
 +              }
 +            ];
-+            description = ''
-+              Each listener can serve multiple resources, and listen on multiple TCP ports or UNIX sockets.
-+            '';
-+          };
 +
-+          database.uri = mkOption {
-+            type = types.str;
-+            default = "postgresql:///matrix-authentication-service?host=/run/postgresql";
-+            description = ''
-+              The postgres connection string.
-+              Refer to <https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING>.
-+              If you need to put secrets in the uri, please use the `extraConfigFiles` option.
-+            '';
-+          };
++            database = {
++              name = "psycopg2";
++              args.password = "synapse";
++            };
++            redis = {
++              enabled = true;
++              host = "localhost";
++              port = config.services.redis.servers.matrix-synapse.port;
++            };
++            tls_certificate_path = "${bundle}/cert.pem";
++            tls_private_key_path = "${bundle}/key.pem";
++            public_baseurl = "https://${synapseDomain}:8448";
 +
-+          database.max_connections = mkOption {
-+            type = types.ints.unsigned;
-+            default = 10;
-+            description = ''
-+              Maximum number of connections for the connection pool.
-+            '';
-+          };
-+
-+          database.min_connections = mkOption {
-+            type = types.ints.unsigned;
-+            default = 0;
-+            description = ''
-+              Minimum number of connections for the connection pool.
-+            '';
-+          };
-+
-+          database.connect_timeout = mkOption {
-+            type = types.ints.unsigned;
-+            default = 30;
-+            description = ''
-+              Connection timeout for the connection pool.
-+            '';
-+          };
-+
-+          database.idle_timeout = mkOption {
-+            type = types.ints.unsigned;
-+            default = 600;
-+            description = ''
-+              Idle timeout for the connection pool.
-+            '';
-+          };
-+
-+          database.max_lifetime = mkOption {
-+            type = types.ints.unsigned;
-+            default = 1800;
-+            description = ''
-+              Maximum lifetime for the connection pool.
-+            '';
-+          };
-+
-+          passwords.enabled = mkOption {
-+            type = types.bool;
-+            default = true;
-+            description = ''
-+              Whether to enable the password database. If disabled, users will only be able to log in using upstream OIDC providers.
-+            '';
-+          };
-+
-+          passwords.schemes = mkOption {
-+            type = types.listOf (
-+              types.submodule {
-+                freeformType = format.type;
-+                options = {
-+                  version = mkOption {
-+                    type = types.ints.unsigned;
-+                    description = ''
-+                      Password scheme version.
-+                    '';
-+                  };
-+                  algorithm = mkOption {
-+                    type = types.str;
-+                    description = ''
-+                      Password scheme algorithm.
-+                    '';
-+                  };
-+                };
-+              }
-+            );
-+            default = [
-+              {
-+                version = 1;
-+                algorithm = "argon2id";
-+              }
-+            ];
-+            description = ''
-+              List of password hashing schemes being used. Only change this if you know what you're doing.
-+            '';
-+          };
-+
-+          passwords.minimum_complexity = mkOption {
-+            type = types.enum [
-+              0
-+              1
-+              2
-+              3
-+              4
-+            ];
-+            default = 3;
-+            description = ''
-+              Minimum complexity required for passwords, estimated by the zxcvbn algorithm.
-+              Must be between 0 and 4, default is 3. See <https://github.com/dropbox/zxcvbn#usage> for more information.
-+            '';
-+          };
-+
-+          matrix.homeserver = mkOption {
-+            type = types.str;
-+            default = "";
-+            description = ''
-+              Corresponds to the server_name in the Synapse configuration file.
-+            '';
-+          };
-+          matrix.endpoint = mkOption {
-+            type = types.str;
-+            default = "";
-+            description = ''
-+              The URL to which the homeserver is accessible from the service.
-+            '';
-+          };
-+          upstream_oauth2.providers = mkOption {
-+            default = null;
-+            type = types.nullOr (
-+              types.listOf (
-+                types.submodule {
-+                  freeformType = format.type;
-+                  options = {
-+                    id = mkOption {
-+                      type = types.nullOr types.str;
-+                      example = "01H8PKNWKKRPCBW4YGH1RWV279";
-+                      default = null;
-+                      description = ''
-+                        Unique id for the provider, must be a ULID, and can be generated using online tools like <https://www.ulidtools.com>.
-+                      '';
-+                    };
-+                  };
-+                }
-+              )
-+            );
-+            description = ''
-+              Configuration of upstream providers
-+            '';
++            # Delegate authentication to MAS
++            matrix_authentication_service = {
++              enabled = true;
++              endpoint = "https://${masDomain}:8080";
++              force_http2 = true;
++              secret = matrixSecret;
++            };
 +          };
 +        };
++        services.postgresql = {
++          enable = true;
++          authentication = pkgs.lib.mkOverride 10 ''
++            local all all trust
++            host all all 127.0.0.1/32 trust
++            host all all ::1/128 trust
++          '';
++
++          # The database name and user are configured by the following options:
++          #   - services.matrix-synapse.database_name
++          #   - services.matrix-synapse.database_user
++          #
++          # The values used here represent the default values of the module.
++          initialScript = pkgs.writeText "synapse-init.sql" ''
++            CREATE ROLE "matrix-synapse" WITH LOGIN PASSWORD 'synapse';
++            CREATE DATABASE "matrix-synapse" WITH OWNER "matrix-synapse"
++              TEMPLATE template0
++              LC_COLLATE = "C"
++              LC_CTYPE = "C";
++          '';
++        };
++        services.redis.servers.matrix-synapse = {
++          enable = true;
++          port = 6379;
++        };
++        security.pki.certificateFiles = [
++          ca_pem
++        ];
++        networking.extraHosts = ''
++          ${nodes.mas1.networking.primaryIPAddress} ${masDomain}
++          ${nodes.dex1.networking.primaryIPAddress} ${dexDomain}
++          ${nodes.hs1.networking.primaryIPAddress} ${synapseDomain}
++        '';
++
++        environment.systemPackages = [
++          pkgs.matrix-synapse
++          pkgs.matrix-authentication-service
++        ];
 +      };
-+    };
 +
-+    createDatabase = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Whether to enable and configure `services.postgresql` to ensure that the database user `matrix-authentication-service`
-+        and the database `matrix-authentication-service` exist.
-+      '';
-+    };
++    mas1 =
++      { nodes, ... }:
++      let
++        bundle = mkBundle masDomain;
++      in
++      {
++        services.matrix-authentication-service = {
++          enable = true;
++          createDatabase = true;
++          settings = {
++            http = {
++              public_base = "https://${masDomain}:8080/";
++              tls = {
++                certificate_file = "${bundle}/cert.pem";
++                key_file = "${bundle}/key.pem";
++              };
++              listeners = [
++                {
++                  name = "web";
++                  binds = [ { address = "0.0.0.0:8080"; } ];
++                  resources = [
++                    { name = "discovery"; }
++                    { name = "human"; }
++                    { name = "oauth"; }
++                  ];
++                  tls = {
++                    certificate_file = "${bundle}/cert.pem";
++                    key_file = "${bundle}/key.pem";
++                  };
++                }
++              ];
++            };
++            matrix = {
++              homeserver = "hs1";
++              endpoint = "https://${synapseDomain}:8448/";
++              secret_file = "/var/lib/matrix-authentication-service/matrix_secret";
++            };
++            database.uri = "postgresql:///matrix-authentication-service?host=/run/postgresql&user=matrix-authentication-service";
++            secrets = {
++              encryption_file = "/var/lib/matrix-authentication-service/encryption";
++              keys = [
++                {
++                  kid = "rsa-4096";
++                  key_file = "/var/lib/matrix-authentication-service/key_rsa_4096";
++                }
++              ];
++            };
++            policy.data.client_registration.allow_insecure_uris = true;
++            upstream_oauth2.providers = [
++              {
++                id = masULID;
++                client_id = oidcClientID;
++                client_secret = oidcClientSecret;
++                issuer = "https://${dexDomain}:5556";
++                scope = "openid email profile";
++                token_endpoint_auth_method = "client_secret_post";
++              }
++            ];
++          };
++        };
++        services.postgresql.authentication = pkgs.lib.mkOverride 10 ''
++          local all all trust
++          host  all all 127.0.0.1/32 trust
++          host  all all ::1/128 trust
++        '';
++        systemd.services.matrix-authentication-service.preStart = ''
++          echo -n '${matrixSecret}' > /var/lib/matrix-authentication-service/matrix_secret
++          echo -n '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef' > /var/lib/matrix-authentication-service/encryption
++          ${pkgs.openssl}/bin/openssl genrsa -out /var/lib/matrix-authentication-service/key_rsa_4096 4096
++        '';
++        security.pki.certificateFiles = [ ca_pem ];
++        networking.extraHosts = ''
++          ${nodes.hs1.networking.primaryIPAddress} ${synapseDomain}
++          ${nodes.dex1.networking.primaryIPAddress} ${dexDomain}
++        '';
++        networking.firewall.allowedTCPPorts = [
++          8080
++          8081
++        ];
++      };
 +
-+    extraConfigFiles = mkOption {
-+      type = types.listOf types.str;
-+      default = [ ];
-+      description = ''
-+        Extra config files to include.
-+
-+        The configuration files will be included based on the command line
-+        argument --config. This allows to configure secrets without
-+        having to go through the Nix store, e.g. based on deployment keys if
-+        NixOps is in use.
-+      '';
-+    };
-+
-+    serviceDependencies = mkOption {
-+      type = types.listOf types.str;
-+      default = optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit;
-+      defaultText = lib.literalExpression ''
-+        lib.optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit
-+      '';
-+      description = ''
-+        List of Systemd services to require and wait for when starting the application service,
-+        such as the Matrix homeserver if it's running on the same host.
-+      '';
-+    };
++    dex1 =
++      {
++        lib,
++        config,
++        nodes,
++        ...
++      }:
++      {
++        services.dex = lib.mkMerge [
++          (mkDexConfig dexDomain config.networking.primaryIPAddress)
++          {
++            settings.staticClients = [
++              {
++                id = oidcClientID;
++                name = "Matrix";
++                redirectURIs = [ "https://${masDomain}:8080/upstream/callback/${masULID}" ];
++                secret = oidcClientSecret;
++              }
++            ];
++          }
++        ];
++        security.pki.certificateFiles = [ ca_pem ];
++        networking.extraHosts = ''
++          ${nodes.hs1.networking.primaryIPAddress} ${synapseDomain}
++          ${nodes.mas1.networking.primaryIPAddress} ${masDomain}
++          ${nodes.dex1.networking.primaryIPAddress} ${dexDomain}
++        '';
++        networking.firewall.allowedTCPPorts = [ 5556 ];
++      };
 +  };
 +
-+  config = mkIf cfg.enable {
-+    services.postgresql = mkIf cfg.createDatabase {
-+      enable = true;
-+      ensureDatabases = [ "matrix-authentication-service" ];
-+      ensureUsers = [
-+        {
-+          name = "matrix-authentication-service";
-+          ensureDBOwnership = true;
-+        }
-+      ];
-+    };
++  testScript = ''
++    import json
++    import re
 +
-+    systemd.services.matrix-authentication-service = rec {
-+      after = optional cfg.createDatabase "postgresql.service" ++ cfg.serviceDependencies;
-+      wants = after;
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        DynamicUser = true;
-+        ExecStartPre = ''
-+          ${getExe cfg.package} config check \
-+            ${concatMapStringsSep " " (x: "--config ${x}") ([ configFile ] ++ cfg.extraConfigFiles)}
-+        '';
-+        ExecStart = ''
-+          ${getExe cfg.package} server \
-+            ${concatMapStringsSep " " (x: "--config ${x}") ([ configFile ] ++ cfg.extraConfigFiles)}
-+        '';
-+        Restart = "on-failure";
-+        RestartSec = "1s";
 +
-+        # Security Hardening
-+        CapabilityBoundingSet = "";
-+        AmbientCapabilities = "";
-+        LockPersonality = true;
-+        NoNewPrivileges = true;
-+        PrivateTmp = true;
-+        PrivateDevices = true;
-+        PrivateMounts = true;
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProcSubset = "pid";
-+        ProtectSystem = "strict";
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [
-+          "AF_UNIX"
-+          "AF_INET"
-+          "AF_INET6"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallErrorNumber = "EPERM";
-+        SystemCallFilter = [
-+          "@system-service"
-+        ];
-+        UMask = "0077";
++    COOKIES = "-c /tmp/cookies.txt -b /tmp/cookies.txt"
 +
-+        # Working and state directories
-+        StateDirectory = "matrix-authentication-service";
-+        StateDirectoryMode = "0700";
-+        WorkingDirectory = "/var/lib/matrix-authentication-service";
-+      };
-+    };
-+  };
++
++    def visit(url, *opts):
++        """Follow the whole redirect chain from `url`; return `effective_url` and response body."""
++        out = dex1.succeed(
++            f"curl -sL {COOKIES} {' '.join(opts)} -w '\\n%{{url_effective}}' '{url.strip()}'"
++        )
++        body, _, effective = out.rpartition("\n")
++        return effective.strip(), body
++
++
++    def location(url, *opts):
++        """Request `url` and return where it redirects, but don't follow it.
++
++        Used for the OAuth callback, which points at http://localhost:1234 where
++        nothing is listening, so `curl --location` would ultimately fail.
++        """
++        return dex1.succeed(
++            f"curl -s {COOKIES} -w '%{{redirect_url}}' -o /dev/null "
++            f"{' '.join(opts)} '{url.strip()}'"
++        ).strip()
++
++
++    def extract_csrf(html):
++        match = re.search(r'name="csrf" value="([^"]+)"', html)
++        assert match is not None, f"unable to find csrf token in {html}"
++        return match.group(1)
++
++
++    def authorize():
++        """Start the OIDC flow and return the first redirect URL."""
++        return dex1.succeed(
++            "scope='openid urn:matrix:org.matrix.msc2967.client:api:*'; "
++            "curl -fs -G -w '%{redirect_url}' -o /dev/null https://${masDomain}:8080/authorize "
++            f"-d response_type=code -d client_id={client_id} "
++            "-d redirect_uri=http://localhost:1234/callback "
++            '--data-urlencode "scope=$scope" '
++            "-d state=somestate -d code_challenge=${loginCodeChallenge} "
++            "-d code_challenge_method=S256"
++        )
++
++
++    start_all()
++
++    # wait locally until units are ready
++    dex1.wait_for_unit("dex.service")
++    hs1.wait_for_unit("matrix-synapse.service")
++    mas1.wait_for_unit("matrix-authentication-service.service")
++    hs1.wait_until_succeeds("curl --fail -s --cacert ${ca_pem} https://${synapseDomain}:8448/")
++    hs1.wait_until_succeeds("journalctl -u matrix-synapse.service | grep -q 'Connected to redis'")
++    hs1.require_unit_state("postgresql.target")
++    mas1.wait_for_open_port(8080)
++
++    # cross-node reachability
++    mas1.wait_until_succeeds("curl --fail --silent --show-error --cacert ${ca_pem} https://${dexDomain}:5556/.well-known/openid-configuration")
++    mas1.wait_until_succeeds("curl --fail --silent --show-error --cacert ${ca_pem} https://${synapseDomain}:8448/")
++    hs1.wait_until_succeeds("curl --fail --silent --show-error https://${masDomain}:8080/.well-known/openid-configuration")
++
++    # Register a fresh OAuth client and grab its client_id
++    client_id_resp = json.loads(dex1.succeed(
++        "curl -s -X POST https://${masDomain}:8080/oauth2/registration "
++        "-H 'Content-Type: application/json' "
++        "-d '{ \"client_name\": \"test_client\", \"client_uri\": \"http://localhost:1234/\", \"redirect_uris\": [\"http://localhost:1234/callback\"], \"response_types\": [\"code\"], \"grant_types\": [ \"authorization_code\" ], \"token_endpoint_auth_method\": \"none\" }'"
++    ))
++    t.assertIn("client_id", client_id_resp)
++    client_id = client_id_resp["client_id"]
++
++    with subtest("Register"):
++        location(authorize())  # follow /authorize to put the session cookie in the jar.
++
++        # To login with Upstream (Dex) the page returns a clickable link; we hardcode
++        # it here since we already know its shape.
++        upstream_url = f"https://${masDomain}:8080/upstream/authorize/${masULID}?id={client_id}&kind=continue_authorization_grant"
++        _, mock_body = visit(upstream_url)
++        _match = re.search(r'state=([^"&]+)', mock_body)
++        assert _match is not None, f"unable to find state in {mock_body}"
++        oidc_state = _match.group(1)
++
++        next_url, body = visit(
++            f"https://${dexDomain}:5556/auth/mock/login?back=&state={oidc_state}",
++            "-d 'login=${testUser}'",
++            "-d 'password=${testPassword}'",
++        )
++        next_url, body = visit(next_url, f"-d 'csrf={extract_csrf(body)}&action=register&username=${testUser}'")
++        visit(next_url, f"-d 'csrf={extract_csrf(body)}&action=set&display_name=Alice'")
++
++    with subtest("Login"):
++        consent_url, body = visit(authorize())
++
++        # Alice already has a session cookie, so /consent redirects straight to the callback.
++        callback_url = location(consent_url, f"-d 'csrf={extract_csrf(body)}&action=consent'")
++        _match = re.search(r'code=([^&]+)', callback_url)
++        assert _match is not None, f"unable to find code in {callback_url}"
++        code = _match.group(1)
++
++        access_token_resp = json.loads(dex1.succeed(
++            "curl -s -X POST https://${masDomain}:8080/oauth2/token "
++            "-d 'grant_type=authorization_code' "
++            f"-d 'client_id={client_id}' -d 'code={code}' "
++            "-d 'redirect_uri=http://localhost:1234/callback' "
++            "-d 'code_verifier=${loginCodeVerifier}'"
++        ))
++        t.assertIn("access_token", access_token_resp)
++        access_token = access_token_resp["access_token"]
++
++    with subtest("Create Room"):
++        room_id_resp = json.loads(dex1.succeed(
++            "curl --fail -s -X POST https://${synapseDomain}:8448/_matrix/client/v3/createRoom "
++            "-H 'Content-Type: application/json' "
++            f"-H 'Authorization: Bearer {access_token}' "
++            "-d '{}'"
++        ))
++        t.assertIn("room_id", room_id_resp)
++        room_id = room_id_resp["room_id"]
++
++    with subtest("Send Message"):
++        dex1.succeed(
++            "curl -fs -X POST "
++            f"https://${synapseDomain}:8448/_matrix/client/v3/rooms/{room_id}/send/m.room.message "
++            f"-H 'Authorization: Bearer {access_token}' "
++            "-H 'Content-Type: application/json' "
++            "-d '{\"msgtype\":\"m.text\",\"body\":\"hello from alice\"}' | grep event_id"
++        )
++  '';
 +}
