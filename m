@@ -1,16 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.asgiref: 3.11.0 -> 3.11.1; migrate to pyproject
-Date: Wed, 03 Jun 2026 23:35:13 +0000
-Message-ID: <527554.r4423542384@nixpkgs.nixlore.dev>
-In-Reply-To: <527554@nixpkgs.nixlore.dev>
-References: <527554@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk=5F6=5F0:_2.52.3_=E2=86=92_2.52.4?=
+Date: Wed, 03 Jun 2026 23:43:19 +0000
+Message-ID: <527169.c4617630056@nixpkgs.nixlore.dev>
+In-Reply-To: <527169@nixpkgs.nixlore.dev>
+References: <527169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527554#pullrequestreview-4423542384
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527169#issuecomment-4617630056
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be interesting to bump to `3.11.1`:
-> *SECURITY FIX CVE-2025-14550*
+@wegank Mind open a PR? Or I may do it 15+ hours later...
