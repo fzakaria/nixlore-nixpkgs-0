@@ -1,36 +1,53 @@
 From: "nick-linux8" <nick.stationengineer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] alsa-utils: 1.2.15.2 -> 1.2.16
-Date: Wed, 03 Jun 2026 06:35:56 +0000
-Message-ID: <527444.patch.23d0fc9c1103@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] alsa-ucm-conf: 1.2.15.3 -> 1.2.16
+Date: Wed, 03 Jun 2026 06:35:57 +0000
+Message-ID: <527444.patch.ef08008ae2d2@nixpkgs.nixlore.dev>
 In-Reply-To: <527444@nixpkgs.nixlore.dev>
 References: <527444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527444/commits/23d0fc9c1103daf3ab58273c12d454661435c4bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527444/commits/ef08008ae2d2321662e3cf83625dbf3ff2ea065f
 X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alsa-utils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/al/alsa-ucm-conf/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/al/alsa-utils/package.nix b/pkgs/by-name/al/alsa-utils/package.nix
-index ff627a73cc83..e293ed8d10e7 100644
---- a/pkgs/by-name/al/alsa-utils/package.nix
-+++ b/pkgs/by-name/al/alsa-utils/package.nix
-@@ -32,11 +32,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "alsa-utils";
--  version = "1.2.15.2";
+diff --git a/pkgs/by-name/al/alsa-ucm-conf/package.nix b/pkgs/by-name/al/alsa-ucm-conf/package.nix
+index 5f0e2130bb84..176fb0e2086c 100644
+--- a/pkgs/by-name/al/alsa-ucm-conf/package.nix
++++ b/pkgs/by-name/al/alsa-ucm-conf/package.nix
+@@ -1,7 +1,6 @@
+ {
+   directoryListingUpdater,
+   fetchurl,
+-  fetchpatch,
+   lib,
+   stdenvNoCC,
+   coreutils,
+@@ -10,19 +9,15 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "alsa-ucm-conf";
+-  version = "1.2.15.3";
 +  version = "1.2.16";
  
    src = fetchurl {
-     url = "mirror://alsa/utils/alsa-utils-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-eqqvv7AZQhE+wMMeUfcFkQ6BB5IFCIyi+PE3o4aeGjo=";
-+    hash = "sha256-CSOZ1eh0mh1eGI45MVdSHOxLdWk7YOu3m7znKM/yIyw=";
+     url = "mirror://alsa/lib/alsa-ucm-conf-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-n3noE8CPyGz6Rt11xPzaGkpRtILbJgfh/PqvuS9YijE=";
++    hash = "sha256-rLyXLW5x7fo0Xnav3xDDmf0PHzz5DYSv20z1G/xKZUg=";
    };
  
-   nativeBuildInputs = [
+   patches = [
+-    # fix for typo in 1.2.15.3 – remove with subsequent release
+-    (fetchpatch {
+-      url = "https://github.com/alsa-project/alsa-ucm-conf/commit/95377000e849259764f37295e0ddd58fd8a55a76.patch";
+-      hash = "sha256-o2qR69jiGXFWM0mxeIhXd+tCvGikYqnoalce1UOVppw=";
+-    })
++
+   ];
+ 
+   dontBuild = true;
