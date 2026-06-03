@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kn: 1.22.0 -> 1.22.1
-Date: Wed, 03 Jun 2026 00:47:54 +0000
-Message-ID: <527354.patch.c780cdde6146@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kn: update changelog tag
+Date: Wed, 03 Jun 2026 00:47:55 +0000
+Message-ID: <527354.patch.fb54c0db705f@nixpkgs.nixlore.dev>
 In-Reply-To: <527354@nixpkgs.nixlore.dev>
 References: <527354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527354/commits/c780cdde61466af2b4f2efc60912945746dcf500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527354/commits/fb54c0db705f7159463dfb61c7c22bea358cc0cc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/kn/kn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/kn/kn/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/kn/kn/package.nix b/pkgs/by-name/kn/kn/package.nix
-index 8e683a1220b5..3dbfeccd095e 100644
+index 3dbfeccd095e..53a76a274d9d 100644
 --- a/pkgs/by-name/kn/kn/package.nix
 +++ b/pkgs/by-name/kn/kn/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kn";
--  version = "1.22.0";
-+  version = "1.22.1";
- 
-   src = fetchFromGitHub {
-     owner = "knative";
-     repo = "client";
-     tag = "knative-v${finalAttrs.version}";
--    hash = "sha256-G5kadNskSwKBxSuvs58aJUM7+lraevk2GKH/sncslTo=";
-+    hash = "sha256-/mQvYYMwOvrwrIt8xo3j5qXXmfwDFJByaj1quHc5ebk=";
+@@ -48,7 +48,7 @@ buildGoModule (finalAttrs: {
+     description = "Create Knative resources interactively from the command line or from within scripts";
+     mainProgram = "kn";
+     homepage = "https://github.com/knative/client";
+-    changelog = "https://github.com/knative/client/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/knative/client/releases/tag/knative-v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
    };
- 
--  vendorHash = "sha256-+IiDWoT9E4SCkmOwPQMTM7AdrXVA6OJa0Fg9Xjq42gI=";
-+  vendorHash = "sha256-1CTzRMlMsF4AZHYZMq0klmNpfmk4/O6ToitHyA9eEg0=";
- 
-   env.GOWORK = "off";
- 
