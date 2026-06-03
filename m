@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hiredis: 1.3.0 -> 1.4.0
-Date: Wed, 03 Jun 2026 15:10:37 +0000
-Message-ID: <527615.patch.825a9ca101b1@nixpkgs.nixlore.dev>
-In-Reply-To: <527615@nixpkgs.nixlore.dev>
-References: <527615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.capa: init at 9.4.0
+Date: Wed, 03 Jun 2026 15:11:50 +0000
+Message-ID: <527591.c4613865057@nixpkgs.nixlore.dev>
+In-Reply-To: <527591@nixpkgs.nixlore.dev>
+References: <527591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527615/commits/825a9ca101b10a44969b6f98196d7a5e14c9eff6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527591#issuecomment-4613865057
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hi/hiredis/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hi/hiredis/package.nix b/pkgs/by-name/hi/hiredis/package.nix
-index ec2f605cbd00..db1dcc4c5618 100644
---- a/pkgs/by-name/hi/hiredis/package.nix
-+++ b/pkgs/by-name/hi/hiredis/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hiredis";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "redis";
-     repo = "hiredis";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-gbCLIz6nOpPbu0xbsxUVvr7XmvGdVWZQJWjpE76NIXY=";
-+    hash = "sha256-1qOwuszjiAQLKc7byKw45wVKUSvkTw7HfvRcejbr4OA=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527591`
+Commit: `6f63d84b1118f200b1c1a09612d6a5f954a528f7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- capa (python313Packages.capa)
+- hcli (python313Packages.ida-hcli)
+- python313Packages.ida-domain
+- python313Packages.ida-netnode
+- python313Packages.ida-settings
+- python313Packages.idapro
+- python314Packages.capa
+- python314Packages.ida-domain
+- python314Packages.ida-hcli
+- python314Packages.ida-netnode
+- python314Packages.ida-settings
+- python314Packages.idapro
