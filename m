@@ -1,19 +1,21 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 1.16.6 -> 1.20.4
-Date: Tue, 02 Jun 2026 16:38:30 +0000
-Message-ID: <508497.r4411712405@nixpkgs.nixlore.dev>
-In-Reply-To: <508497@nixpkgs.nixlore.dev>
-References: <508497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surf: fix build and force use of X11
+Date: Wed, 03 Jun 2026 20:19:50 +0000
+Message-ID: <508345.r4422439884@nixpkgs.nixlore.dev>
+In-Reply-To: <508345@nixpkgs.nixlore.dev>
+References: <508345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508497#pullrequestreview-4411712405
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508345#pullrequestreview-4422439884
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Builds on {x86_64,aarch64}-linux, and can render some basic webpages on my x86_64-linux machine (e.g. `[store path]/bin/surf https://html.duckduckgo.com`). Diff looks fine as well.
 
-Reviewed-by: BatteredBunny <BatteredBunny@users.noreply.github.com>
+Backlinking to #360897, as this is probably one of the last blockers there.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
