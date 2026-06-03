@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "laurentS" <laurentS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pixelfed: 0.12.6 -> 0.12.7; fix build
-Date: Wed, 03 Jun 2026 17:01:53 +0000
-Message-ID: <526840.c4614841689@nixpkgs.nixlore.dev>
-In-Reply-To: <526840@nixpkgs.nixlore.dev>
-References: <526840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lasuite-meet: 1.15.0 -> 1.17.0
+Date: Wed, 03 Jun 2026 17:48:52 +0000
+Message-ID: <526822.c4615218510@nixpkgs.nixlore.dev>
+In-Reply-To: <526822@nixpkgs.nixlore.dev>
+References: <526822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526840#issuecomment-4614841689
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526822#issuecomment-4615218510
+X-GitHub-Login: laurentS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pixelfed.passthru.tests
+I wasn't aware of this change, sorry. It should be fixed now :crossed_fingers:
