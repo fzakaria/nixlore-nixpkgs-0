@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/91] home-assistant-custom-components.closest_intent: 0.1.0 -> 0.2.0
-Date: Wed, 03 Jun 2026 02:54:01 +0000
-Message-ID: <527384.patch.f8be5ca65b64@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/91] home-assistant-custom-lovelace-modules.navbar-card: 1.6.0 -> 1.6.1
+Date: Wed, 03 Jun 2026 02:54:02 +0000
+Message-ID: <527384.patch.9a7957fbd7cf@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/f8be5ca65b64cd1eaeb7729fc7e6a5f28de58c2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/9a7957fbd7cf60212c65fb4668da62e4d4bdc311
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/charludo/hass-closest-intent/releases/tag/v0.2.0
+https://github.com/joseluis9595/lovelace-navbar-card/releases/tag/v1.6.1
 ---
- .../custom-components/closest_intent/package.nix              | 4 ++--
+ .../custom-lovelace-modules/navbar-card/package.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/closest_intent/package.nix b/pkgs/servers/home-assistant/custom-components/closest_intent/package.nix
-index 11c480e8954e..9f76fec4c9bd 100644
---- a/pkgs/servers/home-assistant/custom-components/closest_intent/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/closest_intent/package.nix
-@@ -12,13 +12,13 @@
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "charludo";
-   domain = "closest_intent";
--  version = "0.1.0";
-+  version = "0.2.0";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/navbar-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/navbar-card/package.nix
+index 58f41b53f83d..a737c973cb2c 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/navbar-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/navbar-card/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "navbar-card";
+-  version = "1.6.0";
++  version = "1.6.1";
  
    src = fetchFromGitHub {
-     inherit (finalAttrs) owner;
-     repo = "hass-closest-intent";
+     owner = "joseluis9595";
+     repo = "lovelace-navbar-card";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-8ST+xYqmDwovDqNLnDsoIvIoPIDussAswGOOvMhRQWk=";
-+    hash = "sha256-AvI9vX2RnN3ALQY4Q2mF3E9mkEV9VBOvk9HOH6i7RbQ=";
+-    hash = "sha256-ngKsH83nrDglRQBdQhJzMC8/TRV+uL21vi2ovsLEPuY=";
++    hash = "sha256-i8kVS09HAZwzhZKjfCGnuva0W8XedZ9M4kmGRHc1bFk=";
    };
  
-   dependencies = [
+   node_modules = stdenv.mkDerivation {
