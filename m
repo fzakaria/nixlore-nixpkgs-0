@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "n0rc" <n0rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubazip: 0.3.8 -> 0.3.9
-Date: Wed, 03 Jun 2026 14:33:59 +0000
-Message-ID: <527588.patch.57c708ec5e6a@nixpkgs.nixlore.dev>
-In-Reply-To: <527588@nixpkgs.nixlore.dev>
-References: <527588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] source2viewer-cli: 19.1 -> 19.2
+Date: Wed, 03 Jun 2026 14:39:15 +0000
+Message-ID: <527585.c4613537195@nixpkgs.nixlore.dev>
+In-Reply-To: <527585@nixpkgs.nixlore.dev>
+References: <527585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527588/commits/57c708ec5e6aa3e3761966342953153fdfa73238
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527585#issuecomment-4613537195
+X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubazip/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ku/kubazip/package.nix b/pkgs/by-name/ku/kubazip/package.nix
-index d30e2716cf4d..855a7e61dfe0 100644
---- a/pkgs/by-name/ku/kubazip/package.nix
-+++ b/pkgs/by-name/ku/kubazip/package.nix
-@@ -7,13 +7,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kubazip";
--  version = "0.3.8";
-+  version = "0.3.9";
- 
-   src = fetchFromGitHub {
-     owner = "kuba--";
-     repo = "zip";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iVxUxF1zF5cEUyENRZKMCw6MRd0hrsokY+UD6jwbBTA=";
-+    hash = "sha256-xBGA421bL7eYdROQ6M4bALDEi6xltWDjkj7Jt7SJizY=";
-   };
- 
-   postPatch = ''
+@NixOS/nixpkgs-merge-bot merge
