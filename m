@@ -1,38 +1,39 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torchtitan: make test dependency on triton explicit
-Date: Wed, 03 Jun 2026 08:54:03 +0000
-Message-ID: <527483.patch.6845478adea5@nixpkgs.nixlore.dev>
-In-Reply-To: <527483@nixpkgs.nixlore.dev>
-References: <527483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stanza: 1.12.0 -> 1.12.1
+Date: Wed, 03 Jun 2026 08:54:18 +0000
+Message-ID: <527089.r4416955116@nixpkgs.nixlore.dev>
+In-Reply-To: <527089@nixpkgs.nixlore.dev>
+References: <527089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527483/commits/6845478adea57714422a6658879e5cb5907989ee
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527089#pullrequestreview-4416955116
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torchtitan/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/torchtitan/default.nix b/pkgs/development/python-modules/torchtitan/default.nix
-index 44bb493de581..e7e16da4040f 100644
---- a/pkgs/development/python-modules/torchtitan/default.nix
-+++ b/pkgs/development/python-modules/torchtitan/default.nix
-@@ -22,6 +22,7 @@
-   # tests
-   pytestCheckHook,
-   tomli-w,
-+  triton,
-   writableTmpDirAsHomeHook,
- }:
- 
-@@ -60,6 +61,7 @@ buildPythonPackage (finalAttrs: {
-     pytestCheckHook
-     tomli-w
-     transformers
-+    triton
-     writableTmpDirAsHomeHook
-   ];
- 
+Looking good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527089`
+Commit: `9b0958c0cb800e8d96604fb3211188465aa6197d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- libretranslate (python313Packages.libretranslate)
+- python313Packages.argos-translate-files
+- python313Packages.argostranslate
+- python313Packages.cltk
+- python313Packages.stanza
+- python313Packages.translatehtml
+- python314Packages.stanza
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
