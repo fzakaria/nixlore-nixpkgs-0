@@ -1,17 +1,26 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchtitan: make test dependency on triton explicit
-Date: Wed, 03 Jun 2026 10:25:37 +0000
-Message-ID: <527483.r4417600078@nixpkgs.nixlore.dev>
-In-Reply-To: <527483@nixpkgs.nixlore.dev>
-References: <527483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensc: fix CVE-2026-10275
+Date: Wed, 03 Jun 2026 10:26:27 +0000
+Message-ID: <527058.rc3347700258@nixpkgs.nixlore.dev>
+In-Reply-To: <527058.rc3347627481@nixpkgs.nixlore.dev>
+References: <527058@nixpkgs.nixlore.dev> <527058.rc3347627481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527483#pullrequestreview-4417600078
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527058#discussion_r3347700258
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/opensc/package.nix b/pkgs/by-name/op/opensc/package.nix
+> @@ -28,6 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-s/3bIhPGa3+SKjMh0CNgsU3nOkhEaxPTpmEbc6VIn3Q=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "CVE-2026-10275.patch";
+> +      url = "https://github.com/OpenSC/OpenSC/commit/814f745b3b6d100295f65f1935edd33d520d33ab.patch";
+> +      hash = "sha256-ANfSpNMGznwVDV2Qh9ktE9c7cunGMG3kEzZnI7Twhjs=";
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Fixed, sorry about that. Not sure what went wrong there.
