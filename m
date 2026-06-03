@@ -1,17 +1,15 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypaper-engine: init at 3.0.0
-Date: Wed, 03 Jun 2026 04:25:05 +0000
-Message-ID: <527401.rc3345916403@nixpkgs.nixlore.dev>
-In-Reply-To: <527401.patch.98ada3a54202@nixpkgs.nixlore.dev>
-References: <527401@nixpkgs.nixlore.dev> <527401.patch.98ada3a54202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerofs: 1.1.10 -> 1.1.15
+Date: Wed, 03 Jun 2026 04:28:16 +0000
+Message-ID: <527393.c4609064742@nixpkgs.nixlore.dev>
+In-Reply-To: <527393@nixpkgs.nixlore.dev>
+References: <527393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527401#discussion_r3345916403
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527393#issuecomment-4609064742
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waypaper-engine/package.nix b/pkgs/by-name/wa/waypaper-engine/package.nix
-
-Run `nixfmt` on this file.
+@NixOS/nixpkgs-merge-bot merge
