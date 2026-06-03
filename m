@@ -1,26 +1,19 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multi-scrobbler: init at 0.15.0
-Date: Tue, 02 Jun 2026 20:07:33 +0000
-Message-ID: <519119.c4606596221@nixpkgs.nixlore.dev>
-In-Reply-To: <519119@nixpkgs.nixlore.dev>
-References: <519119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anki-sync-server: Use hashed passwords for user accounts
+Date: Wed, 03 Jun 2026 05:25:43 +0000
+Message-ID: <519214.rc3346114901@nixpkgs.nixlore.dev>
+In-Reply-To: <519214.patch.8203a6274885@nixpkgs.nixlore.dev>
+References: <519214@nixpkgs.nixlore.dev> <519214.patch.8203a6274885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519119#issuecomment-4606596221
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519214#discussion_r3346114901
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FoxxMD If there's something that could be done in the form of an env var or similar to remove the below block (through the build pipeline interfacing with it) that would also be excellent, but I don't know what you would prefer. Strictly bonus points.
+> diff --git a/nixos/modules/services/misc/anki-sync-server.nix b/nixos/modules/services/misc/anki-sync-server.nix
 
-```shell
-    # We need to declare this explictly or it will fallback to modifying its store location
-    makeWrapper "${nodejs_24}/bin/node" "$out/bin/${finalAttrs.pname}" \
-      --add-flags "$pkgDir/node_modules/tsx/dist/cli.mjs" \
-      --add-flags "$pkgDir/src/backend/index.ts" \
-      --set NODE_ENV production \
-      --run 'export CONFIG_DIR="''${CONFIG_DIR:-''${HOME}/.config/${finalAttrs.pname}}"' \
-      --run 'mkdir -p "$CONFIG_DIR"' \
-      --chdir "$pkgDir"
-```
+This description, and the description for `passwordFile`, should both mention the expected format and how to generate appropriate passwords I think?
+
+The `WARNING` on the next line becomes misleading with this PR, so at least that bit needs rewording I think. Linking [upstream's docs](https://docs.ankiweb.net/sync-server.html#hashed-passwords) might make sense
