@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/transmission: drop stale activationScripts reference from docs
-Date: Wed, 03 Jun 2026 17:14:50 +0000
-Message-ID: <527663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/transmission: drop stale activationScripts reference from docs
+Date: Wed, 03 Jun 2026 17:14:51 +0000
+Message-ID: <527663.patch.f8de93b612f0@nixpkgs.nixlore.dev>
+In-Reply-To: <527663@nixpkgs.nixlore.dev>
+References: <527663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527663/commits/f8de93b612f03011278cd2b4e62e7258fafc9190
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #527660.
+Part of #475305.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 658f5a6a2d00d8132fafd1ad7ae6cd8fdb976e85)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527663
-base-commit: 53fad5c4edb068d51a1baee708b0c543c7bb1772
+ nixos/modules/services/torrent/transmission.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+index b51cbac13b0a..75dbe6886b5f 100644
+--- a/nixos/modules/services/torrent/transmission.nix
++++ b/nixos/modules/services/torrent/transmission.nix
+@@ -238,10 +238,10 @@ in
+         default = null;
+         example = "770";
+         description = ''
+-          If not `null`, is used as the permissions
+-          set by `system.activationScripts.transmission-daemon`
+-          on the directories [](#opt-services.transmission.settings.download-dir),
+-          [](#opt-services.transmission.settings.incomplete-dir).
++          If not `null`, is used as the permissions set by
++          `transmission-setup.service` on the directories
++          [](#opt-services.transmission.settings.download-dir),
++          [](#opt-services.transmission.settings.incomplete-dir)
+           and [](#opt-services.transmission.settings.watch-dir).
+           Note that you may also want to change
+           [](#opt-services.transmission.settings.umask).
