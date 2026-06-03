@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonobus: 1.7.2 -> ios_1.7.3
-Date: Wed, 03 Jun 2026 05:14:16 +0000
-Message-ID: <527410.patch.fe38967aab8e@nixpkgs.nixlore.dev>
-In-Reply-To: <527410@nixpkgs.nixlore.dev>
-References: <527410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypaper-engine: init at 3.0.0
+Date: Wed, 03 Jun 2026 05:14:40 +0000
+Message-ID: <527401.rc3346077366@nixpkgs.nixlore.dev>
+In-Reply-To: <527401.patch.98ada3a54202@nixpkgs.nixlore.dev>
+References: <527401@nixpkgs.nixlore.dev> <527401.patch.98ada3a54202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527410/commits/fe38967aab8e2a8d0762cf44edf5090a25bda980
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527401#discussion_r3346077366
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sonobus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/wa/waypaper-engine/package.nix b/pkgs/by-name/wa/waypaper-engine/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +  pnpm = pnpm_11;
+> +
+> +  version = "3.0.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "0bCdian";
+> +    repo = "Waypaper-Engine";
+> +    rev = "v${version}";
 
-diff --git a/pkgs/by-name/so/sonobus/package.nix b/pkgs/by-name/so/sonobus/package.nix
-index 7ad0b14b6e66..a725be839348 100644
---- a/pkgs/by-name/so/sonobus/package.nix
-+++ b/pkgs/by-name/so/sonobus/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sonobus";
--  version = "1.7.2";
-+  version = "ios_1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "sonosaurus";
-     repo = "sonobus";
-     tag = finalAttrs.version;
--    hash = "sha256-NOdmHFKrV7lb8XbeG5GdLKYZ0c/vcz3fcqYj9JvE+/Q=";
-+    hash = "sha256-kC0VB7dDKJbBmIyENMedGImRQwLqM3mss1VGDStNvGE=";
-     fetchSubmodules = true;
-   };
- 
+```suggestion
+    tag = "v${version}";
+```
