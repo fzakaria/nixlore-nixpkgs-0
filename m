@@ -1,130 +1,50 @@
-From: "Vonfry" <dev@vonfry.name>
+From: "2m" <2m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] misskey: 2025.12.2 -> 2026.5.4
-Date: Wed, 03 Jun 2026 13:40:25 +0000
-Message-ID: <527568.patch.56555753d53f@nixpkgs.nixlore.dev>
-In-Reply-To: <527568@nixpkgs.nixlore.dev>
-References: <527568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cook-cli: build js during preBuild
+Date: Wed, 03 Jun 2026 13:40:40 +0000
+Message-ID: <527569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527568/commits/56555753d53f435c399ef11ba40c4e6610f678cc
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527569
+X-GitHub-Login: 2m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/misskey/package.nix | 35 ++++++++++++++++++-----------
- 1 file changed, 22 insertions(+), 13 deletions(-)
+Otherwise editor.bundle.js is not included in the package and the web editor does not load in the cook-cli webserver.
 
-diff --git a/pkgs/by-name/mi/misskey/package.nix b/pkgs/by-name/mi/misskey/package.nix
-index 5d5ae826eb76..ff93f8a46789 100644
---- a/pkgs/by-name/mi/misskey/package.nix
-+++ b/pkgs/by-name/mi/misskey/package.nix
-@@ -5,25 +5,29 @@
-   fetchFromGitHub,
-   nix-update-script,
-   nodejs,
--  pnpm_9,
-+  pnpm_11,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   makeWrapper,
-   python3,
-+  dart-sass,
-   bash,
-   jemalloc,
-   ffmpeg-headless,
-   writeShellScript,
- }:
-+let
-+  pnpm = pnpm_11;
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "misskey";
--  version = "2025.12.2";
-+  version = "2026.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "misskey-dev";
-     repo = "misskey";
-     tag = finalAttrs.version;
--    hash = "sha256-7S6m97wHFeITABLcnQiPVGLg6d1xcPCHCp7/7d/w48E=";
-+    hash = "sha256-ENq5V1lIFGKIr1xZccy1LFRYVqZVEhDzBhAbDNcG5sM=";
-     fetchSubmodules = true;
-   };
- 
-@@ -35,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     substituteInPlace packages/backend/src/config.ts \
-       --replace-fail \
--        "resolve(_dirname, '../../../built/.config.json')" \
-+        "resolve(projectBuiltDir, '.config.json')" \
-         "resolve('/run/misskey/default.json')"
-     substituteInPlace {.,packages/backend}/package.json \
-       --replace-fail "pnpm compile-config && " ""
-@@ -44,21 +48,21 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     nodejs
-     pnpmConfigHook
--    pnpm_9
-+    pnpm
-     makeWrapper
-     python3
-+    dart-sass
-   ];
- 
--  # https://nixos.org/manual/nixpkgs/unstable/#javascript-pnpm
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs)
-       pname
-       version
-       src
-       ;
--    pnpm = pnpm_9;
--    fetcherVersion = 3;
--    hash = "sha256-iMS+sFDnGShOQfFQjGtj4+7McqMQvfE8KK1MV/jPC2s=";
-+    inherit pnpm;
-+    fetcherVersion = 4;
-+    hash = "sha256-wEbYkfp+zfytOPBjEcyTHCaoohGRNRjG5oTUefI5BVw=";
-   };
- 
-   buildPhase = ''
-@@ -74,13 +78,17 @@ stdenv.mkDerivation (finalAttrs: {
-     export npm_config_nodedir=${nodejs}
-     (
-       cd node_modules/.pnpm/node_modules/re2
--      pnpm run rebuild
-+      pnpm run rebuild --nodedir=${nodejs}
-     )
-     (
-       cd node_modules/.pnpm/node_modules/sharp
-       pnpm run install
-     )
- 
-+    # Force sass-embedded npm package to use our dart-sass instead of bundled binaries.
-+    substituteInPlace node_modules/.pnpm/sass-embedded@*/node_modules/sass-embedded/dist/lib/src/compiler-path.js \
-+      --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["${lib.getExe dart-sass}"];'
-+
-     pnpm build
- 
-     runHook postBuild
-@@ -108,15 +116,16 @@ stdenv.mkDerivation (finalAttrs: {
-       # Otherwise, maybe somehow bindmount a writable directory into <package>/data/files.
-       ln -s /var/lib/misskey $out/data/files
- 
--      makeWrapper ${pnpm_9}/bin/pnpm $out/bin/misskey \
-+      makeWrapper ${pnpm}/bin/pnpm $out/bin/misskey \
-         --run "${checkEnvVarScript} || exit" \
-         --chdir $out/data \
--        --add-flags run \
-+        --add-flag "--config.verify-deps-before-run=false" \
-+        --add-flag run \
-         --set-default NODE_ENV production \
-         --prefix PATH : ${
-           lib.makeBinPath [
-             nodejs
--            pnpm_9
-+            pnpm
-             bash
-           ]
-         } \
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527569
+base-commit: 970a6817ad2924d24001d8c49322e92291963305
