@@ -1,19 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wazero: 1.11.0 -> 1.12.0
-Date: Wed, 03 Jun 2026 16:27:34 +0000
-Message-ID: <525523.r4420603109@nixpkgs.nixlore.dev>
-In-Reply-To: <525523@nixpkgs.nixlore.dev>
-References: <525523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: update license
+Date: Wed, 03 Jun 2026 17:40:09 +0000
+Message-ID: <525167.c4615146319@nixpkgs.nixlore.dev>
+In-Reply-To: <525167@nixpkgs.nixlore.dev>
+References: <525167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525523#pullrequestreview-4420603109
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525167#issuecomment-4615146319
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/AppFlowy-IO/AppFlowy/compare/0.11.9...0.12.1 :eyes:
 
-Diff LGTM
-
-Reviewed-by: liberodark <liberodark@users.noreply.github.com>
+good catch
