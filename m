@@ -1,31 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cudaPackages.cutlass: fix license
-Date: Wed, 03 Jun 2026 14:24:15 +0000
-Message-ID: <527582.patch.9384fdf955c6@nixpkgs.nixlore.dev>
-In-Reply-To: <527582@nixpkgs.nixlore.dev>
-References: <527582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ultrastardx: 2026.5.0 -> 2026.6.0
+Date: Wed, 03 Jun 2026 14:24:16 +0000
+Message-ID: <527583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527582/commits/9384fdf955c649eba79e8fc55c1317258dbb065b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527583
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/cuda-modules/packages/cutlass.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #527491.
 
-diff --git a/pkgs/development/cuda-modules/packages/cutlass.nix b/pkgs/development/cuda-modules/packages/cutlass.nix
-index 8310b9267827..8f3c492a20c3 100644
---- a/pkgs/development/cuda-modules/packages/cutlass.nix
-+++ b/pkgs/development/cuda-modules/packages/cutlass.nix
-@@ -220,7 +220,7 @@ backendStdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "CUDA Templates for Linear Algebra Subroutines";
-     homepage = "https://github.com/NVIDIA/cutlass";
--    license = licenses.asl20;
-+    license = licenses.bsd3;
-     platforms = [
-       "aarch64-linux"
-       "x86_64-linux"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527583
+base-commit: 5860264a887dbd8897143f8b963b84f81c5a83d9
