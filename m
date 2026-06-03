@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diun: 4.31.0 -> 4.33.0
-Date: Wed, 03 Jun 2026 15:58:28 +0000
-Message-ID: <527641.patch.783130b57c46@nixpkgs.nixlore.dev>
-In-Reply-To: <527641@nixpkgs.nixlore.dev>
-References: <527641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonar: 0.3.0 -> 0.4.0
+Date: Wed, 03 Jun 2026 16:00:31 +0000
+Message-ID: <527566.c4614332932@nixpkgs.nixlore.dev>
+In-Reply-To: <527566@nixpkgs.nixlore.dev>
+References: <527566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527641/commits/783130b57c469229ad5e5d172d9697e98699cd8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527566#issuecomment-4614332932
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/diun/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@paepckehh wants to merge this PR.
 
-diff --git a/pkgs/by-name/di/diun/package.nix b/pkgs/by-name/di/diun/package.nix
-index 8a492b58ecbf..29fa92935ccc 100644
---- a/pkgs/by-name/di/diun/package.nix
-+++ b/pkgs/by-name/di/diun/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "diun";
--  version = "4.31.0";
-+  version = "4.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "crazy-max";
-     repo = "diun";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-H05yZSH2rUrwM+ZR/PDCxXmrDkZ/Gd4RrpywGk5eW2A=";
-+    hash = "sha256-EVIT6au5B3wzb5xTc2o/sY7p3+tT5lWjlzQX5HdQNkA=";
-   };
-   vendorHash = null;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: paepckehh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: paepckehh is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
