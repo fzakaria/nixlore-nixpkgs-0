@@ -1,19 +1,15 @@
-From: "SebastianStork" <SebastianStork@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/adguardhome: fix shellcheck error in pre-start script
-Date: Wed, 03 Jun 2026 20:20:59 +0000
-Message-ID: <526430.c4616385322@nixpkgs.nixlore.dev>
-In-Reply-To: <526430@nixpkgs.nixlore.dev>
-References: <526430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyjwt: 2.12.1 -> 2.13.0
+Date: Wed, 03 Jun 2026 20:38:12 +0000
+Message-ID: <526526.merged.1780519092@nixpkgs.nixlore.dev>
+In-Reply-To: <526526@nixpkgs.nixlore.dev>
+References: <526526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526430#issuecomment-4616385322
-X-GitHub-Login: SebastianStork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526526
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This doesn't really address the shellcheck's complaint, just paves over it with a level of indirection.
-> 
-> I would rather we use this in a nix `if` instead of a bash `if`. As a bonus, seems like it will help to get rid of `yaml-merge` from the closure when it's not needed.
-
-True. I did as suggested and split the two branches with a nix level `if`.
+Merged into staging as 4facbd5b9179521a99535668e7c48cd940faa9bf.
