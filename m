@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.async-generator: migrate to pyproject
-Date: Wed, 03 Jun 2026 15:12:09 +0000
-Message-ID: <527599.closed.1780499529@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 15:12:11 +0000
+Message-ID: <527599.reopened.1780499531@nixpkgs.nixlore.dev>
 In-Reply-To: <527599@nixpkgs.nixlore.dev>
 References: <527599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
