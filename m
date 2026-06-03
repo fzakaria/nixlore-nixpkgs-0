@@ -1,31 +1,50 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.asyncio-rlock: use SRI hash format
-Date: Wed, 03 Jun 2026 14:55:07 +0000
-Message-ID: <527600.patch.836d619e6c0a@nixpkgs.nixlore.dev>
-In-Reply-To: <527600@nixpkgs.nixlore.dev>
-References: <527600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.asyncio-throttle: migrate to pyproject
+Date: Wed, 03 Jun 2026 14:55:38 +0000
+Message-ID: <527601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527600/commits/836d619e6c0aaf32536f89517afed1f1c5458cdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527601
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncio-rlock/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- #515974 (Part Of)
 
-diff --git a/pkgs/development/python-modules/asyncio-rlock/default.nix b/pkgs/development/python-modules/asyncio-rlock/default.nix
-index 302e4a4d91c0..f6631ac56873 100644
---- a/pkgs/development/python-modules/asyncio-rlock/default.nix
-+++ b/pkgs/development/python-modules/asyncio-rlock/default.nix
-@@ -13,7 +13,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     pname = "asyncio_rlock";
-     inherit (finalAttrs) version;
--    sha256 = "7e29824331619873e10d5d99dcc46d7b8f196c4a11b203f4eeccc0c091039d43";
-+    hash = "sha256-fimCQzFhmHPhDV2Z3MRte48ZbEoRsgP07szAwJEDnUM=";
-   };
- 
-   build-system = [ setuptools ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527601
+base-commit: 13431a172abc01f65a98eecdead9565257603d4c
