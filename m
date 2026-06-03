@@ -1,31 +1,50 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-qube-heatpump: 1.10.0 -> 1.11.0
-Date: Wed, 03 Jun 2026 21:13:07 +0000
-Message-ID: <527735.c4616763386@nixpkgs.nixlore.dev>
-In-Reply-To: <527735@nixpkgs.nixlore.dev>
-References: <527735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasm3: drop
+Date: Wed, 03 Jun 2026 21:13:36 +0000
+Message-ID: <527744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527735#issuecomment-4616763386
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527744
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+wasm3 has been in a minimal maintenance mode for several years, and has seen no commits since mid 2024. Given that it has several known vulnerabilities (which have been marked in Nixpkgs since 2022), doesn't seem very maintained, and is not used anywhere else in Nixpkgs, there does not seem to be reason to keep it around.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 527735`
-Commit: `cd31a8df2a9c402f729351f5d3d420679f8947a2`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.python-qube-heatpump
-- python313Packages.python-qube-heatpump.dist
-- python314Packages.python-qube-heatpump
-- python314Packages.python-qube-heatpump.dist
-- tests.home-assistant-components.hr_energy_qube
+GitHub: https://github.com/NixOS/nixpkgs/pull/527744
+base-commit: 1a3c6ade8e9be0f1e1c8d5c4c936bc3855340634
