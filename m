@@ -1,17 +1,15 @@
-From: "lasantosr" <lasantosr@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intelli-shell: 3.4.1 -> 3.4.2
-Date: Wed, 03 Jun 2026 08:36:05 +0000
-Message-ID: <527470.r4416824641@nixpkgs.nixlore.dev>
-In-Reply-To: <527470@nixpkgs.nixlore.dev>
-References: <527470@nixpkgs.nixlore.dev>
+Subject: Re: nixos/plasma6: some packages cannot be excluded using excludePackages
+Date: Wed, 03 Jun 2026 08:36:12 +0000
+Message-ID: <527116.c4610518233@nixpkgs.nixlore.dev>
+In-Reply-To: <527116@nixpkgs.nixlore.dev>
+References: <527116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527470#pullrequestreview-4416824641
-X-GitHub-Login: lasantosr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527116#issuecomment-4610518233
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lasantosr <lasantosr@users.noreply.github.com>
+Some of these can definitely be moved to optional, but with significant care. PRs welcome.
