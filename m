@@ -1,67 +1,61 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/91] python3Packages.zigpy: 1.4.1 -> 1.5.1
-Date: Wed, 03 Jun 2026 02:53:45 +0000
-Message-ID: <527384.patch.c7cc71c7535f@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/91] python3Packages.zigpy-znp: 1.0.0 -> 1.1.0
+Date: Wed, 03 Jun 2026 02:53:46 +0000
+Message-ID: <527384.patch.c9d9149635fd@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/c7cc71c7535f94419ddb159d3c0a1114b70da6b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/c9d9149635fd97a4dd8da6c584f0051468e027f5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zigpy/releases/tag/1.5.1
+https://github.com/zigpy/zigpy-znp/releases/tag/v1.1.0
 ---
- pkgs/development/python-modules/zigpy/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ .../python-modules/zigpy-znp/default.nix           | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index 1bed1e893dc2..8ca48443feba 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  stdenv,
-   aiohttp,
-   aioresponses,
-   aiosqlite,
-@@ -22,22 +21,22 @@
-   voluptuous,
+diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
+index 7f5d1475ee01..7afd71b0e2f1 100644
+--- a/pkgs/development/python-modules/zigpy-znp/default.nix
++++ b/pkgs/development/python-modules/zigpy-znp/default.nix
+@@ -15,23 +15,23 @@
+   zigpy,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "zigpy";
--  version = "1.4.1";
-+  version = "1.5.1";
+   pname = "zigpy-znp";
+-  version = "1.0.0";
++  version = "1.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "zigpy";
-     repo = "zigpy";
--    tag = version;
--    hash = "sha256-9e+n4C2ViCAHFw2Ed+NxPSAbcVX5KJl7biIIsYr8E4c=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-AbVVv/3a/FZuk+VWLereCF7NEwu4u8HjZrsXsfarSZA=";
+     repo = "zigpy-znp";
+-    tag = "v${version}";
+-    hash = "sha256-beIFbmJ6h1wj+e+g+JvXedvBFjnjaTZ60PCYTbiUqic=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-JQe8A4pfKEBJInd0Fq91c2/UgAsQP1vbHy4wF/FO46c=";
    };
  
    postPatch = ''
      substituteInPlace pyproject.toml \
-       --replace-fail '"setuptools-git-versioning<2"' "" \
+       --replace-fail "timeout = 20" "timeout = 300" \
+       --replace-fail ', "setuptools-git-versioning<2"' "" \
 -      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
 +      --replace-fail 'dynamic = ["version"]' 'version = "${finalAttrs.version}"'
    '';
  
    build-system = [ setuptools ];
-@@ -88,9 +87,9 @@ buildPythonPackage rec {
+@@ -65,9 +65,9 @@ buildPythonPackage rec {
    meta = {
-     description = "Library implementing a ZigBee stack";
-     homepage = "https://github.com/zigpy/zigpy";
--    changelog = "https://github.com/zigpy/zigpy/releases/tag/${version}";
-+    changelog = "https://github.com/zigpy/zigpy/releases/tag/${finalAttrs.src.tag}";
+     description = "Library for zigpy which communicates with TI ZNP radios";
+     homepage = "https://github.com/zigpy/zigpy-znp";
+-    changelog = "https://github.com/zigpy/zigpy-znp/releases/tag/v${version}";
++    changelog = "https://github.com/zigpy/zigpy-znp/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.gpl3Plus;
      maintainers = with lib.maintainers; [ mvnetbiz ];
      platforms = lib.platforms.linux;
