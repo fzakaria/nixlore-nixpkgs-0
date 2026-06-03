@@ -1,71 +1,71 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/virtualisation: (Aarch64) remove -device virtio-gpu-pci
-Date: Wed, 03 Jun 2026 10:39:57 +0000
-Message-ID: <527511.patch.48995a6ef97c@nixpkgs.nixlore.dev>
-In-Reply-To: <527511@nixpkgs.nixlore.dev>
-References: <527511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tup: minor refactor
+Date: Wed, 03 Jun 2026 10:40:29 +0000
+Message-ID: <527507.c4611476669@nixpkgs.nixlore.dev>
+In-Reply-To: <527507@nixpkgs.nixlore.dev>
+References: <527507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527511/commits/48995a6ef97c08b338838cb37578ef0aa0b46fd9
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527507#issuecomment-4611476669
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 9e78baf, Aarch64 machines were added the `-device virtio-gpu-pci`
-argument, to mirror `-vga std` option that was added unconditionally to
-virtualised x86_64 machines. This also enabled screenshots on aarch64
-machines to be taken in tests. Since then, in a7ca287, the `-vga std`
-option was removed, because that is the default value of this option
-embedded in QEMU since version 2.2.
+## `nixpkgs-review` result
 
-Removing it from the hard-coded list of qemu options makes it possible
-for the user to choose their own `-vga` value. Similarly, for Aarch
-virtualised machines, choosing unconditionally the `-device virtio-gpu-pci`
-option instead of e.g `-device virtio-gpu-gl-pci`, can be bothersome too - see:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-https://discourse.nixos.org/t/test-an-aarch64-linux-vm-wayland-compositor-from-an-x86-64-linux-host/77416/2
+Command: `nixpkgs-review pr 527507`
+Commit: [`ff9bbc194a3b59dbf6045dc93e19088f79803b48`](https://github.com/NixOS/nixpkgs/commit/ff9bbc194a3b59dbf6045dc93e19088f79803b48) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ff9bbc194a3b59dbf6045dc93e19088f79803b48..pull/527507/head))
+Merge: [`4ce93a4259137e661fde4a105208e60fe5b55f7e`](https://github.com/NixOS/nixpkgs/commit/4ce93a4259137e661fde4a105208e60fe5b55f7e)
 
-This commit is similar to 44c6c2ef166cc796b417d9885b966489b23a2bf9 which
-was reverted in #527048.
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/26879298722
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-527507-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://acidbong.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  acidbong.cachix.org-1:ycS7jRCupEvvQRTlKcB4mjtCYUSlhioNQNwmrPs3E84=
+  ' \
+  /nix/store/1xyakdnhklflkyan7skvppqhb38wjry3-tup-0.8 \
+  /nix/store/m7hqcyj77c50sknkhqrr1p411jdjgxvb-tup-0.8-bin \
+  /nix/store/cyvl0fp9lsfixzs1lc574v9yc4mjdixs-tup-0.8-man
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-527507-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://acidbong.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  acidbong.cachix.org-1:ycS7jRCupEvvQRTlKcB4mjtCYUSlhioNQNwmrPs3E84=
+  ' \
+  /nix/store/9p1vn121cslvdakkzf3y8lfvr3w6g9zf-tup-0.8 \
+  /nix/store/5cbrpbhkw45l9898mjigh8pgbzngkh48-tup-0.8-bin \
+  /nix/store/5r82q6ncdzqwryf0gb1hmdw37jdndrvb-tup-0.8-man
+```
 ---
- nixos/lib/testing/driver.nix             | 6 +++++-
- nixos/modules/virtualisation/qemu-vm.nix | 1 -
- 2 files changed, 5 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
-index f740dd3cbdf6..7a4c7e31a0e1 100644
---- a/nixos/lib/testing/driver.nix
-+++ b/nixos/lib/testing/driver.nix
-@@ -14,7 +14,7 @@ let
- 
-   inherit (config) sshBackdoor;
- 
--  inherit (hostPkgs.stdenv.hostPlatform) isLinux;
-+  inherit (hostPkgs.stdenv.hostPlatform) isLinux isAarch64;
- 
-   # Reifies and correctly wraps the python test driver for
-   # the respective qemu version and with or without ocr support
-@@ -256,6 +256,10 @@ in
-         #
-         # If needed, this can still be turned off.
-         virtualisation.qemu.enableSharedMemory = lib.mkDefault isLinux;
-+        # Needed for screenshots to work (in e.g `nixosTests.login`)
-+        virtualisation.qemu.options = lib.optionals (isLinux && isAarch64) [
-+          "-device virtio-gpu-pci"
-+        ];
- 
-         assertions = [
-           {
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index c6da8d9aaa6f..4fe5ed1e56c0 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -1379,7 +1379,6 @@ in
-         "-device usb-tablet,bus=usb-bus.0"
-       ])
-       (mkIf pkgs.stdenv.hostPlatform.isAarch [
--        "-device virtio-gpu-pci"
-         "-device usb-ehci,id=usb0"
-         "-device usb-kbd"
-         "-device usb-tablet"
+  :white_check_mark: 3 packages built:
+
+- tup
+- tup.bin
+- tup.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tup
+- tup.bin
+- tup.man
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
