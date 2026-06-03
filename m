@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itch: 26.9.0 -> 26.13.0
-Date: Wed, 03 Jun 2026 19:05:21 +0000
-Message-ID: <527466.c4615825209@nixpkgs.nixlore.dev>
-In-Reply-To: <527466@nixpkgs.nixlore.dev>
-References: <527466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] andcli: 2.6.2 -> 2.7.0
+Date: Wed, 03 Jun 2026 19:08:02 +0000
+Message-ID: <527189.merged.1780513682@nixpkgs.nixlore.dev>
+In-Reply-To: <527189@nixpkgs.nixlore.dev>
+References: <527189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527466#issuecomment-4615825209
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527189
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Merged into master as 69f50b2f30c4e0a94b3063e205e4811d09e7dc96.
