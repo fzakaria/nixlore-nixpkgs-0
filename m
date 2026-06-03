@@ -1,52 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/31] oxlint: 1.66.0 -> 1.68.0
-Date: Wed, 03 Jun 2026 06:17:55 +0000
-Message-ID: <527424.patch.61057013b735@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/31] fresh-editor: 0.3.8 -> 0.3.10
+Date: Wed, 03 Jun 2026 06:17:56 +0000
+Message-ID: <527424.patch.6551f29b8a57@nixpkgs.nixlore.dev>
 In-Reply-To: <527424@nixpkgs.nixlore.dev>
 References: <527424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527424/commits/61057013b7350f6543bb272f9bc7de42be5d8af2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527424/commits/6551f29b8a57066e4d1fac0625d713a9b1fb3973
 X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ox/oxlint/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/fr/fresh-editor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ox/oxlint/package.nix b/pkgs/by-name/ox/oxlint/package.nix
-index ba67c8021240..393de5cfbe7b 100644
---- a/pkgs/by-name/ox/oxlint/package.nix
-+++ b/pkgs/by-name/ox/oxlint/package.nix
-@@ -23,25 +23,25 @@
- # runs without an external linter, which leaves `jsPlugins` configs inert.
- stdenv.mkDerivation (finalAttrs: {
-   pname = "oxlint";
--  version = "1.66.0";
-+  version = "1.68.0";
+diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
+index 2173c8629aa7..26b240c85534 100644
+--- a/pkgs/by-name/fr/fresh-editor/package.nix
++++ b/pkgs/by-name/fr/fresh-editor/package.nix
+@@ -12,16 +12,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "fresh";
+-  version = "0.3.8";
++  version = "0.3.10";
  
    src = fetchFromGitHub {
-     owner = "oxc-project";
-     repo = "oxc";
-     tag = "oxlint_v${finalAttrs.version}";
--    hash = "sha256-Z2NLzW5e83Mdoj1B0dkJ17FBGGXLH4BH+BJcLjGV1Hk=";
-+    hash = "sha256-/AXBMb+EEpA10omlpxG1jkCqMrhbB8AdEewyQrMJqTk=";
+     owner = "sinelaw";
+     repo = "fresh";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HMKvqJ69EvlAK2Tc4yeY0mfJgUwFIGyhUWdqqOgu6Ec=";
++    hash = "sha256-5gMrQOhQVyIJuv5QAPOyiTFcY4RntmQV0Mtue1x8aAs=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-TLdLpOsZswVhi9F+wT9Jbx212wIUl/604sOfhOvoWLY=";
-+    hash = "sha256-JHTbbVzXWyigk8NGqvBjVKUuR2p6+gpFRY1GWZEvEFk=";
-   };
+-  cargoHash = "sha256-n48tWnb9NuPC9VET/LfcJD5ub8IZ62PvvqcQ5d5Pkg8=";
++  cargoHash = "sha256-5QHNIt7PoB2IhQU6IyL5Ljax0/CzVMHvMcNDfM9st7U=";
  
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-i626Dy+J5bEqncxQrBV5mZCP09DwW7iF5fYLc8mvKG4=";
-+    hash = "sha256-mYwkBQZ3ik3yGoPXc3BtLFhavmkj+QzZNMnYG3qyzyc=";
-   };
+   __structuredAttrs = true;
  
-   dontUseCmakeConfigure = true;
