@@ -1,27 +1,27 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] osu-lazer: add Darwin app bundle support
-Date: Wed, 03 Jun 2026 20:02:05 +0000
-Message-ID: <521962.rc3351511970@nixpkgs.nixlore.dev>
-In-Reply-To: <521962.patch.1ab09e095d86@nixpkgs.nixlore.dev>
-References: <521962@nixpkgs.nixlore.dev> <521962.patch.1ab09e095d86@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 20:10:12 +0000
+Message-ID: <521962.r4422277805@nixpkgs.nixlore.dev>
+In-Reply-To: <521962@nixpkgs.nixlore.dev>
+References: <521962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521962#discussion_r3351511970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521962#pullrequestreview-4422277805
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
-> @@ -70,15 +76,46 @@ buildDotnetModule rec {
-> [...]
-> +      cp osu.iOS/Info.plist "$OSU_CONTENTS/Info.plist"
-> +      chmod +w "$OSU_CONTENTS/Info.plist"
-> +
-> +      substituteInPlace "$OSU_CONTENTS/Info.plist" \
-> +        --replace-fail "sh.ppy.osulazer" "sh.ppy.osu.lazer" \
-> +        --replace-fail "<key>CFBundleIdentifier</key>" "<key>CFBundleExecutable</key><string>osu!</string><key>CFBundleIconFile</key><string>AppIcon</string><key>NSHighResolutionCapable</key><true/><key>CFBundleIdentifier</key>"
-> +
-> +      cp ./assets/lazer.png "$OSU_CONTENTS/Resources/AppIcon.png"
+Changes requested.
 
-application icon shows in `./result/Applications` in Finder but does not show if the game is executed with `./result/bin/osu!`
+I really am not convinced with this (tho thanks for the work!)
+
+The game does compile and the game "can" open. Users can interact with touchpad (or mouse, which I didn't try because I'm a touchpad only user for both Linux and MacOS) and show the replays and stuff, but I would not call this functional at all (did you try it?)
+
+The keyboard event would not trigger anything, and both external tablet driver (thru OTD) and the builtin one does not register any movement or clicks
+
+I tried messing with it for about 30min, tried to replace the iOS Info.plist with a real macOS Info.plist but that doesnt really help
+
+Also, as I mentioned before, wherever you execute `osu!`, it creates a directory literally called `~` in cwd with only Discord rich presence json file in there
+
+I am definitely not comfortable with this getting merged or maintaining this
