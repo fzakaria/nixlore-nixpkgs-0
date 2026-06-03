@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.azure-datalake-store: migrate to pyproject
-Date: Wed, 03 Jun 2026 16:57:22 +0000
-Message-ID: <527636.c4614804029@nixpkgs.nixlore.dev>
-In-Reply-To: <527636@nixpkgs.nixlore.dev>
-References: <527636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-containerregistry: migrate to pyproject
+Date: Wed, 03 Jun 2026 16:57:29 +0000
+Message-ID: <527633.c4614804825@nixpkgs.nixlore.dev>
+In-Reply-To: <527633@nixpkgs.nixlore.dev>
+References: <527633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527636#issuecomment-4614804029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527633#issuecomment-4614804825
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,337 +16,353 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 527636`
-Commit: [`dfef183f17481ba2f9e3fc9aed0515925d1c6589`](https://github.com/NixOS/nixpkgs/commit/dfef183f17481ba2f9e3fc9aed0515925d1c6589) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dfef183f17481ba2f9e3fc9aed0515925d1c6589..pull/527636/head))
-Merge: [`98fa384495b452684b6860096ee24426028a0aea`](https://github.com/NixOS/nixpkgs/commit/98fa384495b452684b6860096ee24426028a0aea)
+Command: `nixpkgs-review pr 527633`
+Commit: [`76af6810a79a80d5488a223d6cb48ce79305b779`](https://github.com/NixOS/nixpkgs/commit/76af6810a79a80d5488a223d6cb48ce79305b779) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/76af6810a79a80d5488a223d6cb48ce79305b779..pull/527633/head))
+Merge: [`f3da5f97adc467b5c5a92a17f7e6d90b276c2422`](https://github.com/NixOS/nixpkgs/commit/f3da5f97adc467b5c5a92a17f7e6d90b276c2422)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26895900927
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26895794370
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 112 packages built:
 
-- xeus-cling
-
-  :white_check_mark: 52 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- browsr
-- browsr.dist
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- exegol
-- exegol.dist
-- python313Packages.adlfs
-- python313Packages.adlfs.dist
-- python313Packages.azure-datalake-store
-- python313Packages.azure-datalake-store.dist
-- python313Packages.bash-kernel
-- python313Packages.bash-kernel.dist
-- python313Packages.dvc-azure
-- python313Packages.dvc-azure.dist
-- python313Packages.papermill
-- python313Packages.papermill.dist
-- python313Packages.pins
-- python313Packages.pins.dist
-- python313Packages.planetary-computer
-- python313Packages.planetary-computer.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pyiceberg
-- python313Packages.pyiceberg.dist
-- python313Packages.storage3
-- python313Packages.storage3.dist
-- python313Packages.supabase
-- python313Packages.supabase.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- python314Packages.adlfs
-- python314Packages.adlfs.dist
-- python314Packages.azure-datalake-store
-- python314Packages.azure-datalake-store.dist
-- python314Packages.bash-kernel
-- python314Packages.bash-kernel.dist
-- python314Packages.dvc-azure
-- python314Packages.dvc-azure.dist
-- python314Packages.papermill
-- python314Packages.papermill.dist
-- python314Packages.planetary-computer
-- python314Packages.planetary-computer.dist
-- python314Packages.pyannote-audio
-- python314Packages.pyannote-audio.dist
-- python314Packages.whisperx
-- python314Packages.whisperx.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
----
-
-Error logs: `x86_64-linux`
-
-xeus-cling
-<pre>         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
-  File &quot;/nix/store/60m4rxhg2fldqaak400c0lry96ijrzqn-python3-3.13.13/lib/python3.13/contextlib.py&quot;, line 141, in __enter__
-    return next(self.gen)
-  File &quot;/nix/store/xrqlma4cwcxz55w0abl6v8mkljdplj9n-python3.13-nbclient-0.10.4/lib/python3.13/site-packages/nbclient/client.py&quot;, line 603, in setup_kernel
-    self.start_new_kernel_client()
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File &quot;/nix/store/izdp4rl1yb82habfmfd6jb4ypvw21i63-python3.13-jupyter-core-5.9.1/lib/python3.13/site-packages/jupyter_core/utils/__init__.py&quot;, line 165, in wrapped
-    return loop.run_until_complete(inner)
-           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
-  File &quot;/nix/store/60m4rxhg2fldqaak400c0lry96ijrzqn-python3-3.13.13/lib/python3.13/asyncio/base_events.py&quot;, line 725, in run_until_complete
-    return future.result()
-           ~~~~~~~~~~~~~^^
-  File &quot;/nix/store/xrqlma4cwcxz55w0abl6v8mkljdplj9n-python3.13-nbclient-0.10.4/lib/python3.13/site-packages/nbclient/client.py&quot;, line 566, in async_start_new_kernel_client
-    await ensure_async(self.kc.wait_for_ready(timeout=self.startup_timeout))
-  File &quot;/nix/store/izdp4rl1yb82habfmfd6jb4ypvw21i63-python3.13-jupyter-core-5.9.1/lib/python3.13/site-packages/jupyter_core/utils/__init__.py&quot;, line 214, in ensure_async
-    result = await obj
-             ^^^^^^^^^
-  File &quot;/nix/store/fjzkgnb2ffmwqsqdym4vn1hgrxyb0465-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/client.py&quot;, line 204, in _async_wait_for_ready
-    raise RuntimeError(msg)
-RuntimeError: Kernel died before replying to kernel_info</pre>
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- alpaca
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- newelle
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.azure-containerregistry
+- python313Packages.azure-containerregistry.dist
+- python313Packages.cltk
+- python313Packages.cltk.dist
+- python313Packages.fastai
+- python313Packages.fastai.dist
+- python313Packages.k-diffusion
+- python313Packages.k-diffusion.dist
+- python313Packages.kokoro
+- python313Packages.kokoro.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.llama-cloud
+- python313Packages.llama-cloud.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-core
+- python313Packages.llama-index-core.dist
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-embeddings-google-genai.dist
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-huggingface.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-embeddings-openai-like.dist
+- python313Packages.llama-index-embeddings-openai.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-graph-stores-neptune.dist
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-legacy.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling.dist
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-database.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-json.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-twitter.dist
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-txtai.dist
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-weather.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-faiss.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-postgres.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
+- python313Packages.llama-index.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-curated-transformers.dist
+- python313Packages.spacy-loggers
+- python313Packages.spacy-loggers.dist
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-lookups-data.dist
+- python313Packages.spacy-transformers
+- python313Packages.spacy-transformers.dist
+- python313Packages.spacy.dist
+- python313Packages.textacy
+- python313Packages.textacy.dist
+- python313Packages.textnets
+- python313Packages.textnets.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
+- python313Packages.wandb
+- python313Packages.wandb.dist
+- python314Packages.azure-containerregistry
+- python314Packages.azure-containerregistry.dist
+- python314Packages.k-diffusion
+- python314Packages.k-diffusion.dist
+- python314Packages.spacy-loggers
+- python314Packages.spacy-loggers.dist
+- python314Packages.wandb
+- python314Packages.wandb.dist
+- tts
+- tts.dist
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 106 packages built:
 
-- xeus-cling
-
-  :white_check_mark: 51 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- browsr
-- browsr.dist
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- exegol
-- exegol.dist
-- python313Packages.adlfs
-- python313Packages.adlfs.dist
-- python313Packages.azure-datalake-store
-- python313Packages.azure-datalake-store.dist
-- python313Packages.bash-kernel
-- python313Packages.bash-kernel.dist
-- python313Packages.dvc-azure
-- python313Packages.dvc-azure.dist
-- python313Packages.papermill
-- python313Packages.papermill.dist
-- python313Packages.pins
-- python313Packages.pins.dist
-- python313Packages.planetary-computer
-- python313Packages.planetary-computer.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pyiceberg
-- python313Packages.pyiceberg.dist
-- python313Packages.storage3
-- python313Packages.storage3.dist
-- python313Packages.supabase
-- python313Packages.supabase.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- python314Packages.adlfs
-- python314Packages.adlfs.dist
-- python314Packages.azure-datalake-store
-- python314Packages.azure-datalake-store.dist
-- python314Packages.bash-kernel
-- python314Packages.bash-kernel.dist
-- python314Packages.dvc-azure
-- python314Packages.dvc-azure.dist
-- python314Packages.papermill
-- python314Packages.papermill.dist
-- python314Packages.planetary-computer
-- python314Packages.planetary-computer.dist
-- python314Packages.pyannote-audio
-- python314Packages.pyannote-audio.dist
-- python314Packages.whisperx
-- python314Packages.whisperx.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
----
-
-Error logs: `aarch64-linux`
-
-xeus-cling
-<pre>         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
-  File &quot;/nix/store/lqn6mbgzzdrqq2qkwddcmxj9z6amdd86-python3-3.13.13/lib/python3.13/contextlib.py&quot;, line 141, in __enter__
-    return next(self.gen)
-  File &quot;/nix/store/2mks9db7ig59kdhwmmz0jpfqx3fi3pnr-python3.13-nbclient-0.10.4/lib/python3.13/site-packages/nbclient/client.py&quot;, line 603, in setup_kernel
-    self.start_new_kernel_client()
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File &quot;/nix/store/l5z593v3n0f4pzaaj5rqf1b81wg7iwbj-python3.13-jupyter-core-5.9.1/lib/python3.13/site-packages/jupyter_core/utils/__init__.py&quot;, line 165, in wrapped
-    return loop.run_until_complete(inner)
-           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
-  File &quot;/nix/store/lqn6mbgzzdrqq2qkwddcmxj9z6amdd86-python3-3.13.13/lib/python3.13/asyncio/base_events.py&quot;, line 725, in run_until_complete
-    return future.result()
-           ~~~~~~~~~~~~~^^
-  File &quot;/nix/store/2mks9db7ig59kdhwmmz0jpfqx3fi3pnr-python3.13-nbclient-0.10.4/lib/python3.13/site-packages/nbclient/client.py&quot;, line 566, in async_start_new_kernel_client
-    await ensure_async(self.kc.wait_for_ready(timeout=self.startup_timeout))
-  File &quot;/nix/store/l5z593v3n0f4pzaaj5rqf1b81wg7iwbj-python3.13-jupyter-core-5.9.1/lib/python3.13/site-packages/jupyter_core/utils/__init__.py&quot;, line 214, in ensure_async
-    result = await obj
-             ^^^^^^^^^
-  File &quot;/nix/store/dvabmwggi9frg6p1415vd7lv85d0xy4k-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/client.py&quot;, line 204, in _async_wait_for_ready
-    raise RuntimeError(msg)
-RuntimeError: Kernel died before replying to kernel_info</pre>
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- alpaca
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- newelle
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.azure-containerregistry
+- python313Packages.azure-containerregistry.dist
+- python313Packages.cltk
+- python313Packages.cltk.dist
+- python313Packages.fastai
+- python313Packages.fastai.dist
+- python313Packages.kokoro
+- python313Packages.kokoro.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.llama-cloud
+- python313Packages.llama-cloud.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-core
+- python313Packages.llama-index-core.dist
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-embeddings-google-genai.dist
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-huggingface.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-embeddings-openai-like.dist
+- python313Packages.llama-index-embeddings-openai.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-graph-stores-neptune.dist
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-legacy.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling.dist
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-database.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-json.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-twitter.dist
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-txtai.dist
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-weather.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-faiss.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-postgres.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
+- python313Packages.llama-index.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-curated-transformers.dist
+- python313Packages.spacy-loggers
+- python313Packages.spacy-loggers.dist
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-lookups-data.dist
+- python313Packages.spacy-transformers
+- python313Packages.spacy-transformers.dist
+- python313Packages.spacy.dist
+- python313Packages.textacy
+- python313Packages.textacy.dist
+- python313Packages.textnets
+- python313Packages.textnets.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
+- python313Packages.wandb
+- python313Packages.wandb.dist
+- python314Packages.azure-containerregistry
+- python314Packages.azure-containerregistry.dist
+- python314Packages.spacy-loggers
+- python314Packages.spacy-loggers.dist
+- python314Packages.wandb
+- python314Packages.wandb.dist
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 4 packages built:
 
-- xeus-cling
-
-  :white_check_mark: 30 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- python313Packages.adlfs
-- python313Packages.adlfs.dist
-- python313Packages.azure-datalake-store
-- python313Packages.azure-datalake-store.dist
-- python313Packages.bash-kernel
-- python313Packages.bash-kernel.dist
-- python313Packages.dvc-azure
-- python313Packages.dvc-azure.dist
-- python313Packages.papermill
-- python313Packages.papermill.dist
-- python313Packages.planetary-computer
-- python313Packages.planetary-computer.dist
-- python314Packages.adlfs
-- python314Packages.adlfs.dist
-- python314Packages.azure-datalake-store
-- python314Packages.azure-datalake-store.dist
-- python314Packages.bash-kernel
-- python314Packages.bash-kernel.dist
-- python314Packages.dvc-azure
-- python314Packages.dvc-azure.dist
-- python314Packages.papermill
-- python314Packages.papermill.dist
-- python314Packages.planetary-computer
-- python314Packages.planetary-computer.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
-
----
-
-Error logs: `x86_64-darwin`
-
-xeus-cling
-<pre>    result = await obj
-             ^^^^^^^^^
-  File &quot;/nix/store/b0m7ys7lcg1i6lp9izcfw0x8k33mfqkz-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 97, in wrapper
-    raise e
-  File &quot;/nix/store/b0m7ys7lcg1i6lp9izcfw0x8k33mfqkz-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 88, in wrapper
-    out = await method(self, *args, **kwargs)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/b0m7ys7lcg1i6lp9izcfw0x8k33mfqkz-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 441, in _async_start_kernel
-    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/b0m7ys7lcg1i6lp9izcfw0x8k33mfqkz-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 406, in _async_pre_start_kernel
-    kw = await self.provisioner.pre_launch(**kw)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/b0m7ys7lcg1i6lp9izcfw0x8k33mfqkz-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/provisioning/local_provisioner.py&quot;, line 193, in pre_launch
-    km.shell_port = lpc.find_available_port(km.ip)
-                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
-  File &quot;/nix/store/b0m7ys7lcg1i6lp9izcfw0x8k33mfqkz-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/connect.py&quot;, line 705, in find_available_port
-    tmp_sock.bind((ip, 0))
-    ~~~~~~~~~~~~~^^^^^^^^^
-PermissionError: [Errno 1] Operation not permitted</pre>
+- python313Packages.azure-containerregistry
+- python313Packages.azure-containerregistry.dist
+- python314Packages.azure-containerregistry
+- python314Packages.azure-containerregistry.dist
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
+  :x: 86 packages failed to build:
 
-- xeus-cling
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.cltk
+- python313Packages.cltk.dist
+- python313Packages.fastai
+- python313Packages.fastai.dist
+- python313Packages.k-diffusion
+- python313Packages.k-diffusion.dist
+- python313Packages.llama-cloud
+- python313Packages.llama-cloud.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-core
+- python313Packages.llama-index-core.dist
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-embeddings-google-genai.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-embeddings-openai-like.dist
+- python313Packages.llama-index-embeddings-openai.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-graph-stores-neptune.dist
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-legacy.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling.dist
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-database.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-json.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-twitter.dist
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-txtai.dist
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-weather.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-faiss.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
+- python313Packages.llama-index.dist
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-curated-transformers.dist
+- python313Packages.spacy-loggers
+- python313Packages.spacy-loggers.dist
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-lookups-data.dist
+- python313Packages.spacy-transformers
+- python313Packages.spacy-transformers.dist
+- python313Packages.spacy.dist
+- python313Packages.textacy
+- python313Packages.textacy.dist
+- python313Packages.textnets
+- python313Packages.textnets.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
+- python313Packages.wandb
+- python313Packages.wandb.dist
+- tts
+- tts.dist
 
-  :white_check_mark: 52 packages built:
+  :white_check_mark: 10 packages built:
 
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- browsr
-- browsr.dist
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- exegol
-- exegol.dist
-- python313Packages.adlfs
-- python313Packages.adlfs.dist
-- python313Packages.azure-datalake-store
-- python313Packages.azure-datalake-store.dist
-- python313Packages.bash-kernel
-- python313Packages.bash-kernel.dist
-- python313Packages.dvc-azure
-- python313Packages.dvc-azure.dist
-- python313Packages.papermill
-- python313Packages.papermill.dist
-- python313Packages.pins
-- python313Packages.pins.dist
-- python313Packages.planetary-computer
-- python313Packages.planetary-computer.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pyiceberg
-- python313Packages.pyiceberg.dist
-- python313Packages.storage3
-- python313Packages.storage3.dist
-- python313Packages.supabase
-- python313Packages.supabase.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- python314Packages.adlfs
-- python314Packages.adlfs.dist
-- python314Packages.azure-datalake-store
-- python314Packages.azure-datalake-store.dist
-- python314Packages.bash-kernel
-- python314Packages.bash-kernel.dist
-- python314Packages.dvc-azure
-- python314Packages.dvc-azure.dist
-- python314Packages.papermill
-- python314Packages.papermill.dist
-- python314Packages.planetary-computer
-- python314Packages.planetary-computer.dist
-- python314Packages.pyannote-audio
-- python314Packages.pyannote-audio.dist
-- python314Packages.whisperx
-- python314Packages.whisperx.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-xeus-cling
-<pre>    result = await obj
-             ^^^^^^^^^
-  File &quot;/nix/store/7nlqz9480162j6la8p55hksnbnqldklg-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 97, in wrapper
-    raise e
-  File &quot;/nix/store/7nlqz9480162j6la8p55hksnbnqldklg-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 88, in wrapper
-    out = await method(self, *args, **kwargs)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/7nlqz9480162j6la8p55hksnbnqldklg-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 441, in _async_start_kernel
-    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/7nlqz9480162j6la8p55hksnbnqldklg-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 406, in _async_pre_start_kernel
-    kw = await self.provisioner.pre_launch(**kw)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/7nlqz9480162j6la8p55hksnbnqldklg-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/provisioning/local_provisioner.py&quot;, line 193, in pre_launch
-    km.shell_port = lpc.find_available_port(km.ip)
-                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
-  File &quot;/nix/store/7nlqz9480162j6la8p55hksnbnqldklg-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/connect.py&quot;, line 705, in find_available_port
-    tmp_sock.bind((ip, 0))
-    ~~~~~~~~~~~~~^^^^^^^^^
-PermissionError: [Errno 1] Operation not permitted</pre>
+- python313Packages.azure-containerregistry
+- python313Packages.azure-containerregistry.dist
+- python314Packages.azure-containerregistry
+- python314Packages.azure-containerregistry.dist
+- python314Packages.k-diffusion
+- python314Packages.k-diffusion.dist
+- python314Packages.spacy-loggers
+- python314Packages.spacy-loggers.dist
+- python314Packages.wandb
+- python314Packages.wandb.dist
