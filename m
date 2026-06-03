@@ -1,39 +1,36 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] halloy: 2026.7 -> 2026.7.1
-Date: Wed, 03 Jun 2026 21:01:01 +0000
-Message-ID: <527731.patch.b8a2a2bd7057@nixpkgs.nixlore.dev>
-In-Reply-To: <527731@nixpkgs.nixlore.dev>
-References: <527731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altermime: switch to finalAttrs and SRI hash format
+Date: Wed, 03 Jun 2026 21:01:05 +0000
+Message-ID: <527729.c4616679878@nixpkgs.nixlore.dev>
+In-Reply-To: <527729@nixpkgs.nixlore.dev>
+References: <527729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527731/commits/b8a2a2bd70574791b52bd00373b4f2058ec41e25
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527729#issuecomment-4616679878
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/squidowl/halloy/blob/2026.7.1/CHANGELOG.md
----
- pkgs/by-name/ha/halloy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ha/halloy/package.nix b/pkgs/by-name/ha/halloy/package.nix
-index 927927ab0bb8..3ac327c34c34 100644
---- a/pkgs/by-name/ha/halloy/package.nix
-+++ b/pkgs/by-name/ha/halloy/package.nix
-@@ -21,13 +21,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "halloy";
--  version = "2026.7";
-+  version = "2026.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "squidowl";
-     repo = "halloy";
-     tag = finalAttrs.version;
--    hash = "sha256-kmz5m8k0vdqnK2NZTmPxYJ5GqB1O4aRaVjPyNZTWnrQ=";
-+    hash = "sha256-AFDx4gmYWUMcvpJi+/2xd0s4gAygwss2XrmCFsd6uKs=";
-   };
- 
-   cargoHash = "sha256-hrYWF5WNhLqKMFJJlir7tumxNZqgGm+gK+RI1iDPatM=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527729`
+Commit: [`181953216adabac8be7282d68770a2e5a8498fb8`](https://github.com/NixOS/nixpkgs/commit/181953216adabac8be7282d68770a2e5a8498fb8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/181953216adabac8be7282d68770a2e5a8498fb8..pull/527729/head))
+Merge: [`0253c5dfa3ce3b42647addbd23fa5ca484bd93c3`](https://github.com/NixOS/nixpkgs/commit/0253c5dfa3ce3b42647addbd23fa5ca484bd93c3)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26912507352
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
