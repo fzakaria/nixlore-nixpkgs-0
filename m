@@ -1,44 +1,31 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.astunparse: convert to finalAttrs
-Date: Wed, 03 Jun 2026 14:53:37 +0000
-Message-ID: <527598.patch.57251fb9610c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.astunparse: use SRI hash format
+Date: Wed, 03 Jun 2026 14:53:38 +0000
+Message-ID: <527598.patch.d298748280d9@nixpkgs.nixlore.dev>
 In-Reply-To: <527598@nixpkgs.nixlore.dev>
 References: <527598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527598/commits/57251fb9610cbd11a3fc24fa44786fa84708a4a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527598/commits/d298748280d9298aa2a1ba14047cecadf3086293
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/astunparse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/astunparse/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/astunparse/default.nix b/pkgs/development/python-modules/astunparse/default.nix
-index 4a5e19f2b65e..6626aef8a1aa 100644
+index 6626aef8a1aa..5aaf87a7bd01 100644
 --- a/pkgs/development/python-modules/astunparse/default.nix
 +++ b/pkgs/development/python-modules/astunparse/default.nix
-@@ -7,13 +7,13 @@
-   wheel,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "astunparse";
-   version = "1.6.3";
-   pyproject = true;
+@@ -14,7 +14,7 @@ buildPythonPackage (finalAttrs: {
  
    src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     sha256 = "5ad93a8456f0d084c3456d059fd9a92cce667963232cbf763eac3bc5b7940872";
+     inherit (finalAttrs) pname version;
+-    sha256 = "5ad93a8456f0d084c3456d059fd9a92cce667963232cbf763eac3bc5b7940872";
++    hash = "sha256-Wtk6hFbw0ITDRW0Fn9mpLM5meWMjLL92Pqw7xbeUCHI=";
    };
  
-@@ -32,4 +32,4 @@ buildPythonPackage rec {
-     homepage = "https://github.com/simonpercivall/astunparse";
-     license = lib.licenses.bsd3;
-   };
--}
-+})
+   build-system = [ setuptools ];
