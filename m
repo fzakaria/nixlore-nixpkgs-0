@@ -1,18 +1,15 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] biff: rename to bttf, init at 0.1.4
-Date: Wed, 03 Jun 2026 17:44:43 +0000
-Message-ID: <525261.c4615185561@nixpkgs.nixlore.dev>
-In-Reply-To: <525261@nixpkgs.nixlore.dev>
-References: <525261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: update license
+Date: Wed, 03 Jun 2026 17:46:47 +0000
+Message-ID: <525167.merged.1780508807@nixpkgs.nixlore.dev>
+In-Reply-To: <525167@nixpkgs.nixlore.dev>
+References: <525167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525261#issuecomment-4615185561
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525167
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Same content, but two commits
-
-One pr, one commit seems at least till now the standard for simple pkg-only renames in nix: #508697, #488302, #499369
-two commits would make sense for selective back porting / cherry-picking, I'm happy with both, if you need it for any specific use case, I can re-write it again, otherwise its just artificially extending/polluting the commit history!?
+Merged into master as 2df733afc0449ce5e0a6019fa53b84d07c9baa3b.
