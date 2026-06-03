@@ -1,34 +1,31 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libgphoto2: fetch tag instead of branch
-Date: Wed, 03 Jun 2026 06:03:14 +0000
-Message-ID: <527420.patch.fc80050a5960@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libgphoto2: add meta.changelog
+Date: Wed, 03 Jun 2026 06:03:15 +0000
+Message-ID: <527420.patch.7cb1a09cab72@nixpkgs.nixlore.dev>
 In-Reply-To: <527420@nixpkgs.nixlore.dev>
 References: <527420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527420/commits/fc80050a596013f1a9b981ba305e09d64448aa1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527420/commits/7cb1a09cab72549a38f40f14081227406353ec8f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0d63ac320c3f9409b0bd6df56dfeb84f45a1643c)
+(cherry picked from commit ca1039b26670a845f74fef44d26ee54129524e08)
 ---
- pkgs/by-name/li/libgphoto2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libgphoto2/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/li/libgphoto2/package.nix b/pkgs/by-name/li/libgphoto2/package.nix
-index 01cf484d5610..505890546123 100644
+index 505890546123..3e8043371f34 100644
 --- a/pkgs/by-name/li/libgphoto2/package.nix
 +++ b/pkgs/by-name/li/libgphoto2/package.nix
-@@ -23,8 +23,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "gphoto";
-     repo = "libgphoto2";
--    rev = "libgphoto2-${builtins.replaceStrings [ "." ] [ "_" ] version}-release";
--    sha256 = "sha256-+yPpoIgyXL/Qp2C4ykSlUg2BheWjzTEi6wID6yCsP/s=";
-+    tag = "v${version}";
-+    hash = "sha256-+yPpoIgyXL/Qp2C4ykSlUg2BheWjzTEi6wID6yCsP/s=";
-   };
+@@ -73,6 +73,7 @@ stdenv.mkDerivation rec {
  
-   depsBuildBuild = [ pkg-config ];
+   meta = {
+     homepage = "http://www.gphoto.org/proj/libgphoto2/";
++    changelog = "https://github.com/gphoto/libgphoto2/blob/${src.tag}/NEWS";
+     description = "Library for accessing digital cameras";
+     longDescription = ''
+       This is the library backend for gphoto2. It contains the code for PTP,
