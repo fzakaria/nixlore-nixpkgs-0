@@ -1,52 +1,91 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "b-rodrigues" <brodriguesco@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.phart: 1.1.4 -> 2.1.0
-Date: Wed, 03 Jun 2026 13:28:23 +0000
-Message-ID: <527563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.phart: 1.1.4 -> 2.1.0
+Date: Wed, 03 Jun 2026 13:28:24 +0000
+Message-ID: <527563.patch.1c189b091242@nixpkgs.nixlore.dev>
+In-Reply-To: <527563@nixpkgs.nixlore.dev>
+References: <527563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527563/commits/1c189b091242bd61e4c1a4b240c1c24b5e989a44
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No changelog for this release, only for the previous one: https://github.com/scottvr/phart/blob/main/PYPI-RELEASE-NOTES-2.0.6.md
-
 Assisted-by: Codebuff (DeepSeek V4.1 Flash 10/17)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527563
-base-commit: 5c28e8f44254db53cbefc389787a2a9c662f85b7
+ .../python-modules/phart/default.nix          | 31 ++++++-------------
+ 1 file changed, 9 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/python-modules/phart/default.nix b/pkgs/development/python-modules/phart/default.nix
+index 23e5d60fc0f2..3b0dbc6d937b 100644
+--- a/pkgs/development/python-modules/phart/default.nix
++++ b/pkgs/development/python-modules/phart/default.nix
+@@ -4,18 +4,20 @@
+   fetchPypi,
+   hatchling,
+   networkx,
++  numpy,
+   pytestCheckHook,
+   pytest-cov-stub,
+   pydot,
++  pythonAtLeast,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "phart";
+-  version = "1.1.4";
++  version = "2.1.0";
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-JpHjEVKpOPSNUdUjZxWBHt6AFCpci1nSRWhDXxG6nyw=";
++    inherit (finalAttrs) pname version;
++    hash = "sha256-t9hna8eZReHKtho/mniLOVgG1j5sRYFDGD3on2v3x2M=";
+   };
+ 
+   pyproject = true;
+@@ -28,33 +30,17 @@ buildPythonPackage rec {
+     export PATH=$out/bin:$PATH
+   '';
+ 
+-  postPatch = ''
+-    # pythonRelaxDeps = true; didn't work
+-    substituteInPlace pyproject.toml \
+-      --replace-fail 'hatchling==1.26.3' 'hatchling'
+-
+-    # This line makes the cli tool not work, removing it fixes it
+-    substituteInPlace src/phart/cli.py \
+-      --replace-fail "renderer.options.use_ascii = args.ascii" ""
+-  '';
+-
+   dependencies = [
+     networkx
+   ];
+ 
+-  disabledTestPaths = [
+-    # Many of the tests are stale
+-    "tests/test_cli.py"
+-  ];
+-
+   nativeCheckInputs = [
++    numpy
+     pytestCheckHook
+     pytest-cov-stub
+     pydot
+   ];
+ 
+-  pytestFlags = [ "-Wignore::DeprecationWarning" ];
+-
+   pythonImportsCheck = [
+     "phart"
+   ];
+@@ -64,5 +50,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/scottvr/phart";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ b-rodrigues ];
++    broken = !pythonAtLeast "3.14";
+   };
+-}
++})
