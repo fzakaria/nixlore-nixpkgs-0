@@ -1,46 +1,36 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamMinimal27Packages.erlang: use upstream doc target patch
-Date: Wed, 03 Jun 2026 18:15:38 +0000
-Message-ID: <527665.c4615433202@nixpkgs.nixlore.dev>
-In-Reply-To: <527665@nixpkgs.nixlore.dev>
-References: <527665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adl: switch to finalAttrs
+Date: Wed, 03 Jun 2026 18:17:33 +0000
+Message-ID: <527679.c4615450025@nixpkgs.nixlore.dev>
+In-Reply-To: <527679@nixpkgs.nixlore.dev>
+References: <527679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527665#issuecomment-4615433202
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527679#issuecomment-4615450025
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 527665`
-Commit: `5be70b956429efbe0b42fcb4b1f36222156b8432`
+Command: `nixpkgs-review pr 527679`
+Commit: [`99bbb65d766b6888d52eb55b664e4c1ad2568b1e`](https://github.com/NixOS/nixpkgs/commit/99bbb65d766b6888d52eb55b664e4c1ad2568b1e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99bbb65d766b6888d52eb55b664e4c1ad2568b1e..pull/527679/head))
+Merge: [`9357d4538ef2a689b216f3c19515d24329988082`](https://github.com/NixOS/nixpkgs/commit/9357d4538ef2a689b216f3c19515d24329988082)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26903973029
+
 
 ---
 ### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 20 packages built:
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
 
-- akkoma
-- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
-- beamMinimal27Packages.elixir-ls
-- beamMinimal27Packages.elixir_1_17
-- beamMinimal27Packages.elixir_1_19
-- beamMinimal27Packages.elixir_1_20
-- beamMinimal27Packages.elvis-erlang
-- beamMinimal27Packages.erlang
-- beamMinimal27Packages.erlfmt
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.lfe
-- beamMinimal27Packages.livebook
-- beamMinimal27Packages.pc
-- beamMinimal27Packages.rebar
-- beamMinimal27Packages.rebar3
-- beamMinimal27Packages.rebar3-nix
-- beamMinimal27Packages.rebar3-proper
-- beamMinimal27Packages.webdriver
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
