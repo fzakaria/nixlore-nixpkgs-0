@@ -1,50 +1,55 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.cached-ipaddress: 1.1.1 -> 1.1.2
-Date: Wed, 03 Jun 2026 21:11:40 +0000
-Message-ID: <527742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.cached-ipaddress: 1.1.1 -> 1.1.2
+Date: Wed, 03 Jun 2026 21:11:41 +0000
+Message-ID: <527742.patch.4b8dda45af20@nixpkgs.nixlore.dev>
+In-Reply-To: <527742@nixpkgs.nixlore.dev>
+References: <527742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527742/commits/4b8dda45af20d2c061db78767a4d6e708804b649
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/bdraco/cached-ipaddress/blob/refs/tags/v1.1.2/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527742
-base-commit: 88a50f76803ce52b8a0623fbed134f03d86a55be
+ .../python-modules/cached-ipaddress/default.nix      | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cached-ipaddress/default.nix b/pkgs/development/python-modules/cached-ipaddress/default.nix
+index 820d3dfe2448..9ceac5ab6c9d 100644
+--- a/pkgs/development/python-modules/cached-ipaddress/default.nix
++++ b/pkgs/development/python-modules/cached-ipaddress/default.nix
+@@ -11,16 +11,16 @@
+   propcache,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "cached-ipaddress";
+-  version = "1.1.1";
++  version = "1.1.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bdraco";
+     repo = "cached-ipaddress";
+-    tag = "v${version}";
+-    hash = "sha256-VIIcScaZwd5BAidgG30edYsAQaFnqxEQX+F/t+HR278=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+A1kMD1L2K+dAWrZJ96qJpx0udRGMWbWApyWtMrE7lk=";
+   };
+ 
+   build-system = [
+@@ -42,8 +42,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Cache construction of ipaddress objects";
+     homepage = "https://github.com/bdraco/cached-ipaddress";
+-    changelog = "https://github.com/bdraco/cached-ipaddress/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/bdraco/cached-ipaddress/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
