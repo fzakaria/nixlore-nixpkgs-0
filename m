@@ -1,43 +1,36 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] {libsForQt5,qt6Packages}.qzxing: Fix passthru.updateScript
-Date: Wed, 03 Jun 2026 18:42:11 +0000
-Message-ID: <527687.patch.c8d2c2cc134a@nixpkgs.nixlore.dev>
-In-Reply-To: <527687@nixpkgs.nixlore.dev>
-References: <527687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agi: migrate to finalAttrs
+Date: Wed, 03 Jun 2026 18:42:20 +0000
+Message-ID: <527685.c4615647468@nixpkgs.nixlore.dev>
+In-Reply-To: <527685@nixpkgs.nixlore.dev>
+References: <527685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527687/commits/c8d2c2cc134ac499013f598f05dd23ad2c8676ab
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527685#issuecomment-4615647468
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise it tries to bump back to a tag from 2016.
----
- pkgs/development/libraries/qzxing/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/qzxing/default.nix b/pkgs/development/libraries/qzxing/default.nix
-index 1159a6c9819c..980047a5a6dd 100644
---- a/pkgs/development/libraries/qzxing/default.nix
-+++ b/pkgs/development/libraries/qzxing/default.nix
-@@ -2,7 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
--  nix-update-script,
-+  gitUpdater,
-   testers,
-   qmake,
-   qtmultimedia,
-@@ -52,7 +52,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
--    updateScript = nix-update-script { };
-+    updateScript = gitUpdater {
-+      rev-prefix = "v";
-+    };
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527685`
+Commit: [`67ed43b6749365627efc3e33e5b6012e415954cd`](https://github.com/NixOS/nixpkgs/commit/67ed43b6749365627efc3e33e5b6012e415954cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67ed43b6749365627efc3e33e5b6012e415954cd..pull/527685/head))
+Merge: [`acf2371eb8c2d8b4efa02819c2c43556bf5b5fd7`](https://github.com/NixOS/nixpkgs/commit/acf2371eb8c2d8b4efa02819c2c43556bf5b5fd7)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26905286694
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
