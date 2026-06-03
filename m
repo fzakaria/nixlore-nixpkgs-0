@@ -1,148 +1,352 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-channel: move stale-channel warning to preSwitchChecks
-Date: Wed, 03 Jun 2026 16:56:36 +0000
-Message-ID: <527658.patch.d0b9fc367207@nixpkgs.nixlore.dev>
-In-Reply-To: <527658@nixpkgs.nixlore.dev>
-References: <527658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-datalake-store: migrate to pyproject
+Date: Wed, 03 Jun 2026 16:57:22 +0000
+Message-ID: <527636.c4614804029@nixpkgs.nixlore.dev>
+In-Reply-To: <527636@nixpkgs.nixlore.dev>
+References: <527636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527658/commits/d0b9fc367207baa87c91af729e2f6838a77e4ae4
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527636#issuecomment-4614804029
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The standalone shellcheck test is dropped since we already shellcheck
-the combined preSwitchChecks script.
+## `nixpkgs-review` result
 
-Part of #475305.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527636`
+Commit: [`dfef183f17481ba2f9e3fc9aed0515925d1c6589`](https://github.com/NixOS/nixpkgs/commit/dfef183f17481ba2f9e3fc9aed0515925d1c6589) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dfef183f17481ba2f9e3fc9aed0515925d1c6589..pull/527636/head))
+Merge: [`98fa384495b452684b6860096ee24426028a0aea`](https://github.com/NixOS/nixpkgs/commit/98fa384495b452684b6860096ee24426028a0aea)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26895900927
+
 ---
- nixos/modules/config/nix-channel.nix          |  5 ++--
- .../config/nix-channel/activation-check.sh    | 21 ----------------
- .../config/nix-channel/pre-switch-check.sh    | 25 +++++++++++++++++++
- nixos/modules/config/nix-channel/test.nix     | 20 ---------------
- nixos/tests/all-tests.nix                     |  1 -
- 5 files changed, 27 insertions(+), 45 deletions(-)
- delete mode 100644 nixos/modules/config/nix-channel/activation-check.sh
- create mode 100644 nixos/modules/config/nix-channel/pre-switch-check.sh
- delete mode 100644 nixos/modules/config/nix-channel/test.nix
+### `x86_64-linux`
 
-diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
-index 515c3795a9fe..630474f70efe 100644
---- a/nixos/modules/config/nix-channel.nix
-+++ b/nixos/modules/config/nix-channel.nix
-@@ -11,7 +11,6 @@ let
-   inherit (lib)
-     mkIf
-     mkOption
--    stringAfter
-     types
-     ;
- 
-@@ -98,8 +97,8 @@ in
-       ''f /root/.nix-channels - - - - ${config.system.defaultChannel} nixos\n''
-     ];
- 
--    system.activationScripts.no-nix-channel = mkIf (!cfg.channel.enable) (
--      stringAfter [ "etc" "users" ] (builtins.readFile ./nix-channel/activation-check.sh)
-+    system.preSwitchChecks.no-nix-channel = mkIf (!cfg.channel.enable) (
-+      builtins.readFile ./nix-channel/pre-switch-check.sh
-     );
-   };
- }
-diff --git a/nixos/modules/config/nix-channel/activation-check.sh b/nixos/modules/config/nix-channel/activation-check.sh
-deleted file mode 100644
-index 42b1b712d702..000000000000
---- a/nixos/modules/config/nix-channel/activation-check.sh
-+++ /dev/null
-@@ -1,21 +0,0 @@
--# shellcheck shell=bash
--
--explainChannelWarning=0
--if [[ -e "/root/.nix-defexpr/channels" ]]; then
--    warn '/root/.nix-defexpr/channels exists, but channels have been disabled.'
--    explainChannelWarning=1
--fi
--if [[ -e "/nix/var/nix/profiles/per-user/root/channels" ]]; then
--    warn "/nix/var/nix/profiles/per-user/root/channels exists, but channels have been disabled."
--    explainChannelWarning=1
--fi
--while IFS=: read -r _ _ _ _ _ home _ ; do
--    if [[ -n  "$home" && -e "$home/.nix-defexpr/channels" ]]; then
--        warn "$home/.nix-defexpr/channels exists, but channels have been disabled." 1>&2
--        explainChannelWarning=1
--    fi
--done < <(getent passwd)
--if [[ $explainChannelWarning -eq 1 ]]; then
--    echo "Due to https://github.com/NixOS/nix/issues/9574, Nix may still use these channels when NIX_PATH is unset." 1>&2
--    echo "Delete the above directory or directories to prevent this." 1>&2
--fi
-diff --git a/nixos/modules/config/nix-channel/pre-switch-check.sh b/nixos/modules/config/nix-channel/pre-switch-check.sh
-new file mode 100644
-index 000000000000..b108244b07d3
---- /dev/null
-+++ b/nixos/modules/config/nix-channel/pre-switch-check.sh
-@@ -0,0 +1,25 @@
-+warn() {
-+    printf "\033[1;35mwarning:\033[0m %s\n" "$*" >&2
-+}
-+
-+explainChannelWarning=0
-+if [[ -e "/root/.nix-defexpr/channels" ]]; then
-+    warn '/root/.nix-defexpr/channels exists, but channels have been disabled.'
-+    explainChannelWarning=1
-+fi
-+if [[ -e "/nix/var/nix/profiles/per-user/root/channels" ]]; then
-+    warn "/nix/var/nix/profiles/per-user/root/channels exists, but channels have been disabled."
-+    explainChannelWarning=1
-+fi
-+while IFS=: read -r _ _ _ _ _ home _ ; do
-+    if [[ -n  "$home" && -e "$home/.nix-defexpr/channels" ]]; then
-+        warn "$home/.nix-defexpr/channels exists, but channels have been disabled."
-+        explainChannelWarning=1
-+    fi
-+done < <(getent passwd)
-+if [[ $explainChannelWarning -eq 1 ]]; then
-+    echo "Due to https://github.com/NixOS/nix/issues/9574, Nix may still use these channels when NIX_PATH is unset." >&2
-+    echo "Delete the above directory or directories to prevent this." >&2
-+fi
-+# This check is informational only and must never block a switch.
-+true
-diff --git a/nixos/modules/config/nix-channel/test.nix b/nixos/modules/config/nix-channel/test.nix
-deleted file mode 100644
-index 4692e01f12b1..000000000000
---- a/nixos/modules/config/nix-channel/test.nix
-+++ /dev/null
-@@ -1,20 +0,0 @@
--# Run:
--#   nix-build -A nixosTests.nix-channel
--{ lib, testers }:
--let
--  inherit (lib) fileset;
--
--  runShellcheck = testers.shellcheck {
--    name = "activation-check";
--    src = fileset.toSource {
--      root = ./.;
--      fileset = fileset.unions [
--        ./activation-check.sh
--      ];
--    };
--  };
--
--in
--lib.recurseIntoAttrs {
--  inherit runShellcheck;
--}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1dea04b0c19a..fa2faafc5054 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1122,7 +1122,6 @@ in
-   nimdow = runTest ./nimdow.nix;
-   nipap = runTest ./web-apps/nipap.nix;
-   nitter = runTest ./nitter.nix;
--  nix-channel = pkgs.callPackage ../modules/config/nix-channel/test.nix { };
-   nix-config = runTest ./nix-config.nix;
-   nix-daemon-firewall = runTest ./nix-daemon-firewall.nix;
-   nix-daemon-unprivileged = runTest ./nix-daemon-unprivileged.nix;
+  :x: 1 package failed to build:
+
+- xeus-cling
+
+  :white_check_mark: 52 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- browsr
+- browsr.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- exegol
+- exegol.dist
+- python313Packages.adlfs
+- python313Packages.adlfs.dist
+- python313Packages.azure-datalake-store
+- python313Packages.azure-datalake-store.dist
+- python313Packages.bash-kernel
+- python313Packages.bash-kernel.dist
+- python313Packages.dvc-azure
+- python313Packages.dvc-azure.dist
+- python313Packages.papermill
+- python313Packages.papermill.dist
+- python313Packages.pins
+- python313Packages.pins.dist
+- python313Packages.planetary-computer
+- python313Packages.planetary-computer.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.storage3
+- python313Packages.storage3.dist
+- python313Packages.supabase
+- python313Packages.supabase.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- python314Packages.adlfs
+- python314Packages.adlfs.dist
+- python314Packages.azure-datalake-store
+- python314Packages.azure-datalake-store.dist
+- python314Packages.bash-kernel
+- python314Packages.bash-kernel.dist
+- python314Packages.dvc-azure
+- python314Packages.dvc-azure.dist
+- python314Packages.papermill
+- python314Packages.papermill.dist
+- python314Packages.planetary-computer
+- python314Packages.planetary-computer.dist
+- python314Packages.pyannote-audio
+- python314Packages.pyannote-audio.dist
+- python314Packages.whisperx
+- python314Packages.whisperx.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+xeus-cling
+<pre>         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File &quot;/nix/store/60m4rxhg2fldqaak400c0lry96ijrzqn-python3-3.13.13/lib/python3.13/contextlib.py&quot;, line 141, in __enter__
+    return next(self.gen)
+  File &quot;/nix/store/xrqlma4cwcxz55w0abl6v8mkljdplj9n-python3.13-nbclient-0.10.4/lib/python3.13/site-packages/nbclient/client.py&quot;, line 603, in setup_kernel
+    self.start_new_kernel_client()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File &quot;/nix/store/izdp4rl1yb82habfmfd6jb4ypvw21i63-python3.13-jupyter-core-5.9.1/lib/python3.13/site-packages/jupyter_core/utils/__init__.py&quot;, line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File &quot;/nix/store/60m4rxhg2fldqaak400c0lry96ijrzqn-python3-3.13.13/lib/python3.13/asyncio/base_events.py&quot;, line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File &quot;/nix/store/xrqlma4cwcxz55w0abl6v8mkljdplj9n-python3.13-nbclient-0.10.4/lib/python3.13/site-packages/nbclient/client.py&quot;, line 566, in async_start_new_kernel_client
+    await ensure_async(self.kc.wait_for_ready(timeout=self.startup_timeout))
+  File &quot;/nix/store/izdp4rl1yb82habfmfd6jb4ypvw21i63-python3.13-jupyter-core-5.9.1/lib/python3.13/site-packages/jupyter_core/utils/__init__.py&quot;, line 214, in ensure_async
+    result = await obj
+             ^^^^^^^^^
+  File &quot;/nix/store/fjzkgnb2ffmwqsqdym4vn1hgrxyb0465-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/client.py&quot;, line 204, in _async_wait_for_ready
+    raise RuntimeError(msg)
+RuntimeError: Kernel died before replying to kernel_info</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- xeus-cling
+
+  :white_check_mark: 51 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- browsr
+- browsr.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- exegol
+- exegol.dist
+- python313Packages.adlfs
+- python313Packages.adlfs.dist
+- python313Packages.azure-datalake-store
+- python313Packages.azure-datalake-store.dist
+- python313Packages.bash-kernel
+- python313Packages.bash-kernel.dist
+- python313Packages.dvc-azure
+- python313Packages.dvc-azure.dist
+- python313Packages.papermill
+- python313Packages.papermill.dist
+- python313Packages.pins
+- python313Packages.pins.dist
+- python313Packages.planetary-computer
+- python313Packages.planetary-computer.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.storage3
+- python313Packages.storage3.dist
+- python313Packages.supabase
+- python313Packages.supabase.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- python314Packages.adlfs
+- python314Packages.adlfs.dist
+- python314Packages.azure-datalake-store
+- python314Packages.azure-datalake-store.dist
+- python314Packages.bash-kernel
+- python314Packages.bash-kernel.dist
+- python314Packages.dvc-azure
+- python314Packages.dvc-azure.dist
+- python314Packages.papermill
+- python314Packages.papermill.dist
+- python314Packages.planetary-computer
+- python314Packages.planetary-computer.dist
+- python314Packages.pyannote-audio
+- python314Packages.pyannote-audio.dist
+- python314Packages.whisperx
+- python314Packages.whisperx.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+xeus-cling
+<pre>         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File &quot;/nix/store/lqn6mbgzzdrqq2qkwddcmxj9z6amdd86-python3-3.13.13/lib/python3.13/contextlib.py&quot;, line 141, in __enter__
+    return next(self.gen)
+  File &quot;/nix/store/2mks9db7ig59kdhwmmz0jpfqx3fi3pnr-python3.13-nbclient-0.10.4/lib/python3.13/site-packages/nbclient/client.py&quot;, line 603, in setup_kernel
+    self.start_new_kernel_client()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File &quot;/nix/store/l5z593v3n0f4pzaaj5rqf1b81wg7iwbj-python3.13-jupyter-core-5.9.1/lib/python3.13/site-packages/jupyter_core/utils/__init__.py&quot;, line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File &quot;/nix/store/lqn6mbgzzdrqq2qkwddcmxj9z6amdd86-python3-3.13.13/lib/python3.13/asyncio/base_events.py&quot;, line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File &quot;/nix/store/2mks9db7ig59kdhwmmz0jpfqx3fi3pnr-python3.13-nbclient-0.10.4/lib/python3.13/site-packages/nbclient/client.py&quot;, line 566, in async_start_new_kernel_client
+    await ensure_async(self.kc.wait_for_ready(timeout=self.startup_timeout))
+  File &quot;/nix/store/l5z593v3n0f4pzaaj5rqf1b81wg7iwbj-python3.13-jupyter-core-5.9.1/lib/python3.13/site-packages/jupyter_core/utils/__init__.py&quot;, line 214, in ensure_async
+    result = await obj
+             ^^^^^^^^^
+  File &quot;/nix/store/dvabmwggi9frg6p1415vd7lv85d0xy4k-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/client.py&quot;, line 204, in _async_wait_for_ready
+    raise RuntimeError(msg)
+RuntimeError: Kernel died before replying to kernel_info</pre>
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- xeus-cling
+
+  :white_check_mark: 30 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- python313Packages.adlfs
+- python313Packages.adlfs.dist
+- python313Packages.azure-datalake-store
+- python313Packages.azure-datalake-store.dist
+- python313Packages.bash-kernel
+- python313Packages.bash-kernel.dist
+- python313Packages.dvc-azure
+- python313Packages.dvc-azure.dist
+- python313Packages.papermill
+- python313Packages.papermill.dist
+- python313Packages.planetary-computer
+- python313Packages.planetary-computer.dist
+- python314Packages.adlfs
+- python314Packages.adlfs.dist
+- python314Packages.azure-datalake-store
+- python314Packages.azure-datalake-store.dist
+- python314Packages.bash-kernel
+- python314Packages.bash-kernel.dist
+- python314Packages.dvc-azure
+- python314Packages.dvc-azure.dist
+- python314Packages.papermill
+- python314Packages.papermill.dist
+- python314Packages.planetary-computer
+- python314Packages.planetary-computer.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+
+Error logs: `x86_64-darwin`
+
+xeus-cling
+<pre>    result = await obj
+             ^^^^^^^^^
+  File &quot;/nix/store/b0m7ys7lcg1i6lp9izcfw0x8k33mfqkz-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 97, in wrapper
+    raise e
+  File &quot;/nix/store/b0m7ys7lcg1i6lp9izcfw0x8k33mfqkz-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/b0m7ys7lcg1i6lp9izcfw0x8k33mfqkz-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 441, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/b0m7ys7lcg1i6lp9izcfw0x8k33mfqkz-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 406, in _async_pre_start_kernel
+    kw = await self.provisioner.pre_launch(**kw)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/b0m7ys7lcg1i6lp9izcfw0x8k33mfqkz-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/provisioning/local_provisioner.py&quot;, line 193, in pre_launch
+    km.shell_port = lpc.find_available_port(km.ip)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File &quot;/nix/store/b0m7ys7lcg1i6lp9izcfw0x8k33mfqkz-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/connect.py&quot;, line 705, in find_available_port
+    tmp_sock.bind((ip, 0))
+    ~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- xeus-cling
+
+  :white_check_mark: 52 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- browsr
+- browsr.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- exegol
+- exegol.dist
+- python313Packages.adlfs
+- python313Packages.adlfs.dist
+- python313Packages.azure-datalake-store
+- python313Packages.azure-datalake-store.dist
+- python313Packages.bash-kernel
+- python313Packages.bash-kernel.dist
+- python313Packages.dvc-azure
+- python313Packages.dvc-azure.dist
+- python313Packages.papermill
+- python313Packages.papermill.dist
+- python313Packages.pins
+- python313Packages.pins.dist
+- python313Packages.planetary-computer
+- python313Packages.planetary-computer.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pyiceberg
+- python313Packages.pyiceberg.dist
+- python313Packages.storage3
+- python313Packages.storage3.dist
+- python313Packages.supabase
+- python313Packages.supabase.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- python314Packages.adlfs
+- python314Packages.adlfs.dist
+- python314Packages.azure-datalake-store
+- python314Packages.azure-datalake-store.dist
+- python314Packages.bash-kernel
+- python314Packages.bash-kernel.dist
+- python314Packages.dvc-azure
+- python314Packages.dvc-azure.dist
+- python314Packages.papermill
+- python314Packages.papermill.dist
+- python314Packages.planetary-computer
+- python314Packages.planetary-computer.dist
+- python314Packages.pyannote-audio
+- python314Packages.pyannote-audio.dist
+- python314Packages.whisperx
+- python314Packages.whisperx.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+xeus-cling
+<pre>    result = await obj
+             ^^^^^^^^^
+  File &quot;/nix/store/7nlqz9480162j6la8p55hksnbnqldklg-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 97, in wrapper
+    raise e
+  File &quot;/nix/store/7nlqz9480162j6la8p55hksnbnqldklg-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/7nlqz9480162j6la8p55hksnbnqldklg-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 441, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/7nlqz9480162j6la8p55hksnbnqldklg-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/manager.py&quot;, line 406, in _async_pre_start_kernel
+    kw = await self.provisioner.pre_launch(**kw)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/7nlqz9480162j6la8p55hksnbnqldklg-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/provisioning/local_provisioner.py&quot;, line 193, in pre_launch
+    km.shell_port = lpc.find_available_port(km.ip)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File &quot;/nix/store/7nlqz9480162j6la8p55hksnbnqldklg-python3.13-jupyter-client-8.8.0/lib/python3.13/site-packages/jupyter_client/connect.py&quot;, line 705, in find_available_port
+    tmp_sock.bind((ip, 0))
+    ~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted</pre>
