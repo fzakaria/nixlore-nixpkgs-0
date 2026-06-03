@@ -1,143 +1,88 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.ida-hcli: init at 0.18.1
-Date: Wed, 03 Jun 2026 14:42:47 +0000
-Message-ID: <527591.patch.12da5015b037@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.ida-settings: init at 3.4.1
+Date: Wed, 03 Jun 2026 14:42:48 +0000
+Message-ID: <527591.patch.b37656cd6afd@nixpkgs.nixlore.dev>
 In-Reply-To: <527591@nixpkgs.nixlore.dev>
 References: <527591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527591/commits/12da5015b03725d800d1c890c17d60fa68044026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527591/commits/b37656cd6afd4bc82f2483da57078eea0462c21e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CLI for IDA plugin management and configuration
+Fetch and set configuration values for IDA Plugins
 
-https://github.com/HexRaysSA/ida-hcli
+https://github.com/williballenthin/ida-settings
 ---
- pkgs/by-name/hc/hcli/package.nix              |  1 +
- .../python-modules/ida-hcli/default.nix       | 93 +++++++++++++++++++
+ .../python-modules/ida-settings/default.nix   | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 96 insertions(+)
- create mode 100644 pkgs/by-name/hc/hcli/package.nix
- create mode 100644 pkgs/development/python-modules/ida-hcli/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ida-settings/default.nix
 
-diff --git a/pkgs/by-name/hc/hcli/package.nix b/pkgs/by-name/hc/hcli/package.nix
+diff --git a/pkgs/development/python-modules/ida-settings/default.nix b/pkgs/development/python-modules/ida-settings/default.nix
 new file mode 100644
-index 000000000000..58d31dd89d98
+index 000000000000..609090e45e7e
 --- /dev/null
-+++ b/pkgs/by-name/hc/hcli/package.nix
-@@ -0,0 +1 @@
-+{ python3Packages }: with python3Packages; toPythonApplication ida-hcli
-diff --git a/pkgs/development/python-modules/ida-hcli/default.nix b/pkgs/development/python-modules/ida-hcli/default.nix
-new file mode 100644
-index 000000000000..5e43200e5e5e
---- /dev/null
-+++ b/pkgs/development/python-modules/ida-hcli/default.nix
-@@ -0,0 +1,93 @@
++++ b/pkgs/development/python-modules/ida-settings/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  click,
 +  fetchFromGitHub,
-+  httpx,
-+  idapro,
++  uv-build,
++  ida-hcli,
 +  nix-update-script,
-+  packaging,
-+  pexpect,
-+  pip,
-+  platformdirs,
-+  pydantic,
-+  pytest-asyncio,
-+  pytest-httpx,
-+  pytest-mock,
-+  pytestCheckHook,
-+  questionary,
-+  rich-click,
-+  rich,
-+  semantic-version,
-+  setuptools,
-+  tenacity,
-+  tomli,
-+  writableTmpDirAsHomeHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "ida-hcli";
-+  version = "0.18.1";
++  pname = "ida-settings";
++  version = "3.4.1";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "HexRaysSA";
-+    repo = "ida-hcli";
++    owner = "williballenthin";
++    repo = "ida-settings";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-p7nmibfasnkfvCDHp+luh3VYq7oZ843TfudN1Ce8mLY=";
++    hash = "sha256-YPkJ/yn7ZmEYZJART6oFLO7zIqzgPl2XCq5RfXasFV0=";
 +  };
 +
-+  build-system = [ setuptools ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.8.6,<0.9.0" "uv_build"
++  '';
 +
-+  dependencies = [
-+    click
-+    httpx
-+    idapro
-+    packaging
-+    pip
-+    platformdirs
-+    pydantic
-+    questionary
-+    rich
-+    rich-click
-+    semantic-version
-+    tenacity
-+    tomli
-+  ];
++  build-system = [ uv-build ];
 +
-+  nativeCheckInputs = [
-+    pexpect
-+    pytest-asyncio
-+    pytest-httpx
-+    pytest-mock
-+    pytestCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
++  dependencies = [ ida-hcli ];
 +
-+  pythonImportsCheck = [ "hcli" ];
++  pythonImportsCheck = [ "ida_settings" ];
 +
-+  disabledTestPaths = [
-+    # Tests require IDA to be installed and configured
-+    "tests/integration/"
-+    "tests/lib/test_ida_python.py"
-+    "tests/lib/test_ida.py"
-+    "tests/lib/test_plugin_bundle_install.py"
-+    "tests/lib/test_plugin_collisions.py"
-+    "tests/lib/test_plugin_install.py"
-+    "tests/lib/test_plugin_records.py"
-+    "tests/lib/test_plugin_settings.py"
-+  ];
++  # Module has no tests
++  doCheck = false;
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "CLI for IDA plugin management and configuration";
-+    homepage = "https://github.com/HexRaysSA/ida-hcli";
-+    changelog = "https://github.com/HexRaysSA/ida-hcli/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
++    description = "Fetch and set configuration values for IDA Plugins";
++    homepage = "https://github.com/williballenthin/ida-settings";
++    changelog = "https://github.com/williballenthin/ida-settings/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "hcli";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index af9ef012f7fd..ef5734a6bd4a 100644
+index ef5734a6bd4a..5657b4020b3a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7495,6 +7495,8 @@ self: super: with self; {
+@@ -7497,6 +7497,8 @@ self: super: with self; {
  
-   ida-domain = callPackage ../development/python-modules/ida-domain { };
+   ida-hcli = callPackage ../development/python-modules/ida-hcli { };
  
-+  ida-hcli = callPackage ../development/python-modules/ida-hcli { };
++  ida-settings = callPackage ../development/python-modules/ida-settings { };
 +
    idapro = callPackage ../development/python-modules/idapro { };
  
