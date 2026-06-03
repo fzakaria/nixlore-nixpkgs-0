@@ -1,39 +1,24 @@
-From: "Drew Smirnoff" <me@andrinoff.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matcha: fix build by using buildGoLatestModule
-Date: Wed, 03 Jun 2026 13:22:03 +0000
-Message-ID: <527558.patch.1ceecb59f8ca@nixpkgs.nixlore.dev>
-In-Reply-To: <527558@nixpkgs.nixlore.dev>
-References: <527558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] usb-modeswitch: fix systemd service
+Date: Wed, 03 Jun 2026 13:23:04 +0000
+Message-ID: <527559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527558/commits/1ceecb59f8ca2003376ca9ccd131c55dc24b5de6
-X-GitHub-Login: andrinoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527559
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matcha/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #481179.
 
-diff --git a/pkgs/by-name/ma/matcha/package.nix b/pkgs/by-name/ma/matcha/package.nix
-index d53765f5df02..04720b6bd494 100644
---- a/pkgs/by-name/ma/matcha/package.nix
-+++ b/pkgs/by-name/ma/matcha/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  buildGoModule,
-+  buildGoLatestModule,
-   fetchFromGitHub,
-   pkg-config,
-   pcsclite,
-@@ -10,7 +10,7 @@
-   versionCheckHook,
- }:
- 
--buildGoModule (finalAttrs: {
-+buildGoLatestModule (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "matcha";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527559
+base-commit: 313b4603e57c0d694f008d369f62c8d968e10510
