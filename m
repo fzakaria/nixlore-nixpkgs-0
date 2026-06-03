@@ -1,20 +1,19 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turbo-unwrapped: 2.9.14 -> 2.9.16
-Date: Wed, 03 Jun 2026 14:46:38 +0000
-Message-ID: <527464.c4613613979@nixpkgs.nixlore.dev>
-In-Reply-To: <527464@nixpkgs.nixlore.dev>
-References: <527464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.3.13 -> 0.4.4
+Date: Wed, 03 Jun 2026 14:51:25 +0000
+Message-ID: <527219.r4419748292@nixpkgs.nixlore.dev>
+In-Reply-To: <527219@nixpkgs.nixlore.dev>
+References: <527219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527464#issuecomment-4613613979
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527219#pullrequestreview-4419748292
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/vercel/turborepo/releases/tag/v2.9.16
-diff: https://github.com/vercel/turborepo/compare/v2.9.14...v2.9.16
+Approved.
 
-LGTM.
+There are too many failures on linux using nixpkgs-review, as home-assistant tests are failing. However, building locally works. Thanks!
 
-@NixOS/nixpkgs-merge-bot merge
+Reviewed-by: knl <knl@users.noreply.github.com>
