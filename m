@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irpf: 2026-1.3 -> 2026-1.4
-Date: Wed, 03 Jun 2026 01:03:52 +0000
-Message-ID: <527358.patch.7905c0a8b684@nixpkgs.nixlore.dev>
-In-Reply-To: <527358@nixpkgs.nixlore.dev>
-References: <527358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] hash_extender: add Darwin to badPlatforms
+Date: Wed, 03 Jun 2026 01:05:05 +0000
+Message-ID: <527357.merged.1780448705@nixpkgs.nixlore.dev>
+In-Reply-To: <527357@nixpkgs.nixlore.dev>
+References: <527357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527358/commits/7905c0a8b6847d505788988cdb7a317746df49f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527357
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/irpf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ir/irpf/package.nix b/pkgs/by-name/ir/irpf/package.nix
-index 219d98f0d49b..39deddd2273a 100644
---- a/pkgs/by-name/ir/irpf/package.nix
-+++ b/pkgs/by-name/ir/irpf/package.nix
-@@ -17,7 +17,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "irpf";
--  version = "2026-1.3";
-+  version = "2026-1.4";
- 
-   # https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf
-   # Para outros sistemas operacionais -> Multi
-@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     in
-     fetchzip {
-       url = "https://downloadirpf.receita.fazenda.gov.br/irpf/${year}/irpf/arquivos/IRPF${finalAttrs.version}.zip";
--      hash = "sha256-5CX+HaIfQRoeWQHvXTGBhqRAaCM7UH2Duq8+6+3Ai7o=";
-+      hash = "sha256-tPIu1nt1FtGyjM1vnzAHenjlKeAKJfqPus+XsP2CH5g=";
-     };
- 
-   nativeBuildInputs = [
+Merged into release-26.05 as 26c4dbccb202819d9eaab1f409c153a48cdad7fc.
