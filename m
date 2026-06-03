@@ -1,28 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.deep-gemm: patch runtime cudatoolkit discovery logic
-Date: Wed, 03 Jun 2026 23:08:00 +0000
-Message-ID: <527498.c4617444605@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 23:17:03 +0000
+Message-ID: <527498.r4423472184@nixpkgs.nixlore.dev>
 In-Reply-To: <527498@nixpkgs.nixlore.dev>
 References: <527498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527498#issuecomment-4617444605
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527498#pullrequestreview-4423472184
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff LGTM, please test runtime behavior.
 
-Command: `nixpkgs-review pr 527498 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `b3853dea76e87e2d1af21d4246687d52866fe6ea`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.deep-gemm
-- python314Packages.deep-gemm
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
