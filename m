@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giada: 1.3.1 -> 1.4.1
-Date: Mon, 11 May 2026 11:43:40 +0000
-Message-ID: <468437.merged.1778499820@nixpkgs.nixlore.dev>
-In-Reply-To: <468437@nixpkgs.nixlore.dev>
-References: <468437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] usbmuxd: 1.1.1+date=2023-05-05 -> 1.1.1+date=2025-12-06
+Date: Wed, 03 Jun 2026 16:25:42 +0000
+Message-ID: <468076.c4614549424@nixpkgs.nixlore.dev>
+In-Reply-To: <468076@nixpkgs.nixlore.dev>
+References: <468076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468437
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468076#issuecomment-4614549424
+X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ce8f2b91569c884922909baa6588136e82f527b.
+This change solves CVE-2025-66004 for `usbmuxd`
+
+ - https://bugzilla.opensuse.org/show_bug.cgi?id=1254302
+ - https://github.com/libimobiledevice/usbmuxd/issues/272
+ - https://github.com/libimobiledevice/usbmuxd/commit/3ded00c9985a5108cfc7591a309f9a23d57a8cba
