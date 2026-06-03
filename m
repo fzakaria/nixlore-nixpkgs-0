@@ -1,15 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.callee: migrate to pyproject
-Date: Tue, 02 Jun 2026 23:58:42 +0000
-Message-ID: <527309.merged.1780444722@nixpkgs.nixlore.dev>
-In-Reply-To: <527309@nixpkgs.nixlore.dev>
-References: <527309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.12.21 -> 8.12.22
+Date: Wed, 03 Jun 2026 00:07:32 +0000
+Message-ID: <527317.c4607973987@nixpkgs.nixlore.dev>
+In-Reply-To: <527317@nixpkgs.nixlore.dev>
+References: <527317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527309
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527317#issuecomment-4607973987
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d1f8329a295bed0bed10d5c04fb9b23cc9a5c40.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527317`
+Commit: `1eff42335da4dd1597e313047f3bd10a96ba11bb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
