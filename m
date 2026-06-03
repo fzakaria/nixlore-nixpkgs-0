@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] hiredis: 1.3.0 -> 1.4.0
-Date: Wed, 03 Jun 2026 18:01:29 +0000
-Message-ID: <527676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hiredis: 1.3.0 -> 1.4.0
+Date: Wed, 03 Jun 2026 18:01:30 +0000
+Message-ID: <527676.patch.4e1d9c4272c0@nixpkgs.nixlore.dev>
+In-Reply-To: <527676@nixpkgs.nixlore.dev>
+References: <527676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527676/commits/4e1d9c4272c099b4abffb73925fb86ac6aa4876e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #527615.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 825a9ca101b10a44969b6f98196d7a5e14c9eff6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527676
-base-commit: 82b6949a1af310559384a936bdd4bb4efc18c345
+ pkgs/by-name/hi/hiredis/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/hi/hiredis/package.nix b/pkgs/by-name/hi/hiredis/package.nix
+index ec2f605cbd00..db1dcc4c5618 100644
+--- a/pkgs/by-name/hi/hiredis/package.nix
++++ b/pkgs/by-name/hi/hiredis/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hiredis";
+-  version = "1.3.0";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "redis";
+     repo = "hiredis";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-gbCLIz6nOpPbu0xbsxUVvr7XmvGdVWZQJWjpE76NIXY=";
++    hash = "sha256-1qOwuszjiAQLKc7byKw45wVKUSvkTw7HfvRcejbr4OA=";
+   };
+ 
+   buildInputs = [
