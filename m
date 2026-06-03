@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: drop X86_AMD_PSTATE_DYNAMIC_EPP
-Date: Wed, 03 Jun 2026 10:29:35 +0000
-Message-ID: <527504.c4611396222@nixpkgs.nixlore.dev>
-In-Reply-To: <527504@nixpkgs.nixlore.dev>
-References: <527504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchtitan: make test dependency on triton explicit
+Date: Wed, 03 Jun 2026 10:31:14 +0000
+Message-ID: <527483.merged.1780482674@nixpkgs.nixlore.dev>
+In-Reply-To: <527483@nixpkgs.nixlore.dev>
+References: <527483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527504#issuecomment-4611396222
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527483
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #527506
+Merged into master as 118db6d8e27459a46357c38f86b7d76484347124.
