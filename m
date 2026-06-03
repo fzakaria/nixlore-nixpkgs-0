@@ -1,15 +1,36 @@
-From: "shift" <shift@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-dnscollector: 2.2.3 -> 2.3.0
-Date: Wed, 03 Jun 2026 18:27:35 +0000
-Message-ID: <527607.c4615530227@nixpkgs.nixlore.dev>
-In-Reply-To: <527607@nixpkgs.nixlore.dev>
-References: <527607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] afsctool: switch to finalAttrs
+Date: Wed, 03 Jun 2026 18:28:48 +0000
+Message-ID: <527681.c4615539990@nixpkgs.nixlore.dev>
+In-Reply-To: <527681@nixpkgs.nixlore.dev>
+References: <527681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527607#issuecomment-4615530227
-X-GitHub-Login: shift
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527681#issuecomment-4615539990
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527681`
+Commit: [`2f9b57bbabe6f7bffed354e5194d80b297d68bc4`](https://github.com/NixOS/nixpkgs/commit/2f9b57bbabe6f7bffed354e5194d80b297d68bc4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f9b57bbabe6f7bffed354e5194d80b297d68bc4..pull/527681/head))
+Merge: [`b376b6de9df8a44ae04e3ffd01c825f95ef96159`](https://github.com/NixOS/nixpkgs/commit/b376b6de9df8a44ae04e3ffd01c825f95ef96159)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26904561927
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
