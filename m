@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] go_1_25: 1.25.10 -> 1.25.11
-Date: Wed, 03 Jun 2026 07:40:38 +0000
-Message-ID: <527462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go_1_25: 1.25.10 -> 1.25.11
+Date: Wed, 03 Jun 2026 07:40:39 +0000
+Message-ID: <527462.patch.7d286e09d707@nixpkgs.nixlore.dev>
+In-Reply-To: <527462@nixpkgs.nixlore.dev>
+References: <527462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527462/commits/7d286e09d707a7c7bcaac9e4906e010fcb699bc4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #527457.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://go.dev/doc/devel/release#go1.25.minor
+(cherry picked from commit 242fe12299acccb3d2722846b8f6ebbeb6181c9c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527462
-base-commit: 6dc605473b13fe81e546e89e17ccf131f9232c9b
+ pkgs/development/compilers/go/1.25.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.25.nix b/pkgs/development/compilers/go/1.25.nix
+index e803ea01e584..7d68b1cdb1e0 100644
+--- a/pkgs/development/compilers/go/1.25.nix
++++ b/pkgs/development/compilers/go/1.25.nix
+@@ -25,11 +25,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "go";
+-  version = "1.25.10";
++  version = "1.25.11";
+ 
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-IM8EqS5a+ZdI40G8iZb6KAkMmsmHZfoRXsXd9B169B0=";
++    hash = "sha256-e05bB5s8m8QgNzymhiGilrTRPBBzXUrKxBcZKNcPVIA=";
+   };
+ 
+   strictDeps = true;
