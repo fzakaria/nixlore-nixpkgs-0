@@ -1,32 +1,28 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune_3: 3.21.1 -> 3.24.0
-Date: Wed, 03 Jun 2026 12:14:35 +0000
-Message-ID: <525323.c4612185330@nixpkgs.nixlore.dev>
-In-Reply-To: <525323@nixpkgs.nixlore.dev>
-References: <525323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] biff: rename to bttf, init at 0.1.4
+Date: Wed, 03 Jun 2026 13:04:38 +0000
+Message-ID: <525261.c4612594562@nixpkgs.nixlore.dev>
+In-Reply-To: <525261@nixpkgs.nixlore.dev>
+References: <525261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525323#issuecomment-4612185330
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525261#issuecomment-4612594562
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here you can explore build logs: https://github.com/rocq-community/coq-nix-toolbox/pull/468
+> Shouldn't this be two commits?
+> One dropping biff and one initialising bttf?
 
-With 3.22, coq-elpi 2.6.0 fails:
+Then we are back at square one. That was my initial Approach: first add bttf, later retire biff. 
 
-~~~
-File "./theories/elpi.v", line 3, characters 0-35:
-Error:
-System error: "/build/source/_build/install/default/lib/rocq-elpi/elpi/elpi_plugin.cmxs: No such file or directory"
-~~~
+Then you asked to do both in one step. (Which makes totally sense!)
 
-and so does stalmark-tactic-8.20:
-~~~
-Error: Can't find file stal.cmxs on loadpath.
-~~~
+So looking at prior art, direct package renames via alias are normally one PR and one Commit. 
 
-No additional regressions with 3.23.
+Module renames are normally split up in several steps and commits within one PR. 
 
-With 3.24, nothing succeeds.
+If required, i can split it up again into one PR with multiple Commits. 
+
+But if agreeable i would stick with the least minimal impact on commit history for one logical action/unit.
