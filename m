@@ -1,20 +1,24 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: add patches for user limit and free banner removal
-Date: Wed, 03 Jun 2026 07:19:27 +0000
-Message-ID: <527064.c4609993049@nixpkgs.nixlore.dev>
-In-Reply-To: <527064@nixpkgs.nixlore.dev>
-References: <527064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mapserver: 8.6.3 -> 8.6.4
+Date: Wed, 03 Jun 2026 07:20:04 +0000
+Message-ID: <527454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527064#issuecomment-4609993049
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527454
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #526947.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 527064`
-Commit: `1f566cd7fd98a86a25f16ff5d1cee093a0385826`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527454
+base-commit: 6b316287bae2ee04c9b93c8c858d930fd07d7338
