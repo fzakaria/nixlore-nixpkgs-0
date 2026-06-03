@@ -1,50 +1,70 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-lovelace-modules.weather-radar-card: init at 3.6.4
-Date: Wed, 03 Jun 2026 15:00:23 +0000
-Message-ID: <527609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] home-assistant-custom-lovelace-modules.weather-radar-card: init at 3.6.5
+Date: Wed, 03 Jun 2026 15:00:24 +0000
+Message-ID: <527609.patch.66cb67228c6a@nixpkgs.nixlore.dev>
+In-Reply-To: <527609@nixpkgs.nixlore.dev>
+References: <527609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527609/commits/66cb67228c6af97fbeee76055e8555b1fb4c9e41
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jpettitt/weather-radar-card
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527609
-base-commit: 9068ce4c75de8ac29f01ab98004355ce285d6094
+ .../weather-radar-card/package.nix            | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
+
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
+new file mode 100644
+index 000000000000..8e1bfacc40e1
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "weather-radar-card";
++  version = "3.6.5";
++
++  src = fetchFromGitHub {
++    owner = "jpettitt";
++    repo = "weather-radar-card";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-D+aWTcUOVkt99mdl3q1VahJKXDBIbh6RX3psYsjnTLo=";
++  };
++
++  npmDepsFetcherVersion = 2;
++  npmFlags = [ "--legacy-peer-deps" ];
++  npmDepsHash = "sha256-S3PZOcKBseohCKOUSRFCQj6fAJTrZLRD5916iB35rrc=";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    shopt -s extglob
++    cp -r dist/!(*.gz) $out/
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Rrain radar card using the tiled images from RainViewer";
++    homepage = "https://github.com/jpettitt/weather-radar-card";
++    changelog = "https://github.com/jpettitt/weather-radar-card/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hexa ];
++    platforms = lib.platforms.linux;
++  };
++})
