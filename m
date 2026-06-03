@@ -1,51 +1,45 @@
 From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.onnxruntime: add openvino support
-Date: Wed, 03 Jun 2026 20:03:51 +0000
-Message-ID: <527714.patch.a175b672b682@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] immich-machine-learning: patch tests for OpenVINO EP
+Date: Wed, 03 Jun 2026 20:03:52 +0000
+Message-ID: <527714.patch.fe0ea8e9c2ed@nixpkgs.nixlore.dev>
 In-Reply-To: <527714@nixpkgs.nixlore.dev>
 References: <527714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527714/commits/a175b672b6829cda06c66b3c028807424fe52c8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527714/commits/fe0ea8e9c2edd5fa64f9dc13795742cb21e227b6
 X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/onnxruntime/default.nix | 2 ++
- pkgs/top-level/python-packages.nix                      | 1 +
- 2 files changed, 3 insertions(+)
+ pkgs/by-name/im/immich-machine-learning/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/onnxruntime/default.nix b/pkgs/development/python-modules/onnxruntime/default.nix
-index 6d52ed8ca512..250bea6c2290 100644
---- a/pkgs/development/python-modules/onnxruntime/default.nix
-+++ b/pkgs/development/python-modules/onnxruntime/default.nix
-@@ -10,6 +10,7 @@
-   re2,
+diff --git a/pkgs/by-name/im/immich-machine-learning/package.nix b/pkgs/by-name/im/immich-machine-learning/package.nix
+index 9c968802d3fd..d562c395af1a 100644
+--- a/pkgs/by-name/im/immich-machine-learning/package.nix
++++ b/pkgs/by-name/im/immich-machine-learning/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  fetchpatch2,
+   immich,
+   python3,
+   nixosTests,
+@@ -16,6 +17,15 @@ python.pkgs.buildPythonApplication rec {
+   src = "${immich.src}/machine-learning";
+   pyproject = true;
  
-   # dependencies
-+  openvino,
-   coloredlogs,
-   numpy,
-   packaging,
-@@ -76,6 +77,7 @@ buildPythonPackage {
-     ++ lib.optionals onnxruntime.passthru.ncclSupport [
-       nccl # libnccl.so.XX
-     ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [ openvino ]
-   );
- 
-   dependencies = [
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7e4d095655c1..dd384f1b3452 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11835,6 +11835,7 @@ self: super: with self; {
-       python3Packages = self;
-       pythonSupport = true;
-     };
-+    inherit (pkgs) openvino;
-   };
- 
-   onnxruntime-tools = callPackage ../development/python-modules/onnxruntime-tools { };
++  patches = [
++    (fetchpatch2 {
++      name = "fix_tests_with_openvino_ep.patch";
++      relative = "machine-learning";
++      url = "https://github.com/immich-app/immich/commit/7f611d90317d75ac3d75adf428f367376171e106.patch?full_index=1";
++      hash = "sha256-dntL5AZS3VIp7++yUec4HWIdtwltrnIePNFPJaiZdy4=";
++    })
++  ];
++
+   pythonRelaxDeps = [
+     "huggingface-hub"
+     "insightface"
