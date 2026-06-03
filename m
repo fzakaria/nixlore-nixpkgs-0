@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tests.eval: init
-Date: Wed, 03 Jun 2026 16:21:14 +0000
-Message-ID: <477760.rc3350183271@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 18:14:25 +0000
+Message-ID: <477760.rc3350855825@nixpkgs.nixlore.dev>
 In-Reply-To: <477760.rc3350081840@nixpkgs.nixlore.dev>
 References: <477760@nixpkgs.nixlore.dev> <477760.rc3350081840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477760#discussion_r3350183271
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477760#discussion_r3350855825
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +- `expr` the nix expression under test (any)
 > +- `stdout` the stdout expected from `nix-instantiate` (`string`: defaults to `"true\n"`)
 
-Nevermind. I was misleaded by the name "instantiation" and had thought it would only work for derivations.
+```suggestion
+- `stdout` the stdout expected from `nix-instantiate --eval` (`string`: defaults to `"true\n"`)
+```
+
+?
