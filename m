@@ -1,39 +1,35 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/31] direwolf-unstable: 1.8.1-unstable-2026-03-18 -> 1.8.1-unstable-2026-05-27
-Date: Wed, 03 Jun 2026 06:17:57 +0000
-Message-ID: <527424.patch.f6d53dbfe34e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/31] hydralauncher: 3.9.8 -> 3.9.9
+Date: Wed, 03 Jun 2026 06:17:58 +0000
+Message-ID: <527424.patch.97e42ebee3c8@nixpkgs.nixlore.dev>
 In-Reply-To: <527424@nixpkgs.nixlore.dev>
 References: <527424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527424/commits/f6d53dbfe34e1ff94f74a54189f4057d0b861cca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527424/commits/97e42ebee3c88727280697547399b6d142073137
 X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/direwolf-unstable/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/hy/hydralauncher/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/di/direwolf-unstable/package.nix b/pkgs/by-name/di/direwolf-unstable/package.nix
-index bfcc33889a8f..13d4858ccc86 100644
---- a/pkgs/by-name/di/direwolf-unstable/package.nix
-+++ b/pkgs/by-name/di/direwolf-unstable/package.nix
-@@ -12,13 +12,13 @@
-   inherit hamlibSupport gpsdSupport extraScripts;
- }).overrideAttrs
-   (oldAttrs: {
--    version = "1.8.1-unstable-2026-03-18";
-+    version = "1.8.1-unstable-2026-05-27";
+diff --git a/pkgs/by-name/hy/hydralauncher/package.nix b/pkgs/by-name/hy/hydralauncher/package.nix
+index 025ae112855f..099a9105b57b 100644
+--- a/pkgs/by-name/hy/hydralauncher/package.nix
++++ b/pkgs/by-name/hy/hydralauncher/package.nix
+@@ -6,10 +6,10 @@
+ }:
+ let
+   pname = "hydralauncher";
+-  version = "3.9.8";
++  version = "3.9.9";
+   src = fetchurl {
+     url = "https://github.com/hydralauncher/hydra/releases/download/v${version}/hydralauncher-${version}.AppImage";
+-    hash = "sha256-jKhmcHfi3QuihTxIX73QRLfs8K7iH+lKxhCNpKJsumk=";
++    hash = "sha256-ZdrsEyJkenQbWTYEsgSaiMPx3JksHwjwti3HSb21iOw=";
+   };
  
-     src = fetchFromGitHub {
-       owner = "wb2osz";
-       repo = "direwolf";
--      rev = "78d6559c67b94568b2f093fc9b4d4965749387ae";
--      hash = "sha256-sSXvDTnrOHplmg86kZ+ppPD0Y6JuhHBfrXZToK8EqmY=";
-+      rev = "d6151874ecf202cbb401a671a90b15d0fab92fa9";
-+      hash = "sha256-t19AjQzjkpteqwfRVI/tM5wCVNeFceWPHjq0UtdevXg=";
-     };
- 
-     dontVersionCheck = true;
+   appimageContents = appimageTools.extractType2 { inherit pname src version; };
