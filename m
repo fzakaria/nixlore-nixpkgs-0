@@ -1,17 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: distinguish stdenvNoCC name from stdenv
-Date: Wed, 03 Jun 2026 21:48:28 +0000
-Message-ID: <519967.r4423069269@nixpkgs.nixlore.dev>
-In-Reply-To: <519967@nixpkgs.nixlore.dev>
-References: <519967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] stdenv: linux: simplify bootstrap by inheriting per-stage packages
+Date: Wed, 03 Jun 2026 21:55:14 +0000
+Message-ID: <519965.c4617044020@nixpkgs.nixlore.dev>
+In-Reply-To: <519965@nixpkgs.nixlore.dev>
+References: <519965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519967#pullrequestreview-4423069269
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519965#issuecomment-4617044020
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Is there anything else needed from my side for merge? I think I tested it well enough
