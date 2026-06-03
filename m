@@ -1,56 +1,106 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/weblate: ensure ssh wrappers are up to date
-Date: Wed, 03 Jun 2026 07:07:05 +0000
-Message-ID: <527448.patch.9ea977e10455@nixpkgs.nixlore.dev>
-In-Reply-To: <527448@nixpkgs.nixlore.dev>
-References: <527448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actool: 2.1.2 -> 2.2.4
+Date: Wed, 03 Jun 2026 07:08:55 +0000
+Message-ID: <527338.c4609925252@nixpkgs.nixlore.dev>
+In-Reply-To: <527338@nixpkgs.nixlore.dev>
+References: <527338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527448/commits/9ea977e10455fc6cf3b0181a17e64a40794b3f13
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527338#issuecomment-4609925252
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weblate generates an SSH wrapper with some preset options
-that uses the absolute path of the ssh binary internally.
-As the wrapper is only regenerated when the generator itself
-is changed, this absolute nix store path becomes unusable once
-ssh is updated and the path is garbage collected.
-As generating the wrappers is a quick operation, simply deleting the wrapper
-directory before service start ensures they are up to date.
----
- nixos/modules/services/web-apps/weblate.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/web-apps/weblate.nix b/nixos/modules/services/web-apps/weblate.nix
-index 9ab21a8b7e52..f0a1e4b94fdc 100644
---- a/nixos/modules/services/web-apps/weblate.nix
-+++ b/nixos/modules/services/web-apps/weblate.nix
-@@ -9,6 +9,7 @@ let
-   cfg = config.services.weblate;
- 
-   dataDir = "/var/lib/weblate";
-+  cacheDir = "${dataDir}/cache";
-   settingsDir = "${dataDir}/settings";
- 
-   finalPackage = cfg.package.overridePythonAttrs (old: {
-@@ -362,6 +363,18 @@ in
-       ];
-       inherit environment;
-       path = weblatePath;
-+      # Weblate generates SSH wrappers with some preset options that use the
-+      # absolute paths of the ssh and scp binaries internally.
-+      # As the wrapper is only regenerated when the generator itself is changed,
-+      # this absolute nix store path becomes unusable once ssh is updated and
-+      # the path is garbage collected.
-+      # As generating the wrappers is a quick operation, simply deleting the
-+      # wrapper directory before service start ensures they are up to date.
-+      preStart = ''
-+        if [ -d "${cacheDir}/ssh" ]; then
-+          rm -r "${cacheDir}/ssh"
-+        fi
-+      '';
-       serviceConfig = {
-         Type = "notify";
-         NotifyAccess = "all";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527338`
+Commit: [`0821f3175be695b14fa9873ab92cc31aef0bd663`](https://github.com/NixOS/nixpkgs/commit/0821f3175be695b14fa9873ab92cc31aef0bd663) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0821f3175be695b14fa9873ab92cc31aef0bd663..pull/527338/head))
+Merge: [`b1584781e09e1918f5c745e42039ffe5cb813742`](https://github.com/NixOS/nixpkgs/commit/b1584781e09e1918f5c745e42039ffe5cb813742)
+
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/26868435290
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- actool
+
+---
+
+actool
+<pre>
+---- svg_source_bundle_does_not_emit_legacy_pdf_only_catalog stdout ----
+
+thread &#x27;svg_source_bundle_does_not_emit_legacy_pdf_only_catalog&#x27; (2687) panicked at tests/icon_bundle_e2e.rs:238:6:
+compile_icon_bundle: CoreSVG rasterization is only available on macOS
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- two_overlapping_glass_groups_compile_and_load stdout ----
+
+thread &#x27;two_overlapping_glass_groups_compile_and_load&#x27; (2689) panicked at tests/icon_bundle_e2e.rs:238:6:
+compile_icon_bundle: CoreSVG rasterization is only available on macOS
+
+failures:
+    svg_source_bundle_does_not_emit_legacy_pdf_only_catalog
+    two_overlapping_glass_groups_compile_and_load
+
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.25s
+
+error: test failed, to rerun pass `--test icon_bundle_e2e`</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- actool
+
+---
+
+actool
+<pre>
+---- svg_source_bundle_does_not_emit_legacy_pdf_only_catalog stdout ----
+
+thread &#x27;svg_source_bundle_does_not_emit_legacy_pdf_only_catalog&#x27; (2688) panicked at tests/icon_bundle_e2e.rs:238:6:
+compile_icon_bundle: CoreSVG rasterization is only available on macOS
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- two_overlapping_glass_groups_compile_and_load stdout ----
+
+thread &#x27;two_overlapping_glass_groups_compile_and_load&#x27; (2690) panicked at tests/icon_bundle_e2e.rs:238:6:
+compile_icon_bundle: CoreSVG rasterization is only available on macOS
+
+failures:
+    svg_source_bundle_does_not_emit_legacy_pdf_only_catalog
+    two_overlapping_glass_groups_compile_and_load
+
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s
+
+error: test failed, to rerun pass `--test icon_bundle_e2e`</pre>
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- element-desktop
+
+  :white_check_mark: 3 packages built:
+
+- actool
+- rectangle
+- stats
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- actool
+- element-desktop
+- rectangle
+- stats
