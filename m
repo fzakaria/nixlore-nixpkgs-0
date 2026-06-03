@@ -1,36 +1,24 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agkozak-zsh-prompt: switch to finalAttrs
-Date: Wed, 03 Jun 2026 18:53:42 +0000
-Message-ID: <527688.c4615735542@nixpkgs.nixlore.dev>
-In-Reply-To: <527688@nixpkgs.nixlore.dev>
-References: <527688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] github-desktop: link libexec/git-core into git wrapper
+Date: Wed, 03 Jun 2026 18:56:43 +0000
+Message-ID: <527690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527688#issuecomment-4615735542
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527690
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #524960.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 527688`
-Commit: [`183016e9ef2cb88c0f7ab1aff11254a9946dc718`](https://github.com/NixOS/nixpkgs/commit/183016e9ef2cb88c0f7ab1aff11254a9946dc718) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/183016e9ef2cb88c0f7ab1aff11254a9946dc718..pull/527688/head))
-Merge: [`db286bffd237b08a4c7e5987ccde163624b366da`](https://github.com/NixOS/nixpkgs/commit/db286bffd237b08a4c7e5987ccde163624b366da)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26905881987
-
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/527690
+base-commit: 2736f0d23ff9f690e5fc55c6ac4eae4040a234d0
