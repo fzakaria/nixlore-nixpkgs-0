@@ -1,35 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/31] hydralauncher: 3.9.8 -> 3.9.9
-Date: Wed, 03 Jun 2026 06:17:58 +0000
-Message-ID: <527424.patch.97e42ebee3c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/31] irpf: 2026-1.3 -> 2026-1.4
+Date: Wed, 03 Jun 2026 06:17:59 +0000
+Message-ID: <527424.patch.7905c0a8b684@nixpkgs.nixlore.dev>
 In-Reply-To: <527424@nixpkgs.nixlore.dev>
 References: <527424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527424/commits/97e42ebee3c88727280697547399b6d142073137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527424/commits/7905c0a8b6847d505788988cdb7a317746df49f0
 X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hydralauncher/package.nix | 4 ++--
+ pkgs/by-name/ir/irpf/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hydralauncher/package.nix b/pkgs/by-name/hy/hydralauncher/package.nix
-index 025ae112855f..099a9105b57b 100644
---- a/pkgs/by-name/hy/hydralauncher/package.nix
-+++ b/pkgs/by-name/hy/hydralauncher/package.nix
-@@ -6,10 +6,10 @@
- }:
- let
-   pname = "hydralauncher";
--  version = "3.9.8";
-+  version = "3.9.9";
-   src = fetchurl {
-     url = "https://github.com/hydralauncher/hydra/releases/download/v${version}/hydralauncher-${version}.AppImage";
--    hash = "sha256-jKhmcHfi3QuihTxIX73QRLfs8K7iH+lKxhCNpKJsumk=";
-+    hash = "sha256-ZdrsEyJkenQbWTYEsgSaiMPx3JksHwjwti3HSb21iOw=";
-   };
+diff --git a/pkgs/by-name/ir/irpf/package.nix b/pkgs/by-name/ir/irpf/package.nix
+index 219d98f0d49b..39deddd2273a 100644
+--- a/pkgs/by-name/ir/irpf/package.nix
++++ b/pkgs/by-name/ir/irpf/package.nix
+@@ -17,7 +17,7 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "irpf";
+-  version = "2026-1.3";
++  version = "2026-1.4";
  
-   appimageContents = appimageTools.extractType2 { inherit pname src version; };
+   # https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf
+   # Para outros sistemas operacionais -> Multi
+@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     in
+     fetchzip {
+       url = "https://downloadirpf.receita.fazenda.gov.br/irpf/${year}/irpf/arquivos/IRPF${finalAttrs.version}.zip";
+-      hash = "sha256-5CX+HaIfQRoeWQHvXTGBhqRAaCM7UH2Duq8+6+3Ai7o=";
++      hash = "sha256-tPIu1nt1FtGyjM1vnzAHenjlKeAKJfqPus+XsP2CH5g=";
+     };
+ 
+   nativeBuildInputs = [
