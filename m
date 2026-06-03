@@ -1,63 +1,32 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "AprilNEA" <AprilNEA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.azure-applicationinsights: migrate to pyproject
-Date: Wed, 03 Jun 2026 15:56:57 +0000
-Message-ID: <527631.c4614300142@nixpkgs.nixlore.dev>
-In-Reply-To: <527631@nixpkgs.nixlore.dev>
-References: <527631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openlogi: init at 0.4.1
+Date: Wed, 03 Jun 2026 15:57:48 +0000
+Message-ID: <527640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527631#issuecomment-4614300142
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527640
+X-GitHub-Login: AprilNEA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Adds `openlogi` — a native, local-first alternative to Logitech Options+ for Logitech HID++ peripherals (remap buttons, DPI, SmartShift). No account, no telemetry.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Upstream: https://github.com/AprilNEA/OpenLogi
 
-Command: `nixpkgs-review pr 527631`
-Commit: [`bce9800bed8e1a5a71a7d237c3621300882e9596`](https://github.com/NixOS/nixpkgs/commit/bce9800bed8e1a5a71a7d237c3621300882e9596) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bce9800bed8e1a5a71a7d237c3621300882e9596..pull/527631/head))
-Merge: [`864c13db6dcc9daba356e48a4a20ae998a044425`](https://github.com/NixOS/nixpkgs/commit/864c13db6dcc9daba356e48a4a20ae998a044425)
+A gpui GUI app packaged as an `.app`, following nixpkgs' `zed-editor` for the gpui specifics:
+- `gpui_platform/runtime_shaders` on darwin (the proprietary Metal shader compiler isn't available in the sandbox);
+- one `cargoHash` vendors the zed / wgpu / font-kit git forks gpui pulls in;
+- drops the repo's `.cargo/config.toml` (it forces `linker = /usr/bin/cc` + an Xcode `DEVELOPER_DIR`) and re-links `gpui-component-assets` so its `IconName` proc-macro finds the lucide SVGs.
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26895738191
+darwin-only for now (the upstream Linux port is WIP).
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-applicationinsights
-- python313Packages.azure-applicationinsights.dist
-- python314Packages.azure-applicationinsights
-- python314Packages.azure-applicationinsights.dist
+###### Things done
+- Built on **aarch64-darwin** (`nix-build -A openlogi`) — produces a working `OpenLogi.app`.
+- nixfmt-rfc-style clean.
+- Added myself (`aprilnea`) to `maintainers/maintainer-list.nix`.
+- Tested via `nix-build`; `passthru.updateScript` wired for future autobumps.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-applicationinsights
-- python313Packages.azure-applicationinsights.dist
-- python314Packages.azure-applicationinsights
-- python314Packages.azure-applicationinsights.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-applicationinsights
-- python313Packages.azure-applicationinsights.dist
-- python314Packages.azure-applicationinsights
-- python314Packages.azure-applicationinsights.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-applicationinsights
-- python313Packages.azure-applicationinsights.dist
-- python314Packages.azure-applicationinsights
-- python314Packages.azure-applicationinsights.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/527640
+base-commit: 22c78c0c759598074020618d6c0fd6f1641f26b8
