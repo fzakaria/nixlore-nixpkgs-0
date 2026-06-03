@@ -1,44 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dynarmic: 6.7.0-unstable-2026-05-19 -> 0-unstable-2026-09-26
-Date: Wed, 03 Jun 2026 00:15:43 +0000
-Message-ID: <527346.patch.67efa4391dda@nixpkgs.nixlore.dev>
-In-Reply-To: <527346@nixpkgs.nixlore.dev>
-References: <527346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pydantic-{ai-slim,graph}: 1.104.0 -> 1.105.0
+Date: Wed, 03 Jun 2026 00:16:16 +0000
+Message-ID: <527347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527346/commits/67efa4391dda4ec99f5dc98d4cf966684ee7fed5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527347
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dy/dynarmic/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+https://github.com/pydantic/pydantic-ai/compare/v1.104.0...v1.105.0
 
-diff --git a/pkgs/by-name/dy/dynarmic/package.nix b/pkgs/by-name/dy/dynarmic/package.nix
-index 408e0844bef1..47aded093e79 100644
---- a/pkgs/by-name/dy/dynarmic/package.nix
-+++ b/pkgs/by-name/dy/dynarmic/package.nix
-@@ -18,18 +18,16 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dynarmic";
--  version = "6.7.0-unstable-2026-05-19";
-+  version = "0-unstable-2026-09-26";
- 
-   src = fetchFromGitHub {
-     owner = "azahar-emu";
-     repo = "dynarmic";
--    rev = "c5f5b0d7fca772b7d2d4d8ba0975ce8653f4b055";
--    hash = "sha256-ecEVqQHP2pwyqAl1s1HKBxaqSLmfOdcQP2rKbla+RLM=";
-+    rev = "a46601580d5512d324104f985b5f0209dc980ddc";
-+    hash = "sha256-UbzPwYVt5rafA4ceHcYsQbBqX4HgGfPK1T4WWb10XBQ=";
-   };
- 
-   patches = [
--    # https://github.com/azahar-emu/dynarmic/pull/3
--    ./0001-xbyak-Fix-tests-when-using-newer-versions.patch
-   ];
- 
-   strictDeps = true;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527347
+base-commit: 9181d77eacee8774b1ed4b1055f6a7c560bc89d2
