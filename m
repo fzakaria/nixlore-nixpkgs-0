@@ -1,22 +1,15 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linuxPackages.nvidiaPackages: move the driver derivation into binaries.nix, find nvidia-settings data via XDG
-Date: Wed, 03 Jun 2026 16:21:11 +0000
-Message-ID: <519313.rc3350182866@nixpkgs.nixlore.dev>
-In-Reply-To: <519313.rc3325834752@nixpkgs.nixlore.dev>
-References: <519313@nixpkgs.nixlore.dev> <519313.rc3325834752@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.aarch64-multiplatform.helix
+Date: Wed, 03 Jun 2026 18:24:10 +0000
+Message-ID: <519240.c4615502331@nixpkgs.nixlore.dev>
+In-Reply-To: <519240@nixpkgs.nixlore.dev>
+References: <519240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#discussion_r3350182866
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519240#issuecomment-4615502331
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-> @@ -8,23 +6,26 @@ nvidia_x11: sha256:
->    zlib,
->    glibc,
->    versionCheckHook,
-> +  nvidia_x11,
-
-I took another look at the build process for nvidia-settings, and it appears that it does indeed use nvidia_x11 as a build dependency, rather than just modifying the hard-coded path.
+This should now be fixed via https://github.com/NixOS/nixpkgs/pull/519017.
