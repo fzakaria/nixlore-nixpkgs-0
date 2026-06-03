@@ -1,17 +1,15 @@
-From: "Quince-Pie" <Quince-Pie@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] nixos/steam: remove unnecessary bwrap wrapper
-Date: Wed, 03 Jun 2026 18:00:17 +0000
-Message-ID: <526859.r4421344954@nixpkgs.nixlore.dev>
-In-Reply-To: <526859@nixpkgs.nixlore.dev>
-References: <526859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-desktop: 3.5.11 -> 3.5.12
+Date: Wed, 03 Jun 2026 18:04:45 +0000
+Message-ID: <526844.merged.1780509885@nixpkgs.nixlore.dev>
+In-Reply-To: <526844@nixpkgs.nixlore.dev>
+References: <526844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526859#pullrequestreview-4421344954
-X-GitHub-Login: Quince-Pie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526844
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Quince-Pie <Quince-Pie@users.noreply.github.com>
+Merged into master as e8823fd2fbb6a52899ba8e90edebd9a4f9d8874e.
