@@ -1,27 +1,33 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] installIconsHook: init
-Date: Wed, 03 Jun 2026 22:30:13 +0000
-Message-ID: <527753.rc3352301342@nixpkgs.nixlore.dev>
-In-Reply-To: <527753.rc3352281738@nixpkgs.nixlore.dev>
-References: <527753@nixpkgs.nixlore.dev> <527753.rc3352281738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ultrastardx: 2026.5.0 -> 2026.6.0
+Date: Wed, 03 Jun 2026 22:30:32 +0000
+Message-ID: <527583.r4423271604@nixpkgs.nixlore.dev>
+In-Reply-To: <527583@nixpkgs.nixlore.dev>
+References: <527583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527753#discussion_r3352301342
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527583#pullrequestreview-4423271604
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/installIconsHook.section.md b/doc/hooks/installIconsHook.section.md
-> @@ -0,0 +1,165 @@
-> [...]
-> +An attribute set of icons to install, and the path to install them from.
-> +This path is relative to the current working directory, usually [`sourceRoot`](#var-stdenv-sourceRoot).
-> +
-> +There are specific attributes that are looked at by the hook, any others will be ignored.
-> +
-> +All of the attributes are optional, and do not need to all be filled in. Any combination is valid.
-> +
-> +The following attributes interpreted as PNG images. Setting the path to other formats may result in unpredicable behavior at realization time, or at closure runtime.
+Approved.
 
-https://imagemagick.org/identify
+Tested locally
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527583`
+Commit: `1a324a307b712fc8787c13913f8b74dd1941873a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ultrastardx
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
