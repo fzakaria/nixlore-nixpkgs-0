@@ -1,15 +1,15 @@
-From: "jmchapman" <jmchapman@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure zulip
-Date: Wed, 03 Jun 2026 12:01:16 +0000
-Message-ID: <525631.c4612084042@nixpkgs.nixlore.dev>
-In-Reply-To: <525631@nixpkgs.nixlore.dev>
-References: <525631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nocturne: clean up dependencies for version 1.2.1
+Date: Wed, 03 Jun 2026 12:01:50 +0000
+Message-ID: <525632.c4612088252@nixpkgs.nixlore.dev>
+In-Reply-To: <525632@nixpkgs.nixlore.dev>
+References: <525632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525631#issuecomment-4612084042
-X-GitHub-Login: jmchapman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525632#issuecomment-4612088252
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#526892 is an open PR that hasn't been reviewed or merged. Hopefully when merged it would close this issue but until then the issue still exists.
+I took the liberty of undoing all the attribute reordering and whitespace changes, since that diff noise drowned out the salient changes
