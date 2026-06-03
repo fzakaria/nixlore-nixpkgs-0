@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] gmic: 3.6.3 -> 3.7.6
-Date: Wed, 03 Jun 2026 10:08:49 +0000
-Message-ID: <527502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cimg: 3.6.3 -> 3.7.6
+Date: Wed, 03 Jun 2026 10:08:50 +0000
+Message-ID: <527502.patch.631719be2c50@nixpkgs.nixlore.dev>
+In-Reply-To: <527502@nixpkgs.nixlore.dev>
+References: <527502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527502/commits/631719be2c50f45282b833894d6a226705db81e5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526547.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://github.com/GreycLab/CImg/compare/v.3.6.3...v.3.7.6
+(cherry picked from commit 42b75c879b895b41210ff517efeb1ef66582e3fa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527502
-base-commit: 0094a214458b1b4ee54e4dbfdcd946071d079cab
+ pkgs/by-name/ci/cimg/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cimg/package.nix b/pkgs/by-name/ci/cimg/package.nix
+index 9aca84ce0340..5b80cab7dbc5 100644
+--- a/pkgs/by-name/ci/cimg/package.nix
++++ b/pkgs/by-name/ci/cimg/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cimg";
+-  version = "3.6.3";
++  version = "3.7.6";
+ 
+   src = fetchFromGitHub {
+     owner = "GreycLab";
+     repo = "CImg";
+     tag = "v.${finalAttrs.version}";
+-    hash = "sha256-X99t7X6Z1OssRrcYSJdj/ptfn0Q7ocSzf1z6bzMdT1Q=";
++    hash = "sha256-7VZU1/iZH0mtnWaPLRXXYRmpv1tbHKlTglQXIFaocWs=";
+   };
+ 
+   outputs = [
