@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsasl: 2.2.2 -> 2.2.3
-Date: Wed, 03 Jun 2026 17:59:45 +0000
-Message-ID: <519990.c4615304713@nixpkgs.nixlore.dev>
-In-Reply-To: <519990@nixpkgs.nixlore.dev>
-References: <519990@nixpkgs.nixlore.dev>
+Subject: Re: nixos/jitterentropy-rngd: crashes on startup due to seccomp blocking mlock
+Date: Wed, 03 Jun 2026 18:00:34 +0000
+Message-ID: <519723.c4615311585@nixpkgs.nixlore.dev>
+In-Reply-To: <519723@nixpkgs.nixlore.dev>
+References: <519723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519990#issuecomment-4615304713
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519723#issuecomment-4615311585
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #527672
+Should be fixed already: https://github.com/NixOS/nixpkgs/pull/526819
