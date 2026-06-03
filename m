@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygti: refactor
-Date: Wed, 03 Jun 2026 01:40:10 +0000
-Message-ID: <525848.reopened.1780450810@nixpkgs.nixlore.dev>
-In-Reply-To: <525848@nixpkgs.nixlore.dev>
-References: <525848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libgphoto2: 2.5.33 -> 2.5.34
+Date: Wed, 03 Jun 2026 06:01:55 +0000
+Message-ID: <526032.merged.1780466515@nixpkgs.nixlore.dev>
+In-Reply-To: <526032@nixpkgs.nixlore.dev>
+References: <526032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525848
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526032
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 787f7951c2b54cdaadc3989c9631174b85c7ae55.
