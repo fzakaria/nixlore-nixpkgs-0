@@ -1,56 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/91] python3Packages.pywmspro: 0.3.4 -> 0.3.5
-Date: Wed, 03 Jun 2026 02:53:35 +0000
-Message-ID: <527384.patch.3119aa934015@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/91] python3Packages.qingping-ble: 1.1.1 -> 1.1.5
+Date: Wed, 03 Jun 2026 02:53:36 +0000
+Message-ID: <527384.patch.787f5a1fdd89@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/3119aa9340159b0f4a1127071041493ac1878f83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/787f5a1fdd89183eb17ec6f778689f8aae400c63
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mback2k/pywmspro/releases/tag/0.3.5
----
- pkgs/development/python-modules/pywmspro/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Diff: https://github.com/bluetooth-devices/qingping-ble/compare/v1.1.1...v1.1.5
 
-diff --git a/pkgs/development/python-modules/pywmspro/default.nix b/pkgs/development/python-modules/pywmspro/default.nix
-index 91e3537a43e3..39209509a011 100644
---- a/pkgs/development/python-modules/pywmspro/default.nix
-+++ b/pkgs/development/python-modules/pywmspro/default.nix
-@@ -7,16 +7,16 @@
-   aiohttp,
- }:
+Changelog: https://github.com/Bluetooth-Devices/qingping-ble/blob/v1.1.5/CHANGELOG.md
+---
+ pkgs/development/python-modules/qingping-ble/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/qingping-ble/default.nix b/pkgs/development/python-modules/qingping-ble/default.nix
+index 351a4aa97b6e..771ac965e82e 100644
+--- a/pkgs/development/python-modules/qingping-ble/default.nix
++++ b/pkgs/development/python-modules/qingping-ble/default.nix
+@@ -12,14 +12,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pywmspro";
--  version = "0.3.4";
-+  version = "0.3.5";
+ buildPythonPackage (finalAttrs: {
+   pname = "qingping-ble";
+-  version = "1.1.1";
++  version = "1.1.5";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "mback2k";
-     repo = "pywmspro";
--    tag = version;
--    hash = "sha256-vEuJPJrGJffnk7FogcOXEiYNnciAFkzgAeJkjWZWt4M=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-01jXkSZfmBIzrz0B/4/KLcAU4jUQGDfle4sE4saraJo=";
+     owner = "bluetooth-devices";
+     repo = "qingping-ble";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cLlb/VwyQzpoP/Dqh0LOQZFq8E/9k5o6CeGRj+RUGv8=";
++    hash = "sha256-mUlOSagQADaHDiJkyFdEz3voh8a/zGb1RwqCI3PywYU=";
    };
  
-   build-system = [
-@@ -32,9 +32,10 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "wmspro" ];
- 
-   meta = {
-+    changelog = "https://github.com/mback2k/pywmspro/releases/tag/${finalAttrs.src.tag}";
-     description = "Python library for WMS WebControl pro API";
-     homepage = "https://github.com/mback2k/pywmspro";
-     license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.jamiemagee ];
-   };
--}
-+})
+   build-system = [ poetry-core ];
