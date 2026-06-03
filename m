@@ -1,17 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.difftastic-nvim: init at 0.0.9
-Date: Wed, 03 Jun 2026 02:31:32 +0000
-Message-ID: <526605.r4415034756@nixpkgs.nixlore.dev>
-In-Reply-To: <526605@nixpkgs.nixlore.dev>
-References: <526605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmlinux-to-elf: 0-unstable-2024-07-20 -> 1.4.0
+Date: Wed, 03 Jun 2026 02:33:15 +0000
+Message-ID: <526979.c4608601271@nixpkgs.nixlore.dev>
+In-Reply-To: <526979@nixpkgs.nixlore.dev>
+References: <526979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526605#pullrequestreview-4415034756
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526979#issuecomment-4608601271
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7012
