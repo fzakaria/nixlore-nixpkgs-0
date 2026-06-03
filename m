@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lasantosr" <lasantosr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: add patches for user limit and free banner removal
-Date: Wed, 03 Jun 2026 08:35:47 +0000
-Message-ID: <527064.c4610514858@nixpkgs.nixlore.dev>
-In-Reply-To: <527064@nixpkgs.nixlore.dev>
-References: <527064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intelli-shell: 3.4.1 -> 3.4.2
+Date: Wed, 03 Jun 2026 08:36:05 +0000
+Message-ID: <527470.r4416824641@nixpkgs.nixlore.dev>
+In-Reply-To: <527470@nixpkgs.nixlore.dev>
+References: <527470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527064#issuecomment-4610514858
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527470#pullrequestreview-4416824641
+X-GitHub-Login: lasantosr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #527477
+Approved.
+
+Reviewed-by: lasantosr <lasantosr@users.noreply.github.com>
