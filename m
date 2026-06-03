@@ -1,50 +1,53 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eden: 0.2.0 -> 0.2.1
-Date: Wed, 03 Jun 2026 18:58:15 +0000
-Message-ID: <527691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eden: 0.2.0 -> 0.2.1
+Date: Wed, 03 Jun 2026 18:58:16 +0000
+Message-ID: <527691.patch.d6d8ad57e553@nixpkgs.nixlore.dev>
+In-Reply-To: <527691@nixpkgs.nixlore.dev>
+References: <527691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527691/commits/d6d8ad57e5538e6a506075d1ea9d01b8dc921abb
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @crueter
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527691
-base-commit: 82be2412cdbf660fd63e23b304c409f5541374dd
+ pkgs/by-name/ed/eden/package.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/ed/eden/package.nix b/pkgs/by-name/ed/eden/package.nix
+index 67bc9cae1607..179f7ec5d6f8 100644
+--- a/pkgs/by-name/ed/eden/package.nix
++++ b/pkgs/by-name/ed/eden/package.nix
+@@ -57,27 +57,16 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "eden";
+-  version = "0.2.0";
++  version = "0.2.1";
+ 
+   src = fetchFromGitea {
+     domain = "git.eden-emu.dev";
+     owner = "eden-emu";
+     repo = "eden";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Q/tJP6AHAtW9AXn9G+8dF4oTlKDfNHN4cuTKXtYq0T8=";
++    hash = "sha256-79/JmIRWysoc3psJqMFyiNc2gjTY4VhJfdNaiTvisMk=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # httplib uses `SameMinorVersion` compatibility for its CMake files which
+-      # makes it reject the nixpkgs version which is newer
+-      name = "revert-httplib-version-specification.patch";
+-      url = "https://git.eden-emu.dev/eden-emu/eden/commit/9c13c71da8dcc37d03fc53bc3bc16978a65fd8f2.patch";
+-      hash = "sha256-g7q40BDb9TKE8eudBS7Smajq5EYCzxSemZgsl2ialJo=";
+-      revert = true;
+-    })
+-  ];
+-
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
