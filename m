@@ -1,55 +1,71 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/91] python3Packages.inkbird-ble: 1.3.0 -> 1.4.4
-Date: Wed, 03 Jun 2026 02:53:15 +0000
-Message-ID: <527384.patch.185ac10e0f23@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/91] python3Packages.iometer: 0.4.0 -> 1.0.1
+Date: Wed, 03 Jun 2026 02:53:16 +0000
+Message-ID: <527384.patch.c682a599a8d4@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/185ac10e0f2343b8f17478ba5a067c6320982d38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/c682a599a8d4a7bf869e5374dbe373bc74de002c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Bluetooth-Devices/inkbird-ble/blob/v1.4.4/CHANGELOG.md
+https://github.com/iometer-gmbh/iometer.py/releases/tag/1.0.1
 ---
- .../python-modules/inkbird-ble/default.nix           | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../development/python-modules/iometer/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/inkbird-ble/default.nix b/pkgs/development/python-modules/inkbird-ble/default.nix
-index 11110eaee344..46f4d840756b 100644
---- a/pkgs/development/python-modules/inkbird-ble/default.nix
-+++ b/pkgs/development/python-modules/inkbird-ble/default.nix
-@@ -12,16 +12,16 @@
-   sensor-state-data,
+diff --git a/pkgs/development/python-modules/iometer/default.nix b/pkgs/development/python-modules/iometer/default.nix
+index a8572074f6f1..932fe4fc0e8d 100644
+--- a/pkgs/development/python-modules/iometer/default.nix
++++ b/pkgs/development/python-modules/iometer/default.nix
+@@ -1,5 +1,6 @@
+ {
+   aiohttp,
++  aiohttp-sse-client,
+   aioresponses,
+   buildPythonPackage,
+   fetchFromGitHub,
+@@ -10,22 +11,23 @@
+   yarl,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "inkbird-ble";
--  version = "1.3.0";
-+  version = "1.4.4";
+   pname = "iometer";
+-  version = "0.4.0";
++  version = "1.0.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Bluetooth-Devices";
-     repo = "inkbird-ble";
+     owner = "iometer-gmbh";
+     repo = "iometer.py";
 -    tag = "v${version}";
--    hash = "sha256-e5bRq4XIcHaAAUXxdBeaZMNPDRWlS1QeD/9v7W0QeB4=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-URmWIsWoPctuYtSLeX8AU4ml6o9c5BH6YgqCINppQdk=";
+-    hash = "sha256-FO9IwBXGIBh522JaaATjxo93zbGwnB+Y9dy7724d1Rw=";
++    tag = finalAttrs.version;
++    hash = "sha256-ksf/nZHv4/JRHo5OrFp6lgPF62DD37ELFfUVkL+TDEo=";
    };
  
    build-system = [ poetry-core ];
-@@ -44,8 +44,8 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     aiohttp
++    aiohttp-sse-client
+     yarl
+   ];
+ 
+@@ -42,10 +44,10 @@ buildPythonPackage rec {
+   ];
+ 
    meta = {
-     description = "Library for Inkbird BLE devices";
-     homepage = "https://github.com/Bluetooth-Devices/inkbird-ble";
--    changelog = "https://github.com/Bluetooth-Devices/inkbird-ble/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/Bluetooth-Devices/inkbird-ble/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+-    changelog = "https://github.com/iometer-gmbh/iometer.py/releases/tag/${src.tag}";
++    changelog = "https://github.com/iometer-gmbh/iometer.py/releases/tag/${finalAttrs.src.tag}";
+     description = "Python client for interacting with IOmeter devices over HTTP";
+     homepage = "https://github.com/iometer-gmbh/iometer.py";
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
+     maintainers = with lib.maintainers; [ dotlambda ];
    };
 -}
 +})
