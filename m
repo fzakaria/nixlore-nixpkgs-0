@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hatchling: 1.29.0 -> 1.30.1
-Date: Wed, 03 Jun 2026 02:25:26 +0000
-Message-ID: <527367.merged.1780453526@nixpkgs.nixlore.dev>
-In-Reply-To: <527367@nixpkgs.nixlore.dev>
-References: <527367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vicinae: 0.21.0 -> 0.21.3
+Date: Wed, 03 Jun 2026 02:27:58 +0000
+Message-ID: <527375.r4415025761@nixpkgs.nixlore.dev>
+In-Reply-To: <527375@nixpkgs.nixlore.dev>
+References: <527375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527367
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527375#pullrequestreview-4415025761
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ac5c2ee00ad0134ca9e7fb0c1a984fe9ff014196.
+Approved.
+
+Built and tested on x86_64-linux, everything seems fine.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
