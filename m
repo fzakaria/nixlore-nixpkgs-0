@@ -1,48 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/91] python3Packages.matter-python-client: 0.6.8 -> 0.8.0
-Date: Wed, 03 Jun 2026 02:53:25 +0000
-Message-ID: <527384.patch.00719366e4f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/91] python3Packages.onvif-zeep-async: 4.0.4 -> 4.1.1
+Date: Wed, 03 Jun 2026 02:53:26 +0000
+Message-ID: <527384.patch.ec9829f8e427@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/00719366e4f93ccd77b2560a35a20442bac3aafb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/ec9829f8e42793c0966f5557611a94f899783e62
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matter-js/matterjs-server/compare/v0.6.8...v0.8.0
+https://github.com/openvideolibs/python-onvif-zeep-async/releases/tag/v4.1.1
 ---
- .../python-modules/matter-python-client/default.nix          | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/onvif-zeep-async/default.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matter-python-client/default.nix b/pkgs/development/python-modules/matter-python-client/default.nix
-index 31a8b90d8816..70613b245faa 100644
---- a/pkgs/development/python-modules/matter-python-client/default.nix
-+++ b/pkgs/development/python-modules/matter-python-client/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/onvif-zeep-async/default.nix b/pkgs/development/python-modules/onvif-zeep-async/default.nix
+index 6cee4bfa2f75..9be3c675d3b0 100644
+--- a/pkgs/development/python-modules/onvif-zeep-async/default.nix
++++ b/pkgs/development/python-modules/onvif-zeep-async/default.nix
+@@ -9,18 +9,23 @@
+   zeep,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "matter-python-client";
--  version = "0.6.8";
-+  version = "0.8.0";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "onvif-zeep-async";
+-  version = "4.0.4";
++  version = "4.1.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "matter-js";
-     repo = "matterjs-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EfngXyT802jG6zjCpOIUwKZG4MUJ/DLIsIHDEwwQ+XI=";
-+    hash = "sha256-AjCfPovhYKUeU4Xrsh6uL0pPG+ja0n+efFTbwre83m4=";
+     owner = "openvideolibs";
+     repo = "python-onvif-zeep-async";
+-    tag = "v${version}";
+-    hash = "sha256-IZ48CB4+C+XS/Qt51hohurdQoJ1uANus/PodtZ9ZpCY=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-RpQakXzJ52OkKZP2RTabpCTFRC+JeNqURI3+Nz3Kips=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/python_client";
-@@ -61,6 +61,7 @@ buildPythonPackage (finalAttrs: {
-   ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools>=82.0.1" setuptools
++  '';
++
+   build-system = [ setuptools ];
  
+   dependencies = [
+@@ -39,9 +44,9 @@ buildPythonPackage rec {
    meta = {
-+    changelog = "https://github.com/matter-js/matterjs-server/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "Python Client for the OHF Matter Server";
-     homepage = "https://github.com/matter-js/matterjs-server/tree/main/python_client";
-     license = lib.licenses.asl20;
+     description = "ONVIF Client Implementation in Python";
+     homepage = "https://github.com/hunterjm/python-onvif-zeep-async";
+-    changelog = "https://github.com/openvideolibs/python-onvif-zeep-async/releases/tag/${src.tag}";
++    changelog = "https://github.com/openvideolibs/python-onvif-zeep-async/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "onvif-cli";
+   };
+-}
++})
