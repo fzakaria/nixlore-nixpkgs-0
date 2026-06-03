@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "antaz" <antaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima-full: 2.1.1 -> 2.1.2
-Date: Wed, 03 Jun 2026 11:06:38 +0000
-Message-ID: <526749.merged.1780484798@nixpkgs.nixlore.dev>
-In-Reply-To: <526749@nixpkgs.nixlore.dev>
-References: <526749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc: 0.9.7 -> 0.20.0
+Date: Wed, 03 Jun 2026 11:15:33 +0000
+Message-ID: <526832.c4611745825@nixpkgs.nixlore.dev>
+In-Reply-To: <526832@nixpkgs.nixlore.dev>
+References: <526832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526749
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526832#issuecomment-4611745825
+X-GitHub-Login: antaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4aea37f8d52c708bb87a1ba5ae100fcbca6efbb0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526832`
+Commit: `c270fe249df5258b2d40771465a67e1794f808fb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- labwc
