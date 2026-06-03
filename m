@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] precious: 0.10.2 -> 0.11.0
-Date: Wed, 03 Jun 2026 15:12:23 +0000
-Message-ID: <527616.patch.80c4a4de1f38@nixpkgs.nixlore.dev>
-In-Reply-To: <527616@nixpkgs.nixlore.dev>
-References: <527616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] mautrix-telegram: migrate to Go-based bridgev2 bridge
+Date: Wed, 03 Jun 2026 15:12:26 +0000
+Message-ID: <527617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527616/commits/80c4a4de1f3866b7118ac52edc5017b90d024886
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527617
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/precious/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+just copy paste #510662 fixing the merge conflicts to be able to patch nixos-unstable easily
 
-diff --git a/pkgs/by-name/pr/precious/package.nix b/pkgs/by-name/pr/precious/package.nix
-index f6af8691cf40..fb92b69b50a5 100644
---- a/pkgs/by-name/pr/precious/package.nix
-+++ b/pkgs/by-name/pr/precious/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "precious";
--  version = "0.10.2";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "houseabsolute";
-     repo = "precious";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Yst+Z64WdgAfCbtt8R7ATzvUEY772ndtptyvFf/UkAk=";
-+    hash = "sha256-3pZ1OA1VxM1aMP1kyMzN7vlqvEQmo6kw0JBusmt8vwE=";
-   };
- 
--  cargoHash = "sha256-DRR1EQIbJWDzBAZIXhUk0oQ24SvPwamWh5tsUkeBdqs=";
-+  cargoHash = "sha256-tOkd++KxroZyFMSf9abYKiz/OTlAEyB3Wn1BzQPrX2k=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527617
+base-commit: 0b7b2aae364289f93d26fbc53037ec4304b5f3df
