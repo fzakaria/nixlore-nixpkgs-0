@@ -1,52 +1,31 @@
-From: "andrinoff" <andrinoff@users.noreply.github.com>
+From: "Drew Smirnoff" <me@andrinoff.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matcha: fix build by using buildGoLatestModule
-Date: Wed, 03 Jun 2026 13:09:17 +0000
-Message-ID: <527552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix: use buildGoLatestModule for matcha
+Date: Wed, 03 Jun 2026 13:09:18 +0000
+Message-ID: <527552.patch.e3861183e96e@nixpkgs.nixlore.dev>
+In-Reply-To: <527552@nixpkgs.nixlore.dev>
+References: <527552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527552/commits/e3861183e96e92bcc96bbab5fbe6c94ef54b26eb
 X-GitHub-Login: andrinoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed `buildGoModule` to `buildLatestGoModule` for matcha to be built on the latest Go version.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-cc @isabelroses
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527552
-base-commit: 56512ae9293619a89136121ea994fdd9dbd4794b
+ pkgs/by-name/ma/matcha/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ma/matcha/package.nix b/pkgs/by-name/ma/matcha/package.nix
+index d53765f5df02..aebae96a5f20 100644
+--- a/pkgs/by-name/ma/matcha/package.nix
++++ b/pkgs/by-name/ma/matcha/package.nix
+@@ -10,7 +10,7 @@
+   versionCheckHook,
+ }:
+ 
+-buildGoModule (finalAttrs: {
++buildLatestGoModule (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "matcha";
