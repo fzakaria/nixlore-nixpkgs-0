@@ -1,70 +1,68 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] home-assistant-custom-lovelace-modules.weather-radar-card: init at 3.6.5
-Date: Wed, 03 Jun 2026 15:00:24 +0000
-Message-ID: <527609.patch.66cb67228c6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.blitzortung: init at 1.5.0
+Date: Wed, 03 Jun 2026 15:00:25 +0000
+Message-ID: <527609.patch.b8f04839e9f3@nixpkgs.nixlore.dev>
 In-Reply-To: <527609@nixpkgs.nixlore.dev>
 References: <527609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527609/commits/66cb67228c6af97fbeee76055e8555b1fb4c9e41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527609/commits/b8f04839e9f39e02300429aaa8ab13d3e53f5b88
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../weather-radar-card/package.nix            | 45 +++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
+ .../custom-components/blitzortung/package.nix | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/blitzortung/package.nix
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/blitzortung/package.nix b/pkgs/servers/home-assistant/custom-components/blitzortung/package.nix
 new file mode 100644
-index 000000000000..8e1bfacc40e1
+index 000000000000..3982a1142782
 --- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/servers/home-assistant/custom-components/blitzortung/package.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
-+  buildNpmPackage,
++  buildHomeAssistantComponent,
 +  fetchFromGitHub,
-+  nix-update-script,
++  paho-mqtt,
++  pytest-homeassistant-custom-component,
++  pytestCheckHook,
 +}:
 +
-+buildNpmPackage (finalAttrs: {
-+  pname = "weather-radar-card";
-+  version = "3.6.5";
++buildHomeAssistantComponent (finalAttrs: {
++  owner = "mrk-its";
++  domain = "blitzortung";
++  version = "1.5.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "jpettitt";
-+    repo = "weather-radar-card";
++    owner = "mrk-its";
++    repo = "homeassistant-blitzortung";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-D+aWTcUOVkt99mdl3q1VahJKXDBIbh6RX3psYsjnTLo=";
++    hash = "sha256-hed7XBBV7LID12Md0FWA0KkAjEH0RB7MQ1XJOm0W3sw=";
 +  };
 +
-+  npmDepsFetcherVersion = 2;
-+  npmFlags = [ "--legacy-peer-deps" ];
-+  npmDepsHash = "sha256-S3PZOcKBseohCKOUSRFCQj6fAJTrZLRD5916iB35rrc=";
++  dependencies = [
++    paho-mqtt
++  ];
 +
-+  installPhase = ''
-+    runHook preInstall
++  nativeCheckInputs = [
++    pytest-homeassistant-custom-component
++    pytestCheckHook
++  ];
 +
-+    mkdir $out
-+    shopt -s extglob
-+    cp -r dist/!(*.gz) $out/
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  __structuredAttrs = true;
++  disabledTests = [
++    # 2026.5.0 compat issue
++    "test_connect_with_server_stats"
++  ];
 +
 +  meta = {
-+    description = "Rrain radar card using the tiled images from RainViewer";
-+    homepage = "https://github.com/jpettitt/weather-radar-card";
-+    changelog = "https://github.com/jpettitt/weather-radar-card/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    description = "Custom Component for fetching lightning data from blitzortung.org";
++    homepage = "https://github.com/mrk-its/homeassistant-blitzortung";
++    changelog = "https://github.com/mrk-its/homeassistant-blitzortung/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ hexa ];
-+    platforms = lib.platforms.linux;
 +  };
 +})
