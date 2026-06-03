@@ -1,15 +1,31 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adr-tools: switch to finalAttrs
-Date: Wed, 03 Jun 2026 20:00:26 +0000
-Message-ID: <527680.merged.1780516826@nixpkgs.nixlore.dev>
-In-Reply-To: <527680@nixpkgs.nixlore.dev>
-References: <527680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202606021 -> 0.1.202606031
+Date: Wed, 03 Jun 2026 20:00:31 +0000
+Message-ID: <527702.c4616234516@nixpkgs.nixlore.dev>
+In-Reply-To: <527702@nixpkgs.nixlore.dev>
+References: <527702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527680
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527702#issuecomment-4616234516
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2816c7e81aed15c4a5fc9dd75dcd597016520279.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527702`
+Commit: `dfbdba376cb7a52e2a9e6d3a1bc5df01f825489f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- prowler
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
