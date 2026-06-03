@@ -1,73 +1,72 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/91] python3Packages.dsmr-parser: 1.5 -> 1.7.0
-Date: Wed, 03 Jun 2026 02:53:56 +0000
-Message-ID: <527384.patch.c2f2b8674a4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/91] home-assistant.intents: 2026.5.5 -> 2026.6.1
+Date: Wed, 03 Jun 2026 02:53:57 +0000
+Message-ID: <527384.patch.cf9390a2aebc@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/c2f2b8674a4edf2016bc0a87c6339b0959017844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/cf9390a2aebc1f16f2b5ed3cb7531d0dccd55eb3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ndokter/dsmr_parser/compare/v.1.5...v1.7.0
-
-Changelog: https://github.com/ndokter/dsmr_parser/releases/tag/v1.7.0
+We hack around the missing release. I don't expect the actual relase to
+differ.
 ---
- .../python-modules/dsmr-parser/default.nix       | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+ pkgs/servers/home-assistant/intents.nix | 23 +++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dsmr-parser/default.nix b/pkgs/development/python-modules/dsmr-parser/default.nix
-index d9d95005fc8e..8f383bd1bb2b 100644
---- a/pkgs/development/python-modules/dsmr-parser/default.nix
-+++ b/pkgs/development/python-modules/dsmr-parser/default.nix
-@@ -3,25 +3,23 @@
-   buildPythonPackage,
-   dlms-cosem,
-   fetchFromGitHub,
--  pyserial,
--  pyserial-asyncio-fast,
+diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
+index cf44ab63cb3b..98b12fd38dbb 100644
+--- a/pkgs/servers/home-assistant/intents.nix
++++ b/pkgs/servers/home-assistant/intents.nix
+@@ -19,19 +19,37 @@
    pytestCheckHook,
-   pythonAtLeast,
--  pytz,
-+  serialx,
-   setuptools,
-   tailer,
  }:
  
++let
++  intents = fetchFromGitHub {
++    owner = "OHF-Voice";
++    repo = "intents";
++    rev = "4178d174018d408209879c44e98aa150335a1656";
++    hash = "sha256-xMH3lZaI4sSvicSMFaGCeYlcr5SrhA8nB/krrN0kyQo=";
++  };
++in
++
  buildPythonPackage (finalAttrs: {
-   pname = "dsmr-parser";
--  version = "1.5";
-+  version = "1.7.0";
+   pname = "home-assistant-intents";
+-  version = "2026.5.5";
++  version = "2026.6.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "ndokter";
-     repo = "dsmr_parser";
--    tag = "v.${finalAttrs.version}";
--    hash = "sha256-+dv9V06o1kI6pX/Bq05JmUUvW+KoqauLaWqY6xhs6PE=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-AnOnyvqmRRWYwJTeBLGgLSJT0/hkMXTmJQe8EJ6myFA=";
+     owner = "OHF-Voice";
+     repo = "intents-package";
+-    tag = finalAttrs.version;
++    # https://github.com/OHF-Voice/intents-package/issues/14
++    tag = "2026.5.5";
+     fetchSubmodules = true;
+     hash = "sha256-R6PPZSiDiFvB+lNxyuIHwMIgpQvVI0oqrucnw4jnYNU=";
    };
  
-   pythonRelaxDeps = [ "dlms_cosem" ];
-@@ -30,16 +28,12 @@ buildPythonPackage (finalAttrs: {
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '2026.5.5' '2026.6.1'
++
++    rm -rf intents
++    ln -sf ${intents} intents
++  '';
++
+   build-system = [
+     setuptools
  
-   dependencies = [
-     dlms-cosem
--    pyserial
--    pyserial-asyncio-fast
--    pytz
-+    serialx
-     tailer
-   ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  disabledTests = lib.optionals (pythonAtLeast "3.12") [ "test_receive_packet" ];
--
-   pythonImportsCheck = [ "dsmr_parser" ];
- 
-   meta = {
+@@ -63,6 +81,7 @@ buildPythonPackage (finalAttrs: {
+     changelog = "https://github.com/OHF-Voice/intents-package/releases/tag/${finalAttrs.src.tag}";
+     description = "Intents to be used with Home Assistant";
+     homepage = "https://github.com/OHF-Voice/intents-package";
++    # https://github.com/OHF-Voice/intents-package/issues/12
+     license = lib.licenses.cc-by-40;
+     teams = [ lib.teams.home-assistant ];
+   };
