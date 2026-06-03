@@ -1,46 +1,69 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/91] python3Packages.zha-quirks: disable failing tests
-Date: Wed, 03 Jun 2026 02:53:48 +0000
-Message-ID: <527384.patch.c4f87a9bd436@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/91] python3Packages.zha: 1.3.1 -> 1.4.1
+Date: Wed, 03 Jun 2026 02:53:49 +0000
+Message-ID: <527384.patch.5ba2d1ffb4d9@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/c4f87a9bd436c229423f62d3f92a0acc16670dc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/5ba2d1ffb4d9b02082590675f13b70f7500dcc44
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-API compat issue with zigpy 1.5.1.
+https://github.com/zigpy/zha/releases/tag/1.4.1
 ---
- .../python-modules/zha-quirks/default.nix            | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/zha/default.nix | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index 26ac23392425..90a188eec7ce 100644
---- a/pkgs/development/python-modules/zha-quirks/default.nix
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -46,13 +46,19 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
+index d494ad4ed2e2..8dcea3a357d6 100644
+--- a/pkgs/development/python-modules/zha/default.nix
++++ b/pkgs/development/python-modules/zha/default.nix
+@@ -21,9 +21,9 @@
+   zigpy-znp,
+ }:
  
-   disabledTests = [
-     # AssertionError: expected call not found
--    "test_moes"
-     "test_tuya_mcu_set_time"
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "zha";
+-  version = "1.3.1";
++  version = "1.4.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -31,14 +31,14 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "zigpy";
+     repo = "zha";
+-    tag = version;
+-    hash = "sha256-JYwTDD3YmHPgSSwFTGhoL9MY5SZ2jLBlgGqQDEnvF1k=";
++    tag = finalAttrs.version;
++    hash = "sha256-Jf8k/4z7eERiV2jwDzhV990sLBebasEKe5/0WbX1hYc=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail '"setuptools-git-versioning<3"' "" \
+-      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
++      --replace-fail 'dynamic = ["version"]' 'version = "${finalAttrs.version}"'
+   '';
+ 
+   build-system = [
+@@ -96,13 +96,11 @@ buildPythonPackage rec {
+     "test_gateway_startup_failure" # Failed first attempt, passed second, flaky
    ];
  
-   disabledTestPaths = [
--    # TypeError: unhashable type: 'dict'
--    "tests/test_quirks_v2.py"
-+    # function signature mismatch with zigpy 1.5.1
-+    "tests/test_tuya.py"
-+    "tests/test_tuya_builder.py"
-+    "tests/test_tuya_dimmer.py"
-+    "tests/test_tuya_rcbo.py"
-+    "tests/test_tuya_siren.py"
-+    "tests/test_tuya_spells.py"
-+    "tests/test_tuya_trv.py"
-+    "tests/test_tuya_valve.py"
-   ];
- 
-   pythonImportsCheck = [ "zhaquirks" ];
+-  disabledTestPaths = [ "tests/test_cluster_handlers.py" ];
+-
+   meta = {
+     description = "Zigbee Home Automation";
+     homepage = "https://github.com/zigpy/zha";
+-    changelog = "https://github.com/zigpy/zha/releases/tag/${version}";
++    changelog = "https://github.com/zigpy/zha/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
