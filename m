@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mesa: fix timeout on Darwin
-Date: Wed, 03 Jun 2026 11:14:34 +0000
-Message-ID: <519195.merged.1780485274@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 11:15:28 +0000
+Message-ID: <519195.c4611745130@nixpkgs.nixlore.dev>
 In-Reply-To: <519195@nixpkgs.nixlore.dev>
 References: <519195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519195
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519195#issuecomment-4611745130
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b94e1e30d470318118f06dd36e2531a8b784ba57.
+Successfully created backport PR for `release-26.05`:
+- #527517
