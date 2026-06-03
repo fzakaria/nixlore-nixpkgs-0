@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] async-cache: 1.1.1 -> 2.0.0
-Date: Wed, 03 Jun 2026 17:04:32 +0000
-Message-ID: <503618.closed.1780506272@nixpkgs.nixlore.dev>
-In-Reply-To: <503618@nixpkgs.nixlore.dev>
-References: <503618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libharu: 2.4.5 -> 2.4.6
+Date: Wed, 03 Jun 2026 17:46:47 +0000
+Message-ID: <503905.merged.1780508807@nixpkgs.nixlore.dev>
+In-Reply-To: <503905@nixpkgs.nixlore.dev>
+References: <503905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503618
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503905
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as fca45075c05360c0b530d71d053413d66a54536c.
