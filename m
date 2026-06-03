@@ -1,38 +1,25 @@
-From: "corps-fini" <corps-fini@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut2004: init at OldUnreal patch 3374-preview-23
-Date: Wed, 03 Jun 2026 14:24:54 +0000
-Message-ID: <519077.c4613391166@nixpkgs.nixlore.dev>
-In-Reply-To: <519077@nixpkgs.nixlore.dev>
-References: <519077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] linuxPackages.nvidiaPackages: move the driver derivation into binaries.nix, find nvidia-settings data via XDG
+Date: Wed, 03 Jun 2026 15:38:19 +0000
+Message-ID: <519313.rc3349867117@nixpkgs.nixlore.dev>
+In-Reply-To: <519313.rc3325835772@nixpkgs.nixlore.dev>
+References: <519313@nixpkgs.nixlore.dev> <519313.rc3325835772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519077#issuecomment-4613391166
-X-GitHub-Login: corps-fini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519313#discussion_r3349867117
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix b/pkgs/os-specific/linux/nvidia-x11/kernel-modules.nix
+> @@ -19,10 +19,14 @@ stdenv.mkDerivation {
+>  
+>    src =
+>      if open then
+> -      fetchFromGitHub {
+> +      fetchFromGithubOrNvidia {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+That still sounds like a hack and a bad idea, it means someone might try setting their own hashes; find the hash for open, then find the hash for modprobe and then suddenly get a build error when the old sources get cleaned up.
 
-Command: `nixpkgs-review pr 519077`
-Commit: `c12398f48d7f56cabdc4a74cd7fa4016f70b5cd1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ut2004 (ut2004Packages.game)
-- ut2004Packages.data
-- ut2004Packages.image
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ut2004 (ut2004Packages.game)
-- ut2004Packages.data
-- ut2004Packages.image
+You're free to offer it as a separate PR.
