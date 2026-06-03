@@ -1,84 +1,67 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caddy: 2.11.3 -> 2.11.4
-Date: Wed, 03 Jun 2026 04:56:27 +0000
-Message-ID: <527408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caddy: 2.11.3 -> 2.11.4
+Date: Wed, 03 Jun 2026 04:56:28 +0000
+Message-ID: <527408.patch.e7e7984e947e@nixpkgs.nixlore.dev>
+In-Reply-To: <527408@nixpkgs.nixlore.dev>
+References: <527408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527408/commits/e7e7984e947e6f41ceae21727cd74aa5fa269648
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/caddyserver/caddy/releases/tag/v2.11.4
-Diff: https://github.com/caddyserver/caddy/compare/v2.11.3...v2.11.4
-
-This release fixes four security issues, as per the changelog above.
+https://github.com/caddyserver/caddy/releases/tag/v2.11.4
 
 Fixes: GHSA-vcc4-2c75-vc9v (https://github.com/caddyserver/caddy/pull/7785)
-
-~~The `dist` repo doesn't seem to be getting updates until the day after or later of releases, so I've just jumped to the latest commit. Let me know if there's a better thing to do here, though.~~
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 527408`
-Commit: `ceb82b9eb1b6be0d42c3a1258bd48409cbef5bf8`
-
 ---
-### `x86_64-linux`
+ nixos/tests/caddy.nix             | 2 +-
+ pkgs/by-name/ca/caddy/package.nix | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-  :white_check_mark: 4 packages built:
-
-- caddy
-- styx
-- styx.lib
-- styx.themes
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- caddy
-- styx
-- styx.lib
-- styx.themes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/527408
-base-commit: 2a58bd531199178b655b1490fabdb7ec551c47b6
+diff --git a/nixos/tests/caddy.nix b/nixos/tests/caddy.nix
+index 0c5da462c021..c719a1b233b1 100644
+--- a/nixos/tests/caddy.nix
++++ b/nixos/tests/caddy.nix
+@@ -73,7 +73,7 @@
+           services.caddy = {
+             package = pkgs.caddy.withPlugins {
+               plugins = [ "github.com/caddyserver/replace-response@v0.0.0-20250618171559-80962887e4c6" ];
+-              hash = "sha256-kKWXpxEAn23yud8tcgw7FFOaxLjoodZ/cuM1239TRoY=";
++              hash = "sha256-0N/bQAM5yT6g9UAteWsfxofGcelmU/NDTroS2oL43Gs=";
+             };
+             configFile = pkgs.writeText "Caddyfile" ''
+               {
+diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
+index 25fe6c7df909..029ace9f9d28 100644
+--- a/pkgs/by-name/ca/caddy/package.nix
++++ b/pkgs/by-name/ca/caddy/package.nix
+@@ -11,12 +11,12 @@
+   versionCheckHook,
+ }:
+ let
+-  version = "2.11.3";
++  version = "2.11.4";
+   dist = fetchFromGitHub {
+     owner = "caddyserver";
+     repo = "dist";
+     tag = "v${version}";
+-    hash = "sha256-D1qI7TDJpSvtgpo1FsPZk6mpqRvRharFZ8soI7Mn3RE=";
++    hash = "sha256-oRQfQH1GKjAjVMj+dZo1f1+HOaOdJIyEfod0iGLYcc8=";
+   };
+ in
+ buildGoModule (finalAttrs: {
+@@ -27,10 +27,10 @@ buildGoModule (finalAttrs: {
+     owner = "caddyserver";
+     repo = "caddy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7Hgmo7ldDtbwl/acEY/4RNhSGnK/NNcXn+eIm1I8HKg=";
++    hash = "sha256-wzk8KRZfDCbbjRlBwkoKAoMjOhV4xF3yuXUueqtl1xM=";
+   };
+ 
+-  vendorHash = "sha256-QiZZxYsYFUneZ52TfFKQWJ42lmBofvUTZrHmDBuN2O4=";
++  vendorHash = "sha256-2GwSM7EKN9GwN6kte7CekpXIJ0vzHhhsnrs3TC6vTW4=";
+ 
+   ldflags = [
+     "-s"
