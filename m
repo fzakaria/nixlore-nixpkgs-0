@@ -1,22 +1,19 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hyprlandPlugins.hyprsplit
-Date: Wed, 03 Jun 2026 04:17:31 +0000
-Message-ID: <524892.c4609021296@nixpkgs.nixlore.dev>
-In-Reply-To: <524892@nixpkgs.nixlore.dev>
-References: <524892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/caddy: drop `withPlugins` test path
+Date: Wed, 03 Jun 2026 11:49:38 +0000
+Message-ID: <524860.r4418182604@nixpkgs.nixlore.dev>
+In-Reply-To: <524860@nixpkgs.nixlore.dev>
+References: <524860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524892#issuecomment-4609021296
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524860#pullrequestreview-4418182604
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tried the latest unstable revision of hyprsplit to build against.
+Approved.
 
-According to this issue on hyprsplit: https://github.com/shezdy/hyprsplit/issues/80
-We will have to wait until a new version of hyprland that has the development apis is released.
+Hit this while updating caddy. This is very fragile, definitely seems better to remove.
 
---- 
-
-If someone more knowledgeable about hyprland and its development can chime in and tell me if im wrong, that would be fantasic.
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
