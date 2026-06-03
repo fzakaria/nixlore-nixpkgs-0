@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] mapserver: 8.6.3 -> 8.6.4
-Date: Wed, 03 Jun 2026 07:20:04 +0000
-Message-ID: <527454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mapserver: 8.6.3 -> 8.6.4
+Date: Wed, 03 Jun 2026 07:20:05 +0000
+Message-ID: <527454.patch.08ef7275ad8b@nixpkgs.nixlore.dev>
+In-Reply-To: <527454@nixpkgs.nixlore.dev>
+References: <527454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527454/commits/08ef7275ad8bc6882bf7da6ef949c52783685802
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526947.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f97f28c74555e2373749252745418b2ebcc116ff)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527454
-base-commit: 6b316287bae2ee04c9b93c8c858d930fd07d7338
+ pkgs/by-name/ma/mapserver/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mapserver/package.nix b/pkgs/by-name/ma/mapserver/package.nix
+index 6d15836e8ad0..b075c21c6e20 100644
+--- a/pkgs/by-name/ma/mapserver/package.nix
++++ b/pkgs/by-name/ma/mapserver/package.nix
+@@ -30,13 +30,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mapserver";
+-  version = "8.6.3";
++  version = "8.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "MapServer";
+     repo = "MapServer";
+     rev = "rel-${lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version}";
+-    hash = "sha256-PVuoljsDXxDFSB+VVCEmOsSQw8fGR0RaFcaom+W5B2E=";
++    hash = "sha256-kqCP0QZ8gNqS54B8nL8M9Wr9WyMQnORCs42O1eiMtRw=";
+   };
+ 
+   nativeBuildInputs = [
