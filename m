@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "akotro" <akotro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flash-attn-3: init at 3.0.0-unstable-2026-06-02
-Date: Wed, 03 Jun 2026 23:48:44 +0000
-Message-ID: <527550.merged.1780530524@nixpkgs.nixlore.dev>
-In-Reply-To: <527550@nixpkgs.nixlore.dev>
-References: <527550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacetimedb: 2.2.0 -> 2.4.0
+Date: Wed, 03 Jun 2026 23:49:24 +0000
+Message-ID: <527510.r4423599163@nixpkgs.nixlore.dev>
+In-Reply-To: <527510@nixpkgs.nixlore.dev>
+References: <527510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527550
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527510#pullrequestreview-4423599163
+X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4906e6e985c38341c42ba8835203152ac01fc1e.
+Approved.
+
+Reviewed-by: akotro <akotro@users.noreply.github.com>
