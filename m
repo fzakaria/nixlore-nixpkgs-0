@@ -1,17 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aapt: switch to finalAttrs pattern
-Date: Wed, 03 Jun 2026 17:40:30 +0000
-Message-ID: <527619.r4421175431@nixpkgs.nixlore.dev>
-In-Reply-To: <527619@nixpkgs.nixlore.dev>
-References: <527619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovim-require-check-hook: discover modules from output
+Date: Wed, 03 Jun 2026 17:44:12 +0000
+Message-ID: <527642.c4615181323@nixpkgs.nixlore.dev>
+In-Reply-To: <527642@nixpkgs.nixlore.dev>
+References: <527642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527619#pullrequestreview-4421175431
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527642#issuecomment-4615181323
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+Is it the last PR that rebuilds all plugins? I want to avoid running nixpkgs-review on everything again...
