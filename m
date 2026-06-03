@@ -1,71 +1,74 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/91] python3Packages.upb-lib: 0.6.1 -> 0.7.2
-Date: Wed, 03 Jun 2026 02:53:41 +0000
-Message-ID: <527384.patch.b9ab8c9d32d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/91] python3Packages.ultraheat-api: 0.5.7 -> 0.6.0
+Date: Wed, 03 Jun 2026 02:53:42 +0000
+Message-ID: <527384.patch.45e82e61704a@nixpkgs.nixlore.dev>
 In-Reply-To: <527384@nixpkgs.nixlore.dev>
 References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/b9ab8c9d32d9b45a37bede547253ced552ee286f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/45e82e61704aa28f2f6267f57f62dfe7fbb32f3d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gwww/upb-lib/releases/tag/0.7.0
-https://github.com/gwww/upb-lib/releases/tag/0.7.1
-https://github.com/gwww/upb-lib/releases/tag/0.7.2
+https://github.com/vpathuis/ultraheat/releases/tag/v0.6.0
 ---
- .../python-modules/upb-lib/default.nix           | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ .../python-modules/ultraheat-api/default.nix  | 31 +++++++++++--------
+ 1 file changed, 18 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/upb-lib/default.nix b/pkgs/development/python-modules/upb-lib/default.nix
-index 49755902d145..aa7de4d10ca3 100644
---- a/pkgs/development/python-modules/upb-lib/default.nix
-+++ b/pkgs/development/python-modules/upb-lib/default.nix
-@@ -3,28 +3,28 @@
+diff --git a/pkgs/development/python-modules/ultraheat-api/default.nix b/pkgs/development/python-modules/ultraheat-api/default.nix
+index 4ac8ac49d2c0..638c63d9c90c 100644
+--- a/pkgs/development/python-modules/ultraheat-api/default.nix
++++ b/pkgs/development/python-modules/ultraheat-api/default.nix
+@@ -1,32 +1,37 @@
+ {
+   lib,
    buildPythonPackage,
-   fetchFromGitHub,
-   hatchling,
--  pyserial-asyncio-fast,
-   pytestCheckHook,
-   pytz,
+-  fetchPypi,
+-  pyserial,
++  fetchFromGitHub,
 +  serialx,
++  setuptools,
++  pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "upb-lib";
--  version = "0.6.1";
-+  version = "0.7.2";
-   pyproject = true;
+   pname = "ultraheat-api";
+-  version = "0.5.7";
+-  format = "setuptools";
++  version = "0.6.0";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "gwww";
-     repo = "upb-lib";
--    tag = version;
--    hash = "sha256-tjmsg8t2/WEjnRHyqN2lxsAgfISV1uAnhmq2dXAG15A=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-J7jE/r+NkuzZxI4EnECH0HSnje2RqkZanEL8L5rUP1k=";
+-  src = fetchPypi {
+-    pname = "ultraheat_api";
+-    inherit version;
+-    hash = "sha256-rRQTjV9hyUawMaXBgUx/d6pQjM8ffjcFJE2x08Cf4Gw=";
++  src = fetchFromGitHub {
++    owner = "vpathuis";
++    repo = "ultraheat";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Mw2BEm98FqD/bggABJu8jftwyMEik0+xtKHONoFVxhw=";
    };
  
-   build-system = [ hatchling ];
+-  propagatedBuildInputs = [ pyserial ];
++  build-system = [ setuptools ];
  
-   dependencies = [
--    pyserial-asyncio-fast
-     pytz
-+    serialx
-   ];
+-  # Source is not tagged, only PyPI releases
+-  doCheck = false;
++  dependencies = [ serialx ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
-@@ -34,8 +34,8 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "ultraheat_api" ];
+ 
    meta = {
-     description = "Library for interacting with UPB PIM";
-     homepage = "https://github.com/gwww/upb-lib";
--    changelog = "https://github.com/gwww/upb-lib/releases/tag/${src.tag}";
-+    changelog = "https://github.com/gwww/upb-lib/releases/tag/${finalAttrs.src.tag}";
++    changelog = "https://github.com/vpathuis/ultraheat/releases/tag/${finalAttrs.src.tag}";
+     description = "Module for working with data from Landis+Gyr Ultraheat heat meter unit";
+     homepage = "https://github.com/vpathuis/uh50";
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
+     maintainers = with lib.maintainers; [ fab ];
    };
 -}
 +})
