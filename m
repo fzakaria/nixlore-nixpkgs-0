@@ -1,56 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hatchling: 1.29.0 -> 1.30.1
-Date: Wed, 03 Jun 2026 01:38:19 +0000
-Message-ID: <527367.patch.ffe9da38cb34@nixpkgs.nixlore.dev>
-In-Reply-To: <527367@nixpkgs.nixlore.dev>
-References: <527367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] OpenRCT2: Allow Overriding Asset Sources
+Date: Wed, 03 Jun 2026 01:38:35 +0000
+Message-ID: <527361.r4414881402@nixpkgs.nixlore.dev>
+In-Reply-To: <527361@nixpkgs.nixlore.dev>
+References: <527361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527367/commits/ffe9da38cb3464ae3009e0c0bdd88092f2035a77
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527361#pullrequestreview-4414881402
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pypa/hatch/releases/tag/hatchling-v1.30.1
----
- .../development/python-modules/hatchling/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Amazing contribution. Thank you! All looks great to me.
 
-diff --git a/pkgs/development/python-modules/hatchling/default.nix b/pkgs/development/python-modules/hatchling/default.nix
-index 569de133621d..e9c0556a05a5 100644
---- a/pkgs/development/python-modules/hatchling/default.nix
-+++ b/pkgs/development/python-modules/hatchling/default.nix
-@@ -17,14 +17,14 @@
-   virtualenv,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "hatchling";
--  version = "1.29.0";
-+  version = "1.30.1";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-eTwxgW2VLO5AW4NIjOABxxnzJdnNpp8fxM11BSdkDqY=";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-7uT9RTV/cuuz16QuXXLPteKe1CbXnog2KIkmxCWNXy4=";
-   };
- 
-   # listed in backend/pyproject.toml
-@@ -65,11 +65,11 @@ buildPythonPackage rec {
-     description = "Modern, extensible Python build backend";
-     mainProgram = "hatchling";
-     homepage = "https://hatch.pypa.io/latest/";
--    changelog = "https://github.com/pypa/hatch/releases/tag/hatchling-v${version}";
-+    changelog = "https://github.com/pypa/hatch/releases/tag/hatchling-v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       hexa
-       ofek
-     ];
-   };
--}
-+})
+While we're cleaning it up, can you throw in a `strictDeps` and `__structuredAttrs` as well?
+
+The other big thing I'd like to get working is Darwin support, but I don't have any Darwin machines to test the build. Would you happen to have one? Additionally, do you know if we should include the replays.zip from the assets in the derivation, and is there any value with including `OpenLauncher` in nixpkgs? (I've never used it.)
+
+## `nixpkgs-review` result for [#527361](https://github.com/NixOS/nixpkgs/pull/527361)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527361`
+Commit: [`82a9beb106069c7bad6d4286ac1a698306deb061`](https://github.com/NixOS/nixpkgs/commit/82a9beb106069c7bad6d4286ac1a698306deb061) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/82a9beb106069c7bad6d4286ac1a698306deb061..pull/527361/head))
+Merge: [`d8669ac4f0e94ba84cb643021b35be365db1a73f`](https://github.com/NixOS/nixpkgs/commit/d8669ac4f0e94ba84cb643021b35be365db1a73f)
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/26858070588
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openrct2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openrct2
