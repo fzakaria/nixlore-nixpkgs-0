@@ -1,40 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/91] python3Packages.rf-protocols: 2.2.0 -> 4.0.1
+Subject: [PATCH 1/1] rust-rpxy: 0.11.3 -> 0.12.0
 Date: Wed, 03 Jun 2026 02:53:38 +0000
-Message-ID: <527384.patch.b625e9bb3502@nixpkgs.nixlore.dev>
-In-Reply-To: <527384@nixpkgs.nixlore.dev>
-References: <527384@nixpkgs.nixlore.dev>
+Message-ID: <527385.patch.6a95f447f4da@nixpkgs.nixlore.dev>
+In-Reply-To: <527385@nixpkgs.nixlore.dev>
+References: <527385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384/commits/b625e9bb3502f44c753dbda17ca80a8e4704e920
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527385/commits/6a95f447f4daf3efeac96bffb41507aa563befc7
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/rf-protocols/releases/tag/4.0.1
 ---
- pkgs/development/python-modules/rf-protocols/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ru/rust-rpxy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rf-protocols/default.nix b/pkgs/development/python-modules/rf-protocols/default.nix
-index 6a832383ba15..38d3063dd3bb 100644
---- a/pkgs/development/python-modules/rf-protocols/default.nix
-+++ b/pkgs/development/python-modules/rf-protocols/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "rf-protocols";
--  version = "2.2.0";
-+  version = "4.0.1";
-   pyproject = true;
+diff --git a/pkgs/by-name/ru/rust-rpxy/package.nix b/pkgs/by-name/ru/rust-rpxy/package.nix
+index 6565e12857de..7581c7c08303 100644
+--- a/pkgs/by-name/ru/rust-rpxy/package.nix
++++ b/pkgs/by-name/ru/rust-rpxy/package.nix
+@@ -5,17 +5,17 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rust-rpxy";
+-  version = "0.11.3";
++  version = "0.12.0";
  
    src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "rf-protocols";
+     owner = "junkurihara";
+     repo = "rust-rpxy";
      tag = finalAttrs.version;
--    hash = "sha256-eB9Rcgd2eRs4Wx9Vjw//BT0jPPXN/PS0sukXOwmNnuc=";
-+    hash = "sha256-kO53S3MCYD6MUpRwhgP8cD2S0j38WKR6Bik5CXSaq3w=";
+-    hash = "sha256-LoZ6On/837RJSsf7Qxol83PkczSp+VDk66IBUm/tVWY=";
++    hash = "sha256-PjlC65wKZFz6pEHoBHFk3J1+GXa6lwFsLEhgg57odxY=";
+     fetchSubmodules = true;
    };
  
-   build-system = [ setuptools ];
+-  cargoHash = "sha256-L3+kGyeIUHdQfcZ5hHd6YsFYbsyq2R8XwE9HUFJMyd8=";
++  cargoHash = "sha256-d6Tsh1wYreJGwfT5vzjT+ZmYTm50Aj8dT/creN9fqtI=";
+ 
+   meta = {
+     description = "Http reverse proxy serving multiple domain names and terminating TLS for http/1.1, 2 and 3, written in Rust";
