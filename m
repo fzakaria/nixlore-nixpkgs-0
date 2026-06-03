@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.augeas: migrate to pyproject
-Date: Wed, 03 Jun 2026 23:56:03 +0000
-Message-ID: <527606.r4423626265@nixpkgs.nixlore.dev>
-In-Reply-To: <527606@nixpkgs.nixlore.dev>
-References: <527606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plotnine: 0.15.4 -> 0.15.5
+Date: Wed, 03 Jun 2026 23:56:27 +0000
+Message-ID: <527766.merged.1780530987@nixpkgs.nixlore.dev>
+In-Reply-To: <527766@nixpkgs.nixlore.dev>
+References: <527766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527606#pullrequestreview-4423626265
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527766
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as 6e323fc04b407e573d6de0f6b2d1f954af4acae4.
