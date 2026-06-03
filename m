@@ -1,17 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune_3: 3.21.1 -> 3.24.0
-Date: Wed, 03 Jun 2026 09:38:59 +0000
-Message-ID: <525323.c4610991100@nixpkgs.nixlore.dev>
-In-Reply-To: <525323@nixpkgs.nixlore.dev>
-References: <525323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.insightface: 0.7.3 -> 1.0.1
+Date: Wed, 03 Jun 2026 10:04:02 +0000
+Message-ID: <525339.rc3347570309@nixpkgs.nixlore.dev>
+In-Reply-To: <525339.patch.7a5f7080e4fe@nixpkgs.nixlore.dev>
+References: <525339@nixpkgs.nixlore.dev> <525339.patch.7a5f7080e4fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525323#issuecomment-4610991100
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525339#discussion_r3347570309
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that there are already regressions with dune 3.22.
+> diff --git a/pkgs/development/python-modules/insightface/default.nix b/pkgs/development/python-modules/insightface/default.nix
+> @@ -40,23 +40,30 @@ buildPythonPackage rec {
+> [...]
+> +  optional-dependencies = {
+> +    gui = [
+> +      pillow
+> +      pyside6
+> +      reportlab
+> +      scikit-learn
+> +    ];
+> +    face3d = [
 
-Keeping around an old version of dune is easy. What is less easy is to use it at the relevant places. Any idea on how to achieve this?
+The docs read like some env must be set for this to compile. I did not check this locally, but do you expect that to work oob?
