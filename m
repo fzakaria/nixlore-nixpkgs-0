@@ -1,17 +1,27 @@
-From: "IamSmeagol" <IamSmeagol@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyq: 15.0.0 -> 16.0.0
-Date: Wed, 03 Jun 2026 15:44:59 +0000
-Message-ID: <526281.c4614192520@nixpkgs.nixlore.dev>
-In-Reply-To: <526281@nixpkgs.nixlore.dev>
-References: <526281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dateutils: fix build errors
+Date: Wed, 03 Jun 2026 15:56:54 +0000
+Message-ID: <526257.rc3350010861@nixpkgs.nixlore.dev>
+In-Reply-To: <526257.rc3330366635@nixpkgs.nixlore.dev>
+References: <526257@nixpkgs.nixlore.dev> <526257.rc3330366635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526281#issuecomment-4614192520
-X-GitHub-Login: IamSmeagol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526257#discussion_r3350010861
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- I tested this using `nix build github:r-ryantm/nixpkgs/642c3633c6bf777f5974f59854409fae5749152f#copyq` on  WSL and the CLI worked without an issue. (The GUI didn't work likely due to WSL issues, but prior copyq versions have the same issue for me on WSL)
- 
- NixOS 25.11 (Xantusia) x86_64 , Windows Subsystem for Linux - NixOS (2.6.3.0)
+> diff --git a/pkgs/by-name/da/dateutils/package.nix b/pkgs/by-name/da/dateutils/package.nix
+> @@ -12,20 +14,30 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    hash = "sha256-uP6gsJcUu63yArmzQ0zOa1nCgueGkmjQwIuFiA/btEY=";
+>    };
+>  
+> -  # https://github.com/hroptatyr/dateutils/issues/148
+> -  postPatch = "rm test/dzone.008.ctst";
+> +  postPatch = ''
+> +    substituteInPlace src/dexpr-scanner.l src/dexpr-parser.y \
+> +      --replace-fail "extern int yyparse()" "extern int yyparse(dexpr_t *cur);"
+
+Upstream was very swift in responding an providing an appropriate commit, which is now fetched as a patch in the dateutils nixpkg.
