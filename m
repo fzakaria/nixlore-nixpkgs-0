@@ -1,49 +1,49 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.auditok: migrate to pyproject
-Date: Wed, 03 Jun 2026 14:58:29 +0000
-Message-ID: <527605.patch.e213f335f997@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.auditok: convert to finalAttrs
+Date: Wed, 03 Jun 2026 14:58:30 +0000
+Message-ID: <527605.patch.6973eaacf861@nixpkgs.nixlore.dev>
 In-Reply-To: <527605@nixpkgs.nixlore.dev>
 References: <527605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527605/commits/e213f335f9976a5bb2bc04dd392d9023821c7bc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527605/commits/6973eaacf861e956e0d6efbfd83359fa8fb5690e
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/auditok/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/auditok/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/auditok/default.nix b/pkgs/development/python-modules/auditok/default.nix
-index d6f20aaf3b12..18bf213b42f6 100644
+index 18bf213b42f6..6c14b827f766 100644
 --- a/pkgs/development/python-modules/auditok/default.nix
 +++ b/pkgs/development/python-modules/auditok/default.nix
-@@ -6,13 +6,14 @@
-   numpy,
-   pyaudio,
-   pydub,
-+  setuptools,
+@@ -10,13 +10,13 @@
    unittestCheckHook,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "auditok";
    version = "0.1.5";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
    src = fetchPypi {
-     inherit version;
-@@ -20,7 +21,9 @@ buildPythonPackage rec {
+-    inherit version;
++    inherit (finalAttrs) version;
+     pname = "auditok";
      hash = "sha256-HNsw9VLP7XEgs8E2X6p7ygDM47AwWxMYjptipknFig4=";
    };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     matplotlib
-     numpy
-     pyaudio
+@@ -47,8 +47,8 @@ buildPythonPackage rec {
+     description = "Audio Activity Detection tool that can process online data as well as audio files";
+     mainProgram = "auditok";
+     homepage = "https://github.com/amsehili/auditok/";
+-    changelog = "https://github.com/amsehili/auditok/blob/v${version}/CHANGELOG";
++    changelog = "https://github.com/amsehili/auditok/blob/v${finalAttrs.version}/CHANGELOG";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
