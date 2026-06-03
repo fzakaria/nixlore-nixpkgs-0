@@ -1,59 +1,79 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] arti: add patch for TROVE-2026-024
-Date: Wed, 03 Jun 2026 16:31:53 +0000
-Message-ID: <527653.patch.d355b592b89e@nixpkgs.nixlore.dev>
-In-Reply-To: <527653@nixpkgs.nixlore.dev>
-References: <527653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.azure-cosmosdb-nspkg: migrate to pyproject
+Date: Wed, 03 Jun 2026 16:32:00 +0000
+Message-ID: <527634.c4614602734@nixpkgs.nixlore.dev>
+In-Reply-To: <527634@nixpkgs.nixlore.dev>
+References: <527634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527653/commits/d355b592b89e3d2fc4ba8b50e98322cc777395da
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527634#issuecomment-4614602734
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TROVE: https://gitlab.torproject.org/tpo/core/team/-/wikis/NetworkTeam/TROVE
+## `nixpkgs-review` result
 
-an invalid assumption of ASCII in port policies could allow a malicious
-directory cache to crash arti clients. this issue was originally
-publicly reported at
-https://gitlab.torproject.org/tpo/core/arti/-/merge_requests/4049
-and the final fix was merged as
-https://gitlab.torproject.org/tpo/core/arti/-/merge_requests/4062. this
-allows for DoSing clients, and has been allocated the the TROVE-2026-024
-id with medium severity. we fetch the patch for it here, and may upgrade
-to 2.4.1 or similar if upstream releases one.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527634`
+Commit: [`d387e15483ef01860dec55438a7d6adb772441f5`](https://github.com/NixOS/nixpkgs/commit/d387e15483ef01860dec55438a7d6adb772441f5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d387e15483ef01860dec55438a7d6adb772441f5..pull/527634/head))
+Merge: [`029ff48c894d0a0aee1c8eca0af5ddee65a29ea5`](https://github.com/NixOS/nixpkgs/commit/029ff48c894d0a0aee1c8eca0af5ddee65a29ea5)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26895850752
+
 ---
- pkgs/by-name/ar/arti/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ar/arti/package.nix b/pkgs/by-name/ar/arti/package.nix
-index f4d55df325cc..e01cc45f7814 100644
---- a/pkgs/by-name/ar/arti/package.nix
-+++ b/pkgs/by-name/ar/arti/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   rustPlatform,
-   fetchFromGitLab,
-+  fetchpatch,
-   pkg-config,
-   sqlite,
-   openssl,
-@@ -24,6 +25,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-YLOdrHstmN2pLl75uclkbpN5h3iBs3xpraZ8XN6R/+Q=";
-   };
- 
-+  patches = [
-+    # Fixes a panic that could allow malicious directory caches to crash
-+    # clients.
-+    # https://gitlab.torproject.org/tpo/core/arti/-/merge_requests/4062
-+    (fetchpatch {
-+      name = "TROVE-2026-024.patch";
-+      url = "https://gitlab.torproject.org/tpo/core/arti/-/commit/f69be8c70561629e63004788f0aa4bf898025f93.patch";
-+      hash = "sha256-P0sXTKOBW7ulqQZwmTVJfrpLksLyaonuDpxGF2keDqE=";
-+    })
-+  ];
-+
-   # Working around a bug in cargo that appears with cargo-auditable, see
-   # https://github.com/rust-secure-code/cargo-auditable/issues/124.
-   postPatch = ''
+  :white_check_mark: 8 packages built:
+
+- python313Packages.azure-cosmosdb-nspkg
+- python313Packages.azure-cosmosdb-nspkg.dist
+- python313Packages.azure-cosmosdb-table
+- python313Packages.azure-cosmosdb-table.dist
+- python314Packages.azure-cosmosdb-nspkg
+- python314Packages.azure-cosmosdb-nspkg.dist
+- python314Packages.azure-cosmosdb-table
+- python314Packages.azure-cosmosdb-table.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.azure-cosmosdb-nspkg
+- python313Packages.azure-cosmosdb-nspkg.dist
+- python313Packages.azure-cosmosdb-table
+- python313Packages.azure-cosmosdb-table.dist
+- python314Packages.azure-cosmosdb-nspkg
+- python314Packages.azure-cosmosdb-nspkg.dist
+- python314Packages.azure-cosmosdb-table
+- python314Packages.azure-cosmosdb-table.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.azure-cosmosdb-nspkg
+- python313Packages.azure-cosmosdb-nspkg.dist
+- python313Packages.azure-cosmosdb-table
+- python313Packages.azure-cosmosdb-table.dist
+- python314Packages.azure-cosmosdb-nspkg
+- python314Packages.azure-cosmosdb-nspkg.dist
+- python314Packages.azure-cosmosdb-table
+- python314Packages.azure-cosmosdb-table.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.azure-cosmosdb-nspkg
+- python313Packages.azure-cosmosdb-nspkg.dist
+- python313Packages.azure-cosmosdb-table
+- python313Packages.azure-cosmosdb-table.dist
+- python314Packages.azure-cosmosdb-nspkg
+- python314Packages.azure-cosmosdb-nspkg.dist
+- python314Packages.azure-cosmosdb-table
+- python314Packages.azure-cosmosdb-table.dist
