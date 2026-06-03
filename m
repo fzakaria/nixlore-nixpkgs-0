@@ -1,46 +1,55 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: authentik: WS-Federation wreply origin bypass can exfiltrate signed login responses to attacker-controlled endpoints
-Date: Wed, 03 Jun 2026 06:23:27 +0000
-Message-ID: <527432@nixpkgs.nixlore.dev>
+Subject: Symlink Following in Hex Package Export Allows Embedding Files Outside Project Root
+Date: Wed, 03 Jun 2026 06:23:28 +0000
+Message-ID: <527433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527433
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-41569](https://nvd.nist.gov/vuln/detail/CVE-2026-41569)
-- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1852)
+- [CVE-2026-42795](https://nvd.nist.gov/vuln/detail/CVE-2026-42795)
+- [Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1853)
 
 ## Description
 
-authentik is an open-source identity provider. Prior to version 2026.2.3, the WS-Federation provider validates the user-supplied wreply parameter using a raw string prefix check rather than proper URL parsing. An attacker who can craft a login link can supply a wreply value on a different origin that passes the check (e.g. https://portal.example.com.evil.tld/), causing the victim's browser to POST the signed WS-Federation login response to attacker-controlled infrastructure. This issue has been patched in version 2026.2.3.
+Symlink following vulnerability in Gleam's Hex package export allows files outside the project root to be embedded in the generated package tarball.
+
+The file collection helpers (gleam_files, native_files, private_files) in compiler-cli/src/fs.rs use follow_links(true) when walking publishable directories such as src/ and priv/. The collected paths are added to the package archive via add_path_to_tar in compiler-cli/src/publish.rs without verifying that the resolved target remains within the project root. A symlink placed under a publishable directory will cause gleam export hex-tarball or gleam publish to embed the contents of the symlink target into the generated Hex package.
+
+An attacker with write access to the project repository can place a symlink in src/ or priv/ pointing to an arbitrary file. When a maintainer or CI pipeline runs gleam publish or gleam export hex-tarball, local files readable by the publisher (such as secrets, tokens, or SSH keys) are silently embedded into the published package artifact.
+
+This issue affects Gleam from 0.10.0-rc1 until 1.17.0.
 
 ## References
 
-- [https://github.com/goauthentik/authentik/security/advisories/GHSA-995q-72cw-cfw3](https://github.com/goauthentik/authentik/security/advisories/GHSA-995q-72cw-cfw3) (`x_refsource_CONFIRM`)
+- https://github.com/gleam-lang/gleam/security/advisories/GHSA-qhh5-fg4c-8gqc (`related`, `exploit`, `vendor-advisory`)
+- https://cna.erlef.org/cves/CVE-2026-42795.html (`related`)
+- https://osv.dev/vulnerability/EEF-CVE-2026-42795 (`related`)
+- https://github.com/gleam-lang/gleam/commit/6435a5528b9ae0449e2f32be579641ec485f6866 (`patch`)
 
-**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
+**5.1 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Active (A)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Active (A)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -57,7 +66,7 @@ authentik is an open-source identity provider. Prior to version 2026.2.3, the WS
 - Exploit Maturity (E): Not Defined (X)
 
 Affected packages
-- `authentik` (2025.10.1@nixos-25.11, 2025.12.4@nixos-unstable)
+- `gleam` (1.16.0@nixos-25.11, 1.16.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/527432
+GitHub: https://github.com/NixOS/nixpkgs/issues/527433
