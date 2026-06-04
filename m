@@ -1,50 +1,117 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.exllamav2: cleanup, fix
-Date: Thu, 04 Jun 2026 15:38:07 +0000
-Message-ID: <528006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.exllamav2: cleanup, fix
+Date: Thu, 04 Jun 2026 15:38:08 +0000
+Message-ID: <528006.patch.f8c0d135542a@nixpkgs.nixlore.dev>
+In-Reply-To: <528006@nixpkgs.nixlore.dev>
+References: <528006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528006/commits/f8c0d135542a871cbf17b00d4807f1b7cb24c48a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix and cleanup `exllamav2`.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528006
-base-commit: 8a9cfd4412841037447aaf5ab65ce9bfc05eb88a
+ .../python-modules/exllamav2/default.nix      | 41 ++++++++++---------
+ 1 file changed, 21 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/development/python-modules/exllamav2/default.nix b/pkgs/development/python-modules/exllamav2/default.nix
+index 2014fb621c26..fd8304708569 100644
+--- a/pkgs/development/python-modules/exllamav2/default.nix
++++ b/pkgs/development/python-modules/exllamav2/default.nix
+@@ -1,16 +1,18 @@
+ {
+-  fetchFromGitHub,
+   lib,
+-  cudaPackages,
+   buildPythonPackage,
+-  nix-update-script,
++  fetchFromGitHub,
+ 
++  # build-system
+   setuptools,
++  torch,
+ 
+-  pybind11,
++  cudaPackages,
+ 
+-  which,
++  # nativeBuildInputs
++  pybind11,
+ 
++  # dependencies
+   fastparquet,
+   flash-attn,
+   ninja,
+@@ -22,13 +24,13 @@
+   rich,
+   safetensors,
+   tokenizers,
+-  torch,
+   websockets,
+ }:
+ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+   pname = "exllamav2";
+   version = "0.3.2";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "turboderp-org";
+@@ -39,17 +41,27 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+ 
+   build-system = [
+     setuptools
++    torch
+   ];
+ 
++  nativeBuildInputs = [
++    ninja
++  ];
++
++  preConfigure = ''
++    export MAX_JOBS="$NIX_BUILD_CORES"
++    export NVCC_THREADS=2
++  '';
++
+   buildInputs = [
+     pybind11
+   ]
+   ++ lib.optionals torch.cudaSupport [
+-    cudaPackages.libcusparse # cusparse.h
++    cudaPackages.cuda_cudart # cuda_runtime.h
+     cudaPackages.libcublas # cublas_v2.h
+-    cudaPackages.libcusolver # cusolverDn.h
+     cudaPackages.libcurand # curand_kernel.h
+-    cudaPackages.cuda_cudart # cuda_runtime.h
++    cudaPackages.libcusolver # cusolverDn.h
++    cudaPackages.libcusparse # cusparse.h
+   ];
+ 
+   env = lib.optionalAttrs torch.cudaSupport {
+@@ -57,15 +69,6 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+     TORCH_CUDA_ARCH_LIST = lib.concatStringsSep ";" torch.cudaCapabilities;
+   };
+ 
+-  nativeBuildInputs = [
+-    ninja
+-    which
+-  ];
+-
+-  pythonRelaxDeps = [
+-    "numpy" # Wants numpy 1.26.4
+-  ];
+-
+   dependencies = [
+     fastparquet
+     flash-attn
+@@ -87,8 +90,6 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+   # Tests require GPU hardware and external model files
+   doCheck = false;
+ 
+-  passthru.updateScript = nix-update-script { };
+-
+   meta = {
+     homepage = "https://github.com/turboderp-org/exllamav2";
+     description = "Inference library for running LLMs locally on modern consumer-class GPUs";
