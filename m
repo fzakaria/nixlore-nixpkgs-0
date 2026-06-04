@@ -1,50 +1,40 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "aashiks" <aashiks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.maubot: migrate to pyproject
-Date: Thu, 04 Jun 2026 20:39:58 +0000
-Message-ID: <528120.c4625920876@nixpkgs.nixlore.dev>
-In-Reply-To: <528120@nixpkgs.nixlore.dev>
-References: <528120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] smc-fonts: Malayalam fonts maintained by Swathanthra Malayalam Computing
+Date: Thu, 04 Jun 2026 20:41:12 +0000
+Message-ID: <528119.c4625930237@nixpkgs.nixlore.dev>
+In-Reply-To: <528119@nixpkgs.nixlore.dev>
+References: <528119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528120#issuecomment-4625920876
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528119#issuecomment-4625930237
+X-GitHub-Login: aashiks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 528120`
-Commit: [`36383b078df5e7e97af1eef87dd37fd316142884`](https://github.com/NixOS/nixpkgs/commit/36383b078df5e7e97af1eef87dd37fd316142884) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/36383b078df5e7e97af1eef87dd37fd316142884..pull/528120/head))
-Merge: [`7919b5bf94d17b7a137327fccd5fe878152b8bf2`](https://github.com/NixOS/nixpkgs/commit/7919b5bf94d17b7a137327fccd5fe878152b8bf2)
-
-Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/26977960992
+Command: `nixpkgs-review pr 528119`
+Commit: `2d50d24731b6fbe0d367138386600a548aa65785`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 3 packages marked as broken and skipped:
+  :white_check_mark: 14 packages built:
 
-- maubot
-- python313Packages.maubot
-- python314Packages.maubot
-
----
-### `aarch64-linux`
-
-  :fast_forward: 3 packages marked as broken and skipped:
-
-- maubot
-- python313Packages.maubot
-- python314Packages.maubot
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :fast_forward: 3 packages marked as broken and skipped:
-
-- maubot
-- python313Packages.maubot
-- python314Packages.maubot
+- font-smc-anjalioldlipi
+- font-smc-chilanka
+- font-smc-dyuthi
+- font-smc-gayathri
+- font-smc-karumbi
+- font-smc-keraleeyam
+- font-smc-malini
+- font-smc-manjari
+- font-smc-meera
+- font-smc-nupuram
+- font-smc-rachana
+- font-smc-raghumalayalamsans
+- font-smc-suruma
+- font-smc-uroob
