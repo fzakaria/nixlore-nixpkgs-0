@@ -1,17 +1,16 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "cromachina" <cromachina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd: gnupg -> gnupgMinimal
-Date: Thu, 04 Jun 2026 18:09:58 +0000
-Message-ID: <527976.r4430346555@nixpkgs.nixlore.dev>
-In-Reply-To: <527976@nixpkgs.nixlore.dev>
-References: <527976@nixpkgs.nixlore.dev>
+Subject: Re: nixos/pipewire: Delayed audio with bluetooth
+Date: Thu, 04 Jun 2026 18:11:22 +0000
+Message-ID: <528030.c4624895707@nixpkgs.nixlore.dev>
+In-Reply-To: <528030@nixpkgs.nixlore.dev>
+References: <528030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527976#pullrequestreview-4430346555
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528030#issuecomment-4624895707
+X-GitHub-Login: cromachina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+I think I may have found the related upstream issue:
+https://gitlab.freedesktop.org/pipewire/pipewire/-/work_items/5253
