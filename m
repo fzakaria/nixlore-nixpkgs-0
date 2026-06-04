@@ -1,17 +1,15 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] README: bump package count
-Date: Thu, 04 Jun 2026 10:58:34 +0000
-Message-ID: <527773.r4427202311@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jun 2026 11:02:09 +0000
+Message-ID: <527773.merged.1780570929@nixpkgs.nixlore.dev>
 In-Reply-To: <527773@nixpkgs.nixlore.dev>
 References: <527773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527773#pullrequestreview-4427202311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527773
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Merged into master as e6f1d004092efe3b8dbbd3e3910223b5cacf746d.
