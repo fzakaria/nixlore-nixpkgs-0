@@ -1,48 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kimai: 2.57.0 -> 2.58.0
-Date: Thu, 04 Jun 2026 19:13:56 +0000
-Message-ID: <528082.patch.284fa832b196@nixpkgs.nixlore.dev>
-In-Reply-To: <528082@nixpkgs.nixlore.dev>
-References: <528082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.redisvl: 0.19.0 -> 0.20.0
+Date: Thu, 04 Jun 2026 19:14:49 +0000
+Message-ID: <528083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528082/commits/284fa832b19634702b4dff9b167defdd9c830a0f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528083
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a8b0f5bbe815e1fc4381df3284530a1f66b4e4b8)
----
- pkgs/by-name/ki/kimai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+changelog: https://github.com/redis/redis-vl-python/releases/tag/v0.20.0
+diff: https://github.com/redis/redis-vl-python/compare/v0.19.0...v0.20.0
 
-diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
-index 7ea0e7599521..c4ba83df55eb 100644
---- a/pkgs/by-name/ki/kimai/package.nix
-+++ b/pkgs/by-name/ki/kimai/package.nix
-@@ -7,13 +7,13 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "kimai";
--  version = "2.57.0";
-+  version = "2.58.0";
- 
-   src = fetchFromGitHub {
-     owner = "kimai";
-     repo = "kimai";
-     tag = finalAttrs.version;
--    hash = "sha256-WbZivDI5xU/pM52yFvG6vMK3LaCjbLoJGNFP3Exb8qc=";
-+    hash = "sha256-JS4Mjn8fUr9CCQiELnCVH1Arg7uk7KbRwYWF1ECuMRM=";
-   };
- 
-   php = php.buildEnv {
-@@ -38,7 +38,7 @@ php.buildComposerProject2 (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-6WthU0w8V69sDlBjtz2MIavkmyYXWQ+5NflZLGQCLJs=";
-+  vendorHash = "sha256-bPEc/uOPorBo2EXNVBvvuy7yV3Poif2GrjD5jhY974M=";
- 
-   composerNoPlugins = false;
-   postInstall = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528083
+base-commit: bc95be8795019131f9890eca8c321f71431404c5
