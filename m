@@ -1,31 +1,31 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "ogdenwebb" <ogdenwebb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prometheus-libvirt-exporter: missing meta.mainProgram attribute causes failure to start on NixOS
-Date: Fri, 29 May 2026 21:56:13 +0000
-Message-ID: <483772.c4580189160@nixpkgs.nixlore.dev>
-In-Reply-To: <483772@nixpkgs.nixlore.dev>
-References: <483772@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.discover: fwupd should be optional dependency
+Date: Thu, 04 Jun 2026 13:42:19 +0000
+Message-ID: <484054.c4622697257@nixpkgs.nixlore.dev>
+In-Reply-To: <484054@nixpkgs.nixlore.dev>
+References: <484054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483772#issuecomment-4580189160
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484054#issuecomment-4622697257
+X-GitHub-Login: ogdenwebb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
-I think this is resolved by https://github.com/NixOS/nixpkgs/commit/a641c717ae4a35500368af8b7f6da7bea0bc4b20 in https://github.com/NixOS/nixpkgs/pull/478425
-
-In nixos v25.11 you can use this overlay as a workaround:
+Forgot to publish my workaround. The example above doesn't work for me, but I add the following in my nixpkgs.overlays
 
 ```
-nixpkgs.overlays = [
-  (_final: prev: {
-    prometheus-libvirt-exporter = prev.prometheus-libvirt-exporter.overrideAttrs (old: {
-      meta = old.meta // {
-        mainProgram = "libvirt-exporter";
-      };
+  (final: prev: {
+    kdePackages = prev.kdePackages.overrideScope (kde-final: kde-prev: {
+      discover = kde-prev.discover.overrideAttrs (old: {
+        buildInputs = builtins.filter (pkg: pkg != prev.fwupd) old.buildInputs;
+
+        cmakeFlags = (old.cmakeFlags or []) ++ [
+          "-DDISABLE_FWUPD=ON"
+        ];
+      });
     });
-  })
-];
 
-```
+``` 
+
+It will build package from source, but at least it works correctly.
