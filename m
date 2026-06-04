@@ -1,36 +1,51 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc-icon-theme: refactor
-Date: Thu, 04 Jun 2026 20:30:18 +0000
-Message-ID: <528114.c4625849995@nixpkgs.nixlore.dev>
-In-Reply-To: <528114@nixpkgs.nixlore.dev>
-References: <528114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kmscon: 10.0.0 -> 10.0.2
+Date: Thu, 04 Jun 2026 20:33:55 +0000
+Message-ID: <528118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528114#issuecomment-4625849995
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528118
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/kmscon/kmscon/compare/v10.0.0...v10.0.2
+Fixes #540854
+libseat is disabled now. It breaks kmscon-launch-gui and causes #528069.
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 528114`
-Commit: [`987cd9aac3ce5c7bac3b9936c7ff3f9a48b49a32`](https://github.com/NixOS/nixpkgs/commit/987cd9aac3ce5c7bac3b9936c7ff3f9a48b49a32) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/987cd9aac3ce5c7bac3b9936c7ff3f9a48b49a32..pull/528114/head))
-Merge: [`836cc838dc471f451f097acac43f25e9c9dac94c`](https://github.com/NixOS/nixpkgs/commit/836cc838dc471f451f097acac43f25e9c9dac94c)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26977449906
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/528118
+base-commit: 9aa632c679ae83b538761a1ce965a000b545a4b8
