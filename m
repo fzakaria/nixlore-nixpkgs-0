@@ -1,15 +1,17 @@
-From: "magneticflux-" <magneticflux-@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud32: 32.0.10 -> 32.0.11, nextcloud33: 33.0.4 -> 33.0.5
-Date: Thu, 04 Jun 2026 13:55:13 +0000
-Message-ID: <527740.c4622803603@nixpkgs.nixlore.dev>
-In-Reply-To: <527740@nixpkgs.nixlore.dev>
-References: <527740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3-net: init at 3.2.0
+Date: Thu, 04 Jun 2026 13:57:08 +0000
+Message-ID: <527705.r4428420236@nixpkgs.nixlore.dev>
+In-Reply-To: <527705@nixpkgs.nixlore.dev>
+References: <527705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527740#issuecomment-4622803603
-X-GitHub-Login: magneticflux-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527705#pullrequestreview-4428420236
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PriceChild You just need to re-run `./generate.sh` to get the latest versions. [news](https://apps.nextcloud.com/apps/news/releases?platform=33#33) just released `28.5.1` an hour ago. [`sociallogin`](https://apps.nextcloud.com/apps/sociallogin/releases?platform=33#33) should update then too. If it doesn't, something's gone wrong.
+Approved.
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
