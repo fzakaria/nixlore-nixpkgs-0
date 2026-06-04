@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Review and clean up system.requiredKernelConfig in the systemd module
-Date: Thu, 04 Jun 2026 12:39:25 +0000
-Message-ID: <522946.c4622215274@nixpkgs.nixlore.dev>
-In-Reply-To: <522946@nixpkgs.nixlore.dev>
-References: <522946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolt: 1.86.6 -> 2.1.4
+Date: Thu, 04 Jun 2026 23:15:53 +0000
+Message-ID: <522630.r4432132105@nixpkgs.nixlore.dev>
+In-Reply-To: <522630@nixpkgs.nixlore.dev>
+References: <522630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522946#issuecomment-4622215274
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522630#pullrequestreview-4432132105
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now this is just noise, so we might as well remove it. Once there is a proper system in place that actually uses this information we can re-add it.
+Approved.
+
+Reviewed-by: imcvampire <imcvampire@users.noreply.github.com>
