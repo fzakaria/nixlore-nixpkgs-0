@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ern775" <ern775@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjcat: 0.2.3 -> 0.2.6
-Date: Wed, 03 Jun 2026 17:50:56 +0000
-Message-ID: <512127.merged.1780509056@nixpkgs.nixlore.dev>
-In-Reply-To: <512127@nixpkgs.nixlore.dev>
-References: <512127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dopamine: build from source
+Date: Thu, 04 Jun 2026 10:49:41 +0000
+Message-ID: <512142.c4621437638@nixpkgs.nixlore.dev>
+In-Reply-To: <512142@nixpkgs.nixlore.dev>
+References: <512142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512127
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512142#issuecomment-4621437638
+X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f891f390c0022d1ba449ca6db8d8f4ae35c281fa.
+Updated package to 3.0.5.
