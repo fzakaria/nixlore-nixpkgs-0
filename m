@@ -1,15 +1,24 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitwarden-desktop: can't build compiler-rt-libc-18.1.8
-Date: Thu, 04 Jun 2026 08:05:20 +0000
-Message-ID: <527724.c4620217037@nixpkgs.nixlore.dev>
-In-Reply-To: <527724@nixpkgs.nixlore.dev>
-References: <527724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] adguardhome: 0.107.76 -> 0.107.77
+Date: Thu, 04 Jun 2026 08:05:24 +0000
+Message-ID: <527885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527724#issuecomment-4620217037
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527885
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, or overriding the package with the changes.
+Bot-based backport to `release-26.05`, triggered by a label in #527227.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527885
+base-commit: 8097a7e15894234611af65bd7ba9de8b9c281322
