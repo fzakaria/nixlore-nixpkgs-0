@@ -1,15 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] factor: refactor deploy to embed image + setting 0.101 as the default packages
-Date: Thu, 04 Jun 2026 10:50:03 +0000
-Message-ID: <522173.closed.1780570203@nixpkgs.nixlore.dev>
-In-Reply-To: <522173@nixpkgs.nixlore.dev>
-References: <522173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidromePlugins.audiomuseai: init at 8
+Date: Thu, 04 Jun 2026 12:34:39 +0000
+Message-ID: <522214.c4622178946@nixpkgs.nixlore.dev>
+In-Reply-To: <522214@nixpkgs.nixlore.dev>
+References: <522214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522173
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522214#issuecomment-4622178946
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7022
