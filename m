@@ -1,17 +1,24 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-desktop: Broken authentication since 3.5.xx
-Date: Thu, 04 Jun 2026 19:03:33 +0000
-Message-ID: <524797.c4625252291@nixpkgs.nixlore.dev>
-In-Reply-To: <524797@nixpkgs.nixlore.dev>
-References: <524797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: 260.1 -> 260.2
+Date: Thu, 04 Jun 2026 21:44:39 +0000
+Message-ID: <524791.c4626332457@nixpkgs.nixlore.dev>
+In-Reply-To: <524791@nixpkgs.nixlore.dev>
+References: <524791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524797#issuecomment-4625252291
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524791#issuecomment-4626332457
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I know. The backport isn't in the channel yet, not a lot we could do but wait a couple days. Check https://status.nixos.org/ to find out if a channel got bumped recently. I've merged the backport to 26.05 just today, so it may take some time.
+Backport failed for `staging-nixos-26.05`, because it was unable to cherry-pick the commit(s).
 
-Edit: oh also https://nixpk.gs/pr-tracker.html?pr=527690
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-nixos-26.05
+git worktree add -d .worktree/backport-524791-to-staging-nixos-26.05 origin/staging-nixos-26.05
+cd .worktree/backport-524791-to-staging-nixos-26.05
+git switch --create backport-524791-to-staging-nixos-26.05
+git cherry-pick -x d08a97a02625f300a3c12da8fc5e5f7579cf38d8 3dbcb86c1f33d575b16b78d576a16d4d3a2f0608
+```
