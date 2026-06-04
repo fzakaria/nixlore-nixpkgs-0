@@ -1,13 +1,13 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] bulwark: init at 1.9.0, nixos/bulwark: init, nixos/tests/bulwark: add bulwark test
-Date: Thu, 04 Jun 2026 19:34:14 +0000
-Message-ID: <504200.rc3358403339@nixpkgs.nixlore.dev>
-In-Reply-To: <504200.patch.67561da780e0@nixpkgs.nixlore.dev>
-References: <504200@nixpkgs.nixlore.dev> <504200.patch.67561da780e0@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jun 2026 19:37:36 +0000
+Message-ID: <504200.rc3358421333@nixpkgs.nixlore.dev>
+In-Reply-To: <504200.rc3358403339@nixpkgs.nixlore.dev>
+References: <504200@nixpkgs.nixlore.dev> <504200.rc3358403339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200#discussion_r3358403339
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200#discussion_r3358421333
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "webmail";
 > +    rev = "22da11514b155ef5b8f5445e387b68c90cd2dce8";
 
-Bulwark has [regular releases](https://github.com/bulwarkmail/webmail/releases/tag/1.7.3), why not use those?
+That's just temporary. The latest updates concerning e.g. passwordHashFile are not in a release yet. So for testing I needed to pin a commit.
