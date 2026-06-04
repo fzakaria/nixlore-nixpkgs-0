@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] music-assistant-desktop: 0.3.6 -> 0.3.7
-Date: Thu, 04 Jun 2026 15:27:49 +0000
-Message-ID: <527986.merged.1780586869@nixpkgs.nixlore.dev>
-In-Reply-To: <527986@nixpkgs.nixlore.dev>
-References: <527986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mastodon: 4.5.10 -> 4.5.11
+Date: Thu, 04 Jun 2026 15:27:58 +0000
+Message-ID: <527727.merged.1780586878@nixpkgs.nixlore.dev>
+In-Reply-To: <527727@nixpkgs.nixlore.dev>
+References: <527727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527986
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527727
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1da52465f4c9443cc03e348ecc5dd7ad2b5acb5e.
+Merged into release-25.11 as a55ba05fcdcf5f276edfc8dc8015bdb8cca06a78.
