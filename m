@@ -1,80 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] slurm: 25-11-6-1 -> 26.05.0.1
-Date: Thu, 04 Jun 2026 12:44:21 +0000
-Message-ID: <527960.patch.25aec847adec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] slurm-spank-stunnel: add backward compatibility patch
+Date: Thu, 04 Jun 2026 12:44:22 +0000
+Message-ID: <527960.patch.dba6c890cbde@nixpkgs.nixlore.dev>
 In-Reply-To: <527960@nixpkgs.nixlore.dev>
 References: <527960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527960/commits/25aec847adecb63e115e905b59a4e501ce81bc7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527960/commits/dba6c890cbde98e0a428fc6d7bdbd552a35b836a
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* replace http-parser with llhttp
-  http-parser is deprecated. Add "--enable-slurmrestd" to force
-  build failure if slurmrestd can not be built.
-
-* fix version string; - -> .
 ---
- pkgs/by-name/sl/slurm/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../sl/slurm-spank-stunnel/backward-compat.patch  | 15 +++++++++++++++
+ pkgs/by-name/sl/slurm-spank-stunnel/package.nix   |  5 ++++-
+ 2 files changed, 19 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/sl/slurm-spank-stunnel/backward-compat.patch
 
-diff --git a/pkgs/by-name/sl/slurm/package.nix b/pkgs/by-name/sl/slurm/package.nix
-index da347b5a949e..fc1a76af1245 100644
---- a/pkgs/by-name/sl/slurm/package.nix
-+++ b/pkgs/by-name/sl/slurm/package.nix
-@@ -30,7 +30,7 @@
-   libjwt,
-   libyaml,
-   json_c,
--  http-parser,
-+  llhttp,
-   # enable internal X11 support via libssh2
-   enableX11 ? true,
-   enablePAM ? true,
-@@ -42,7 +42,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "slurm";
--  version = "25-11-6-1";
-+  version = "26.05.0.1";
- 
-   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
-   # because the latter does not keep older releases.
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "slurm";
-     # The release tags use - instead of .
-     rev = "slurm-${builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version}";
--    hash = "sha256-8Op/HP0v+cqhdPP6ZLmw+e/SSlFUznydD2pHpqr6kfU=";
-+    hash = "sha256-pEgSPaLGqPeNsw0DkxnZP4n6jx5fy+wTgAu0LZmxmW0=";
+diff --git a/pkgs/by-name/sl/slurm-spank-stunnel/backward-compat.patch b/pkgs/by-name/sl/slurm-spank-stunnel/backward-compat.patch
+new file mode 100644
+index 000000000000..b173af0aafbb
+--- /dev/null
++++ b/pkgs/by-name/sl/slurm-spank-stunnel/backward-compat.patch
+@@ -0,0 +1,15 @@
++diff --git a/slurm-spank-stunnel.c b/slurm-spank-stunnel.c
++index b79cea0..c135bf5 100644
++--- a/slurm-spank-stunnel.c
+++++ b/slurm-spank-stunnel.c
++@@ -41,6 +41,10 @@
++ #include <arpa/inet.h>
++ #include <errno.h>
++ 
+++#ifndef SLURM_BACKWARD_COMPAT
+++#define SLURM_BACKWARD_COMPAT 1
+++#endif
+++
++ #include <slurm/slurm.h>
++ #include <slurm/spank.h>
++ 
+diff --git a/pkgs/by-name/sl/slurm-spank-stunnel/package.nix b/pkgs/by-name/sl/slurm-spank-stunnel/package.nix
+index 9f9faf653a5f..4ee7ded8530e 100644
+--- a/pkgs/by-name/sl/slurm-spank-stunnel/package.nix
++++ b/pkgs/by-name/sl/slurm-spank-stunnel/package.nix
+@@ -16,7 +16,10 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "15cpd49ccvzsmmr3gk8svm2nz461rvs4ybczckyf4yla0xzp06gj";
    };
  
-   outputs = [
-@@ -107,7 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libyaml
-     dbus
-     libbpf
--    http-parser
-+    llhttp
-     s2n-tls
-   ]
-   ++ lib.optionals enableX11 [ xauth ]
-@@ -121,7 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
+-  patches = [ ./hostlist.patch ];
++  patches = [
++    ./hostlist.patch
++    ./backward-compat.patch
++  ];
  
-   configureFlags = [
-     "--with-freeipmi=${freeipmi}"
--    "--with-http-parser=${http-parser}"
-+    "--with-llhttp-parser=${lib.getDev llhttp}"
-     "--with-hwloc=${lib.getDev hwloc}"
-     "--with-json=${lib.getDev json_c}"
-     "--with-jwt=${libjwt}"
-@@ -132,6 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--sysconfdir=/etc/slurm"
-     "--with-pmix=${lib.getDev pmix}"
-     "--with-bpf=${libbpf}"
-+    "--enable-slurmrestd"
-     "--with-s2n=${
-       symlinkJoin {
-         name = s2n-tls.name;
+   buildPhase = ''
+     gcc -I${lib.getDev slurm}/include -shared -fPIC -o stunnel.so slurm-spank-stunnel.c
