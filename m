@@ -1,15 +1,19 @@
-From: "mbarneyjr" <mbarneyjr@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-cloudformation-languageserver: init at 1.12.0
-Date: Tue, 02 Jun 2026 17:51:50 +0000
-Message-ID: <489310.c4605468854@nixpkgs.nixlore.dev>
-In-Reply-To: <489310@nixpkgs.nixlore.dev>
-References: <489310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sord: 0.16.20 -> 0.16.22
+Date: Thu, 04 Jun 2026 13:29:56 +0000
+Message-ID: <489399.r4428221074@nixpkgs.nixlore.dev>
+In-Reply-To: <489399@nixpkgs.nixlore.dev>
+References: <489399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489310#issuecomment-4605468854
-X-GitHub-Login: mbarneyjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489399#pullrequestreview-4428221074
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to CloudFormation LanguageServer 1.7.0, rebased `master` to resolve conflicts, and tested to make sure it still works
+Approved.
+
+Upstream changes seem safe and `gst-plugins-bad` which are source of most rebuillds still build
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
