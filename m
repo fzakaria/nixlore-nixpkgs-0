@@ -1,72 +1,36 @@
-From: "Timo Gottszky" <timogottszky+git@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.maubot: use sqlalchemy_1_3 instead of custom one
-Date: Thu, 04 Jun 2026 20:34:22 +0000
-Message-ID: <528120.patch.7800fc57dee7@nixpkgs.nixlore.dev>
-In-Reply-To: <528120@nixpkgs.nixlore.dev>
-References: <528120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs-lib/formats: Use .attrs.json directly for TOML
+Date: Thu, 04 Jun 2026 20:38:03 +0000
+Message-ID: <528060.rc3358745413@nixpkgs.nixlore.dev>
+In-Reply-To: <528060.patch.1cc9c0cf12ed@nixpkgs.nixlore.dev>
+References: <528060@nixpkgs.nixlore.dev> <528060.patch.1cc9c0cf12ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528120/commits/7800fc57dee70ec8db48a6a2674afdaee96675cc
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528060#discussion_r3358745413
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/maubot/default.nix         | 36 +------------------
- 1 file changed, 1 insertion(+), 35 deletions(-)
+> diff --git a/pkgs/pkgs-lib/formats/json2x/src/main.rs b/pkgs/pkgs-lib/formats/json2x/src/main.rs
+> @@ -31,14 +34,21 @@ fn main() -> anyhow::Result<()> {
+> [...]
+> +    let mut input: &serde_json::Value = &serde_json::from_str(&input)
+>          .with_context(|| format!("failed to parse {}", args.input.display()))?;
+> +    if let Some(unwrap_key) = args.unwrap {
+> +        input = input
+> +            .as_object()
+> +            .ok_or_else(|| anyhow::anyhow!("{} does not contain an object", args.input.display()))?
+> +            .get(&unwrap_key)
+> +            .ok_or_else(|| anyhow::anyhow!("{} attribute doesn't exist", unwrap_key))?;
 
-diff --git a/pkgs/development/python-modules/maubot/default.nix b/pkgs/development/python-modules/maubot/default.nix
-index c6e29034a160..b0414455e4a1 100644
---- a/pkgs/development/python-modules/maubot/default.nix
-+++ b/pkgs/development/python-modules/maubot/default.nix
-@@ -10,40 +10,6 @@
- }:
- 
- let
--  # save for overriding it
--  python' = python;
--in
--let
--  python = python'.override {
--    self = python;
--    packageOverrides = final: prev: {
--      # SQLAlchemy>=1,<1.4
--      # SQLAlchemy 2.0's derivation is very different, so don't override, just write it from scratch
--      # (see https://github.com/NixOS/nixpkgs/blob/65dbed73949e4c0207e75dcc7271b29f9e457670/pkgs/development/python-modules/sqlalchemy/default.nix)
--      sqlalchemy = final.buildPythonPackage (finalAttrs: {
--        pname = "SQLAlchemy";
--        version = "1.3.24";
--        pyproject = true;
--
--        src = fetchPypi {
--          inherit (finalAttrs) pname version;
--          sha256 = "sha256-67t3fL+TEjWbiXv4G6ANrg9ctp+6KhgmXcwYpvXvdRk=";
--        };
--
--        build-system = with final; [
--          setuptools
--        ];
--
--        postInstall = ''
--          sed -e 's:--max-worker-restart=5::g' -i setup.cfg
--        '';
--
--        # tests are pretty annoying to set up for this version, and these dependency overrides are already long enough
--        doCheck = false;
--      });
--    };
--  };
--
-   maubot = python.pkgs.buildPythonPackage (finalAttrs: {
-     pname = "maubot";
-     version = "0.6.0";
-@@ -92,7 +58,7 @@ let
-         unpaddedbase64
-       ]
-       ++ lib.optionals sqliteSupport [
--        sqlalchemy
-+        sqlalchemy_1_3
-       ];
- 
-     # used for plugin tests
+Not blocking: would these error messages be clearer as:
+```suggestion
+            .ok_or_else(|| anyhow::anyhow!("attribute '{}' does not exist", unwrap_key))?;
+```
+or
+
+```suggestion
+            .ok_or_else(|| anyhow::anyhow!("{} does not contain attribute '{}'", args.input.display(), unwrap_key))?;
+```
+?
