@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv-migrate: 3.4.0 -> 3.5.0
-Date: Thu, 04 Jun 2026 18:35:20 +0000
-Message-ID: <527575.merged.1780598120@nixpkgs.nixlore.dev>
-In-Reply-To: <527575@nixpkgs.nixlore.dev>
-References: <527575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vivaldi: 8.0.4033.34 -> 8.0.4033.42
+Date: Thu, 04 Jun 2026 18:41:46 +0000
+Message-ID: <528025.merged.1780598506@nixpkgs.nixlore.dev>
+In-Reply-To: <528025@nixpkgs.nixlore.dev>
+References: <528025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527575
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528025
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c495869ff6c92d17dd494d80121e2c705ea9588d.
+Merged into release-26.05 as d030f73856e3c8c2e6cfed1d97e79f2aaa93fa83.
