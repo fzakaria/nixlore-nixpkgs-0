@@ -1,27 +1,28 @@
-From: "aiwao" <aiwao@users.noreply.github.com>
+From: "flashonfire" <flashonfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] css-variables-language-server: fix darwin build
-Date: Thu, 04 Jun 2026 11:22:54 +0000
-Message-ID: <527917.c4621673112@nixpkgs.nixlore.dev>
-In-Reply-To: <527917@nixpkgs.nixlore.dev>
-References: <527917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: init
+Date: Thu, 04 Jun 2026 11:25:04 +0000
+Message-ID: <527621.rc3355603859@nixpkgs.nixlore.dev>
+In-Reply-To: <527621.patch.0bb6415b550b@nixpkgs.nixlore.dev>
+References: <527621@nixpkgs.nixlore.dev> <527621.patch.0bb6415b550b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527917#issuecomment-4621673112
-X-GitHub-Login: aiwao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527621#discussion_r3355603859
+X-GitHub-Login: flashonfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/matrix/matrix-authentication-service.nix b/nixos/modules/services/matrix/matrix-authentication-service.nix
+> @@ -0,0 +1,476 @@
+> [...]
+> +      '';
+> +      type = types.submodule {
+> +        freeformType = format.type;
+> +
+> +        options = {
+> +          http.public_base = mkOption {
+> +            type = types.str;
+> +            default = "http://[::]:8080/";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 527917`
-Commit: `6e8ff63c21d710c65c1b1ff23cfc5c3b9be71e48`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- css-variables-language-server
+the default seems wrong. public base != bind address
+See https://element-hq.github.io/matrix-authentication-service/reference/configuration.html?highlight=public_base#http
