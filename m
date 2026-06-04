@@ -1,23 +1,53 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove mkf
-Date: Thu, 04 Jun 2026 09:51:05 +0000
-Message-ID: <527905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove mkf
+Date: Thu, 04 Jun 2026 09:51:06 +0000
+Message-ID: <527905.patch.10390edb9c28@nixpkgs.nixlore.dev>
+In-Reply-To: <527905@nixpkgs.nixlore.dev>
+References: <527905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527905/commits/10390edb9c288717bc3f2c51f7a4004dde64d77e
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Reasons
-
-- Last commented in [November 2020](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Amkf)
-- Hasn't created any PRs / Issues since [September 2021](https://github.com/NixOS/nixpkgs/issues?q=author%3Amkf)
-- About 5 [unanswered](https://github.com/NixOS/nixpkgs/issues?q=involves%3Amkf%20-commenter%3Amkf%20-author%3Amkf%20-reviewed-by%3Amkf) PRs / Issues
-
-See [losing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You have one week to respond to this if you don't want to be removed from the maintainer list.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527905
-base-commit: a566305a6416d734c613aaa9f6796211700729b2
+ maintainers/maintainer-list.nix | 7 -------
+ pkgs/by-name/cw/cwm/package.nix | 5 +----
+ 2 files changed, 1 insertion(+), 11 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 236e5638263b..a0f968b530c4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18306,13 +18306,6 @@
+     githubId = 52108954;
+     name = "Matias Zwinger";
+   };
+-  mkf = {
+-    email = "m@mikf.pl";
+-    github = "mkf";
+-    githubId = 7753506;
+-    name = "Michał Krzysztof Feiler";
+-    keys = [ { fingerprint = "1E36 9940 CC7E 01C4 CFE8  F20A E35C 2D7C 2C6A C724"; } ];
+-  };
+   mkg = {
+     email = "mkg@vt.edu";
+     github = "mkgvt";
+diff --git a/pkgs/by-name/cw/cwm/package.nix b/pkgs/by-name/cw/cwm/package.nix
+index 588fe324b6fa..58c5da37a0fe 100644
+--- a/pkgs/by-name/cw/cwm/package.nix
++++ b/pkgs/by-name/cw/cwm/package.nix
+@@ -40,10 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Lightweight and efficient window manager for X11";
+     homepage = "https://github.com/leahneukirchen/cwm";
+-    maintainers = with lib.maintainers; [
+-      _0x4A6F
+-      mkf
+-    ];
++    maintainers = with lib.maintainers; [ _0x4A6F ];
+     license = lib.licenses.isc;
+     platforms = lib.platforms.linux;
+     mainProgram = "cwm";
