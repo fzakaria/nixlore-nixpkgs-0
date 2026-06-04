@@ -1,52 +1,46 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pizauth: use upstream's install targets
-Date: Thu, 04 Jun 2026 18:03:26 +0000
-Message-ID: <528059.patch.4b0398fd2c82@nixpkgs.nixlore.dev>
-In-Reply-To: <528059@nixpkgs.nixlore.dev>
-References: <528059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs-lib/formats: Use .attrs.json directly for TOML
+Date: Thu, 04 Jun 2026 18:10:42 +0000
+Message-ID: <528060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528059/commits/4b0398fd2c8205ce10c81aef2f1b63cadd75241a
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528060
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes systemd files from Darwin builds.
----
- pkgs/by-name/pi/pizauth/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+A spinoff from https://github.com/NixOS/nixpkgs/pull/524404.
+Add `--unwrap` argument to `json2x`, just like `json2yaml` has.
 
-diff --git a/pkgs/by-name/pi/pizauth/package.nix b/pkgs/by-name/pi/pizauth/package.nix
-index f6d9e0925229..953a3fe1932c 100644
---- a/pkgs/by-name/pi/pizauth/package.nix
-+++ b/pkgs/by-name/pi/pizauth/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
--  installShellFiles,
-+  stdenv,
-   nix-update-script,
- }:
- 
-@@ -19,18 +19,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-9cDVbDCb8vY6KxreyiMX3gp13bXZpxTQOwYbk6TEVpc=";
- 
--  nativeBuildInputs = [ installShellFiles ];
--
-   postInstall = ''
--    installShellCompletion --cmd pizauth \
--      --bash share/bash/completion.bash \
--      --fish share/fish/pizauth.fish
--
--    installManPage pizauth.1 pizauth.conf.5
--
--    substituteInPlace lib/systemd/user/pizauth.service \
--      --replace-fail /usr/bin/pizauth "$out/bin/pizauth"
--    install -Dm444 lib/systemd/user/pizauth{,-*}.service -t $out/lib/systemd/user
-+    make PREFIX=$out install ${lib.optionalString stdenv.hostPlatform.isLinux "install-systemd"}
-   '';
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=pizauth-(.*)" ]; };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528060
+base-commit: 241d80fa6a000758f6d9c1847e41fab5b4899828
