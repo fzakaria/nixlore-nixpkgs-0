@@ -1,17 +1,17 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] bulwark: init at 1.9.0, nixos/bulwark: init, nixos/tests/bulwark: add bulwark test
-Date: Wed, 03 Jun 2026 05:35:19 +0000
-Message-ID: <504200.c4609412669@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jun 2026 09:19:46 +0000
+Message-ID: <504200.c4620768049@nixpkgs.nixlore.dev>
 In-Reply-To: <504200@nixpkgs.nixlore.dev>
 References: <504200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200#issuecomment-4609412669
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200#issuecomment-4620768049
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Waiting for [bulwarkmail/webmail#384](https://github.com/bulwarkmail/webmail/pull/384) with the admin password hash
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Done
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7021
