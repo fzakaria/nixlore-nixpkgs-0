@@ -1,27 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] installIconsHook: init
-Date: Thu, 04 Jun 2026 16:34:02 +0000
-Message-ID: <527753.rc3357505281@nixpkgs.nixlore.dev>
-In-Reply-To: <527753.rc3352296356@nixpkgs.nixlore.dev>
-References: <527753@nixpkgs.nixlore.dev> <527753.rc3352296356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/steam: remove unnecessary bwrap wrapper
+Date: Thu, 04 Jun 2026 16:35:04 +0000
+Message-ID: <528028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527753#discussion_r3357505281
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/installIconsHook/package.nix b/pkgs/by-name/in/installIconsHook/package.nix
-> @@ -0,0 +1,11 @@
-> [...]
-> +  iconConvTools,
-> +}:
-> +makeSetupHook {
-> +  name = "install-icons-hook";
-> +  propagatedBuildInputs = [
-> +    iconConvTools
-> +  ];
-> +  __structuredAttrs = true;
+Bot-based backport to `release-26.05`, triggered by a label in #524488.
 
-almost all hooks have them!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528028
+base-commit: dd7dff5d6ebac35daa1101be8b03f9621444b15a
