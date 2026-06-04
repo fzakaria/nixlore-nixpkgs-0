@@ -1,138 +1,188 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] nixos-init: only emit journal priority prefixes when stderr is the journal
-Date: Thu, 04 Jun 2026 11:17:19 +0000
-Message-ID: <527922.patch.e4fb457ef8fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] nixos-init: use rustix for mount syscalls instead of shelling out
+Date: Thu, 04 Jun 2026 11:17:20 +0000
+Message-ID: <527922.patch.6c0621adf7c6@nixpkgs.nixlore.dev>
 In-Reply-To: <527922@nixpkgs.nixlore.dev>
 References: <527922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/e4fb457ef8faa19439aa500d26b905f9b5b32ef1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/6c0621adf7c6840174f6ede6c0f9c51aa7faaa4c
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260604111719.Ae3LMi37wY8JUGYZVYiR4dgKWDiR8MVfnTtylS13w6E@z>
+Message-ID: <20260604111720.wSEmBlSopEe1SDd1rLi-UJrrgMoyjKxpNTivAIO1qvM@z>
 
+Removes the dependency on a `mount` binary on PATH and avoids
+process spawns during activation.
 ---
- nixos/tests/activation/nixos-init.nix  |  6 +++
- pkgs/by-name/ni/nixos-init/Cargo.lock  |  1 +
- pkgs/by-name/ni/nixos-init/Cargo.toml  |  1 +
- pkgs/by-name/ni/nixos-init/src/main.rs | 55 +++++++++++++++++++-------
- 4 files changed, 48 insertions(+), 15 deletions(-)
+ pkgs/by-name/ni/nixos-init/Cargo.toml      |  2 +-
+ pkgs/by-name/ni/nixos-init/src/activate.rs | 27 ++++++-------
+ pkgs/by-name/ni/nixos-init/src/fs.rs       | 45 ++++++++++++++--------
+ pkgs/by-name/ni/nixos-init/src/init.rs     | 19 +++++----
+ 4 files changed, 56 insertions(+), 37 deletions(-)
 
-diff --git a/nixos/tests/activation/nixos-init.nix b/nixos/tests/activation/nixos-init.nix
-index 30f125231ac8..951970aec597 100644
---- a/nixos/tests/activation/nixos-init.nix
-+++ b/nixos/tests/activation/nixos-init.nix
-@@ -34,6 +34,12 @@
- 
-       with subtest("activation"):
-         t.assertEqual("${nodes.machine.system.build.toplevel}", machine.succeed("readlink /run/current-system").strip())
-+
-+        # Verify journal priority prefixes are emitted (and parsed) when stderr
-+        # is the journal: the message should be at info level (6) and the
-+        # message text should not contain a literal "<6>".
-+        machine.succeed("journalctl -b -p info..info -o cat | grep -F 'Setting up /run/current-system'")
-+        machine.fail("journalctl -b -o cat | grep -F '<6>Setting up'")
-         t.assertEqual("${nodes.machine.hardware.firmware}/lib/firmware", machine.succeed("cat /sys/module/firmware_class/parameters/path").strip())
-         t.assertEqual("${pkgs.kmod}/bin/modprobe", machine.succeed("cat /proc/sys/kernel/modprobe").strip())
-         t.assertEqual("${nodes.machine.environment.usrbinenv}", machine.succeed("readlink /usr/bin/env").strip())
-diff --git a/pkgs/by-name/ni/nixos-init/Cargo.lock b/pkgs/by-name/ni/nixos-init/Cargo.lock
-index e9d0c98cb115..f3d2fd1ddb09 100644
---- a/pkgs/by-name/ni/nixos-init/Cargo.lock
-+++ b/pkgs/by-name/ni/nixos-init/Cargo.lock
-@@ -139,6 +139,7 @@ dependencies = [
-  "indoc",
-  "log",
-  "pathrs",
-+ "rustix",
-  "serde",
-  "serde_json",
-  "tempfile",
 diff --git a/pkgs/by-name/ni/nixos-init/Cargo.toml b/pkgs/by-name/ni/nixos-init/Cargo.toml
-index 6955ab5f091b..3a947dc9b0b3 100644
+index 3a947dc9b0b3..70c5413dfa95 100644
 --- a/pkgs/by-name/ni/nixos-init/Cargo.toml
 +++ b/pkgs/by-name/ni/nixos-init/Cargo.toml
-@@ -8,6 +8,7 @@ anyhow = "1.0.98"
+@@ -8,7 +8,7 @@ anyhow = "1.0.98"
  log = "0.4.27"
  env_logger = { version = "0.11.8", default-features = false }
  pathrs = "0.2.2"
-+rustix = { version = "1.1.3", features = ["fs"] }
+-rustix = { version = "1.1.3", features = ["fs"] }
++rustix = { version = "1.1.3", features = ["fs", "mount"] }
  serde = { version = "1.0.228", features = ["derive"] }
  serde_json = "1.0.145"
  bootspec = "2.0.0"
-diff --git a/pkgs/by-name/ni/nixos-init/src/main.rs b/pkgs/by-name/ni/nixos-init/src/main.rs
-index 574f7f45e4b9..789016908ef5 100644
---- a/pkgs/by-name/ni/nixos-init/src/main.rs
-+++ b/pkgs/by-name/ni/nixos-init/src/main.rs
-@@ -1,4 +1,4 @@
--use std::{env, io::Write, process::ExitCode};
-+use std::{env, io::Write, os::fd::AsFd, process::ExitCode};
+diff --git a/pkgs/by-name/ni/nixos-init/src/activate.rs b/pkgs/by-name/ni/nixos-init/src/activate.rs
+index c48a88474703..6067cd5a4c01 100644
+--- a/pkgs/by-name/ni/nixos-init/src/activate.rs
++++ b/pkgs/by-name/ni/nixos-init/src/activate.rs
+@@ -7,9 +7,11 @@ use std::{
+ use anyhow::{Context, Result, bail};
+ use pathrs::{Root, flags::RenameFlags};
  
- use log::Level;
- 
-@@ -35,25 +35,50 @@ fn main() -> ExitCode {
-     }
- }
- 
--// Setup the logger to use the kernel's `printk()` scheme.
-+// Setup the logger.
- //
--// This way, systemd can interpret the levels correctly.
-+// When stderr is connected to the journal, use the kernel `printk()` scheme
-+// so systemd can interpret the levels. Otherwise (interactive switch, plain
-+// terminal) use a plain format without the `<N>` prefix.
- fn setup_logger() {
-     let env = env_logger::Env::default().filter_or("LOG_LEVEL", "info");
-+    let to_journal = stderr_is_journal();
- 
-     env_logger::Builder::from_env(env)
--        .format(|buf, record| {
--            writeln!(
--                buf,
--                "<{}>{}",
--                match record.level() {
--                    Level::Error => 3,
--                    Level::Warn => 4,
--                    Level::Info => 6,
--                    Level::Debug | Level::Trace => 7,
--                },
--                record.args()
--            )
-+        .format(move |buf, record| {
-+            if to_journal {
-+                writeln!(
-+                    buf,
-+                    "<{}>{}",
-+                    match record.level() {
-+                        Level::Error => 3,
-+                        Level::Warn => 4,
-+                        Level::Info => 6,
-+                        Level::Debug | Level::Trace => 7,
-+                    },
-+                    record.args()
-+                )
-+            } else {
-+                writeln!(buf, "{}", record.args())
-+            }
-         })
-         .init();
- }
++use rustix::mount::{mount, mount_remount};
 +
-+// Check whether stderr is connected to the systemd journal.
-+//
-+// Per systemd.exec(5), $JOURNAL_STREAM holds the dev:ino of the journal
-+// stream and must be compared against stderr's actual dev:ino, since the
-+// variable is inherited across exec.
-+fn stderr_is_journal() -> bool {
-+    let Ok(var) = env::var("JOURNAL_STREAM") else {
-+        return false;
-+    };
-+    let Some((dev, ino)) = var.split_once(':') else {
-+        return false;
-+    };
-+    let (Ok(dev), Ok(ino)) = (dev.parse::<u64>(), ino.parse::<u64>()) else {
-+        return false;
-+    };
-+    rustix::fs::fstat(std::io::stderr().as_fd()).is_ok_and(|s| s.st_dev == dev && s.st_ino == ino)
-+}
+ use crate::{
+     config::{Config, SpecialMount},
+-    fs::{atomic_symlink, mount},
++    fs::{atomic_symlink, split_mount_opts},
+     proc_mounts::Mounts,
+ };
+ 
+@@ -40,25 +42,24 @@ pub fn activate_main() -> Result<()> {
+ fn setup_special_filesystems(mounts: &[SpecialMount]) -> Result<()> {
+     let existing = Mounts::parse_from_proc_mounts()?;
+     for m in mounts {
+-        let opts = m.options.join(",");
++        let (flags, data) = split_mount_opts(&m.options);
+         if existing.find_mountpoint(&m.mountpoint).is_some() {
+-            mount(&[
+-                "-t",
+-                &m.fstype,
+-                "-o",
+-                &format!("remount,{opts}"),
+-                &m.device,
+-                &m.mountpoint,
+-            ])
+-            .with_context(|| format!("Failed to remount {}", m.mountpoint))?;
++            mount_remount(m.mountpoint.as_str(), flags, data.as_c_str())
++                .with_context(|| format!("Failed to remount {}", m.mountpoint))?;
+         } else {
+             fs::create_dir_all(&m.mountpoint)
+                 .with_context(|| format!("Failed to create {}", m.mountpoint))?;
+             let mut perms = fs::metadata(&m.mountpoint)?.permissions();
+             perms.set_mode(0o755);
+             fs::set_permissions(&m.mountpoint, perms)?;
+-            mount(&["-t", &m.fstype, "-o", &opts, &m.device, &m.mountpoint])
+-                .with_context(|| format!("Failed to mount {}", m.mountpoint))?;
++            mount(
++                m.device.as_str(),
++                m.mountpoint.as_str(),
++                m.fstype.as_str(),
++                flags,
++                data.as_c_str(),
++            )
++            .with_context(|| format!("Failed to mount {}", m.mountpoint))?;
+         }
+     }
+     Ok(())
+diff --git a/pkgs/by-name/ni/nixos-init/src/fs.rs b/pkgs/by-name/ni/nixos-init/src/fs.rs
+index eb62d3ffc498..e727208a146a 100644
+--- a/pkgs/by-name/ni/nixos-init/src/fs.rs
++++ b/pkgs/by-name/ni/nixos-init/src/fs.rs
+@@ -1,22 +1,37 @@
+-use std::{fs, path::Path, process::Command};
++use std::{ffi::CString, fs, path::Path};
+ 
+ use anyhow::{Context, Result, anyhow};
++use rustix::mount::MountFlags;
+ 
+-/// Call `mount` with the provided `args`.
+-pub fn mount(args: &[&str]) -> Result<()> {
+-    let output = Command::new("mount")
+-        .args(args)
+-        .output()
+-        .context("Failed to run mount. Most likely, the binary is not on PATH")?;
+-
+-    if !output.status.success() {
+-        return Err(anyhow!(
+-            "mount executed unsuccessfully: {}",
+-            String::from_utf8_lossy(&output.stderr)
+-        ));
++/// Split mount options into VFS flags and a filesystem data string for `mount(2)`.
++///
++/// # Panics
++///
++/// Panics if any option contains an interior NUL byte.
++pub fn split_mount_opts<S: AsRef<str>>(opts: &[S]) -> (MountFlags, CString) {
++    let mut flags = MountFlags::empty();
++    let mut data = Vec::new();
++    for opt in opts {
++        match opt.as_ref() {
++            "ro" => flags |= MountFlags::RDONLY,
++            "rw" => flags.remove(MountFlags::RDONLY),
++            "nosuid" => flags |= MountFlags::NOSUID,
++            "nodev" => flags |= MountFlags::NODEV,
++            "noexec" => flags |= MountFlags::NOEXEC,
++            "sync" => flags |= MountFlags::SYNCHRONOUS,
++            "dirsync" => flags |= MountFlags::DIRSYNC,
++            "noatime" => flags |= MountFlags::NOATIME,
++            "nodiratime" => flags |= MountFlags::NODIRATIME,
++            "relatime" => flags |= MountFlags::RELATIME,
++            "strictatime" => flags |= MountFlags::STRICTATIME,
++            "lazytime" => flags |= MountFlags::LAZYTIME,
++            other => data.push(other),
++        }
+     }
+-
+-    Ok(())
++    (
++        flags,
++        CString::new(data.join(",")).expect("mount option contains NUL"),
++    )
+ }
+ 
+ /// Atomically symlink a file.
+diff --git a/pkgs/by-name/ni/nixos-init/src/init.rs b/pkgs/by-name/ni/nixos-init/src/init.rs
+index 89e1ca6972b5..63d3ab8edfdb 100644
+--- a/pkgs/by-name/ni/nixos-init/src/init.rs
++++ b/pkgs/by-name/ni/nixos-init/src/init.rs
+@@ -1,11 +1,12 @@
+ use std::{fs, os::unix::fs::PermissionsExt, path::Path};
+ 
+-use anyhow::Result;
++use anyhow::{Context, Result};
++use rustix::mount::{MountFlags, mount_bind, mount_remount};
+ 
+ use crate::{
+     activate::activate,
+     config::Config,
+-    fs::{atomic_symlink, mount},
++    fs::{atomic_symlink, split_mount_opts},
+     proc_mounts::Mounts,
+ };
+ 
+@@ -82,12 +83,14 @@ fn remount_nix_store(prefix: &str, nix_store_mount_opts: &[String]) -> Result<()
+     if !missing_opts.is_empty() {
+         log::info!("Remounting /nix/store with {}...", missing_opts.join(","));
+ 
+-        mount(&["--bind", &nix_store_path, &nix_store_path])?;
+-        mount(&[
+-            "-o",
+-            &format!("remount,bind,{}", missing_opts.join(",")),
+-            &nix_store_path,
+-        ])?;
++        mount_bind(&nix_store_path, &nix_store_path)
++            .with_context(|| format!("Failed to bind-mount {nix_store_path}"))?;
++
++        // MS_REMOUNT|MS_BIND sets the per-mount flags to exactly what is
++        // passed; any flag not included here is cleared.
++        let (flags, data) = split_mount_opts(nix_store_mount_opts);
++        mount_remount(&nix_store_path, MountFlags::BIND | flags, data.as_c_str())
++            .with_context(|| format!("Failed to remount {nix_store_path}"))?;
+     }
+ 
+     Ok(())
