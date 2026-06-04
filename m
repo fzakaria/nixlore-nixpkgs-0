@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.newrelic_newrelic: 3.90.0 -> 3.91.0
-Date: Thu, 04 Jun 2026 19:35:23 +0000
-Message-ID: <528032.merged.1780601723@nixpkgs.nixlore.dev>
-In-Reply-To: <528032@nixpkgs.nixlore.dev>
-References: <528032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fence: 0.1.58 -> 0.1.60
+Date: Thu, 04 Jun 2026 19:35:56 +0000
+Message-ID: <527999.r4430880874@nixpkgs.nixlore.dev>
+In-Reply-To: <527999@nixpkgs.nixlore.dev>
+References: <527999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527999#pullrequestreview-4430880874
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e841a686558f8fecc3a3ecaf219b8769c1cde467.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
