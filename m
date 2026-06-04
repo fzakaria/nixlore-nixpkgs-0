@@ -1,48 +1,52 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arc-icon-theme: refactor
-Date: Thu, 04 Jun 2026 20:24:24 +0000
-Message-ID: <528114.patch.987cd9aac3ce@nixpkgs.nixlore.dev>
-In-Reply-To: <528114@nixpkgs.nixlore.dev>
-References: <528114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deltachat-desktop: 2.49.1 -> 2.51.0
+Date: Thu, 04 Jun 2026 20:25:16 +0000
+Message-ID: <528115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528114/commits/987cd9aac3ce5c7bac3b9936c7ff3f9a48b49a32
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528115
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch to finalAttrs.
+Diff: https://github.com/deltachat/deltachat-desktop/compare/v2.49.1...v2.51.0
 
-Assisted-by: Cursor Composer 2.5
+Changelog: https://github.com/deltachat/deltachat-desktop/blob/v2.51.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ar/arc-icon-theme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ar/arc-icon-theme/package.nix b/pkgs/by-name/ar/arc-icon-theme/package.nix
-index 4a89c1116833..7a8c95558754 100644
---- a/pkgs/by-name/ar/arc-icon-theme/package.nix
-+++ b/pkgs/by-name/ar/arc-icon-theme/package.nix
-@@ -10,14 +10,14 @@
-   hicolor-icon-theme,
- }:
- 
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arc-icon-theme";
-   version = "20161122";
- 
-   src = fetchFromGitHub {
-     owner = "horst3180";
-     repo = "arc-icon-theme";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-TfYtzwo69AC5hHbzEqB4r5Muqvn/eghCGSlmjMCFA7I=";
-   };
- 
-@@ -45,4 +45,4 @@ stdenvNoCC.mkDerivation rec {
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ romildo ];
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/528115
+base-commit: c7f90bf8f4bf172734a2af1834e90cb8f9649f3d
