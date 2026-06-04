@@ -1,15 +1,15 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-mcp: 2.26.0 -> 2.28.0
-Date: Thu, 04 Jun 2026 15:27:01 +0000
-Message-ID: <527913.c4623611842@nixpkgs.nixlore.dev>
-In-Reply-To: <527913@nixpkgs.nixlore.dev>
-References: <527913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] music-assistant-desktop: 0.3.6 -> 0.3.7
+Date: Thu, 04 Jun 2026 15:27:49 +0000
+Message-ID: <527986.merged.1780586869@nixpkgs.nixlore.dev>
+In-Reply-To: <527986@nixpkgs.nixlore.dev>
+References: <527986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527913#issuecomment-4623611842
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527986
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as 1da52465f4c9443cc03e348ecc5dd7ad2b5acb5e.
