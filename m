@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyyardian: 1.3.3 -> 1.4.0
-Date: Thu, 04 Jun 2026 17:20:32 +0000
-Message-ID: <528041.patch.3ed046e6ba23@nixpkgs.nixlore.dev>
-In-Reply-To: <528041@nixpkgs.nixlore.dev>
-References: <528041@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: balatro
+Date: Thu, 04 Jun 2026 17:22:50 +0000
+Message-ID: <527857.c4624557829@nixpkgs.nixlore.dev>
+In-Reply-To: <527857@nixpkgs.nixlore.dev>
+References: <527857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528041/commits/3ed046e6ba237a989cdbdfbaa051a560d24b78fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527857#issuecomment-4624557829
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyyardian/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The input `src` will never be null since it will either take it as the actual source or it will interpreted as the `src` package. Said package has been removed. The condition where it tells you to download the source will never be hit.
 
-diff --git a/pkgs/development/python-modules/pyyardian/default.nix b/pkgs/development/python-modules/pyyardian/default.nix
-index 831eaa9878fc..b4d55c6900b8 100644
---- a/pkgs/development/python-modules/pyyardian/default.nix
-+++ b/pkgs/development/python-modules/pyyardian/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyyardian";
--  version = "1.3.3";
-+  version = "1.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "h3l1o5";
-     repo = "pyyardian";
-     tag = finalAttrs.version;
--    hash = "sha256-LOHE8vGrT25sgjhcNarMOi0hzpPpHjVIeVq7CezYicY=";
-+    hash = "sha256-UKQajfgCA2wJhsc9Nu7kdi0X2LjptdXg/ZvDna6yFYw=";
-   };
- 
-   build-system = [ setuptools ];
+https://github.com/NixOS/nixpkgs/blob/aec806d5507b91ca6e1ddb197549b3128eb10eac/pkgs/top-level/aliases.nix#L2035
