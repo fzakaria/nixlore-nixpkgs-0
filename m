@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkjson: disable doctests and switch to Codeberg
-Date: Thu, 04 Jun 2026 14:11:27 +0000
-Message-ID: <527977.merged.1780582287@nixpkgs.nixlore.dev>
-In-Reply-To: <527977@nixpkgs.nixlore.dev>
-References: <527977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3-net: init at 3.2.0
+Date: Thu, 04 Jun 2026 14:14:00 +0000
+Message-ID: <527705.merged.1780582440@nixpkgs.nixlore.dev>
+In-Reply-To: <527705@nixpkgs.nixlore.dev>
+References: <527705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527977
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527705
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as b32a192bcf365129fe31d54aaf8b3561221d5e5b.
+Merged into master as a4af6e128451f1f8db140edd9f7486e058f21c07.
