@@ -1,19 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] xvfb: 21.1.22 -> 21.1.23, drop rebuild avoidance
-Date: Thu, 04 Jun 2026 03:28:05 +0000
-Message-ID: <527833.r4424372994@nixpkgs.nixlore.dev>
-In-Reply-To: <527833@nixpkgs.nixlore.dev>
-References: <527833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ddhx: add meta.mainProgram
+Date: Thu, 04 Jun 2026 03:30:55 +0000
+Message-ID: <527823.c4618689100@nixpkgs.nixlore.dev>
+In-Reply-To: <527823@nixpkgs.nixlore.dev>
+References: <527823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527833#pullrequestreview-4424372994
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527823#issuecomment-4618689100
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built on x86_64-linux. I think this is harmless.
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
