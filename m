@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adguardhome: 0.107.76 -> 0.107.77
-Date: Thu, 04 Jun 2026 08:05:25 +0000
-Message-ID: <527885.patch.66c3587c6009@nixpkgs.nixlore.dev>
-In-Reply-To: <527885@nixpkgs.nixlore.dev>
-References: <527885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ggml: 0.13.0 -> 0.13.1
+Date: Thu, 04 Jun 2026 08:05:51 +0000
+Message-ID: <527829.c4620220843@nixpkgs.nixlore.dev>
+In-Reply-To: <527829@nixpkgs.nixlore.dev>
+References: <527829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527885/commits/66c3587c60091d07678b532c951b65ca70cbd8a0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527829#issuecomment-4620220843
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a77eda2877a2d7615f29375afb2572f64fe05afd)
----
- pkgs/by-name/ad/adguardhome/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ad/adguardhome/package.nix b/pkgs/by-name/ad/adguardhome/package.nix
-index 8380edda58cf..b5a8ed558ab8 100644
---- a/pkgs/by-name/ad/adguardhome/package.nix
-+++ b/pkgs/by-name/ad/adguardhome/package.nix
-@@ -9,15 +9,15 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "adguardhome";
--  version = "0.107.76";
-+  version = "0.107.77";
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = "AdGuardHome";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CF1Ieu7oCnzvXwoHzX5126gQGcgXL+giMtUciKBZ2ZU=";
-+    hash = "sha256-CwM8Zi5FXNwb+5gdESoP31Ja1O6PrnOgFfJaT8Yc890=";
-   };
- 
--  vendorHash = "sha256-tHabP5I7PZtDkVucF95StRyXGEsfbuc6Z3AhQZ/g2f8=";
-+  vendorHash = "sha256-D91mHBG78LOG1O5oVlaA3T8HWIISPeKMB06VpWuxxqo=";
- 
-   dashboard = buildNpmPackage {
-     inherit (finalAttrs) src version;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527829`
+Commit: `298842ab6ec78e3a9083c381b14c40429e755f9e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ggml
+- python313Packages.ggml-python
+- python314Packages.ggml-python
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ggml
+- python313Packages.ggml-python
+- python314Packages.ggml-python
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- ggml
+- python313Packages.ggml-python
+- python314Packages.ggml-python
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- ggml
+- python313Packages.ggml-python
+- python314Packages.ggml-python
