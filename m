@@ -1,18 +1,32 @@
-From: "ony" <ony@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services/networking/wpa_supplicant.nix: failed chown due to Read-only file system
-Date: Thu, 04 Jun 2026 19:18:14 +0000
-Message-ID: <526488.c4625354383@nixpkgs.nixlore.dev>
-In-Reply-To: <526488@nixpkgs.nixlore.dev>
-References: <526488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fwupd: allow fwupd-refresh user to refresh metadata via polkit
+Date: Thu, 04 Jun 2026 20:06:54 +0000
+Message-ID: <526476.r4431080046@nixpkgs.nixlore.dev>
+In-Reply-To: <526476@nixpkgs.nixlore.dev>
+References: <526476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526488#issuecomment-4625354383
-X-GitHub-Login: ony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526476#pullrequestreview-4431080046
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for looking into it.  
-I expect non-recursive chown should work until moment someone specify `imperative.conf` in extra configs.  
-Probably can move imperative config to `/var/lib` or `/var/db`  which I have weird feeling that I should not modify freely myself and should not place my stuff in.  
-And in any case it might be more reliably to just add an assertion about non-overlapping paths.
+Approved.
+
+tested & works, fwupd-refresh triggered by the timer:
+
+```
+Jun 04 22:02:16 kainas systemd[1]: Starting Refresh fwupd metadata and update motd...
+Jun 04 22:02:16 kainas fwupdmgr[81621]: Idle…
+Jun 04 22:02:16 kainas fwupdmgr[81621]: Authenticating…
+Jun 04 22:02:16 kainas fwupdmgr[81621]: Metadata is up to date; use --force to refresh again.
+Jun 04 22:02:16 kainas systemd[1]: fwupd-refresh.service: Deactivated successfully.
+Jun 04 22:02:16 kainas systemd[1]: Finished Refresh fwupd metadata and update motd.
+```
+
+I should really learn to search the issue tracker before going down these rabbit holes myself :p
+
+thanks for the fix!
+
+Reviewed-by: Jappie3 <Jappie3@users.noreply.github.com>
