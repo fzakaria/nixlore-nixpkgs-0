@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unityhub: Add missing dependencies for the old 2017 and 2018 releases of Unity
-Date: Thu, 04 Jun 2026 14:02:21 +0000
-Message-ID: <524422.c4622864166@nixpkgs.nixlore.dev>
-In-Reply-To: <524422@nixpkgs.nixlore.dev>
-References: <524422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frr: fix cross build with lua scripting
+Date: Thu, 04 Jun 2026 14:26:46 +0000
+Message-ID: <524390.r4428659511@nixpkgs.nixlore.dev>
+In-Reply-To: <524390@nixpkgs.nixlore.dev>
+References: <524390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524422#issuecomment-4622864166
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524390#pullrequestreview-4428659511
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7025
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
