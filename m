@@ -1,41 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goshs: 2.0.9 -> 2.1.0
-Date: Thu, 04 Jun 2026 12:00:08 +0000
-Message-ID: <527939.patch.3a28c1d82792@nixpkgs.nixlore.dev>
-In-Reply-To: <527939@nixpkgs.nixlore.dev>
-References: <527939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostui: 1.1.1 -> 1.3.2
+Date: Thu, 04 Jun 2026 12:02:23 +0000
+Message-ID: <527935.c4621939667@nixpkgs.nixlore.dev>
+In-Reply-To: <527935@nixpkgs.nixlore.dev>
+References: <527935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527939/commits/3a28c1d827928a064b7f976cf96ba3203aba05d1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527935#issuecomment-4621939667
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/patrickhener/goshs/compare/v2.0.9...v2.1.0
+## `nixpkgs-review` result for [#527935](https://github.com/NixOS/nixpkgs/pull/527935)
 
-Changelog: https://github.com/patrickhener/goshs/releases/tag/refs/tags/v2.1.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527935`
+Commit: [`551adc4c1b704e9d517f804cc169ee329cea494b`](https://github.com/NixOS/nixpkgs/commit/551adc4c1b704e9d517f804cc169ee329cea494b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/551adc4c1b704e9d517f804cc169ee329cea494b..pull/527935/head))
+Merge: [`b83ea64cfb31dd90de7a54d533feb04c736710c5`](https://github.com/NixOS/nixpkgs/commit/b83ea64cfb31dd90de7a54d533feb04c736710c5)
+
+Logs: https://github.com/M0streng0/nixpkgs-review-gha/actions/runs/26950075642
+
 ---
- pkgs/by-name/go/goshs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/go/goshs/package.nix b/pkgs/by-name/go/goshs/package.nix
-index a08f48cb856c..08816a6aacbd 100644
---- a/pkgs/by-name/go/goshs/package.nix
-+++ b/pkgs/by-name/go/goshs/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "goshs";
--  version = "2.0.9";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "patrickhener";
-     repo = "goshs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NAq3fBjhiGIP9zA/s6wYaQ0nDju6hZu/g2RPIIEO41g=";
-+    hash = "sha256-pS/Dx3C2c8Rpr2ugcxrElFice6Eildt28zdIfrL/5yk=";
-   };
- 
-   vendorHash = "sha256-nVg+ALvvZYG+9JFiNGaT/EQO8IdZK3EO8UQoAp29KNQ=";
+  :white_check_mark: 1 package built:
+
+- ostui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ostui
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ostui
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ostui
