@@ -1,51 +1,41 @@
-From: "iniw" <iniw@users.noreply.github.com>
+From: "Vinicius Deolindo" <git@vini.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] orbstack: 2.1.3-20115 -> 2.2.1-20628
-Date: Thu, 04 Jun 2026 14:05:06 +0000
-Message-ID: <527982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] orbstack: 2.1.3-20115 -> 2.2.1-20628
+Date: Thu, 04 Jun 2026 14:05:07 +0000
+Message-ID: <527982.patch.1a80d9fbfd4d@nixpkgs.nixlore.dev>
+In-Reply-To: <527982@nixpkgs.nixlore.dev>
+References: <527982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527982/commits/1a80d9fbfd4d89be4e05646288ea28861937537f
 X-GitHub-Login: iniw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Just ran the update script and checked that it works.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527982
-base-commit: 1354e43af178c2979a0d6fa72067d4af96211a36
+ pkgs/by-name/or/orbstack/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/or/orbstack/package.nix b/pkgs/by-name/or/orbstack/package.nix
+index dbef9737c3c7..1a8e521faeeb 100644
+--- a/pkgs/by-name/or/orbstack/package.nix
++++ b/pkgs/by-name/or/orbstack/package.nix
+@@ -6,15 +6,15 @@
+ }:
+ let
+   inherit (stdenvNoCC.hostPlatform) system;
+-  version = "2.1.3-20115";
++  version = "2.2.1-20628";
+   sourceData = {
+     aarch64-darwin = {
+       arch = "arm64";
+-      hash = "sha256-9JTbgE/Ehu8viOq5A9GGpph8eG3jmGj/iDQWpeuacxc=";
++      hash = "sha256-W8FxnDyYfExgxlvp/dZbRzCZDhaX7Byxwz5rujG/krU=";
+     };
+     x86_64-darwin = {
+       arch = "amd64";
+-      hash = "sha256-Wi76W+z5Xs66gjtyxUZIo+K3ziHb3GAn83k7k5Xopjk=";
++      hash = "sha256-8woVgREEpJT+IGaVsash/PruEuye+8uhKaADTrtoMZs=";
+     };
+   };
+   sources = lib.mapAttrs (
