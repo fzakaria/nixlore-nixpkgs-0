@@ -1,27 +1,27 @@
 From: "puttaalu" <ashik@inflo.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] font-smc-rachana: add rachana font
-Date: Thu, 04 Jun 2026 20:34:13 +0000
-Message-ID: <528119.patch.cac94c34cd83@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] font-smc-raghumalayalamsans: add raghumalayalam font
+Date: Thu, 04 Jun 2026 20:34:14 +0000
+Message-ID: <528119.patch.957982e27b78@nixpkgs.nixlore.dev>
 In-Reply-To: <528119@nixpkgs.nixlore.dev>
 References: <528119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528119/commits/cac94c34cd838c7ac1718888c2db47c9069365ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528119/commits/957982e27b78bcb3af5e4f87ddb289f281ade3ba
 X-GitHub-Login: aashiks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fo/font-smc-rachana/package.nix | 35 ++++++++++++++++++++
+ .../font-smc-raghumalayalamsans/package.nix   | 35 +++++++++++++++++++
  1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/fo/font-smc-rachana/package.nix
+ create mode 100644 pkgs/by-name/fo/font-smc-raghumalayalamsans/package.nix
 
-diff --git a/pkgs/by-name/fo/font-smc-rachana/package.nix b/pkgs/by-name/fo/font-smc-rachana/package.nix
+diff --git a/pkgs/by-name/fo/font-smc-raghumalayalamsans/package.nix b/pkgs/by-name/fo/font-smc-raghumalayalamsans/package.nix
 new file mode 100644
-index 000000000000..c0022f99fb4d
+index 000000000000..bc1548e5ec81
 --- /dev/null
-+++ b/pkgs/by-name/fo/font-smc-rachana/package.nix
++++ b/pkgs/by-name/fo/font-smc-raghumalayalamsans/package.nix
 @@ -0,0 +1,35 @@
 +{
 +  lib,
@@ -30,12 +30,12 @@ index 000000000000..c0022f99fb4d
 +}:
 +
 +stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "font-smc-rachana";
++  pname = "font-smc-raghumalayalamsans";
 +  version = "20241013";
 +
 +  src = fetchzip {
-+    url = "https://smc.org.in/downloads/fonts/rachana/rachana.zip";
-+    hash = "sha256-csfMs4B6BD+yap/AaWpm4kQDsR/WNMrym6szM5iZNJo=";
++    url = "https://smc.org.in/downloads/fonts/raghumalayalamsans/raghumalayalamsans.zip";
++    hash = "sha256-rSM77MiFqRzs67mme8xkJZkw13esB9eG13j8OzytCaA=";
 +    stripRoot = false;
 +  };
 +
@@ -51,8 +51,8 @@ index 000000000000..c0022f99fb4d
 +  '';
 +
 +  meta = {
-+    description = "Rachana is one of the first traditional orthographic Malayalam unicode typefaces and is still widely used. Designed by K H Hussain. This is the last version maintained by SMC.";
-+    homepage = "https://smc.org.in/fonts/rachana";
++    description = "A collaborative effort of Hussain K H, Prof. R. K. Joshi (TypeFont Design Director), Mr. Rajith Kumar K. M. (TypeFont Designer), assisted by Mr. Nirmal Biswas, Ms. Jui Mhatre and Ms. Supriya Kharkar at C-DAC Mumbai. This is the last version maintained by SMC";
++    homepage = "https://smc.org.in/fonts/raghumalayalamsans";
 +    license = lib.licenses.ofl;
 +    platforms = lib.platforms.all;
 +    maintainers = with lib.maintainers; [ aashiks ];
