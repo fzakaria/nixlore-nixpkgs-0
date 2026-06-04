@@ -1,48 +1,122 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ladybird: 0-unstable-2026-05-04 -> 0-unstable-2026-06-05, chromium-hsts-preload-list: init at 151.0.7891.2
-Date: Thu, 04 Jun 2026 17:24:00 +0000
-Message-ID: <528042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ladybird: 0-unstable-2026-05-04 -> 0-unstable-2026-06-05
+Date: Thu, 04 Jun 2026 17:24:01 +0000
+Message-ID: <528042.patch.696dfc991b1a@nixpkgs.nixlore.dev>
+In-Reply-To: <528042@nixpkgs.nixlore.dev>
+References: <528042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528042/commits/696dfc991b1a980164849bbad98a55acbcba6049
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528042
-base-commit: 08bbeb4f13347cb830f1ad61628165c5b93c77a8
+ pkgs/by-name/la/ladybird/package.nix | 42 ++++++++++++++++++++++++----
+ 1 file changed, 37 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
+index 47d584108578..9d0bb1d819af 100644
+--- a/pkgs/by-name/la/ladybird/package.nix
++++ b/pkgs/by-name/la/ladybird/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   fetchpatch,
++  fetchurl,
+   unicode-emoji,
+   unicode-character-database,
+   unicode-idna,
+@@ -14,6 +15,7 @@
+   libavif,
+   angle, # libEGL
+   libjxl,
++  libedit,
+   libpulseaudio,
+   libwebp,
+   libxcrypt,
+@@ -34,26 +36,34 @@
+   skia,
+   nixosTests,
+   unstableGitUpdater,
++  _experimental-update-script-combinators,
++  common-updater-scripts,
+   libtommath,
+   sdl3,
+   icu78,
+   simdjson,
+ }:
+ 
++let
++  hstsPreloadData = fetchurl {
++    url = "https://raw.githubusercontent.com/chromium/chromium/aa04f175415addb04bb78936b0d8b973fbd8ea61/net/http/transport_security_state_static.json";
++    hash = "sha256-TKcPBRVxoZgka8M3vTV/dZ+4+f3t2+ZrZZYJl1QO4WM=";
++  };
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ladybird";
+-  version = "0-unstable-2026-05-04";
++  version = "0-unstable-2026-06-05";
+ 
+   src = fetchFromGitHub {
+     owner = "LadybirdBrowser";
+     repo = "ladybird";
+-    rev = "90b790f8702a5d5c5a66ef02f8669da2838ca6e3";
+-    hash = "sha256-BdJ24YtKMv8B6Vvequf9b5qr0S3FfFuphFo78mCIaN4=";
++    rev = "02b205361dd239e134f434e484b609d1fa5f1938";
++    hash = "sha256-+CVJjrL1kqT2A7r89F+riiHpMa39rcggqG9SByidUY4=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+-    hash = "sha256-sbNYOdY56+waCVQHbGuvV5jT9EawV2IiGmL1e/O6ZRc=";
++    hash = "sha256-n0ACVH8NXwe7SIaGFoJ20WIGGR3XjcuLTwPSKGJpT5s=";
+   };
+ 
+   postPatch = ''
+@@ -85,6 +95,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     mkdir build/Caches/PublicSuffix
+     cp ${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat build/Caches/PublicSuffix
++
++    mkdir build/Caches/HSTSPreload
++    cp ${hstsPreloadData} build/Caches/HSTSPreload/transport_security_state_static.json
+   '';
+ 
+   nativeBuildInputs = [
+@@ -109,6 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libavif
+     angle # libEGL
+     libjxl
++    libedit
+     libwebp
+     libxcrypt
+     mimalloc
+@@ -176,7 +190,25 @@ stdenv.mkDerivation (finalAttrs: {
+     nixosTest = nixosTests.ladybird;
+   };
+ 
+-  passthru.updateScript = unstableGitUpdater { };
++  passthru.updateScript =
++    let
++      updateSource = unstableGitUpdater {
++        hardcodeZeroVersion = true;
++      };
++
++      updateCargoDeps = {
++        command = [
++          (lib.getExe' common-updater-scripts "update-source-version")
++          "ladybird"
++          "--ignore-same-version"
++          "--source-key=cargoDeps.vendorStaging"
++        ];
++      };
++    in
++    _experimental-update-script-combinators.sequence [
++      updateSource
++      updateCargoDeps
++    ];
+ 
+   meta = {
+     description = "Browser using the SerenityOS LibWeb engine with a Qt or Cocoa GUI";
