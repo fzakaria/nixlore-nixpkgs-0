@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jugglinglab: fix typo in description
-Date: Thu, 04 Jun 2026 13:02:10 +0000
-Message-ID: <527965.closed.1780578130@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jun 2026 13:02:12 +0000
+Message-ID: <527965.reopened.1780578132@nixpkgs.nixlore.dev>
 In-Reply-To: <527965@nixpkgs.nixlore.dev>
 References: <527965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
