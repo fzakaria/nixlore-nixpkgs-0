@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mvnd: 1.0.5 -> 1.0.6
-Date: Thu, 04 Jun 2026 11:41:00 +0000
-Message-ID: <527931.patch.e5453fd3133e@nixpkgs.nixlore.dev>
-In-Reply-To: <527931@nixpkgs.nixlore.dev>
-References: <527931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: update to b9503 and use nodejs_latest
+Date: Thu, 04 Jun 2026 11:41:08 +0000
+Message-ID: <527923.c4621800374@nixpkgs.nixlore.dev>
+In-Reply-To: <527923@nixpkgs.nixlore.dev>
+References: <527923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527931/commits/e5453fd3133e64e2ac88cdd66d4c17700b558aaf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527923#issuecomment-4621800374
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mv/mvnd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I'm afraid I don't quite get what bundled node you mean here. Do you mean inside the llama-cpp source code?
 
-diff --git a/pkgs/by-name/mv/mvnd/package.nix b/pkgs/by-name/mv/mvnd/package.nix
-index 1820c6f2ad1b..86da716dcc62 100644
---- a/pkgs/by-name/mv/mvnd/package.nix
-+++ b/pkgs/by-name/mv/mvnd/package.nix
-@@ -22,17 +22,17 @@ in
- 
- maven.buildMavenPackage (finalAttrs: {
-   pname = "mvnd";
--  version = "1.0.5";
-+  version = "1.0.6";
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "maven-mvnd";
-     rev = finalAttrs.version;
--    sha256 = "sha256-/ODRS6xaxkn7okUh8phN1GUNG7tDAKjmAIQn8NrC+ag=";
-+    sha256 = "sha256-0Po3LOsK3u984+g7ACtGa5KSgKfsAwLLORP6YEUHhKo=";
-   };
- 
-   # need graalvm at build-time for the `native-image` tool
-   mvnJdk = graalvmPackages.graalvm-ce;
--  mvnHash = "sha256-flA72bE6on3KolJ/tQT1ad92GQnybyykPbWG4Yn88rU=";
-+  mvnHash = "sha256-dgKQj6xa10MkFmxUckwW5FqKS3Tf95aP/RmKXSRqtCg=";
- 
-   nativeBuildInputs = [
-     graalvmPackages.graalvm-ce
+Node js is clearly already being pulled it at some point already. I'm asking why we need to manually add node 26 to this package. Is it overriding something else?
+
+From what I suspect it is because it is using `nodejs` which is 24, so the better fix imo is to use `nodejs_latest` which is pegged to 26 currently, but the alias will move along with the package.
