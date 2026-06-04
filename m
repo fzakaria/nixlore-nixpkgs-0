@@ -1,93 +1,360 @@
 From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] iocaine: 2.5.1 -> 3.5.1
-Date: Thu, 04 Jun 2026 02:21:26 +0000
-Message-ID: <527821.patch.20091f10e198@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/iocaine: init module
+Date: Thu, 04 Jun 2026 02:21:27 +0000
+Message-ID: <527821.patch.cd3f02d26a4e@nixpkgs.nixlore.dev>
 In-Reply-To: <527821@nixpkgs.nixlore.dev>
 References: <527821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527821/commits/20091f10e198ca545008d32407be6477c0da7615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527821/commits/cd3f02d26a4e2948b777c0b14a8c2bb453e5ff50
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2611.section.md |  2 ++
- pkgs/by-name/io/iocaine/package.nix  | 32 +++++++++++++++++++++-------
- 2 files changed, 26 insertions(+), 8 deletions(-)
+ .../manual/release-notes/rl-2611.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/networking/iocaine.nix | 226 ++++++++++++++++++
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/iocaine.nix                       |  61 +++++
+ 5 files changed, 291 insertions(+)
+ create mode 100644 nixos/modules/services/networking/iocaine.nix
+ create mode 100644 nixos/tests/iocaine.nix
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 0e72f1f66468..b9617b90299f 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -150,6 +150,8 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index e7b31bc1d418..1a89b32a19d9 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -100,6 +100,8 @@
  
- - `pdfium` is now built from source instead of packaging prebuilt binaries. `pdfium-binaries` has been renamed to `pdfium`, and `pdfium-binaries-v8` has been removed.
+ - [vellum](https://github.com/greyxp1/vellum) is a live screen annotation overlay for Wayland. Available as [programs.vellum](#opt-programs.vellum.enable).
  
-+- `iocaine` has been updated to `3.5.1`.
++- [iocaine](https://git.madhouse-project.org/iocaine/iocaine) is a defense mechanism against unwanted scrapers. Available as [services.iocaine](#opt-services.iocaine.enable).
 +
- - `librest` providing 0.7 ABI was removed. `librest_1_0` providing 1.0 ABI was renamed to `librest` and `librest_1_0` was kept as an alias.
+ - [stash-clipboard](https://github.com/NotAShelf/stash), a Wayland clipboard "manager" with fast persistent history and multi-media support. Available as [services.stash-clipboard](#opt-services.stash-clipboard.enable).
  
- - `luaPackages.lrexlib-pcre` has been removed as part of the process to fully migrate from the end-of-life PRCE library to PCRE2. `luaPackages.lrexlib-pcre2` and multiple other versions of lrexlib can be used instead.
-diff --git a/pkgs/by-name/io/iocaine/package.nix b/pkgs/by-name/io/iocaine/package.nix
-index dcd63c2dcee4..1f9837580d72 100644
---- a/pkgs/by-name/io/iocaine/package.nix
-+++ b/pkgs/by-name/io/iocaine/package.nix
-@@ -1,32 +1,48 @@
- {
--  stdenv,
-   lib,
--  rustPlatform,
-   fetchFromGitea,
-+  nftables,
-+  nixosTests,
-+  pkg-config,
-+  rustPlatform,
+ - [OO7](https://github.com/linux-credentials/oo7) is a desktop-agnostic Secret Service provider. Available as [services.oo7](#opt-services.oo7.enable)
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 9908b69a1f32..2a6641c237f4 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1282,6 +1282,7 @@
+   ./services/networking/imaginary.nix
+   ./services/networking/inadyn.nix
+   ./services/networking/inspircd.nix
++  ./services/networking/iocaine.nix
+   ./services/networking/iodine.nix
+   ./services/networking/iperf3.nix
+   ./services/networking/ircd-hybrid/default.nix
+diff --git a/nixos/modules/services/networking/iocaine.nix b/nixos/modules/services/networking/iocaine.nix
+new file mode 100644
+index 000000000000..9ac0a8a12659
+--- /dev/null
++++ b/nixos/modules/services/networking/iocaine.nix
+@@ -0,0 +1,226 @@
++{
++  config,
++  lib,
++  pkgs,
 +  ...
- }:
--
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "iocaine";
--  version = "2.5.1";
-+  version = "3.5.1";
- 
-   src = fetchFromGitea {
-     domain = "git.madhouse-project.org";
-     owner = "iocaine";
-     repo = "iocaine";
-     tag = "iocaine-${finalAttrs.version}";
--    hash = "sha256-213QLpGBKSsT9r8O27PyMom5+OGPz0VtRBevxswISZA=";
-+    hash = "sha256-FkIgrptTiYZwHBa6blFeB4HrgTpMREbW004hKpcAKx0=";
-   };
- 
--  cargoHash = "sha256-EgPGDlJX/m+v3f/tGIO+saGHoYrtiWLZuMlXEvsgnxE=";
-+  cargoHash = "sha256-GHveoZ19VaQie9D9i+yoKevB/cnxKd7GLnNOZcAqtJ0=";
++}:
++let
++  inherit (lib)
++    any
++    getExe
++    hasPrefix
++    mapAttrsToList
++    mkIf
++    literalExpression
++    mkEnableOption
++    mkMerge
++    mkOption
++    mkPackageOption
++    optional
++    optionals
++    ;
 +
-+  __structuredAttrs = true;
++  inherit (lib.types)
++    attrsOf
++    bool
++    listOf
++    nullOr
++    path
++    str
++    submodule
++    ;
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+  ];
++  cfg = config.services.iocaine;
 +
-+  buildInputs = [
-+    nftables
-+  ];
++  jsonFormat = pkgs.formats.json { };
 +
-+  passthru = {
-+    tests = { inherit (nixosTests) iocaine; };
++  hasUDSbind = any (hasPrefix "/") (
++    mapAttrsToList (_server: cfg: cfg.bind) (cfg.settings.server or { })
++  );
++
++  ifHasSettings = optional (cfg.settings != null);
++
++  hasFirewall = cfg.settings.firewall.enable;
++
++  description = "iocaine, the deadliest poison known to AI";
++in
++{
++  options.services.iocaine = {
++    enable = mkEnableOption description;
++
++    package = mkPackageOption pkgs "iocaine" { };
++
++    environment = mkOption {
++      default = { };
++      type = attrsOf str;
++      description = "Environment variables for iocaine.";
++      example = literalExpression ''
++        {
++          RUST_LOG = "info";
++          RUST_BACKTRACE = "1";
++        }
++      '';
++    };
++
++    settings = mkOption {
++      type = nullOr (submodule {
++        freeformType = jsonFormat.type;
++
++        options = {
++          firewall.enable = mkOption {
++            default = false;
++            type = bool;
++            description = "Enables the firewall";
++            example = true;
++          };
++        };
++      });
++      default = null;
++      description = ''
++        The configuration for iocaine.
++        See [the configuration reference](https://iocaine.madhouse-project.org/documentation/3/configuration/)
++        for full documentation on the fields.
++      '';
++      example = literalExpression ''
++        {
++          server.default = {
++            bind = "localhost:2137";
++            mode = "http";
++            use.handler-from = "default";
++          };
++
++          handler.default = {
++            settings = {
++              "ai-robots-txt-path" = "/etc/iocaine/data/ai.robots.txt-robots.json";
++              sources = {
++                training-corpus = [
++                  "/data/corpus/1984.txt"
++                  "/data/corpus/brave-new-world.txt"
++                ];
++                wordlists = [ "/data/corpus/words.txt" ];
++              };
++            };
++          };
++        }
++      '';
++    };
++
++    extraSettingsPaths = mkOption {
++      type = listOf path;
++      default = [ ];
++      description = "Configuration paths to run iocaine with. Useful for secrets";
++      example = literalExpression ''
++        [
++          "/etc/iocaine/iocaine.json"
++          ./iocaine.json
++        ]
++      '';
++    };
 +  };
- 
-   meta = {
-     description = "Deadliest poison known to AI";
-     homepage = "https://iocaine.madhouse-project.org/";
-     changelog = "https://git.madhouse-project.org/iocaine/iocaine/src/tag/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ sugar700 ];
-     mainProgram = "iocaine";
--    # Lacking OS access to fix, and upstream doesn't support macOS.
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- })
++
++  config = mkIf cfg.enable {
++    environment.etc."iocaine/iocaine.json" = mkIf (cfg.settings != null) {
++      source = jsonFormat.generate "iocaine.json" cfg.settings;
++    };
++
++    systemd.services = mkMerge [
++      {
++        iocaine = {
++          inherit description;
++
++          wantedBy = [ "multi-user.target" ];
++          after = [ "network.target" ];
++
++          environment = {
++            HOME = "%S/home";
++          }
++          // cfg.environment;
++
++          restartTriggers =
++            (ifHasSettings config.environment.etc."iocaine/iocaine.json".source) ++ cfg.extraSettingsPaths;
++
++          stopIfChanged = false;
++
++          serviceConfig = {
++            Type = "notify";
++            ExecStart = toString (
++              [
++                (getExe cfg.package)
++              ]
++              ++ (map (path: "--config-path=${path}") (
++                (ifHasSettings "/etc/iocaine/iocaine.json") ++ cfg.extraSettingsPaths
++              ))
++              ++ [ "start" ]
++            );
++
++            Restart = "on-failure";
++            DynamicUser = true;
++            UMask = "0077";
++            LimitNOFILE = 524288;
++
++            StateDirectory = "iocaine";
++            WorkingDirectory = "%S/iocaine";
++            RuntimeDirectory = "iocaine";
++
++            ProtectSystem = "strict";
++            ProtectClock = true;
++            ProtectHostname = true;
++            ProtectProc = "invisible";
++            ProtectControlGroups = true;
++            ProtectKernelModules = true;
++            ProtectKernelTunables = true;
++            ProtectKernelLogs = true;
++            ProtectHome = true;
++
++            PrivateTmp = true;
++            PrivateDevices = true;
++            PrivateUsers = !hasFirewall;
++
++            SystemCallArchitectures = "native";
++            DevicePolicy = "closed";
++            LockPersonality = true;
++            MemoryDenyWriteExecute = false;
++            NoNewPrivileges = true;
++
++            RestrictAddressFamilies =
++              (optionals hasUDSbind [
++                "AF_INET"
++                "AF_INET6"
++                "AF_UNIX"
++              ])
++              ++ (optionals hasFirewall [ "AF_NETLINK" ]);
++
++            RestrictNamespaces = true;
++            RestrictRealtime = true;
++            SystemCallFilter = [
++              "@system-service"
++              "~@privileged"
++              "~@resources"
++            ];
++
++            CapabilityBoundingSet = mkIf hasFirewall [ "CAP_NET_ADMIN" ];
++            AmbientCapabilities = mkIf hasFirewall [ "CAP_NET_ADMIN" ];
++          };
++        };
++      }
++
++      (
++        let
++          iocaineDep = {
++            requires = [ "iocaine.service" ];
++            after = [ "iocaine.service" ];
++            serviceConfig.SupplementaryGroups = [ "iocaine" ];
++          };
++        in
++        {
++          nginx = mkIf (config.services.nginx.enable && hasUDSbind) iocaineDep;
++          caddy = mkIf (config.services.caddy.enable && hasUDSbind) iocaineDep;
++        }
++      )
++    ];
++  };
++
++  meta = {
++    maintainers = with lib.maintainers; [ poz ];
++  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 392b9d75e892..6816d382391d 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -927,6 +927,7 @@ in
+   inventree = runTest ./inventree.nix;
+   invidious = runTest ./invidious.nix;
+   invoiceplane = runTest ./invoiceplane.nix;
++  iocaine = runTest ./iocaine.nix;
+   iodine = runTest ./iodine.nix;
+   iosched = runTest ./iosched.nix;
+   ipget = runTest ./ipget.nix;
+diff --git a/nixos/tests/iocaine.nix b/nixos/tests/iocaine.nix
+new file mode 100644
+index 000000000000..ace4652ce0d4
+--- /dev/null
++++ b/nixos/tests/iocaine.nix
+@@ -0,0 +1,61 @@
++{ lib, ... }:
++{
++  name = "iocaine";
++  meta.maintainers = with lib.maintainers; [ poz ];
++
++  nodes = {
++    iocaine_default = {
++      services.iocaine = {
++        enable = true;
++      };
++    };
++
++    reverse_proxy_integration = {
++      services.iocaine = {
++        enable = true;
++        settings.server.main = {
++          bind = "/run/iocaine/iocaine.socket";
++          unix-socket-access = "group";
++          mode = "http";
++          use = {
++            handler-from = "default";
++          };
++        };
++        settings.handler.default = { };
++      };
++
++      services.caddy = {
++        enable = true;
++        globalConfig = ''
++          http_port 8080
++          https_port 8081
++        '';
++      };
++
++      services.nginx.enable = true;
++    };
++  };
++
++  testScript = ''
++    start_all()
++
++    iocaine_default.wait_for_unit("iocaine.service")
++    iocaine_default.fail("curl -s --show-error --fail http://127.0.0.1:42069/random-path/yes/")
++    iocaine_default.fail("curl -s --show-error --fail http://127.0.0.1:42069/ -A 'Googlebot'")
++    iocaine_default.succeed("curl -s --show-error --fail http://127.0.0.1:42069/a/path/very/deep/into/the/forest/ -A 'Perplexity'")
++    iocaine_default.fail("curl -s --show-error --fail http://127.0.0.1:42042/metrics")
++
++    reverse_proxy_integration.wait_for_unit("iocaine.service")
++    reverse_proxy_integration.wait_for_unit("caddy.service")
++    reverse_proxy_integration.wait_for_unit("nginx.service")
++    reverse_proxy_integration.stop_job("nginx")
++    reverse_proxy_integration.stop_job("caddy")
++    reverse_proxy_integration.stop_job("iocaine")
++    reverse_proxy_integration.start_job("nginx")
++    reverse_proxy_integration.succeed("systemctl is-active iocaine.service")
++    reverse_proxy_integration.stop_job("nginx")
++    reverse_proxy_integration.stop_job("iocaine")
++    reverse_proxy_integration.start_job("caddy")
++    reverse_proxy_integration.succeed("systemctl is-active iocaine.service")
++  '';
++}
