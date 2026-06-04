@@ -1,47 +1,63 @@
-From: "phibkro" <phibkro@users.noreply.github.com>
+From: "phibkro" <71797726+phibkro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ollama: 0.30.4 -> 0.30.5
-Date: Thu, 04 Jun 2026 22:07:16 +0000
-Message-ID: <528150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ollama: 0.30.4 -> 0.30.5
+Date: Thu, 04 Jun 2026 22:07:17 +0000
+Message-ID: <528150.patch.0e1071782cca@nixpkgs.nixlore.dev>
+In-Reply-To: <528150@nixpkgs.nixlore.dev>
+References: <528150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528150/commits/0e1071782cca9508b318ec71e9836bf46acc2e1e
 X-GitHub-Login: phibkro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Upstream patch release; notably fixes a divide-by-zero crash in
+gemma3:12b. Bumps the vendored llama.cpp pin b9493 -> b9509 to match
+upstream's LLAMA_CPP_VERSION. Verified ollama-cuda + ollama-vulkan
+build on x86_64-linux.
 
-Upstream patch release; notably fixes a divide-by-zero crash in `gemma4:12b`. Bumps the vendored llama.cpp pin `b9493 → b9509` to match upstream's `LLAMA_CPP_VERSION`. `go.mod` / `go.sum` unchanged → `vendorHash` stays.
+https://github.com/ollama/ollama/releases/tag/v0.30.5
 
-Changelog: https://github.com/ollama/ollama/releases/tag/v0.30.5
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is `sandbox = true` set in `nix.conf`? N/A
-- Tested, as applicable:
-  - [ ] [NixOS test(s)](https://github.com/NixOS/nixpkgs/blob/master/doc/contributing/testing.md#integration-tests) (deferred to ofborg)
-  - [x] Tested basic functionality of all binary files: `ollama --version` → `0.30.5` on both `ollama-cuda` and `ollama-vulkan` builds; service running live on x86_64-linux with `gemma4:12b` loaded.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking. — N/A (patch release)
-- NixOS Release Notes
-  - [ ] Module addition: N/A
-  - [ ] Module update: N/A
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-## Local verification
-
-- `nix-build -A ollama-cuda` → `/nix/store/pcrs43cbxla8k3pmyd1hzl7acdbivg99-ollama-0.30.5` ✓
-- `nix-build -A ollama-vulkan` → `/nix/store/a207wrwymkcwr0mvwri55s3fq83j9y9c-ollama-0.30.5` ✓
-- Live on workstation via runtime systemd drop-in; pulled `gemma4:12b` and confirmed it loads without the v0.30.4 floating-point crash.
-
-Backport candidate for `release-26.05` — patch release fixing a user-visible crash. Will label after merge.
-
-cc @prusnak
-
+Assisted-by: Claude Opus 4.7 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528150
-base-commit: e517576c9a1f4365b63955913b1bdc505d91e1d4
+ pkgs/by-name/ol/ollama/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index ff7f72b6883c..3239f81dd1f9 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -110,13 +110,13 @@ let
+ 
+   # Since v0.30, llama.cpp is consumed via CMake FetchContent rather than
+   # vendored in-tree. Pre-stage the pinned commit (read from upstream's
+-  # `LLAMA_CPP_VERSION` file — currently `b9493`) so the FetchContent step
++  # `LLAMA_CPP_VERSION` file — currently `b9509`) so the FetchContent step
+   # uses our copy instead of trying to clone over the network in the sandbox.
+   llamaCppSrc = fetchFromGitHub {
+     owner = "ggml-org";
+     repo = "llama.cpp";
+-    rev = "a731805cedc83c0514cbd808a2e38ec46c759cc2"; # tag b9493
+-    hash = "sha256-DO9J1mx9Jlp6qtCiJp2ZEi6R7H2YX1/sD7DGgBCtt0U=";
++    rev = "6f3a9f3dee3c27545371044a3a38005721ac8a8e"; # tag b9509
++    hash = "sha256-bO1ucb/+vidj/EYzNCssotjte9NlVLdjC794jToNNeM=";
+   };
+ 
+   wrapperOptions = [
+@@ -152,13 +152,13 @@ let
+ in
+ goBuild (finalAttrs: {
+   pname = "ollama";
+-  version = "0.30.4";
++  version = "0.30.5";
+ 
+   src = fetchFromGitHub {
+     owner = "ollama";
+     repo = "ollama";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IHX8o1Ty4Sdht5YeUYLnNPjOV7O95WeNng/coO+MHS8=";
++    hash = "sha256-jh/B/FkmAliCVzqc8DGCPYa5+XejE3cFZTzSuRxjPvw=";
+   };
+ 
+   vendorHash = "sha256-lZdGzGb9xRjTm1Rm7/wHjqM490gLznLEndmb4mNbCX0=";
