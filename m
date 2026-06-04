@@ -1,19 +1,24 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llama-cpp: update to b9503 and use nodejs_latest
-Date: Thu, 04 Jun 2026 11:41:08 +0000
-Message-ID: <527923.c4621800374@nixpkgs.nixlore.dev>
-In-Reply-To: <527923@nixpkgs.nixlore.dev>
-References: <527923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pnpm_10: 10.33.4 -> 10.34.0
+Date: Thu, 04 Jun 2026 11:41:16 +0000
+Message-ID: <527932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527923#issuecomment-4621800374
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527932
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm afraid I don't quite get what bundled node you mean here. Do you mean inside the llama-cpp source code?
+Bot-based backport to `release-26.05`, triggered by a label in #525876.
 
-Node js is clearly already being pulled it at some point already. I'm asking why we need to manually add node 26 to this package. Is it overriding something else?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-From what I suspect it is because it is using `nodejs` which is 24, so the better fix imo is to use `nodejs_latest` which is pegged to 26 currently, but the alias will move along with the package.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527932
+base-commit: 78a58a1587a7b7ac7056ada72fb2478f386ca93b
