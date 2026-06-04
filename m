@@ -1,29 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OldUser101" <OldUser101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-pijulius: 8.2-unstable-2026-02-08 -> 8.2-unstable-2026-06-03
-Date: Thu, 04 Jun 2026 08:57:14 +0000
-Message-ID: <527888.c4620600097@nixpkgs.nixlore.dev>
-In-Reply-To: <527888@nixpkgs.nixlore.dev>
-References: <527888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nethack: 3.6.7 -> 5.0.0
+Date: Thu, 04 Jun 2026 09:00:14 +0000
+Message-ID: <527791.c4620622416@nixpkgs.nixlore.dev>
+In-Reply-To: <527791@nixpkgs.nixlore.dev>
+References: <527791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527888#issuecomment-4620600097
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527791#issuecomment-4620622416
+X-GitHub-Login: OldUser101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@YvesStraten wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: YvesStraten is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: YvesStraten is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+@neutralinsomniac 
+Your PR contains some changes (mainly X11 font handling) that aren't currently implemented in #516017, would you consider proposing them over there?
