@@ -1,23 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/93] various: remove superflous pname usage
-Date: Thu, 04 Jun 2026 10:09:34 +0000
-Message-ID: <516961.rc3355178829@nixpkgs.nixlore.dev>
-In-Reply-To: <516961.patch.bb7217832212@nixpkgs.nixlore.dev>
-References: <516961@nixpkgs.nixlore.dev> <516961.patch.bb7217832212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lha: 1.14i-unstable-2024-11-27 -> 1.14i-unstable-2026-01-01
+Date: Thu, 04 Jun 2026 10:13:09 +0000
+Message-ID: <516861.merged.1780567989@nixpkgs.nixlore.dev>
+In-Reply-To: <516861@nixpkgs.nixlore.dev>
+References: <516861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516961#discussion_r3355178829
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516861
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/davinci-resolve/package.nix b/pkgs/by-name/da/davinci-resolve/package.nix
-> @@ -72,7 +72,7 @@ let
->        ];
->  
->        src =
-> -        runCommandLocal "${pname}-src.zip"
-> +        runCommandLocal "davinci-resolve-src.zip"
-
-this use of `pname` seems valid since you can have different outputs depending on if you have the studio variant
+Merged into master as 0a911c87fa31a72bd3d7370371a2037113c86c5c.
