@@ -1,97 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libkrunfw: fix build failure when cross compiling to aarch64-linux
-Date: Thu, 04 Jun 2026 15:50:38 +0000
-Message-ID: <526447.c4623822911@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jun 2026 16:05:47 +0000
+Message-ID: <526447.c4623953028@nixpkgs.nixlore.dev>
 In-Reply-To: <526447@nixpkgs.nixlore.dev>
 References: <526447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526447#issuecomment-4623822911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526447#issuecomment-4623953028
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-       > /build/ccwzRmJC.s: Assembler messages:
-       > /build/ccwzRmJC.s:35: Error: selected processor does not support `aese v19.16b,v21.16b'
-       > /build/ccwzRmJC.s:36: Error: selected processor does not support `aesmc v19.16b,v19.16b'
-       > /build/ccwzRmJC.s:44: Error: selected processor does not support `aese v24.16b,v21.16b'
-       > /build/ccwzRmJC.s:45: Error: selected processor does not support `aesmc v24.16b,v24.16b'
-       > /build/ccwzRmJC.s:52: Error: selected processor does not support `aese v20.16b,v21.16b'
-       > /build/ccwzRmJC.s:53: Error: selected processor does not support `aesmc v20.16b,v20.16b'
-       > /build/ccwzRmJC.s:56: Error: selected processor does not support `aese v1.16b,v21.16b'
-       > /build/ccwzRmJC.s:57: Error: selected processor does not support `aesmc v1.16b,v1.16b'
-       > /build/ccwzRmJC.s:64: Error: selected processor does not support `aese v17.16b,v21.16b'
-       > /build/ccwzRmJC.s:65: Error: selected processor does not support `aesmc v17.16b,v17.16b'
-       > /build/ccwzRmJC.s:68: Error: selected processor does not support `aese v16.16b,v21.16b'
-       > /build/ccwzRmJC.s:69: Error: selected processor does not support `aesmc v16.16b,v16.16b'
-       > /build/ccwzRmJC.s:80: Error: selected processor does not support `aese v7.16b,v21.16b'
-       > /build/ccwzRmJC.s:81: Error: selected processor does not support `aesmc v7.16b,v7.16b'
-       > /build/ccwzRmJC.s:84: Error: selected processor does not support `aese v6.16b,v21.16b'
-       > /build/ccwzRmJC.s:85: Error: selected processor does not support `aesmc v6.16b,v6.16b'
-       > /build/ccwzRmJC.s:88: Error: selected processor does not support `aese v0.16b,v21.16b'
-       > /build/ccwzRmJC.s:89: Error: selected processor does not support `aesmc v0.16b,v0.16b'
-       > /build/ccwzRmJC.s:92: Error: selected processor does not support `aese v4.16b,v21.16b'
-       > /build/ccwzRmJC.s:93: Error: selected processor does not support `aesmc v4.16b,v4.16b'
-       > /build/ccwzRmJC.s:482: Error: selected processor does not support `aese v24.16b,v25.16b'
-       > /build/ccwzRmJC.s:483: Error: selected processor does not support `aesmc v24.16b,v24.16b'
-       > /build/ccwzRmJC.s:494: Error: selected processor does not support `aese v23.16b,v25.16b'
-       > /build/ccwzRmJC.s:495: Error: selected processor does not support `aesmc v23.16b,v23.16b'
-       > /build/ccwzRmJC.s:498: Error: selected processor does not support `aese v22.16b,v25.16b'
-       > /build/ccwzRmJC.s:499: Error: selected processor does not support `aesmc v22.16b,v22.16b'
-       > /build/ccwzRmJC.s:506: Error: selected processor does not support `aese v21.16b,v25.16b'
-       > /build/ccwzRmJC.s:507: Error: selected processor does not support `aesmc v21.16b,v21.16b'
-       > /build/ccwzRmJC.s:510: Error: selected processor does not support `aese v20.16b,v25.16b'
-       > /build/ccwzRmJC.s:511: Error: selected processor does not support `aesmc v20.16b,v20.16b'
-       > /build/ccwzRmJC.s:749: Error: selected processor does not support `aese v14.16b,v0.16b'
-       > /build/ccwzRmJC.s:750: Error: selected processor does not support `aesmc v14.16b,v14.16b'
-       > /build/ccwzRmJC.s:757: Error: selected processor does not support `aese v12.16b,v0.16b'
-       > /build/ccwzRmJC.s:758: Error: selected processor does not support `aesmc v12.16b,v12.16b'
-       > /build/ccwzRmJC.s:765: Error: selected processor does not support `aese v12.16b,v0.16b'
-       > /build/ccwzRmJC.s:766: Error: selected processor does not support `aesmc v12.16b,v12.16b'
-       > /build/ccwzRmJC.s:773: Error: selected processor does not support `aese v12.16b,v0.16b'
-       > /build/ccwzRmJC.s:774: Error: selected processor does not support `aesmc v12.16b,v12.16b'
-       > /build/ccwzRmJC.s:781: Error: selected processor does not support `aese v12.16b,v0.16b'
-       > /build/ccwzRmJC.s:782: Error: selected processor does not support `aesmc v12.16b,v12.16b'
-       > /build/ccwzRmJC.s:820: Error: selected processor does not support `aese v14.16b,v12.16b'
-       > /build/ccwzRmJC.s:821: Error: selected processor does not support `aesmc v14.16b,v14.16b'
-       > /build/ccwzRmJC.s:828: Error: selected processor does not support `aese v11.16b,v12.16b'
-       > /build/ccwzRmJC.s:829: Error: selected processor does not support `aesmc v11.16b,v11.16b'
-       > /build/ccwzRmJC.s:836: Error: selected processor does not support `aese v11.16b,v12.16b'
-       > /build/ccwzRmJC.s:837: Error: selected processor does not support `aesmc v11.16b,v11.16b'
-       > /build/ccwzRmJC.s:844: Error: selected processor does not support `aese v11.16b,v12.16b'
-       > /build/ccwzRmJC.s:845: Error: selected processor does not support `aesmc v11.16b,v11.16b'
-       > /build/ccwzRmJC.s:852: Error: selected processor does not support `aese v11.16b,v12.16b'
-       > /build/ccwzRmJC.s:853: Error: selected processor does not support `aesmc v11.16b,v11.16b'
-       > /build/ccwzRmJC.s:1344: Error: selected processor does not support `aese v15.16b,v2.16b'
-       > /build/ccwzRmJC.s:1345: Error: selected processor does not support `aesmc v15.16b,v15.16b'
-       > /build/ccwzRmJC.s:1352: Error: selected processor does not support `aese v14.16b,v2.16b'
-       > /build/ccwzRmJC.s:1353: Error: selected processor does not support `aesmc v14.16b,v14.16b'
-       > /build/ccwzRmJC.s:1360: Error: selected processor does not support `aese v14.16b,v2.16b'
-       > /build/ccwzRmJC.s:1361: Error: selected processor does not support `aesmc v14.16b,v14.16b'
-       > /build/ccwzRmJC.s:1368: Error: selected processor does not support `aese v14.16b,v2.16b'
-       > /build/ccwzRmJC.s:1369: Error: selected processor does not support `aesmc v14.16b,v14.16b'
-       > /build/ccwzRmJC.s:1376: Error: selected processor does not support `aese v14.16b,v2.16b'
-       > /build/ccwzRmJC.s:1377: Error: selected processor does not support `aesmc v14.16b,v14.16b'
-       > /build/ccwzRmJC.s:1415: Error: selected processor does not support `aese v14.16b,v13.16b'
-       > /build/ccwzRmJC.s:1416: Error: selected processor does not support `aesmc v14.16b,v14.16b'
-       > /build/ccwzRmJC.s:1423: Error: selected processor does not support `aese v12.16b,v13.16b'
-       > /build/ccwzRmJC.s:1424: Error: selected processor does not support `aesmc v12.16b,v12.16b'
-       > /build/ccwzRmJC.s:1431: Error: selected processor does not support `aese v12.16b,v13.16b'
-       > /build/ccwzRmJC.s:1432: Error: selected processor does not support `aesmc v12.16b,v12.16b'
-       > /build/ccwzRmJC.s:1439: Error: selected processor does not support `aese v12.16b,v13.16b'
-       > /build/ccwzRmJC.s:1440: Error: selected processor does not support `aesmc v12.16b,v12.16b'
-       > /build/ccwzRmJC.s:1447: Error: selected processor does not support `aese v12.16b,v13.16b'
-       > /build/ccwzRmJC.s:1448: Error: selected processor does not support `aesmc v12.16b,v12.16b'
-       > /build/ccwzRmJC.s:1907: Error: selected processor does not support `aese v1.16b,v25.16b'
-       > /build/ccwzRmJC.s:1908: Error: selected processor does not support `aesmc v1.16b,v1.16b'
-       > /build/ccwzRmJC.s:1918: Error: selected processor does not support `aese v4.16b,v25.16b'
-       > /build/ccwzRmJC.s:1919: Error: selected processor does not support `aesmc v4.16b,v4.16b'
-       > /build/ccwzRmJC.s:1922: Error: selected processor does not support `aese v3.16b,v25.16b'
-       > /build/ccwzRmJC.s:1923: Error: selected processor does not support `aesmc v3.16b,v3.16b'
-       > /build/ccwzRmJC.s:1926: Error: selected processor does not support `aese v2.16b,v25.16b'
-       > /build/ccwzRmJC.s:1927: Error: selected processor does not support `aesmc v2.16b,v2.16b'
-       > /build/ccwzRmJC.s:1930: Error: selected processor does not support `aese v17.16b,v25.16b'
-       > /build/ccwzRmJC.s:1931: Error: selected processor does not support `aesmc v17.16b,v17.16b'
-```
+Actually, libkrun, the only consumer of this in-tree, does not build cross whatsoever, due to _a bunch_ of issues. Reverting.
