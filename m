@@ -1,25 +1,27 @@
-From: "phibkro" <phibkro@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama: 0.30.4 -> 0.30.5
-Date: Thu, 04 Jun 2026 23:20:16 +0000
-Message-ID: <528150.c4626816933@nixpkgs.nixlore.dev>
-In-Reply-To: <528150@nixpkgs.nixlore.dev>
-References: <528150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dix: 1.4.2 -> 2.0.0
+Date: Thu, 04 Jun 2026 23:27:25 +0000
+Message-ID: <528159.c4626844970@nixpkgs.nixlore.dev>
+In-Reply-To: <528159@nixpkgs.nixlore.dev>
+References: <528159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528150#issuecomment-4626816933
-X-GitHub-Login: phibkro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528159#issuecomment-4626844970
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up: pushed `ollama: fix darwin build for 0.30.5` (bba51cb) after building on a real Intel Mac (macOS 15.6.1). Surfaced two darwin-only issues that were latent on master:
+## `nixpkgs-review` result
 
-1. The conditional `postPatch` removed three test files that no longer exist in v0.30.5 (`ml/backend/ggml/ggml_test.go`, `ml/nn/pooling/pooling_test.go`, `model/models/nemotronh/model_omni_test.go`). With the bump alone, `rm` failed and aborted patchPhase on darwin.
-2. `preFixup` ran `patchelf --shrink-rpath` unconditionally; patchelf is ELF-only, so darwin Mach-O dylibs broke fixup. Gated on `stdenv.hostPlatform.isLinux`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Verified:
-- `nix-build -A ollama` on x86_64-darwin → `/nix/store/.../ollama-0.30.5`, checkPhase green (including `x/models/gemma4`)
-- `nix-build -A ollama-cuda` / `nix-build -A ollama-vulkan` on x86_64-linux still green
-- Live on workstation under the ollama systemd service via runtime drop-in; `gemma4:12b` loads without the v0.30.4 floating-point crash
+Command: `nixpkgs-review pr 528159`
+Commit: `eb294b1b79466dfef9c43194e3b1e3fe324d0726`
 
-Could you apply the `backport release-26.05` label when reviewing? The divide-by-zero crash this fixes is user-visible on the stable branch.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dix
