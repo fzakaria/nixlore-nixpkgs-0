@@ -1,27 +1,61 @@
-From: "JonasFranke" <JonasFranke@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valdi: 1.0.11 -> 1.1.0
-Date: Thu, 04 Jun 2026 15:35:26 +0000
-Message-ID: <528002.c4623685803@nixpkgs.nixlore.dev>
-In-Reply-To: <528002@nixpkgs.nixlore.dev>
-References: <528002@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_home-assistant-custom-components.versatile=5Fth?= =?utf-8?q?ermostat_9.3.3_=E2=86=92_10.0.1?=
+Date: Thu, 04 Jun 2026 15:35:27 +0000
+Message-ID: <528004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528002#issuecomment-4623685803
-X-GitHub-Login: JonasFranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528004
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Please select a version.
 
-Command: `nixpkgs-review pr 528002`
-Commit: `b6c1b0f1e00b60b8475c339313c0854633eeedfb`
+### Package name
+
+home-assistant-custom-components.versatile_thermostat
+
+### Upstream version
+
+10.0.1
+
+### Nixpkgs version
+
+9.3.3
+
+### Changelog
+
+https://github.com/jmcollin78/versatile_thermostat/releases
+
+### Additional context
+
+Requires ` vtherm_api>=0.3.0 `, which is a new dependecy.
+
+### Notify maintainers
+
+@PhilippWoelfel 
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- valdi
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/528004
