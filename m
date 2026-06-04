@@ -1,18 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/91] home-assistant: 2026.5.4 -> 2026.6.0
-Date: Thu, 04 Jun 2026 14:23:21 +0000
-Message-ID: <527384.c4623045865@nixpkgs.nixlore.dev>
-In-Reply-To: <527384@nixpkgs.nixlore.dev>
-References: <527384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser: 15.0.14 -> 15.0.15
+Date: Thu, 04 Jun 2026 14:53:35 +0000
+Message-ID: <527544.r4428867137@nixpkgs.nixlore.dev>
+In-Reply-To: <527544@nixpkgs.nixlore.dev>
+References: <527544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384#issuecomment-4623045865
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527544#pullrequestreview-4428867137
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the high number of rebuilds is due to the zeroconf bump.
+Approved.
 
-~I doubt anything breaks if we move that commit to staging: it only fixes a vulnerability. But it needs to be backported either way.~
-EDIT: Disregard, that's just the latest patch release but we're making a bigger jump.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527544`
+Commit: `bf5a34b2f9ecb46a266065293a69ad93774e93ac`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tor-browser
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>
