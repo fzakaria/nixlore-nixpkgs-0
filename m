@@ -1,31 +1,31 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: allow edition to be overridden
-Date: Thu, 04 Jun 2026 09:51:16 +0000
-Message-ID: <526560.r4426682617@nixpkgs.nixlore.dev>
-In-Reply-To: <526560@nixpkgs.nixlore.dev>
-References: <526560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gir-rs: 0.21.0 -> 0.22.1
+Date: Thu, 04 Jun 2026 09:51:25 +0000
+Message-ID: <527054.r4426705199@nixpkgs.nixlore.dev>
+In-Reply-To: <527054@nixpkgs.nixlore.dev>
+References: <527054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526560#pullrequestreview-4426682617
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527054#pullrequestreview-4426705199
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Hey, sorry it took me a minute to get to this. I'm against vendoring the enterprise edition in nixpkgs. 
+## `nixpkgs-review` result
 
-```
-All files that include a header specifying they are licensed under the
-  "Fossorial Commercial License" are governed by the Fossorial Commercial
-  License terms. The specific terms applicable to each customer depend on the
-  commercial license tier agreed upon in writing with Fossorial, Inc.
-  Unauthorized use, copying, modification, or distribution is strictly
-  prohibited.
-```
-It would need to be marked unfree, since it depends on external conditions to be distributed. I have considered dropping maintaining pangolin because of this license change, but have decided to sit it out while they are still the best option for open source selfhosted tunnels. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-That said, I am not opposed to making this easier for end users to override if they want to use the enterprise edition. 
+Command: `nixpkgs-review pr 527054`
+Commit: `6036476b54dcebe3d716c38c1925998a6a2329bf`
 
-Thank you for the PR, sorry to shoot you down.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gir-rs
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
