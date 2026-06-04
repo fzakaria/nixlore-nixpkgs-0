@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] apache-airflow: fix building on darwin
-Date: Thu, 04 Jun 2026 06:44:22 +0000
-Message-ID: <527860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apache-airflow: fix building on darwin
+Date: Thu, 04 Jun 2026 06:44:23 +0000
+Message-ID: <527860.patch.a88dd0258933@nixpkgs.nixlore.dev>
+In-Reply-To: <527860@nixpkgs.nixlore.dev>
+References: <527860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527860/commits/a88dd0258933e80b4a44f68a86d20d9ab88ba1d5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #527651.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9148fd996c279e77123e1e64317b660479fc7310)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527860
-base-commit: 14a2a86280f2f392e6709c454986f2a8464449cd
+ pkgs/by-name/ap/apache-airflow/python-package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ap/apache-airflow/python-package.nix b/pkgs/by-name/ap/apache-airflow/python-package.nix
+index d77fa769c3c8..5dba14a2e683 100644
+--- a/pkgs/by-name/ap/apache-airflow/python-package.nix
++++ b/pkgs/by-name/ap/apache-airflow/python-package.nix
+@@ -105,6 +105,10 @@ let
+     inherit src version;
+     sourceRoot = "${src.name}/airflow-core/src/airflow/ui";
+ 
++    # vite build resolves "localhost" during the build, which the darwin
++    # sandbox blocks by default (getaddrinfo ENOTFOUND localhost).
++    __darwinAllowLocalNetworking = stdenv.hostPlatform.isDarwin;
++
+     nativeBuildInputs = [
+       nodejs
+       pnpm
+@@ -139,6 +143,8 @@ let
+     inherit src version;
+     sourceRoot = "${src.name}/airflow-core/src/airflow/api_fastapi/auth/managers/simple/ui";
+ 
++    __darwinAllowLocalNetworking = stdenv.hostPlatform.isDarwin;
++
+     nativeBuildInputs = [
+       nodejs
+       pnpm
