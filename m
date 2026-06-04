@@ -1,94 +1,73 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "arcayr" <arcayr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] musescore: remove qt6.qtdeclarative patch
-Date: Thu, 04 Jun 2026 11:08:17 +0000
-Message-ID: <527918.patch.1444d3fc386c@nixpkgs.nixlore.dev>
-In-Reply-To: <527918@nixpkgs.nixlore.dev>
-References: <527918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] apacheHttpd: patch to mitigate CVE-2026-49975
+Date: Thu, 04 Jun 2026 11:09:12 +0000
+Message-ID: <527919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527918/commits/1444d3fc386cb89bb716f06985984784bb521c45
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527919
+X-GitHub-Login: arcayr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/musescore/package.nix | 37 +++++++--------------------
- 1 file changed, 9 insertions(+), 28 deletions(-)
+hotpatch of 2.4.67 to mitigate [cve-2026-49975](https://www.cve.org/CVERecord?id=CVE-2026-49975). i would've preferred to wait until 2.4.68 dropped, but it doesn't look like that's coming as quickly as i'd hoped, and there's [a working poc](github.com/califio/publications/tree/main/MADBugs/http2-bomb/httpd) for exploiting that vuln.
 
-diff --git a/pkgs/by-name/mu/musescore/package.nix b/pkgs/by-name/mu/musescore/package.nix
-index c974b2e79415..0fe03f6c388e 100644
---- a/pkgs/by-name/mu/musescore/package.nix
-+++ b/pkgs/by-name/mu/musescore/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
- 
-   # nativeBuildInputs
-   cmake,
-@@ -35,24 +34,6 @@
-   nixosTests,
- }:
- 
--let
--  qt6' = qt6.overrideScope (
--    self: super: {
--      # Fix for: https://github.com/NixOS/nixpkgs/issues/526825
--      # reported upstream at: https://github.com/musescore/MuseScore/issues/33015
--      qtdeclarative = super.qtdeclarative.overrideAttrs (
--        new: old: {
--          patches = old.patches ++ [
--            (fetchpatch {
--              url = "https://github.com/qt/qtdeclarative/commit/9d4d376726a6ce15c429128dc65b927e411e40da.patch";
--              hash = "sha256-XhfliF5wZuN4/E55f8hfipIRjxBe9V7vL1cgn5p4xqA=";
--            })
--          ];
--        }
--      );
--    }
--  );
--in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "musescore";
-   version = "4.7.3";
-@@ -114,8 +95,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     cmake
--    qt6'.qttools
--    qt6'.wrapQtAppsHook
-+    qt6.qttools
-+    qt6.wrapQtAppsHook
-     ninja
-     pkg-config
-   ]
-@@ -128,12 +109,12 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     flac
-     freetype
--    qt6'.qt5compat
--    qt6'.qtbase
--    qt6'.qtdeclarative
--    qt6'.qtnetworkauth
--    qt6'.qtscxml
--    qt6'.qtsvg
-+    qt6.qt5compat
-+    qt6.qtbase
-+    qt6.qtdeclarative
-+    qt6.qtnetworkauth
-+    qt6.qtscxml
-+    qt6.qtsvg
-     lame
-     libjack2
-     libogg
-@@ -150,7 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     alsa-lib
--    qt6'.qtwayland
-+    qt6.qtwayland
-   ];
- 
-   # Put the default, `$prefix/lib` directory to look for ffmpeg shared objects,
+this uses patches from debian sid which patch the vulnerability directly instead of taking the wider patchset from upstream. the blast radius seemed much smaller.
+
+debian's `2.4.67-1` is a debian-specific patch, these are from `2.4.67-2`.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package apacheHttpd`
+Commit: `e9b49720a2281d81efbc986eee4816e71a74cec2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apacheHttpd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apacheHttpd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527919
+base-commit: 28a1a36c12a8bacc082889cdc197decd077348a4
