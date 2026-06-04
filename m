@@ -1,27 +1,23 @@
 From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maven: provide default plugins per Maven version to buildMavenPackage
-Date: Thu, 04 Jun 2026 06:42:04 +0000
-Message-ID: <527061.rc3354021055@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jun 2026 06:43:58 +0000
+Message-ID: <527061.rc3354029461@nixpkgs.nixlore.dev>
 In-Reply-To: <527061.patch.611036ab363e@nixpkgs.nixlore.dev>
 References: <527061@nixpkgs.nixlore.dev> <527061.patch.611036ab363e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527061#discussion_r3354021055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527061#discussion_r3354029461
 X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
-> @@ -145,13 +145,21 @@ maven.buildMavenPackage {
+> diff --git a/pkgs/by-name/ma/maven/build-maven-package.nix b/pkgs/by-name/ma/maven/build-maven-package.nix
+> @@ -151,6 +152,10 @@ let
+>            runHook preBuild
 >  
->  ### Stable Maven plugins {#stable-maven-plugins}
->  
-> -Maven defines default versions for its core plugins, e.g. `maven-compiler-plugin`. If your project does not override these versions, an upgrade of Maven will change the version of the used plugins, and therefore the derivation and hash.
-> +Maven binds default versions for its core plugins (e.g. `maven-compiler-plugin`, `maven-resources-plugin`) for projects that do not pin these versions themselves. These defaults are baked into each Maven release, so they change whenever Maven is upgraded.
->  
-> -When `maven` is upgraded, `mvnHash` for the derivation must be updated as well: otherwise, the project will be built on the derivation of old plugins, and fail because the requested plugins are missing.
+>            mvnDeps=$(cp -dpR ${fetchedMavenDeps}/.m2 ./ && chmod +w -R .m2 && pwd)
+> +          ${lib.optionalString useDefaultMavenPlugins ''
+> +            cp -dpRn ${maven.defaultPluginsRepo}/.m2/. "$mvnDeps/.m2/"
 
-> When `maven` is upgraded, `mvnHash` for the derivation must be updated as well.
-
-There is no discussion elsewhere of updating `mvnHash` when dependencies change. I think we should add that , especially if we remove this sentence.
+I'm not crazy about the short and hidden name `.m2`. I know this is used by Maven itself (and it's hidden because it's placed in `~`) and has been previously used in Nixpkgs, but I think we should not propagate that convention and instead use a visible and more descriptive  name. At the very least `m2`, but I think something like `maven-repo` or maybe even `maven` would be better.
