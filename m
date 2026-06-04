@@ -1,107 +1,131 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] tokenspeed-triton-llvm: init at 23.0.0-unstable-2026-04-08
-Date: Thu, 04 Jun 2026 07:48:38 +0000
-Message-ID: <527879.patch.78937945928f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.tokenspeed-triton: init at 3.7.10.post20260531
+Date: Thu, 04 Jun 2026 07:48:39 +0000
+Message-ID: <527879.patch.013498f6d136@nixpkgs.nixlore.dev>
 In-Reply-To: <527879@nixpkgs.nixlore.dev>
 References: <527879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527879/commits/78937945928f08ced8289136838bb644929ab3b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527879/commits/013498f6d1365d98a592ba63193e75a71e96c384
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../to/tokenspeed-triton-llvm/package.nix     | 82 +++++++++++++++++++
- 1 file changed, 82 insertions(+)
- create mode 100644 pkgs/by-name/to/tokenspeed-triton-llvm/package.nix
+ .../tokenspeed-triton/default.nix             | 92 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 94 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tokenspeed-triton/default.nix
 
-diff --git a/pkgs/by-name/to/tokenspeed-triton-llvm/package.nix b/pkgs/by-name/to/tokenspeed-triton-llvm/package.nix
+diff --git a/pkgs/development/python-modules/tokenspeed-triton/default.nix b/pkgs/development/python-modules/tokenspeed-triton/default.nix
 new file mode 100644
-index 000000000000..568542fccfe3
+index 000000000000..f63b1973cee8
 --- /dev/null
-+++ b/pkgs/by-name/to/tokenspeed-triton-llvm/package.nix
-@@ -0,0 +1,82 @@
++++ b/pkgs/development/python-modules/tokenspeed-triton/default.nix
+@@ -0,0 +1,92 @@
 +{
 +  lib,
-+  stdenv,
++  buildPythonPackage,
 +  fetchFromGitHub,
++  pythonAtLeast,
 +
++  # build-system
 +  cmake,
-+  python3,
++  nanobind,
++  ninja,
++  setuptools,
 +
-+  llvmTargetsToBuild ? [ "NATIVE" ], # "NATIVE" resolves into x86 or aarch64 depending on stdenv
-+  llvmProjectsToBuild ? [
-+    # Required for building triton>=3.7.0
-+    # https://github.com/triton-lang/triton/blob/a34f373ba47899831f3de3c83cd8f4877bf23d69/third_party/nvidia/CMakeLists.txt#L14
-+    "clang"
++  # nativeBuildInputs
++  writableTmpDirAsHomeHook,
 +
-+    # Required for building triton>=3.5.0
-+    # https://github.com/triton-lang/triton/blob/c3c476f357f1e9768ea4e45aa5c17528449ab9ef/third_party/amd/CMakeLists.txt#L6
-+    "lld"
-+
-+    "llvm"
-+    "mlir"
-+  ],
++  # buildInputs
++  tokenspeed-triton-llvm,
++  nlohmann_json,
++  zlib,
 +}:
-+let
-+  llvmNativeTarget =
-+    if stdenv.hostPlatform.isx86_64 then
-+      "X86"
-+    else if stdenv.hostPlatform.isAarch64 then
-+      "AArch64"
-+    else
-+      throw "Currently unsupported LLVM platform '${stdenv.hostPlatform.config}'";
-+
-+  inferNativeTarget = t: if t == "NATIVE" then llvmNativeTarget else t;
-+  llvmTargetsToBuild' = [
-+    "AMDGPU"
-+    "NVPTX"
-+  ]
-+  ++ map inferNativeTarget llvmTargetsToBuild;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "tokenspeed-triton-llvm";
-+  version = "23.0.0-unstable-2026-04-08"; # See cmake/Modules/LLVMVersion.cmake
++buildPythonPackage (finalAttrs: {
++  pname = "tokenspeed-triton";
++  version = "3.7.10.post20260531";
++  pyproject = true;
 +  __structuredAttrs = true;
-+  strictDeps = true;
 +
-+  # See https://github.com/lightseekorg/triton/blob/v3.7.10.post20260531/cmake/llvm-info.json
 +  src = fetchFromGitHub {
-+    owner = "llvm";
-+    repo = "llvm-project";
-+    rev = "87717bf9f81f7b29466c5d9a30a3453bdfc93941";
-+    hash = "sha256-8+Q19pOgovZgpN0it5TDrrQfXZFGiIRoP0Ha5dLQJp0=";
++    owner = "lightseekorg";
++    repo = "triton";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-xsV63z2NtB5BM0rF0J+cnMH2RYzoWkpsSXHQI2nIEdQ=";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    python3
-+  ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "TRITON_VERSION = " 'TRITON_VERSION = "${finalAttrs.version}" # '
 +
-+  preConfigure = ''
-+    cd llvm
++    sed -i '/def is_git_repo()/a\\    return False' setup.py
++
++    substituteInPlace pyproject.toml \
++      --replace-fail "cmake>=3.20,<4.0" "cmake>=3.20" \
++      --replace-fail "nanobind==2.10.2" "nanobind>=2.10.2"
 +  '';
 +
-+  cmakeFlags = [
-+    (lib.cmakeFeature "LLVM_TARGETS_TO_BUILD" (lib.concatStringsSep ";" llvmTargetsToBuild'))
-+    (lib.cmakeFeature "LLVM_ENABLE_PROJECTS" (lib.concatStringsSep ";" llvmProjectsToBuild))
-+    (lib.cmakeBool "LLVM_INSTALL_UTILS" true)
++  build-system = [
++    cmake
++    nanobind
++    ninja
++    setuptools
 +  ];
 +
-+  requiredSystemFeatures = [ "big-parallel" ];
++  dontUseCmakeConfigure = true;
++
++  nativeBuildInputs = [
++    writableTmpDirAsHomeHook
++  ];
++
++  # https://github.com/lightseekorg/triton/blob/v3.7.10.post20260531/.github/workflows/wheels.yml#L109-L117
++  env = {
++    TRITON_OFFLINE_BUILD = true;
++    TRITON_BUILD_RELEASE = true;
++    TRITON_BUILD_PROTON = false;
++    TRITON_STABLE_ABI = pythonAtLeast "3.12";
++    LLVM_SYSPATH = tokenspeed-triton-llvm;
++    JSON_SYSPATH = nlohmann_json;
++    NIX_CFLAGS_COMPILE = "-Wno-stringop-overflow";
++  };
++
++  buildInputs = [
++    zlib
++  ];
++
++  pythonImportsCheck = [
++    "tokenspeed_triton"
++  ];
++
++  # tests import triton instead of tokenspeed_triton
++  doCheck = false;
 +
 +  meta = {
-+    description = "Collection of modular and reusable compiler and toolchain technologies";
-+    homepage = "https://github.com/llvm/llvm-project";
-+    license =
-+      with lib.licenses;
-+      AND [
-+        ncsa
-+        (WITH asl20 llvm-exception)
-+      ];
++    description = "Language and compiler for custom Deep Learning operations";
++    homepage = "https://github.com/lightseekorg/triton";
++    downloadPage = "https://pypi.org/project/tokenspeed-triton/#files";
++    changelog = "https://github.com/lightseekorg/triton/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ prince213 ];
-+    platforms = with lib.platforms; aarch64 ++ x86;
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
 +  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index edeaf390c28d..413bf4899c55 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19800,6 +19800,8 @@ self: super: with self; {
+ 
+   tokenlib = callPackage ../development/python-modules/tokenlib { };
+ 
++  tokenspeed-triton = callPackage ../development/python-modules/tokenspeed-triton { };
++
+   tokentrim = callPackage ../development/python-modules/tokentrim { };
+ 
+   tololib = callPackage ../development/python-modules/tololib { };
