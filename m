@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_awscc: 1.85.0 -> 1.87.0
-Date: Thu, 04 Jun 2026 00:54:05 +0000
-Message-ID: <527802.merged.1780534445@nixpkgs.nixlore.dev>
-In-Reply-To: <527802@nixpkgs.nixlore.dev>
-References: <527802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gleam: 1.16.0 -> 1.17.0
+Date: Thu, 04 Jun 2026 01:01:30 +0000
+Message-ID: <527767.merged.1780534890@nixpkgs.nixlore.dev>
+In-Reply-To: <527767@nixpkgs.nixlore.dev>
+References: <527767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527802
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527767
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cc225cd89f626405ed62c8d15994d9d59a243aa.
+Merged into release-26.05 as 42312874ce88f32e2a8f922f57fe00ca9f649d4e.
