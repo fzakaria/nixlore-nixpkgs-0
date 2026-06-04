@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dev86: 1.0.1-unstable-2025-02-12 -> 1.0.1-unstable-2026-05-15
-Date: Thu, 04 Jun 2026 22:07:29 +0000
-Message-ID: <525628.merged.1780610849@nixpkgs.nixlore.dev>
-In-Reply-To: <525628@nixpkgs.nixlore.dev>
-References: <525628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gonic: make mpv dependency optional
+Date: Thu, 04 Jun 2026 22:11:22 +0000
+Message-ID: <525593.c4626480077@nixpkgs.nixlore.dev>
+In-Reply-To: <525593@nixpkgs.nixlore.dev>
+References: <525593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525628
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525593#issuecomment-4626480077
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6aa41cc0a26b02882b200a176b8606a87ad5293.
+You're right about the null. An empty string works, although that's not pretty either. I think the conditional check (`mpv != null`) is a good compromise.
+
+Is there a particular reason why you want to get rid of the mpv dependency?
