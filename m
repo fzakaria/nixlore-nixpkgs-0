@@ -1,27 +1,112 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lk-jwt-service: migrate to rfc42-style options
-Date: Thu, 10 Dec 2026 15:14:54 +0000
-Message-ID: <597271.rc4874573966@nixpkgs.nixlore.dev>
-In-Reply-To: <597271.patch.9186c45dd678@nixpkgs.nixlore.dev>
-References: <597271@nixpkgs.nixlore.dev> <597271.patch.9186c45dd678@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] nixos-init: add activate entrypoint
+Date: Thu, 04 Jun 2026 11:17:11 +0000
+Message-ID: <527922.patch.bf09bf9ed3d4@nixpkgs.nixlore.dev>
+In-Reply-To: <527922@nixpkgs.nixlore.dev>
+References: <527922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597271#discussion_r4874573966
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/bf09bf9ed3d44fb3003b6a7a54008010112593f6
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
-> @@ -6,38 +6,79 @@
-> [...]
-> -      type = lib.types.path;
-> +    credentials = lib.mkOption {
-> +      type = lib.types.submodule { freeformType = lib.types.attrsOf lib.types.str; };
-> +      default = { };
-> +      example = {
-> +        LIVEKIT_KEY_FILE = "lk-jwt-service.livekit-key";
-> +        LIVEKIT_AS_REGISTRATION_FILE = "/run/secrets/lk-jwt-service_as_registration";
-> +      };
+Expose activate() as a standalone bin/activate entrypoint so it can
+be invoked from outside the initrd.
+---
+ pkgs/by-name/ni/nixos-init/package.nix     |  1 +
+ pkgs/by-name/ni/nixos-init/src/activate.rs | 24 ++++++++++++++++++++--
+ pkgs/by-name/ni/nixos-init/src/lib.rs      |  2 +-
+ pkgs/by-name/ni/nixos-init/src/main.rs     |  5 ++++-
+ 4 files changed, 28 insertions(+), 4 deletions(-)
 
-Can we have explicit path options that map to specific `LoadCredential` names and not all this custom logic up in the let block?
+diff --git a/pkgs/by-name/ni/nixos-init/package.nix b/pkgs/by-name/ni/nixos-init/package.nix
+index 85d394e10485..752f57d0b328 100644
+--- a/pkgs/by-name/ni/nixos-init/package.nix
++++ b/pkgs/by-name/ni/nixos-init/package.nix
+@@ -45,6 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   };
+ 
+   binaries = [
++    "activate"
+     "initrd-init"
+     "find-etc"
+     "clear-etc-opaque"
+diff --git a/pkgs/by-name/ni/nixos-init/src/activate.rs b/pkgs/by-name/ni/nixos-init/src/activate.rs
+index 834c8e152fad..56f60a07e506 100644
+--- a/pkgs/by-name/ni/nixos-init/src/activate.rs
++++ b/pkgs/by-name/ni/nixos-init/src/activate.rs
+@@ -1,14 +1,34 @@
+ use std::{
+-    fs,
++    env, fs,
+     os::unix::fs::PermissionsExt,
+     path::{Path, PathBuf},
+ };
+ 
+-use anyhow::{Context, Result};
++use anyhow::{Context, Result, bail};
+ use pathrs::{Root, flags::RenameFlags};
+ 
+ use crate::{config::Config, fs::atomic_symlink};
+ 
++/// Entrypoint for the `activate` binary.
++///
++/// Activate a `NixOS` system configuration on the running system.
++pub fn activate_main() -> Result<()> {
++    let args: Vec<String> = env::args().collect();
++
++    if args.len() != 2 {
++        bail!("Usage: {} <toplevel>", args[0]);
++    }
++
++    // Canonicalize so /run/current-system points at the resolved store path.
++    let toplevel = fs::canonicalize(&args[1])
++        .with_context(|| format!("Failed to canonicalize toplevel path {}", args[1]))?;
++
++    let config =
++        Config::from_toplevel(&toplevel, "/").context("Failed to load nixos-init config")?;
++
++    activate("/", &toplevel, &config)
++}
++
+ /// Activate the system.
+ ///
+ /// This runs both during boot and during re-activation initiated by switch-to-configuration.
+diff --git a/pkgs/by-name/ni/nixos-init/src/lib.rs b/pkgs/by-name/ni/nixos-init/src/lib.rs
+index bbb4abdb829b..1f66486d9921 100644
+--- a/pkgs/by-name/ni/nixos-init/src/lib.rs
++++ b/pkgs/by-name/ni/nixos-init/src/lib.rs
+@@ -15,7 +15,7 @@ use std::path::{Path, PathBuf};
+ use anyhow::{Context, Result, bail};
+ 
+ pub use crate::{
+-    activate::activate,
++    activate::{activate, activate_main},
+     env_generator::env_generator,
+     etc_overlay::clear_etc_opaque,
+     find_etc::find_etc,
+diff --git a/pkgs/by-name/ni/nixos-init/src/main.rs b/pkgs/by-name/ni/nixos-init/src/main.rs
+index bef10017f1ea..574f7f45e4b9 100644
+--- a/pkgs/by-name/ni/nixos-init/src/main.rs
++++ b/pkgs/by-name/ni/nixos-init/src/main.rs
+@@ -2,7 +2,9 @@ use std::{env, io::Write, process::ExitCode};
+ 
+ use log::Level;
+ 
+-use nixos_init::{clear_etc_opaque, env_generator, find_etc, initrd_init, resolve_in_root};
++use nixos_init::{
++    activate_main, clear_etc_opaque, env_generator, find_etc, initrd_init, resolve_in_root,
++};
+ 
+ fn main() -> ExitCode {
+     let arg0 = env::args()
+@@ -12,6 +14,7 @@ fn main() -> ExitCode {
+ 
+     setup_logger();
+     let entrypoint = match arg0.as_str() {
++        "activate" => activate_main,
+         "clear-etc-opaque" => clear_etc_opaque,
+         "find-etc" => find_etc,
+         "resolve-in-root" => resolve_in_root,
