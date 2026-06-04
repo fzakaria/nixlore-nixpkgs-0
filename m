@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "sportshead" <sportshead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pferd: 3.9.0 -> 3.9.2
-Date: Thu, 04 Jun 2026 12:49:44 +0000
-Message-ID: <516782.merged.1780577384@nixpkgs.nixlore.dev>
-In-Reply-To: <516782@nixpkgs.nixlore.dev>
-References: <516782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unnaturalscrollwheels: 1.3.0 -> 1.4.0
+Date: Thu, 04 Jun 2026 13:13:38 +0000
+Message-ID: <516913.c4622470254@nixpkgs.nixlore.dev>
+In-Reply-To: <516913@nixpkgs.nixlore.dev>
+References: <516913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516782
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516913#issuecomment-4622470254
+X-GitHub-Login: sportshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ad7a06b58bd00a7244505120b4ae2893b522aac.
+> Duplicate of https://github.com/NixOS/nixpkgs/pull/516711
+
+Ah, thanks, not sure how I missed that one, I did attempt a search. Github PR/issues search hasn't been cooperating lately...
