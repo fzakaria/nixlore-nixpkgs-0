@@ -1,27 +1,18 @@
-From: "naurissteins" <naurissteins@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kwybars: init at 0.2.0
-Date: Thu, 04 Jun 2026 14:22:57 +0000
-Message-ID: <527243.rc3356683894@nixpkgs.nixlore.dev>
-In-Reply-To: <527243.rc3349602966@nixpkgs.nixlore.dev>
-References: <527243@nixpkgs.nixlore.dev> <527243.rc3349602966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/91] home-assistant: 2026.5.4 -> 2026.6.0
+Date: Thu, 04 Jun 2026 14:23:21 +0000
+Message-ID: <527384.c4623045865@nixpkgs.nixlore.dev>
+In-Reply-To: <527384@nixpkgs.nixlore.dev>
+References: <527384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527243#discussion_r3356683894
-X-GitHub-Login: naurissteins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527384#issuecomment-4623045865
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kw/kwybars/package.nix b/pkgs/by-name/kw/kwybars/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "GTK4 real-time audio visualizer overlay for Wayland";
-> +    homepage = "https://github.com/naurissteins/Kwybars";
-> +    license = lib.licenses.gpl3Plus;
-> +    maintainers = with lib.maintainers; [ naurissteins ];
-> +    platforms = lib.platforms.linux;
-> +    mainProgram = "kwybars-daemon";
+> I think the high number of rebuilds is due to the zeroconf bump.
 
-You're right, it shouldn't be a main program! Thanks!
+~I doubt anything breaks if we move that commit to staging: it only fixes a vulnerability. But it needs to be backported either way.~
+EDIT: Disregard, that's just the latest patch release but we're making a bigger jump.
