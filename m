@@ -1,70 +1,36 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc-token: init at unstable-2025-12-04
-Date: Thu, 04 Jun 2026 17:49:14 +0000
-Message-ID: <528055.patch.d6dc50cd59e3@nixpkgs.nixlore.dev>
-In-Reply-To: <528055@nixpkgs.nixlore.dev>
-References: <528055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-airflow: switch to finalAttrs, inline let binding, add strictDeps and structuredAttrs
+Date: Thu, 04 Jun 2026 17:49:39 +0000
+Message-ID: <528050.c4624748080@nixpkgs.nixlore.dev>
+In-Reply-To: <528050@nixpkgs.nixlore.dev>
+References: <528050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528055/commits/d6dc50cd59e372efecd3f4a6cf7aed59883ce2d8
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528050#issuecomment-4624748080
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> CLI tool for counting tokens in files using Anthropic's Claude API
+## `nixpkgs-review` result
 
-See: https://github.com/iota-uz/cc-token
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528050`
+Commit: [`8e5f9c7122757d6656a2a1fae7341414a8e99a80`](https://github.com/NixOS/nixpkgs/commit/8e5f9c7122757d6656a2a1fae7341414a8e99a80) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e5f9c7122757d6656a2a1fae7341414a8e99a80..pull/528050/head))
+Merge: [`dd788e8e7043d1761b541e6313f5fe703efef5fc`](https://github.com/NixOS/nixpkgs/commit/dd788e8e7043d1761b541e6313f5fe703efef5fc)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26969149103
+
+
 ---
- pkgs/by-name/cc/cc-token/package.nix | 42 ++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/cc/cc-token/package.nix
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-diff --git a/pkgs/by-name/cc/cc-token/package.nix b/pkgs/by-name/cc/cc-token/package.nix
-new file mode 100644
-index 000000000000..8b45cad9987c
---- /dev/null
-+++ b/pkgs/by-name/cc/cc-token/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+}:
-+
-+buildGoModule {
-+  pname = "cc-token";
-+  version = "unstable-2025-12-04";
-+
-+  src = fetchFromGitHub {
-+    owner = "iota-uz";
-+    repo = "cc-token";
-+    rev = "c833f5739c4f14c7091337d3291176bf566aed73";
-+    hash = "sha256-BGeU6ewgoQlZl2LlNpEU2v6pT0wzQmcENnH02jQXpLQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  vendorHash = "sha256-isnQwGIFPon1STxHY/X87SYRMz8VqpBOJ0aeUF9hf9o=";
-+
-+  postInstall = ''
-+    export ANTHROPIC_API_KEY=placeholder
-+    installShellCompletion --cmd cc-token \
-+      --bash <($out/bin/cc-token completion bash) \
-+      --zsh  <($out/bin/cc-token completion zsh) \
-+      --fish <($out/bin/cc-token completion fish)
-+  '';
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "CLI tool for counting tokens in files using Anthropic's Claude API";
-+    homepage = "https://github.com/iota-uz/cc-token";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers._9999years ];
-+    mainProgram = "cc-token";
-+  };
-+}
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
