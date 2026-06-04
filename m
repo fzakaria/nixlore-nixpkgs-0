@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.apcaccess: migrate to pyproject
-Date: Thu, 04 Jun 2026 23:28:09 +0000
-Message-ID: <527957.r4432195581@nixpkgs.nixlore.dev>
-In-Reply-To: <527957@nixpkgs.nixlore.dev>
-References: <527957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-token: init at unstable-2025-12-04
+Date: Thu, 04 Jun 2026 23:40:58 +0000
+Message-ID: <528055.c4626902760@nixpkgs.nixlore.dev>
+In-Reply-To: <528055@nixpkgs.nixlore.dev>
+References: <528055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527957#pullrequestreview-4432195581
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528055#issuecomment-4626902760
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+@RaitoBezarius No problem, sorry for the ping!
