@@ -1,21 +1,41 @@
-From: "ranidspace" <ranidspace@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ryubing: general refactor and fixes
-Date: Thu, 04 Jun 2026 18:00:19 +0000
-Message-ID: <527708.c4624820333@nixpkgs.nixlore.dev>
-In-Reply-To: <527708@nixpkgs.nixlore.dev>
-References: <527708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kulala-core: 0.7.0 -> 0.13.0
+Date: Thu, 04 Jun 2026 18:02:58 +0000
+Message-ID: <528048.c4624839705@nixpkgs.nixlore.dev>
+In-Reply-To: <528048@nixpkgs.nixlore.dev>
+References: <528048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527708#issuecomment-4624820333
-X-GitHub-Login: ranidspace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528048#issuecomment-4624839705
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good :) Small suggestions.
-> 
-> Is there anywhere we can check for the matching ffmpeg version? It might be handy to have a prebuild check that can fail if they moved to v7 so we know to bump it ourselves. Thoughts?
+## `nixpkgs-review` result
 
-It would be good, but I'm not sure how, the only way I can see that we can check is in [this file which lists the min and max version of the libavcodec and avutil](https://git.ryujinx.app/projects/Ryubing/src/branch/master/src/Ryujinx.Graphics.Nvdec.FFmpeg/Native/FFmpegApi.cs), which I checked manually and it matches with `ffmpeg_6` on both Linux and Darwin.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-There's also the `Ryujinx.Graphics.Nvdec.Dependencies` library which just vendors those files in. I don't think there's any built in tests for ffmpeg support. Do you have any ideas?
+Command: `nixpkgs-review pr 528048`
+Commit: `1cebfb8b4d23ae0818aed2ad9dc1d1c077390ee7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kulala-core
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kulala-core
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kulala-core
