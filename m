@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] rust-analyzer-unwrapped: 2026-04-27 -> 2026-06-01
-Date: Thu, 04 Jun 2026 16:05:13 +0000
-Message-ID: <528015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust-analyzer-unwrapped: 2026-04-27 -> 2026-06-01
+Date: Thu, 04 Jun 2026 16:05:14 +0000
+Message-ID: <528015.patch.6cf5372676df@nixpkgs.nixlore.dev>
+In-Reply-To: <528015@nixpkgs.nixlore.dev>
+References: <528015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528015/commits/6cf5372676dff4f71a4120541d2cd5ee04fdfa7d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #511689.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a1bbbb0053b9f58f7586d444c24dc9254c3a1dbb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528015
-base-commit: dd7dff5d6ebac35daa1101be8b03f9621444b15a
+ pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
+index dbf0e89c1f3e..730d42925677 100644
+--- a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
++++ b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
+@@ -13,15 +13,15 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rust-analyzer-unwrapped";
+-  version = "2026-04-27";
++  version = "2026-06-01";
+ 
+-  cargoHash = "sha256-QXEJhBzKof1UONW2FwQUeO6UAo1Xfm2nPpOo1uNiRM8=";
++  cargoHash = "sha256-5njpo8AKVOSgCFwuqTL9sVODyjgsEfg5kHI3qM0DK9k=";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang";
+     repo = "rust-analyzer";
+     rev = finalAttrs.version;
+-    hash = "sha256-f8YJfwAOsLFpIoqZuX3yF69UvMLrkx7iVzMH1pJU7cM=";
++    hash = "sha256-yJIyzYb6LhvbVMmj2EH62Mt0JHU3pQefr+oPEgaoaI8=";
+   };
+ 
+   cargoBuildFlags = [
