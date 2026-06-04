@@ -1,61 +1,56 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appstream-glib: migrate to finalAttrs
-Date: Thu, 04 Jun 2026 20:08:39 +0000
-Message-ID: <528103.patch.e8f82bee89d4@nixpkgs.nixlore.dev>
-In-Reply-To: <528103@nixpkgs.nixlore.dev>
-References: <528103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ungoogled-chromium: 148.0.7778.215-1 -> 149.0.7827.53-1
+Date: Thu, 04 Jun 2026 20:08:44 +0000
+Message-ID: <528104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528103/commits/e8f82bee89d4ac8260e664cb96665e7351723b4d
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528104
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Cursor Composer 2.5
----
- pkgs/by-name/ap/appstream-glib/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Same underlying changes as #527283
 
-diff --git a/pkgs/by-name/ap/appstream-glib/package.nix b/pkgs/by-name/ap/appstream-glib/package.nix
-index 0fa34f27c4fe..cd38a4762c8f 100644
---- a/pkgs/by-name/ap/appstream-glib/package.nix
-+++ b/pkgs/by-name/ap/appstream-glib/package.nix
-@@ -24,10 +24,13 @@
-   pkg-config,
-   pngquant,
- }:
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "appstream-glib";
-   version = "0.8.3";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   outputs = [
-     "out"
-     "dev"
-@@ -39,7 +42,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "hughsie";
-     repo = "appstream-glib";
--    tag = "appstream_glib_${lib.replaceStrings [ "." ] [ "_" ] version}";
-+    tag = "appstream_glib_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-     hash = "sha256-GjXrYV+EBduhG88LaxQWICKuUDJeeotcZgqgaG0/dqo=";
-   };
- 
-@@ -91,11 +94,11 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
--    changelog = "https://github.com/hughsie/appstream-glib/blob/${src.tag}/NEWS";
-+    changelog = "https://github.com/hughsie/appstream-glib/blob/${finalAttrs.src.tag}/NEWS";
-     description = "Objects and helper methods to read and write AppStream metadata";
-     homepage = "https://people.freedesktop.org/~hughsient/appstream-glib/";
-     license = lib.licenses.lgpl2Plus;
-     platforms = lib.platforms.unix;
-     maintainers = [ ];
-   };
--}
-+})
+https://developer.chrome.com/blog/new-in-chrome-149
+
+https://developer.chrome.com/release-notes/149
+
+https://chromereleases.googleblog.com/2026/06/stable-channel-update-for-desktop.html
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528104
+base-commit: ca5db8365f1e5eacff83f2a991f9b799b819fe23
