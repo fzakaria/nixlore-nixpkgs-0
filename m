@@ -1,52 +1,65 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop 0xbe7a
-Date: Thu, 04 Jun 2026 09:15:37 +0000
-Message-ID: <527896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop 0xbe7a
+Date: Thu, 04 Jun 2026 09:15:38 +0000
+Message-ID: <527896.patch.5ac8a7bae25e@nixpkgs.nixlore.dev>
+In-Reply-To: <527896@nixpkgs.nixlore.dev>
+References: <527896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527896/commits/5ac8a7bae25e3692f21890a201f68c4d74d32fb0
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No [comments](https://github.com/NixOS/nixpkgs/issues?q=commenter%3A0xbe7a) since May 2025 despite 3 [review requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+created%3A%3E%3D2025-06-01+user-review-requested%3A0xbe7a). Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/33954594ec46166510795930ba8ebf0856249d4e/maintainers/README.md#losing-maintainer-status).
-
-@0xbe7a if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527896
-base-commit: 21f9d71ffe86ec9d6d03fd44cb618bfa2b8456fc
+ maintainers/maintainer-list.nix                         | 7 -------
+ pkgs/applications/editors/vscode/extensions/default.nix | 2 +-
+ pkgs/by-name/pf/pferd/package.nix                       | 2 +-
+ 3 files changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 292e24c778dc..a1783f556048 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -118,13 +118,6 @@
+     github = "0xB10C";
+     githubId = 19157360;
+   };
+-  _0xbe7a = {
+-    email = "nix@be7a.de";
+-    name = "Bela Stoyan";
+-    github = "0xbe7a";
+-    githubId = 6232980;
+-    keys = [ { fingerprint = "2536 9E86 1AA5 9EB7 4C47  B138 6510 870A 77F4 9A99"; } ];
+-  };
+   _0xC45 = {
+     email = "jason@0xc45.com";
+     name = "Jason Vigil";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 613520c114ed..916613192a9d 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -4962,7 +4962,7 @@ let
+ 
+         meta = {
+           license = lib.licenses.mpl20;
+-          maintainers = [ lib.maintainers._0xbe7a ];
++          maintainers = [ ];
+         };
+       };
+ 
+diff --git a/pkgs/by-name/pf/pferd/package.nix b/pkgs/by-name/pf/pferd/package.nix
+index 64ca2bea4dae..021b309e35fa 100644
+--- a/pkgs/by-name/pf/pferd/package.nix
++++ b/pkgs/by-name/pf/pferd/package.nix
+@@ -31,7 +31,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     homepage = "https://github.com/Garmelon/PFERD";
+     description = "Tool for downloading course-related files from ILIAS";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ _0xbe7a ];
++    maintainers = [ ];
+     mainProgram = "pferd";
+   };
+ })
