@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "m4r1vs" <m4r1vs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapQtAppsHook: support structuredAttrs
-Date: Thu, 04 Jun 2026 12:18:26 +0000
-Message-ID: <526277.merged.1780575506@nixpkgs.nixlore.dev>
-In-Reply-To: <526277@nixpkgs.nixlore.dev>
-References: <526277@nixpkgs.nixlore.dev>
+Subject: Re: plymouth: spinner theme not showing on boot
+Date: Thu, 04 Jun 2026 12:43:15 +0000
+Message-ID: <526076.c4622245145@nixpkgs.nixlore.dev>
+In-Reply-To: <526076@nixpkgs.nixlore.dev>
+References: <526076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526277
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526076#issuecomment-4622245145
+X-GitHub-Login: m4r1vs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 336a60dc3a075cd0bf483045b8b02ead7774f493.
+Same thing here and [also reported by others](https://www.reddit.com/r/NixOS/comments/1tt8ca7/matlab_doesnt_work_on_nixos_2605/)
