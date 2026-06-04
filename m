@@ -1,44 +1,32 @@
 From: "Salva" <salva.hg01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/26] cosmic-applibrary: 1.0.13 -> 1.0.15
-Date: Thu, 04 Jun 2026 02:48:16 +0000
-Message-ID: <527825.patch.8c12077ad746@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/26] cosmic-bg: 1.0.13 -> 1.0.15
+Date: Thu, 04 Jun 2026 02:48:17 +0000
+Message-ID: <527825.patch.f789051a0a54@nixpkgs.nixlore.dev>
 In-Reply-To: <527825@nixpkgs.nixlore.dev>
 References: <527825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527825/commits/8c12077ad746b6a55c3980ce61389e85e7f2258a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527825/commits/f789051a0a548ca19d961f6232a22b8f9d57b1f4
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-applibrary/compare/epoch-1.0.13...epoch-1.0.15
+Diff: https://github.com/pop-os/cosmic-bg/compare/epoch-1.0.13...epoch-1.0.15
 ---
- pkgs/by-name/co/cosmic-applibrary/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-bg/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-applibrary/package.nix b/pkgs/by-name/co/cosmic-applibrary/package.nix
-index 4267b3fd971b..ba445de54c6a 100644
---- a/pkgs/by-name/co/cosmic-applibrary/package.nix
-+++ b/pkgs/by-name/co/cosmic-applibrary/package.nix
-@@ -11,17 +11,17 @@
+diff --git a/pkgs/by-name/co/cosmic-bg/package.nix b/pkgs/by-name/co/cosmic-bg/package.nix
+index 1b04f72d4853..5af3be1437ea 100644
+--- a/pkgs/by-name/co/cosmic-bg/package.nix
++++ b/pkgs/by-name/co/cosmic-bg/package.nix
+@@ -13,7 +13,7 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-applibrary";
+   pname = "cosmic-bg";
 -  version = "1.0.13";
 +  version = "1.0.15";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-applibrary";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-IgRKdhs07FK8G4yRb+0d8JFKZv3Zkq/tp2pC4epkxaM=";
-+    hash = "sha256-AZ054mMIGkQx9o/TSRMDqhhp1VyAyTXQSD2IIuhYDm8=";
-   };
- 
--  cargoHash = "sha256-uR0wm2+zmcec3esfYwgq4pRqSHkZnd3O8XhgnANf/1Q=";
-+  cargoHash = "sha256-HvsSK6HO2xQzpdHvUZgkv5cTZsim0ST2lslD+D7qjVs=";
- 
-   separateDebugInfo = true;
-   __structuredAttrs = true;
