@@ -1,49 +1,43 @@
 From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] pigz: split outputs
-Date: Thu, 04 Jun 2026 20:17:33 +0000
-Message-ID: <528109.patch.ec0bef96ec32@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] pigz: drop `util-linux` from `buildInputs`
+Date: Thu, 04 Jun 2026 20:17:34 +0000
+Message-ID: <528109.patch.e67ecb4b3d7a@nixpkgs.nixlore.dev>
 In-Reply-To: <528109@nixpkgs.nixlore.dev>
 References: <528109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528109/commits/ec0bef96ec323f16e2c343e8e4456911fa7262d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528109/commits/e67ecb4b3d7a4a49cad5fea9f432cd28ecb210c0
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc https://github.com/NixOS/nixpkgs/issues/515268
 ---
- pkgs/by-name/pi/pigz/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/by-name/pi/pigz/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/pi/pigz/package.nix b/pkgs/by-name/pi/pigz/package.nix
-index bf8de155a7f6..7d0b5d81e9ab 100644
+index 7d0b5d81e9ab..41fdee7f9496 100644
 --- a/pkgs/by-name/pi/pigz/package.nix
 +++ b/pkgs/by-name/pi/pigz/package.nix
-@@ -21,6 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
-   enableParallelBuilding = true;
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchFromGitHub,
+   zlib,
+-  util-linux,
+ }:
  
-+  outputs = [
-+    "out"
-+    "doc"
-+    "man"
-+  ];
-+
-   buildInputs = [ zlib ] ++ lib.optional stdenv.hostPlatform.isLinux util-linux;
+ stdenv.mkDerivation (finalAttrs: {
+@@ -27,9 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "man"
+   ];
  
+-  buildInputs = [ zlib ] ++ lib.optional stdenv.hostPlatform.isLinux util-linux;
+-
    makeFlags = [ "CC=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc" ];
-@@ -32,9 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
++  buildInputs = [
++    zlib
++  ];
  
-     install -Dm755 pigz "$out/bin/pigz"
-     ln -s pigz "$out/bin/unpigz"
--    install -Dm755 pigz.1 "$out/share/man/man1/pigz.1"
--    ln -s pigz.1 "$out/share/man/man1/unpigz.1"
--    install -Dm755 pigz.pdf "$out/share/doc/pigz/pigz.pdf"
-+    install -Dm755 pigz.1 "$man/share/man/man1/pigz.1"
-+    ln -s pigz.1 "$man/share/man/man1/unpigz.1"
-+    install -Dm755 pigz.pdf "$doc/share/doc/pigz/pigz.pdf"
- 
-     runHook postInstall
-   '';
+   doCheck = stdenv.hostPlatform.isLinux;
+   checkTarget = "tests";
