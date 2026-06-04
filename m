@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 26.6.2 -> 26.6.3
-Date: Thu, 04 Jun 2026 19:18:52 +0000
-Message-ID: <528057.merged.1780600732@nixpkgs.nixlore.dev>
-In-Reply-To: <528057@nixpkgs.nixlore.dev>
-References: <528057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glance: 0.8.4 -> 0.8.5
+Date: Thu, 04 Jun 2026 19:19:04 +0000
+Message-ID: <528058.r4430770204@nixpkgs.nixlore.dev>
+In-Reply-To: <528058@nixpkgs.nixlore.dev>
+References: <528058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528057
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528058#pullrequestreview-4430770204
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5889cd3bf4eed51d334b4beac0144fbda9afd39.
+Approved.
+
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>
