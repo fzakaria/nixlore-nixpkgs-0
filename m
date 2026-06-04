@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "randoneering" <randoneering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lilex: use installFonts
-Date: Wed, 03 Jun 2026 23:10:23 +0000
-Message-ID: <513590.merged.1780528223@nixpkgs.nixlore.dev>
-In-Reply-To: <513590@nixpkgs.nixlore.dev>
-References: <513590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghqr: init at 0.4.2
+Date: Thu, 04 Jun 2026 03:38:05 +0000
+Message-ID: <513850.r4424402097@nixpkgs.nixlore.dev>
+In-Reply-To: <513850@nixpkgs.nixlore.dev>
+References: <513850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513590
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513850#pullrequestreview-4424402097
+X-GitHub-Login: randoneering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba05b7d26b65bbebd530eaec5bb18f7d9e50709e.
+Approved.
+
+Looks good to me. Since the nixpkgs-review came clean, approved.
+
+Reviewed-by: randoneering <randoneering@users.noreply.github.com>
