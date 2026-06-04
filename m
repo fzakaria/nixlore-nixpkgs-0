@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-mcp: 0.5.0 -> 0.6.0
-Date: Thu, 04 Jun 2026 00:30:29 +0000
-Message-ID: <527800.patch.c8a1df3c7889@nixpkgs.nixlore.dev>
-In-Reply-To: <527800@nixpkgs.nixlore.dev>
-References: <527800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.harlequin-odbc: init at 0.4.0 and add flag
+Date: Thu, 04 Jun 2026 00:36:04 +0000
+Message-ID: <527799.c4617892212@nixpkgs.nixlore.dev>
+In-Reply-To: <527799@nixpkgs.nixlore.dev>
+References: <527799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527800/commits/c8a1df3c788943a8af54c06cc2c4fbf4718a8938
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527799#issuecomment-4617892212
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thunderbird-mcp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/th/thunderbird-mcp/package.nix b/pkgs/by-name/th/thunderbird-mcp/package.nix
-index 0a041783ea39..dabc4c8ea9c0 100644
---- a/pkgs/by-name/th/thunderbird-mcp/package.nix
-+++ b/pkgs/by-name/th/thunderbird-mcp/package.nix
-@@ -7,13 +7,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "thunderbird-mcp";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "TKasperczyk";
-     repo = "thunderbird-mcp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3o1NskuMc4vQzjaUYgoFL7JZ46Enr6qdPcnePjtul2s=";
-+    hash = "sha256-wewuXZV6tjSJ3gjmUkIoRFWwGbqVUc7xxEt1kp9dWSM=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527799`
+Commit: [`79ed44665c62afc169b9fcb93bdd798c0497a5d2`](https://github.com/NixOS/nixpkgs/commit/79ed44665c62afc169b9fcb93bdd798c0497a5d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/79ed44665c62afc169b9fcb93bdd798c0497a5d2..pull/527799/head))
+Merge: [`e66c9234c8b00b1da7a6f8bb0bd42f258f57333c`](https://github.com/NixOS/nixpkgs/commit/e66c9234c8b00b1da7a6f8bb0bd42f258f57333c)
+
+Logs: https://github.com/c4patino/nixpkgs-review-gha/actions/runs/26921906703
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- harlequin
+- python313Packages.harlequin-odbc
+- python314Packages.harlequin-odbc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- harlequin
+- python313Packages.harlequin-odbc
+- python314Packages.harlequin-odbc
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- python313Packages.harlequin-odbc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- harlequin
+- python313Packages.harlequin-odbc
+- python314Packages.harlequin-odbc
