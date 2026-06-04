@@ -1,15 +1,15 @@
-From: "karldelandsheere" <karldelandsheere@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitwarden-desktop: can't build compiler-rt-libc-18.1.8
-Date: Thu, 04 Jun 2026 07:32:04 +0000
-Message-ID: <527724.c4619993324@nixpkgs.nixlore.dev>
-In-Reply-To: <527724@nixpkgs.nixlore.dev>
-References: <527724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] andcli: 2.6.2 -> 2.7.0
+Date: Thu, 04 Jun 2026 07:32:55 +0000
+Message-ID: <527701.merged.1780558375@nixpkgs.nixlore.dev>
+In-Reply-To: <527701@nixpkgs.nixlore.dev>
+References: <527701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527724#issuecomment-4619993324
-X-GitHub-Login: karldelandsheere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527701
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryand56 Does it mean then that I "just need to wait" for the fix to be merged into unstable?
+Merged into release-26.05 as 8097a7e15894234611af65bd7ba9de8b9c281322.
