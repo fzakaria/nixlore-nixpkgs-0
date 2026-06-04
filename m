@@ -1,39 +1,38 @@
-From: "oschrenk" <oschrenk@users.noreply.github.com>
+From: "Oliver Schrenk" <oliver.schrenk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sketchybar: 2.23.0 -> 2.24.0
-Date: Thu, 04 Jun 2026 19:27:01 +0000
-Message-ID: <528091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sketchybar: 2.23.0 -> 2.24.0
+Date: Thu, 04 Jun 2026 19:27:02 +0000
+Message-ID: <528091.patch.6d4496d64acf@nixpkgs.nixlore.dev>
+In-Reply-To: <528091@nixpkgs.nixlore.dev>
+References: <528091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528091/commits/6d4496d64acf48643c87a5a7c160df4eb7e04eac
 X-GitHub-Login: oschrenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/FelixKratz/SketchyBar/releases/tag/v2.24.0
-
-Notable: rendering system rework (fixes visual tearing in [#820](https://github.com/FelixKratz/SketchyBar/issues/820) when animating `label.width` between 0 and `dynamic`).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528091
-base-commit: 660d6d2ab448042acd91347a9a592010e57ab064
+ pkgs/by-name/sk/sketchybar/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sk/sketchybar/package.nix b/pkgs/by-name/sk/sketchybar/package.nix
+index ed99cf1d9bb3..68106fd82420 100644
+--- a/pkgs/by-name/sk/sketchybar/package.nix
++++ b/pkgs/by-name/sk/sketchybar/package.nix
+@@ -19,13 +19,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sketchybar";
+-  version = "2.23.0";
++  version = "2.24.0";
+ 
+   src = fetchFromGitHub {
+     owner = "FelixKratz";
+     repo = "SketchyBar";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-PvKvevsSyRb6OfPWc2+1Bcfj2ngmgeP1URBoBiVeEdk=";
++    hash = "sha256-5tyc/yYzdV/3JTtujuj7le/14XkC7TlN/nZg7tOZsNg=";
+   };
+ 
+   buildInputs = [
