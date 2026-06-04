@@ -1,19 +1,24 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beadwork: 0.13.0 -> 0.13.1
-Date: Thu, 04 Jun 2026 04:30:36 +0000
-Message-ID: <527754.r4424716920@nixpkgs.nixlore.dev>
-In-Reply-To: <527754@nixpkgs.nixlore.dev>
-References: <527754@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_minizinc:_2.9.3_=E2=86=92_?= =?utf-8?q?2.9.7?=
+Date: Thu, 04 Jun 2026 04:36:02 +0000
+Message-ID: <527840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527754#pullrequestreview-4424716920
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527840
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #524862.
 
-@NixOS/nixpkgs-merge-bot merge
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: Munksgaard <Munksgaard@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527840
+base-commit: 42312874ce88f32e2a8f922f57fe00ca9f649d4e
