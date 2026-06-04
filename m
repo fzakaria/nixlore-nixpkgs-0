@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ilarvne" <ilarvne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkrunfw: fix build failure when cross compiling to aarch64-linux
-Date: Thu, 04 Jun 2026 16:05:47 +0000
-Message-ID: <526447.c4623953028@nixpkgs.nixlore.dev>
-In-Reply-To: <526447@nixpkgs.nixlore.dev>
-References: <526447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] better-commits: 1.23.1 -> 1.24.0
+Date: Thu, 04 Jun 2026 16:54:14 +0000
+Message-ID: <526553.r4429781889@nixpkgs.nixlore.dev>
+In-Reply-To: <526553@nixpkgs.nixlore.dev>
+References: <526553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526447#issuecomment-4623953028
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526553#pullrequestreview-4429781889
+X-GitHub-Login: ilarvne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, libkrun, the only consumer of this in-tree, does not build cross whatsoever, due to _a bunch_ of issues. Reverting.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: ilarvne <ilarvne@users.noreply.github.com>
