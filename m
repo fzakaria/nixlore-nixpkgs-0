@@ -1,49 +1,28 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.granian: 2.7.4 -> 2.7.5
-Date: Thu, 04 Jun 2026 22:58:56 +0000
-Message-ID: <528160.patch.c2a40210e4d5@nixpkgs.nixlore.dev>
-In-Reply-To: <528160@nixpkgs.nixlore.dev>
-References: <528160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qt6Packages: avoid using kdePackages
+Date: Thu, 04 Jun 2026 23:00:30 +0000
+Message-ID: <528151.c4626725046@nixpkgs.nixlore.dev>
+In-Reply-To: <528151@nixpkgs.nixlore.dev>
+References: <528151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528160/commits/c2a40210e4d593d5f48a10501abb0935a1118fc2
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528151#issuecomment-4626725046
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/emmett-framework/granian/releases/tag/v2.7.5
----
- pkgs/development/python-modules/granian/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
-index 90dc1af4e827..aceaea74a293 100644
---- a/pkgs/development/python-modules/granian/default.nix
-+++ b/pkgs/development/python-modules/granian/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "granian";
--  version = "2.7.4";
-+  version = "2.7.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "emmett-framework";
-     repo = "granian";
-     tag = "v${version}";
--    hash = "sha256-KId5e1ITRCkLNmvY5q/ZT18INzS8Uh9HFCzfKEablOY=";
-+    hash = "sha256-6NOag3PHI4BOi5JuulRqhKeyDWuMxxu0bfb8ViQxDWY=";
-   };
- 
-   # Granian forces a custom allocator for all the things it runs,
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-rR65e05uWmag+21n1YA1TILYU6ArajW2+QVOfGn4zGo=";
-+    hash = "sha256-R4thKT3lMo/CFv+CokGSDzynTKOMCLRjVEy7Ojip4qA=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528151`
+Commit: `9146350517128f46f42707d4a0b402678e0c6a62`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
