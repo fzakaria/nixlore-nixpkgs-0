@@ -1,17 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: backport security fixes
-Date: Thu, 04 Jun 2026 16:20:59 +0000
-Message-ID: <528021.r4429555692@nixpkgs.nixlore.dev>
-In-Reply-To: <528021@nixpkgs.nixlore.dev>
-References: <528021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ollama: 0.24.0 -> 0.30.4
+Date: Thu, 04 Jun 2026 16:21:31 +0000
+Message-ID: <527892.r4429559945@nixpkgs.nixlore.dev>
+In-Reply-To: <527892@nixpkgs.nixlore.dev>
+References: <527892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528021#pullrequestreview-4429555692
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527892#pullrequestreview-4429559945
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 80899 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
