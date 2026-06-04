@@ -1,65 +1,44 @@
-From: "phibkro" <71797726+phibkro@users.noreply.github.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ollama: fix darwin build for 0.30.5
-Date: Thu, 04 Jun 2026 22:07:18 +0000
-Message-ID: <528150.patch.bba51cb2479b@nixpkgs.nixlore.dev>
-In-Reply-To: <528150@nixpkgs.nixlore.dev>
-References: <528150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gif-for-cli: migrate to pyproject and adopt
+Date: Thu, 04 Jun 2026 22:09:38 +0000
+Message-ID: <528148.c4626469573@nixpkgs.nixlore.dev>
+In-Reply-To: <528148@nixpkgs.nixlore.dev>
+References: <528148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528150/commits/bba51cb2479b7a23134f69b932811df999b892e1
-X-GitHub-Login: phibkro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528148#issuecomment-4626469573
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two darwin-only issues surfaced when building on x86_64-darwin:
+## `nixpkgs-review` result
 
-1. The conditional postPatch removed three test files
-   (ml/backend/ggml/ggml_test.go, ml/nn/pooling/pooling_test.go,
-   model/models/nemotronh/model_omni_test.go) that no longer exist
-   in v0.30.5 upstream. The `rm` failed with "No such file or directory"
-   and aborted patchPhase. Tests in the new paths
-   (e.g. fs/ggml/ggml_test.go) pass on darwin without removal — verified
-   via the test phase in this commit's local build.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-2. preFixup ran `patchelf --shrink-rpath` unconditionally; patchelf is
-   ELF-only and darwin's Mach-O dylibs don't carry the build-dir RPATH
-   problem in the first place. Gated on stdenv.hostPlatform.isLinux.
+Command: `nixpkgs-review pr 528148`
+Commit: [`c3641d62717bf025bdf675121c1fdea39b62eec9`](https://github.com/NixOS/nixpkgs/commit/c3641d62717bf025bdf675121c1fdea39b62eec9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3641d62717bf025bdf675121c1fdea39b62eec9..pull/528148/head))
+Merge: [`23938085db47ef7c4cfa86fd88d507064c9904ad`](https://github.com/NixOS/nixpkgs/commit/23938085db47ef7c4cfa86fd88d507064c9904ad)
 
-Verified: nix-build -A ollama on x86_64-darwin (macOS 15.6.1, Sequoia)
-lands /nix/store/.../ollama-0.30.5; checkPhase green for all listed
-packages including x/models/gemma4; ollama --version reports 0.30.5.
+Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/26982397512
 
-Assisted-by: Claude Opus 4.7 <noreply@anthropic.com>
 ---
- pkgs/by-name/ol/ollama/package.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 3239f81dd1f9..dc4acb7722d8 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -230,12 +230,6 @@ goBuild (finalAttrs: {
-     ( cd $TMPDIR/llama-cpp-src && \
-       cmake -DPATCH_DIR=$NIX_BUILD_TOP/source/llama/compat \
-         -P $NIX_BUILD_TOP/source/llama/compat/apply-patch.cmake )
--  ''
--  # disable tests that fail in sandbox due to Metal init failure
--  + lib.optionalString stdenv.hostPlatform.isDarwin ''
--    rm ml/backend/ggml/ggml_test.go
--    rm ml/nn/pooling/pooling_test.go
--    rm model/models/nemotronh/model_omni_test.go
-   '';
- 
-   overrideModAttrs = _: _: {
-@@ -319,7 +313,9 @@ goBuild (finalAttrs: {
-   # `.so` payloads end up with build-dir entries in RPATH. Drop them
-   # before the forbidden-references check. $ORIGIN is preserved
-   # unconditionally; only absolute /nix/store entries are kept.
--  preFixup = ''
-+  # ELF-only (patchelf doesn't know Mach-O); darwin builds Mach-O dylibs
-+  # that don't carry the build-dir RPATH problem in the first place.
-+  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-     find $out/lib/ollama -type f \( -name '*.so' -o -name '*.so.*' \) \
-       -exec patchelf --shrink-rpath --allowed-rpath-prefixes /nix/store {} +
-   '';
+  :white_check_mark: 1 package built:
+
+- gif-for-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gif-for-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gif-for-cli
