@@ -1,34 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seerr: 3.2.0 -> 3.3.0
-Date: Thu, 04 Jun 2026 21:40:01 +0000
-Message-ID: <527263.c4626307382@nixpkgs.nixlore.dev>
-In-Reply-To: <527263@nixpkgs.nixlore.dev>
-References: <527263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffyml: init at 1.6.1
+Date: Thu, 04 Jun 2026 21:40:38 +0000
+Message-ID: <527113.rc3359055206@nixpkgs.nixlore.dev>
+In-Reply-To: <527113.patch.5e3e20cf909c@nixpkgs.nixlore.dev>
+References: <527113@nixpkgs.nixlore.dev> <527113.patch.5e3e20cf909c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527263#issuecomment-4626307382
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527113#discussion_r3359055206
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/di/diffyml/package.nix b/pkgs/by-name/di/diffyml/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  doInstallCheck = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Structural YAML diff tool with Kubernetes support";
+> +    homepage = "https://github.com/szhekpisov/diffyml";
+> +    changelog = "https://github.com/szhekpisov/diffyml/blob/${finalAttrs.src.rev}/CHANGELOG.md";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 527263`
-Commit: `8e1fe4b6103ab857e521c776df904f07021eaea1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- seerr
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- seerr
+```suggestion
+    changelog = "https://github.com/szhekpisov/diffyml/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+```
