@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_textsearch: 1.2.0 -> 1.3.0
-Date: Thu, 04 Jun 2026 14:04:25 +0000
-Message-ID: <526477.merged.1780581865@nixpkgs.nixlore.dev>
-In-Reply-To: <526477@nixpkgs.nixlore.dev>
-References: <526477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant: migrate python package set to overrideScope
+Date: Thu, 04 Jun 2026 14:19:15 +0000
+Message-ID: <526370.c4623009604@nixpkgs.nixlore.dev>
+In-Reply-To: <526370@nixpkgs.nixlore.dev>
+References: <526370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526477
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526370#issuecomment-4623009604
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2918f693a03648a09175e3564338a071ad64547f.
+This PR forgot to update the provider update script. Picked that up in #523179
