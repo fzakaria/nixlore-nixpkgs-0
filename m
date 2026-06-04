@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] luaPackages.fzf-lua: 0.0.2654-1 -> 0.0.2657-1
-Date: Thu, 04 Jun 2026 15:24:46 +0000
-Message-ID: <528000.patch.6340a07c3b33@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] luaPackages.lualine-nvim: scm-4-131a558e13f9f28b15cd235557150ccb23f89286 -> scm-5-221ce6b2d999187044529f49da6554a92f740a96
+Date: Thu, 04 Jun 2026 15:24:47 +0000
+Message-ID: <528000.patch.2f310ab08b98@nixpkgs.nixlore.dev>
 In-Reply-To: <528000@nixpkgs.nixlore.dev>
 References: <528000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528000/commits/6340a07c3b3345ebad2dc171875df0fdd12fa973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528000/commits/2f310ab08b985d0a57ed86d74fbbdaee6bcffb84
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +17,29 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 0291e2740366..9cecdf364fd7 100644
+index 9cecdf364fd7..aabb32a7f311 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -1008,15 +1008,15 @@ final: prev: {
+@@ -3314,17 +3314,17 @@ final: prev: {
      }:
      buildLuarocksPackage {
-       pname = "fzf-lua";
--      version = "0.0.2654-1";
-+      version = "0.0.2657-1";
+       pname = "lualine.nvim";
+-      version = "scm-4";
++      version = "scm-5";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/fzf-lua-0.0.2654-1.rockspec";
--          sha256 = "19msswvglynba5xy0f14xlcidjln6mphnrnydx9x7k03770qmbj9";
-+          url = "mirror://luarocks/fzf-lua-0.0.2657-1.rockspec";
-+          sha256 = "0c7q9gjx9p0gqgsf89b510g729hz8301qffd936m86pwqgzxmvqi";
+-          url = "mirror://luarocks/lualine.nvim-scm-4.rockspec";
+-          sha256 = "03yxpng1jmkas8qndq2fygi4jh31y8asibj9c9nsjn5pzbyfxm1f";
++          url = "mirror://luarocks/lualine.nvim-scm-5.rockspec";
++          sha256 = "02sll9l2j03h5wv5mlm1wwqijhs9a8sgn5k4mi21f58si1s7ycda";
          }).outPath;
-       src = fetchzip {
--        url = "https://github.com/ibhagwan/fzf-lua/archive/fea9eedc6894c44d44cbb772a5cd11c93b82d7a1.zip";
--        sha256 = "09ayadlmdkljhcm5ncby8w6w8b1kfyhmw0bf3zhl6r8cfansixc2";
-+        url = "https://github.com/ibhagwan/fzf-lua/archive/988416cc782dfe28bff3f0da9b8c943b236cd86a.zip";
-+        sha256 = "0hh2dkgpf1002b9ik2r1iakszs60qk9yb84db1jnkj2ks5mah98g";
+       src = fetchFromGitHub {
+         owner = "nvim-lualine";
+         repo = "lualine.nvim";
+-        rev = "131a558e13f9f28b15cd235557150ccb23f89286";
+-        hash = "sha256-5+JKZD4w80QZxnFv+1OxkFVety8fgmcGVOuxfYouxhI=";
++        rev = "221ce6b2d999187044529f49da6554a92f740a96";
++        hash = "sha256-6PjGu30Ed4/e/HQ3mIFQuUOxcCiti/71jjlMsjN7EoA=";
        };
  
        disabled = luaOlder "5.1";
