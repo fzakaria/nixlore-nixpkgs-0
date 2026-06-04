@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copybara: 20260525 -> 20260601
-Date: Thu, 04 Jun 2026 14:23:54 +0000
-Message-ID: <527985.patch.2dbcf39c0f8c@nixpkgs.nixlore.dev>
-In-Reply-To: <527985@nixpkgs.nixlore.dev>
-References: <527985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] music-assistant-desktop: 0.3.6 -> 0.3.7
+Date: Thu, 04 Jun 2026 14:25:21 +0000
+Message-ID: <527986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527985/commits/2dbcf39c0f8cfdcd64fcc26a7159352c795b3023
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527986
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copybara/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #525989.
 
-diff --git a/pkgs/by-name/co/copybara/package.nix b/pkgs/by-name/co/copybara/package.nix
-index de12e05cc463..6cf742d7df37 100644
---- a/pkgs/by-name/co/copybara/package.nix
-+++ b/pkgs/by-name/co/copybara/package.nix
-@@ -13,11 +13,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "copybara";
--  version = "20260525";
-+  version = "20260601";
- 
-   src = fetchurl {
-     url = "https://github.com/google/copybara/releases/download/v${finalAttrs.version}/copybara_deploy.jar";
--    hash = "sha256-vldamyDTV1wccm01Jwiv0ftaIq0UGG91U0jZWuht+vs=";
-+    hash = "sha256-IH3BaZJG0xF7hKBRUImEbIUV1PVwG6wnQZY8MCuhPX0=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527986
+base-commit: 0aedccd6c4afd8b2a016b1bf26582bdc87afcda1
