@@ -1,15 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib/formats: Use .attrs.json directly for TOML
-Date: Thu, 04 Jun 2026 20:38:33 +0000
-Message-ID: <528060.r4430750563@nixpkgs.nixlore.dev>
-In-Reply-To: <528060@nixpkgs.nixlore.dev>
-References: <528060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balatro: rename conflicting src attribute
+Date: Thu, 04 Jun 2026 20:39:30 +0000
+Message-ID: <528116.rc3358754121@nixpkgs.nixlore.dev>
+In-Reply-To: <528116.patch.d4fb7e627b18@nixpkgs.nixlore.dev>
+References: <528116@nixpkgs.nixlore.dev> <528116.patch.d4fb7e627b18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528060#pullrequestreview-4430750563
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528116#discussion_r3358754121
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
+> diff --git a/pkgs/by-name/ba/balatro/package.nix b/pkgs/by-name/ba/balatro/package.nix
+
+I think the instruction is wrong, since `requireFile` wants `"Balatro-${finalAttrs.version}.exe"`, but this adds a `Balatro.exe`
