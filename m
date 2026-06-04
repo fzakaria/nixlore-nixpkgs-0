@@ -1,51 +1,33 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/network-interfaces-scripted: fix shellcheck for bridge reload
-Date: Thu, 04 Jun 2026 02:00:35 +0000
-Message-ID: <527817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/network-interfaces-scripted: fix shellcheck for bridge reload
+Date: Thu, 04 Jun 2026 02:00:36 +0000
+Message-ID: <527817.patch.585e53ec3ac6@nixpkgs.nixlore.dev>
+In-Reply-To: <527817@nixpkgs.nixlore.dev>
+References: <527817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527817/commits/585e53ec3ac6284d480dd70cc21f77e656d39106
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #527811
-Tested by enabling `systemd.enableStrictShellChecks` inside of one of the nodes in `nixosTests.networking.scripted.bridge`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527817
-base-commit: 64fff67d3d346678fd5299f57368d88ced738831
+ nixos/modules/tasks/network-interfaces-scripted.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+index 7961cb21ff5a..7b96e1efc025 100644
+--- a/nixos/modules/tasks/network-interfaces-scripted.nix
++++ b/nixos/modules/tasks/network-interfaces-scripted.nix
+@@ -430,8 +430,9 @@ let
+                 rm -f /run/${n}.interfaces
+               '';
+               reload = ''
++                # shellcheck disable=SC2013
+                 # Un-enslave child interfaces (old list of interfaces)
+-                for interface in `cat /run/${n}.interfaces`; do
++                for interface in $(cat /run/${n}.interfaces); do
+                   ip link set dev "$interface" nomaster up
+                 done
+ 
