@@ -1,42 +1,37 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.redisvl: 0.19.0 -> 0.20.0
-Date: Thu, 04 Jun 2026 19:14:50 +0000
-Message-ID: <528083.patch.7ee7dd88f36b@nixpkgs.nixlore.dev>
-In-Reply-To: <528083@nixpkgs.nixlore.dev>
-References: <528083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs-lib/formats: Use .attrs.json directly for TOML
+Date: Thu, 04 Jun 2026 19:16:15 +0000
+Message-ID: <528060.rc3358308484@nixpkgs.nixlore.dev>
+In-Reply-To: <528060.patch.1cc9c0cf12ed@nixpkgs.nixlore.dev>
+References: <528060@nixpkgs.nixlore.dev> <528060.patch.1cc9c0cf12ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528083/commits/7ee7dd88f36b74e261f5ab17afb4d4fff0c36a1b
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528060#discussion_r3358308484
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/redis/redis-vl-python/releases/tag/v0.20.0
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -472,14 +472,12 @@ optionalAttrs allowAliases aliases
+> [...]
+>                preferLocalBuild = true;
+>                __structuredAttrs = true;
+>              }
+>              ''
+> -              valuePath="$TMPDIR/value"
+> -              printf "%s" "$value" > "$valuePath"
+> -              json2x toml "$valuePath" "$out"
+> +              json2x --unwrap value toml "$NIX_ATTRS_JSON_FILE" "$out"
 
-diff: https://github.com/redis/redis-vl-python/compare/v0.19.0...v0.20.0
----
- pkgs/development/python-modules/redisvl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is very nitpicky (and not blocking), but I wonder if
 
-diff --git a/pkgs/development/python-modules/redisvl/default.nix b/pkgs/development/python-modules/redisvl/default.nix
-index 8f6ddbc2ad65..93c7c73ac473 100644
---- a/pkgs/development/python-modules/redisvl/default.nix
-+++ b/pkgs/development/python-modules/redisvl/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "redisvl";
--  version = "0.19.0";
-+  version = "0.20.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "redis";
-     repo = "redis-vl-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-x8HotooGv1u5uGls1Y9HiioVzpF+MT6oYspdmZUpgh0=";
-+    hash = "sha256-qzGK/M2KXVR9FEutA8xQU9bMYWerOFS2BzNtuAW9n0Q=";
-   };
- 
-   build-system = [ hatchling ];
+```suggestion
+              json2x toml --unwrap value "$NIX_ATTRS_JSON_FILE" "$out"
+```
+
+may read better?
+
+I read it almost as "JSON to _x_, where _x_ is TOML" or even "JSON to TOML".
+
+Or in full, "convert JSON to TOML, unwrapping `value` from `$NIX_ATTRS_JSON_FILE` into `$out`"
