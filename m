@@ -1,30 +1,25 @@
-From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim-unwrapped-2_2: drop pcre
-Date: Thu, 04 Jun 2026 21:10:56 +0000
-Message-ID: <525960.c4626131024@nixpkgs.nixlore.dev>
-In-Reply-To: <525960@nixpkgs.nixlore.dev>
-References: <525960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefoxpwa: fix build failure with wrapper
+Date: Thu, 04 Jun 2026 21:58:13 +0000
+Message-ID: <525720.rc3359123926@nixpkgs.nixlore.dev>
+In-Reply-To: <525720.rc3356671355@nixpkgs.nixlore.dev>
+References: <525720@nixpkgs.nixlore.dev> <525720.rc3356671355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525960#issuecomment-4626131024
-X-GitHub-Login: daylinmorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525720#discussion_r3359123926
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  if someone wants to implement it themselves they can easily override patches
+> diff --git a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
+> @@ -83,6 +83,11 @@ rustPlatform.buildRustPackage rec {
+>  
+>      wrapProgram $out/bin/firefoxpwa-connector \
+>        --prefix FFPWA_SYSDATA : "$out/share/firefoxpwa"
+> +
+> +    # Create empty `lib/firefoxpwa` directory so the Firefox wrapper won't fail
+> +    # trying to disable the update checks. It will try to write to
+> +    # `$out/firefoxpwa/lib/is-packaged-app`, which doesn't exist by default.
 
-Since `pcre` would only be a runtime dep I think overriding the patches (and propagating it out or through `buildNimPackage`) is significantly more work for novice users than inclusion of a different `pcre` derivation to a packages `buildInputs`.
-
-I do think users are likely to ignore an a `{.warning.}` message. Perhaps we could instead patch `std/pcre` with a `{.fatal.}` guarded by a define (i.e. `when not defined(enablePcre): {.fatal: "..., to enable use -d:enablePcre".}` or something  along those lines). Then overriding in `buildNimPackage` is just a matter of an additional item on `nimFlags`.
-
-FWIW to drop `pcre` from `nim-unwrapped` we will also need to prevent `koch` from building `nimgrep` which makes use of `std/re`. 
-
-I ran nixpkgs-review locally when using a patch with `{.fatal.}` and a few more packages I think not picked up in the original issue will no longer compile:
-
-- nitter 
-- nrpl 
-- promexplorer 
-- taskopen
-
-Additionally `min` which was picked up on https://github.com/NixOS/nixpkgs/issues/356387 will fail to compile but it's currently unmaintained.
+Oops, fixed.
