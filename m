@@ -1,60 +1,93 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iocaine: 2.5.1 -> 3.5.1; nixos/iocaine: init module
-Date: Thu, 04 Jun 2026 02:21:25 +0000
-Message-ID: <527821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] iocaine: 2.5.1 -> 3.5.1
+Date: Thu, 04 Jun 2026 02:21:26 +0000
+Message-ID: <527821.patch.20091f10e198@nixpkgs.nixlore.dev>
+In-Reply-To: <527821@nixpkgs.nixlore.dev>
+References: <527821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527821/commits/20091f10e198ca545008d32407be6477c0da7615
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this PR updates `iocaine` to `3.5.0` (the latest release at the moment) ~~and adds `iocaine_2` at `2.5.1` to give users time to migrate from `2.x.x` to `3.x.x`, as per https://github.com/NixOS/nixpkgs/pull/467331#issuecomment-3608448404~~
-
-this change has been documented in the release notes
-
-it also ports over the nixos module found at https://git.madhouse-project.org/iocaine/nixocaine/ with the author's consent (see https://git.madhouse-project.org/iocaine/nixocaine/issues/12, ~~I've also left the original copyright text from the author, even though the module has changed a bit from that repo's `stable` branch~~)
-
-I added the same tests for the module found in that repo and info about the module being added to the release notes
-
-I'm also running iocaine on my server from this branch, it seems to be working
-
-first module contribution, so please make sure I've done everything properly :3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527821
-base-commit: 7a14922897bb1adb8f458a917d33ec9e1ca5ae18
+ doc/release-notes/rl-2611.section.md |  2 ++
+ pkgs/by-name/io/iocaine/package.nix  | 32 +++++++++++++++++++++-------
+ 2 files changed, 26 insertions(+), 8 deletions(-)
+
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 0e72f1f66468..b9617b90299f 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -150,6 +150,8 @@
+ 
+ - `pdfium` is now built from source instead of packaging prebuilt binaries. `pdfium-binaries` has been renamed to `pdfium`, and `pdfium-binaries-v8` has been removed.
+ 
++- `iocaine` has been updated to `3.5.1`.
++
+ - `librest` providing 0.7 ABI was removed. `librest_1_0` providing 1.0 ABI was renamed to `librest` and `librest_1_0` was kept as an alias.
+ 
+ - `luaPackages.lrexlib-pcre` has been removed as part of the process to fully migrate from the end-of-life PRCE library to PCRE2. `luaPackages.lrexlib-pcre2` and multiple other versions of lrexlib can be used instead.
+diff --git a/pkgs/by-name/io/iocaine/package.nix b/pkgs/by-name/io/iocaine/package.nix
+index dcd63c2dcee4..1f9837580d72 100644
+--- a/pkgs/by-name/io/iocaine/package.nix
++++ b/pkgs/by-name/io/iocaine/package.nix
+@@ -1,32 +1,48 @@
+ {
+-  stdenv,
+   lib,
+-  rustPlatform,
+   fetchFromGitea,
++  nftables,
++  nixosTests,
++  pkg-config,
++  rustPlatform,
++  ...
+ }:
+-
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "iocaine";
+-  version = "2.5.1";
++  version = "3.5.1";
+ 
+   src = fetchFromGitea {
+     domain = "git.madhouse-project.org";
+     owner = "iocaine";
+     repo = "iocaine";
+     tag = "iocaine-${finalAttrs.version}";
+-    hash = "sha256-213QLpGBKSsT9r8O27PyMom5+OGPz0VtRBevxswISZA=";
++    hash = "sha256-FkIgrptTiYZwHBa6blFeB4HrgTpMREbW004hKpcAKx0=";
+   };
+ 
+-  cargoHash = "sha256-EgPGDlJX/m+v3f/tGIO+saGHoYrtiWLZuMlXEvsgnxE=";
++  cargoHash = "sha256-GHveoZ19VaQie9D9i+yoKevB/cnxKd7GLnNOZcAqtJ0=";
++
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    nftables
++  ];
++
++  passthru = {
++    tests = { inherit (nixosTests) iocaine; };
++  };
+ 
+   meta = {
+     description = "Deadliest poison known to AI";
+     homepage = "https://iocaine.madhouse-project.org/";
+     changelog = "https://git.madhouse-project.org/iocaine/iocaine/src/tag/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ sugar700 ];
+     mainProgram = "iocaine";
+-    # Lacking OS access to fix, and upstream doesn't support macOS.
+-    broken = stdenv.hostPlatform.isDarwin;
+   };
+ })
