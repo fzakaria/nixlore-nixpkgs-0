@@ -1,43 +1,75 @@
 From: "Salva" <salva.hg01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/26] cosmic-osd: 1.0.13 -> 1.0.15 Diff: pop-os/cosmic-osd@epoch-1.0.13...epoch-1.0.15
-Date: Thu, 04 Jun 2026 02:48:39 +0000
-Message-ID: <527825.patch.8d21c26428c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/26] cosmic-osd: dedup cosmic-settings patch
+Date: Thu, 04 Jun 2026 02:48:40 +0000
+Message-ID: <527825.patch.c5e51a48f2a2@nixpkgs.nixlore.dev>
 In-Reply-To: <527825@nixpkgs.nixlore.dev>
 References: <527825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527825/commits/8d21c26428c18351bad7fdb259acb4623fe2fad5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527825/commits/c5e51a48f2a29251249af5d721dbc2a3c7866538
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-osd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../co/cosmic-osd/dedup-cosmic-settings.patch | 31 +++++++++++++++++++
+ pkgs/by-name/co/cosmic-osd/package.nix        |  7 +++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/co/cosmic-osd/dedup-cosmic-settings.patch
 
+diff --git a/pkgs/by-name/co/cosmic-osd/dedup-cosmic-settings.patch b/pkgs/by-name/co/cosmic-osd/dedup-cosmic-settings.patch
+new file mode 100644
+index 000000000000..9872e8d69f5f
+--- /dev/null
++++ b/pkgs/by-name/co/cosmic-osd/dedup-cosmic-settings.patch
+@@ -0,0 +1,31 @@
++diff --git a/Cargo.lock b/Cargo.lock
++index 8b6704e..64c1691 100644
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -1104,7 +1104,7 @@ dependencies = [
++ [[package]]
++ name = "cosmic-settings-airplane-mode-subscription"
++ version = "1.0.7"
++-source = "git+https://github.com/pop-os/cosmic-settings#78644a32e3741f8f80e9b8ce65c3550c85f9c1f8"
+++source = "git+https://github.com/pop-os/cosmic-settings#81912bed6cdebe2719e29e6bd1453e7b977acb0e"
++ dependencies = [
++  "futures",
++  "iced_futures",
++@@ -1150,7 +1150,7 @@ dependencies = [
++ [[package]]
++ name = "cosmic-settings-pulse-subscription"
++ version = "0.1.0"
++-source = "git+https://github.com/pop-os/cosmic-settings#78644a32e3741f8f80e9b8ce65c3550c85f9c1f8"
+++source = "git+https://github.com/pop-os/cosmic-settings#81912bed6cdebe2719e29e6bd1453e7b977acb0e"
++ dependencies = [
++  "futures",
++  "iced_futures",
++@@ -1162,7 +1162,7 @@ dependencies = [
++ [[package]]
++ name = "cosmic-settings-upower-subscription"
++ version = "1.0.7"
++-source = "git+https://github.com/pop-os/cosmic-settings#78644a32e3741f8f80e9b8ce65c3550c85f9c1f8"
+++source = "git+https://github.com/pop-os/cosmic-settings#81912bed6cdebe2719e29e6bd1453e7b977acb0e"
++ dependencies = [
++  "futures",
++  "iced_futures",
 diff --git a/pkgs/by-name/co/cosmic-osd/package.nix b/pkgs/by-name/co/cosmic-osd/package.nix
-index 638ac576c928..c0c2eee4edfd 100644
+index c0c2eee4edfd..d19a5c22fa91 100644
 --- a/pkgs/by-name/co/cosmic-osd/package.nix
 +++ b/pkgs/by-name/co/cosmic-osd/package.nix
-@@ -15,17 +15,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-osd";
--  version = "1.0.13";
-+  version = "1.0.15";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-osd";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-zQL4kr7QpGKHD8Jwqv5h/U+QrCiHW5MEYTz+2/Oo1zY=";
-+    hash = "sha256-jv28hxhQUcUDLnOwU3xQJwCU+s52pwDNs8Gf4I5Hp9k=";
+@@ -25,6 +25,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-jv28hxhQUcUDLnOwU3xQJwCU+s52pwDNs8Gf4I5Hp9k=";
    };
  
--  cargoHash = "sha256-1YRWWI2qhCI0GrxBAAkGT/AbtkTHgdbYsG8obriZ+zg=";
-+  cargoHash = "sha256-YwZXlhggrUddxour+/S1mSL3Fq1mzvFaOHArLSnfPvc=";
++  cargoPatches = [
++    # The Cargo.lock file contains two different references to cosmic-settings
++    # causing issues with cargo vendor
++    # This is a temporal fix and should be removed on next update
++    ./dedup-cosmic-settings.patch
++  ];
++
+   cargoHash = "sha256-YwZXlhggrUddxour+/S1mSL3Fq1mzvFaOHArLSnfPvc=";
  
    separateDebugInfo = true;
-   __structuredAttrs = true;
