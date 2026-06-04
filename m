@@ -1,17 +1,16 @@
-From: "zenMaya" <zenMaya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut2004: init at OldUnreal patch 3374-preview-23
-Date: Thu, 04 Jun 2026 11:18:05 +0000
-Message-ID: <519077.c4621643363@nixpkgs.nixlore.dev>
-In-Reply-To: <519077@nixpkgs.nixlore.dev>
-References: <519077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beadwork: init at 0.13.0
+Date: Thu, 04 Jun 2026 11:43:05 +0000
+Message-ID: <519333.c4621814250@nixpkgs.nixlore.dev>
+In-Reply-To: <519333@nixpkgs.nixlore.dev>
+References: <519333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519077#issuecomment-4621643363
-X-GitHub-Login: zenMaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519333#issuecomment-4621814250
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not quite sure why these dependencies are missing, this is a nixos build vm on my darwin system. Do you know that ut2004 actually does contain aarch64-linux code support?
-
-i am positive that it does, i used it before (by manually taking everything from system AARCH64 instead of System)
+Successfully created backport PR for `release-26.05`:
+- #527933
