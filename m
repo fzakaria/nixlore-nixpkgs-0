@@ -1,15 +1,17 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] installIconsHook: init
-Date: Thu, 04 Jun 2026 19:33:34 +0000
-Message-ID: <527753.c4625462230@nixpkgs.nixlore.dev>
-In-Reply-To: <527753@nixpkgs.nixlore.dev>
-References: <527753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copybara: 20260525 -> 20260601
+Date: Thu, 04 Jun 2026 19:35:21 +0000
+Message-ID: <527985.r4430876396@nixpkgs.nixlore.dev>
+In-Reply-To: <527985@nixpkgs.nixlore.dev>
+References: <527985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527753#issuecomment-4625462230
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527985#pullrequestreview-4430876396
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven’t looked through the diff yet, but this sounds like it resolves #278256
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
