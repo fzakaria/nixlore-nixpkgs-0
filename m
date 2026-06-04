@@ -1,17 +1,31 @@
-From: "talal" <talal@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] losange: init at 0.10.1
-Date: Wed, 03 Jun 2026 23:17:24 +0000
-Message-ID: <526191.c4617493459@nixpkgs.nixlore.dev>
-In-Reply-To: <526191@nixpkgs.nixlore.dev>
-References: <526191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrapQtAppsHook: support structuredAttrs
+Date: Thu, 04 Jun 2026 00:29:45 +0000
+Message-ID: <526277.rc3352710120@nixpkgs.nixlore.dev>
+In-Reply-To: <526277.patch.cd5e77db8022@nixpkgs.nixlore.dev>
+References: <526277@nixpkgs.nixlore.dev> <526277.patch.cd5e77db8022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526191#issuecomment-4617493459
-X-GitHub-Login: talal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526277#discussion_r3352710120
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thunze thank you for the thorough review and especially for providing the reference links to the manual. They were very helpful 🙏🏾 
+> diff --git a/pkgs/development/libraries/qt-6/tests/wrap-qt-apps-hook.nix b/pkgs/development/libraries/qt-6/tests/wrap-qt-apps-hook.nix
+> @@ -0,0 +1,192 @@
+> [...]
+> +
+> +  # Integration test: assert program is wrapped with the expected environment
+> +  runtime =
+> +    runCommandLocal "simple-wrapper-runtime"
+> +      {
+> +        qtWrapperArgs = [
+> +          "--chdir"
+> +          "/build/foo"
 
-All your suggested changes have been addressed and commits updated.
+issue (blocking): avoid hard-coding Linux build cwd
+
+This creates `foo` in the current build directory, but the wrapper chdirs to `/build/foo`. That works in Linux sandbox builds, but fails on Darwin where the build directory is under `/nix/var/nix/builds/...`.
+
+I reproduced this with `nix-build -A tests.qt{5,6}.wrapQtAppsHook.runtime -A tests.qt{5,6}.wrapQtAppsHook.runtime-no-structuredAttrs --no-out-link` on Darwin.
