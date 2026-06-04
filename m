@@ -1,19 +1,24 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.112.0 -> 0.113.0
-Date: Thu, 04 Jun 2026 09:07:16 +0000
-Message-ID: <527872.c4620676273@nixpkgs.nixlore.dev>
-In-Reply-To: <527872@nixpkgs.nixlore.dev>
-References: <527872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] acli: 1.3.18-stable -> 1.3.19-stable
+Date: Thu, 04 Jun 2026 09:07:30 +0000
+Message-ID: <527894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527872#issuecomment-4620676273
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527894
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tbutter please don't remove the extra parts (the comment and the links at the bottom) from the template as it breaks things :slightly_smiling_face:
+Bot-based backport to `release-26.05`, triggered by a label in #527818.
 
-https://github.com/user-attachments/assets/8acc2889-f419-4cfb-ba34-ffb157830efe
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I'll add it back to your opening post
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527894
+base-commit: 4b40aa9c82d8810a3b08441a0458c371329dd639
