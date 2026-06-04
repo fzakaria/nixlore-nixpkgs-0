@@ -1,32 +1,28 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fwupd: allow fwupd-refresh user to refresh metadata via polkit
-Date: Thu, 04 Jun 2026 20:06:54 +0000
-Message-ID: <526476.r4431080046@nixpkgs.nixlore.dev>
-In-Reply-To: <526476@nixpkgs.nixlore.dev>
-References: <526476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.daft: init at 0.7.14
+Date: Thu, 04 Jun 2026 20:40:14 +0000
+Message-ID: <526355.rc3358758377@nixpkgs.nixlore.dev>
+In-Reply-To: <526355.patch.be6f179c66c8@nixpkgs.nixlore.dev>
+References: <526355@nixpkgs.nixlore.dev> <526355.patch.be6f179c66c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526476#pullrequestreview-4431080046
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526355#discussion_r3358758377
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/daft/default.nix b/pkgs/development/python-modules/daft/default.nix
+> @@ -0,0 +1,337 @@
+> [...]
+> +  meta = {
+> +    description = "Distributed dataframes for multimodal data";
+> +    homepage = "https://github.com/Eventual-Inc/Daft";
+> +    changelog = "https://github.com/Eventual-Inc/Daft/releases/tag/${finalAttrs.src.tag}";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ derdennisop ];
+> +    mainProgram = "daft";
+> +    platforms = lib.platforms.unix;
 
-tested & works, fwupd-refresh triggered by the timer:
-
+```suggestion
 ```
-Jun 04 22:02:16 kainas systemd[1]: Starting Refresh fwupd metadata and update motd...
-Jun 04 22:02:16 kainas fwupdmgr[81621]: Idle…
-Jun 04 22:02:16 kainas fwupdmgr[81621]: Authenticating…
-Jun 04 22:02:16 kainas fwupdmgr[81621]: Metadata is up to date; use --force to refresh again.
-Jun 04 22:02:16 kainas systemd[1]: fwupd-refresh.service: Deactivated successfully.
-Jun 04 22:02:16 kainas systemd[1]: Finished Refresh fwupd metadata and update motd.
-```
-
-I should really learn to search the issue tracker before going down these rabbit holes myself :p
-
-thanks for the fix!
-
-Reviewed-by: Jappie3 <Jappie3@users.noreply.github.com>
