@@ -1,15 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.grumphp: 2.20.0 -> 2.21.0
-Date: Thu, 04 Jun 2026 04:39:11 +0000
-Message-ID: <526875.merged.1780547951@nixpkgs.nixlore.dev>
-In-Reply-To: <526875@nixpkgs.nixlore.dev>
-References: <526875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.chromadb: 1.5.8 -> 1.5.9
+Date: Thu, 04 Jun 2026 08:32:21 +0000
+Message-ID: <526852.rc3354603349@nixpkgs.nixlore.dev>
+In-Reply-To: <526852.rc3352312711@nixpkgs.nixlore.dev>
+References: <526852@nixpkgs.nixlore.dev> <526852.rc3352312711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526875
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526852#discussion_r3354603349
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0941518439db89b80da0992b19cac230adb0d306.
+> diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
+> @@ -68,19 +68,19 @@
+>  
+>  buildPythonPackage (finalAttrs: {
+>    pname = "chromadb";
+> -  version = "1.5.8";
+> +  version = "1.5.9";
+>    pyproject = true;
+
+It's now mandatory for all new packages.
+I think https://github.com/NixOS/nixpkgs/issues/205690 is a good concentration of context.
