@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.4.4 -> 1.5.4
-Date: Thu, 04 Jun 2026 08:19:33 +0000
-Message-ID: <527683.c4620323027@nixpkgs.nixlore.dev>
-In-Reply-To: <527683@nixpkgs.nixlore.dev>
-References: <527683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.auth0_auth0: 1.47.0 -> 1.48.0
+Date: Thu, 04 Jun 2026 08:21:28 +0000
+Message-ID: <527877.merged.1780561288@nixpkgs.nixlore.dev>
+In-Reply-To: <527877@nixpkgs.nixlore.dev>
+References: <527877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527683#issuecomment-4620323027
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527877
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://developer.apple.com/forums/thread/738275 suggests that ld64 doesn't have this issue, but I recall us switching to lld because of other problems?
+Merged into master as f9b1314cc4df700ac14f2255dd8a1bcca8a0dd99.
