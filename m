@@ -1,27 +1,37 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-core-unwrapped: refactor, add strictDeps, structuredAttrs
-Date: Thu, 04 Jun 2026 21:48:17 +0000
-Message-ID: <528139.rc3359084911@nixpkgs.nixlore.dev>
-In-Reply-To: <528139.patch.36e4bf6c0b3a@nixpkgs.nixlore.dev>
-References: <528139@nixpkgs.nixlore.dev> <528139.patch.36e4bf6c0b3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ungoogled-chromium: 148.0.7778.215-1 -> 149.0.7827.53-1
+Date: Thu, 04 Jun 2026 21:48:39 +0000
+Message-ID: <528124.r4431686599@nixpkgs.nixlore.dev>
+In-Reply-To: <528124@nixpkgs.nixlore.dev>
+References: <528124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528139#discussion_r3359084911
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528124#pullrequestreview-4431686599
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arduino-core-unwrapped/package.nix b/pkgs/by-name/ar/arduino-core-unwrapped/package.nix
-> @@ -39,263 +39,265 @@
-> [...]
-> 
-> -    # avrdude_bin is linked against libtinfo.so.5
-> -    mkdir $out/lib/
-> -    ln -s ${lib.makeLibraryPath [ ncurses5 ]}/libtinfo.so.5 $out/lib/libtinfo.so.5
-> +    preFixup = ''
-> +      for file in $(find $out -type f \( -perm /0111 -o -name \*.so\* \) ); do
-> +        patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$file" || true
-> +        patchelf --set-rpath ${finalAttrs.rpath}:$out/lib $file || true
+Approved.
 
-Again, it seems like this is something the autopatchelf script can do.
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/hqhgm56s4hbkb4707gslp2m61pnfwxc8-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528124`
+Commit: `66bcf362b06db06c2225902b940df9f2f89247e3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ungoogled-chromium
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
