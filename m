@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] systemd: 260.1 -> 260.2
-Date: Thu, 04 Jun 2026 21:48:13 +0000
-Message-ID: <528146.patch.8981bd36a789@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] systemd: drop upstreamed tmpfiles noatime patch
+Date: Thu, 04 Jun 2026 21:48:14 +0000
+Message-ID: <528146.patch.9bcbc7814a0b@nixpkgs.nixlore.dev>
 In-Reply-To: <528146@nixpkgs.nixlore.dev>
 References: <528146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528146/commits/8981bd36a7893b59577d0a4ae1de03f7a81e3609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528146/commits/9bcbc7814a0b2a5515fdf6449c12a055712328d8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d08a97a02625f300a3c12da8fc5e5f7579cf38d8)
+(cherry picked from commit 3dbcb86c1f33d575b16b78d576a16d4d3a2f0608)
 ---
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/systemd/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index a6dd663aef3c..43c90214fcea 100644
+index 43c90214fcea..15f0fc9f1a79 100644
 --- a/pkgs/os-specific/linux/systemd/default.nix
 +++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -202,13 +202,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   inherit pname;
--  version = "260.1";
-+  version = "260.2";
- 
-   src = fetchFromGitHub {
-     owner = "systemd";
-     repo = "systemd";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-FUKj3lvjz8TIsyu8NyJYtiNele+1BhdJPdw7r7nW6as=";
-+    hash = "sha256-NXmmSV7/9WIW6C8wjdOwaerCy4v7Zcrd8+XDzcS8rEk=";
-   };
- 
-   # PATCH POLICY
+@@ -5,7 +5,6 @@
+   pkgsCross,
+   testers,
+   fetchFromGitHub,
+-  fetchpatch,
+   buildPackages,
+   makeBinaryWrapper,
+   ninja,
+@@ -238,13 +237,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0003-add-rootprefix-to-lookup-dir-paths.patch
+     ./0004-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
+     ./0005-core-don-t-taint-on-unmerged-usr.patch
+-
+-    # TODO: remove the following patch when systemd v261 is released.
+-    # see upstream PR: https://github.com/systemd/systemd/pull/41232
+-    (fetchpatch {
+-      url = "https://github.com/systemd/systemd/commit/df45055942330fcd2b77389e449905e7f6ca34ec.patch";
+-      hash = "sha256-PDh4mP9rYGCglp25346nExU2v6P0WYPfLZgu+YwzZ9c=";
+-    })
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isGnu) [
+     ./0006-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch
