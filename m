@@ -1,19 +1,29 @@
-From: "zacpod" <zacpod@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: coredump on amdgpu
-Date: Thu, 04 Jun 2026 05:48:16 +0000
-Message-ID: <523714.c4619367029@nixpkgs.nixlore.dev>
-In-Reply-To: <523714@nixpkgs.nixlore.dev>
-References: <523714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdscript-formatter: 0.18.2 -> 0.20.1
+Date: Thu, 04 Jun 2026 05:49:30 +0000
+Message-ID: <523586.c4619372699@nixpkgs.nixlore.dev>
+In-Reply-To: <523586@nixpkgs.nixlore.dev>
+References: <523586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523714#issuecomment-4619367029
-X-GitHub-Login: zacpod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523586#issuecomment-4619372699
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happens to me, too.  
-amdgpu: The CS has cancelled because the context is lost. This context is guilty of a hard recovery.
+@squarepear wants to merge this PR.
 
-Disabling game recording in Steam lets games launch, though.
-I'm in Hyprland, if that helps, but I don't think that has anything to do with the problem.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: squarepear is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: squarepear is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
