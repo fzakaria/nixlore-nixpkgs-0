@@ -1,15 +1,19 @@
-From: "nadja-y" <nadja-y@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] leanPackages.lean4: 4.29.0 -> 4.30.0
-Date: Thu, 04 Jun 2026 20:12:55 +0000
-Message-ID: <511524.c4625735062@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jun 2026 20:21:40 +0000
+Message-ID: <511524.c4625793311@nixpkgs.nixlore.dev>
 In-Reply-To: <511524@nixpkgs.nixlore.dev>
 References: <511524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511524#issuecomment-4625735062
-X-GitHub-Login: nadja-y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511524#issuecomment-4625793311
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ended up with parallel lgz pre-processing-only with a "reimplementation" of the module bundling in bash. It took <10 seconds on my machine to run this stage. I think it saves a few minutes (at the expense of ~1 GB more garbage-collectable storage space) as compared to the full leantar if you want to override the nixpkgs mathlib package source as a convenience; I had overlooked that aggressive in-derivation compression would be expensive for local development. At any rate, zstd dictionary should not outperform Hydra's xz if it has the full stream.
+Ok, here's an annoying suggestion: You could have a `compressLtars` parameter for the leanPackages.mathlib derivation which defaults to false, but that can be set to true for faster local development (`true` would use vanilla leantar, or an alternative approach).
+
+(Even if you like the idea, I think I'd rather merge the present PR and leave the suggestion to a follow up.)
+
+Edit: I see that this is a disk-transport tradeoff, since compressing ltars with zstd makes the final xz larger (374MiB vs 327MiB). And presumably the uncompressed ltars will be garbage-collected anyway by most people, so compressing seems like a bad tradeoff. Now I understand your benchmark @nadja-y, sorry for misunderstanding the key point at first.
