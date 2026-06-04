@@ -1,31 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ryubing: general refactor and fixes
-Date: Thu, 04 Jun 2026 08:14:11 +0000
-Message-ID: <527708.rc3354496765@nixpkgs.nixlore.dev>
-In-Reply-To: <527708.patch.b268c7e2cead@nixpkgs.nixlore.dev>
-References: <527708@nixpkgs.nixlore.dev> <527708.patch.b268c7e2cead@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 2026.1.1.6 -> 2026.1.1.7
+Date: Thu, 04 Jun 2026 08:14:12 +0000
+Message-ID: <527787.r4426041120@nixpkgs.nixlore.dev>
+In-Reply-To: <527787@nixpkgs.nixlore.dev>
+References: <527787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527708#discussion_r3354496765
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527787#pullrequestreview-4426041120
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ry/ryubing/package.nix b/pkgs/by-name/ry/ryubing/package.nix
-> @@ -102,39 +106,33 @@ buildDotnetModule rec {
-> [...]
-> -      pushd ${src}/distribution/linux
-> -
-> -      install -D ./Ryujinx.desktop  $out/share/applications/Ryujinx.desktop
-> -      install -D ./Ryujinx.sh       $out/bin/Ryujinx.sh
-> -      install -D ./mime/Ryujinx.xml $out/share/mime/packages/Ryujinx.xml
-> -      install -D ../misc/Logo.svg   $out/share/icons/hicolor/scalable/apps/Ryujinx.svg
-> +  # Remove vendored SDL.
-> +  preFixup = "rm $out/lib/${pname}/libSDL2.*";
+Approved.
 
-```suggestion
-  preFixup = ''
-    rm $out/lib/${pname}/libSDL2.*
-  '';
-```
+Reviewed-by: numinit <numinit@users.noreply.github.com>
