@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] ghostscript: 10.07.0 -> 10.07.1
-Date: Thu, 04 Jun 2026 04:49:43 +0000
-Message-ID: <527846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostscript: 10.07.0 -> 10.07.1
+Date: Thu, 04 Jun 2026 04:49:44 +0000
+Message-ID: <527846.patch.cab7cf2acdb2@nixpkgs.nixlore.dev>
+In-Reply-To: <527846@nixpkgs.nixlore.dev>
+References: <527846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527846/commits/cab7cf2acdb2294def13bbce083d9807dd95530b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #526484.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://ghostscript.readthedocs.io/en/gs10.07.1/News.html
+(cherry picked from commit 6f5cb5357ce5f049e4571c5fe16afbdb3644e971)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527846
-base-commit: d0c6d310f68fb8080aa956a39e7bb52d4172a820
+ pkgs/by-name/gh/ghostscript/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gh/ghostscript/package.nix b/pkgs/by-name/gh/ghostscript/package.nix
+index 36b9ced6f56b..6cd7c4b18ed1 100644
+--- a/pkgs/by-name/gh/ghostscript/package.nix
++++ b/pkgs/by-name/gh/ghostscript/package.nix
+@@ -67,13 +67,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ghostscript${lib.optionalString x11Support "-with-X"}";
+-  version = "10.07.0";
++  version = "10.07.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${
+       lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
+     }/ghostscript-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-3azk4XIflnpVA5uv9WSEAiXguqHU9UMiR8oczRRzt8E=";
++    hash = "sha256-HNt2bejbjx5YnIF/CcWFXqX2XfyFQORlpprBTBhBYCU=";
+   };
+ 
+   patches = [
+@@ -233,6 +233,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://www.ghostscript.com/";
++    changelog = "https://ghostscript.readthedocs.io/en/gs${finalAttrs.version}/News.html";
+     description = "PostScript interpreter (mainline version)";
+     longDescription = ''
+       Ghostscript is the name of a set of tools that provides (i) an
