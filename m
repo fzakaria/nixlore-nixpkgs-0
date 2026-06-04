@@ -1,15 +1,30 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDunePackage: enable __structuredAttrs
-Date: Thu, 04 Jun 2026 06:52:07 +0000
-Message-ID: <527856.c4619737287@nixpkgs.nixlore.dev>
-In-Reply-To: <527856@nixpkgs.nixlore.dev>
-References: <527856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] npq: init at 3.19.6
+Date: Thu, 04 Jun 2026 06:53:17 +0000
+Message-ID: <527855.rc3354074665@nixpkgs.nixlore.dev>
+In-Reply-To: <527855.patch.9855777f8683@nixpkgs.nixlore.dev>
+References: <527855@nixpkgs.nixlore.dev> <527855.patch.9855777f8683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527856#issuecomment-4619737287
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527855#discussion_r3354074665
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-building these locally... :)
+> diff --git a/pkgs/by-name/np/npq/package.nix b/pkgs/by-name/np/npq/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  lib,
+> +  stdenvNoCC,
+> +  fetchFromGitHub,
+> +  fetchurl,
+> +  buildNpmPackage,
+> +  versionCheckHook,
+> +}:
+> +buildNpmPackage rec {
+
+```suggestion
+buildNpmPackage (finalAttrs: {
+```
+finalAttrs is prefered over rec
