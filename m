@@ -1,27 +1,35 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maven: provide default plugins per Maven version to buildMavenPackage
-Date: Thu, 04 Jun 2026 06:26:31 +0000
-Message-ID: <527061.rc3353953199@nixpkgs.nixlore.dev>
-In-Reply-To: <527061.patch.611036ab363e@nixpkgs.nixlore.dev>
-References: <527061@nixpkgs.nixlore.dev> <527061.patch.611036ab363e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] apache-airflow: 3.2.1 -> 3.2.2
+Date: Thu, 04 Jun 2026 06:36:38 +0000
+Message-ID: <527488.r4425446596@nixpkgs.nixlore.dev>
+In-Reply-To: <527488@nixpkgs.nixlore.dev>
+References: <527488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527061#discussion_r3353953199
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527488#pullrequestreview-4425446596
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
-> @@ -145,13 +145,21 @@ maven.buildMavenPackage {
-> [...]
-> +
-> +```nix
-> +maven.buildMavenPackage {
-> +  useDefaultMavenPlugins = false;
-> +}
-> +```
-> +
-> +Explicitly pinning plugin versions in your (parent) POM is still good practice, because it makes the build self-contained and independent of the packaged Maven version. You can enforce that every plugin has an explicit version by adding the following plugin to your (parent) POM:
+Approved.
 
-If you opt out of `useDefaultMavenPlugins` and do not explicitly pin your plugin versions, your package will require extra manual effort when upgrading Maven. In the future we may mark such packages as broken.
+A quick test shows no issue.
+
+Merging this and I will follow-up with merges for the Darwin issue.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527488`
+Commit: `af0ca98c62dc200ef884c645baa11dfdd4cdcf25`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apache-airflow
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
