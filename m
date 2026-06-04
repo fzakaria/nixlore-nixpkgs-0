@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.113.0 -> 0.113.1
-Date: Thu, 04 Jun 2026 05:50:30 +0000
-Message-ID: <527438.c4619377705@nixpkgs.nixlore.dev>
-In-Reply-To: <527438@nixpkgs.nixlore.dev>
-References: <527438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: 2.15.305 -> 2.15.316
+Date: Thu, 04 Jun 2026 05:50:33 +0000
+Message-ID: <527503.c4619377963@nixpkgs.nixlore.dev>
+In-Reply-To: <527503@nixpkgs.nixlore.dev>
+References: <527503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527438#issuecomment-4619377705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527503#issuecomment-4619377963
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryan4yin wants to merge this PR.
+@kashw2 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: ryan4yin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ryan4yin is a maintainer of all touched packages on the master branch.
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
