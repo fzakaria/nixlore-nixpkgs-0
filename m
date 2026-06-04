@@ -1,49 +1,24 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dos2unix: 7.5.5 -> 7.5.6
-Date: Thu, 04 Jun 2026 19:23:33 +0000
-Message-ID: <528086.patch.22d2f863b58d@nixpkgs.nixlore.dev>
-In-Reply-To: <528086@nixpkgs.nixlore.dev>
-References: <528086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/wireless: restrict chown /etc/wpa_supplicant scope
+Date: Thu, 04 Jun 2026 19:23:38 +0000
+Message-ID: <528087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528086/commits/22d2f863b58d6e4feca63a3f05c89dc7519bba0f
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528087
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://waterlander.net/dos2unix/doc/ChangeLog.txt
----
- pkgs/by-name/do/dos2unix/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #527135.
 
-diff --git a/pkgs/by-name/do/dos2unix/package.nix b/pkgs/by-name/do/dos2unix/package.nix
-index 67263e3061bb..9ffd2ff90f0f 100644
---- a/pkgs/by-name/do/dos2unix/package.nix
-+++ b/pkgs/by-name/do/dos2unix/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dos2unix";
--  version = "7.5.5";
-+  version = "7.5.6";
- 
-   src = fetchurl {
--    url = "https://waterlan.home.xs4all.nl/dos2unix/dos2unix-${finalAttrs.version}.tar.gz";
--    hash = "sha256-dfaSuEhMjCRXmi/9h98WuclCjtlUl+M5OiHRugaXrDM=";
-+    url = "https://waterlander.net/dos2unix/files/dos2unix-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-Y2UKy9DH+oYjQpvL+TqIjjNRocrQ9VbPQYdvVnPdfQs=";
-   };
- 
-   outputs = [
-@@ -33,8 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Convert text files with DOS or Mac line breaks to Unix line breaks and vice versa";
--    homepage = "https://waterlan.home.xs4all.nl/dos2unix.html";
--    changelog = "https://waterlan.home.xs4all.nl/dos2unix/ChangeLog.txt";
-+    homepage = "https://waterlander.net/dos2unix/";
-+    changelog = "https://waterlander.net/dos2unix/doc/ChangeLog.txt";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [
-       sandarukasa
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528087
+base-commit: 20042a1ebcc1ab423994ef582b1c657afd9f8585
