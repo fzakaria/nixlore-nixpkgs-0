@@ -1,21 +1,32 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDunePackage: enable __structuredAttrs
-Date: Thu, 04 Jun 2026 07:17:39 +0000
-Message-ID: <527856.c4619900782@nixpkgs.nixlore.dev>
-In-Reply-To: <527856@nixpkgs.nixlore.dev>
-References: <527856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: add readme
+Date: Thu, 04 Jun 2026 07:17:50 +0000
+Message-ID: <527771.rc3354195439@nixpkgs.nixlore.dev>
+In-Reply-To: <527771.patch.dc6f2c134f1f@nixpkgs.nixlore.dev>
+References: <527771@nixpkgs.nixlore.dev> <527771.patch.dc6f2c134f1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527856#issuecomment-4619900782
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527771#discussion_r3354195439
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-first commands to warm up the cache before nixpkgs-review (which tends to OOM my machine)...
-```
-for package in stog orpie google-drive-ocamlfuse jackline; do nix-build -A $package; done; # from rg -l buildDunePackage pkgs/applications
+> diff --git a/pkgs/os-specific/linux/systemd/README.md b/pkgs/os-specific/linux/systemd/README.md
+> @@ -0,0 +1,83 @@
+> [...]
+> +Nixpkgs. Please read this carefully if you want to open a PR for systemd.
+> +
+> +1. In your fork of Nixpkgs, create a new branch from the merge base of the
+> +   master branch and staging. Changes to systemd need to target staging and
+> +   this helps to keep the number of rebuilds minimal.
+> +
+> +```sh
+> +git checkout -b systemd-changes $(git merge-base upstream/master upstream/staging)
 
-for package in $(rg buildDunePackage pkgs/by-name/ -l | sed 's/\// /g' | awk '{print $4}'); do nix-build -A $package; done;
+Ugh old git cli...
 
+```suggestion
+git switch -c systemd-changes $(git merge-base upstream/master upstream/staging)
 ```
+Though i guess that is a matter of preference...
