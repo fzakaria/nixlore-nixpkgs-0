@@ -1,50 +1,65 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ankacoder: migrate to finalAttrs, use installFonts
-Date: Thu, 04 Jun 2026 17:33:02 +0000
-Message-ID: <528044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ankacoder: migrate to finalAttrs, use installFonts
+Date: Thu, 04 Jun 2026 17:33:03 +0000
+Message-ID: <528044.patch.04f5d2a224d4@nixpkgs.nixlore.dev>
+In-Reply-To: <528044@nixpkgs.nixlore.dev>
+References: <528044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528044/commits/04f5d2a224d413a617598bee5a9bc45f1e0e4c2e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate to finalAttrs, move out of treewide PR #524874
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Cursor Composer 2.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528044
-base-commit: 1b3abcd1d3957aeead0faf921af33b923f1f166b
+ pkgs/by-name/an/ankacoder/package.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/an/ankacoder/package.nix b/pkgs/by-name/an/ankacoder/package.nix
+index 29ee108f14cb..3d4c133f7766 100644
+--- a/pkgs/by-name/an/ankacoder/package.nix
++++ b/pkgs/by-name/an/ankacoder/package.nix
+@@ -2,26 +2,25 @@
+   lib,
+   stdenvNoCC,
+   fetchzip,
++  installFonts,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "ankacoder";
+   version = "1.100";
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchzip {
+-    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/anka-coder-fonts/AnkaCoder.${version}.zip";
++    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/anka-coder-fonts/AnkaCoder.${finalAttrs.version}.zip";
+     stripRoot = false;
+     hash = "sha256-14ItaSQ/fO/WDq0O4SXGWnZgiM0kayJrWQgsKb7bsyY=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/fonts/truetype
+-    cp *.ttf $out/share/fonts/truetype
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [
++    installFonts
++  ];
+ 
+   meta = {
+     description = "Anka/Coder fonts";
+@@ -30,4 +29,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
