@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croc: 10.4.3 -> 10.4.4
-Date: Thu, 04 Jun 2026 05:49:19 +0000
-Message-ID: <522368.c4619371779@nixpkgs.nixlore.dev>
-In-Reply-To: <522368@nixpkgs.nixlore.dev>
-References: <522368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium-cli: 0.19.2 -> 0.19.4
+Date: Thu, 04 Jun 2026 05:49:22 +0000
+Message-ID: <522370.c4619372037@nixpkgs.nixlore.dev>
+In-Reply-To: <522370@nixpkgs.nixlore.dev>
+References: <522370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522368#issuecomment-4619371779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522370#issuecomment-4619372037
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
