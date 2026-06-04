@@ -1,73 +1,55 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] polyml: cleanup and mark cross broken
+Subject: [PATCH 0/1] nixos-render-docs: add viewport meta tag to manual
 Date: Thu, 04 Jun 2026 14:30:55 +0000
-Message-ID: <527988.patch.d9611a2cd777@nixpkgs.nixlore.dev>
-In-Reply-To: <527988@nixpkgs.nixlore.dev>
-References: <527988@nixpkgs.nixlore.dev>
+Message-ID: <527989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527988/commits/d9611a2cd77723d76aa54f029679ac9e8bd51cfd
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527989
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compilation requires running one of the make build targets, so cross
-compilation isn't possible
-Also remove old design patterns in favour of newer ones.
+This PR fixes how the Nixpkgs and NixOS manuals are rendered on mobile by adding the ["most common setting" for `<meta name="viewport">` according to MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport#viewport_width_and_screen_width).
 
-(cherry picked from commit 6e36170c0f4d6875795bc52d3d5e7e30c9711646)
+| | command | before | after |
+| - | - | - | - |
+| Nixpkgs | `nix-build -A nixpkgs-manual` | https://github.com/user-attachments/assets/6608ec20-3bc0-400e-b5a3-37685b96157a | https://github.com/user-attachments/assets/867f1cbb-9a08-4366-9172-d287823e0e51 |
+| NixOS | `nix-build nixos/release.nix` | https://github.com/user-attachments/assets/c3fb59e3-cb9b-49e4-a1e6-b951b7c05044 | https://github.com/user-attachments/assets/3e9553bd-0da9-4ff9-bd35-9412aa786bbd |
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/po/polyml/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/po/polyml/package.nix b/pkgs/by-name/po/polyml/package.nix
-index be8ff324271f..2e0b750e8c1a 100644
---- a/pkgs/by-name/po/polyml/package.nix
-+++ b/pkgs/by-name/po/polyml/package.nix
-@@ -7,14 +7,17 @@
-   libffi,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "polyml";
-   version = "5.9.2";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchFromGitHub {
-     owner = "polyml";
-     repo = "polyml";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-dHP5XNoLcFIqASfZVWu3MtY3B3H66skEl8ohlwTGyyM=";
-   };
- 
-@@ -44,12 +47,6 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
--  checkPhase = ''
--    runHook preCheck
--    make check
--    runHook postCheck
--  '';
--
-   meta = {
-     description = "Standard ML compiler and interpreter";
-     longDescription = ''
-@@ -58,8 +55,11 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.polyml.org/";
-     license = lib.licenses.lgpl21;
-     platforms = with lib.platforms; (linux ++ darwin);
-+    # Broken as make target `polyimport.o` requires running code
-+    # compiled by the cross-compiler
-+    broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
-     maintainers = with lib.maintainers; [
-       kovirobi
-     ];
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/527989
+base-commit: c7714f1a85c1f9498e14962c7491e34925a69436
