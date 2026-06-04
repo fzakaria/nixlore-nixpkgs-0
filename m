@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_11: 11.4.0 -> 11.5.1
-Date: Thu, 04 Jun 2026 12:07:13 +0000
-Message-ID: <525754.c4621972194@nixpkgs.nixlore.dev>
-In-Reply-To: <525754@nixpkgs.nixlore.dev>
-References: <525754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlx-cli: 0.8.6 -> 0.9.0
+Date: Thu, 04 Jun 2026 12:34:01 +0000
+Message-ID: <525891.r4427815581@nixpkgs.nixlore.dev>
+In-Reply-To: <525891@nixpkgs.nixlore.dev>
+References: <525891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525754#issuecomment-4621972194
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525891#pullrequestreview-4427815581
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #527942
+Approved.
+
+Reviewed-by: JarvisCraft <JarvisCraft@users.noreply.github.com>
