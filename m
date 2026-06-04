@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 148.0.7778.215-1 -> 149.0.7827.53-1
-Date: Thu, 04 Jun 2026 20:45:45 +0000
-Message-ID: <528104.c4625963540@nixpkgs.nixlore.dev>
-In-Reply-To: <528104@nixpkgs.nixlore.dev>
-References: <528104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {tranquil-pds, tranquil-pds-frontend}: 0.6.4 -> 0.6.5
+Date: Thu, 04 Jun 2026 20:48:03 +0000
+Message-ID: <528112.merged.1780606083@nixpkgs.nixlore.dev>
+In-Reply-To: <528112@nixpkgs.nixlore.dev>
+References: <528112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528104#issuecomment-4625963540
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528112
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #528125
+Merged into master as 03655c1eef6d1bfe4f5cce1d128b1b300ac55742.
