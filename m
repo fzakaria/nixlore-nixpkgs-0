@@ -1,15 +1,16 @@
-From: "rcambrj" <rcambrj@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd/initrd: reject /dev/root in fileSystems by default
-Date: Thu, 04 Jun 2026 16:35:00 +0000
-Message-ID: <526820.c4624184452@nixpkgs.nixlore.dev>
-In-Reply-To: <526820@nixpkgs.nixlore.dev>
-References: <526820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] nixos/steam: remove unnecessary bwrap wrapper
+Date: Thu, 04 Jun 2026 16:35:54 +0000
+Message-ID: <526859.c4624191039@nixpkgs.nixlore.dev>
+In-Reply-To: <526859@nixpkgs.nixlore.dev>
+References: <526859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526820#issuecomment-4624184452
-X-GitHub-Login: rcambrj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526859#issuecomment-4624191039
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nikstur I understand. I wouldn't want someone's remote machine to enter a state where it won't boot due to this, requiring physical access, so I thought such a guard was justified. Would you mind please explaining a little more in depth how you think that this assertion is too eager?
+Why the backport-staging instead of backport-release?
+I triggered #528028 but I guess either one is fine.
