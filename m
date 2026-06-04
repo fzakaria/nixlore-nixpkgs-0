@@ -1,28 +1,28 @@
 From: "puttaalu" <ashik@inflo.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] font-smc-nupuram: add nupuram font
-Date: Thu, 04 Jun 2026 20:34:12 +0000
-Message-ID: <528119.patch.41999d4febbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] font-smc-rachana: add rachana font
+Date: Thu, 04 Jun 2026 20:34:13 +0000
+Message-ID: <528119.patch.cac94c34cd83@nixpkgs.nixlore.dev>
 In-Reply-To: <528119@nixpkgs.nixlore.dev>
 References: <528119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528119/commits/41999d4febbd00c8ef4ba2cfa7c983ccbd533928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528119/commits/cac94c34cd838c7ac1718888c2db47c9069365ec
 X-GitHub-Login: aashiks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fo/font-smc-nupuram/package.nix | 57 ++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/fo/font-smc-nupuram/package.nix
+ pkgs/by-name/fo/font-smc-rachana/package.nix | 35 ++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/fo/font-smc-rachana/package.nix
 
-diff --git a/pkgs/by-name/fo/font-smc-nupuram/package.nix b/pkgs/by-name/fo/font-smc-nupuram/package.nix
+diff --git a/pkgs/by-name/fo/font-smc-rachana/package.nix b/pkgs/by-name/fo/font-smc-rachana/package.nix
 new file mode 100644
-index 000000000000..efb450889e06
+index 000000000000..c0022f99fb4d
 --- /dev/null
-+++ b/pkgs/by-name/fo/font-smc-nupuram/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/fo/font-smc-rachana/package.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
 +  stdenvNoCC,
@@ -30,37 +30,15 @@ index 000000000000..efb450889e06
 +}:
 +
 +stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "font-smc-nupuram";
++  pname = "font-smc-rachana";
 +  version = "20241013";
 +
-+  srcs = [
-+    (fetchzip {
-+      name = "Nupuram-Arrows-Color";
-+      url = "https://smc.org.in/downloads/fonts/nupuram/Nupuram-Arrows-Color.zip";
-+      hash = "sha256-tqDnDCvqE7TF0Yp4wdBfQRJKDfixftCzaXdOLQL9NLQ=";
-+      stripRoot = false;
-+    })
-+    (fetchzip {
-+      name = "Nupuram-Calligraphy";
-+      url = "https://smc.org.in/downloads/fonts/nupuram/Nupuram-Calligraphy.zip";
-+      hash = "sha256-Cc4A4qvbAUC2+e7HmMdRJtk8lR60UU4qcXbQIPhNCR0=";
-+      stripRoot = false;
-+    })
-+    (fetchzip {
-+      name = "Nupuram-Color";
-+      url = "https://smc.org.in/downloads/fonts/nupuram/Nupuram-Color.zip";
-+      hash = "sha256-vH+HQ38jgYVJ5c6jp7jXPjNNIjRFJ0MDGs62+rdUd5U=";
-+      stripRoot = false;
-+    })
-+    (fetchzip {
-+      name = "Nupuram-Dots";
-+      url = "https://smc.org.in/downloads/fonts/nupuram/Nupuram-Dots.zip";
-+      hash = "sha256-nlBAJUJru9q0F+nXJowAhCssN2DnunPei0ZhED2A2qA=";
-+      stripRoot = false;
-+    })
-+  ];
++  src = fetchzip {
++    url = "https://smc.org.in/downloads/fonts/rachana/rachana.zip";
++    hash = "sha256-csfMs4B6BD+yap/AaWpm4kQDsR/WNMrym6szM5iZNJo=";
++    stripRoot = false;
++  };
 +
-+  sourceRoot = ".";
 +  dontBuild = true;
 +
 +  installPhase = ''
@@ -73,8 +51,8 @@ index 000000000000..efb450889e06
 +  '';
 +
 +  meta = {
-+    description = "Nupuram is a Malayalam variable typeface inspired by the early Malayalam movie title designs of the 1960s–70s, particularly the work of title designer S. Appukkuttan Nair. This is a superfamily of related typefaces. Designed by Santhosh Thottingal. Maintained by SMC";
-+    homepage = "https://smc.org.in/fonts/nupuram";
++    description = "Rachana is one of the first traditional orthographic Malayalam unicode typefaces and is still widely used. Designed by K H Hussain. This is the last version maintained by SMC.";
++    homepage = "https://smc.org.in/fonts/rachana";
 +    license = lib.licenses.ofl;
 +    platforms = lib.platforms.all;
 +    maintainers = with lib.maintainers; [ aashiks ];
