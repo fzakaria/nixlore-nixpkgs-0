@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebook: 0.3.40 -> 0.3.41
-Date: Thu, 04 Jun 2026 08:57:08 +0000
-Message-ID: <527849.c4620599300@nixpkgs.nixlore.dev>
-In-Reply-To: <527849@nixpkgs.nixlore.dev>
-References: <527849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom-pijulius: 8.2-unstable-2026-02-08 -> 8.2-unstable-2026-06-03
+Date: Thu, 04 Jun 2026 08:57:14 +0000
+Message-ID: <527888.c4620600097@nixpkgs.nixlore.dev>
+In-Reply-To: <527888@nixpkgs.nixlore.dev>
+References: <527888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527849#issuecomment-4620599300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527888#issuecomment-4620600097
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpds wants to merge this PR.
+@YvesStraten wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jpds is a maintainer of all touched packages on the master branch.
+- :white_check_mark: YvesStraten is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: YvesStraten is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
