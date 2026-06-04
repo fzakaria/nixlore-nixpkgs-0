@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireless: restrict chown /etc/wpa_supplicant scope
-Date: Thu, 04 Jun 2026 12:00:15 +0000
-Message-ID: <527135.merged.1780574415@nixpkgs.nixlore.dev>
-In-Reply-To: <527135@nixpkgs.nixlore.dev>
-References: <527135@nixpkgs.nixlore.dev>
+Subject: Re: nixos/boot: system no longer boots with systemd stage 1
+Date: Thu, 04 Jun 2026 12:00:28 +0000
+Message-ID: <527478.c4621926023@nixpkgs.nixlore.dev>
+In-Reply-To: <527478@nixpkgs.nixlore.dev>
+References: <527478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527135
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527478#issuecomment-4621926023
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed4cc7b67115acfac5139378cfe7cfcc51a2ccd0.
+@ipetkov this might also be interesting for you. I'd close this issue now.
