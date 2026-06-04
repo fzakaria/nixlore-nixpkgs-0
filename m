@@ -1,107 +1,83 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] lib.modules.collectStructuredModules: only pass args once
-Date: Thu, 04 Jun 2026 15:52:01 +0000
-Message-ID: <528010.patch.5723fbd1becf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] lib.modules.collectStructuredModules: only include disabled if nonempty
+Date: Thu, 04 Jun 2026 15:52:02 +0000
+Message-ID: <528010.patch.f998713bcc3c@nixpkgs.nixlore.dev>
 In-Reply-To: <528010@nixpkgs.nixlore.dev>
 References: <528010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528010/commits/5723fbd1becfb22905873f9a05dda04e2bcbd9cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528010/commits/f998713bcc3cc1ff61abaf647c277fcc4e6f3846
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 63 ++++++++++++++++++++++++++-----------------------
- 1 file changed, 34 insertions(+), 29 deletions(-)
+ lib/modules.nix | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 9fb637ecdd6c..ffc235703890 100644
+index ffc235703890..cb906895be36 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -523,38 +523,43 @@ let
+@@ -509,6 +509,8 @@ let
+                 # All modules imported by the module for key1
+                 modules = [
+                   {
++                    # no disabled attribute, since this module doesn't disable
++                    # anything
+                     key = <key1-1>;
+                     module = <module for key1-1>;
+                     # All modules imported by the module for key1-1
+@@ -521,13 +523,13 @@ let
+             ];
+           }
        */
- 
+-
        collectStructuredModules =
--        parentFile: parentKey: initialModules: args:
-+        initialModules: args:
+         initialModules: args:
          let
--          modules = imap1 (
--            n: x:
-+          recurse =
-+            parentFile: parentKey: imports:
+           recurse =
+             parentFile: parentKey: imports:
              let
--              module = checkModule (loadModule args parentFile "${parentKey}:anon-${toString n}" x);
--              collectedImports = collectStructuredModules module._file module.key module.imports args;
-+              modules = imap1 (
-+                n: x:
-+                let
-+                  module = checkModule (loadModule args parentFile "${parentKey}:anon-${toString n}" x);
-+                  collectedImports = recurse module._file module.key module.imports;
-+                in
-+                {
-+                  key = module.key;
-+                  module = module;
-+                  modules = collectedImports.modules;
-+                  disabled =
-+                    (
-+                      if module.disabledModules != [ ] then
-+                        [
-+                          {
-+                            file = module._file;
-+                            disabled = module.disabledModules;
-+                          }
-+                        ]
-+                      else
-+                        [ ]
-+                    )
-+                    ++ collectedImports.disabled;
-+                }
-+              ) imports;
++              disabled = catAttrs "disabled" modules;
+               modules = imap1 (
+                 n: x:
+                 let
+@@ -538,7 +540,10 @@ let
+                   key = module.key;
+                   module = module;
+                   modules = collectedImports.modules;
+-                  disabled =
++                  # only include a disabled attribute if any modules have to be
++                  # disabled. most people don't disable any modules, which lets
++                  # us skip the work of merging the lists together
++                  ${if module.disabledModules != [ ] || collectedImports ? disabled then "disabled" else null} =
+                     (
+                       if module.disabledModules != [ ] then
+                         [
+@@ -550,16 +555,21 @@ let
+                       else
+                         [ ]
+                     )
+-                    ++ collectedImports.disabled;
++                    ++ collectedImports.disabled or [ ];
+                 }
+               ) imports;
              in
              {
--              key = module.key;
--              module = module;
--              modules = collectedImports.modules;
--              disabled =
--                (
--                  if module.disabledModules != [ ] then
--                    [
--                      {
--                        file = module._file;
--                        disabled = module.disabledModules;
--                      }
--                    ]
--                  else
--                    [ ]
--                )
--                ++ collectedImports.disabled;
--            }
--          ) initialModules;
-+              disabled = concatLists (catAttrs "disabled" modules);
-+              inherit modules;
-+            };
+-              disabled = concatLists (catAttrs "disabled" modules);
++              ${if disabled != [ ] then "disabled" else null} = concatLists disabled;
+               inherit modules;
+             };
++
++          result = recurse unknownModule "" initialModules;
          in
--        {
--          disabled = concatLists (catAttrs "disabled" modules);
--          inherit modules;
--        };
-+        recurse unknownModule "" initialModules;
+-        recurse unknownModule "" initialModules;
++        {
++          disabled = result.disabled or [ ];
++          inherit (result) modules;
++        };
  
        # filterModules :: String -> { disabled, modules } -> [ Module ]
        #
-@@ -587,11 +592,11 @@ let
-         map toModuleGraph (filter (x: x.key != "lib/modules.nix") modules);
-     in
-     modulesPath: initialModules: args: {
--      modules = filterModules modulesPath (collectStructuredModules unknownModule "" initialModules args);
-+      modules = filterModules modulesPath (collectStructuredModules initialModules args);
-       # Intentionally not shared with `modules` above: this allows
-       # the return value of `collectStructuredModules`
-       # to be garbage collected after `filterModules` returns.
--      graph = toGraph modulesPath (collectStructuredModules unknownModule "" initialModules args);
-+      graph = toGraph modulesPath (collectStructuredModules initialModules args);
-     };
- 
-   /**
