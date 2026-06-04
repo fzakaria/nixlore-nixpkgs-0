@@ -1,15 +1,20 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd/user: migrate to RFC 42-style settings
-Date: Thu, 04 Jun 2026 14:51:00 +0000
-Message-ID: <516329.merged.1780584660@nixpkgs.nixlore.dev>
-In-Reply-To: <516329@nixpkgs.nixlore.dev>
-References: <516329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/timesyncd: migrate to RFC 42-style settings
+Date: Thu, 04 Jun 2026 14:55:28 +0000
+Message-ID: <516318.rc3356898224@nixpkgs.nixlore.dev>
+In-Reply-To: <516318.rc3356252940@nixpkgs.nixlore.dev>
+References: <516318@nixpkgs.nixlore.dev> <516318.rc3356252940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516329
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516318#discussion_r3356898224
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as bf343540cdb4f078cb14cb7615cfc4b502d7b4b1.
+> diff --git a/nixos/tests/systemd-timesyncd.nix b/nixos/tests/systemd-timesyncd.nix
+> @@ -0,0 +1,31 @@
+> +{
+> +  name = "systemd-timesyncd";
+
+Thanks!
