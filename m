@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "talal" <talal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonDocs: init at 3.14, drop 3.10
-Date: Thu, 04 Jun 2026 22:45:21 +0000
-Message-ID: <526551.merged.1780613121@nixpkgs.nixlore.dev>
-In-Reply-To: <526551@nixpkgs.nixlore.dev>
-References: <526551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] losange: init at 0.10.1
+Date: Thu, 04 Jun 2026 22:51:01 +0000
+Message-ID: <526191.rc3359336019@nixpkgs.nixlore.dev>
+In-Reply-To: <526191.rc3359268891@nixpkgs.nixlore.dev>
+References: <526191@nixpkgs.nixlore.dev> <526191.rc3359268891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526551
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526191#discussion_r3359336019
+X-GitHub-Login: talal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f6fa7d7fbaed6bb7ee2f9c104339367a04d8423.
+> diff --git a/pkgs/by-name/lo/losange/package.nix b/pkgs/by-name/lo/losange/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  # Losange will automatically download the required version of `server.js` at runtime.
+> +  preFixup = ''
+> +    gappsWrapperArgs+=(
+> +      --prefix PATH : "${lib.makeBinPath [ nodejs ]}"
+> +    )
+> +  '';
+> +
+> +  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+
+Done!
