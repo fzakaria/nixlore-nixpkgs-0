@@ -1,37 +1,82 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib/formats: Use .attrs.json directly for TOML
-Date: Thu, 04 Jun 2026 19:16:15 +0000
-Message-ID: <528060.rc3358308484@nixpkgs.nixlore.dev>
-In-Reply-To: <528060.patch.1cc9c0cf12ed@nixpkgs.nixlore.dev>
-References: <528060@nixpkgs.nixlore.dev> <528060.patch.1cc9c0cf12ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glance: 0.8.4 -> 0.8.5
+Date: Thu, 04 Jun 2026 19:18:39 +0000
+Message-ID: <528058.c4625357075@nixpkgs.nixlore.dev>
+In-Reply-To: <528058@nixpkgs.nixlore.dev>
+References: <528058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528060#discussion_r3358308484
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528058#issuecomment-4625357075
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -472,14 +472,12 @@ optionalAttrs allowAliases aliases
-> [...]
->                preferLocalBuild = true;
->                __structuredAttrs = true;
->              }
->              ''
-> -              valuePath="$TMPDIR/value"
-> -              printf "%s" "$value" > "$valuePath"
-> -              json2x toml "$valuePath" "$out"
-> +              json2x --unwrap value toml "$NIX_ATTRS_JSON_FILE" "$out"
+## `nixpkgs-review` result
 
-This is very nitpicky (and not blocking), but I wonder if
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bb9e03d`](https://github.com/Defelo/nixpkgs-review-gha/commit/bb9e03d0744498771e5d5b31986f2b1b03be306d))
 
-```suggestion
-              json2x toml --unwrap value "$NIX_ATTRS_JSON_FILE" "$out"
+Command: `nixpkgs-review pr 528058 -a glance.tests`
+Commit: [`397879d8317454fb6eadd37ace34b07a7e074787`](https://github.com/NixOS/nixpkgs/commit/397879d8317454fb6eadd37ace34b07a7e074787) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/397879d8317454fb6eadd37ace34b07a7e074787..pull/528058/head))
+Merge: [`95b94262aa4536de621ba69c659a278fd98338c2`](https://github.com/NixOS/nixpkgs/commit/95b94262aa4536de621ba69c659a278fd98338c2)
+
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/26973715667
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/hzgp7xly12pzlmfdvnk93c51sfazjq6x-vm-test-run-glance \
+  /nix/store/ign38qrd9c6cawpz0m81ayhhxqniqr3n-glance-0.8.5
 ```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/jr0qq91w5564fk02gz3w9pv8396p6n7n-glance-0.8.5
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/dzknw2liv0fic9g8k3v7wxqi1acyi8f2-glance-0.8.5
+```
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-may read better?
+- glance
+- glance.tests.service
 
-I read it almost as "JSON to _x_, where _x_ is TOML" or even "JSON to TOML".
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-Or in full, "convert JSON to TOML, unwrapping `value` from `$NIX_ATTRS_JSON_FILE` into `$out`"
+- glance
+:grey_question: 1 package not supported on this runner:
+
+- glance.tests.service
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- glance
+:grey_question: 1 package not supported on this runner:
+
+- glance.tests.service
