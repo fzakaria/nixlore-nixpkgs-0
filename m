@@ -1,17 +1,15 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "rohi-devs" <rohi-devs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdm: unable to log in
-Date: Tue, 02 Jun 2026 20:13:46 +0000
-Message-ID: <490431.c4606642582@nixpkgs.nixlore.dev>
-In-Reply-To: <490431@nixpkgs.nixlore.dev>
-References: <490431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoho-mail-desktop: 1.7.4 -> 1.9.2
+Date: Thu, 04 Jun 2026 23:44:48 +0000
+Message-ID: <490269.c4626918087@nixpkgs.nixlore.dev>
+In-Reply-To: <490269@nixpkgs.nixlore.dev>
+References: <490269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490431#issuecomment-4606642582
-X-GitHub-Login: tmplt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490269#issuecomment-4626918087
+X-GitHub-Login: rohi-devs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Curious. In my case it was caused by `programs.ewm.enable = true;`. So unrelated from this issue.
-
-Pardon the noise.
+@NixOS/nixpkgs-merge-bot merge
