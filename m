@@ -1,65 +1,24 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apache-jena-fuseki: migrate to finalAttrs
-Date: Thu, 04 Jun 2026 18:37:27 +0000
-Message-ID: <528065.patch.ee8fb5d26bf0@nixpkgs.nixlore.dev>
-In-Reply-To: <528065@nixpkgs.nixlore.dev>
-References: <528065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] balatro-mod-manager: 0.4.0 -> 0.4.1
+Date: Thu, 04 Jun 2026 18:40:05 +0000
+Message-ID: <528066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528065/commits/ee8fb5d26bf0016e648da7701e71ca424934df44
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528066
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Cursor Composer 2.5
----
- pkgs/by-name/ap/apache-jena-fuseki/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #526167.
 
-diff --git a/pkgs/by-name/ap/apache-jena-fuseki/package.nix b/pkgs/by-name/ap/apache-jena-fuseki/package.nix
-index 75d70a830dfc..7546db4358b7 100644
---- a/pkgs/by-name/ap/apache-jena-fuseki/package.nix
-+++ b/pkgs/by-name/ap/apache-jena-fuseki/package.nix
-@@ -10,16 +10,19 @@
-   pkgs,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "apache-jena-fuseki";
-   version = "5.1.0";
-+
-   src = fetchurl {
--    url = "mirror://apache/jena/binaries/apache-jena-fuseki-${version}.tar.gz";
-+    url = "mirror://apache/jena/binaries/apache-jena-fuseki-${finalAttrs.version}.tar.gz";
-     hash = "sha256-GcwXcLVM2txPC+kkHjEIpqK9dTkQEN9Jkka0EaJRO7Q=";
-   };
-+
-   nativeBuildInputs = [
-     makeWrapper
-   ];
-+
-   installPhase = ''
-     cp -r . "$out"
-     chmod +x $out/fuseki
-@@ -34,11 +37,13 @@ stdenv.mkDerivation rec {
-         ;
-     done
-   '';
-+
-   passthru = {
-     tests = {
-       basic-test = pkgs.callPackage ./basic-test.nix { };
-     };
-   };
-+
-   meta = {
-     description = "SPARQL server";
-     license = lib.licenses.asl20;
-@@ -52,4 +57,4 @@ stdenv.mkDerivation rec {
-     downloadPage = "https://archive.apache.org/dist/jena/binaries/";
-     mainProgram = "fuseki";
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528066
+base-commit: 202285dc76f024ce98f1a953b21d14884ea873f9
