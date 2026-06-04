@@ -1,42 +1,22 @@
-From: "magneticflux-" <magneticflux-@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud32: 32.0.10 -> 32.0.11, nextcloud33: 33.0.4 -> 33.0.5
-Date: Thu, 04 Jun 2026 18:43:45 +0000
-Message-ID: <527740.c4625112639@nixpkgs.nixlore.dev>
-In-Reply-To: <527740@nixpkgs.nixlore.dev>
-References: <527740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rns: workaround to add missing `lxmf` dependency
+Date: Thu, 04 Jun 2026 18:43:58 +0000
+Message-ID: <527964.c4625114055@nixpkgs.nixlore.dev>
+In-Reply-To: <527964@nixpkgs.nixlore.dev>
+References: <527964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527740#issuecomment-4625112639
-X-GitHub-Login: magneticflux-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527964#issuecomment-4625114055
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> IMO this should be left up to the users (or solved via a service kinda module). You only need lxmf if you have auto-discovery enabled, `rnsd` is perfectly capable of running without it.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I don't agree, for the following reasons:
 
-Command: `nixpkgs-review pr 527740 --additional-package nextcloud32.tests --additional-package nextcloud33.tests`
-Commit: `0f62837277177619155735678ad47b9c22e406f7`
+1. The Interface Auto Discovery (`discover_interface = Yes`) is not enabled by default, but it is quite convenient to have
+2. Simply adding `lxmf` in the path doesn't fix the issue, it must be added in the python path.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- nextcloud32
-- nextcloud32.tests.basic32
-- nextcloud32.tests.with-declarative-redis-and-secrets32
-- nextcloud32.tests.with-mail32
-- nextcloud32.tests.with-mysql-and-memcached32
-- nextcloud32.tests.with-objectstore32
-- nextcloud32.tests.with-postgresql-and-redis32
-- nextcloud32.tests.without-admin-user32
-- nextcloud33
-- nextcloud33.tests.basic33
-- nextcloud33.tests.with-declarative-redis-and-secrets33
-- nextcloud33.tests.with-mail33
-- nextcloud33.tests.with-mysql-and-memcached33
-- nextcloud33.tests.with-objectstore33
-- nextcloud33.tests.with-postgresql-and-redis33
-- nextcloud33.tests.without-admin-user33
+I just found a better way to fix this, let me know if it would be acceptable for you.
