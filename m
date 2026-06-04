@@ -1,15 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "thunderboltsid" <thunderboltsid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-server: 4.2.3 -> 4.2.4
-Date: Tue, 02 Jun 2026 10:20:39 +0000
-Message-ID: <491246.c4601421799@nixpkgs.nixlore.dev>
-In-Reply-To: <491246@nixpkgs.nixlore.dev>
-References: <491246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clusterctl: 1.12.2 -> 1.13.3
+Date: Thu, 04 Jun 2026 12:28:08 +0000
+Message-ID: <491499.c4622127186@nixpkgs.nixlore.dev>
+In-Reply-To: <491499@nixpkgs.nixlore.dev>
+References: <491499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491246#issuecomment-4601421799
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491499#issuecomment-4622127186
+X-GitHub-Login: thunderboltsid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got backported in #525512
+@qjoly did something change with the process? if not, can we merge this?
