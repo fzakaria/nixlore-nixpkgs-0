@@ -1,41 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regal: 0.40.0 -> 0.41.1
-Date: Thu, 04 Jun 2026 19:53:56 +0000
-Message-ID: <527264.c4625600440@nixpkgs.nixlore.dev>
-In-Reply-To: <527264@nixpkgs.nixlore.dev>
-References: <527264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.3.13 -> 0.4.4
+Date: Thu, 04 Jun 2026 20:44:02 +0000
+Message-ID: <527219.c4625951648@nixpkgs.nixlore.dev>
+In-Reply-To: <527219@nixpkgs.nixlore.dev>
+References: <527219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527264#issuecomment-4625600440
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527219#issuecomment-4625951648
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hope this works:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 527264`
-Commit: `94acfd69c17823b212a5200e9512427c33a3e2a8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- regal
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- regal
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- regal
+@NixOS/nixpkgs-merge-bot merge
