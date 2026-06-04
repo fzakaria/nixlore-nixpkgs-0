@@ -1,24 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "0xSA7" <0xSA7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.chromadb: 1.5.8 -> 1.5.9
-Date: Thu, 04 Jun 2026 02:43:21 +0000
-Message-ID: <526852.rc3353100381@nixpkgs.nixlore.dev>
-In-Reply-To: <526852.rc3352312711@nixpkgs.nixlore.dev>
-References: <526852@nixpkgs.nixlore.dev> <526852.rc3352312711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coulomb: fix wrapper injection and missing GUI icons
+Date: Thu, 04 Jun 2026 04:28:08 +0000
+Message-ID: <526664.c4618947779@nixpkgs.nixlore.dev>
+In-Reply-To: <526664@nixpkgs.nixlore.dev>
+References: <526664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526852#discussion_r3353100381
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526664#issuecomment-4618947779
+X-GitHub-Login: 0xSA7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
-> @@ -68,19 +68,19 @@
->  
->  buildPythonPackage (finalAttrs: {
->    pname = "chromadb";
-> -  version = "1.5.8";
-> +  version = "1.5.9";
->    pyproject = true;
+Hi @Aleksanaa @thtrf @drupol , 
 
-Done. Out of curiosity, is there a tracking bug or other explanation for the migration to `__structuredAttrs`?
+I've force-pushed the clean commit fixing the Coulomb icons issue (moving `makeWrapper` to `postFixup` and adding the missing SVG dependencies). 
+
+The previous CI runs were cancelled during the force-push, leaving the checks in a failed/cancelled state. Could one of you please hit the **'Approve and run'** button so the CI can re-evaluate the new commit? Thanks!
