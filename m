@@ -2,14 +2,14 @@ From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/boot: system no longer boots with systemd stage 1
 Date: Thu, 04 Jun 2026 12:00:28 +0000
-Message-ID: <527478.c4621926023@nixpkgs.nixlore.dev>
+Message-ID: <527478.closed.1780574428@nixpkgs.nixlore.dev>
 In-Reply-To: <527478@nixpkgs.nixlore.dev>
 References: <527478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527478#issuecomment-4621926023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527478
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ipetkov this might also be interesting for you. I'd close this issue now.
+Closed.
