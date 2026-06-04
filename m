@@ -1,15 +1,15 @@
-From: "nikableh" <nikableh@users.noreply.github.com>
+From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lswmi: init at 1.2.0
-Date: Thu, 21 May 2026 18:46:14 +0000
-Message-ID: <429057.c4511719205@nixpkgs.nixlore.dev>
-In-Reply-To: <429057@nixpkgs.nixlore.dev>
-References: <429057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verifast: add Darwin support
+Date: Thu, 04 Jun 2026 12:44:04 +0000
+Message-ID: <429378.c4622251144@nixpkgs.nixlore.dev>
+In-Reply-To: <429378@nixpkgs.nixlore.dev>
+References: <429378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429057#issuecomment-4511719205
-X-GitHub-Login: nikableh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429378#issuecomment-4622251144
+X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8, this needs a re-review
+Just rebased on `master`.
