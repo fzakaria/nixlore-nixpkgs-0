@@ -1,50 +1,44 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ankacoder-condensed: migrate to finalAttrs
-Date: Thu, 04 Jun 2026 16:38:43 +0000
-Message-ID: <528029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ankacoder-condensed: migrate to finalAttrs
+Date: Thu, 04 Jun 2026 16:38:44 +0000
+Message-ID: <528029.patch.987a1216a150@nixpkgs.nixlore.dev>
+In-Reply-To: <528029@nixpkgs.nixlore.dev>
+References: <528029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528029/commits/987a1216a15085045a501587f51ddb691e3b391a
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate to finalAttrs, move out of treewide PR #524874
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Cursor Composer 2.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528029
-base-commit: f4b9e30a32d033b35cb876311a5c016056130d32
+ pkgs/by-name/an/ankacoder-condensed/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/an/ankacoder-condensed/package.nix b/pkgs/by-name/an/ankacoder-condensed/package.nix
+index 359fd69ad37b..0b9c914a2634 100644
+--- a/pkgs/by-name/an/ankacoder-condensed/package.nix
++++ b/pkgs/by-name/an/ankacoder-condensed/package.nix
+@@ -4,12 +4,12 @@
+   fetchzip,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "ankacoder-condensed";
+   version = "1.100";
+ 
+   src = fetchzip {
+-    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/anka-coder-fonts/AnkaCoderCondensed.${version}.zip";
++    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/anka-coder-fonts/AnkaCoderCondensed.${finalAttrs.version}.zip";
+     stripRoot = false;
+     hash = "sha256-NHrkV4Sb7i+DC4e4lToEYzah3pI+sKyYf2rGbhWj7iY=";
+   };
+@@ -30,4 +30,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
