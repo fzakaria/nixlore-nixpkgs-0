@@ -1,17 +1,31 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bootstrap rust
-Date: Thu, 04 Jun 2026 21:19:34 +0000
-Message-ID: <528074.r4431539976@nixpkgs.nixlore.dev>
-In-Reply-To: <528074@nixpkgs.nixlore.dev>
-References: <528074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appgate-sdp: migrate to finalAttrs
+Date: Thu, 04 Jun 2026 21:21:23 +0000
+Message-ID: <528073.rc3358973214@nixpkgs.nixlore.dev>
+In-Reply-To: <528073.patch.f318c1347f17@nixpkgs.nixlore.dev>
+References: <528073@nixpkgs.nixlore.dev> <528073.patch.f318c1347f17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528074#pullrequestreview-4431539976
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528073#discussion_r3358973214
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ap/appgate-sdp/package.nix b/pkgs/by-name/ap/appgate-sdp/package.nix
+> @@ -52,128 +52,131 @@
+> [...]
+> -    license = lib.licenses.unfree;
+> -    platforms = lib.platforms.linux;
+> -    maintainers = with lib.maintainers; [ ymatsiuk ];
+> -    mainProgram = "appgate";
+> -  };
+> -}
+> +stdenv.mkDerivation (
+> +  finalAttrs:
 
-Blocking merge pending discussion above
+why move `let deps = ` inside `mkDerivation`?
+
+(don't have a strong opinion on that, just asking)
+
+Other than that, LGTM
