@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Whovian9369" <Whovian9369@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.12.11 -> 0.12.12
-Date: Thu, 04 Jun 2026 18:23:03 +0000
-Message-ID: <528035.c4624971140@nixpkgs.nixlore.dev>
-In-Reply-To: <528035@nixpkgs.nixlore.dev>
-References: <528035@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: balatro
+Date: Thu, 04 Jun 2026 18:25:15 +0000
+Message-ID: <527857.c4624985576@nixpkgs.nixlore.dev>
+In-Reply-To: <527857@nixpkgs.nixlore.dev>
+References: <527857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528035#issuecomment-4624971140
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527857#issuecomment-4624985576
+X-GitHub-Login: Whovian9369
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #528062
+> I don't understand this report.
+> 
+> Did you put the game assets in your store? Which variant of the game do you have?
+
+That does not matter as this is an evaluation error and not a build one, so it's not an issue with the assets used as it doesn't even get to the point of checking the assets.
