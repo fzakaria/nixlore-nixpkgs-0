@@ -1,220 +1,202 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] fcitx5-configtool: rename from qt6Packages.fcitx5-configtool
-Date: Thu, 04 Jun 2026 22:19:38 +0000
-Message-ID: <528151.patch.0334fcf48b16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] fcitx5-with-addons: rename from qt6Packages.fcitx5-with-addons
+Date: Thu, 04 Jun 2026 22:19:39 +0000
+Message-ID: <528151.patch.06bb7b8ae39d@nixpkgs.nixlore.dev>
 In-Reply-To: <528151@nixpkgs.nixlore.dev>
 References: <528151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528151/commits/0334fcf48b16db599c54bdd3ae3b013adfe58057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528151/commits/06bb7b8ae39d7912efe1f380331953a5c5c2dbc8
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fcitx5-configtool depends on derivations from `kdePackages` & `qt6Packages`,
-while `kdePackages` should extend `qt6Packages`, and we want no
-backwards dependence of `qt6Packages` on `kdePackages`.
+`kdePackages` should extend `qt6Packages`, and we want no backwards
+dependence of `qt6Packages` on `kdePackages`. `fcitx5-with-addons`
+depends on `kdePackages.fcitx5-qt` (and even `libsForQt5.fcitx5-qt`!),
+so it is not a good idea to include it in `qt6Packages`.
 ---
- pkgs/by-name/fc/fcitx5-configtool/package.nix | 67 ++++++++++++++++
- .../inputmethods/fcitx5/fcitx5-configtool.nix | 80 -------------------
+ .../by-name/fc/fcitx5-with-addons/package.nix | 64 +++++++++++++++++++
+ .../tools/inputmethods/fcitx5/with-addons.nix | 64 -------------------
  pkgs/top-level/aliases.nix                    |  1 -
  pkgs/top-level/qt6-packages.nix               |  5 +-
- 4 files changed, 70 insertions(+), 83 deletions(-)
- create mode 100644 pkgs/by-name/fc/fcitx5-configtool/package.nix
- delete mode 100644 pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
+ 4 files changed, 67 insertions(+), 67 deletions(-)
+ create mode 100644 pkgs/by-name/fc/fcitx5-with-addons/package.nix
+ delete mode 100644 pkgs/tools/inputmethods/fcitx5/with-addons.nix
 
-diff --git a/pkgs/by-name/fc/fcitx5-configtool/package.nix b/pkgs/by-name/fc/fcitx5-configtool/package.nix
+diff --git a/pkgs/by-name/fc/fcitx5-with-addons/package.nix b/pkgs/by-name/fc/fcitx5-with-addons/package.nix
 new file mode 100644
-index 000000000000..efba7a5010f8
+index 000000000000..55ff5bd32c7f
 --- /dev/null
-+++ b/pkgs/by-name/fc/fcitx5-configtool/package.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/by-name/fc/fcitx5-with-addons/package.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
++  symlinkJoin,
++  makeBinaryWrapper,
 +  fcitx5,
++  withConfigtool ? true,
++  fcitx5-configtool,
++  libsForQt5,
 +  kdePackages,
-+  isocodes,
-+  xkeyboard-config,
-+  libxkbfile,
-+  kcmSupport ? true,
++  fcitx5-gtk,
++  librsvg,
++  addons ? [ ],
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "fcitx5-configtool";
-+  version = "5.1.16";
++let
++  extraLdLibraries = lib.flatten (map (x: x.extraLdLibraries or [ ]) addons);
++in
++symlinkJoin {
++  name = "fcitx5-with-addons-${fcitx5.version}";
 +
-+  src = fetchFromGitHub {
-+    owner = "fcitx";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-d+BQgULy6X3GP5/DqQtY+QzNPYyKy8z1N1yiw7jaicY=";
-+  };
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "KDE_INSTALL_USE_QT_SYS_PATHS" true)
-+    (lib.cmakeBool "ENABLE_KCM" kcmSupport)
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    kdePackages.extra-cmake-modules
-+    pkg-config
-+    kdePackages.wrapQtAppsHook
-+  ];
++  paths = [
++    fcitx5
++    libsForQt5.fcitx5-qt
++    kdePackages.fcitx5-qt
++    fcitx5-gtk
++  ]
++  ++ lib.optionals withConfigtool [
++    fcitx5-configtool
++  ]
++  ++ addons;
 +
 +  buildInputs = [
-+    fcitx5
-+    kdePackages.fcitx5-qt
-+    kdePackages.qtbase
-+    kdePackages.qtsvg
-+    kdePackages.qtwayland
-+    kdePackages.kitemviews
-+    kdePackages.kwidgetsaddons
-+    isocodes
-+    xkeyboard-config
-+    libxkbfile
-+  ]
-+  ++ lib.optionals kcmSupport [
-+    kdePackages.qtdeclarative
-+    kdePackages.kcoreaddons
-+    kdePackages.kdeclarative
-+    kdePackages.kcmutils
-+    kdePackages.libplasma
-+    kdePackages.kirigami
++    librsvg
 +  ];
 +
-+  meta = {
-+    description = "Configuration Tool for Fcitx5";
-+    homepage = "https://github.com/fcitx/fcitx5-configtool";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ poscat ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "fcitx5-config-qt";
-+  };
++  nativeBuildInputs = [ makeBinaryWrapper ];
++
++  postBuild = ''
++    wrapProgram $out/bin/fcitx5 \
++      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
++      --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5" \
++      --suffix XDG_DATA_DIRS : "$out/share" \
++      --suffix PATH : "$out/bin" ${
++        lib.optionalString (
++          extraLdLibraries != [ ]
++        ) ''--suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath extraLdLibraries}"''
++      }
++
++    ${lib.optionalString withConfigtool ''
++      # Configtool call libexec/fcitx5-qt5-gui-wrapper for gui addons in FCITX_ADDON_DIRS
++      wrapProgram $out/bin/fcitx5-config-qt --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5"
++    ''}
++
++    pushd $out
++    grep -Rl --include=\*.{desktop,service} share/applications etc/xdg/autostart share/dbus-1/services -e ${fcitx5} | while read -r file; do
++      rm $file
++      cp ${fcitx5}/$file $file
++      substituteInPlace $file --replace-fail ${fcitx5} $out
++    done
++    popd
++  '';
++
++  inherit (fcitx5) meta;
 +}
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
+diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
 deleted file mode 100644
-index fddc2cbe8cb2..000000000000
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
+index 7523f7c3b127..000000000000
+--- a/pkgs/tools/inputmethods/fcitx5/with-addons.nix
 +++ /dev/null
-@@ -1,80 +0,0 @@
+@@ -1,64 +0,0 @@
 -{
 -  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--  extra-cmake-modules,
--  pkg-config,
+-  symlinkJoin,
+-  makeBinaryWrapper,
 -  fcitx5,
--  fcitx5-qt,
--  qtbase,
--  qtsvg,
--  qtwayland,
--  qtdeclarative,
--  kitemviews,
--  kwidgetsaddons,
--  kcmutils,
--  kcoreaddons,
--  kdeclarative,
--  kirigami ? null,
--  isocodes,
--  xkeyboard-config,
--  libxkbfile,
--  libplasma ? null,
--  wrapQtAppsHook,
--  kcmSupport ? true,
+-  withConfigtool ? true,
+-  fcitx5-configtool,
+-  libsForQt5,
+-  qt6Packages,
+-  fcitx5-gtk,
+-  librsvg,
+-  addons ? [ ],
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "fcitx5-configtool";
--  version = "5.1.16";
+-let
+-  extraLdLibraries = lib.flatten (map (x: x.extraLdLibraries or [ ]) addons);
+-in
+-symlinkJoin {
+-  name = "fcitx5-with-addons-${fcitx5.version}";
 -
--  src = fetchFromGitHub {
--    owner = "fcitx";
--    repo = pname;
--    rev = version;
--    hash = "sha256-d+BQgULy6X3GP5/DqQtY+QzNPYyKy8z1N1yiw7jaicY=";
--  };
--
--  cmakeFlags = [
--    (lib.cmakeBool "KDE_INSTALL_USE_QT_SYS_PATHS" true)
--    (lib.cmakeBool "ENABLE_KCM" kcmSupport)
--  ];
--
--  nativeBuildInputs = [
--    cmake
--    extra-cmake-modules
--    pkg-config
--    wrapQtAppsHook
--  ];
+-  paths = [
+-    fcitx5
+-    libsForQt5.fcitx5-qt
+-    qt6Packages.fcitx5-qt
+-    fcitx5-gtk
+-  ]
+-  ++ lib.optionals withConfigtool [
+-    fcitx5-configtool
+-  ]
+-  ++ addons;
 -
 -  buildInputs = [
--    fcitx5
--    fcitx5-qt
--    qtbase
--    qtsvg
--    qtwayland
--    kitemviews
--    kwidgetsaddons
--    isocodes
--    xkeyboard-config
--    libxkbfile
--  ]
--  ++ lib.optionals kcmSupport [
--    qtdeclarative
--    kcoreaddons
--    kdeclarative
--    kcmutils
--    libplasma
--    kirigami
+-    librsvg
 -  ];
 -
--  meta = {
--    description = "Configuration Tool for Fcitx5";
--    homepage = "https://github.com/fcitx/fcitx5-configtool";
--    license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ poscat ];
--    platforms = lib.platforms.linux;
--    mainProgram = "fcitx5-config-qt";
--  };
+-  nativeBuildInputs = [ makeBinaryWrapper ];
+-
+-  postBuild = ''
+-    wrapProgram $out/bin/fcitx5 \
+-      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
+-      --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5" \
+-      --suffix XDG_DATA_DIRS : "$out/share" \
+-      --suffix PATH : "$out/bin" ${
+-        lib.optionalString (
+-          extraLdLibraries != [ ]
+-        ) ''--suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath extraLdLibraries}"''
+-      }
+-
+-    ${lib.optionalString withConfigtool ''
+-      # Configtool call libexec/fcitx5-qt5-gui-wrapper for gui addons in FCITX_ADDON_DIRS
+-      wrapProgram $out/bin/fcitx5-config-qt --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5"
+-    ''}
+-
+-    pushd $out
+-    grep -Rl --include=\*.{desktop,service} share/applications etc/xdg/autostart share/dbus-1/services -e ${fcitx5} | while read -r file; do
+-      rm $file
+-      cp ${fcitx5}/$file $file
+-      substituteInPlace $file --replace-fail ${fcitx5} $out
+-    done
+-    popd
+-  '';
+-
+-  inherit (fcitx5) meta;
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 0413cd40ce6a..5e42c12b2c1c 100644
+index 5e42c12b2c1c..c3fa9549a6b0 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -878,7 +878,6 @@ mapAliases {
-   fbpanel = throw "'fbpanel' has been removed as it was broken and unmaintained upstream"; # Added 2026-05-16
-   fcitx5-catppuccin = throw "'fcitx5-catppuccin' has been renamed to/replaced by 'catppuccin-fcitx5'"; # Converted to throw 2025-10-27
+@@ -880,7 +880,6 @@ mapAliases {
    fcitx5-chinese-addons = throw "'fcitx5-chinese-addons' has been renamed to/replaced by 'qt6Packages.fcitx5-chinese-addons'"; # Converted to throw 2025-10-27
--  fcitx5-configtool = throw "'fcitx5-configtool' has been renamed to/replaced by 'qt6Packages.fcitx5-configtool'"; # Converted to throw 2025-10-27
    fcitx5-skk-qt = throw "'fcitx5-skk-qt' has been renamed to/replaced by 'qt6Packages.fcitx5-skk-qt'"; # Converted to throw 2025-10-27
    fcitx5-unikey = throw "'fcitx5-unikey' has been renamed to/replaced by 'qt6Packages.fcitx5-unikey'"; # Converted to throw 2025-10-27
-   fcitx5-with-addons = throw "'fcitx5-with-addons' has been renamed to/replaced by 'qt6Packages.fcitx5-with-addons'"; # Converted to throw 2025-10-27
+-  fcitx5-with-addons = throw "'fcitx5-with-addons' has been renamed to/replaced by 'qt6Packages.fcitx5-with-addons'"; # Converted to throw 2025-10-27
+   fedifetcher = throw "'fedifetcher' has been removed because there is now a similar native feature in Mastodon."; # Added 2025-12-08
+   fennel = throw "'fennel' has been renamed to/replaced by 'luaPackages.fennel'"; # Converted to throw 2025-10-27
+   fetchbower = throw "fetchbower has been removed as bower was removed. It is recommended to migrate to yarn."; # Added 2025-09-17
 diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
-index 0be5b04a4763..cdc6dfe96880 100644
+index cdc6dfe96880..a3a1737dd6af 100644
 --- a/pkgs/top-level/qt6-packages.nix
 +++ b/pkgs/top-level/qt6-packages.nix
-@@ -49,8 +49,6 @@ makeScopeWithSplicing' {
+@@ -55,8 +55,6 @@ makeScopeWithSplicing' {
  
-       fcitx5-chinese-addons = callPackage ../tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix { };
+       fcitx5-unikey = callPackage ../tools/inputmethods/fcitx5/fcitx5-unikey.nix { };
  
--      fcitx5-configtool = kdePackages.callPackage ../tools/inputmethods/fcitx5/fcitx5-configtool.nix { };
+-      fcitx5-with-addons = callPackage ../tools/inputmethods/fcitx5/with-addons.nix { };
 -
-       fcitx5-qt = callPackage ../tools/inputmethods/fcitx5/fcitx5-qt.nix { };
+       kdsoap = callPackage ../development/libraries/kdsoap { };
  
-       fcitx5-skk-qt = pkgs.fcitx5-skk.override { enableQt = true; };
-@@ -160,6 +158,9 @@ makeScopeWithSplicing' {
+       kcolorpicker = callPackage ../development/libraries/kcolorpicker { };
+@@ -158,6 +156,9 @@ makeScopeWithSplicing' {
        wayqt = callPackage ../development/libraries/wayqt { };
      }
      // lib.optionalAttrs config.allowAliases {
-+      fcitx5-configtool = throw ''
-+        'qt6Packages.fcitx5-configtool' has been replaced by top-level 'fcitx5-configtool'.
++      fcitx5-with-addons = throw ''
++        'qt6Packages.fcitx5-with-addons' has been replaced by top-level 'fcitx5-with-addons'.
 +      ''; # Added 2026-11-01
-       qt6gtk2 = throw "'qt6Packages.qt6gtk2' has been removed, as it relies on gtk2 libraries"; # Added 2026-09-21
-       qwlroots = throw ''
-         'qt6Packages.qwlroots' has been removed because it has been merged into treeland upstream.
+       fcitx5-configtool = throw ''
+         'qt6Packages.fcitx5-configtool' has been replaced by top-level 'fcitx5-configtool'.
+       ''; # Added 2026-11-01
