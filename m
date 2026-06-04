@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ddhx: add meta.mainProgram
-Date: Thu, 04 Jun 2026 02:35:22 +0000
-Message-ID: <527823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddhx: add meta.mainProgram
+Date: Thu, 04 Jun 2026 02:35:23 +0000
+Message-ID: <527823.patch.9a2ae538fd42@nixpkgs.nixlore.dev>
+In-Reply-To: <527823@nixpkgs.nixlore.dev>
+References: <527823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527823/commits/9a2ae538fd4202f087a75ce0df0c04bd8ed42c51
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #518272.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7a0d58a094f48fda68506d4b5c91028833b58138)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527823
-base-commit: 42312874ce88f32e2a8f922f57fe00ca9f649d4e
+ pkgs/by-name/dd/ddhx/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/dd/ddhx/package.nix b/pkgs/by-name/dd/ddhx/package.nix
+index 60b1bac8e0fb..e69826b472ed 100644
+--- a/pkgs/by-name/dd/ddhx/package.nix
++++ b/pkgs/by-name/dd/ddhx/package.nix
+@@ -31,5 +31,6 @@ buildDubPackage (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.ryand56 ];
+     platforms = lib.platforms.unix;
++    mainProgram = "ddhx";
+   };
+ })
