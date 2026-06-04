@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 2026.1.1.6 -> 2026.1.1.7
-Date: Thu, 04 Jun 2026 08:19:29 +0000
-Message-ID: <527787.merged.1780561169@nixpkgs.nixlore.dev>
-In-Reply-To: <527787@nixpkgs.nixlore.dev>
-References: <527787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.4.4 -> 1.5.4
+Date: Thu, 04 Jun 2026 08:19:33 +0000
+Message-ID: <527683.c4620323027@nixpkgs.nixlore.dev>
+In-Reply-To: <527683@nixpkgs.nixlore.dev>
+References: <527683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527787
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527683#issuecomment-4620323027
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2694f755cac95593b7c833c38270f2ac01ed92dc.
+https://developer.apple.com/forums/thread/738275 suggests that ld64 doesn't have this issue, but I recall us switching to lld because of other problems?
