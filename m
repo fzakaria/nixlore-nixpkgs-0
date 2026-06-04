@@ -1,36 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns: 5.0.5 -> 5.1.1
-Date: Thu, 04 Jun 2026 01:03:49 +0000
-Message-ID: <527808.patch.868f7b78fab1@nixpkgs.nixlore.dev>
-In-Reply-To: <527808@nixpkgs.nixlore.dev>
-References: <527808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] super-productivity: 18.5.0 -> 18.12.0
+Date: Thu, 04 Jun 2026 01:07:24 +0000
+Message-ID: <527809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527808/commits/868f7b78fab163493512bf8bcb177b3d927513e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527809
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pd/pdns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Upstream v18.8.0 added an ext-idle-notify helper for Wayland idle detection, built from electron/wayland-idle-helper/ with Rust. The helper is built separately as an inline rustPlatform.buildRustPackage derivation.
 
-diff --git a/pkgs/by-name/pd/pdns/package.nix b/pkgs/by-name/pd/pdns/package.nix
-index 72145c0f82c4..15c328fd5a3b 100644
---- a/pkgs/by-name/pd/pdns/package.nix
-+++ b/pkgs/by-name/pd/pdns/package.nix
-@@ -24,11 +24,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pdns";
--  version = "5.0.5";
-+  version = "5.1.1";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-wUT+sjz8LNR+vzNRMq6gr6tgWttP9PMJVb40RQNODe8=";
-+    hash = "sha256-CJN5Vc5ES7sKq/32pfGNSD3ViT12FTmBG+F6m2zzO2o=";
-   };
-   # redact configure flags from version output to reduce closure size
-   patches = [ ./version.patch ];
+Assisted-by: opencode deepseek-v4-flash-free
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527809
+base-commit: 9a9e2ce6f5e515c5c51a05b8df82d1448e20e34d
