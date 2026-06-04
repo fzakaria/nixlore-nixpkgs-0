@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phrase-cli: 2.63.0 -> 2.64.0
-Date: Thu, 04 Jun 2026 10:08:06 +0000
-Message-ID: <527908.patch.4feb77c8369e@nixpkgs.nixlore.dev>
-In-Reply-To: <527908@nixpkgs.nixlore.dev>
-References: <527908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlyre: init at 0.9.0
+Date: Thu, 04 Jun 2026 10:09:00 +0000
+Message-ID: <527886.c4621132571@nixpkgs.nixlore.dev>
+In-Reply-To: <527886@nixpkgs.nixlore.dev>
+References: <527886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527908/commits/4feb77c8369e091a4e06e3375c5dcfa5a820268d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527886#issuecomment-4621132571
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phrase-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ph/phrase-cli/package.nix b/pkgs/by-name/ph/phrase-cli/package.nix
-index 3ff768007d4c..99710f030816 100644
---- a/pkgs/by-name/ph/phrase-cli/package.nix
-+++ b/pkgs/by-name/ph/phrase-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "phrase-cli";
--  version = "2.63.0";
-+  version = "2.64.0";
- 
-   src = fetchFromGitHub {
-     owner = "phrase";
-     repo = "phrase-cli";
-     rev = finalAttrs.version;
--    sha256 = "sha256-aeId1HglwjFu8yPTgXke+yeN2xcC/zMphvFdQcS0hHw=";
-+    sha256 = "sha256-UTfVHUExjTsswhTaoDPIckkqRbVyo95AwBUOXEFQE/M=";
-   };
- 
--  vendorHash = "sha256-9YjCDWX1LmxwV8WFPM8LgpSoNv8zv78gz9LvtMIzxIU=";
-+  vendorHash = "sha256-HbgLFtKpmacjArmV3t1AkPKQ+nY9OLLyivZNlxbuoNY=";
- 
-   ldflags = [ "-X=github.com/phrase/phrase-cli/cmd.PHRASE_CLIENT_VERSION=${finalAttrs.version}" ];
- 
+@blokyk please ignore the fixup commit, I'm checking if macos is supported as I didn't see any mention of it in the source code.
