@@ -1,27 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flashonfire" <flashonfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] theharvester: 4.11.0 -> 4.11.1
-Date: Thu, 04 Jun 2026 12:33:36 +0000
-Message-ID: <527951.c4622171285@nixpkgs.nixlore.dev>
-In-Reply-To: <527951@nixpkgs.nixlore.dev>
-References: <527951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: init
+Date: Thu, 04 Jun 2026 12:33:53 +0000
+Message-ID: <527621.rc3355991625@nixpkgs.nixlore.dev>
+In-Reply-To: <527621.patch.0bb6415b550b@nixpkgs.nixlore.dev>
+References: <527621@nixpkgs.nixlore.dev> <527621.patch.0bb6415b550b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527951#issuecomment-4622171285
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527621#discussion_r3355991625
+X-GitHub-Login: flashonfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/matrix/matrix-authentication-service.nix b/nixos/modules/services/matrix/matrix-authentication-service.nix
+> @@ -0,0 +1,474 @@
+> [...]
+> +      }
+> +      {
+> +        name = "internal";
+> +        resources = [
+> +          { name = "health"; }
+> +        ];
+> +        binds = [
+> +          {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 527951`
-Commit: `88bc7e0c367b00b0b2c4a96b5a9d6d9a54d933ea`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- theharvester
+Why are the default values in the config block?
