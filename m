@@ -1,13 +1,13 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.anyqt: migrate to pyproject
-Date: Thu, 04 Jun 2026 12:40:29 +0000
-Message-ID: <527956.c4622223989@nixpkgs.nixlore.dev>
-In-Reply-To: <527956@nixpkgs.nixlore.dev>
-References: <527956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.4.4 -> 1.5.4
+Date: Thu, 04 Jun 2026 12:42:10 +0000
+Message-ID: <527683.c4622237339@nixpkgs.nixlore.dev>
+In-Reply-To: <527683@nixpkgs.nixlore.dev>
+References: <527683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527956#issuecomment-4622223989
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527683#issuecomment-4622237339
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,48 +16,54 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 527956`
-Commit: [`122520e8ed54a0ba2b242a27a9999506cdfc23c9`](https://github.com/NixOS/nixpkgs/commit/122520e8ed54a0ba2b242a27a9999506cdfc23c9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/122520e8ed54a0ba2b242a27a9999506cdfc23c9..pull/527956/head))
-Merge: [`73a84cb7cc05362e2bb78f2f3d7f35761eecd1cd`](https://github.com/NixOS/nixpkgs/commit/73a84cb7cc05362e2bb78f2f3d7f35761eecd1cd)
+Command: `nixpkgs-review pr 527683`
+Commit: [`29e70b1460bee5a188442846256acab8f2fe7a83`](https://github.com/NixOS/nixpkgs/commit/29e70b1460bee5a188442846256acab8f2fe7a83) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29e70b1460bee5a188442846256acab8f2fe7a83..pull/527683/head))
+Merge: [`32043daa92027eb58c1132fe8670fd52d7c15ef9`](https://github.com/NixOS/nixpkgs/commit/32043daa92027eb58c1132fe8670fd52d7c15ef9)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26951852776
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/26945257800
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.anyqt
-- python313Packages.anyqt.dist
-- python314Packages.anyqt
-- python314Packages.anyqt.dist
+- zed-editor
+- zed-editor-fhs
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.anyqt
-- python313Packages.anyqt.dist
-- python314Packages.anyqt
-- python314Packages.anyqt.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.anyqt
-- python313Packages.anyqt.dist
-- python314Packages.anyqt
-- python314Packages.anyqt.dist
+- zed-editor
+- zed-editor-fhs
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 4 packages built:
+  :x: 1 package failed to build:
 
-- python313Packages.anyqt
-- python313Packages.anyqt.dist
-- python314Packages.anyqt
-- python314Packages.anyqt.dist
+- zed-editor
+
+---
+
+zed-editor
+<pre>              __DATA_CONST/__mod_init_func addr=0x10ED304C8, size=0x00002DD0, fileOffset=0x0ED304C8, type=35
+              __DATA_CONST/__const addr=0x10ED332A0, size=0x00563600, fileOffset=0x0ED332A0, type=0
+              __DATA_CONST/__objc_imageinfo addr=0x10F2968A0, size=0x00000008, fileOffset=0x0F2968A0, type=0
+              __DATA/__la_symbol_ptr addr=0x10F298000, size=0x00001B30, fileOffset=0x0F298000, type=28
+              __DATA/__objc_selrefs addr=0x10F299B30, size=0x00000028, fileOffset=0x0F299B30, type=15
+              __DATA/__objc_classrefs addr=0x10F299B58, size=0x00000020, fileOffset=0x0F299B58, type=23
+              __DATA/__data addr=0x10F299B80, size=0x0001CF28, fileOffset=0x0F299B80, type=0
+              __DATA/__thread_vars addr=0x10F2B6AA8, size=0x00000618, fileOffset=0x0F2B6AA8, type=42
+              __DATA/_CTR0GR_ISIZE_FN addr=0x10F2B70C0, size=0x00000001, fileOffset=0x0F2B70C0, type=0
+              __DATA/_CTOR0_ISIZE_FN addr=0x10F2B70C8, size=0x00000030, fileOffset=0x0F2B70C8, type=0
+              __DATA/.dep-v0 addr=0x10F2B70F8, size=0x00005B41, fileOffset=0x0F2B70F8, type=0
+              __DATA/__thread_data addr=0x10F2BCC40, size=0x00000178, fileOffset=0x0F2BCC40, type=44
+              __DATA/__thread_bss addr=0x10F2BCDB8, size=0x00000960, fileOffset=0x00000000, type=43
+              __DATA/__common addr=0x10F2BD780, size=0x00002EB1, fileOffset=0x00000000, type=26
+              __DATA/__bss addr=0x10F2C0640, size=0x00094BC8, fileOffset=0x00000000, type=26
+          ld: b(l) ARM64 branch out of range (-157616384 max is +/-128MB): from __ZN10gpui_macos6window13build_classes1_14__ctor_private17h7c769ece96bb6732E (0x10B22F5D0) to __ZN84_$LT$cocoa_foundation..foundation..macos..NSRect$u20$as$u20$objc..encode..Encode$GT$6encode17had28942d5a9a0c51E (0x101BDFB08) in &#x27;__ZN10gpui_macos6window13build_classes1_14__ctor_private17h7c769ece96bb6732E&#x27; from /nix/build/nix-4450-28188273/source/target/aarch64-apple-darwin/release/deps/zed-feb9e7157542a56c.gpui_macos-b1aacc58875d2e91.gpui_macos.d174e0a417ad2b67-cgu.0.rcgu.o.rcgu.o for architecture arm64
+          clang: error: linker command failed with exit code 1 (use -v to see invocation)
+
+error: could not compile `zed` (bin &quot;zed&quot;) due to 1 previous error</pre>
