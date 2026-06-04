@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perl: backport security fixes
-Date: Thu, 04 Jun 2026 16:22:13 +0000
-Message-ID: <528021.closed.1780590133@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jun 2026 16:22:15 +0000
+Message-ID: <528021.reopened.1780590135@nixpkgs.nixlore.dev>
 In-Reply-To: <528021@nixpkgs.nixlore.dev>
 References: <528021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
