@@ -1,23 +1,29 @@
-From: "thielema" <thielema@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.38 -> Nightly 2026-09-13; ghc: 9.10.3 -> 9.12.5-rc3
-Date: Thu, 04 Jun 2026 11:13:57 +0000
-Message-ID: <521260.c4621616818@nixpkgs.nixlore.dev>
-In-Reply-To: <521260@nixpkgs.nixlore.dev>
-References: <521260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-wanxiang: 15.9.12 -> 15.12.3
+Date: Thu, 04 Jun 2026 11:32:26 +0000
+Message-ID: <521364.c4621734802@nixpkgs.nixlore.dev>
+In-Reply-To: <521364@nixpkgs.nixlore.dev>
+References: <521364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260#issuecomment-4621616818
-X-GitHub-Login: thielema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521364#issuecomment-4621734802
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+@rc-zb wants to merge this PR.
 
-On Thu, 4 Jun 2026, sternenseemann wrote:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: rc-zb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rc-zb is a maintainer of all touched packages on the master branch.
 
->  *  [🐧❌] haskellPackages.sound-collage @thielema
-
-relaxed version bound optparse-applicative at Hackage and re-enabled 
-package in Stackage
-
-I hope this solves the issue.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
