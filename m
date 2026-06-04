@@ -1,30 +1,82 @@
-From: "Timo Gottszky" <timogottszky+git@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.update-dotdee: add changelog
-Date: Thu, 04 Jun 2026 19:46:31 +0000
-Message-ID: <528097.patch.fdb12c01c649@nixpkgs.nixlore.dev>
-In-Reply-To: <528097@nixpkgs.nixlore.dev>
-References: <528097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rns: add optional dependency lxmf
+Date: Thu, 04 Jun 2026 19:46:37 +0000
+Message-ID: <528085.c4625550426@nixpkgs.nixlore.dev>
+In-Reply-To: <528085@nixpkgs.nixlore.dev>
+References: <528085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528097/commits/fdb12c01c6497ed9a81c351b6641f256ba6a7399
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528085#issuecomment-4625550426
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/update-dotdee/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/update-dotdee/default.nix b/pkgs/development/python-modules/update-dotdee/default.nix
-index 5326c6e2e01c..d4425172f10b 100644
---- a/pkgs/development/python-modules/update-dotdee/default.nix
-+++ b/pkgs/development/python-modules/update-dotdee/default.nix
-@@ -56,6 +56,7 @@ buildPythonPackage (finalAttrs: {
-     description = "Generic modularized configuration file manager";
-     mainProgram = "update-dotdee";
-     homepage = "https://github.com/xolox/python-update-dotdee";
-+    changelog = "https://github.com/xolox/python-update-dotdee/blob/${finalAttrs.version}/CHANGELOG.rst";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ eyjhb ];
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528085`
+Commit: [`55e1858f04d9b2ce28af2e2888299146285e1245`](https://github.com/NixOS/nixpkgs/commit/55e1858f04d9b2ce28af2e2888299146285e1245) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55e1858f04d9b2ce28af2e2888299146285e1245..pull/528085/head))
+Merge: [`888188a9becbe96a7afc1baa5d9d743ec3366083`](https://github.com/NixOS/nixpkgs/commit/888188a9becbe96a7afc1baa5d9d743ec3366083)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/26974532654
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.lxmf
+- python313Packages.lxst
+- python313Packages.nomadnet
+- python314Packages.lxmf
+- python314Packages.lxst
+- python314Packages.nomadnet
+- rns
+- sideband
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.lxmf
+- python313Packages.lxst
+- python313Packages.nomadnet
+- python314Packages.lxmf
+- python314Packages.lxst
+- python314Packages.nomadnet
+- rns
+- sideband
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 5 packages failed to build:
+
+- python313Packages.lxmf
+- python313Packages.lxst
+- python313Packages.nomadnet
+- rns
+- sideband
+
+  :white_check_mark: 3 packages built:
+
+- python314Packages.lxmf
+- python314Packages.lxst
+- python314Packages.nomadnet
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.lxmf
+- python313Packages.lxst
+- python313Packages.nomadnet
+- python314Packages.lxmf
+- python314Packages.lxst
+- python314Packages.nomadnet
+- rns
+- sideband
