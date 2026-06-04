@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] fluent-bit: 5.0.5 -> 5.0.6
-Date: Thu, 04 Jun 2026 20:15:49 +0000
-Message-ID: <528106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluent-bit: 5.0.5 -> 5.0.6
+Date: Thu, 04 Jun 2026 20:15:50 +0000
+Message-ID: <528106.patch.0c6e21290a30@nixpkgs.nixlore.dev>
+In-Reply-To: <528106@nixpkgs.nixlore.dev>
+References: <528106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528106/commits/0c6e21290a305c06737f2104c34f731b2983c366
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523921.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 54d31096be65cceac79e4236774180e5cf067814)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528106
-base-commit: 631eaabe38502a0c9b2eeced03cf0c4cd622fbcb
+ pkgs/by-name/fl/fluent-bit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fl/fluent-bit/package.nix b/pkgs/by-name/fl/fluent-bit/package.nix
+index 9d4dceb10122..416efc2f686a 100644
+--- a/pkgs/by-name/fl/fluent-bit/package.nix
++++ b/pkgs/by-name/fl/fluent-bit/package.nix
+@@ -29,13 +29,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fluent-bit";
+-  version = "5.0.5";
++  version = "5.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "fluent";
+     repo = "fluent-bit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IPTM0jtlu3DZJRXCD0IE13ASGbJsDygPEuDXsiQP7Ts=";
++    hash = "sha256-VXf1F0TZFi8d7gil8yc3WWA/0X3QyYPnbA3luE1DE98=";
+   };
+ 
+   # The source build documentation covers some dependencies and CMake options.
