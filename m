@@ -1,50 +1,55 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apparmor-parser: pick upstream patch for yacc format-security issues
-Date: Thu, 04 Jun 2026 20:10:44 +0000
-Message-ID: <528105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apparmor-parser: pick upstream patch for yacc format-security issues
+Date: Thu, 04 Jun 2026 20:10:45 +0000
+Message-ID: <528105.patch.41a37cc08306@nixpkgs.nixlore.dev>
+In-Reply-To: <528105@nixpkgs.nixlore.dev>
+References: <528105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528105/commits/41a37cc08306ebf7b9036d364f9e4266ec3600b3
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/apparmor/apparmor/-/merge_requests/2133
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528105
-base-commit: b459bd3729ec64f6db128b61b760464e7d95d7b5
+ pkgs/by-name/ap/apparmor-parser/package.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ap/apparmor-parser/package.nix b/pkgs/by-name/ap/apparmor-parser/package.nix
+index 0191929c5efe..de39713f0c10 100644
+--- a/pkgs/by-name/ap/apparmor-parser/package.nix
++++ b/pkgs/by-name/ap/apparmor-parser/package.nix
+@@ -7,6 +7,7 @@
+   linuxHeaders ? stdenv.cc.libc.linuxHeaders,
+   buildPackages,
+   zstd,
++  fetchpatch,
+ 
+   # apparmor deps
+   libapparmor,
+@@ -34,15 +35,17 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     substituteInPlace Makefile \
+       --replace-fail "/usr/include/linux/capability.h" "${linuxHeaders}/include/linux/capability.h"
+-
+-    # strict format check causes yacc auto-generated code to fail.
+-    # This is known, see https://gitlab.com/apparmor/apparmor/-/merge_requests/2039
+-    # removing the compile-time check here downgrades the issue and allows compilation to succeed
+-    substituteInPlace parser.h \
+-      --replace-fail 'extern void yyerror(const char *msg, ...) __attribute__((noreturn, format(printf, 1, 2)));' \
+-        'extern void yyerror(const char *msg, ...);'
+   '';
+ 
++  patches = [
++    (fetchpatch {
++      # https://gitlab.com/apparmor/apparmor/-/merge_requests/2133
++      # Patches generated yacc parser code to compile with format-security
++      url = "https://gitlab.com/apparmor/apparmor/-/commit/6bdec74d5e74660b97e00b4b8fafc014b05907b7.diff";
++      hash = "sha256-7c5EFByrGIDj2lc31bRttyeybwndDm4iS4qdPMVaG/I=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     bison
+     flex
