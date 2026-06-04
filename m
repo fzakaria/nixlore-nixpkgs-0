@@ -1,22 +1,34 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] urdfdom-headers: 2.0.1 -> 3.0.0, urdfdom: 5.0.4 -> 6.0.0
-Date: Thu, 04 Jun 2026 12:18:46 +0000
-Message-ID: <526762.r4427707623@nixpkgs.nixlore.dev>
-In-Reply-To: <526762@nixpkgs.nixlore.dev>
-References: <526762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: 5.9 -> 5.9.1
+Date: Thu, 04 Jun 2026 12:26:54 +0000
+Message-ID: <526633.c4622117538@nixpkgs.nixlore.dev>
+In-Reply-To: <526633@nixpkgs.nixlore.dev>
+References: <526633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526762#pullrequestreview-4427707623
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526633#issuecomment-4622117538
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-urdfdom: https://github.com/ros/urdfdom/blob/6.0.0/CHANGELOG.rst
-urdfdom-headers: https://github.com/ros/urdfdom_headers/blob/3.0.0/CHANGELOG.rst
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Changes LGTM. Did some small testing with example projects. Might be good to vendor the patch for `urdfdom-headers` in the future.
+Command: `nixpkgs-review pr 526633 --package zsh`
+Commit: `1c82216b08615e30a7eb4ef47762361e725f7613`
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zsh
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zsh
