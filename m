@@ -1,27 +1,23 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "jlamur" <jlamur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 18.5.0 -> 18.12.0
-Date: Thu, 04 Jun 2026 20:16:42 +0000
-Message-ID: <527809.rc3358623554@nixpkgs.nixlore.dev>
-In-Reply-To: <527809.patch.48333596ce44@nixpkgs.nixlore.dev>
-References: <527809@nixpkgs.nixlore.dev> <527809.patch.48333596ce44@nixpkgs.nixlore.dev>
+Subject: Re: nixos/bind: false positive with checkConfig
+Date: Thu, 04 Jun 2026 20:28:24 +0000
+Message-ID: <527921.c4625837271@nixpkgs.nixlore.dev>
+In-Reply-To: <527921@nixpkgs.nixlore.dev>
+References: <527921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527809#discussion_r3358623554
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527921#issuecomment-4625837271
+X-GitHub-Login: jlamur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-> @@ -6,32 +6,47 @@
-> [...]
-> +    inherit version src;
-> +    sourceRoot = "source/electron/wayland-idle-helper";
-> +
-> +    nativeBuildInputs = [ pkg-config ];
-> +
-> +    buildInputs = [ wayland ];
-> +
-> +    cargoHash = "sha256-u/GjzX8zykIqJlMR/611ADX2EcD1cb4Qr94EkI2sdlA=";
+I understand that this is painful from a user point-of-view since this got multiple reports.
 
-there are a 3 hashes spread out across this file now, should we hoist them to the top/use the pattern of putting all the hashes in a .json or other file? It's a lot to manage throughout the file now.
+We could either (a) disable the check by default or (b) leave the check enabled and add a message to inform the user that they could disable the check with `services.bind.checkConfig = false`.
+
+There was also a suggestion here https://github.com/NixOS/nixpkgs/pull/501959#issuecomment-4616229292 to add a `preCheck` phase to patch the file so that it passes the tests in the sandbox correctly.
+
+Do you think that (b) would be a correct solution @datafoo? Would you still consider it a bug from a UX perspective?
+
+I'll try to write a PR later if I find the time.
