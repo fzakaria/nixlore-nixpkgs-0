@@ -1,19 +1,22 @@
-From: "YvesStraten" <YvesStraten@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-pijulius: 8.2-unstable-2026-02-08 -> 8.2-unstable-2026-06-03
-Date: Thu, 04 Jun 2026 08:34:09 +0000
-Message-ID: <527888.r4426187211@nixpkgs.nixlore.dev>
-In-Reply-To: <527888@nixpkgs.nixlore.dev>
-References: <527888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] onnxruntime: add OpenVINO EP support
+Date: Thu, 04 Jun 2026 08:34:16 +0000
+Message-ID: <527714.rc3354614993@nixpkgs.nixlore.dev>
+In-Reply-To: <527714.rc3353554105@nixpkgs.nixlore.dev>
+References: <527714@nixpkgs.nixlore.dev> <527714.rc3353554105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527888#pullrequestreview-4426187211
-X-GitHub-Login: YvesStraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527714#discussion_r3354614993
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+> @@ -390,6 +412,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+>      inherit protobuf;
+>      tests = lib.optionalAttrs pythonSupport {
+>        python = python3Packages.onnxruntime;
+> +      withTests = onnxruntime.override { openvinoSupport = false; };
 
-LGTM
-
-Reviewed-by: YvesStraten <YvesStraten@users.noreply.github.com>
+happy to confirm that this is no longer necessary :tada:
