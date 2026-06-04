@@ -1,23 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "JonasFranke" <JonasFranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luaPackages: update on 2026-06-04
-Date: Thu, 04 Jun 2026 15:34:28 +0000
-Message-ID: <528000.rc3357147543@nixpkgs.nixlore.dev>
-In-Reply-To: <528000.rc3357138431@nixpkgs.nixlore.dev>
-References: <528000@nixpkgs.nixlore.dev> <528000.rc3357138431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valdi: 1.0.11 -> 1.1.0
+Date: Thu, 04 Jun 2026 15:35:26 +0000
+Message-ID: <528002.c4623685803@nixpkgs.nixlore.dev>
+In-Reply-To: <528002@nixpkgs.nixlore.dev>
+References: <528002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528000#discussion_r3357147543
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528002#issuecomment-4623685803
+X-GitHub-Login: JonasFranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-> @@ -6381,7 +6381,7 @@ final: prev: {
->  
->        meta = {
->          homepage = "https://vicious.rtfd.io";
-> -        license = lib.licenses.gpl2Plus;
-> +        license.fullName = "GPL-2.0+";
+## `nixpkgs-review` result
 
-good catch... let me see what happened.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528002`
+Commit: `b6c1b0f1e00b60b8475c339313c0854633eeedfb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- valdi
