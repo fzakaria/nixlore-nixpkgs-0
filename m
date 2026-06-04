@@ -1,15 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ironcalc: init at 0.7.1-unstable-2026-04-29
-Date: Wed, 03 Jun 2026 08:55:40 +0000
-Message-ID: <500348.merged.1780476940@nixpkgs.nixlore.dev>
-In-Reply-To: <500348@nixpkgs.nixlore.dev>
-References: <500348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unityhub: add p7zip as dependency to allow Unity Hub to extract Windows Build Support
+Date: Thu, 04 Jun 2026 12:33:23 +0000
+Message-ID: <500431.c4622169670@nixpkgs.nixlore.dev>
+In-Reply-To: <500431@nixpkgs.nixlore.dev>
+References: <500431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500348
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500431#issuecomment-4622169670
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d8e56c7cb7d03bfb533c4eb5af401d275fc9282.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3062
