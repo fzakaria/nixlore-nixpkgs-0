@@ -1,46 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amp-cli: 0.0.1779772576-g751b94 -> 0.0.1780564400-g2007df
-Date: Thu, 04 Jun 2026 12:34:36 +0000
-Message-ID: <527958.patch.d7991bac2b14@nixpkgs.nixlore.dev>
-In-Reply-To: <527958@nixpkgs.nixlore.dev>
-References: <527958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] github-desktop: link libexec/git-core into git wrapper
+Date: Thu, 04 Jun 2026 12:34:37 +0000
+Message-ID: <527690.c4622178803@nixpkgs.nixlore.dev>
+In-Reply-To: <527690@nixpkgs.nixlore.dev>
+References: <527690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527958/commits/d7991bac2b14c654bf314c71b922df089477592b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527690#issuecomment-4622178803
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amp-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+@dtomvan wants to merge this PR.
 
-diff --git a/pkgs/by-name/am/amp-cli/package.nix b/pkgs/by-name/am/amp-cli/package.nix
-index a3cfa1920ef1..1e95356b3f79 100644
---- a/pkgs/by-name/am/amp-cli/package.nix
-+++ b/pkgs/by-name/am/amp-cli/package.nix
-@@ -27,7 +27,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "amp-cli";
--  version = "0.0.1779772576-g751b94";
-+  version = "0.0.1780564400-g2007df";
- 
-   src = finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system};
- 
-@@ -78,10 +78,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         url = "https://static.ampcode.com/cli/${finalAttrs.version}/amp-${platform}.gz";
-         hash =
-           {
--            x86_64-linux = "sha256-y3o+GOeyH8daz+CdPNs6nWYJ3Ss+x/KtQ6FaIvBviCc=";
--            aarch64-linux = "sha256-FviFU+T1pTmQLFliV/xl/ihdoSx8EnxM7QW8l7igVYI=";
--            x86_64-darwin = "sha256-9fJ/p6v/TLxIs2TIwwT+c3yio16tpoEYWR+B60sKFcU=";
--            aarch64-darwin = "sha256-EDksMRB1odiv6+t7ZH+76dnjq7t+5i0UQ6m2h8qt0y4=";
-+            x86_64-linux = "sha256-7hUa1Qs1pNH2+31rrc9T99eDQ9Vq+CSwxROISyPqogY=";
-+            aarch64-linux = "sha256-ThT2J1YBoZM5+YanRbL40GyxYQtK/xyDqac8fv0gfZs=";
-+            x86_64-darwin = "sha256-VnuMqXVzqge5jgduxB+woYLVZkFtu92MEsEsrh4tJgE=";
-+            aarch64-darwin = "sha256-gYAI+eQitglQTBtuilHkHKd8rsYsJ7s2QKoFQR85l6o=";
-           }
-           .${system'};
-       }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: dtomvan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dtomvan is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
