@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] castsponsorskip: init at 0.8.3, nixos/castsponsorskip: init
-Date: Thu, 04 Jun 2026 16:24:15 +0000
-Message-ID: <527757.c4624106561@nixpkgs.nixlore.dev>
-In-Reply-To: <527757@nixpkgs.nixlore.dev>
-References: <527757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 8.0.4033.34 -> 8.0.4033.42
+Date: Thu, 04 Jun 2026 16:24:44 +0000
+Message-ID: <527997.c4624110399@nixpkgs.nixlore.dev>
+In-Reply-To: <527997@nixpkgs.nixlore.dev>
+References: <527997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527757#issuecomment-4624106561
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527997#issuecomment-4624110399
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7026
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-527997-to-release-25.11 origin/release-25.11
+cd .worktree/backport-527997-to-release-25.11
+git switch --create backport-527997-to-release-25.11
+git cherry-pick -x 24d2bb0745902a5a4dfce935be45f286bc4dd5a6
+```
