@@ -1,39 +1,24 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tclPackages.rl_json: 0.16 -> 0.17.6
-Date: Thu, 04 Jun 2026 09:33:01 +0000
-Message-ID: <527899.patch.8894990e8af8@nixpkgs.nixlore.dev>
-In-Reply-To: <527899@nixpkgs.nixlore.dev>
-References: <527899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] saunafs: 5.9.0 -> 5.10.0
+Date: Thu, 04 Jun 2026 09:35:58 +0000
+Message-ID: <527900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527899/commits/8894990e8af8dfc14095e479fc884b9ac30ef546
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527900
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #527562.
 
-diff --git a/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix b/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
-index dfc56bc68fd1..67a9717397ac 100644
---- a/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
-+++ b/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rl_json";
--  version = "0.16";
-+  version = "0.17.6";
- 
-   src = fetchFromGitHub {
-     owner = "RubyLane";
-     repo = "rl_json";
--    tag = finalAttrs.version;
--    hash = "sha256-rXr7x9Cr+gD938+NEPguvYVWH5s9bKccMobuZsb0IQY=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-18WMNHzGn0Hio07zuuaINN85b82pNEIgeLjsRy9jQEs=";
-     fetchSubmodules = true;
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527900
+base-commit: 4b40aa9c82d8810a3b08441a0458c371329dd639
