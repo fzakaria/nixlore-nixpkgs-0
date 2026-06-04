@@ -1,36 +1,50 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "jhol" <jhol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankacoder: migrate to finalAttrs, use installFonts
-Date: Thu, 04 Jun 2026 17:39:25 +0000
-Message-ID: <528044.c4624679887@nixpkgs.nixlore.dev>
-In-Reply-To: <528044@nixpkgs.nixlore.dev>
-References: <528044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-surgeon: init at 0.1.17
+Date: Thu, 04 Jun 2026 17:39:34 +0000
+Message-ID: <528046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528044#issuecomment-4624679887
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528046
+X-GitHub-Login: jhol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Adds git-surgeon: Git primitives for autonomous coding agents
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 528044`
-Commit: [`1d970f600af70c9ede334b89f8dd0d6f0cfd668f`](https://github.com/NixOS/nixpkgs/commit/1d970f600af70c9ede334b89f8dd0d6f0cfd668f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1d970f600af70c9ede334b89f8dd0d6f0cfd668f..pull/528044/head))
-Merge: [`90b88d6785c3f2c20f0aa61c92ef73a84b18e218`](https://github.com/NixOS/nixpkgs/commit/90b88d6785c3f2c20f0aa61c92ef73a84b18e218)
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26968552704
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/528046
+base-commit: d10f47538cc335bb442d242c4ff90e32d8847051
