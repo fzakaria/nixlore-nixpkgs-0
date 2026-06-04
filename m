@@ -1,29 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hotdoc: refactor clang usage, move to pkgs/by-name
-Date: Thu, 04 Jun 2026 02:40:53 +0000
-Message-ID: <431131.c4618481092@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jun 2026 02:46:36 +0000
+Message-ID: <431131.merged.1780541196@nixpkgs.nixlore.dev>
 In-Reply-To: <431131@nixpkgs.nixlore.dev>
 References: <431131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431131#issuecomment-4618481092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431131
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 431131 --package hotdoc.passthru.tests --package hotdoc`
-Commit: `00c938cad9fb1ad0f5e332811ea923879f2a1c7b`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- hotdoc
-- hotdoc.passthru.tests.gst-plugins-base
-- hotdoc.passthru.tests.gstreamer
+Merged into staging as f7d211ff77c6bb0a4e88d734289abb4a0ed6701f.
