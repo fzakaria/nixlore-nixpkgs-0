@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] haskellPackgas.hakyll: 4.16.8.0 -> 4.17.0.0
-Date: Thu, 04 Jun 2026 17:01:37 +0000
-Message-ID: <527962.c4624383635@nixpkgs.nixlore.dev>
-In-Reply-To: <527962@nixpkgs.nixlore.dev>
-References: <527962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icnsify: update license to gpl3Only
+Date: Thu, 04 Jun 2026 17:01:50 +0000
+Message-ID: <527990.c4624385584@nixpkgs.nixlore.dev>
+In-Reply-To: <527990@nixpkgs.nixlore.dev>
+References: <527990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527962#issuecomment-4624383635
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527990#issuecomment-4624385584
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs a treefmt run and probably a jailbreak for `haskellPackages.hakyll-filestore`.
+Oh, sorry, I was looking at an earlier revision.
