@@ -1,40 +1,36 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matomo: 5.10.0 -> 5.10.1
-Date: Thu, 04 Jun 2026 07:56:57 +0000
-Message-ID: <527883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matomo: 5.10.0 -> 5.10.1
+Date: Thu, 04 Jun 2026 07:56:58 +0000
+Message-ID: <527883.patch.8fd11720cee4@nixpkgs.nixlore.dev>
+In-Reply-To: <527883@nixpkgs.nixlore.dev>
+References: <527883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527883/commits/8fd11720cee49b3588ce4a4a916401959499f0ef
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simple version bump to 5.10.1
-
-(i wonder why r-ryantm failed to update it https://nixpkgs-update-logs.nix-community.org/matomo/2026-05-30.log)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527883
-base-commit: 4346a1cb8f1873c3bf970a0733294bb16637dcb8
+ pkgs/by-name/ma/matomo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matomo/package.nix b/pkgs/by-name/ma/matomo/package.nix
+index 50b6fea94708..4cddde2a145f 100644
+--- a/pkgs/by-name/ma/matomo/package.nix
++++ b/pkgs/by-name/ma/matomo/package.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "matomo";
+-  version = "5.10.0";
++  version = "5.10.1";
+ 
+   src = fetchurl {
+     url = "https://builds.matomo.org/matomo-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-i7nRQRY2gAzMQmRNGaksq4B516MsQuXQZbzlEUWEsQw=";
++    hash = "sha256-TP1gQ3OAhdg2IEskocvP6VhBkHUEXFdq5+PvomjUnXA=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
