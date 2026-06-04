@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "buildHomeAssistantComponent: migrate packaging dependency into setup hook
-Date: Thu, 04 Jun 2026 14:19:21 +0000
-Message-ID: <527984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "buildHomeAssistantComponent: migrate packaging dependency into setup hook"
+Date: Thu, 04 Jun 2026 14:19:22 +0000
+Message-ID: <527984.patch.733afeda9402@nixpkgs.nixlore.dev>
+In-Reply-To: <527984@nixpkgs.nixlore.dev>
+References: <527984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527984/commits/733afeda9402313823f5a5b814e8e9c3ea86859b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 This reverts commit cd73a72ce9ddd6007e94375ea214a25930a1ac37.
 
-cc @k900
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This did not have the intended effect and packaging can't be found in
+some cases.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527984
-base-commit: c3af0dc63b2e40ffabe8235086d86a3b4c357fdf
+ .../home-assistant/build-custom-component/default.nix | 11 +++++++----
+ .../manifest-requirements-check-hook.nix              |  1 -
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/build-custom-component/default.nix b/pkgs/servers/home-assistant/build-custom-component/default.nix
+index 4e53ae9d56a5..98fe5115a14d 100644
+--- a/pkgs/servers/home-assistant/build-custom-component/default.nix
++++ b/pkgs/servers/home-assistant/build-custom-component/default.nix
+@@ -52,10 +52,13 @@ lib.extendMkDerivation {
+         runHook postInstall
+       '';
+ 
+-      nativeBuildInputs = [
+-        manifestRequirementsCheckHook
+-      ]
+-      ++ (args.nativeBuildInputs or [ ]);
++      nativeBuildInputs =
++        with home-assistant.python3Packages;
++        [
++          manifestRequirementsCheckHook
++          packaging
++        ]
++        ++ (args.nativeBuildInputs or [ ]);
+ 
+       passthru = {
+         isHomeAssistantComponent = true;
+diff --git a/pkgs/servers/home-assistant/build-custom-component/manifest-requirements-check-hook.nix b/pkgs/servers/home-assistant/build-custom-component/manifest-requirements-check-hook.nix
+index 90faa79d7bbf..bb091bd0e1b4 100644
+--- a/pkgs/servers/home-assistant/build-custom-component/manifest-requirements-check-hook.nix
++++ b/pkgs/servers/home-assistant/build-custom-component/manifest-requirements-check-hook.nix
+@@ -6,7 +6,6 @@
+ 
+ makeSetupHook {
+   name = "manifest-check-hook";
+-  propagatedNativeBuildInputs = [ python3Packages.packaging ];
+   substitutions = {
+     pythonCheckInterpreter = python3Packages.python.interpreter;
+     checkManifest = ./check_manifest.py;
