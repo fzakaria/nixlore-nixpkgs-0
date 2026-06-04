@@ -1,50 +1,46 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] appgate-sdp: migrate to finalAttrs
-Date: Thu, 04 Jun 2026 19:01:37 +0000
-Message-ID: <528073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] appgate-sdp: migrate to finalAttrs
+Date: Thu, 04 Jun 2026 19:01:38 +0000
+Message-ID: <528073.patch.f318c1347f17@nixpkgs.nixlore.dev>
+In-Reply-To: <528073@nixpkgs.nixlore.dev>
+References: <528073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528073/commits/f318c1347f173c3289e55bd60834dc2ac154531e
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate to finalAttrs, move out of treewide PR #524874
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Cursor Composer 2.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528073
-base-commit: 38352561a0b868ad8f31c8125de3c6395c70ff42
+ pkgs/by-name/ap/appgate-sdp/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ap/appgate-sdp/package.nix b/pkgs/by-name/ap/appgate-sdp/package.nix
+index 007ea35ad2e9..8274d3b9cba5 100644
+--- a/pkgs/by-name/ap/appgate-sdp/package.nix
++++ b/pkgs/by-name/ap/appgate-sdp/package.nix
+@@ -97,13 +97,13 @@ let
+     zlib
+   ];
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "appgate-sdp";
+   version = "6.5.4";
+ 
+   src = fetchurl {
+-    url = "https://bin.appgate-sdp.com/${lib.versions.majorMinor version}/client/appgate-sdp_${version}_amd64.deb";
+-    sha256 = "sha256-tVHGAP90C4Jxz+Ur1hmlCmQ2tOtaSuIvAUQAqu6BKRw=";
++    url = "https://bin.appgate-sdp.com/${lib.versions.majorMinor finalAttrs.version}/client/appgate-sdp_${finalAttrs.version}_amd64.deb";
++    hash = "sha256-tVHGAP90C4Jxz+Ur1hmlCmQ2tOtaSuIvAUQAqu6BKRw=";
+   };
+ 
+   # just patch interpreter
+@@ -176,4 +176,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ ymatsiuk ];
+     mainProgram = "appgate";
+   };
+-}
++})
