@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esptool: 5.2.0 -> 5.3.0
-Date: Thu, 04 Jun 2026 10:01:18 +0000
-Message-ID: <526965.merged.1780567278@nixpkgs.nixlore.dev>
-In-Reply-To: <526965@nixpkgs.nixlore.dev>
-References: <526965@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nixosTests.activation-bashless-closure.toplevel
+Date: Thu, 04 Jun 2026 10:04:07 +0000
+Message-ID: <526931.c4621094226@nixpkgs.nixlore.dev>
+In-Reply-To: <526931@nixpkgs.nixlore.dev>
+References: <526931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526965
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526931#issuecomment-4621094226
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bc14fee6e72ec56d00f00cda518c3ef4554f6e2.
+Alternatively, we could re-introduce the minimal GPG (that doesn't use bash) for importd again.
