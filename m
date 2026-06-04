@@ -1,50 +1,35 @@
-From: "Seudonym" <Seudonym@users.noreply.github.com>
+From: "Seudonym" <wk170179@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] victor-mono: use installFonts
-Date: Thu, 04 Jun 2026 19:12:01 +0000
-Message-ID: <528081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add seudonym
+Date: Thu, 04 Jun 2026 19:12:02 +0000
+Message-ID: <528081.patch.886dd8bb11ca@nixpkgs.nixlore.dev>
+In-Reply-To: <528081@nixpkgs.nixlore.dev>
+References: <528081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528081/commits/886dd8bb11ca623ee9b81ffa502d785f4fb7f8be
 X-GitHub-Login: Seudonym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #495640
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528081
-base-commit: e8a6b8a0b0c5ab276934ef390d9df262d71d0631
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0ec49e7e203e..8b4e0bdf681e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25104,6 +25104,12 @@
+     githubId = 2049686;
+     name = "Sebastián Estrella";
+   };
++  seudonym = {
++    name = "Wahid Khan";
++    email = "wk170179+nixpkgs@gmail.com";
++    github = "seudonym";
++    githubId = 80459261;
++  };
+   seven_bear = {
+     name = "Edmond Freeman";
+     email = "edmondfreeman7@gmail.com";
