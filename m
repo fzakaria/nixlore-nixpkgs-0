@@ -1,32 +1,24 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {tranquil-pds, tranquil-pds-frontend}: 0.6.4 -> 0.6.5
-Date: Thu, 04 Jun 2026 20:42:38 +0000
-Message-ID: <528112.r4431316084@nixpkgs.nixlore.dev>
-In-Reply-To: <528112@nixpkgs.nixlore.dev>
-References: <528112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balatro: rename conflicting src attribute
+Date: Thu, 04 Jun 2026 20:42:49 +0000
+Message-ID: <528116.r4431317478@nixpkgs.nixlore.dev>
+In-Reply-To: <528116@nixpkgs.nixlore.dev>
+References: <528116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528112#pullrequestreview-4431316084
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528116#pullrequestreview-4431317478
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-## `nixpkgs-review` result
+I guess we're doing Balatro now, lmao.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Now I just need modding support and I will never leave nixpkgs.
 
-Command: `nixpkgs-review pr 528112`
-Commit: `a1562a2a29c000ee272f5e67469cc7ef052d797a`
 
----
-### `x86_64-linux`
+Anyways, LGTM, aside from the comment above. Can be fixed here on in separate PR.
 
-  :white_check_mark: 2 packages built:
-
-- tranquil-pds
-- tranquil-pds-frontend
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
