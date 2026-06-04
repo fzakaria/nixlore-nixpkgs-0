@@ -1,15 +1,24 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PACKAGENAME: maliit-keyboard-2.3.1-unstable-2024-09-04
-Date: Thu, 04 Jun 2026 02:32:45 +0000
-Message-ID: <527786.c4618446048@nixpkgs.nixlore.dev>
-In-Reply-To: <527786@nixpkgs.nixlore.dev>
-References: <527786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ddhx: add meta.mainProgram
+Date: Thu, 04 Jun 2026 02:35:22 +0000
+Message-ID: <527823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527786#issuecomment-4618446048
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527823
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI I've found that `kdePackages.plasma-keyboard` works much better than maliit, if that's something you could try.
+Bot-based backport to `release-26.05`, triggered by a label in #518272.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527823
+base-commit: 42312874ce88f32e2a8f922f57fe00ca9f649d4e
