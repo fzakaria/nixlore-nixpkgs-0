@@ -1,50 +1,97 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-26.05] python3Packages.django_6: 6.0.5 -> 6.0.6]
-Date: Thu, 04 Jun 2026 17:37:47 +0000
-Message-ID: <528045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.django-formtools: 2.5.1 -> 2.6.1
+Date: Thu, 04 Jun 2026 17:37:48 +0000
+Message-ID: <528045.patch.575805ab846f@nixpkgs.nixlore.dev>
+In-Reply-To: <528045@nixpkgs.nixlore.dev>
+References: <528045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528045/commits/575805ab846fe68cf56c5966524416a71bb9b15e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/527775
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/jazzband/django-formtools/blob/2.6.1/docs/changelog.rst
+(cherry picked from commit 752218e1270b824926162c26437357d502d6c63b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528045
-base-commit: e8f678b675f17ccd6414095467cad77305114269
+ .../django-formtools/default.nix              | 50 ++++++++++++-------
+ 1 file changed, 31 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-formtools/default.nix b/pkgs/development/python-modules/django-formtools/default.nix
+index 5ece57bbcf67..3b38956a7fd6 100644
+--- a/pkgs/development/python-modules/django-formtools/default.nix
++++ b/pkgs/development/python-modules/django-formtools/default.nix
+@@ -2,41 +2,53 @@
+   lib,
+   buildPythonPackage,
+   django,
+-  fetchPypi,
+-  python,
++  fetchFromGitHub,
++  setuptools,
+   setuptools-scm,
++  pytestCheckHook,
++  pytest-django,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "django-formtools";
+-  version = "2.5.1";
++  version = "2.6.1";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-R8s0VSxu/KCIhj1pMoTQT8NuqvNQ6yHhodk14N9SPJM=";
++  src = fetchFromGitHub {
++    owner = "jazzband";
++    repo = "django-formtools";
++    tag = finalAttrs.version;
++    hash = "sha256-cg6bl2KJL2aOES7vWqrR25Bd6t9vWGTZLWtbMUhkCkg=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+-  propagatedBuildInputs = [ django ];
++  dependencies = [ django ];
+ 
+-  checkPhase = ''
+-    runHook preCheck
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-django
++  ];
+ 
+-    ${python.interpreter} -m django test --settings=tests.settings
+-
+-    runHook postCheck
++  preCheck = ''
++    export DJANGO_SETTINGS_MODULE=tests.settings
+   '';
+ 
++  disabledTests = [
++    # mismatch between test collection of django and pytest-django
++    "TestStorage"
++  ];
++
+   pythonImportsCheck = [ "formtools" ];
+ 
+   meta = {
+-    description = "Set of high-level abstractions for Django forms";
++    description = "High-level abstractions for Django forms";
+     homepage = "https://github.com/jazzband/django-formtools";
+-    changelog = "https://github.com/jazzband/django-formtools/blob/master/docs/changelog.rst";
++    changelog = "https://github.com/jazzband/django-formtools/blob/${finalAttrs.src.tag}/docs/changelog.rst";
+     license = lib.licenses.bsd3;
+-    maintainers = [
+-    ];
++    maintainers = [ ];
+   };
+-}
++})
