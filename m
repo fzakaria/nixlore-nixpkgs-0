@@ -1,18 +1,23 @@
 From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xit: init at 0-unstable-2026-10-03
-Date: Thu, 04 Jun 2026 21:22:56 +0000
-Message-ID: <517746.c4626204540@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jun 2026 21:24:05 +0000
+Message-ID: <517746.c4626211818@nixpkgs.nixlore.dev>
 In-Reply-To: <517746@nixpkgs.nixlore.dev>
 References: <517746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517746#issuecomment-4626204540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517746#issuecomment-4626211818
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+There's still that build failure, something can't be fetched
+I'm not familiar with zig builds, so can't really help
+
+---
+
+## `nixpkgs-review` result for [#517746](https://github.com/NixOS/nixpkgs/pull/517746)
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
