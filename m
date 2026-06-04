@@ -1,50 +1,35 @@
-From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
+From: "Allen Du" <spg2500@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.duckdb-simple: jailbreak
-Date: Thu, 04 Jun 2026 19:43:44 +0000
-Message-ID: <528095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.duckdb-simple: jailbreak
+Date: Thu, 04 Jun 2026 19:43:45 +0000
+Message-ID: <528095.patch.9ec4c8e1b624@nixpkgs.nixlore.dev>
+In-Reply-To: <528095@nixpkgs.nixlore.dev>
+References: <528095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528095/commits/9ec4c8e1b6247590af0aa98ab7de8a0331aebe25
 X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jailbroke due to constraints on QuickCheck. Resolves #521260.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+too strict bounds on QuickCheck <2.16
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528095
-base-commit: b32a192bcf365129fe31d54aaf8b3561221d5e5b
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 2aa09c744957..4e5d1e289c89 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1721,6 +1721,11 @@ with haskellLib;
+     ];
+   }) super.duckdb-ffi;
+ 
++  # 2026-06-04: too strict bounds on QuickCheck <2.16
++  # https://github.com/Tritlo/duckdb-haskell/pull/13
++  # TODO: remove after PR is merged
++  duckdb-simple = doJailbreak super.duckdb-simple;
++
+   spacecookie = overrideCabal (old: {
+     buildTools = (old.buildTools or [ ]) ++ [ pkgs.buildPackages.installShellFiles ];
+     # let testsuite discover the resulting binary
