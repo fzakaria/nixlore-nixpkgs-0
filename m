@@ -1,27 +1,27 @@
 From: "puttaalu" <ashik@inflo.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/19] font-smc-manjari: add manjari font
-Date: Thu, 04 Jun 2026 20:34:10 +0000
-Message-ID: <528119.patch.9da0d7f4385e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/19] font-smc-meera: add meera font
+Date: Thu, 04 Jun 2026 20:34:11 +0000
+Message-ID: <528119.patch.bb6da2c8406c@nixpkgs.nixlore.dev>
 In-Reply-To: <528119@nixpkgs.nixlore.dev>
 References: <528119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528119/commits/9da0d7f4385e5dc832f8adaa21ebf1749727362d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528119/commits/bb6da2c8406cc72ae96e83a8daec750fb63b7d6f
 X-GitHub-Login: aashiks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fo/font-smc-manjari/package.nix | 35 ++++++++++++++++++++
+ pkgs/by-name/fo/font-smc-meera/package.nix | 35 ++++++++++++++++++++++
  1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/fo/font-smc-manjari/package.nix
+ create mode 100644 pkgs/by-name/fo/font-smc-meera/package.nix
 
-diff --git a/pkgs/by-name/fo/font-smc-manjari/package.nix b/pkgs/by-name/fo/font-smc-manjari/package.nix
+diff --git a/pkgs/by-name/fo/font-smc-meera/package.nix b/pkgs/by-name/fo/font-smc-meera/package.nix
 new file mode 100644
-index 000000000000..9b84cf1ad40f
+index 000000000000..e1e3d97609cb
 --- /dev/null
-+++ b/pkgs/by-name/fo/font-smc-manjari/package.nix
++++ b/pkgs/by-name/fo/font-smc-meera/package.nix
 @@ -0,0 +1,35 @@
 +{
 +  lib,
@@ -30,12 +30,12 @@ index 000000000000..9b84cf1ad40f
 +}:
 +
 +stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "font-smc-manjari";
++  pname = "font-smc-meera";
 +  version = "20241013";
 +
 +  src = fetchzip {
-+    url = "https://smc.org.in/downloads/fonts/manjari/manjari.zip";
-+    hash = "sha256-Sq/7UOBO54c3id6FMZeOmnZTRceEkMAAN8W+C7v7Mtw=";
++    url = "https://smc.org.in/downloads/fonts/meera/meera.zip";
++    hash = "sha256-yaqA2gYKc4OJ9YxmvQPUZ3qZFyKj0YciMaUoY1SST4I=";
 +    stripRoot = false;
 +  };
 +
@@ -51,8 +51,8 @@ index 000000000000..9b84cf1ad40f
 +  '';
 +
 +  meta = {
-+    description = "This is a multipurpose font suitable for body and titles. This font is available in regular, bold, thin style variants. The glyph shapes follow a spiral theme, true to the beautiful curves of Malayalam. The font has comprehensive glyph set including all widely used ligatures. Designed by Santhosh Thottingal. Maintained by SMC";
-+    homepage = "https://smc.org.in/fonts/manjari";
++    description = "Meera font is a Malayalam font designed by Hussain K H and maintained by Swathanthra Malayalam Computing project. This is a comprehensive Malayalam font with 1000+ glyphs for all common Malayalam ligatures. Maintained by SMC";
++    homepage = "https://smc.org.in/fonts/meera";
 +    license = lib.licenses.ofl;
 +    platforms = lib.platforms.all;
 +    maintainers = with lib.maintainers; [ aashiks ];
