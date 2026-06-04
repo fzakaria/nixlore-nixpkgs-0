@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ta-lib: 0.4.0 -> 0.6.4, python3Packages.ta-lib: init at 0.6.8
-Date: Thu, 28 May 2026 08:58:52 +0000
-Message-ID: <488412.r4379412363@nixpkgs.nixlore.dev>
-In-Reply-To: <488412@nixpkgs.nixlore.dev>
-References: <488412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noson: 5.6.13 -> 5.6.25
+Date: Thu, 04 Jun 2026 13:45:29 +0000
+Message-ID: <488428.merged.1780580729@nixpkgs.nixlore.dev>
+In-Reply-To: <488428@nixpkgs.nixlore.dev>
+References: <488428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488412#pullrequestreview-4379412363
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488428
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as ff319a29178c5a8eff63e90a728ee93efe161291.
