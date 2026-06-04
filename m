@@ -1,130 +1,111 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.tokenspeed-triton: init at 3.7.10.post20260531
-Date: Thu, 04 Jun 2026 07:48:39 +0000
-Message-ID: <527879.patch.013498f6d136@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.tokenspeed-triton-bin: init at 3.7.10.post20260531
+Date: Thu, 04 Jun 2026 07:48:40 +0000
+Message-ID: <527879.patch.4d411b125145@nixpkgs.nixlore.dev>
 In-Reply-To: <527879@nixpkgs.nixlore.dev>
 References: <527879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527879/commits/013498f6d1365d98a592ba63193e75a71e96c384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527879/commits/4d411b1251455e9b90672c0f3f9cb3b68f5432ba
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tokenspeed-triton/default.nix             | 92 +++++++++++++++++++
+ .../python-modules/tokenspeed-triton/bin.nix  | 73 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 94 insertions(+)
- create mode 100644 pkgs/development/python-modules/tokenspeed-triton/default.nix
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tokenspeed-triton/bin.nix
 
-diff --git a/pkgs/development/python-modules/tokenspeed-triton/default.nix b/pkgs/development/python-modules/tokenspeed-triton/default.nix
+diff --git a/pkgs/development/python-modules/tokenspeed-triton/bin.nix b/pkgs/development/python-modules/tokenspeed-triton/bin.nix
 new file mode 100644
-index 000000000000..f63b1973cee8
+index 000000000000..6b7b834a98de
 --- /dev/null
-+++ b/pkgs/development/python-modules/tokenspeed-triton/default.nix
-@@ -0,0 +1,92 @@
++++ b/pkgs/development/python-modules/tokenspeed-triton/bin.nix
+@@ -0,0 +1,73 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
++  python,
 +  pythonAtLeast,
-+
-+  # build-system
-+  cmake,
-+  nanobind,
-+  ninja,
-+  setuptools,
++  stdenv,
 +
 +  # nativeBuildInputs
-+  writableTmpDirAsHomeHook,
++  autoPatchelfHook,
++  pypaInstallHook,
++  wheelUnpackHook,
 +
 +  # buildInputs
-+  tokenspeed-triton-llvm,
-+  nlohmann_json,
 +  zlib,
 +}:
++let
++  inherit (stdenv.hostPlatform) system;
++  pythonVersion = if pythonAtLeast "3.12" then "3.12" else python.pythonVersion;
++  abiTag = if pythonAtLeast "3.12" then "abi3" else pythonTag;
++  pythonTag = "cp${lib.replaceStrings [ "." ] [ "" ] pythonVersion}";
++
++  hashes = {
++    aarch64-linux = {
++      cp310 = "sha256-rRex0Y8vvOsLsJO+gxeZNkRF+iT/79IWQ5ShvwZJm3Y=";
++      cp311 = "sha256-Ds3Y1+o63Z19ckG4NcgMEthCZSvWsg3NhNsYojXhYIQ=";
++      abi3 = "sha256-Fs0KP8HP/rRYp+A+hohxT0n98LWhCL/KmZ9GWXw/qrs=";
++    };
++    x86_64-linux = {
++      cp310 = "sha256-GGrclq8qFWW1Z27JIvYSZdf+u5pK6KK/5ioTigYMJ7Y=";
++      cp311 = "sha256-Ur4JbdxSJcbyNF4NCQrStWRmqFu+uGbMEaIOD+Pd4b8=";
++      abi3 = "sha256-uQrEHn8VkzeXVF/xqegDqdi+tMqbpw9tQang/CZIT1w=";
++    };
++  };
++in
 +buildPythonPackage (finalAttrs: {
 +  pname = "tokenspeed-triton";
 +  version = "3.7.10.post20260531";
-+  pyproject = true;
++  pyproject = false;
 +  __structuredAttrs = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "lightseekorg";
-+    repo = "triton";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-xsV63z2NtB5BM0rF0J+cnMH2RYzoWkpsSXHQI2nIEdQ=";
++  src = fetchPypi {
++    format = "wheel";
++    pname = "tokenspeed_triton";
++    inherit (finalAttrs) version;
++    dist = pythonTag;
++    python = pythonTag;
++    abi = abiTag;
++    platform = "manylinux_2_27_${stdenv.hostPlatform.uname.processor}.manylinux_2_28_${stdenv.hostPlatform.uname.processor}";
++    hash = hashes.${system}.${abiTag} or (throw "Unsupported system: ${system}");
 +  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "TRITON_VERSION = " 'TRITON_VERSION = "${finalAttrs.version}" # '
-+
-+    sed -i '/def is_git_repo()/a\\    return False' setup.py
-+
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "cmake>=3.20,<4.0" "cmake>=3.20" \
-+      --replace-fail "nanobind==2.10.2" "nanobind>=2.10.2"
-+  '';
-+
-+  build-system = [
-+    cmake
-+    nanobind
-+    ninja
-+    setuptools
-+  ];
-+
-+  dontUseCmakeConfigure = true;
 +
 +  nativeBuildInputs = [
-+    writableTmpDirAsHomeHook
++    autoPatchelfHook
++    pypaInstallHook
++    wheelUnpackHook
 +  ];
 +
-+  # https://github.com/lightseekorg/triton/blob/v3.7.10.post20260531/.github/workflows/wheels.yml#L109-L117
-+  env = {
-+    TRITON_OFFLINE_BUILD = true;
-+    TRITON_BUILD_RELEASE = true;
-+    TRITON_BUILD_PROTON = false;
-+    TRITON_STABLE_ABI = pythonAtLeast "3.12";
-+    LLVM_SYSPATH = tokenspeed-triton-llvm;
-+    JSON_SYSPATH = nlohmann_json;
-+    NIX_CFLAGS_COMPILE = "-Wno-stringop-overflow";
-+  };
++  buildInputs = [ zlib ];
 +
-+  buildInputs = [
-+    zlib
-+  ];
-+
-+  pythonImportsCheck = [
-+    "tokenspeed_triton"
-+  ];
-+
-+  # tests import triton instead of tokenspeed_triton
-+  doCheck = false;
++  pythonImportsCheck = [ "tokenspeed_triton" ];
 +
 +  meta = {
 +    description = "Language and compiler for custom Deep Learning operations";
 +    homepage = "https://github.com/lightseekorg/triton";
 +    downloadPage = "https://pypi.org/project/tokenspeed-triton/#files";
-+    changelog = "https://github.com/lightseekorg/triton/releases/tag/${finalAttrs.src.tag}";
++    changelog = "https://github.com/lightseekorg/triton/releases/tag/v${finalAttrs.version}";
 +    license = lib.licenses.mit;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 +    maintainers = with lib.maintainers; [ prince213 ];
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
++    platforms = lib.attrNames hashes;
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index edeaf390c28d..413bf4899c55 100644
+index 413bf4899c55..3fa73bbd6cea 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19800,6 +19800,8 @@ self: super: with self; {
+@@ -19802,6 +19802,8 @@ self: super: with self; {
  
-   tokenlib = callPackage ../development/python-modules/tokenlib { };
+   tokenspeed-triton = callPackage ../development/python-modules/tokenspeed-triton { };
  
-+  tokenspeed-triton = callPackage ../development/python-modules/tokenspeed-triton { };
++  tokenspeed-triton-bin = callPackage ../development/python-modules/tokenspeed-triton/bin.nix { };
 +
    tokentrim = callPackage ../development/python-modules/tokentrim { };
  
