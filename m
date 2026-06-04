@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gromacs: 2026.1 -> 2026.2
-Date: Thu, 04 Jun 2026 13:09:17 +0000
-Message-ID: <527967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gromacs: 2026.1 -> 2026.2
+Date: Thu, 04 Jun 2026 13:09:18 +0000
+Message-ID: <527967.patch.878fbce64b2e@nixpkgs.nixlore.dev>
+In-Reply-To: <527967@nixpkgs.nixlore.dev>
+References: <527967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527967/commits/878fbce64b2e29a489e3d04c5d7dd16af49b37cf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #527898.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7e79b9656f291136e3ca487a18ecd8d5ce0b8102)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/527967
-base-commit: 0aedccd6c4afd8b2a016b1bf26582bdc87afcda1
+ .../science/molecular-dynamics/gromacs/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+index fe76b4457b0f..1a405f37b3aa 100644
+--- a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
++++ b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+@@ -56,8 +56,8 @@ let
+       }
+     else
+       {
+-        version = "2026.1";
+-        hash = "sha256-2VoxP1bbfgXuOiHlD1gv3uUXbC9guQC6skYf2Vxegb4=";
++        version = "2026.2";
++        hash = "sha256-0n5EVegkYXeVI2Z5hjGg2tny4fVnQApsuFShaNzAUN0=";
+       };
+ 
+ in
