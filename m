@@ -1,29 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whichllm: init at 0.5.7
-Date: Thu, 04 Jun 2026 00:17:09 +0000
-Message-ID: <522384.rc3352668958@nixpkgs.nixlore.dev>
-In-Reply-To: <522384.rc3352155180@nixpkgs.nixlore.dev>
-References: <522384@nixpkgs.nixlore.dev> <522384.rc3352155180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium-cli: 0.19.2 -> 0.19.4
+Date: Thu, 04 Jun 2026 03:46:24 +0000
+Message-ID: <522370.r4424428698@nixpkgs.nixlore.dev>
+In-Reply-To: <522370@nixpkgs.nixlore.dev>
+References: <522370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522384#discussion_r3352668958
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522370#pullrequestreview-4424428698
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wh/whichllm/package.nix b/pkgs/by-name/wh/whichllm/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +      dbgpu
-> +      httpx
-> +      nvidia-ml-py
-> +      psutil
-> +      rich
-> +      typer
-> +    ]
-> +    ++ python3Packages.dbgpu.optional-dependencies.fuzz;
+Approved.
 
-> Does this mean that I need to create a new PR to master with your requested changes and then add back port labels to it too?
-
-Yes.
+Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>
