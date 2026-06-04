@@ -1,65 +1,54 @@
-From: "Elliot Berman" <eberman@anduril.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages: uefi-firmware-parser: 1.13 -> 1.16, updateScript, and maintainer
-Date: Thu, 04 Jun 2026 03:14:16 +0000
-Message-ID: <527830.patch.2854ca9ce029@nixpkgs.nixlore.dev>
-In-Reply-To: <527830@nixpkgs.nixlore.dev>
-References: <527830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustdesk: 1.4.6 -> 1.4.7
+Date: Thu, 04 Jun 2026 03:14:57 +0000
+Message-ID: <527831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527830/commits/2854ca9ce029fd7d3a7113ea740e2a78f9746ff2
-X-GitHub-Login: elliotberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527831
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uprev uefi-firmware-parser to 1.16, add automatic updateScript, and
-myself as maintainer.
----
- .../python-modules/uefi-firmware-parser/default.nix      | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Changelog: https://github.com/rustdesk/rustdesk/releases/tag/1.4.7
 
-diff --git a/pkgs/development/python-modules/uefi-firmware-parser/default.nix b/pkgs/development/python-modules/uefi-firmware-parser/default.nix
-index ed7946baf952..031880430d35 100644
---- a/pkgs/development/python-modules/uefi-firmware-parser/default.nix
-+++ b/pkgs/development/python-modules/uefi-firmware-parser/default.nix
-@@ -2,20 +2,21 @@
-   fetchFromGitHub,
-   lib,
-   buildPythonPackage,
-+  nix-update-script,
-   setuptools,
-   wheel,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "uefi-firmware-parser";
--  version = "1.13";
-+  version = "1.16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "theopolis";
-     repo = "uefi-firmware-parser";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Yiw9idmvSpx4CcVrXHznR8vK/xl7DTL+L7k4Nvql2B8=";
-+    hash = "sha256-2vYTOC7cOiQXPMhYM+hqmFyCJeXCkx6RSxgaTIZqbds=";
-   };
- 
-   build-system = [
-@@ -27,13 +28,15 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "uefi_firmware" ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Tool for parsing, extracting, and recreating UEFI firmware volumes";
-     homepage = "https://github.com/theopolis/uefi-firmware-parser";
-     changelog = "https://github.com/theopolis/uefi-firmware-parser/releases/tag/${finalAttrs.src.rev}";
-     license = lib.licenses.mit;
-     mainProgram = "uefi-firmware-parser";
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.elliotberman ];
-     platforms = lib.platforms.unix;
-   };
- })
+Fixed build failure, added `__structuredAttrs = true;` to follow modern standards.
+
+Fixes: #527155
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527831
+base-commit: a03c17048bf84b1faaef309607168810bb9acb07
