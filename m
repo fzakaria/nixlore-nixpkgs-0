@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-access-context-manager: 0.5.0 -> 0.6.0
-Date: Thu, 04 Jun 2026 16:06:41 +0000
-Message-ID: <528018.patch.67ed8bba1543@nixpkgs.nixlore.dev>
-In-Reply-To: <528018@nixpkgs.nixlore.dev>
-References: <528018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luaPackages: update on 2026-06-04
+Date: Thu, 04 Jun 2026 16:08:49 +0000
+Message-ID: <528000.rc3357364051@nixpkgs.nixlore.dev>
+In-Reply-To: <528000.rc3357138431@nixpkgs.nixlore.dev>
+References: <528000@nixpkgs.nixlore.dev> <528000.rc3357138431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528018/commits/67ed8bba1543e1ef3815c1b6be49643bf8722990
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528000#discussion_r3357364051
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-access-context-manager/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+> @@ -6381,7 +6381,7 @@ final: prev: {
+>  
+>        meta = {
+>          homepage = "https://vicious.rtfd.io";
+> -        license = lib.licenses.gpl2Plus;
+> +        license.fullName = "GPL-2.0+";
 
-diff --git a/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix b/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
-index 2ee1890b66ee..37baef3a4a08 100644
---- a/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-access-context-manager";
--  version = "0.5.0";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_access_context_manager";
-     inherit (finalAttrs) version;
--    hash = "sha256-lQzmWXMIWB4//TeP/TheoOFsCZzdVmkyhXzBDF53R1I=";
-+    hash = "sha256-dgJn+6H4voY24qjXwwICfzECYP/4BRxGuLCbl9VGjuA=";
-   };
- 
-   build-system = [ setuptools ];
+Looks like viscious had just a wrong version number and the updater didn't know how to normalize the string we got from upstream. Fixed updater.
