@@ -1,42 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vhdl-ls: 0.87.0 -> 0.87.1
-Date: Thu, 04 Jun 2026 14:14:39 +0000
-Message-ID: <527983.patch.c593fe91906f@nixpkgs.nixlore.dev>
-In-Reply-To: <527983@nixpkgs.nixlore.dev>
-References: <527983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: update to b9503 and use nodejs_latest
+Date: Thu, 04 Jun 2026 14:17:48 +0000
+Message-ID: <527923.c4622997130@nixpkgs.nixlore.dev>
+In-Reply-To: <527923@nixpkgs.nixlore.dev>
+References: <527923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527983/commits/c593fe91906f728d396da48a90f81a5dc9c0a216
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527923#issuecomment-4622997130
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vh/vhdl-ls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vh/vhdl-ls/package.nix b/pkgs/by-name/vh/vhdl-ls/package.nix
-index 8aea543c4af3..b83870bc593e 100644
---- a/pkgs/by-name/vh/vhdl-ls/package.nix
-+++ b/pkgs/by-name/vh/vhdl-ls/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "vhdl-ls";
--  version = "0.87.0";
-+  version = "0.87.1";
- 
-   src = fetchFromGitHub {
-     owner = "VHDL-LS";
-     repo = "rust_hdl";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-tQdBiUoPRmPBNDutgCTkaUq022blrujT6G562KdQPqE=";
-+    hash = "sha256-+7kjRjRtsb038xw0x+yojhWVChvkBz6kTlqSc3rTwXE=";
-   };
- 
--  cargoHash = "sha256-m/wYku+RRoZ2zULb/guVswG7SWoWjhp04R0sNI6HXgs=";
-+  cargoHash = "sha256-NAi/YY6bu/yHHPWfgv5fimS3Ac4PL12T/U1Jknj/Zc8=";
- 
-   postPatch = ''
-     substituteInPlace vhdl_lang/src/config.rs \
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527923`
+Commit: `00d99413675a8153788b6f72791fb48c9fd4fcec`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- tabby
+
+  :white_check_mark: 4 packages built:
+
+- llama-cpp
+- llama-cpp-rocm
+- llama-cpp-vulkan
+- ramalama
+
+---
+
+tabby
+<pre>...
+77 | /         LOCAL_RECORDER.with(|local_recorder| {
+78 | |             local_recorder.set(Some(recorder_ptr));
+79 | |         });
+   | |          ^
+   | |          |
+   | |__________`recorder` escapes the associated function body here
+   |            argument requires that `&#x27;1` must outlive `&#x27;static`
+   |
+note: raw pointer casts of trait objects cannot extend lifetimes
+  --&gt; /build/tabby-0.28.0-vendor/source-registry-0/metrics-0.22.3/src/recorder/mod.rs:75:60
+   |
+75 |         let recorder_ptr = unsafe { NonNull::new_unchecked(recorder as *const _ as *mut _) };
+   |                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: this was previously accepted by the compiler but was changed recently
+   = help: see &lt;https://github.com/rust-lang/rust/issues/141402&gt; for more information
+
+For more information about this error, try `rustc --explain E0521`.
+error: could not compile `metrics` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...</pre>
