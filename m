@@ -1,15 +1,15 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "ng0177" <ng0177@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] various: migrate to finalAttrs pattern
-Date: Thu, 04 Jun 2026 17:28:22 +0000
-Message-ID: <524874.c4624603998@nixpkgs.nixlore.dev>
-In-Reply-To: <524874@nixpkgs.nixlore.dev>
-References: <524874@nixpkgs.nixlore.dev>
+Subject: Re: github-desktop: Broken authentication since 3.5.xx
+Date: Thu, 04 Jun 2026 17:34:27 +0000
+Message-ID: <524797.c4624646552@nixpkgs.nixlore.dev>
+In-Reply-To: <524797@nixpkgs.nixlore.dev>
+References: <524797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524874#issuecomment-4624603998
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524797#issuecomment-4624646552
+X-GitHub-Login: ng0177
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applying suggestions from https://github.com/NixOS/nixpkgs/pull/524874#issuecomment-4607318375 and using separate packages instead of treewides and disclosing AI use.
+I have just now upgraded from 25.11 to 26.05 and run into the issue.
