@@ -1,59 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.google-cloud-automl: migrate to finalAttrs
-Date: Thu, 04 Jun 2026 19:55:33 +0000
-Message-ID: <528100.patch.d5827a676821@nixpkgs.nixlore.dev>
-In-Reply-To: <528100@nixpkgs.nixlore.dev>
-References: <528100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] kimai: 2.57.0 -> 2.58.0
+Date: Thu, 04 Jun 2026 19:59:23 +0000
+Message-ID: <528082.c4625637562@nixpkgs.nixlore.dev>
+In-Reply-To: <528082@nixpkgs.nixlore.dev>
+References: <528082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528100/commits/d5827a676821ffc6cf720b862131a4f6632fe9e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528082#issuecomment-4625637562
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-automl/default.nix   | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+@peat-psuwit wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/google-cloud-automl/default.nix b/pkgs/development/python-modules/google-cloud-automl/default.nix
-index 998497f939f9..5f97c6b3c6cb 100644
---- a/pkgs/development/python-modules/google-cloud-automl/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-automl/default.nix
-@@ -15,22 +15,20 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-automl";
-   version = "2.20.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_automl";
--    inherit version;
-+    inherit (finalAttrs) version;
-     hash = "sha256-3BaZODxm3KaDecL6iM0JQz9mOwaOvOTnb1HJ8sCOzEA=";
-   };
- 
-   build-system = [ setuptools ];
- 
--  pythonRelaxDeps = [
--    "protobuf"
--  ];
-+  pythonRelaxDeps = [ "protobuf" ];
- 
-   dependencies = [
-     google-api-core
-@@ -75,8 +73,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Cloud AutoML API client library";
-     homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-automl";
--    changelog = "https://github.com/googleapis/google-cloud-python/tree/google-cloud-automl-v${version}/packages/google-cloud-automl";
-+    changelog = "https://github.com/googleapis/google-cloud-python/tree/google-cloud-automl-v${finalAttrs.version}/packages/google-cloud-automl";
-     license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: peat-psuwit is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: peat-psuwit is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
