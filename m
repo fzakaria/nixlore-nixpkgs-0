@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Jesssullivan" <Jesssullivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.tombi-toml.tombi: 0.9.24 -> 1.1.1
-Date: Thu, 04 Jun 2026 18:14:05 +0000
-Message-ID: <516709.merged.1780596845@nixpkgs.nixlore.dev>
-In-Reply-To: <516709@nixpkgs.nixlore.dev>
-References: <516709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unnaturalscrollwheels: 1.3.0 -> 1.4.0
+Date: Thu, 04 Jun 2026 18:26:30 +0000
+Message-ID: <516711.c4624994099@nixpkgs.nixlore.dev>
+In-Reply-To: <516711@nixpkgs.nixlore.dev>
+References: <516711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516709
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516711#issuecomment-4624994099
+X-GitHub-Login: Jesssullivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2424d7b010c3c8e07ef33fe04d8b586b4c2f0b7.
+> Please restore and fill the checklist from the nixpkgs PR template and don't remove it in the future.
+
+Updated, understood- thanks @marcin-serwin 👍
