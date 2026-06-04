@@ -1,57 +1,75 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.snakemake-storage-plugin-xrootd: disable tests on darwin
-Date: Thu, 04 Jun 2026 22:19:43 +0000
-Message-ID: <528152.patch.4b4b7b24cc4e@nixpkgs.nixlore.dev>
-In-Reply-To: <528152@nixpkgs.nixlore.dev>
-References: <528152@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] qt6Packages.qtstyleplugin-kvantum: don't define with kdePackages.callPackage
+Date: Thu, 04 Jun 2026 22:19:44 +0000
+Message-ID: <528151.patch.d7a233807bef@nixpkgs.nixlore.dev>
+In-Reply-To: <528151@nixpkgs.nixlore.dev>
+References: <528151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528152/commits/4b4b7b24cc4e2498d5ba5d77b328760b252c762e
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528151/commits/d7a233807befa68e27cea6a72ef09140e07385c4
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../snakemake-storage-plugin-xrootd/default.nix   | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/qtstyleplugin-kvantum/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                              | 1 -
+ pkgs/top-level/qt6-packages.nix                              | 3 +--
+ 3 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/snakemake-storage-plugin-xrootd/default.nix b/pkgs/development/python-modules/snakemake-storage-plugin-xrootd/default.nix
-index fc67fd23a9ad..802082fd6bfa 100644
---- a/pkgs/development/python-modules/snakemake-storage-plugin-xrootd/default.nix
-+++ b/pkgs/development/python-modules/snakemake-storage-plugin-xrootd/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   pkgs,
-   buildPythonPackage,
-   fetchFromGitHub,
-@@ -51,7 +52,9 @@ buildPythonPackage (finalAttrs: {
-     xrootd
+diff --git a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
+index 31a4e6ba0af0..ca0b7f9813b5 100644
+--- a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
++++ b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
+@@ -8,7 +8,7 @@
+   qtbase,
+   qtsvg,
+   qtx11extras ? null, # Qt 5 only
+-  kwindowsystem ? null, # Qt 6 only
++  kdePackages, # Qt 6 only
+   qtwayland,
+   libx11,
+   libxext,
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals isQt5 [ qtx11extras ]
+   ++ lib.optionals (!isQt5) [
+-    kwindowsystem
++    kdePackages.kwindowsystem
+     qtwayland
    ];
  
--  pythonImportsCheck = [ "snakemake_storage_plugin_xrootd" ];
-+  # When doCheck is disabled, nnativeCheckInputs are not available and the package fails to import:
-+  #   ModuleNotFoundError: No module named 'snakemake'
-+  pythonImportsCheck = lib.optionals finalAttrs.doCheck [ "snakemake_storage_plugin_xrootd" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 91340d1eaaca..df58aaa0c50d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6266,7 +6266,6 @@ with pkgs;
+         makeScopeWithSplicing'
+         generateSplicesForMkScope
+         pkgsHostTarget
+-        kdePackages
+         ;
+     }
+   );
+diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
+index 3a1aa91f6ad3..680d5c26e3d7 100644
+--- a/pkgs/top-level/qt6-packages.nix
++++ b/pkgs/top-level/qt6-packages.nix
+@@ -11,7 +11,6 @@
+   makeScopeWithSplicing',
+   generateSplicesForMkScope,
+   pkgsHostTarget,
+-  kdePackages,
+ }:
  
-   nativeCheckInputs = [
-     pytestCheckHook
-@@ -60,6 +63,16 @@ buildPythonPackage (finalAttrs: {
+ let
+@@ -111,7 +110,7 @@ makeScopeWithSplicing' {
  
-   enabledTestPaths = [ "tests/tests.py" ];
+       qtpbfimageplugin = callPackage ../development/libraries/qtpbfimageplugin { };
  
-+  # Tests fail on darwin even with:
-+  # - __darwinAllowLocalNetworking = true;
-+  # - sandbox = false
-+  # - writableTmpDirAsHomeHook
-+  #
-+  # Failed: XRootD server terminated unexpectedly.
-+  # 260604 22:16:56 259 XrdConfig: Unable to set permission for admin path /tmp/.xrd/; operation not permitted
-+  # ------ xrootd anon@91-224-148-58.tetaneutral.net:32293 initialization failed.
-+  doCheck = !stdenv.hostPlatform.isDarwin;
-+
-   meta = {
-     description = "Snakemake storage plugin for handling input and output via XRootD";
-     homepage = "https://github.com/snakemake/snakemake-storage-plugin-xrootd";
+-      qtstyleplugin-kvantum = kdePackages.callPackage ../development/libraries/qtstyleplugin-kvantum { };
++      qtstyleplugin-kvantum = callPackage ../development/libraries/qtstyleplugin-kvantum { };
+ 
+       qtutilities = callPackage ../development/libraries/qtutilities { };
+ 
