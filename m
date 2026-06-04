@@ -1,24 +1,64 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] gdb: 17.1 -> 17.2
-Date: Thu, 04 Jun 2026 17:09:37 +0000
-Message-ID: <528036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdb: 17.1 -> 17.2
+Date: Thu, 04 Jun 2026 17:09:38 +0000
+Message-ID: <528036.patch.3250ae823a0a@nixpkgs.nixlore.dev>
+In-Reply-To: <528036@nixpkgs.nixlore.dev>
+References: <528036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528036/commits/3250ae823a0a07698a1d30a489dd108cc1745ebd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #519170.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes: https://www.sourceware.org/gdb/download/ANNOUNCEMENT
+(cherry picked from commit 18366e70a82125a938b33f5eceaafd762c768768)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528036
-base-commit: d0c6d310f68fb8080aa956a39e7bb52d4172a820
+ pkgs/by-name/gd/gdb/package.nix | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/gd/gdb/package.nix b/pkgs/by-name/gd/gdb/package.nix
+index 95769211d8c2..b7aef9c38772 100644
+--- a/pkgs/by-name/gd/gdb/package.nix
++++ b/pkgs/by-name/gd/gdb/package.nix
+@@ -5,7 +5,6 @@
+ 
+   # Build time
+   fetchurl,
+-  fetchpatch,
+   pkg-config,
+   perl,
+   texinfo,
+@@ -68,11 +67,11 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   inherit pname;
+-  version = "17.1";
++  version = "17.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gdb/gdb-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-FJlvX3TJ9o9aVD/cRbyngAIH+R+SrupsLnkYIsfG2HY=";
++    hash = "sha256-HANsDXLks9H7XJTIhjKt1vnXb018TS6nk8EqnxmjIow=";
+   };
+ 
+   postPatch =
+@@ -90,17 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./debug-info-from-env.patch
+-
+-    (fetchurl {
+-      name = "musl.patch";
+-      url = "https://inbox.sourceware.org/gdb-patches/20260324164527.1446549-2-sunilkumar.dora@windriver.com/raw";
+-      hash = "sha256-FC4DDVS4wtE/HXtbUqvkxu9+e7nE3DYi1zIuQP9yQO8=";
+-    })
+-    (fetchpatch {
+-      name = "musl-aarch64.patch";
+-      url = "https://sourceware.org/git/?p=binutils-gdb.git;a=patch;h=1ccc3f6a2e28fa1f3357826374cba165b3ba3ff7";
+-      hash = "sha256-Q2oTo2b+9yNN3PSsxqgxV4/9/05uFE/JMLe1CPs9Y7I=";
+-    })
+   ]
+   ++ optionals stdenv.hostPlatform.isDarwin [
+     ./darwin-target-match.patch
