@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circup: 3.0.3 -> 3.0.4
-Date: Thu, 04 Jun 2026 12:32:16 +0000
-Message-ID: <527936.c4622160006@nixpkgs.nixlore.dev>
-In-Reply-To: <527936@nixpkgs.nixlore.dev>
-References: <527936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xiaomi-ble: 1.12.2 -> 1.12.3
+Date: Thu, 04 Jun 2026 12:33:00 +0000
+Message-ID: <527950.c4622166714@nixpkgs.nixlore.dev>
+In-Reply-To: <527950@nixpkgs.nixlore.dev>
+References: <527950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527936#issuecomment-4622160006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527950#issuecomment-4622166714
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 527936`
-Commit: `590efd8e05e60c216ff0731fc61f14f057601387`
+Command: `nixpkgs-review pr 527950`
+Commit: `b435d9d360b6dc3bf874f5d4689fae38c1ff6816`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- circup
+- python313Packages.xiaomi-ble
+- python314Packages.xiaomi-ble
+- tests.home-assistant-components.xiaomi_ble
