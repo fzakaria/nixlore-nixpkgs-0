@@ -1,57 +1,36 @@
-From: "patka" <patka@patka.dev>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.composer: 2.10.0 -> 2.10.1
-Date: Thu, 04 Jun 2026 16:27:42 +0000
-Message-ID: <528026.patch.4736e5e55f11@nixpkgs.nixlore.dev>
-In-Reply-To: <528026@nixpkgs.nixlore.dev>
-References: <528026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anakron: migrate to finalAttrs, switch to strictDeps and structuredAttrs
+Date: Thu, 04 Jun 2026 16:27:48 +0000
+Message-ID: <528023.c4624132995@nixpkgs.nixlore.dev>
+In-Reply-To: <528023@nixpkgs.nixlore.dev>
+References: <528023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528026/commits/4736e5e55f1130d80547d5049d8d835034f3a404
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528023#issuecomment-4624132995
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/composer/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index ea1349feb366..152da49f3037 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -13,14 +13,14 @@
- }:
- php.buildComposerProject2 (finalAttrs: {
-   pname = "composer";
--  version = "2.10.0";
-+  version = "2.10.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "composer";
-     repo = "composer";
-     tag = finalAttrs.version;
--    hash = "sha256-DMwkArGYtrfWGCNjkD3hzRLXAV24KlntyydduZxKc/0=";
-+    hash = "sha256-0EeELI4jCSgG6S5sR6tQbwgcqdhe0JTcObvE5x49v1A=";
-   };
- 
-   nativeBuildInputs = [
-@@ -34,7 +34,7 @@ php.buildComposerProject2 (finalAttrs: {
-     inherit (finalAttrs.passthru) pharHash;
-   };
- 
--  vendorHash = "sha256-LlhB1Qo/tp2YcNAqwl3OS2QCN/SoZpeVYHMct5LsmXM=";
-+  vendorHash = "sha256-58l07Gt0j4g412rJfsRNSIAQ6Yd3ADpiQ9LXN+pHKNg=";
- 
-   postInstall = ''
-     wrapProgram $out/bin/composer \
-@@ -56,7 +56,7 @@ php.buildComposerProject2 (finalAttrs: {
-   # use together with the version from this package to keep the
-   # bootstrap phar file up-to-date together with the end user composer
-   # package.
--  passthru.pharHash = "sha256-o0ZTiFGYjq0RHRHjy9fTcu66RKvQr0EuCYkNPCHqbDE=";
-+  passthru.pharHash = "sha256-NFucapjaXDDcvUsNmfyHEL8K6Yo4mO6hj3sq2d7JPwY=";
- 
-   meta = {
-     changelog = "https://github.com/composer/composer/releases/tag/${finalAttrs.version}";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528023`
+Commit: [`b0f2f362f850f0912ef3ab14ad459b58e3924b92`](https://github.com/NixOS/nixpkgs/commit/b0f2f362f850f0912ef3ab14ad459b58e3924b92) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b0f2f362f850f0912ef3ab14ad459b58e3924b92..pull/528023/head))
+Merge: [`848139d69a0ce3eedfe3222b62fe5e2c96684fec`](https://github.com/NixOS/nixpkgs/commit/848139d69a0ce3eedfe3222b62fe5e2c96684fec)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/26964784383
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
