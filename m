@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] nixos-init: use rustix for mount syscalls instead of shelling out
-Date: Thu, 04 Jun 2026 11:17:20 +0000
-Message-ID: <527922.patch.6c0621adf7c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/activation: use nixos-init during activation to deduplicate logic
+Date: Thu, 04 Jun 2026 11:22:04 +0000
+Message-ID: <527922.r4427351242@nixpkgs.nixlore.dev>
 In-Reply-To: <527922@nixpkgs.nixlore.dev>
 References: <527922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/6c0621adf7c6840174f6ede6c0f9c51aa7faaa4c
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922#pullrequestreview-4427351242
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6c0621adf7c6840174f6ede6c0f9c51aa7faaa4c is not available, so this message has no patch.]
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
