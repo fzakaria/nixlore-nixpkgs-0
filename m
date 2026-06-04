@@ -1,30 +1,88 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "behrangsa" <behrangsa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddhx: add meta.mainProgram
-Date: Thu, 04 Jun 2026 02:35:23 +0000
-Message-ID: <527823.patch.9a2ae538fd42@nixpkgs.nixlore.dev>
-In-Reply-To: <527823@nixpkgs.nixlore.dev>
-References: <527823@nixpkgs.nixlore.dev>
+Subject: J: fails to launch on x64
+Date: Thu, 04 Jun 2026 02:47:33 +0000
+Message-ID: <527824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527823/commits/9a2ae538fd4202f087a75ce0df0c04bd8ed42c51
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527824
+X-GitHub-Login: behrangsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a0d58a094f48fda68506d4b5c91028833b58138)
----
- pkgs/by-name/dd/ddhx/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/dd/ddhx/package.nix b/pkgs/by-name/dd/ddhx/package.nix
-index 60b1bac8e0fb..e69826b472ed 100644
---- a/pkgs/by-name/dd/ddhx/package.nix
-+++ b/pkgs/by-name/dd/ddhx/package.nix
-@@ -31,5 +31,6 @@ buildDubPackage (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.ryand56 ];
-     platforms = lib.platforms.unix;
-+    mainProgram = "ddhx";
-   };
- })
+- Stable (26.05)
+
+### Describe the bug
+
+`jconsole` fails to launch via nix-shell:
+
+```
+❯ nix-shell -p j
+
+~ via ❄️  impure (shell)
+❯ jconsole
+/bin/sh: line 1: /sbin/ldconfig: No such file or directory
+```
+
+### Steps to reproduce
+
+1. Install NixOS 26.05
+2. Add stable and unstable channels
+3. Run `nix-shell -p j`
+4. Run `jconsole`
+
+### Expected behaviour
+
+`jconsole` REPL should launch
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.0.10, NixOS, 26.11 (Zokor), 26.11pre1008282.331800de5053`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - channels(root): `"nixos, unstable"`
+ - nixpkgs: `/nix/store/db1a5l7i18a49g12cjj1scv91mdz7wqv-nixos/nixos`
+
+### Notify maintainers
+
+@Synthetica9 @7c6f434c @AndersonTorres
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/527824
