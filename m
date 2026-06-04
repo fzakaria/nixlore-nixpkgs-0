@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pnpm_10: 10.33.4 -> 10.34.0
-Date: Thu, 04 Jun 2026 11:35:10 +0000
-Message-ID: <525876.c4621752712@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jun 2026 11:40:47 +0000
+Message-ID: <525876.c4621797879@nixpkgs.nixlore.dev>
 In-Reply-To: <525876@nixpkgs.nixlore.dev>
 References: <525876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525876#issuecomment-4621752712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525876#issuecomment-4621797879
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
