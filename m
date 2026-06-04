@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rns: workaround to add missing `lxmf` dependency
-Date: Thu, 04 Jun 2026 19:04:21 +0000
-Message-ID: <527964.c4625257413@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jun 2026 19:04:24 +0000
+Message-ID: <527964.c4625257810@nixpkgs.nixlore.dev>
 In-Reply-To: <527964@nixpkgs.nixlore.dev>
 References: <527964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527964#issuecomment-4625257413
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527964#issuecomment-4625257810
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hydra doesn't have to build 2 `rns` derivations
+> rnsd requires implicitly lxmf (needed for the Auto Discovery feature of rnsd), it is not in setup.py: https://github.com/markqvist/Reticulum/blob/master/setup.py
 
-But doing so is basically free as rns is written in Python (and we can disable the tests for the top-level package).
+This is incorrect, see above.
