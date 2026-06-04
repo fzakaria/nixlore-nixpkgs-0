@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.chromadb: 1.5.8 -> 1.5.9
-Date: Thu, 04 Jun 2026 14:09:32 +0000
-Message-ID: <526852.merged.1780582172@nixpkgs.nixlore.dev>
-In-Reply-To: <526852@nixpkgs.nixlore.dev>
-References: <526852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] bitwarden-desktop: 2026.3.1 -> 2026.5.0
+Date: Thu, 04 Jun 2026 14:15:03 +0000
+Message-ID: <526974.r4428562234@nixpkgs.nixlore.dev>
+In-Reply-To: <526974@nixpkgs.nixlore.dev>
+References: <526974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526852
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526974#pullrequestreview-4428562234
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82c3dd0a749bad6a78214e62293fdb31a22886dc.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
