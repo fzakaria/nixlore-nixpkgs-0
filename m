@@ -1,87 +1,29 @@
-From: "Kynson Szetau" <46522440+Kynson@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] npq: init at 3.19.6
-Date: Thu, 04 Jun 2026 05:50:18 +0000
-Message-ID: <527855.patch.9855777f8683@nixpkgs.nixlore.dev>
-In-Reply-To: <527855@nixpkgs.nixlore.dev>
-References: <527855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beadwork: 0.13.0 -> 0.13.1
+Date: Thu, 04 Jun 2026 05:50:40 +0000
+Message-ID: <527754.c4619378569@nixpkgs.nixlore.dev>
+In-Reply-To: <527754@nixpkgs.nixlore.dev>
+References: <527754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527855/commits/9855777f868300b706ee1cf7b9e142fb395bf0d8
-X-GitHub-Login: Kynson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527754#issuecomment-4619378569
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/np/npq/package.nix | 62 +++++++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/np/npq/package.nix
+@Munksgaard wants to merge this PR.
 
-diff --git a/pkgs/by-name/np/npq/package.nix b/pkgs/by-name/np/npq/package.nix
-new file mode 100644
-index 000000000000..4b61bbdba078
---- /dev/null
-+++ b/pkgs/by-name/np/npq/package.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  fetchurl,
-+  buildNpmPackage,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+buildNpmPackage (finalAttrs: {
-+  pname = "npq";
-+  version = "3.19.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "lirantal";
-+    repo = "npq";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-UCxo43RAJNH/60gDX99BPSCchvTb2wAJNcMXbQkROII=";
-+  };
-+
-+  topPackagesFile = fetchurl {
-+    # Note: There is only one tag called `latest`. Therefore, it cannot be pinned to a specific version.
-+    url = "https://github.com/lirantal/npm-rank/releases/download/latest/list-package-names.json";
-+    hash = "sha256-5EXd3kyhCUFXG/7pUxcs6FS7sRAZfRX0nNbzblCtkGI=";
-+  };
-+
-+  # Skip the original npm build script
-+  dontNpmBuild = true;
-+
-+  # npq uses semantic-release in CI so we need to patch the version in package.json and package-lock.json
-+  postPatch = ''
-+    echo "Patching package.json version to ${finalAttrs.version}..."
-+    substituteInPlace package*.json \
-+      --replace-fail '"version": "0.0.0-development"' '"version": "${finalAttrs.version}"'
-+  '';
-+
-+  # This substitutes the original npm build script
-+  preInstall = ''
-+    echo "Copying list-package-names.json to data directory..."
-+    cp ${finalAttrs.topPackagesFile} ./data/list-package-names.json
-+  '';
-+
-+  stdenv = stdenvNoCC;
-+
-+  npmDepsHash = "sha256-vSj1aGxFL9l14eiJN1j8RvkMOpb+6KflhAX0BZ1znuw=";
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  __structuredAttrs = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Marshall your npm/npm package installs";
-+    homepage = "https://github.com/lirantal/npq";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ kynsonszetau ];
-+    changelog = "https://github.com/lirantal/npq/releases/tag/${finalAttrs.src.tag}";
-+    mainProgram = "npq";
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Munksgaard is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Munksgaard is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
