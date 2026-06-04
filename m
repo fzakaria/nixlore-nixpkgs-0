@@ -1,20 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.update-dotdee: modernize and migrate to pyproject and add changelog
-Date: Thu, 04 Jun 2026 22:39:22 +0000
-Message-ID: <528097.r4431929156@nixpkgs.nixlore.dev>
-In-Reply-To: <528097@nixpkgs.nixlore.dev>
-References: <528097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bootstrap rust
+Date: Thu, 04 Jun 2026 22:41:08 +0000
+Message-ID: <528074.c4626629530@nixpkgs.nixlore.dev>
+In-Reply-To: <528074@nixpkgs.nixlore.dev>
+References: <528074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528097#pullrequestreview-4431929156
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528074#issuecomment-4626629530
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @pyrox0 takes ~5-7 minutes per rust version on my machine. Was not fully loaded due lots of single threaded workload. The bootstrap versions are minimized
 
-diff lgtm, work with python3.12, but a deps is blcoking for 3.13+
-`executor-23.2 not supported for interpreter python3.13`
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Including the version built by mrustc and the final version? I've talked with others and they're seeing short times on intermediate builds, but the first and last builds take 5+ hours just on their own. And again, this doesn't consider the chain length increase if it drifts further from most recent rust versions, as well as the LLVM version support. Can you answer all the questions I have, along with @winterqt 's question, in a single comment?
