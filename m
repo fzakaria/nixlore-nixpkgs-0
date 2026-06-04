@@ -1,60 +1,31 @@
 From: "puttaalu" <ashik@inflo.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] font-smc-uroob: add uroob font
-Date: Thu, 04 Jun 2026 20:34:16 +0000
-Message-ID: <528119.patch.2d50d24731b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] maintainers: fix formatting
+Date: Thu, 04 Jun 2026 20:34:17 +0000
+Message-ID: <528119.patch.833cf8f91a39@nixpkgs.nixlore.dev>
 In-Reply-To: <528119@nixpkgs.nixlore.dev>
 References: <528119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528119/commits/2d50d24731b6fbe0d367138386600a548aa65785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528119/commits/833cf8f91a3960f074c27ab203f51d0bfcd2878e
 X-GitHub-Login: aashiks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fo/font-smc-uroob/package.nix | 35 ++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/fo/font-smc-uroob/package.nix
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fo/font-smc-uroob/package.nix b/pkgs/by-name/fo/font-smc-uroob/package.nix
-new file mode 100644
-index 000000000000..362cbab8935f
---- /dev/null
-+++ b/pkgs/by-name/fo/font-smc-uroob/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "font-smc-uroob";
-+  version = "20241013";
-+
-+  src = fetchzip {
-+    url = "https://smc.org.in/downloads/fonts/uroob/uroob.zip";
-+    hash = "sha256-IJcKD3cDRMA7G7foKtXtJxOrv6OeOujkq9+uGo+R/dY=";
-+    stripRoot = false;
-+  };
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    find . -name "*.otf" -exec install -Dm644 {} -t "$out/share/fonts/opentype" \;
-+    find . -name "*.ttf" -exec install -Dm644 {} -t "$out/share/fonts/truetype" \;
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Uroob is a Malayalam heading style font designed by Hussain K H. Maintained by SMC";
-+    homepage = "https://smc.org.in/fonts/uroob";
-+    license = lib.licenses.ofl;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ aashiks ];
-+  };
-+})
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9e36929fd047..6fd0ea4d70c9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -448,7 +448,7 @@
+   aashiks = {
+     email = "services@inflo.ws";
+     github = "aashiks";
+-	githubId = 202316;
++    githubId = 202316;
+     name = "Ashik Salahudeen";
+   };
+   abaldeau = {
