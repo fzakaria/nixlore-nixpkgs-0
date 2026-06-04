@@ -1,15 +1,16 @@
-From: "orzklv" <orzklv@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitte: init at 0.6.1
-Date: Wed, 03 Jun 2026 21:50:59 +0000
-Message-ID: <524465.c4617018524@nixpkgs.nixlore.dev>
-In-Reply-To: <524465@nixpkgs.nixlore.dev>
-References: <524465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: remove unnecessary bwrap wrapper
+Date: Thu, 04 Jun 2026 16:35:06 +0000
+Message-ID: <524488.c4624185106@nixpkgs.nixlore.dev>
+In-Reply-To: <524488@nixpkgs.nixlore.dev>
+References: <524488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524465#issuecomment-4617018524
-X-GitHub-Login: orzklv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524488#issuecomment-4624185106
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for you time @IogaMaster! Hopefully it gets merge :)
+Successfully created backport PR for `release-26.05`:
+- #528028
