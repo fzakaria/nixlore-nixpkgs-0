@@ -1,29 +1,29 @@
 From: "nelind" <nel.n.lindberg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tranquil-pds: 0.6.4 -> 0.6.5
-Date: Thu, 04 Jun 2026 20:22:25 +0000
-Message-ID: <528112.patch.cdeae31bb086@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tranquil-pds-frontend: 0.6.4 -> 0.6.5
+Date: Thu, 04 Jun 2026 20:22:26 +0000
+Message-ID: <528112.patch.a1562a2a29c0@nixpkgs.nixlore.dev>
 In-Reply-To: <528112@nixpkgs.nixlore.dev>
 References: <528112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528112/commits/cdeae31bb08634b19a1bee46eb85cb44c99c4638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528112/commits/a1562a2a29c000ee272f5e67469cc7ef052d797a
 X-GitHub-Login: nelind3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/tranquil-pds/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tr/tranquil-pds-frontend/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/tr/tranquil-pds/package.nix b/pkgs/by-name/tr/tranquil-pds/package.nix
-index 272af9d3fd81..174e04259adc 100644
---- a/pkgs/by-name/tr/tranquil-pds/package.nix
-+++ b/pkgs/by-name/tr/tranquil-pds/package.nix
+diff --git a/pkgs/by-name/tr/tranquil-pds-frontend/package.nix b/pkgs/by-name/tr/tranquil-pds-frontend/package.nix
+index 0375eac4cdaf..6fac8e6eac1d 100644
+--- a/pkgs/by-name/tr/tranquil-pds-frontend/package.nix
++++ b/pkgs/by-name/tr/tranquil-pds-frontend/package.nix
 @@ -10,12 +10,12 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tranquil-pds";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "tranquil-frontend";
 -  version = "0.6.4";
 +  version = "0.6.5";
  
@@ -33,5 +33,14 @@ index 272af9d3fd81..174e04259adc 100644
 -    hash = "sha256-kGB5jFwghMsjlAoS4mj94s9peo7PL54UKTH/3TS567w=";
 +    hash = "sha256-kBy982B9ZY5W02hmdKqlR86ynJAUD98b4UgaYIPaFzM=";
    };
+   sourceRoot = "${finalAttrs.src.name}/frontend";
  
-   cargoHash = "sha256-X2zoQSBQaq+W0rT/Y08EA1b81pbePUvH7q+Ccmtbf+Y=";
+@@ -28,7 +28,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       ;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-9G74AVRXPgR+aj00ksCc1+dDqgE2GQR4cpjJsY6yjro=";
++    hash = "sha256-+P4UUkZKQJVfGbDFKR0gRMU+wYK9K7NBYo1s/ebRK9I=";
+   };
+ 
+   strictDeps = true;
