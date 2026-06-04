@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rns: workaround to add missing `lxmf` dependency
-Date: Thu, 04 Jun 2026 18:58:36 +0000
-Message-ID: <527964.c4625218923@nixpkgs.nixlore.dev>
-In-Reply-To: <527964@nixpkgs.nixlore.dev>
-References: <527964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-poi: 0.17.1 -> 0.17.2
+Date: Thu, 04 Jun 2026 18:59:32 +0000
+Message-ID: <527613.merged.1780599572@nixpkgs.nixlore.dev>
+In-Reply-To: <527613@nixpkgs.nixlore.dev>
+References: <527613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527964#issuecomment-4625218923
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527613
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, you can easily fix that by putting `rns` in lxmf's `buildInputs` rather than `dependencies`.
-Note that all other packages that depend on lxmf also explicitly depend on rns.
+Merged into master as 553d007381ef845b81645e524ccd9dffa09a6a58.
