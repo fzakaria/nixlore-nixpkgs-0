@@ -1,41 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint-plugins.dprint-plugin-biome: 0.12.11 -> 0.12.12
-Date: Thu, 04 Jun 2026 18:23:02 +0000
-Message-ID: <528062.patch.518ddb999cf0@nixpkgs.nixlore.dev>
-In-Reply-To: <528062@nixpkgs.nixlore.dev>
-References: <528062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apache-jena: migrate to finalAttrs
+Date: Thu, 04 Jun 2026 18:24:31 +0000
+Message-ID: <528063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528062/commits/518ddb999cf0f32b27af1eaa2e14fc4d6ee31ed4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528063
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 65afd408d47b969ababe00beb343fd77c3154517)
----
- pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Migrate to finalAttrs, move out of treewide PR #524874
 
-diff --git a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-index 0bcf9e5f4371..50b3d16f8e1e 100644
---- a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-+++ b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-@@ -1,7 +1,7 @@
- { mkDprintPlugin }:
- mkDprintPlugin {
-   description = "Biome (JS/TS/JSON) wrapper plugin";
--  hash = "sha256-k+o4eiLwzoCF6MPX0dEn/3modSwvFYFuzMe47cdJWo8=";
-+  hash = "sha256-0zbtVqdL86r69ahRS61qJ2r7qUtRzfY1qO1FL+SWt+g=";
-   initConfig = {
-     configExcludes = [ "**/node_modules" ];
-     configKey = "biome";
-@@ -17,6 +17,6 @@ mkDprintPlugin {
-   };
-   pname = "dprint-plugin-biome";
-   updateUrl = "https://plugins.dprint.dev/dprint/biome/latest.json";
--  url = "https://plugins.dprint.dev/biome-0.12.11.wasm";
--  version = "0.12.11";
-+  url = "https://plugins.dprint.dev/biome-0.12.12.wasm";
-+  version = "0.12.12";
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528063
+base-commit: 27992dab7a0b8b6de0e74167e073f91546dace8b
