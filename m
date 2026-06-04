@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jugglinglab: fix typo in description
-Date: Thu, 04 Jun 2026 13:03:47 +0000
-Message-ID: <527965.reopened.1780578227@nixpkgs.nixlore.dev>
-In-Reply-To: <527965@nixpkgs.nixlore.dev>
-References: <527965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] saunafs: 5.9.0 -> 5.10.0
+Date: Thu, 04 Jun 2026 13:04:09 +0000
+Message-ID: <527900.merged.1780578249@nixpkgs.nixlore.dev>
+In-Reply-To: <527900@nixpkgs.nixlore.dev>
+References: <527900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527965
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527900
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into release-26.05 as 0aedccd6c4afd8b2a016b1bf26582bdc87afcda1.
