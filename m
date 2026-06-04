@@ -1,44 +1,15 @@
-From: =?utf-8?q?Hendrik_H=C3=BCls?= <151649116+hendrik-huels@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add vscode-extensions grafana-alloy
-Date: Thu, 04 Jun 2026 16:58:22 +0000
-Message-ID: <528033.patch.72f7abf408dc@nixpkgs.nixlore.dev>
-In-Reply-To: <528033@nixpkgs.nixlore.dev>
-References: <528033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icnsify: update license to gpl3Only
+Date: Thu, 04 Jun 2026 16:59:55 +0000
+Message-ID: <527990.c4624370478@nixpkgs.nixlore.dev>
+In-Reply-To: <527990@nixpkgs.nixlore.dev>
+References: <527990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528033/commits/72f7abf408dcbb8a63072e4bd4e82e408289185c
-X-GitHub-Login: hendrik-huels
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527990#issuecomment-4624370478
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix         | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 613520c114ed..ee3bfadaaa01 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2048,6 +2048,21 @@ let
- 
-       gplane.wasm-language-tools = callPackage ./gplane.wasm-language-tools { };
- 
-+      grafana.grafana-alloy = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "grafana-alloy";
-+          publisher = "grafana";
-+          version = "0.2.0";
-+          hash = "sha256-XcoiEDCPp6GzYQDhJArZBEWxSnZrSTHofIyLFegsbh0=";
-+        };
-+        meta = {
-+          changelog = "https://github.com/grafana/vscode-alloy/releases";
-+          description = "Grafana Alloy support for VSCode";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=grafana.grafana-alloy";
-+          license = lib.licenses.asl20;
-+        };
-+      };
-+
-       grapecity.gc-excelviewer = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "gc-excelviewer";
+Update is already merged: https://github.com/NixOS/nixpkgs/pull/527882.
