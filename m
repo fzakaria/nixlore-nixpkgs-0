@@ -1,50 +1,42 @@
-From: "Zhaith-Izaliel" <Zhaith-Izaliel@users.noreply.github.com>
+From: "Zhaith Izaliel" <zhaith.izaliel@ethereal-edelweiss.cloud>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iio-niri: 2.0.0 -> 2.1.0
-Date: Thu, 04 Jun 2026 21:05:26 +0000
-Message-ID: <528134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iio-niri: 2.0.0 -> 2.1.0
+Date: Thu, 04 Jun 2026 21:05:27 +0000
+Message-ID: <528134.patch.bb9df9ffed9c@nixpkgs.nixlore.dev>
+In-Reply-To: <528134@nixpkgs.nixlore.dev>
+References: <528134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528134/commits/bb9df9ffed9ce903e36155013e2dc9cff56bba2c
 X-GitHub-Login: Zhaith-Izaliel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates IIO-Niri to 2.1.0 ([changelog](https://github.com/Zhaith-Izaliel/iio-niri/releases/tag/v2.1.0))
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528134
-base-commit: fbac98ae6b353907f7926448dad719229261f3ae
+ pkgs/by-name/ii/iio-niri/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ii/iio-niri/package.nix b/pkgs/by-name/ii/iio-niri/package.nix
+index de670bd7c06f..d3d81b23e81a 100644
+--- a/pkgs/by-name/ii/iio-niri/package.nix
++++ b/pkgs/by-name/ii/iio-niri/package.nix
+@@ -9,16 +9,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "iio-niri";
+-  version = "2.0.0";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Zhaith-Izaliel";
+     repo = "iio-niri";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-foE+bPJANKWmPSt3s8BOqEIXGZoFNWRJT731xf5sr1M=";
++    hash = "sha256-EwilbkL1cMH8l63Cm5eikVKc+YndsYsaYJxhCNJgz6M=";
+   };
+ 
+-  cargoHash = "sha256-y3Sv3JWg252XbuIqEioNagaQ99Vr9x1OfrFC6Jl4kSY=";
++  cargoHash = "sha256-f/pFWlLxQebzawDdHj3UtpT5Kq9a6fm+tAssqg8ibdo=";
+ 
+   nativeBuildInputs = [
+     pkg-config
