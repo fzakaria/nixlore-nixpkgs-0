@@ -1,65 +1,70 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] lib.modules.unifyModuleSyntax: don't default to empty `imports`
-Date: Thu, 04 Jun 2026 15:52:04 +0000
-Message-ID: <528010.patch.60b816da80d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] lib.modules.unifyModuleSyntax: don't default to empty options
+Date: Thu, 04 Jun 2026 15:52:05 +0000
+Message-ID: <528010.patch.13ac4151f5f7@nixpkgs.nixlore.dev>
 In-Reply-To: <528010@nixpkgs.nixlore.dev>
 References: <528010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528010/commits/60b816da80d50048f06a9364e763e18f63c4bfa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528010/commits/13ac4151f5f70a23b13680d932684121bda2f9b7
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ lib/modules.nix | 33 ++++++++++++++++++---------------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 64f73b6452e9..f868893979aa 100644
+index f868893979aa..1e7cfacd0bd6 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -524,6 +524,11 @@ let
-           }
-       */
-       collectStructuredModules =
-+        let
-+          defaultCollectedImports = {
-+            modules = [ ];
-+          };
-+        in
-         initialModules: args:
-         let
-           recurse =
-@@ -534,7 +539,11 @@ let
-                 n: x:
-                 let
-                   module = checkModule (loadModule args parentFile "${parentKey}:anon-${toString n}" x);
--                  collectedImports = recurse module._file module.key module.imports;
-+                  collectedImports =
-+                    if module ? imports then
-+                      recurse module._file module.key module.imports
-+                    else
-+                      defaultCollectedImports;
-                 in
-                 {
-                   key = module.key;
-@@ -689,7 +698,7 @@ let
-           _class = m._class or null;
+@@ -699,7 +699,7 @@ let
            key = toString m.key or key;
            ${if m ? disabledModules then "disabledModules" else null} = m.disabledModules;
--          imports = m.imports or [ ];
-+          ${if m ? imports then "imports" else null} = m.imports;
-           options = m.options or { };
+           ${if m ? imports then "imports" else null} = m.imports;
+-          options = m.options or { };
++          ${if m ? options then "options" else null} = m.options;
            config = addFreeformType (addMeta (m.config or { }));
          }
-@@ -700,7 +709,7 @@ let
-         _class = m._class or null;
-         key = toString m.key or key;
-         ${if m ? disabledModules then "disabledModules" else null} = m.disabledModules;
--        imports = m.require or [ ] ++ m.imports or [ ];
-+        ${if m ? imports || m ? require then "imports" else null} = m.require or [ ] ++ m.imports or [ ];
-         options = { };
-         config = addFreeformType (
-           removeAttrs m [
+     else
+@@ -812,21 +812,24 @@ let
+       declsByName = zipAttrs (
+         map (
+           module:
+-          let
+-            subtree = module.options;
+-          in
+-          if !(isAttrs subtree) then
+-            throw ''
+-              An option declaration for `${concatStringsSep "." prefix}' has type
+-              `${typeOf subtree}' rather than an attribute set.
+-              Did you mean to define this outside of `options'?
+-            ''
++          if !module ? options then
++            { }
+           else
+-            mapAttrs (n: option: {
+-              inherit (module) _file;
+-              pos = unsafeGetAttrPos n subtree;
+-              options = option;
+-            }) subtree
++            let
++              subtree = module.options;
++            in
++            if !(isAttrs subtree) then
++              throw ''
++                An option declaration for `${concatStringsSep "." prefix}' has type
++                `${typeOf subtree}' rather than an attribute set.
++                Did you mean to define this outside of `options'?
++              ''
++            else
++              mapAttrs (n: option: {
++                inherit (module) _file;
++                pos = unsafeGetAttrPos n subtree;
++                options = option;
++              }) subtree
+         ) modules
+       );
+ 
