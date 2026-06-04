@@ -1,17 +1,15 @@
-From: "kayskayskays" <kayskayskays@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] formats/plist: support base64 encoded binary data
-Date: Thu, 04 Jun 2026 12:21:48 +0000
-Message-ID: <518660.c4622077389@nixpkgs.nixlore.dev>
-In-Reply-To: <518660@nixpkgs.nixlore.dev>
-References: <518660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove hedning
+Date: Thu, 04 Jun 2026 21:07:50 +0000
+Message-ID: <518768.c4626112540@nixpkgs.nixlore.dev>
+In-Reply-To: <518768@nixpkgs.nixlore.dev>
+References: <518768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518660#issuecomment-4622077389
-X-GitHub-Login: kayskayskays
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518768#issuecomment-4626112540
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! I've been wanting this for the `macos-terminal` Home Manager module I've been working on.
-
-I've tested the plist generator, plist format and the `mkPlistData` function out while configuring the background colour and font for some terminal profiles - all seems to be working well.
+@NixOS/org some time has passed and it seems like `hedning` hasn't been removed from the team by `jtojnar` yet. Could you please remove them manually? It might also be a good idea to make all members maintainers. I think GNOME team is in need of an internal restructuring soon.
