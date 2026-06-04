@@ -1,48 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostscript: 10.07.0 -> 10.07.1
-Date: Thu, 04 Jun 2026 04:49:44 +0000
-Message-ID: <527846.patch.cab7cf2acdb2@nixpkgs.nixlore.dev>
-In-Reply-To: <527846@nixpkgs.nixlore.dev>
-References: <527846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] onnxruntime: add OpenVINO EP support
+Date: Thu, 04 Jun 2026 04:50:39 +0000
+Message-ID: <527714.rc3353554105@nixpkgs.nixlore.dev>
+In-Reply-To: <527714.patch.34b22c7d81dd@nixpkgs.nixlore.dev>
+References: <527714@nixpkgs.nixlore.dev> <527714.patch.34b22c7d81dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527846/commits/cab7cf2acdb2294def13bbce083d9807dd95530b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527714#discussion_r3353554105
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://ghostscript.readthedocs.io/en/gs10.07.1/News.html
-(cherry picked from commit 6f5cb5357ce5f049e4571c5fe16afbdb3644e971)
----
- pkgs/by-name/gh/ghostscript/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+> @@ -390,6 +412,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+>      inherit protobuf;
+>      tests = lib.optionalAttrs pythonSupport {
+>        python = python3Packages.onnxruntime;
+> +      withTests = onnxruntime.override { openvinoSupport = false; };
 
-diff --git a/pkgs/by-name/gh/ghostscript/package.nix b/pkgs/by-name/gh/ghostscript/package.nix
-index 36b9ced6f56b..6cd7c4b18ed1 100644
---- a/pkgs/by-name/gh/ghostscript/package.nix
-+++ b/pkgs/by-name/gh/ghostscript/package.nix
-@@ -67,13 +67,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ghostscript${lib.optionalString x11Support "-with-X"}";
--  version = "10.07.0";
-+  version = "10.07.1";
- 
-   src = fetchurl {
-     url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${
-       lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
-     }/ghostscript-${finalAttrs.version}.tar.xz";
--    hash = "sha256-3azk4XIflnpVA5uv9WSEAiXguqHU9UMiR8oczRRzt8E=";
-+    hash = "sha256-HNt2bejbjx5YnIF/CcWFXqX2XfyFQORlpprBTBhBYCU=";
-   };
- 
-   patches = [
-@@ -233,6 +233,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     homepage = "https://www.ghostscript.com/";
-+    changelog = "https://ghostscript.readthedocs.io/en/gs${finalAttrs.version}/News.html";
-     description = "PostScript interpreter (mainline version)";
-     longDescription = ''
-       Ghostscript is the name of a set of tools that provides (i) an
+What is the intention about this line?
