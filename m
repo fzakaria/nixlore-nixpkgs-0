@@ -1,19 +1,22 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Repart ISO Output for Systemd 261
-Date: Thu, 04 Jun 2026 12:44:12 +0000
-Message-ID: <521093.c4622252148@nixpkgs.nixlore.dev>
-In-Reply-To: <521093@nixpkgs.nixlore.dev>
-References: <521093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.38 -> Nightly 2026-09-13; ghc: 9.10.3 -> 9.12.5-rc3
+Date: Thu, 04 Jun 2026 12:55:01 +0000
+Message-ID: <521260.c4622330002@nixpkgs.nixlore.dev>
+In-Reply-To: <521260@nixpkgs.nixlore.dev>
+References: <521260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521093#issuecomment-4622252148
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260#issuecomment-4622330002
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure I follow why this is useful? Do people still use cdroms to install NixOS? Or is there some tooling that hard-requires ISOs?
+> we are upgrading to GHC 9.12 and jumping to current Stackage Nightly! 
 
-You can put a normal GPT image on a USB stick and it just works.
+:rocket: 
 
-I'm not against adding this support, I just don't yet understand why.
+>   * [ ]  [cachix](https://hydra.nixos.org/eval/1825756?filter=cachix) @domenkozar
+>   * [ ]  [[🐧❗]](https://hydra.nixos.org/build/330640400) [haskellPackages.hnix-store-remote_0_7_0_0](https://hydra.nixos.org/eval/1825756?filter=haskellPackages.hnix-store-remote_0_7_0_0) @Anton-Latukha @sorki
+
+`hnix-store-nar` revised on Hackage.
