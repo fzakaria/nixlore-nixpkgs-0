@@ -1,50 +1,62 @@
-From: "IogaMaster" <iogamastercode@gmail.com>
+From: "Ynthra" <Ynthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustdesk: 1.4.6 -> 1.4.7
-Date: Thu, 04 Jun 2026 03:14:58 +0000
-Message-ID: <527831.patch.0566aebe67a2@nixpkgs.nixlore.dev>
-In-Reply-To: <527831@nixpkgs.nixlore.dev>
-References: <527831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yafc-ce: 2.18.1 -> 2.19.0
+Date: Thu, 04 Jun 2026 03:15:44 +0000
+Message-ID: <527832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527831/commits/0566aebe67a2e03d6bc6623a04a92677cb4363d4
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527832
+X-GitHub-Login: Ynthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/rustdesk/rustdesk/releases/tag/1.4.7
+https://github.com/Yafc-CE/yafc-ce/releases/tag/v2.19.0
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Fixed build failure, added `__structuredAttrs = true;` to follow modern
-standards.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Fixes: #527155
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `e8a9da85099afd09d6ff63108f61f93824089638`
+
 ---
- pkgs/by-name/ru/rustdesk/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ru/rustdesk/package.nix b/pkgs/by-name/ru/rustdesk/package.nix
-index 3de3312894c9..bd0e6c6883be 100644
---- a/pkgs/by-name/ru/rustdesk/package.nix
-+++ b/pkgs/by-name/ru/rustdesk/package.nix
-@@ -38,17 +38,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustdesk";
--  version = "1.4.6";
-+  version = "1.4.7";
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "rustdesk";
-     repo = "rustdesk";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-2MZOM+SHDrjFhCIHcFB7zABpwC7hNtS0XNFx2FpaqIE=";
-+    hash = "sha256-k4hJjr6xN1EOPfxRoTZMAUXZCFrwod3c+jVtBbqqO0U=";
-   };
- 
--  cargoHash = "sha256-BYVqeuARE+B1AZLH0s5KlYz2/4qTB18LzzgiGBLXRYg=";
-+  cargoHash = "sha256-vK0Z/BUlsmAIfbG8utHKNVDM3ZHPzHML+4l2tE6aU78=";
- 
-   patches = [
-     ./make-build-reproducible.patch
+  :white_check_mark: 1 package built:
+
+- yafc-ce
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527832
+base-commit: a03c17048bf84b1faaef309607168810bb9acb07
