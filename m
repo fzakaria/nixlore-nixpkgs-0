@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages: Gear 26.04.1 -> 26.04.2
-Date: Thu, 04 Jun 2026 15:14:54 +0000
-Message-ID: <527995.merged.1780586094@nixpkgs.nixlore.dev>
-In-Reply-To: <527995@nixpkgs.nixlore.dev>
-References: <527995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kdePackages: Gear 26.04.1 -> 26.04.2
+Date: Thu, 04 Jun 2026 15:15:42 +0000
+Message-ID: <527996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527995
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527996
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4451747e675c400b90675052001323ee53bf179.
+Bot-based backport to `release-26.05`, triggered by a label in #527995.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/527996
+base-commit: 6ef42fce24fe87ff2a8b75c0a1f2509fb1feaff8
