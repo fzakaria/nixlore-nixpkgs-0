@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/network-interfaces-scripted: fix shellcheck for bridge reload
-Date: Thu, 04 Jun 2026 02:14:27 +0000
-Message-ID: <527817.closed.1780539267@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jun 2026 02:14:29 +0000
+Message-ID: <527817.reopened.1780539269@nixpkgs.nixlore.dev>
 In-Reply-To: <527817@nixpkgs.nixlore.dev>
 References: <527817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
