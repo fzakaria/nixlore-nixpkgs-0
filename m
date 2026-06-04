@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-nuke: 3.64.4 -> 3.65.0
-Date: Thu, 04 Jun 2026 07:20:52 +0000
-Message-ID: <527870.patch.92c50cac1ceb@nixpkgs.nixlore.dev>
-In-Reply-To: <527870@nixpkgs.nixlore.dev>
-References: <527870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: add readme
+Date: Thu, 04 Jun 2026 07:23:06 +0000
+Message-ID: <527771.rc3354221341@nixpkgs.nixlore.dev>
+In-Reply-To: <527771.patch.dc6f2c134f1f@nixpkgs.nixlore.dev>
+References: <527771@nixpkgs.nixlore.dev> <527771.patch.dc6f2c134f1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527870/commits/92c50cac1ceb42c308c575e5f55af2e1d38a2877
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527771#discussion_r3354221341
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-nuke/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/systemd/README.md b/pkgs/os-specific/linux/systemd/README.md
+> @@ -0,0 +1,83 @@
+> [...]
+> +git checkout master
+> +git worktree add ../systemd-changes systemd-changes
+> +```
+> +
+> +4. Apply this patch to your master checkout of Nixpkgs so that all tests use
+> +   the systemd package from the newly created worktree. This allows you to only
+> +   rebuild the systemd package itself without having to build all the other
+> +   packages that depend on systemd.
 
-diff --git a/pkgs/by-name/aw/aws-nuke/package.nix b/pkgs/by-name/aw/aws-nuke/package.nix
-index 2b27eab43df4..a757ad757c40 100644
---- a/pkgs/by-name/aw/aws-nuke/package.nix
-+++ b/pkgs/by-name/aw/aws-nuke/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "aws-nuke";
--  version = "3.64.4";
-+  version = "3.65.0";
- 
-   src = fetchFromGitHub {
-     owner = "ekristen";
-     repo = "aws-nuke";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oUziuU2lhp1X/RTOYn4FtimmNZ4ZEjbihdfokoeLrmw=";
-+    hash = "sha256-1C7vA/5fUw+RHK1m3MvxY6bTzG1m3PpsXTNow4mkWL4=";
-   };
- 
-   vendorHash = "sha256-q1ASHG4KWlU8tLjHireMqmkW33Q2hy+ikOTWQPOYIXo=";
+While a powerful tool, i am not super excited about the idea of mixing systemd versions here. Systemd has multiple variants, and mismatching those can cause funny oversights.
+
+Imagine the following scenario: systemd makes udev rule checking more strict, but systemdMinimal is never changed, meaning now-broken udev rules that may be present on a default system would still pass udevCheckHook but fail if built with the correct systemd properly. 
+
+Packages linking against systemd (e.g. systemd varlink stuff pulling `systemdLibs`, or things that depend on systemd CLI tools) would also be built aginst a different systemd than the running version. This ideally shouldn't cause issues (i believe other distros don't always rebuild the world on systemd update), but i wouldn't want to bet on that either.
+
+Suggesting this approach universally may do more harm than good...
