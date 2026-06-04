@@ -1,39 +1,191 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tclPackages.rl_json: use tclRequiresCheck
-Date: Thu, 04 Jun 2026 09:39:05 +0000
-Message-ID: <527901.patch.12be4dc500ea@nixpkgs.nixlore.dev>
-In-Reply-To: <527901@nixpkgs.nixlore.dev>
-References: <527901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.27.0 -> 0.27.1
+Date: Thu, 04 Jun 2026 09:39:10 +0000
+Message-ID: <527863.c4620908053@nixpkgs.nixlore.dev>
+In-Reply-To: <527863@nixpkgs.nixlore.dev>
+References: <527863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527901/commits/12be4dc500eaf75db5c7f16cbf9a94f1a1682930
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527863#issuecomment-4620908053
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix b/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
-index 67a9717397ac..f1a12aaefb51 100644
---- a/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
-+++ b/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
-@@ -27,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     autoreconfHook
-     tcl.tclPackageHook
-+    tcl.tclRequiresCheckHook
-     pandoc
-   ];
- 
-@@ -39,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = true;
- 
-+  tclRequiresCheck = [ "rl_json" ];
-+
-   meta = {
-     homepage = "https://github.com/RubyLane/rl_json";
-     description = "Tcl extension for fast json manipulation";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527863`
+Commit: `b87db8cc44f38b7173661350c274257667dcf136`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 55 packages built:
+
+- aider-chat-full
+- aider-chat-with-help
+- alpaca
+- libretranslate (python313Packages.libretranslate)
+- newelle
+- python313Packages.argos-translate-files
+- python313Packages.argostranslate
+- python313Packages.cltk
+- python313Packages.fastai
+- python313Packages.k-diffusion
+- python313Packages.kokoro
+- python313Packages.lerobot
+- python313Packages.llama-cloud
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-core
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.skrl
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-loggers
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-transformers
+- python313Packages.textacy
+- python313Packages.textnets
+- python313Packages.translatehtml
+- python313Packages.wandb
+- python314Packages.k-diffusion
+- python314Packages.spacy-loggers
+- python314Packages.wandb
+- tts
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 52 packages built:
+
+- aider-chat-full
+- aider-chat-with-help
+- alpaca
+- libretranslate (python313Packages.libretranslate)
+- newelle
+- python313Packages.argos-translate-files
+- python313Packages.argostranslate
+- python313Packages.cltk
+- python313Packages.fastai
+- python313Packages.kokoro
+- python313Packages.lerobot
+- python313Packages.llama-cloud
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-core
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.skrl
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-loggers
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-transformers
+- python313Packages.textacy
+- python313Packages.textnets
+- python313Packages.translatehtml
+- python313Packages.wandb
+- python314Packages.spacy-loggers
+- python314Packages.wandb
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 46 packages built:
+
+- libretranslate (python313Packages.libretranslate)
+- python313Packages.argos-translate-files
+- python313Packages.argostranslate
+- python313Packages.cltk
+- python313Packages.fastai
+- python313Packages.k-diffusion
+- python313Packages.llama-cloud
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-core
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-loggers
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-transformers
+- python313Packages.textacy
+- python313Packages.textnets
+- python313Packages.translatehtml
+- python313Packages.wandb
+- python314Packages.k-diffusion
+- python314Packages.spacy-loggers
+- python314Packages.wandb
+- tts
