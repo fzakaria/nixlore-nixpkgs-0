@@ -1,15 +1,17 @@
-From: "cmfcmf" <cmfcmf@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opensnitch: Set connection timeout of 3s for faster tests
-Date: Thu, 04 Jun 2026 05:56:12 +0000
-Message-ID: <525893.c4619406348@nixpkgs.nixlore.dev>
-In-Reply-To: <525893@nixpkgs.nixlore.dev>
-References: <525893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_10: 10.33.4 -> 10.34.0
+Date: Thu, 04 Jun 2026 11:29:22 +0000
+Message-ID: <525876.r4427390563@nixpkgs.nixlore.dev>
+In-Reply-To: <525876@nixpkgs.nixlore.dev>
+References: <525876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525893#issuecomment-4619406348
-X-GitHub-Login: cmfcmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525876#pullrequestreview-4427390563
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, sounds good!
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
