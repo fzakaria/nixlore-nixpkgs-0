@@ -1,17 +1,17 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] jetbrains.*-oss: 2025.3 -> 2026.1
-Date: Wed, 03 Jun 2026 10:27:23 +0000
-Message-ID: <506152.c4611380598@nixpkgs.nixlore.dev>
-In-Reply-To: <506152@nixpkgs.nixlore.dev>
-References: <506152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamPackages.buildMix: compile non-deterministic deps in $out/src
+Date: Thu, 04 Jun 2026 09:40:51 +0000
+Message-ID: <506184.c4620921470@nixpkgs.nixlore.dev>
+In-Reply-To: <506184@nixpkgs.nixlore.dev>
+References: <506184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506152#issuecomment-4611380598
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506184#issuecomment-4620921470
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @theCapypara! What are the plans for this PR? Are there any blockers or it just waits for updates?
+As I remember, quite a bit of effort was put into enabling `erlangDeterministicBuilds` in https://github.com/NixOS/nixpkgs/pull/271288. I don't understand the full impact of the proposed changes, but we should probably loop in @happysalada, @scvalex and @mattpolzin.
 
-No pushing of course, and thanks for your effort!
+cc @NixOS/beam
