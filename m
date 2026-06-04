@@ -1,31 +1,57 @@
-From: "Sam Estep" <sam@samestep.com>
+From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-render-docs: add viewport meta tag to manual
-Date: Thu, 04 Jun 2026 14:30:56 +0000
-Message-ID: <527989.patch.715ec4ddc869@nixpkgs.nixlore.dev>
-In-Reply-To: <527989@nixpkgs.nixlore.dev>
-References: <527989@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] polyml: Fix polyc linking script
+Date: Thu, 04 Jun 2026 14:30:57 +0000
+Message-ID: <527988.patch.23f75822bd61@nixpkgs.nixlore.dev>
+In-Reply-To: <527988@nixpkgs.nixlore.dev>
+References: <527988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527989/commits/715ec4ddc86981f22af28c383feed4bdf02958bf
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527988/commits/23f75822bd61ba518421641c92d8112f3fa2b599
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:opus-4.8
----
- .../by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py | 1 +
- 1 file changed, 1 insertion(+)
+polyc linking script hardcodes the linker to be the value of `$CXX` at
+compile time. This is bad for environments without `g++` in path. Fix
+this by patching the correct path into the script.
 
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-index 7dbb78e07588..5b3c30ee1da4 100644
---- a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-+++ b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-@@ -372,6 +372,7 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
-             '<html xmlns="http://www.w3.org/1999/xhtml">',
-             ' <head>',
-             '  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />',
-+            '  <meta name="viewport" content="width=device-width, initial-scale=1" />',
-             f' <title>{toc.target.title}</title>',
-             "".join((f'<link rel="stylesheet" type="text/css" href="{html.escape(style, True)}" />'
-                      for style in self._html_params.stylesheets)),
+Co-Authored-By: Ricardo Correia <someplaceguy@wizy.org>
+Co-Authored-By: Ivan Trubach <mr.trubach@icloud.com>
+(cherry picked from commit 3a717e7522076b62cc6a9f49551cd82acb79e8bc)
+---
+ pkgs/by-name/po/polyml/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/po/polyml/package.nix b/pkgs/by-name/po/polyml/package.nix
+index d8f6aff45d7f..18674635298b 100644
+--- a/pkgs/by-name/po/polyml/package.nix
++++ b/pkgs/by-name/po/polyml/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  pkgsHostTarget,
+   fetchFromGitHub,
+   autoreconfHook,
+   gmp,
+@@ -35,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     libffi
+     gmp
++    pkgsHostTarget.stdenv.cc
+   ];
+ 
+   nativeBuildInputs = [ autoreconfHook ];
+@@ -45,6 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
+     "--with-gmp"
+   ];
+ 
++  preInstall = ''
++    substituteInPlace polyc \
++      --replace-fail "LINK=\"$CXX\"" "LINK=\"${lib.getExe' pkgsHostTarget.stdenv.cc "c++"}\""
++  '';
++
+   doCheck = true;
+ 
+   meta = {
