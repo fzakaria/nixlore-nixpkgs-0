@@ -1,15 +1,23 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fna3d: 26.05 -> 26.06
-Date: Thu, 04 Jun 2026 15:32:19 +0000
-Message-ID: <527667.c4623658843@nixpkgs.nixlore.dev>
-In-Reply-To: <527667@nixpkgs.nixlore.dev>
-References: <527667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luaPackages: update on 2026-06-04
+Date: Thu, 04 Jun 2026 15:33:04 +0000
+Message-ID: <528000.rc3357138431@nixpkgs.nixlore.dev>
+In-Reply-To: <528000.patch.4e9d749b3e25@nixpkgs.nixlore.dev>
+References: <528000@nixpkgs.nixlore.dev> <528000.patch.4e9d749b3e25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527667#issuecomment-4623658843
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528000#discussion_r3357138431
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+> @@ -6381,7 +6381,7 @@ final: prev: {
+>  
+>        meta = {
+>          homepage = "https://vicious.rtfd.io";
+> -        license = lib.licenses.gpl2Plus;
+> +        license.fullName = "GPL-2.0+";
+
+regression ?
