@@ -1,205 +1,196 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] nixos-init: mount special filesystems in activate
-Date: Thu, 04 Jun 2026 11:17:16 +0000
-Message-ID: <527922.patch.a9a1b5431d83@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] nixos/activation: run nixos-init activate from the bash script
+Date: Thu, 04 Jun 2026 11:17:17 +0000
+Message-ID: <527922.patch.3aefb09c8def@nixpkgs.nixlore.dev>
 In-Reply-To: <527922@nixpkgs.nixlore.dev>
 References: <527922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/a9a1b5431d835ffb0fa51aabc343e9d0964518f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527922/commits/3aefb09c8def9bcd150e7a905d27fb686d17976e
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260604111716.rj6lUwjVdRmeO4DIGP9Mqln4RNobwcQFwSpPgOYVbkE@z>
+Message-ID: <20260604111717.kY2se6YJEbPhZ_NN6ZaKPT2eIrN0JlshvadyRfPfyQ4@z>
 
-This makes the entrypoint self-sufficient with respect to /run,
-/proc and others, which is needed for nixos-enter which only inherits
-a subset of mounts from the host.
+Replace the activation script snippets that are covered by
+`nixos-init activate` by calling that, to reduce duplication between
+the bash and rust implementations.
+The main change is that we switch /run/current-system earlier, which
+is noted in the release notes.
+We provide a variable that contains the store path of the old generation.
 ---
- .../modules/system/activation/nixos-init.nix  |  9 +++++
- pkgs/by-name/ni/nixos-init/src/activate.rs    | 37 ++++++++++++++++++-
- pkgs/by-name/ni/nixos-init/src/config.rs      | 10 +++++
- pkgs/by-name/ni/nixos-init/src/fs.rs          | 19 +++++++++-
- pkgs/by-name/ni/nixos-init/src/init.rs        | 28 ++++----------
- 5 files changed, 81 insertions(+), 22 deletions(-)
+ nixos/modules/config/shells-environment.nix   | 20 +------
+ nixos/modules/services/hardware/udev.nix      | 13 +----
+ .../system/activation/activation-script.nix   | 54 ++++++-------------
+ nixos/modules/system/boot/modprobe.nix        |  9 +---
+ nixos/modules/system/etc/etc.nix              |  2 +-
+ 5 files changed, 22 insertions(+), 76 deletions(-)
 
-diff --git a/nixos/modules/system/activation/nixos-init.nix b/nixos/modules/system/activation/nixos-init.nix
-index c7004aa6afda..c5c3c180c397 100644
---- a/nixos/modules/system/activation/nixos-init.nix
-+++ b/nixos/modules/system/activation/nixos-init.nix
-@@ -2,14 +2,23 @@
-   config,
-   lib,
-   pkgs,
-+  utils,
-   ...
- }:
+diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+index fc17f432fb5e..62677c7ebbcf 100644
+--- a/nixos/modules/config/shells-environment.nix
++++ b/nixos/modules/config/shells-environment.nix
+@@ -280,24 +280,8 @@ in
+       ''}
+     '';
  
- let
-   cfg = config.system.nixos-init;
- 
-+  specialFileSystems =
-+    (lib.toposort utils.fsBefore (lib.attrValues config.boot.specialFileSystems)).result;
-+
-   nixosInitConfig = {
-     nix_store_mount_opts = config.boot.nixStoreMountOpts;
-+    special_filesystems = map (fs: {
-+      mountpoint = fs.mountPoint;
-+      inherit (fs) device options;
-+      fstype = fs.fsType;
-+    }) specialFileSystems;
-   }
-   // lib.optionalAttrs config.boot.kernel.enable {
-     firmware = "${config.hardware.firmware}/lib/firmware";
-diff --git a/pkgs/by-name/ni/nixos-init/src/activate.rs b/pkgs/by-name/ni/nixos-init/src/activate.rs
-index ef96b651c5a5..c48a88474703 100644
---- a/pkgs/by-name/ni/nixos-init/src/activate.rs
-+++ b/pkgs/by-name/ni/nixos-init/src/activate.rs
-@@ -7,7 +7,11 @@ use std::{
- use anyhow::{Context, Result, bail};
- use pathrs::{Root, flags::RenameFlags};
- 
--use crate::{config::Config, fs::atomic_symlink};
-+use crate::{
-+    config::{Config, SpecialMount},
-+    fs::{atomic_symlink, mount},
-+    proc_mounts::Mounts,
-+};
- 
- /// Entrypoint for the `activate` binary.
- ///
-@@ -26,9 +30,40 @@ pub fn activate_main() -> Result<()> {
-     let config =
-         Config::from_toplevel(&toplevel, "/").context("Failed to load nixos-init config")?;
- 
-+    log::info!("Setting up special filesystems...");
-+    setup_special_filesystems(&config.special_filesystems)?;
-+
-     activate("/", &toplevel, &config)
- }
- 
-+/// Mount or remount each entry in `boot.specialFileSystems`.
-+fn setup_special_filesystems(mounts: &[SpecialMount]) -> Result<()> {
-+    let existing = Mounts::parse_from_proc_mounts()?;
-+    for m in mounts {
-+        let opts = m.options.join(",");
-+        if existing.find_mountpoint(&m.mountpoint).is_some() {
-+            mount(&[
-+                "-t",
-+                &m.fstype,
-+                "-o",
-+                &format!("remount,{opts}"),
-+                &m.device,
-+                &m.mountpoint,
-+            ])
-+            .with_context(|| format!("Failed to remount {}", m.mountpoint))?;
-+        } else {
-+            fs::create_dir_all(&m.mountpoint)
-+                .with_context(|| format!("Failed to create {}", m.mountpoint))?;
-+            let mut perms = fs::metadata(&m.mountpoint)?.permissions();
-+            perms.set_mode(0o755);
-+            fs::set_permissions(&m.mountpoint, perms)?;
-+            mount(&["-t", &m.fstype, "-o", &opts, &m.device, &m.mountpoint])
-+                .with_context(|| format!("Failed to mount {}", m.mountpoint))?;
-+        }
-+    }
-+    Ok(())
-+}
-+
- /// Activate the system.
- ///
- /// This runs both during boot and during re-activation initiated by switch-to-configuration.
-diff --git a/pkgs/by-name/ni/nixos-init/src/config.rs b/pkgs/by-name/ni/nixos-init/src/config.rs
-index 802fc6451cb1..697f078b845f 100644
---- a/pkgs/by-name/ni/nixos-init/src/config.rs
-+++ b/pkgs/by-name/ni/nixos-init/src/config.rs
-@@ -16,6 +16,16 @@ pub struct Config {
-     pub sh_binary: Option<String>,
-     pub etc_basedir: Option<String>,
-     pub etc_metadata_image: Option<String>,
-+    #[serde(default)]
-+    pub special_filesystems: Vec<SpecialMount>,
-+}
-+
-+#[derive(Deserialize)]
-+pub struct SpecialMount {
-+    pub mountpoint: String,
-+    pub device: String,
-+    pub fstype: String,
-+    pub options: Vec<String>,
- }
- 
- impl Config {
-diff --git a/pkgs/by-name/ni/nixos-init/src/fs.rs b/pkgs/by-name/ni/nixos-init/src/fs.rs
-index 249cce1e2191..eb62d3ffc498 100644
---- a/pkgs/by-name/ni/nixos-init/src/fs.rs
-+++ b/pkgs/by-name/ni/nixos-init/src/fs.rs
-@@ -1,7 +1,24 @@
--use std::{fs, path::Path};
-+use std::{fs, path::Path, process::Command};
- 
- use anyhow::{Context, Result, anyhow};
- 
-+/// Call `mount` with the provided `args`.
-+pub fn mount(args: &[&str]) -> Result<()> {
-+    let output = Command::new("mount")
-+        .args(args)
-+        .output()
-+        .context("Failed to run mount. Most likely, the binary is not on PATH")?;
-+
-+    if !output.status.success() {
-+        return Err(anyhow!(
-+            "mount executed unsuccessfully: {}",
-+            String::from_utf8_lossy(&output.stderr)
-+        ));
-+    }
-+
-+    Ok(())
-+}
-+
- /// Atomically symlink a file.
- ///
- /// This will first symlink the original to a temporary path with a `.tmp` suffix and then move the
-diff --git a/pkgs/by-name/ni/nixos-init/src/init.rs b/pkgs/by-name/ni/nixos-init/src/init.rs
-index 44af1979f4b2..89e1ca6972b5 100644
---- a/pkgs/by-name/ni/nixos-init/src/init.rs
-+++ b/pkgs/by-name/ni/nixos-init/src/init.rs
-@@ -1,8 +1,13 @@
--use std::{fs, os::unix::fs::PermissionsExt, path::Path, process::Command};
-+use std::{fs, os::unix::fs::PermissionsExt, path::Path};
- 
--use anyhow::{Context, Result};
-+use anyhow::Result;
- 
--use crate::{activate::activate, config::Config, fs::atomic_symlink, proc_mounts::Mounts};
-+use crate::{
-+    activate::activate,
-+    config::Config,
-+    fs::{atomic_symlink, mount},
-+    proc_mounts::Mounts,
-+};
- 
- const NIX_STORE_PATH: &str = "/nix/store";
- 
-@@ -87,20 +92,3 @@ fn remount_nix_store(prefix: &str, nix_store_mount_opts: &[String]) -> Result<()
- 
-     Ok(())
- }
+-    # /bin/sh is required by e.g. system(). /bin is a symlink to usr/bin to
+-    # avoid the unmerged-usr taint.
+-    system.activationScripts.binsh = lib.stringAfter [ "stdio" ] (
+-      lib.optionalString cfg.createBinSh ''
+-        mkdir -p -m 0755 /usr/bin
+-        ln -sfn "${cfg.binsh}" /usr/bin/.sh.tmp
+-        mv /usr/bin/.sh.tmp /usr/bin/sh # atomically replace /usr/bin/sh
 -
--/// Call `mount` with the provided `args`.
--fn mount(args: &[&str]) -> Result<()> {
--    let output = Command::new("mount")
--        .args(args)
--        .output()
--        .context("Failed to run mount. Most likely, the binary is not on PATH")?;
+-        ln -sfn usr/bin /.bin.tmp
+-        if [ -d /bin ] && [ ! -L /bin ]; then
+-          mv --exchange --no-target-directory /.bin.tmp /bin
+-          rm -f /.bin.tmp/sh
+-          rmdir /.bin.tmp
+-        else
+-          mv --no-target-directory /.bin.tmp /bin # atomically replace /bin
+-        fi
+-      ''
+-    );
++    # Handled by nixos-init activate, kept as an empty stub for deps compat.
++    system.activationScripts.binsh = lib.stringAfter [ "stdio" ] "";
+ 
+   };
+ 
+diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+index f9d145507f53..c43380d7983a 100644
+--- a/nixos/modules/services/hardware/udev.nix
++++ b/nixos/modules/services/hardware/udev.nix
+@@ -519,17 +519,8 @@ in
+       (isYes "NET")
+     ];
+ 
+-    system.activationScripts.udevd = lib.mkIf config.boot.kernel.enable ''
+-      # The deprecated hotplug uevent helper is not used anymore
+-      if [ -e /proc/sys/kernel/hotplug ]; then
+-        echo "" > /proc/sys/kernel/hotplug
+-      fi
 -
--    if !output.status.success() {
--        return Err(anyhow::anyhow!(
--            "mount executed unsuccessfully: {}",
--            String::from_utf8_lossy(&output.stdout)
--        ));
--    }
+-      # Allow the kernel to find our firmware.
+-      if [ -e /sys/module/firmware_class/parameters/path ]; then
+-        echo -n "${config.hardware.firmware}/lib/firmware" > /sys/module/firmware_class/parameters/path
+-      fi
+-    '';
++    # Handled by nixos-init activate, kept as an empty stub for deps compat.
++    system.activationScripts.udevd = "";
+ 
+     systemd.services.systemd-udevd = {
+       restartTriggers = [ config.environment.etc."udev/rules.d".source ];
+diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+index 318078d535ed..75776c42f860 100644
+--- a/nixos/modules/system/activation/activation-script.nix
++++ b/nixos/modules/system/activation/activation-script.nix
+@@ -65,6 +65,16 @@ let
+       # Ensure a consistent umask.
+       umask 0022
+ 
++      # Capture the previous system before nixos-init updates
++      # /run/current-system, so snippets that need to compare against
++      # the old generation can use $oldSystemConfig.
++      oldSystemConfig="$(readlink -f /run/current-system 2>/dev/null || true)"
++      export oldSystemConfig
++
++      ${lib.optionalString (!onlyDry) ''
++        ${config.system.nixos-init.package}/bin/activate "$systemConfig"
++      ''}
++
+       ${lib.concatStringsSep "\n" (
+         lib.filter (v: v != "") (
+           textClosureList withDrySnippets (attrNames (lib.filterAttrs (_: v: v.text != "") withDrySnippets))
+@@ -72,12 +82,6 @@ let
+       )}
+     ''
+     + optionalString (!onlyDry) ''
+-      # Make this configuration the current configuration.
+-      # The readlink is there to ensure that when $systemConfig = /system
+-      # (which is a symlink to the store), /run/current-system is still
+-      # used as a garbage collection root.
+-      ln -sfn "$(readlink -f "$systemConfig")" /run/current-system
 -
--    Ok(())
--}
+       exit $_status
+     '';
+ 
+@@ -295,39 +299,11 @@ in
+       "L+ /nix/var/nix/gcroots/current-system - - - - /run/current-system"
+     ];
+ 
+-    system.activationScripts.usrbinenv = lib.optionalString config.environment.createUsrBinEnv (
+-      if config.environment.usrbinenv != null then
+-        ''
+-          mkdir -p /usr/bin
+-          chmod 0755 /usr/bin
+-          ln -sfn ${config.environment.usrbinenv} /usr/bin/.env.tmp
+-          mv /usr/bin/.env.tmp /usr/bin/env # atomically replace /usr/bin/env
+-        ''
+-      else
+-        ''
+-          rm -f /usr/bin/env
+-          if test -d /usr/bin; then rmdir --ignore-fail-on-non-empty /usr/bin; fi
+-          if test -d /usr; then rmdir --ignore-fail-on-non-empty /usr; fi
+-        ''
+-    );
+-
+-    system.activationScripts.specialfs = ''
+-      specialMount() {
+-        local device="$1"
+-        local mountPoint="$2"
+-        local options="$3"
+-        local fsType="$4"
+-
+-        if mountpoint -q "$mountPoint"; then
+-          local options="remount,$options"
+-        else
+-          mkdir -p "$mountPoint"
+-          chmod 0755 "$mountPoint"
+-        fi
+-        mount -t "$fsType" -o "$options" "$device" "$mountPoint"
+-      }
+-      source ${config.system.build.earlyMountScript}
+-    '';
++    # Handled by nixos-init activate, kept as an empty stub for deps compat.
++    system.activationScripts.usrbinenv = "";
++
++    # Handled by nixos-init activate, kept as an empty stub for deps compat.
++    system.activationScripts.specialfs = "";
+ 
+     systemd.user = lib.mkIf config.system.activatable {
+       services.nixos-activation = {
+diff --git a/nixos/modules/system/boot/modprobe.nix b/nixos/modules/system/boot/modprobe.nix
+index 18c34f547c85..f32e12ce8056 100644
+--- a/nixos/modules/system/boot/modprobe.nix
++++ b/nixos/modules/system/boot/modprobe.nix
+@@ -89,13 +89,8 @@ in
+ 
+     environment.systemPackages = [ pkgs.kmod ];
+ 
+-    system.activationScripts.modprobe = stringAfter [ "specialfs" ] ''
+-      # Allow the kernel to find our wrapped modprobe (which searches
+-      # in the right location in the Nix store for kernel modules).
+-      # We need this when the kernel (or some module) auto-loads a
+-      # module.
+-      echo ${pkgs.kmod}/bin/modprobe > /proc/sys/kernel/modprobe
+-    '';
++    # Handled by nixos-init activate, kept as an empty stub for deps compat.
++    system.activationScripts.modprobe = stringAfter [ "specialfs" ] "";
+ 
+   };
+ 
+diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
+index d680e7215c9c..543a1a2b683e 100644
+--- a/nixos/modules/system/etc/etc.nix
++++ b/nixos/modules/system/etc/etc.nix
+@@ -285,7 +285,7 @@ in
+           # it's relatively simple, however, we avoid the composefs dependency.
+           # Since this script is not idempotent, it should not run when etc hasn't
+           # changed.
+-          if [[ ! $IN_NIXOS_SYSTEMD_STAGE1 ]] && [[ "${config.system.build.etc}/etc" != "$(readlink -f /run/current-system/etc)" ]]; then
++          if [[ ! $IN_NIXOS_SYSTEMD_STAGE1 ]] && [[ "${config.system.build.etc}/etc" != "$(readlink -f "''${oldSystemConfig:-/nonexistent}/etc" 2>/dev/null)" ]]; then
+             echo "remounting /etc..."
+ 
+             ${lib.optionalString config.system.etc.overlay.mutable ''
