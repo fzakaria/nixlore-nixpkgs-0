@@ -1,22 +1,27 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: support cross-compilation of Rust build.rs script
-Date: Thu, 04 Jun 2026 17:45:31 +0000
-Message-ID: <526949.rc3357913608@nixpkgs.nixlore.dev>
-In-Reply-To: <526949.rc3351581649@nixpkgs.nixlore.dev>
-References: <526949@nixpkgs.nixlore.dev> <526949.rc3351581649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kimai: 2.57.0 -> 2.58.0
+Date: Thu, 04 Jun 2026 18:55:09 +0000
+Message-ID: <526636.c4625189849@nixpkgs.nixlore.dev>
+In-Reply-To: <526636@nixpkgs.nixlore.dev>
+References: <526636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526949#discussion_r3357913608
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526636#issuecomment-4625189849
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
-> @@ -173,6 +173,8 @@ stdenv.mkDerivation (finalAttrs: {
->                       "RUST_TARGET_DIR = target/${stdenv.hostPlatform.rust.cargoShortTarget}/"
->    '';
->  
-> +  depsBuildBuild = lib.optionals rustSupport [ buildPackages.stdenv.cc ];
+## `nixpkgs-review` result
 
-Thank you for the review. I have added a short comment as suggested.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526636`
+Commit: `a8b0f5bbe815e1fc4381df3284530a1f66b4e4b8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kimai
