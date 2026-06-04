@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2026.5.20 -> 2026.6.3
-Date: Thu, 04 Jun 2026 19:00:55 +0000
-Message-ID: <527627.c4625234224@nixpkgs.nixlore.dev>
-In-Reply-To: <527627@nixpkgs.nixlore.dev>
-References: <527627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kando: 2.3.0 -> 2.3.1
+Date: Thu, 04 Jun 2026 19:01:15 +0000
+Message-ID: <527884.merged.1780599675@nixpkgs.nixlore.dev>
+In-Reply-To: <527884@nixpkgs.nixlore.dev>
+References: <527884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527627#issuecomment-4625234224
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527884
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-527627-to-release-26.05 origin/release-26.05
-cd .worktree/backport-527627-to-release-26.05
-git switch --create backport-527627-to-release-26.05
-git cherry-pick -x 1006021dec5dba0da0a6804f62053a3a34c5539e
-```
+Merged into master as 94cd676f03fc66c9d0781e6eb6f30ee2f5b6df0e.
