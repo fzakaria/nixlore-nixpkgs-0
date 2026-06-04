@@ -1,27 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security/wrappers: add more context to enableWrappers description
-Date: Thu, 04 Jun 2026 12:38:44 +0000
-Message-ID: <527948.rc3356018584@nixpkgs.nixlore.dev>
-In-Reply-To: <527948.patch.f59623d1215d@nixpkgs.nixlore.dev>
-References: <527948@nixpkgs.nixlore.dev> <527948.patch.f59623d1215d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-shell: 1.15.0 -> 1.16.0
+Date: Thu, 04 Jun 2026 12:39:07 +0000
+Message-ID: <527954.c4622212876@nixpkgs.nixlore.dev>
+In-Reply-To: <527954@nixpkgs.nixlore.dev>
+References: <527954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527948#discussion_r3356018584
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527954#issuecomment-4622212876
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-> @@ -181,8 +181,23 @@ in
-> [...]
-> +        ::: {.warning}
-> +        ONLY DISABLE THIS OPTION IF YOU KNOW WHAT YOU'RE DOING.
-> +        :::
-> +
-> +        A normal interactive NixOS system requires SUID/SGID wrappers (e.g. for
-> +        PAM and sudo). Disabling them, thus will lock you out from your system.
-> +
-> +        Disabling the SUID/SGID binaries is interesting for non-interactive
+## `nixpkgs-review` result
 
-Maybe "interesting" is a bit too non-technical? I'm not sure as for a more proper word though TBH.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527954`
+Commit: `7911bdbc0c4aade6888cd14ab8774161ca907679`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.google-cloud-shell
+- python314Packages.google-cloud-shell
