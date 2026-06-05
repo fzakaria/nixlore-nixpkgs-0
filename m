@@ -1,22 +1,40 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "phibkro" <phibkro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] replaceVarsWith: properly set pname, version
-Date: Fri, 05 Jun 2026 09:30:58 +0000
-Message-ID: <528305.r4435176851@nixpkgs.nixlore.dev>
-In-Reply-To: <528305@nixpkgs.nixlore.dev>
-References: <528305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lrzip: fix x86_64-darwin build (disable asm)
+Date: Fri, 05 Jun 2026 09:31:32 +0000
+Message-ID: <528314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528305#pullrequestreview-4435176851
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528314
+X-GitHub-Login: phibkro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 81 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 6718660a6ace271cf901ab2d4381bec7b5203807 f482949fc5abfd55856ff53b9595d944d1bc70f9
-  git push --force-with-lease
-  ```
+## Things done
+
+The Hydra failure on x86_64-darwin (build 330240771) bails at link time with:
+
+```
+ld: ... archive member '7zCrcOpt_asm.o' ... is not mach-o
+```
+
+nasm emits ELF object files by default and lrzip's build system doesn't pass `-f macho64`, so the resulting `.o` is unlinkable on darwin.
+
+Falling back to the C implementation via `--disable-asm` is the simplest fix — the perf delta on this codepath is negligible, and it matches what every other non-x86 platform already does (the existing `configureFlags` line had `--disable-asm` gated on `!isx86`). Extending the gate to also exclude darwin lifts nasm out of `nativeBuildInputs` too.
+
+Fixes https://hydra.nixos.org/build/330240771
+
+- Built on platform(s)
+  - [x] x86_64-linux (derivation hash unchanged — `useAsm` evaluates identically to `isx86` on linux; fetched from cache)
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin (macOS 15.6.1 Sequoia, Intel Mac — `nix-build -A lrzip` lands `/nix/store/.../lrzip-0.660`; binary runs)
+  - [ ] aarch64-darwin
+- [x] Fits CONTRIBUTING.md
+
+## Backport
+
+Candidate for `backport release-26.05` — fixes a Hydra failure on the stable channel + 26.05 is the last release to support x86_64-darwin. Could you apply the label when reviewing?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528314
+base-commit: ddb8b8028c8e6ff76fe7bef4d60f5f1a8963a9d2
