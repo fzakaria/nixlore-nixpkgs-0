@@ -1,15 +1,17 @@
-From: "wav" <wav@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter: set permissions on the frameworks when codesign and lipo are called. set permissions on the built app bundle.
-Date: Thu, 04 Jun 2026 23:40:07 +0000
-Message-ID: <447070.closed.1780616407@nixpkgs.nixlore.dev>
-In-Reply-To: <447070@nixpkgs.nixlore.dev>
-References: <447070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Reinstate boot counting
+Date: Fri, 05 Jun 2026 12:51:03 +0000
+Message-ID: <447173.c4631693227@nixpkgs.nixlore.dev>
+In-Reply-To: <447173@nixpkgs.nixlore.dev>
+References: <447173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447070
-X-GitHub-Login: wav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447173#issuecomment-4631693227
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@r-vdp this breaks all the use cases we have in Nixpkgs where we rely on being able to set an alternative boot entry as default/oneshot, e.g. most of our LUKS test cases (e.g. `systemd-initrd-luks-tpm2).
+
+Boot entries used to have a predictable ID/name which could be used in bootctl, now the ID is content-addressed but I don't see a way of predicting this hash from Nix.
