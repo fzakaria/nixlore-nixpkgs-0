@@ -1,19 +1,24 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpmConfigHook: add support for __structuredAttrs = true
-Date: Fri, 05 Jun 2026 19:08:32 +0000
-Message-ID: <528517.c4634651554@nixpkgs.nixlore.dev>
-In-Reply-To: <528517@nixpkgs.nixlore.dev>
-References: <528517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs31: init
+Date: Fri, 05 Jun 2026 19:09:40 +0000
+Message-ID: <528448.rc3364809641@nixpkgs.nixlore.dev>
+In-Reply-To: <528448.rc3363618386@nixpkgs.nixlore.dev>
+References: <528448@nixpkgs.nixlore.dev> <528448.rc3363618386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528517#issuecomment-4634651554
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3364809641
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This seems to be a duplicate of #526492
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -105,6 +105,36 @@ let
+>      };
+>  in
+>  {
+> +  emacs31 = import ./make-emacs.nix (mkArgs {
+> +    pname = "emacs";
+> +    version = "31.0.90";
 
-I hadn't seen that PR... And yes, the issue is the same.
-
-Still, looking at it, I think this one is a better solution. It's simpler, and the fix is the same as the one used to fix other hooks with similar problems. I don't have tests for this, but a nixpkgs-review (currently running) should be enough, in my opinion.
+The split sounds good!  No hurry.  And thanks for your PR!
