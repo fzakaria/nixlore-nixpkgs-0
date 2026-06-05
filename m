@@ -1,32 +1,19 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/32] kdePackages.systemsettings: add `doc` output
-Date: Fri, 05 Jun 2026 03:11:13 +0000
-Message-ID: <528199.patch.9878d12404b4@nixpkgs.nixlore.dev>
-In-Reply-To: <528199@nixpkgs.nixlore.dev>
-References: <528199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.applicationinsights: migrate to pyproject
+Date: Fri, 05 Jun 2026 03:11:22 +0000
+Message-ID: <528192.r4433044457@nixpkgs.nixlore.dev>
+In-Reply-To: <528192@nixpkgs.nixlore.dev>
+References: <528192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528199/commits/9878d12404b4b0c673084153b7c9489e59ced103
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528192#pullrequestreview-4433044457
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/plasma/systemsettings/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/kde/plasma/systemsettings/default.nix b/pkgs/kde/plasma/systemsettings/default.nix
-index c1de17e7322c..17c2addc257f 100644
---- a/pkgs/kde/plasma/systemsettings/default.nix
-+++ b/pkgs/kde/plasma/systemsettings/default.nix
-@@ -3,5 +3,9 @@
- }:
- mkKdeDerivation {
-   pname = "systemsettings";
-+  outputs = [
-+    "out"
-+    "doc"
-+  ];
-   meta.mainProgram = "systemsettings";
- }
+as you're doing these (i've noticed you've opened up 10+ prs, which is great, thank you), would you consider also adding `__structuredAttrs = true` as well?
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
