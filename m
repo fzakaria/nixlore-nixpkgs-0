@@ -1,42 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Peter H. Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python3Packages.iamdata: 0.1.202606031 -> 0.1.202606051
-Date: Fri, 05 Jun 2026 18:43:02 +0000
-Message-ID: <528533.patch.881567d3bed4@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] crystal.buildCrystalPackage: fix {pre,post}InstallCheck skips
+Date: Fri, 05 Jun 2026 18:43:03 +0000
+Message-ID: <528533.patch.5178c2525f68@nixpkgs.nixlore.dev>
 In-Reply-To: <528533@nixpkgs.nixlore.dev>
 References: <528533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528533/commits/881567d3bed40be24eddfe6e1e0055c7f153e496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528533/commits/5178c2525f684739fbad64383eab4b6bc1f23324
 X-GitHub-Login: 9128hotel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202606031...v0.1.202606051
-
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202606051
+This then broke things like `versionCheckHook` and anything else that
+injects itself into the `preInstallCheck` phase.
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/crystal/build-package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 913344e46a7c..29c81d429812 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/compilers/crystal/build-package.nix b/pkgs/development/compilers/crystal/build-package.nix
+index 180553895942..3ddc9423d52d 100644
+--- a/pkgs/development/compilers/crystal/build-package.nix
++++ b/pkgs/development/compilers/crystal/build-package.nix
+@@ -198,12 +198,16 @@ stdenv.mkDerivation (
  
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202606031";
-+  version = "0.1.202606051";
-   pyproject = true;
+     installCheckPhase =
+       args.installCheckPhase or ''
++        runHook preInstallCheck
++
+         for f in $out/bin/*; do
+           if [[ $f == *.dwarf ]]; then
+             continue
+           fi
+           $f --help > /dev/null
+         done
++
++        runHook postInstallCheck
+       '';
  
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fJ0fKvg5wVeHBPKvTemYp44JOoxmdqaAigzbRlS7xD8=";
-+    hash = "sha256-B3yKeS7lKU98oilFWHBfx24A7bbnZwqZ7oBU0kTppGE=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+     meta = {
