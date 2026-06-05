@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnat13: fix patch evaluation
-Date: Fri, 05 Jun 2026 03:02:42 +0000
-Message-ID: <525243.merged.1780628562@nixpkgs.nixlore.dev>
-In-Reply-To: <525243@nixpkgs.nixlore.dev>
-References: <525243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmox-auto-install-assistant: 9.1.6 -> 9.2.5
+Date: Fri, 05 Jun 2026 04:50:17 +0000
+Message-ID: <525252.merged.1780635017@nixpkgs.nixlore.dev>
+In-Reply-To: <525252@nixpkgs.nixlore.dev>
+References: <525252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525243
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525252
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 76d39cada6465408f62754d3d388ca68f5eba0e9.
+Merged into master as 22c78c0c759598074020618d6c0fd6f1641f26b8.
