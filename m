@@ -1,29 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "v-ji" <v-ji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpstan: 2.1.56 -> 2.2.1
-Date: Fri, 05 Jun 2026 07:16:35 +0000
-Message-ID: <528232.c4629115318@nixpkgs.nixlore.dev>
-In-Reply-To: <528232@nixpkgs.nixlore.dev>
-References: <528232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dinish: build from source, use installFonts
+Date: Fri, 05 Jun 2026 07:16:50 +0000
+Message-ID: <528161.r4434299165@nixpkgs.nixlore.dev>
+In-Reply-To: <528161@nixpkgs.nixlore.dev>
+References: <528161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528232#issuecomment-4629115318
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528161#pullrequestreview-4434299165
+X-GitHub-Login: v-ji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@patka-123 wants to merge this PR.
+Thank you for your contribution! I didn’t know about `installFonts`, that looks very clean and it’s good that the web font is made available as well. However, I’m getting a hash mismatch for the source. Could you check that?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
+error: hash mismatch in fixed-output derivation '/nix/store/804mhw93h1bp3n7z0mq08dzybns56ps1-source.drv':
+         specified: sha256-3kJlE7qCLoCtSZo4s7WgxTnj+H08UbVetGlDzb8xrEw=
+            got:    sha256-xwusj7nHSLducn9GG0Whr6lJebiV5GPBd69IGZiTeh4=
+error: Cannot build '/nix/store/drf4545250v6ni818jxwj6jlsbii2w27-dinish-4.007.drv'.
+```
