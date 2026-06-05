@@ -1,17 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdfding: 1.7.2 -> 1.8.0
-Date: Fri, 05 Jun 2026 08:38:33 +0000
-Message-ID: <528214.r4434858700@nixpkgs.nixlore.dev>
-In-Reply-To: <528214@nixpkgs.nixlore.dev>
-References: <528214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.area: migrate to pyproject
+Date: Fri, 05 Jun 2026 08:39:38 +0000
+Message-ID: <528216.merged.1780648778@nixpkgs.nixlore.dev>
+In-Reply-To: <528216@nixpkgs.nixlore.dev>
+References: <528216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528214#pullrequestreview-4434858700
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528216
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Merged into master as 128c8ea84806463017dadacc9c7e610c2cca7b2e.
