@@ -1,47 +1,51 @@
-From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memos: 0.29.0 -> 0.29.1
-Date: Fri, 05 Jun 2026 13:58:42 +0000
-Message-ID: <528437.patch.e0e05cf29b66@nixpkgs.nixlore.dev>
-In-Reply-To: <528437@nixpkgs.nixlore.dev>
-References: <528437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dezoomify-rs: 2.15.0 -> 2.16.0
+Date: Fri, 05 Jun 2026 14:00:02 +0000
+Message-ID: <528427.c4632376304@nixpkgs.nixlore.dev>
+In-Reply-To: <528427@nixpkgs.nixlore.dev>
+References: <528427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528437/commits/e0e05cf29b66e2d1042760f5714c480982743082
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528427#issuecomment-4632376304
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/usememos/memos/releases/tag/v0.29.1
----
- pkgs/by-name/me/memos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/memos/package.nix b/pkgs/by-name/me/memos/package.nix
-index 6ad36eb53454..ba786d2f0ec6 100644
---- a/pkgs/by-name/me/memos/package.nix
-+++ b/pkgs/by-name/me/memos/package.nix
-@@ -14,12 +14,12 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "memos";
--  version = "0.29.0";
-+  version = "0.29.1";
-   src = fetchFromGitHub {
-     owner = "usememos";
-     repo = "memos";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-l9jyByfVCx+z41H+RVgkggjkVSoleHq+mR6nhgk9Pj8=";
-+    hash = "sha256-bc9NWP/CauR3gKBOPFg8urD9dSUq0jtfwQOknkPbX0s=";
-   };
- 
-   memos-web = stdenvNoCC.mkDerivation (finalWebAttrs: {
-@@ -30,7 +30,7 @@ buildGoModule (finalAttrs: {
-       inherit pnpm;
-       sourceRoot = "${finalWebAttrs.src.name}/web";
-       fetcherVersion = 3;
--      hash = "sha256-Ki9rC1i0gvz+4La0GZIF40mZPwv/EwzhHUaealSpU40=";
-+      hash = "sha256-wj8Rh1/wYDKIrJQgdoJBtoP2xeQnrUBORE2Gegxwim0=";
-     };
-     pnpmRoot = "web";
-     nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528427`
+Commit: [`c9e375b23c6ec7d7ce470b3f83c0db74e14ab294`](https://github.com/NixOS/nixpkgs/commit/c9e375b23c6ec7d7ce470b3f83c0db74e14ab294) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9e375b23c6ec7d7ce470b3f83c0db74e14ab294..pull/528427/head))
+Merge: [`6c67ace89a87738d0edfbbf119c2f3a8a1291599`](https://github.com/NixOS/nixpkgs/commit/6c67ace89a87738d0edfbbf119c2f3a8a1291599)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/27018238682
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dezoomify-rs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dezoomify-rs
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dezoomify-rs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dezoomify-rs
