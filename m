@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] firefoxpwa: fix build failure with wrapper
-Date: Fri, 05 Jun 2026 09:27:07 +0000
-Message-ID: <528311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefoxpwa: fix build failure with wrapper
+Date: Fri, 05 Jun 2026 09:27:08 +0000
+Message-ID: <528311.patch.b27c1b11df24@nixpkgs.nixlore.dev>
+In-Reply-To: <528311@nixpkgs.nixlore.dev>
+References: <528311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528311/commits/b27c1b11df245c56006604505cb635fc6c7816b7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525720.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cac08fcd4b5d9cff0497c555612333b93c5a1ac6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528311
-base-commit: d7715a8c839f24523618f58c55fe9186c74bda6a
+ pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
+index 522bbde6d57e..a49f5b73a0da 100644
+--- a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
++++ b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
+@@ -83,6 +83,11 @@ rustPlatform.buildRustPackage rec {
+ 
+     wrapProgram $out/bin/firefoxpwa-connector \
+       --prefix FFPWA_SYSDATA : "$out/share/firefoxpwa"
++
++    # Create empty `lib/firefoxpwa` directory so the Firefox wrapper won't fail
++    # trying to disable the update checks. It will try to write to
++    # `$out/lib/firefoxpwa/is-packaged-app`, which doesn't exist by default.
++    # mkdir $out/lib/firefoxpwa
+   '';
+ 
+   passthru = {
