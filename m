@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefoxpwa: fix build failure with wrapper
-Date: Fri, 05 Jun 2026 15:25:29 +0000
-Message-ID: <528460.c4633066878@nixpkgs.nixlore.dev>
-In-Reply-To: <528460@nixpkgs.nixlore.dev>
-References: <528460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fulcio: 1.8.6 -> 1.8.7
+Date: Fri, 05 Jun 2026 15:27:41 +0000
+Message-ID: <528428.merged.1780673261@nixpkgs.nixlore.dev>
+In-Reply-To: <528428@nixpkgs.nixlore.dev>
+References: <528428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528460#issuecomment-4633066878
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528428
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #528473
+Merged into master as 9de4dbb008f38fdbccd772a752c0eeb3dd8eb762.
