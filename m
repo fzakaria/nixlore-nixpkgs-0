@@ -1,45 +1,47 @@
-From: "singhc7" <singhc7@users.noreply.github.com>
+From: "Chahatpreet Singh" <c@chahat.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apko: 1.2.14 -> 1.2.15
-Date: Fri, 05 Jun 2026 19:33:40 +0000
-Message-ID: <528545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apko: 1.2.14 -> 1.2.15
+Date: Fri, 05 Jun 2026 19:33:41 +0000
+Message-ID: <528545.patch.77d458f0ebc6@nixpkgs.nixlore.dev>
+In-Reply-To: <528545@nixpkgs.nixlore.dev>
+References: <528545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528545/commits/77d458f0ebc67d4d0242b587ac3f9500f90911a0
 X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528545
-base-commit: 891eaa77f0eed53352194677991bd30978f9b0ad
+ pkgs/by-name/ap/apko/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ap/apko/package.nix b/pkgs/by-name/ap/apko/package.nix
+index 0940ab2ea90a..978c9f35a0ee 100644
+--- a/pkgs/by-name/ap/apko/package.nix
++++ b/pkgs/by-name/ap/apko/package.nix
+@@ -11,13 +11,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "apko";
+-  version = "1.2.14";
++  version = "1.2.15";
+ 
+   src = fetchFromGitHub {
+     owner = "chainguard-dev";
+     repo = "apko";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+yvQK6mrDT9MOeJsEJp4maycz6jpyAnGkc4QddaCbDo=";
++    hash = "sha256-/Y5JqCCqbP+5Of4K6+Bdag9lLKiY/SJiz6x3W6gQnDE=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+     '';
+   };
+-  vendorHash = "sha256-ITxeRtPJmLEqD8BundfWdQO10XGHaElL2vpYFSM24pQ=";
++  vendorHash = "sha256-cp29oB3YcqQljeLq4ySOMhV+CXYnQ+ZnDljHn0UzmWs=";
+ 
+   excludedPackages = [
+     "internal/gen-jsonschema"
