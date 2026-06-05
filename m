@@ -1,15 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Leixb" <Leixb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] reaction: 2.4.0 -> 2.4.1
-Date: Fri, 05 Jun 2026 22:05:14 +0000
-Message-ID: <527140.merged.1780697114@nixpkgs.nixlore.dev>
-In-Reply-To: <527140@nixpkgs.nixlore.dev>
-References: <527140@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rustdesk
+Date: Fri, 05 Jun 2026 22:40:53 +0000
+Message-ID: <527155.c4636138770@nixpkgs.nixlore.dev>
+In-Reply-To: <527155@nixpkgs.nixlore.dev>
+References: <527155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527140
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527155#issuecomment-4636138770
+X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 55b7012130adab1c46f1ee68e6ec56958196ded9.
+> Are you using Nix or Lix?
+
+nix 2.34.7
+
+> edit: actually maybe it's just the order things are downloaded in
+
+I think so, after sorting the diff is just cosmetic differences.
+
+> So the "funny" thing is, the hash seems to depend on the country you are running the build from. If I build this using ProtonVPN from the US I get yet another hash.
+> 
+> That can't be good?
+
+I have no idea of what could be causing the issue. Since hydra doesn't cache it and therefore the build will fail in some regions.
