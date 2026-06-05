@@ -1,63 +1,47 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.azure-keyvault: migrate to pyproject
+Subject: [PATCH 1/1] deck: 1.62.0 -> 1.62.1
 Date: Fri, 05 Jun 2026 05:08:28 +0000
-Message-ID: <528222.c4628412876@nixpkgs.nixlore.dev>
-In-Reply-To: <528222@nixpkgs.nixlore.dev>
-References: <528222@nixpkgs.nixlore.dev>
+Message-ID: <528227.patch.d7dab35189f1@nixpkgs.nixlore.dev>
+In-Reply-To: <528227@nixpkgs.nixlore.dev>
+References: <528227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528222#issuecomment-4628412876
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528227/commits/d7dab35189f161b03741c04919a29b97bf650296
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 528222`
-Commit: [`72166c6d125937169da685bf8073df40274f85ff`](https://github.com/NixOS/nixpkgs/commit/72166c6d125937169da685bf8073df40274f85ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/72166c6d125937169da685bf8073df40274f85ff..pull/528222/head))
-Merge: [`cc39699e252c4b24daa8fd3ff802f018dbcf245c`](https://github.com/NixOS/nixpkgs/commit/cc39699e252c4b24daa8fd3ff802f018dbcf245c)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26996121361
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/de/deck/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-keyvault
-- python313Packages.azure-keyvault.dist
-- python314Packages.azure-keyvault
-- python314Packages.azure-keyvault.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-keyvault
-- python313Packages.azure-keyvault.dist
-- python314Packages.azure-keyvault
-- python314Packages.azure-keyvault.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-keyvault
-- python313Packages.azure-keyvault.dist
-- python314Packages.azure-keyvault
-- python314Packages.azure-keyvault.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-keyvault
-- python313Packages.azure-keyvault.dist
-- python314Packages.azure-keyvault
-- python314Packages.azure-keyvault.dist
+diff --git a/pkgs/by-name/de/deck/package.nix b/pkgs/by-name/de/deck/package.nix
+index aef439d2f520..fa168150fb57 100644
+--- a/pkgs/by-name/de/deck/package.nix
++++ b/pkgs/by-name/de/deck/package.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "deck";
+-  version = "1.62.0";
++  version = "1.62.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Kong";
+     repo = "deck";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0XluNSLZ1yly/hfBvV9xOVROyS7dtK348fFdT2Iplsg=";
++    hash = "sha256-14M0MTfELHvCmkGhzghXTSg1n2gl7S6a4yoGgjLfHzI=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles ];
+@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
+   ];
+ 
+   proxyVendor = true; # darwin/linux hash mismatch
+-  vendorHash = "sha256-77fkJJB/aHdxX2NItiwMAyVyH/OPE7N00PSTYHG0szA=";
++  vendorHash = "sha256-pUA8GhDX6oQ1z1VvuAZyRf0trDFip5BfqnNcc37tAng=";
+ 
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd deck \
