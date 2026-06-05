@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydocket: 0.21.0 -> 0.21.1
-Date: Fri, 05 Jun 2026 20:24:35 +0000
-Message-ID: <528552.merged.1780691075@nixpkgs.nixlore.dev>
-In-Reply-To: <528552@nixpkgs.nixlore.dev>
-References: <528552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs31: init
+Date: Fri, 05 Jun 2026 20:24:53 +0000
+Message-ID: <528448.rc3365180337@nixpkgs.nixlore.dev>
+In-Reply-To: <528448.rc3364773467@nixpkgs.nixlore.dev>
+References: <528448@nixpkgs.nixlore.dev> <528448.rc3364773467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528552
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3365180337
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b3280bd4c479980f88a98bae747556f58bcb148.
+> diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
+> @@ -86,6 +86,23 @@
+> [...]
+> +    "https://mirrors.nju.edu.cn/gnu-alpha/"
+> +    "https://mirror.marwan.ma/gnualpha/"
+> +    "https://gnu.c3sl.ufpr.br/alpha/"
+> +
+> +    # This one is the master repository, and thus it's always up-to-date
+> +    "https://alpha.gnu.org/gnu/"
+> +  ];
+> +
+
+Sorry, fell through the cracks. Purging...
