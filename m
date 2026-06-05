@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.marko: 2.2.2 -> 2.2.3
-Date: Fri, 05 Jun 2026 16:14:47 +0000
-Message-ID: <528242.r4437793345@nixpkgs.nixlore.dev>
-In-Reply-To: <528242@nixpkgs.nixlore.dev>
-References: <528242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-servicefabric: migrate to pyproject
+Date: Fri, 05 Jun 2026 16:15:04 +0000
+Message-ID: <528404.merged.1780676104@nixpkgs.nixlore.dev>
+In-Reply-To: <528404@nixpkgs.nixlore.dev>
+References: <528404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528242#pullrequestreview-4437793345
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528404
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 34c3e8686698327e2c7356e4db043f5d2fe5612a.
