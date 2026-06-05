@@ -1,23 +1,52 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib/formats: Use .attrs.json directly for TOML
-Date: Fri, 05 Jun 2026 13:47:43 +0000
-Message-ID: <528060.rc3363064777@nixpkgs.nixlore.dev>
-In-Reply-To: <528060.rc3358631042@nixpkgs.nixlore.dev>
-References: <528060@nixpkgs.nixlore.dev> <528060.rc3358631042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cromfs: drop
+Date: Fri, 05 Jun 2026 13:47:54 +0000
+Message-ID: <528432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528060#discussion_r3363064777
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528432
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats/json2x/src/main.rs b/pkgs/pkgs-lib/formats/json2x/src/main.rs
-> @@ -31,14 +34,21 @@ fn main() -> anyhow::Result<()> {
-> 
->      let input = read_to_string(&args.input)
->          .with_context(|| format!("failed to read {}", args.input.display()))?;
-> -    let input: serde_json::Value = serde_json::from_str(&input)
-> +    let mut input: &serde_json::Value = &serde_json::from_str(&input)
+Last release in 2014 and no FUSE 3.x support
 
-Sure, why not. Used a bit different names, I hope it's ok.
+https://github.com/NixOS/nixpkgs/issues/526161
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528432
+base-commit: 740ee0ce0bc1f361a62a184c99583b0826958268
