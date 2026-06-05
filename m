@@ -1,31 +1,17 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs31: init
-Date: Fri, 05 Jun 2026 19:04:36 +0000
-Message-ID: <528448.rc3364785100@nixpkgs.nixlore.dev>
-In-Reply-To: <528448.rc3363618386@nixpkgs.nixlore.dev>
-References: <528448@nixpkgs.nixlore.dev> <528448.rc3363618386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazyjj, blazingjj: mark as broken
+Date: Fri, 05 Jun 2026 19:05:26 +0000
+Message-ID: <528347.c4634626995@nixpkgs.nixlore.dev>
+In-Reply-To: <528347@nixpkgs.nixlore.dev>
+References: <528347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3364785100
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528347#issuecomment-4634626995
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-> @@ -105,6 +105,36 @@ let
->      };
->  in
->  {
-> +  emacs31 = import ./make-emacs.nix (mkArgs {
-> +    pname = "emacs";
-> +    version = "31.0.90";
+> The test in both upstreams, `commander::files::tests::get_file_diff`, to me [are testing `jj diff` output](https://github.com/Cretezy/lazyjj/blob/1be13be98e9dd62a27fe3c93037de223b3615d32/src/commander/files.rs#L131), not the behaviour of the TUI itself. So to me that doesn't really matter and can be ignored. Thus I'd vouch for disabling that test and not marking as broken. Would probably save us from some frustrated users too, since a breaking change is always better than not building at all anymore...
 
-I’ve uploaded the latest changes, dropping the mirror altogether.
-I want to split the commit in at least three, for clarity:
-- update of the changelog URL
-- migration to use fetchgit (which affects minimally to the mac variant, because of the srcRepo flip)
-- addition of the emacs31 artifacts
-
-I won't be able to work for a couple of hours, though.
-Thanks for your help, @jian-lin. It's been fun.
+Thank you for investigating! Sounds reasonable.
