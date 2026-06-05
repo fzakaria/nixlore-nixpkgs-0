@@ -1,15 +1,17 @@
-From: "flashonfire" <flashonfire@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: oxicloud: binary is non-portable: `target-cpu=native` breaks the binary-cache contract
-Date: Fri, 05 Jun 2026 20:18:31 +0000
-Message-ID: <528502.c4635190739@nixpkgs.nixlore.dev>
-In-Reply-To: <528502@nixpkgs.nixlore.dev>
-References: <528502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.0.24 -> 0.0.25
+Date: Fri, 05 Jun 2026 20:18:58 +0000
+Message-ID: <528484.r4439381993@nixpkgs.nixlore.dev>
+In-Reply-To: <528484@nixpkgs.nixlore.dev>
+References: <528484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528502#issuecomment-4635190739
-X-GitHub-Login: flashonfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528484#pullrequestreview-4439381993
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice catch, i'll open a PR to fix this
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
