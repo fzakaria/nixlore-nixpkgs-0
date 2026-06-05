@@ -1,33 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.mypy-boto3-glue: 1.43.8 -> 1.43.23
-Date: Fri, 05 Jun 2026 18:43:18 +0000
-Message-ID: <528533.patch.feb412cfb128@nixpkgs.nixlore.dev>
-In-Reply-To: <528533@nixpkgs.nixlore.dev>
-References: <528533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs31: init
+Date: Fri, 05 Jun 2026 18:43:19 +0000
+Message-ID: <528448.rc3364684610@nixpkgs.nixlore.dev>
+In-Reply-To: <528448.rc3363618386@nixpkgs.nixlore.dev>
+References: <528448@nixpkgs.nixlore.dev> <528448.rc3363618386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528533/commits/feb412cfb128b95369181356cecdabc514ff3f17
-X-GitHub-Login: 9128hotel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3364684610
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -105,6 +105,36 @@ let
+>      };
+>  in
+>  {
+> +  emacs31 = import ./make-emacs.nix (mkArgs {
+> +    pname = "emacs";
+> +    version = "31.0.90";
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index a32832d7c709..610255243cd4 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -571,8 +571,8 @@ in
-       "sha256-vMz4YKm78XMavlPUNiSVAYmAbyUBrJhUXbFrhxIvUJA=";
- 
-   mypy-boto3-glue =
--    buildMypyBoto3Package "glue" "1.43.8"
--      "sha256-CJJviequ3qlGqjvK0p4Z1/MPG0XK6k7LM0CkOfh4LCc=";
-+    buildMypyBoto3Package "glue" "1.43.23"
-+      "sha256-ED9eubovJzwvZIRr5P1CS9UmEgFf+rRMI6LoYqENPeM=";
-   mypy-boto3-grafana =
-     buildMypyBoto3Package "grafana" "1.43.11"
-       "sha256-XJOSLyL1+uEweZ9zER7IhH3DFLaLtpJKvuRIn8Ri+P4=";
+Ah, the state on the repo does not match the state of the release, in particular, the autogen files are not generated in the git repo state, so the build process fails because it does not have the required `autogen` in the closure, I think.
