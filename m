@@ -1,42 +1,19 @@
-From: "jakob1379" <jakob1379@users.noreply.github.com>
+From: "Jakob Stender Guldberg" <jakob1379@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] t3code: update to 0.0.25 and add new cursor dependency
-Date: Fri, 05 Jun 2026 13:34:50 +0000
-Message-ID: <528426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] t3code: update to 0.0.25
+Date: Fri, 05 Jun 2026 13:34:51 +0000
+Message-ID: <528426.patch.fc3f2e72c142@nixpkgs.nixlore.dev>
+In-Reply-To: <528426@nixpkgs.nixlore.dev>
+References: <528426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528426/commits/fc3f2e72c142be53877d3f728f949330811bc7dd
 X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release adds upstream Cursor support and requires packaging updates because upstream now uses pnpm for dependency installation/build orchestration.
-
-Changelog: https://github.com/pingdotgg/t3code/releases/tag/v0.0.25
-
-Automation disclosure: AI assistance was used to prepare this package update and PR description; the resulting package was locally built and smoke-tested.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528426
-base-commit: 95543ad778d6f526bf8fbceb8659695a1fe6b2d2
+[nixlore: this commit changes 52647 files, too many to show as a patch.]
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/fc3f2e72c142be53877d3f728f949330811bc7dd.patch
