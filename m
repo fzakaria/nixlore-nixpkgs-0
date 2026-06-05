@@ -1,83 +1,24 @@
-From: "Fritz Stracke" <fritz.stracke@rwth-aachen.de>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hamlib_4: 4.6.2 -> 4.7.1
-Date: Fri, 05 Jun 2026 16:40:53 +0000
-Message-ID: <528494.patch.07feee855f1d@nixpkgs.nixlore.dev>
-In-Reply-To: <528494@nixpkgs.nixlore.dev>
-References: <528494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs31: init
+Date: Fri, 05 Jun 2026 16:42:51 +0000
+Message-ID: <528448.rc3364049448@nixpkgs.nixlore.dev>
+In-Reply-To: <528448.rc3364009767@nixpkgs.nixlore.dev>
+References: <528448@nixpkgs.nixlore.dev> <528448.rc3364009767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528494/commits/07feee855f1d8b87aa29796cf62b7be27b9269d0
-X-GitHub-Login: fstracke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3364049448
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update hamlib_4 to latest version for additional rig support.
-This automatically propagates to packages using the hamlib library as a
-dependency, allowing the usage of new hardware in said programs.
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -74,13 +80,21 @@ let
+>          '';
+>          changelog =
+>            {
+> +            "prerelease" = "https://git.savannah.gnu.org/cgit/emacs.git/tree/etc/NEWS?h=emacs-31";
 
-Additionally update repo source to github as org switched there as main
-repository.
+Ah, I wanted to generalize the `${rev}`, but I was afraid it would expand to `31.0.90` instead of just `31`. The `h` params is the branch name, `emacs-31` in this case.
 
-Release notes of v4.1.7: https://github.com/Hamlib/Hamlib/releases/tag/4.7.1
-Full commit-log since v4.6.2: https://github.com/Hamlib/Hamlib/compare/4.6.2...4.7.1
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/by-name/ha/hamlib_4/package.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/ha/hamlib_4/package.nix b/pkgs/by-name/ha/hamlib_4/package.nix
-index 1eade7399d8e..002afe022247 100644
---- a/pkgs/by-name/ha/hamlib_4/package.nix
-+++ b/pkgs/by-name/ha/hamlib_4/package.nix
-@@ -1,9 +1,10 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-   perl,
-   swig,
-+  autoreconfHook,
-   gd,
-   ncurses,
-   python311,
-@@ -23,11 +24,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hamlib";
--  version = "4.6.2";
-+  version = "4.7.1";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/hamlib/hamlib-${finalAttrs.version}.tar.gz";
--    hash = "sha256-sqxz9E3RFh6V/e5slSdhRHV2R7+S1/2zae4v5B7Ueug=";
-+  src = fetchFromGitHub {
-+    owner = "Hamlib";
-+    repo = "Hamlib";
-+    tag = finalAttrs.version;
-+    hash = "sha256-nI8gDACxlci2Q9V2W4D1DYDUL74JwlCs+qyyNkXOPu4=";
-   };
- 
-   strictDeps = true;
-@@ -36,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     swig
-     pkg-config
-     libtool
-+    autoreconfHook
-   ]
-   ++ lib.optionals pythonBindings [ python3 ]
-   ++ lib.optionals tclBindings [ tcl ]
-@@ -78,7 +82,10 @@ stdenv.mkDerivation (finalAttrs: {
-       lgpl2Plus
-     ];
-     homepage = "https://hamlib.sourceforge.net";
--    maintainers = with lib.maintainers; [ relrod ];
-+    maintainers = with lib.maintainers; [
-+      relrod
-+      fstracke
-+    ];
-     platforms = with lib.platforms; unix;
-   };
- })
+And I've taken the URL from the [announcement](https://lists.gnu.org/archive/html/emacs-devel/2026-06/msg00118.html), which redirects to the one you propose. I assumed that they knew better, possibly a balanced URL?
