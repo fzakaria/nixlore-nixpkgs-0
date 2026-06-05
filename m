@@ -1,38 +1,36 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] nixosTests/systemd-initrd-luks-password: replace direct bootctl call with switch-to-configuration invocation
-Date: Fri, 05 Jun 2026 16:01:35 +0000
-Message-ID: <528485.patch.52e9fde3d49b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] nixosTests/systemd-initrd-luks-tpm2: replace direct bootctl call with switch-to-configuration invocation
+Date: Fri, 05 Jun 2026 16:01:36 +0000
+Message-ID: <528485.patch.cf30cd9b6742@nixpkgs.nixlore.dev>
 In-Reply-To: <528485@nixpkgs.nixlore.dev>
 References: <528485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528485/commits/52e9fde3d49bd999b34a74765eaaa88b70c56745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528485/commits/cf30cd9b67429dd73caa621670ae0882ada31518
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/systemd-initrd-luks-password.nix | 50 +++++++++++---------
- 1 file changed, 28 insertions(+), 22 deletions(-)
+ nixos/tests/systemd-initrd-luks-tpm2.nix | 36 ++++++++++++++----------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/tests/systemd-initrd-luks-password.nix b/nixos/tests/systemd-initrd-luks-password.nix
-index a77fe16ea453..8eeb9b178fa1 100644
---- a/nixos/tests/systemd-initrd-luks-password.nix
-+++ b/nixos/tests/systemd-initrd-luks-password.nix
-@@ -1,4 +1,4 @@
--{ lib, pkgs, ... }:
-+{ lib, ... }:
- {
-   name = "systemd-initrd-luks-password";
- 
-@@ -39,30 +39,36 @@
+diff --git a/nixos/tests/systemd-initrd-luks-tpm2.nix b/nixos/tests/systemd-initrd-luks-tpm2.nix
+index 931959f05464..8628fc2b8a01 100644
+--- a/nixos/tests/systemd-initrd-luks-tpm2.nix
++++ b/nixos/tests/systemd-initrd-luks-tpm2.nix
+@@ -35,21 +35,27 @@
        };
      };
  
 -  testScript = ''
 -    # Create encrypted volume
 -    machine.wait_for_unit("multi-user.target")
+-    machine.succeed("echo -n supersecret | cryptsetup luksFormat -q --iter-time=1 /dev/vdb -")
+-    machine.succeed("echo -n supersecret | cryptsetup luksOpen -q /dev/vdb cryptroot")
+-    machine.succeed("mkfs.ext4 /dev/mapper/cryptroot")
+-    machine.succeed("PASSWORD=supersecret SYSTEMD_LOG_LEVEL=debug systemd-cryptenroll --tpm2-pcrs= --tpm2-device=auto /dev/vdb |& systemd-cat")
 +  testScript =
 +    { nodes, ... }:
 +    let
@@ -42,20 +40,10 @@ index a77fe16ea453..8eeb9b178fa1 100644
 +    ''
 +      # Create encrypted volume
 +      machine.wait_for_unit("multi-user.target")
- 
--    machine.succeed("echo -n supersecret | cryptsetup luksFormat -q --iter-time=1 /dev/vdb -")
--    machine.succeed("echo -n supersecret | cryptsetup luksOpen   -q               /dev/vdb cryptroot")
--    machine.succeed("mkfs.ext4 /dev/mapper/cryptroot")
 +      machine.succeed("echo -n supersecret | cryptsetup luksFormat -q --iter-time=1 /dev/vdb -")
-+      machine.succeed("echo -n supersecret | cryptsetup luksOpen   -q               /dev/vdb cryptroot")
++      machine.succeed("echo -n supersecret | cryptsetup luksOpen -q /dev/vdb cryptroot")
 +      machine.succeed("mkfs.ext4 /dev/mapper/cryptroot")
- 
--    machine.succeed("echo -n supersecret | cryptsetup luksFormat -q --iter-time=1 /dev/vdc -")
--    machine.succeed("echo -n supersecret | cryptsetup luksOpen   -q               /dev/vdc cryptroot2")
--    machine.succeed("mkfs.ext4 /dev/mapper/cryptroot2")
-+      machine.succeed("echo -n supersecret | cryptsetup luksFormat -q --iter-time=1 /dev/vdc -")
-+      machine.succeed("echo -n supersecret | cryptsetup luksOpen   -q               /dev/vdc cryptroot2")
-+      machine.succeed("mkfs.ext4 /dev/mapper/cryptroot2")
++      machine.succeed("PASSWORD=supersecret SYSTEMD_LOG_LEVEL=debug systemd-cryptenroll --tpm2-pcrs= --tpm2-device=auto /dev/vdb |& systemd-cat")
  
 -    # Boot from the encrypted disk
 -    machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-luks.conf")
@@ -67,20 +55,11 @@ index a77fe16ea453..8eeb9b178fa1 100644
 +      machine.crash()
  
 -    # Boot and decrypt the disk
--    machine.start()
--    machine.wait_for_console_text("Please enter passphrase for disk cryptroot")
--    machine.send_console("supersecret\n")
 -    machine.wait_for_unit("multi-user.target")
-+      # Boot and decrypt the disk
-+      machine.start()
-+      machine.wait_for_console_text("Please enter passphrase for disk cryptroot")
-+      machine.send_console("supersecret\n")
-+      machine.wait_for_unit("multi-user.target")
- 
--    assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount"), "/dev/mapper/cryptroot do not appear in mountpoints list"
--    assert "/dev/mapper/cryptroot2 on /cryptroot2 type ext4" in machine.succeed("mount")
+-    assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount")
 -  '';
-+      assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount"), "/dev/mapper/cryptroot do not appear in mountpoints list"
-+      assert "/dev/mapper/cryptroot2 on /cryptroot2 type ext4" in machine.succeed("mount")
++      # Boot and decrypt the disk
++      machine.wait_for_unit("multi-user.target")
++      assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount")
 +    '';
  }
