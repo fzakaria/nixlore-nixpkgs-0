@@ -1,29 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] widevine-cdm: 4.10.2934.0 -> 4.10.3050.0
-Date: Fri, 05 Jun 2026 22:37:12 +0000
-Message-ID: <528532.c4636118373@nixpkgs.nixlore.dev>
-In-Reply-To: <528532@nixpkgs.nixlore.dev>
-References: <528532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.15.13 -> 1.16.2
+Date: Fri, 05 Jun 2026 22:38:23 +0000
+Message-ID: <528519.c4636125662@nixpkgs.nixlore.dev>
+In-Reply-To: <528519@nixpkgs.nixlore.dev>
+References: <528519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528532#issuecomment-4636118373
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528519#issuecomment-4636125662
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fmbearmf wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: fmbearmf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: fmbearmf is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 528519`
+Commit: [`f37978477bb931ceac4e730d201fe2a089c8c9f6`](https://github.com/NixOS/nixpkgs/commit/f37978477bb931ceac4e730d201fe2a089c8c9f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f37978477bb931ceac4e730d201fe2a089c8c9f6..pull/528519/head))
+Merge: [`82f4976516c497abb9e3aa32e616f1cc20dff369`](https://github.com/NixOS/nixpkgs/commit/82f4976516c497abb9e3aa32e616f1cc20dff369)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/27043379293
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
