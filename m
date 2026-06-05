@@ -1,60 +1,50 @@
-From: "Jack Rosenberg" <mail@jackr.eu>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] waydroid-helper: bump to fuse3
-Date: Fri, 05 Jun 2026 10:33:33 +0000
-Message-ID: <528340.patch.4ef2ebdc7291@nixpkgs.nixlore.dev>
-In-Reply-To: <528340@nixpkgs.nixlore.dev>
-References: <528340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vertcoin: move env variable into env for structuredAttrs
+Date: Fri, 05 Jun 2026 10:35:24 +0000
+Message-ID: <528341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528340/commits/4ef2ebdc7291b849c43bb84b53049a416fae290c
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528341
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waydroid-helper/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+New instances of environment variables outside of env should not be introduced.
 
-diff --git a/pkgs/by-name/wa/waydroid-helper/package.nix b/pkgs/by-name/wa/waydroid-helper/package.nix
-index 4ff9b33fb448..828e9caf19c9 100644
---- a/pkgs/by-name/wa/waydroid-helper/package.nix
-+++ b/pkgs/by-name/wa/waydroid-helper/package.nix
-@@ -17,12 +17,12 @@
-   android-tools,
-   e2fsprogs,
-   fakeroot,
--  fuse,
-   libadwaita,
-   libxml2,
-   systemd,
-   unzip,
-   nix-update-script,
-+  fetchpatch,
- }:
- 
- let
-@@ -40,6 +40,15 @@ python3Packages.buildPythonApplication {
-   inherit version src;
-   pyproject = false; # uses meson
- 
-+  patches = [
-+    # remove for next release
-+    (fetchpatch {
-+      name = "USE_UMOUNT_NOT_FUSERMOUNT";
-+      url = "https://github.com/waydroid-helper/waydroid-helper/commit/eb8ccf7a276f95b31972edbd063245704b2b5b2e.patch";
-+      hash = "sha256-z0PWBZTox3RpPCm8/fGYEukU0v41U7/TFcYE0Ec5Zeg=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace dbus/meson.build \
-       --replace-fail "dbus_policy_dir," "'$out/share/dbus-1/system.d'," \
-@@ -99,7 +108,6 @@ python3Packages.buildPythonApplication {
-         bindfs
-         e2fsprogs
-         fakeroot
--        fuse
-         unzip
-       ]
-     }"
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528341
+base-commit: 345a6a307471c3ae2d8320e69206348720f4d855
