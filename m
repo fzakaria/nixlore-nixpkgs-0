@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] nixos/fuse: disable by default
-Date: Fri, 05 Jun 2026 11:41:47 +0000
-Message-ID: <528369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nixos/fuse: disable by default
+Date: Fri, 05 Jun 2026 11:41:48 +0000
+Message-ID: <528369.patch.ef352e5401b2@nixpkgs.nixlore.dev>
+In-Reply-To: <528369@nixpkgs.nixlore.dev>
+References: <528369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528369/commits/ef352e5401b276b155a93cba39e6a02ac2d7ebfc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,73 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 This change disables the fuse module by default and shifts the
 obligation to enable it to consumers.
-
-### Maintainer feedback wanted
-These are apps that I think require fuse, but I'm pinging maintainers to confirm my thinking.
-
-#### Enabled in modules
-
-- gvfs @NixOS/gnome
-- flatpak @getchoo
-- appimage
-- kubo @Luflosi
-- sshfs
-- plasma6
-
-#### Enabled in tests
-- gocryptfs @prusnak @flokli
-  - enabled fuse in the test, maybe you'd want `programs.gocryptfs` instead?
-  - dependency removed in https://github.com/NixOS/nixpkgs/pull/527732
-
-#### Open questions
-What do we want to do with these?
-
-- borgbackup (https://borgbackup.readthedocs.io/en/stable/usage/mount.html) @dotlambda @Scrumplex
-- gcsfs (https://docs.cloud.google.com/storage/docs/cloud-storage-fuse/mount-bucket)
-- rclone (https://rclone.org/commands/rclone_mount/) @SuperSandro2000
-- restic (https://restic.readthedocs.io/en/latest/050_restore.html) @mbrgm @djds @dotlambda @ryan4yin
-
-#### Things I tested:
-- [x] nixosTests.kubo
-- [x] nixosTests.locate (mentions `fsType = "fuse.sshfs"`)
-- [x] nixosTests.os-prober (mentions unionfs-fuse)
-- [x] nixosTests.gitlab.runner (mentions `mount_program = "/usr/bin/fuse-overlayfs"`)
-- [x] nixosTests.restic
-- [x] nixosTests.borgbackup
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528369
-base-commit: 08e9605869648fd7ec0d0ef248cbadeabd4f1749
+ nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
+ nixos/modules/profiles/bashless.nix               | 2 --
+ nixos/modules/programs/fuse.nix                   | 4 +---
+ 3 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 0252bcb370ea..2a79a0500d3a 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -58,4 +58,6 @@
+ 
+ - `security.polkit.settings` added for RFC42 style configuration of the polkitd daemon.
+ 
++- The `programs.fuse` module, which provides the `fusermount3` executable and the `/etc/fuse.conf` config file, is now opt-in. The obligation to enable it has been shifted to its various consumers (e.g. gvfs, flatpak, appimage, sshfs). This can break fuse consumers at runtime, that don't explicitly declare that dependency with a module, e.g the mounting functionality in various backup tools (borg, restic, rclone, ...).
++
+ - The `newuidmap` and `newgidmap` security wrappers are now installed with `cap_setuid`/`cap_setgid` file capabilities instead of the setuid-root bit, matching shadow's `--with-fcaps` install mode and other major distributions. Rootless containers (podman, docker-rootless, unprivileged user namespaces) are unaffected. The only behavioural change is that mapping host uid 0 via `/etc/subuid` (which NixOS never configures by default) additionally requires `cap_setfcap`; users who explicitly grant uid 0 in a subuid range can restore the previous behaviour with `security.wrappers.newuidmap.capabilities = lib.mkForce "cap_setuid,cap_setfcap+ep";`.
+diff --git a/nixos/modules/profiles/bashless.nix b/nixos/modules/profiles/bashless.nix
+index 501563b97b3d..20f2f7256f07 100644
+--- a/nixos/modules/profiles/bashless.nix
++++ b/nixos/modules/profiles/bashless.nix
+@@ -15,8 +15,6 @@
+   environment.corePackages = lib.mkForce [ ];
+   # Contains bash completions
+   nix.enable = lib.mkDefault false;
+-  # The fuse{,3} package contains a runtime dependency on bash.
+-  programs.fuse.enable = lib.mkDefault false;
+   documentation.man.man-db.enable = lib.mkDefault false;
+   # autovt depends on bash
+   console.enable = lib.mkDefault false;
+diff --git a/nixos/modules/programs/fuse.nix b/nixos/modules/programs/fuse.nix
+index e7e317d7ef9b..07026cbd33db 100644
+--- a/nixos/modules/programs/fuse.nix
++++ b/nixos/modules/programs/fuse.nix
+@@ -12,9 +12,7 @@ in
+   meta.maintainers = [ ];
+ 
+   options.programs.fuse = {
+-    enable = lib.mkEnableOption "fuse" // {
+-      default = true;
+-    };
++    enable = lib.mkEnableOption "fuse";
+ 
+     mountMax = lib.mkOption {
+       # In the C code it's an "int" (i.e. signed and at least 16 bit), but
