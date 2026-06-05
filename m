@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] publicsuffix-list: 0-unstable-2026-03-26 -> 0-unstable-2026-05-13
-Date: Fri, 05 Jun 2026 11:26:28 +0000
-Message-ID: <525559.merged.1780658788@nixpkgs.nixlore.dev>
-In-Reply-To: <525559@nixpkgs.nixlore.dev>
-References: <525559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gonic: make mpv dependency optional
+Date: Fri, 05 Jun 2026 12:06:11 +0000
+Message-ID: <525593.c4631392252@nixpkgs.nixlore.dev>
+In-Reply-To: <525593@nixpkgs.nixlore.dev>
+References: <525593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525559
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525593#issuecomment-4631392252
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 8161a9155d360c47bf3f454d65283aea84ba51a2.
+I understand. When doing the 0.21 update, mpv wasn't in the cache yet, and I noticed that it's pulling deno among other things, which is pretty heavy. Looking at [this](https://github.com/NixOS/nixpkgs/blob/5b05148328954d65995fcf531709c0f55689f514/pkgs/by-name/mp/mpv/package.nix#L37), maybe we can also override mpv by default to disable youtube support, which should significantly decrease the closure size.
