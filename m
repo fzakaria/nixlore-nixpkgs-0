@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seaweedfs: 4.24 -> 4.31
-Date: Fri, 05 Jun 2026 12:02:01 +0000
-Message-ID: <528356.c4631362830@nixpkgs.nixlore.dev>
-In-Reply-To: <528356@nixpkgs.nixlore.dev>
-References: <528356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.plant: 2026.5.1 -> 2026.6.0
+Date: Fri, 05 Jun 2026 12:04:30 +0000
+Message-ID: <528373.merged.1780661070@nixpkgs.nixlore.dev>
+In-Reply-To: <528373@nixpkgs.nixlore.dev>
+References: <528373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528356#issuecomment-4631362830
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528373
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that was expected. This is [already an issue](https://hydra.nixos.org/build/329484751/nixlog/2), and I was under the impression the latest release will sort this out. I don't have a darwin machine and doing back-and-forths here will take a lot of time. I'll merge this as-is if other maintainers don't object.
+Merged into master as 654727f8f7cef91bceb6c2d9e040bd49c7429e72.
