@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "martinholters" <martinholters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdf: 6.10.2 -> 6.12.2
-Date: Fri, 05 Jun 2026 06:17:59 +0000
-Message-ID: <526527.c4628779204@nixpkgs.nixlore.dev>
-In-Reply-To: <526527@nixpkgs.nixlore.dev>
-References: <526527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fwupd: allow fwupd-refresh user to refresh metadata via polkit
+Date: Fri, 05 Jun 2026 07:46:10 +0000
+Message-ID: <526476.c4629311151@nixpkgs.nixlore.dev>
+In-Reply-To: <526476@nixpkgs.nixlore.dev>
+References: <526476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526527#issuecomment-4628779204
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526476#issuecomment-4629311151
+X-GitHub-Login: martinholters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #528237
+> tested & works, fwupd-refresh triggered by the timer:
+
+It appears to me as if the error only triggers if an update is actually performed, if `Metadata is up to date; use --force to refresh again.` I do not see the `Failed to obtain auth` anyway. (Which is not to say this PR does not help, just that your verification may not be sufficient.)
