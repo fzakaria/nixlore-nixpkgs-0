@@ -1,15 +1,56 @@
-From: "joaquingatica" <joaquingatica@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gulp-cli: init at 3.1.0
-Date: Fri, 05 Jun 2026 14:37:46 +0000
-Message-ID: <528117.c4632713264@nixpkgs.nixlore.dev>
-In-Reply-To: <528117@nixpkgs.nixlore.dev>
-References: <528117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fuseiso: drop
+Date: Fri, 05 Jun 2026 14:38:56 +0000
+Message-ID: <528450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528117#issuecomment-4632713264
-X-GitHub-Login: joaquingatica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528450
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I'm actively using this derivation myself in my [macOS nix config](https://github.com/joaquingatica/nix-config/blob/main/home/joaquin/common/global/npm-packages/gulp-cli/default.nix).
+`fuseiso`: Last Update: 2013-04-26
+
+part of:
+- NixOS/nixpkgs/pull/521536
+- NixOS/nixpkgs/issues/526161
+
+@rkitover removing this from q4wine, since it's an optional dependency
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528450
+base-commit: f2906ec9010e916987746437e694df4108e2fe21
