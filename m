@@ -1,15 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.42 -> 0.0.44
-Date: Fri, 05 Jun 2026 07:52:14 +0000
-Message-ID: <527911.c4629358205@nixpkgs.nixlore.dev>
-In-Reply-To: <527911@nixpkgs.nixlore.dev>
-References: <527911@nixpkgs.nixlore.dev>
+Subject: Re: nixos/initrd-ssh.nix: host key name mangling incompatible with boot.initrd.secrets and systemd
+Date: Fri, 05 Jun 2026 08:05:25 +0000
+Message-ID: <528008.c4629451264@nixpkgs.nixlore.dev>
+In-Reply-To: <528008@nixpkgs.nixlore.dev>
+References: <528008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527911#issuecomment-4629358205
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528008#issuecomment-4629451264
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.0.44 released, will update in a bit
+I'm going to write a better test case for this and reopen this issue when I have a solid failing test.
