@@ -1,57 +1,52 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.azure-mgmt-datalake-analytics: modernize
-Date: Fri, 05 Jun 2026 07:22:24 +0000
-Message-ID: <528253.patch.6d9944055e79@nixpkgs.nixlore.dev>
-In-Reply-To: <528253@nixpkgs.nixlore.dev>
-References: <528253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trufflehog: 3.95.4 -> 3.95.5
+Date: Fri, 05 Jun 2026 07:23:25 +0000
+Message-ID: <528254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528253/commits/6d9944055e795006f4232c95bba6da66de4b2df2
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528254
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-mgmt-datalake-analytics/default.nix        | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Diff: https://github.com/trufflesecurity/trufflehog/compare/v3.95.4...v3.95.5
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-datalake-analytics/default.nix b/pkgs/development/python-modules/azure-mgmt-datalake-analytics/default.nix
-index e2cbeb1916b5..1e1ecd10b08a 100644
---- a/pkgs/development/python-modules/azure-mgmt-datalake-analytics/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-datalake-analytics/default.nix
-@@ -8,15 +8,17 @@
-   azure-mgmt-datalake-nspkg,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "azure-mgmt-datalake-analytics";
-   version = "0.6.0";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     extension = "zip";
--    sha256 = "0d64c4689a67d6138eb9ffbaff2eda2bace7d30b846401673183dcb42714de8f";
-+    hash = "sha256-DWTEaJpn1hOOuf+6/y7aK6zn0wuEZAFnMYPctCcU3o8=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -32,10 +34,12 @@ buildPythonPackage rec {
-   # has no tests
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "azure.mgmt.datalake.analytics" ];
-+
-   meta = {
-     description = "This is the Microsoft Azure Data Lake Analytics Management Client Library";
-     homepage = "https://github.com/Azure/azure-sdk-for-python";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ maxwilson ];
-   };
--}
-+})
+Changelog: https://github.com/trufflesecurity/trufflehog/releases/tag/v3.95.5
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528254
+base-commit: 3bda7c62ceac9fc54f4442992f234ae103ce061b
