@@ -1,46 +1,27 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.azure-mgmt-subscription: modernize
-Date: Fri, 05 Jun 2026 12:49:11 +0000
-Message-ID: <528396.patch.1d814e394840@nixpkgs.nixlore.dev>
-In-Reply-To: <528396@nixpkgs.nixlore.dev>
-References: <528396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] songrec: 0.6.7 -> 0.7.3; various miscellaneous improvement
+Date: Fri, 05 Jun 2026 12:49:37 +0000
+Message-ID: <528351.c4631684448@nixpkgs.nixlore.dev>
+In-Reply-To: <528351@nixpkgs.nixlore.dev>
+References: <528351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528396/commits/1d814e39484002d16f72430f4d1b530033489e24
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528351#issuecomment-4631684448
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-subscription/default.nix    | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-subscription/default.nix b/pkgs/development/python-modules/azure-mgmt-subscription/default.nix
-index 479b85db4af6..15dd01bb3b28 100644
---- a/pkgs/development/python-modules/azure-mgmt-subscription/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-subscription/default.nix
-@@ -11,13 +11,15 @@
-   isPy3k,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "azure-mgmt-subscription";
-   version = "3.1.1";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     extension = "zip";
-     hash = "sha256-TiVbTOm5JDV7uMUAmzyIogFNMgOySV4iVvoCe/hOgA4=";
-   };
-@@ -42,4 +44,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ maxwilson ];
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528351`
+Commit: `48675b5df37ff6ae53dd5ce6b7ad6e3bfe576223`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- songrec
