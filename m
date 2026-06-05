@@ -1,40 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django_6: 6.0.8 -> 6.1.1
-Date: Fri, 05 Jun 2026 18:09:58 +0000
-Message-ID: <528520.patch.9dbe07266243@nixpkgs.nixlore.dev>
-In-Reply-To: <528520@nixpkgs.nixlore.dev>
-References: <528520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/niri: pin defaultSession so GDM 50 stops bouncing to gnome-session
+Date: Fri, 05 Jun 2026 18:10:00 +0000
+Message-ID: <528521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528520/commits/9dbe07266243f671cc57206d862cac79d381f650
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528521
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django/6.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/django/6.nix b/pkgs/development/python-modules/django/6.nix
-index e50576c06853..1bf6ff170394 100644
---- a/pkgs/development/python-modules/django/6.nix
-+++ b/pkgs/development/python-modules/django/6.nix
-@@ -42,7 +42,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "django";
--  version = "6.0.8";
-+  version = "6.1.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -51,7 +51,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "django";
-     repo = "django";
-     tag = finalAttrs.version;
--    hash = "sha256-hQQMKa8YirrTAoCrW1nn3RqRXv0szLgeSOjeKxBfiSo=";
-+    hash = "sha256-jOshsS3ceWEJoxOuyUSEJvIPE5LLMrzMXEhVgX6wDPQ=";
-   };
- 
-   patches = [
+GDM 50 falls back to launching `gnome-session` as the user session command when both:
+
+- the user's AccountsService record at `/var/lib/AccountsService/users/$USER` has `Session=` empty, and
+- `services.displayManager.defaultSession` is unset.
+
+On a Niri-only machine `gnome-session` isn't installed, so the spawn fails with ENOENT:
+
+```
+gdm-wayland-session[…]: Gdm: could not start session: Failed to execute child process "gnome-session" (No such file or directory)
+gdm-wayland-session[…]: Unable to run session
+```
+
+and the user gets bounced straight back to the greeter, creating a login loop, easy to hit on a fresh install or whenever the AccountsService record gets reset.
+
+GDM 49 hit the same fallback path, but the gnome-session binary happened to be reachable so the greeter survived, and the user's first session pick from the picker got stashed in AccountsService. Subsequent logins read that field and worked. The tighter environment in GDM 50 broke that accidental save.
+
+This patch sets `services.displayManager.defaultSession = lib.mkDefault "niri"` inside the niri module. A Niri-only install now boots straight into the compositor; users running multiple session packages can still override.
+
+Related: #523332
+
+## Things done
+
+- Built locally on `release-26.05` with this change applied to the equivalent place in the release-branch module — boots cleanly into Niri from GDM 50 without any AccountsService manipulation.
+- [x] Built on platform(s)
+  - [x] x86_64-linux
+- [ ] For non-Linux: built on platform(s)
+- [ ] Tested, as applicable:
+  - [ ] NixOS test(s)
+  - [x] manual: GDM 50 + niri only, fresh AccountsService record (`Session=`)
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] 26.05 Release Notes (or backporting 25.05 and 25.11 Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking (n/a — this is a default that users can override)
+  - [x] (Module updates) Added a release notes entry if the change is significant (n/a — the option already exists, this just sets a sensible default)
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module (n/a)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+## Backport considerations
+
+Worth backporting to release-26.05 — the regression hits users on the current release.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528521
+base-commit: aac7828a486522a894e6895ac65495a2807b6848
