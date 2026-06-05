@@ -1,12 +1,12 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] factor: deploy script reports its path (fixes 0.101 compat) + setting 0.101 as the default
-Date: Fri, 05 Jun 2026 13:33:18 +0000
-Message-ID: <527945.rc3362972813@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2026 13:37:40 +0000
+Message-ID: <527945.rc3363000019@nixpkgs.nixlore.dev>
 In-Reply-To: <527945.rc3362351142@nixpkgs.nixlore.dev>
 References: <527945@nixpkgs.nixlore.dev> <527945.rc3362351142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527945#discussion_r3362972813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527945#discussion_r3363000019
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +      ! the definitions.icons vocab to copy-vocab-resources.
 > +      M: unix copy-file call-next-method ;
 
-https://github.com/NixOS/nix/blob/2.34.7/src/libstore/unix/build/linux-derivation-builder.cc#L116-L125
+https://github.com/factor/factor/blob/0.101/basis/io/directories/unix/unix.factor#L41-L43
 
-^ Nix’s blocking of setxattr
+^ `copy-file` to override
+
+https://github.com/factor/factor/blob/0.101/basis/io/files/info/unix/unix.factor#L175-L176
+
+^ syscall
