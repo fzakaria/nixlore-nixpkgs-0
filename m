@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "vernalan" <vernalan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: 3.51.2 -> 3.53.1
-Date: Thu, 04 Jun 2026 20:54:09 +0000
-Message-ID: <519724.c4626024808@nixpkgs.nixlore.dev>
-In-Reply-To: <519724@nixpkgs.nixlore.dev>
-References: <519724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] termrex: init at 1.0.2
+Date: Fri, 05 Jun 2026 01:09:12 +0000
+Message-ID: <519610.c4627272106@nixpkgs.nixlore.dev>
+In-Reply-To: <519610@nixpkgs.nixlore.dev>
+References: <519610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519724#issuecomment-4626024808
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519610#issuecomment-4627272106
+X-GitHub-Login: vernalan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While rebuild count is high there is a higher chance that packages are not as broken as on pure `staging`.
+Since there doesn't seem to be any interest in this package and merging it.
+I will be closing this issue. 
+No point in a stale pull request for a not so popular package.
