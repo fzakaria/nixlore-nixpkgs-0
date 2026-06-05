@@ -1,13 +1,13 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] budget-tracker.tui: init at 1.4.0
-Date: Fri, 05 Jun 2026 19:02:24 +0000
-Message-ID: <528531.c4634600951@nixpkgs.nixlore.dev>
-In-Reply-To: <528531@nixpkgs.nixlore.dev>
-References: <528531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop: 8.9.1 -> 8.13.0
+Date: Fri, 05 Jun 2026 19:02:28 +0000
+Message-ID: <528419.c4634601430@nixpkgs.nixlore.dev>
+In-Reply-To: <528419@nixpkgs.nixlore.dev>
+References: <528419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528531#issuecomment-4634600951
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528419#issuecomment-4634601430
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 528531`
-Commit: [`8376dc5d4a0586c22cd3a7396f72ebdbba115b52`](https://github.com/NixOS/nixpkgs/commit/8376dc5d4a0586c22cd3a7396f72ebdbba115b52) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8376dc5d4a0586c22cd3a7396f72ebdbba115b52..pull/528531/head))
-Merge: [`e7e07f7d9751656f3de8da4128d0c4577943f383`](https://github.com/NixOS/nixpkgs/commit/e7e07f7d9751656f3de8da4128d0c4577943f383)
+Command: `nixpkgs-review pr 528419`
+Commit: [`06a2d056aa11192bfd3b2c2914d5867bfa9f2360`](https://github.com/NixOS/nixpkgs/commit/06a2d056aa11192bfd3b2c2914d5867bfa9f2360) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/06a2d056aa11192bfd3b2c2914d5867bfa9f2360..pull/528419/head))
+Merge: [`9f15d8a50e300f7e2d3e7d47bc67b15bb66104ec`](https://github.com/NixOS/nixpkgs/commit/9f15d8a50e300f7e2d3e7d47bc67b15bb66104ec)
 
-Logs: https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/27033974814
+Logs: https://github.com/marcin-serwin/nixpkgs-review-gha/actions/runs/27032126143
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- budget-tracker-tui
+- signal-desktop
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- budget-tracker-tui
+- signal-desktop
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- budget-tracker-tui
+- signal-desktop
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- budget-tracker-tui
+- signal-desktop
