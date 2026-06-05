@@ -1,22 +1,37 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spsdk: drop
-Date: Fri, 05 Jun 2026 21:39:29 +0000
-Message-ID: <527947.rc3365525661@nixpkgs.nixlore.dev>
-In-Reply-To: <527947.patch.70912ace8f10@nixpkgs.nixlore.dev>
-References: <527947@nixpkgs.nixlore.dev> <527947.patch.70912ace8f10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gocryptfs: stop depending on fuse
+Date: Fri, 05 Jun 2026 21:39:33 +0000
+Message-ID: <527732.c4635731517@nixpkgs.nixlore.dev>
+In-Reply-To: <527732@nixpkgs.nixlore.dev>
+References: <527732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527947#discussion_r3365525661
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527732#issuecomment-4635731517
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -583,6 +583,7 @@ mapAliases {
->    sphinxcontrib_httpdomain = throw "'sphinxcontrib_httpdomain' has been renamed to/replaced by 'sphinxcontrib-httpdomain'"; # Converted to throw 2025-10-29
->    sphinxcontrib_newsfeed = throw "'sphinxcontrib_newsfeed' has been renamed to/replaced by 'sphinxcontrib-newsfeed'"; # Converted to throw 2025-10-29
->    sphinxcontrib_plantuml = throw "'sphinxcontrib_plantuml' has been renamed to/replaced by 'sphinxcontrib-plantuml'"; # Converted to throw 2025-10-29
-> +  spsdk = throw "'spsdk' has been removed as it was broken and unmaintained"; # Added 2026-06-04
+## `nixpkgs-review` result
 
-Usually, when we mention "unmaintained" here, we refer to the state of the upstream project, not the nixpkgs derivation.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527732 --additional-package nixosTests.gocryptfs`
+Commit: `063b1b777bbb0edae739e07e5aa1cc9b8881f508`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.gocryptfs
+
+  :white_check_mark: 7 packages built:
+
+- backintime
+- backintime-common
+- cryptor
+- gocryptfs
+- kdePackages.plasma-vault
+- sirikali
+- vaults
