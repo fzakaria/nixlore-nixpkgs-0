@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Patrizio Bekerle" <patrizio@bekerle.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] proton-authenticator: add maintainer
-Date: Fri, 05 Jun 2026 20:03:04 +0000
-Message-ID: <528553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proton-authenticator: add maintainer
+Date: Fri, 05 Jun 2026 20:03:05 +0000
+Message-ID: <528553.patch.c0987120f88d@nixpkgs.nixlore.dev>
+In-Reply-To: <528553@nixpkgs.nixlore.dev>
+References: <528553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528553/commits/c0987120f88de396c2fcbd32837d4108428997bb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #527707.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Patrizio Bekerle <patrizio@bekerle.com>
+(cherry picked from commit ae6296ca6ef364c59489c60d90717b376384f368)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528553
-base-commit: 83888082fece37b71123f4ac3b8c53f8ffa28e62
+ pkgs/by-name/pr/proton-authenticator/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pr/proton-authenticator/package.nix b/pkgs/by-name/pr/proton-authenticator/package.nix
+index afadfbc8117e..8fc075dab199 100644
+--- a/pkgs/by-name/pr/proton-authenticator/package.nix
++++ b/pkgs/by-name/pr/proton-authenticator/package.nix
+@@ -47,7 +47,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     description = "Two-factor authentication manager with optional sync";
+     homepage = "https://proton.me/authenticator";
+     license = lib.licenses.unfree; # source not yet published
+-    maintainers = with lib.maintainers; [ felschr ];
++    maintainers = with lib.maintainers; [
++      felschr
++      pbek
++    ];
+     platforms = [ "x86_64-linux" ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     mainProgram = "proton-authenticator";
