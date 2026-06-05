@@ -1,17 +1,27 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: balatro
-Date: Fri, 05 Jun 2026 20:26:47 +0000
-Message-ID: <527857.c4635252072@nixpkgs.nixlore.dev>
-In-Reply-To: <527857@nixpkgs.nixlore.dev>
-References: <527857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gocryptfs: stop depending on fuse
+Date: Fri, 05 Jun 2026 21:03:28 +0000
+Message-ID: <527732.c4635505305@nixpkgs.nixlore.dev>
+In-Reply-To: <527732@nixpkgs.nixlore.dev>
+References: <527732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527857#issuecomment-4635252072
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527732#issuecomment-4635505305
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still don't understand.  Seems like there are a bunch of people in these two threads that do.
+## `nixpkgs-review` result
 
-Feels weird for this bug to be filed now when it's been in nixpkgs for like 6 months.  Did something change that's causing an issue?  Are you trying to use it without setting `src` and nobody's done that before?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527732 --package nixosTests.gocryptfs`
+Commit: `063b1b777bbb0edae739e07e5aa1cc9b8881f508`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.gocryptfs
