@@ -1,23 +1,48 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/fuse: disable by default
-Date: Fri, 05 Jun 2026 21:57:27 +0000
-Message-ID: <528369.c4635872835@nixpkgs.nixlore.dev>
-In-Reply-To: <528369@nixpkgs.nixlore.dev>
-References: <528369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyjj: fix build
+Date: Fri, 05 Jun 2026 21:58:00 +0000
+Message-ID: <528551.c4635876434@nixpkgs.nixlore.dev>
+In-Reply-To: <528551@nixpkgs.nixlore.dev>
+References: <528551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528369#issuecomment-4635872835
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528551#issuecomment-4635876434
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> gocryptfs @prusnak @flokli
-> 
->     * enabled fuse in the test, maybe you'd want `programs.gocryptfs` instead?
+## `nixpkgs-review` result
 
-It might be a bit excessive to do new `programs.*` for everything that uses fuse.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I guess it's fair to assume most interactive graphical systems get fuse enabled (via gvfs, flatpak etc) anyways, and for those who don't, users can interpret the error messages and quickly realize they need to enable fuse. The same applies to quickly `nix-shell`ing in any fuse tool on a system without it enabled.
+Command: `nixpkgs-review pr 528551`
+Commit: `b8f7257d1597b2f64d154b4eadcb4d8e7b0e5105`
 
-Can we check things on the Plasma equivalent, and enable it for KDE users as well?
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazyjj
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazyjj
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lazyjj
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lazyjj
