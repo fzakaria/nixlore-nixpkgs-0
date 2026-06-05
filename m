@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-proxy: 0.71.4 -> 0.72.0
-Date: Fri, 05 Jun 2026 18:10:08 +0000
-Message-ID: <528522.patch.c5f54899cf8d@nixpkgs.nixlore.dev>
-In-Reply-To: <528522@nixpkgs.nixlore.dev>
-References: <528522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] t3code: upgraded to v0.0.25 with new code-cursor support
+Date: Fri, 05 Jun 2026 18:11:19 +0000
+Message-ID: <528523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528522/commits/c5f54899cf8da0080b2f4b3cec67b5bc2e644b51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528523
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netbird/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This release adds upstream Cursor support and requires packaging updates because upstream now uses pnpm for dependency installation/build orchestration.
 
-diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
-index 9b054b132adf..99a0e1280222 100644
---- a/pkgs/by-name/ne/netbird/package.nix
-+++ b/pkgs/by-name/ne/netbird/package.nix
-@@ -73,16 +73,16 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "netbird-${componentName}";
--  version = "0.71.4";
-+  version = "0.72.0";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "netbird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-e/fe4wEjz7apA5RZ4nGIaunp0+5NVH4yMHK/l/MfcWI=";
-+    hash = "sha256-oRTlmel05Y61NmPojiV9eJvvPR+SsnESh6FLez448Ws=";
-   };
- 
--  vendorHash = "sha256-NeZuj9o2yu5di+6jbNqCnAw0fI55GA5Otmr77c08QFc=";
-+  vendorHash = "sha256-gxSf2X7IsZecvfM2xGE5Y1jZgvaKaRG780MRkZKFkHg=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional (componentName == "ui") pkg-config;
- 
+Changelog: https://github.com/pingdotgg/t3code/releases/tag/v0.0.25
+
+Automation disclosure: AI assistance was used to prepare this package update and PR description; the resulting package was locally built and smoke-tested.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528523
+base-commit: 96ee178e9b65cdb8097f0f6e8d9ff8d9d23f324a
