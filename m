@@ -1,38 +1,21 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i7z: refactor
-Date: Fri, 05 Jun 2026 16:29:14 +0000
-Message-ID: <528490.c4633517096@nixpkgs.nixlore.dev>
-In-Reply-To: <528490@nixpkgs.nixlore.dev>
-References: <528490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.submoduleWith: add `apply` option
+Date: Fri, 05 Jun 2026 16:30:24 +0000
+Message-ID: <528474.c4633524320@nixpkgs.nixlore.dev>
+In-Reply-To: <528474@nixpkgs.nixlore.dev>
+References: <528474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528490#issuecomment-4633517096
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528474#issuecomment-4633524320
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I'm not sure I'd call that an anti-pattern, although I agree it can introduce footguns.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Canonicalizations are good. Logic for a backcompat also acceptable. More of a use sensibly kind of situation imo.
 
-Command: `nixpkgs-review pr 528490`
-Commit: [`5d7a6d80889cc75da7163a2467d244802b27f402`](https://github.com/NixOS/nixpkgs/commit/5d7a6d80889cc75da7163a2467d244802b27f402) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d7a6d80889cc75da7163a2467d244802b27f402..pull/528490/head))
-Merge: [`9b766673e29a10fcb705892f0d145a692e0f4064`](https://github.com/NixOS/nixpkgs/commit/9b766673e29a10fcb705892f0d145a692e0f4064)
+Wouldn't https://github.com/NixOS/nixpkgs/pull/163601 solve this, with the added benefit of no overhead in the common case of no `apply`?
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/27026748554
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- i7z
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+I haven't really pushed for it because usually option `apply` gets the job done, but if we want this feature, I think it should be general like that.
