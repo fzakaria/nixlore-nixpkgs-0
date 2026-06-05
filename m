@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.appnope: migrate to pyproject
-Date: Fri, 05 Jun 2026 02:54:36 +0000
-Message-ID: <528193.closed.1780628076@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2026 02:54:37 +0000
+Message-ID: <528193.reopened.1780628077@nixpkgs.nixlore.dev>
 In-Reply-To: <528193@nixpkgs.nixlore.dev>
 References: <528193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
