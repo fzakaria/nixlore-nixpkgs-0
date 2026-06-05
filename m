@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-ost: 1.1.9 -> 1.1.10
-Date: Fri, 05 Jun 2026 19:55:53 +0000
-Message-ID: <528123.r4439220339@nixpkgs.nixlore.dev>
-In-Reply-To: <528123@nixpkgs.nixlore.dev>
-References: <528123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpmConfigHook: add support for __structuredAttrs = true
+Date: Fri, 05 Jun 2026 19:56:06 +0000
+Message-ID: <528517.rc3365029556@nixpkgs.nixlore.dev>
+In-Reply-To: <528517.patch.4fb02c0c8fec@nixpkgs.nixlore.dev>
+References: <528517@nixpkgs.nixlore.dev> <528517.patch.4fb02c0c8fec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528123#pullrequestreview-4439220339
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528517#discussion_r3365029556
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
+> @@ -71,9 +71,12 @@ pnpmConfigHook() {
+> [...]
+> -    if [[ -n "$pnpmWorkspaces" ]]; then
+> -        local IFS=" "
+> -        for ws in $pnpmWorkspaces; do
+> +
+> +    local -a pnpmWorkspacesArray
+> +    concatTo pnpmWorkspacesArray pnpmWorkspaces
+> +
+> +    if [[ "${#pnpmWorkspacesArray[@]}" -gt 0 ]]; then
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Isn't this check redundant?
