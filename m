@@ -1,70 +1,100 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.libusbsio: 2.1.13 -> 2.2.0
-Date: Fri, 05 Jun 2026 20:45:34 +0000
-Message-ID: <528570.patch.e7c25c0b3a53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.spsdk: 3.6.0 -> 3.9.0
+Date: Fri, 05 Jun 2026 20:45:35 +0000
+Message-ID: <528570.patch.0fc34fd699b9@nixpkgs.nixlore.dev>
 In-Reply-To: <528570@nixpkgs.nixlore.dev>
 References: <528570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528570/commits/e7c25c0b3a53e831f57f20086ba86d50e8c73bcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528570/commits/0fc34fd699b9e5e3348213e2cb24928106657794
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/libusbsio/default.nix      | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+Diff: https://github.com/nxp-mcuxpresso/spsdk/compare/v3.6.0...v3.9.0
 
-diff --git a/pkgs/development/python-modules/libusbsio/default.nix b/pkgs/development/python-modules/libusbsio/default.nix
-index 5255924f6526..b4ff453b8be1 100644
---- a/pkgs/development/python-modules/libusbsio/default.nix
-+++ b/pkgs/development/python-modules/libusbsio/default.nix
-@@ -3,18 +3,19 @@
-   buildPythonPackage,
-   fetchPypi,
-   libusbsio,
-+  setuptools,
+Changelog: https://github.com/nxp-mcuxpresso/spsdk/blob/v3.9.0/docs/release_notes.rst
+---
+ .../python-modules/spsdk/default.nix          | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spsdk/default.nix b/pkgs/development/python-modules/spsdk/default.nix
+index 7756631eaee8..ac6ad10303c7 100644
+--- a/pkgs/development/python-modules/spsdk/default.nix
++++ b/pkgs/development/python-modules/spsdk/default.nix
+@@ -11,6 +11,7 @@
+   asn1crypto,
+   bincopy,
+   bitstring,
++  chardet,
+   click,
+   click-command-tree,
+   click-option-group,
+@@ -48,24 +49,19 @@
+   writableTmpDirAsHomeHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "libusbsio";
--  format = "setuptools";
--  version = "2.1.13";
-   # If the versions come back into sync switch back to inheriting from c lib
-   # inherit (libusbsio) version;
-+  version = "2.2.0";
-+  pyproject = true;
+   pname = "spsdk";
+-  version = "3.6.0";
++  version = "3.9.0";
+   pyproject = true;
++  __structuredAttrs = true;
  
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-3xudSyqfXq3wsFdOgBeGK1nSY0NZjx9UhmTqbQGXWyU=";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-zs4LXyTQzrUrepp4ZEI+0rEq5F1BAXFmGaE85KLIqwA=";
+   src = fetchFromGitHub {
+     owner = "nxp-mcuxpresso";
+     repo = "spsdk";
+-    tag = "v${version}";
+-    hash = "sha256-eylowyX4ERXSYuhc/Gy4UEqRSG1GjmeRMJdR0mY5E9I=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-eA18DvQ0IIZtseJXXXMiFYkaOwBIhVXNaWiAObIj55I=";
    };
  
-   # The source includes both the python module directly and also prebuilt binaries
-@@ -22,9 +23,15 @@ buildPythonPackage rec {
-   postPatch = ''
-     rm -rf libusbsio/bin
-     substituteInPlace libusbsio/libusbsio.py \
--        --replace "dllpath = LIBUSBSIO._lookup_dll_path(dfltdir, dllname)" 'dllpath = "${libusbsio}/lib/" + dllname'
-+        --replace-fail \
-+          "dllpath = LIBUSBSIO._lookup_dll_path(dfltdir, dllname)" \
-+          'dllpath = "${lib.getLib libusbsio}/lib/" + dllname'
-   '';
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools>=72.1,<74" "setuptools" \
+-      --replace-fail "setuptools_scm<8.2" "setuptools_scm"
+-  '';
+-
+   build-system = [
+     setuptools
+     setuptools-scm
+@@ -78,6 +74,7 @@ buildPythonPackage rec {
+     "packaging"
+     "prettytable"
+     "requests"
++    "ruamel.yaml.clib"
+     "setuptools_scm"
+     "typing-extensions"
+   ];
+@@ -92,6 +89,7 @@ buildPythonPackage rec {
+     asn1crypto
+     bincopy
+     bitstring
++    chardet
+     click
+     click-command-tree
+     click-option-group
+@@ -139,10 +137,13 @@ buildPythonPackage rec {
  
-+  build-system = [
-+    setuptools
-+  ];
+     # Attempts to access /run
+     "test_nxpimage_famode_export_cli"
 +
-   buildInputs = [ libusbsio ];
++    # spsdk.exceptions.SPSDKValueError: SPSDK: The EC curve with name 'sect163k1' is not supported
++    "test_keys_generation_ec"
+   ];
  
-   doCheck = false; # they require a device to be connected over USB
-@@ -38,4 +45,4 @@ buildPythonPackage rec {
-     maintainers = [
+   meta = {
+-    changelog = "https://github.com/nxp-mcuxpresso/spsdk/blob/${src.tag}/docs/release_notes.rst";
++    changelog = "https://github.com/nxp-mcuxpresso/spsdk/blob/${finalAttrs.src.tag}/docs/release_notes.rst";
+     description = "NXP Secure Provisioning SDK";
+     homepage = "https://github.com/nxp-mcuxpresso/spsdk";
+     license = lib.licenses.bsd3;
+@@ -150,4 +151,4 @@ buildPythonPackage rec {
      ];
+     mainProgram = "spsdk";
    };
 -}
 +})
