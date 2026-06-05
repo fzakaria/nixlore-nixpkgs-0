@@ -1,13 +1,13 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.azure-mgmt-nspkg: migrate to pyproject
-Date: Fri, 05 Jun 2026 14:19:41 +0000
-Message-ID: <528389.c4632559705@nixpkgs.nixlore.dev>
-In-Reply-To: <528389@nixpkgs.nixlore.dev>
-References: <528389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mo-viewer: init at 1.6.1
+Date: Fri, 05 Jun 2026 14:20:21 +0000
+Message-ID: <528423.c4632564482@nixpkgs.nixlore.dev>
+In-Reply-To: <528423@nixpkgs.nixlore.dev>
+References: <528423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528389#issuecomment-4632559705
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528423#issuecomment-4632564482
+X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,551 +16,84 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 528389`
-Commit: [`ce05f1eaaffb6da15d788a6939b549cf1c420bab`](https://github.com/NixOS/nixpkgs/commit/ce05f1eaaffb6da15d788a6939b549cf1c420bab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce05f1eaaffb6da15d788a6939b549cf1c420bab..pull/528389/head))
-Merge: [`f054f22bfb652e8df62ce1260683ce197c74be9d`](https://github.com/NixOS/nixpkgs/commit/f054f22bfb652e8df62ce1260683ce197c74be9d)
+Command: `nixpkgs-review pr 528423`
+Commit: [`20d5946303c6fb3f4332fcff8fe7acfe15a67077`](https://github.com/NixOS/nixpkgs/commit/20d5946303c6fb3f4332fcff8fe7acfe15a67077) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/20d5946303c6fb3f4332fcff8fe7acfe15a67077..pull/528423/head))
+Merge: [`2ccb7022b3a2459b01bf2554477c55d100ec73aa`](https://github.com/NixOS/nixpkgs/commit/2ccb7022b3a2459b01bf2554477c55d100ec73aa)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27015643167
+Logs: https://github.com/ryota2357/nixpkgs-review-gha/actions/runs/27019853627
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- azure-cli-extensions.cloud-service
-- azure-cli-extensions.cloud-service.dist
-
-  :white_check_mark: 72 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- barman
-- barman.dist
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- prowler
-- prowler.dist
-- python313Packages.azure-mgmt-commerce
-- python313Packages.azure-mgmt-commerce.dist
-- python313Packages.azure-mgmt-common
-- python313Packages.azure-mgmt-common.dist
-- python313Packages.azure-mgmt-compute
-- python313Packages.azure-mgmt-compute.dist
-- python313Packages.azure-mgmt-consumption
-- python313Packages.azure-mgmt-consumption.dist
-- python313Packages.azure-mgmt-datalake-analytics
-- python313Packages.azure-mgmt-datalake-analytics.dist
-- python313Packages.azure-mgmt-datalake-nspkg
-- python313Packages.azure-mgmt-datalake-nspkg.dist
-- python313Packages.azure-mgmt-datalake-store
-- python313Packages.azure-mgmt-datalake-store.dist
-- python313Packages.azure-mgmt-devspaces
-- python313Packages.azure-mgmt-devspaces.dist
-- python313Packages.azure-mgmt-iothubprovisioningservices
-- python313Packages.azure-mgmt-iothubprovisioningservices.dist
-- python313Packages.azure-mgmt-machinelearningcompute
-- python313Packages.azure-mgmt-machinelearningcompute.dist
-- python313Packages.azure-mgmt-managementpartner
-- python313Packages.azure-mgmt-managementpartner.dist
-- python313Packages.azure-mgmt-notificationhubs
-- python313Packages.azure-mgmt-notificationhubs.dist
-- python313Packages.azure-mgmt-nspkg
-- python313Packages.azure-mgmt-nspkg.dist
-- python313Packages.azure-mgmt-resource
-- python313Packages.azure-mgmt-resource.dist
-- python313Packages.azure-mgmt-storage
-- python313Packages.azure-mgmt-storage.dist
-- python314Packages.azure-mgmt-commerce
-- python314Packages.azure-mgmt-commerce.dist
-- python314Packages.azure-mgmt-common
-- python314Packages.azure-mgmt-common.dist
-- python314Packages.azure-mgmt-compute
-- python314Packages.azure-mgmt-compute.dist
-- python314Packages.azure-mgmt-consumption
-- python314Packages.azure-mgmt-consumption.dist
-- python314Packages.azure-mgmt-datalake-analytics
-- python314Packages.azure-mgmt-datalake-analytics.dist
-- python314Packages.azure-mgmt-datalake-nspkg
-- python314Packages.azure-mgmt-datalake-nspkg.dist
-- python314Packages.azure-mgmt-datalake-store
-- python314Packages.azure-mgmt-datalake-store.dist
-- python314Packages.azure-mgmt-devspaces
-- python314Packages.azure-mgmt-devspaces.dist
-- python314Packages.azure-mgmt-iothubprovisioningservices
-- python314Packages.azure-mgmt-iothubprovisioningservices.dist
-- python314Packages.azure-mgmt-machinelearningcompute
-- python314Packages.azure-mgmt-machinelearningcompute.dist
-- python314Packages.azure-mgmt-managementpartner
-- python314Packages.azure-mgmt-managementpartner.dist
-- python314Packages.azure-mgmt-notificationhubs
-- python314Packages.azure-mgmt-notificationhubs.dist
-- python314Packages.azure-mgmt-nspkg
-- python314Packages.azure-mgmt-nspkg.dist
-- python314Packages.azure-mgmt-resource
-- python314Packages.azure-mgmt-resource.dist
-- python314Packages.azure-mgmt-storage
-- python314Packages.azure-mgmt-storage.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
-
----
-
-Error logs: `x86_64-linux`
-
-azure-cli-extensions.cloud-service
-<pre>Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-Executing wheelUnpackPhase
-Finished executing wheelUnpackPhase
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for cloud_service-1.0.1-py3-none-any.whl
-  - azure-mgmt-compute~=33.0.0 not satisfied by version 37.1.0
-  - azure-mgmt-compute~=33.0.0 not satisfied by version 37.1.0</pre>
+- mo-viewer
 
 ---
 ### `aarch64-linux`
 
-  :x: 4 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- azure-cli-extensions.cloud-service
-- azure-cli-extensions.cloud-service.dist
-- barman
-- barman.dist
-
-  :white_check_mark: 69 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- prowler
-- prowler.dist
-- python313Packages.azure-mgmt-commerce
-- python313Packages.azure-mgmt-commerce.dist
-- python313Packages.azure-mgmt-common
-- python313Packages.azure-mgmt-common.dist
-- python313Packages.azure-mgmt-compute
-- python313Packages.azure-mgmt-compute.dist
-- python313Packages.azure-mgmt-consumption
-- python313Packages.azure-mgmt-consumption.dist
-- python313Packages.azure-mgmt-datalake-analytics
-- python313Packages.azure-mgmt-datalake-analytics.dist
-- python313Packages.azure-mgmt-datalake-nspkg
-- python313Packages.azure-mgmt-datalake-nspkg.dist
-- python313Packages.azure-mgmt-datalake-store
-- python313Packages.azure-mgmt-datalake-store.dist
-- python313Packages.azure-mgmt-devspaces
-- python313Packages.azure-mgmt-devspaces.dist
-- python313Packages.azure-mgmt-iothubprovisioningservices
-- python313Packages.azure-mgmt-iothubprovisioningservices.dist
-- python313Packages.azure-mgmt-machinelearningcompute
-- python313Packages.azure-mgmt-machinelearningcompute.dist
-- python313Packages.azure-mgmt-managementpartner
-- python313Packages.azure-mgmt-managementpartner.dist
-- python313Packages.azure-mgmt-notificationhubs
-- python313Packages.azure-mgmt-notificationhubs.dist
-- python313Packages.azure-mgmt-nspkg
-- python313Packages.azure-mgmt-nspkg.dist
-- python313Packages.azure-mgmt-resource
-- python313Packages.azure-mgmt-resource.dist
-- python313Packages.azure-mgmt-storage
-- python313Packages.azure-mgmt-storage.dist
-- python314Packages.azure-mgmt-commerce
-- python314Packages.azure-mgmt-commerce.dist
-- python314Packages.azure-mgmt-common
-- python314Packages.azure-mgmt-common.dist
-- python314Packages.azure-mgmt-compute
-- python314Packages.azure-mgmt-compute.dist
-- python314Packages.azure-mgmt-consumption
-- python314Packages.azure-mgmt-consumption.dist
-- python314Packages.azure-mgmt-datalake-analytics
-- python314Packages.azure-mgmt-datalake-analytics.dist
-- python314Packages.azure-mgmt-datalake-nspkg
-- python314Packages.azure-mgmt-datalake-nspkg.dist
-- python314Packages.azure-mgmt-datalake-store
-- python314Packages.azure-mgmt-datalake-store.dist
-- python314Packages.azure-mgmt-devspaces
-- python314Packages.azure-mgmt-devspaces.dist
-- python314Packages.azure-mgmt-iothubprovisioningservices
-- python314Packages.azure-mgmt-iothubprovisioningservices.dist
-- python314Packages.azure-mgmt-machinelearningcompute
-- python314Packages.azure-mgmt-machinelearningcompute.dist
-- python314Packages.azure-mgmt-managementpartner
-- python314Packages.azure-mgmt-managementpartner.dist
-- python314Packages.azure-mgmt-notificationhubs
-- python314Packages.azure-mgmt-notificationhubs.dist
-- python314Packages.azure-mgmt-nspkg
-- python314Packages.azure-mgmt-nspkg.dist
-- python314Packages.azure-mgmt-resource
-- python314Packages.azure-mgmt-resource.dist
-- python314Packages.azure-mgmt-storage
-- python314Packages.azure-mgmt-storage.dist
-
----
-
-Error logs: `aarch64-linux`
-
-azure-cli-extensions.cloud-service
-<pre>Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-Executing wheelUnpackPhase
-Finished executing wheelUnpackPhase
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for cloud_service-1.0.1-py3-none-any.whl
-  - azure-mgmt-compute~=33.0.0 not satisfied by version 37.1.0
-  - azure-mgmt-compute~=33.0.0 not satisfied by version 37.1.0</pre>
-
-barman
-<pre>tests/test_cloud.py: 10 warnings
-  /build/source/barman/cloud.py:1126: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
-    tf.extractall(path=dst)
-
-tests/test_cloud.py::TestCloudTarUploader::test_add[None]
-tests/test_cloud.py::TestCloudTarUploader::test_add[bz2]
-tests/test_cloud.py::TestCloudTarUploader::test_add[gz]
-tests/test_cloud.py::TestCloudTarUploader::test_add[snappy]
-tests/test_cloud.py::TestCloudTarUploader::test_add[lz4]
-  /build/source/tests/test_cloud.py:4507: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
-    tf.extractall(path=dest_path)
-
-tests/test_server.py: 18 warnings
-  /build/source/barman/server.py:3308: DeprecationWarning: &#x27;maxsplit&#x27; is passed as positional argument
-    checksum, path = re.split(r&quot; [* ]&quot;, line, 1)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_postgres.py::TestPostgresKeepAlive::test_thread_is_always_terminated - AssertionError: assert True is False
-=== 1 failed, 3009 passed, 1 skipped, 13 deselected, 126 warnings in 54.70s ====</pre>
+- mo-viewer
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :x: 6 packages failed to build:
+  :x: 1 package failed to build:
 
-- azure-cli-extensions.cloud-service
-- azure-cli-extensions.cloud-service.dist
-- barman
-- barman.dist
-- pgadmin4
-- pgadmin4.dist
-
-  :white_check_mark: 66 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- python313Packages.azure-mgmt-commerce
-- python313Packages.azure-mgmt-commerce.dist
-- python313Packages.azure-mgmt-common
-- python313Packages.azure-mgmt-common.dist
-- python313Packages.azure-mgmt-compute
-- python313Packages.azure-mgmt-compute.dist
-- python313Packages.azure-mgmt-consumption
-- python313Packages.azure-mgmt-consumption.dist
-- python313Packages.azure-mgmt-datalake-analytics
-- python313Packages.azure-mgmt-datalake-analytics.dist
-- python313Packages.azure-mgmt-datalake-nspkg
-- python313Packages.azure-mgmt-datalake-nspkg.dist
-- python313Packages.azure-mgmt-datalake-store
-- python313Packages.azure-mgmt-datalake-store.dist
-- python313Packages.azure-mgmt-devspaces
-- python313Packages.azure-mgmt-devspaces.dist
-- python313Packages.azure-mgmt-iothubprovisioningservices
-- python313Packages.azure-mgmt-iothubprovisioningservices.dist
-- python313Packages.azure-mgmt-machinelearningcompute
-- python313Packages.azure-mgmt-machinelearningcompute.dist
-- python313Packages.azure-mgmt-managementpartner
-- python313Packages.azure-mgmt-managementpartner.dist
-- python313Packages.azure-mgmt-notificationhubs
-- python313Packages.azure-mgmt-notificationhubs.dist
-- python313Packages.azure-mgmt-nspkg
-- python313Packages.azure-mgmt-nspkg.dist
-- python313Packages.azure-mgmt-resource
-- python313Packages.azure-mgmt-resource.dist
-- python313Packages.azure-mgmt-storage
-- python313Packages.azure-mgmt-storage.dist
-- python314Packages.azure-mgmt-commerce
-- python314Packages.azure-mgmt-commerce.dist
-- python314Packages.azure-mgmt-common
-- python314Packages.azure-mgmt-common.dist
-- python314Packages.azure-mgmt-compute
-- python314Packages.azure-mgmt-compute.dist
-- python314Packages.azure-mgmt-consumption
-- python314Packages.azure-mgmt-consumption.dist
-- python314Packages.azure-mgmt-datalake-analytics
-- python314Packages.azure-mgmt-datalake-analytics.dist
-- python314Packages.azure-mgmt-datalake-nspkg
-- python314Packages.azure-mgmt-datalake-nspkg.dist
-- python314Packages.azure-mgmt-datalake-store
-- python314Packages.azure-mgmt-datalake-store.dist
-- python314Packages.azure-mgmt-devspaces
-- python314Packages.azure-mgmt-devspaces.dist
-- python314Packages.azure-mgmt-iothubprovisioningservices
-- python314Packages.azure-mgmt-iothubprovisioningservices.dist
-- python314Packages.azure-mgmt-machinelearningcompute
-- python314Packages.azure-mgmt-machinelearningcompute.dist
-- python314Packages.azure-mgmt-managementpartner
-- python314Packages.azure-mgmt-managementpartner.dist
-- python314Packages.azure-mgmt-notificationhubs
-- python314Packages.azure-mgmt-notificationhubs.dist
-- python314Packages.azure-mgmt-nspkg
-- python314Packages.azure-mgmt-nspkg.dist
-- python314Packages.azure-mgmt-resource
-- python314Packages.azure-mgmt-resource.dist
-- python314Packages.azure-mgmt-storage
-- python314Packages.azure-mgmt-storage.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
+- mo-viewer
 
 ---
 
-Error logs: `x86_64-darwin`
-
-azure-cli-extensions.cloud-service
-<pre>Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-Executing wheelUnpackPhase
-Finished executing wheelUnpackPhase
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for cloud_service-1.0.1-py3-none-any.whl
-  - azure-mgmt-compute~=33.0.0 not satisfied by version 37.1.0
-  - azure-mgmt-compute~=33.0.0 not satisfied by version 37.1.0</pre>
-
-barman
-<pre>tests/test_cloud.py: 10 warnings
-  /nix/build/nix-11488-2039140453/source/barman/cloud.py:1126: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
-    tf.extractall(path=dst)
-
-tests/test_cloud.py::TestCloudTarUploader::test_add[None]
-tests/test_cloud.py::TestCloudTarUploader::test_add[bz2]
-tests/test_cloud.py::TestCloudTarUploader::test_add[gz]
-tests/test_cloud.py::TestCloudTarUploader::test_add[snappy]
-tests/test_cloud.py::TestCloudTarUploader::test_add[lz4]
-  /nix/build/nix-11488-2039140453/source/tests/test_cloud.py:4507: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
-    tf.extractall(path=dest_path)
-
-tests/test_server.py: 18 warnings
-  /nix/build/nix-11488-2039140453/source/barman/server.py:3308: DeprecationWarning: &#x27;maxsplit&#x27; is passed as positional argument
-    checksum, path = re.split(r&quot; [* ]&quot;, line, 1)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_fs.py::TestUnixLocalCommand::test_get_path_device_number - barman.exceptions.FsOperationFailed: Failed to get file mode for /nix/build...
-= 1 failed, 3008 passed, 1 skipped, 14 deselected, 126 warnings in 247.97s (0:04:07) =</pre>
-
-pgadmin4
-<pre>➤ YN0000: │ /nix/build/nix-11488-2039140477/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: README.md
-➤ YN0000: │ /nix/build/nix-11488-2039140477/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: lib/bundle.js
-➤ YN0000: │ /nix/build/nix-11488-2039140477/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: lib/bundle.js.map
-➤ YN0000: │ /nix/build/nix-11488-2039140477/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: lib/index.d.ts
-➤ YN0000: │ /nix/build/nix-11488-2039140477/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: lib/index.js
-➤ YN0000: │ /nix/build/nix-11488-2039140477/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: lib/index.js.map
-➤ YN0000: │ /nix/build/nix-11488-2039140477/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: lib/styles.css
-➤ YN0000: │ /nix/build/nix-11488-2039140477/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: lib/styles.css.map
-➤ YN0000: │ /nix/build/nix-11488-2039140477/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: package.json
-➤ YN0000: │ /nix/build/nix-11488-2039140477/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: Package archive generated in /nix/build/nix-11488-2039140477/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4/package.tgz
-➤ YN0000: │ /nix/build/nix-11488-2039140477/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: Done in 0s 376ms
-➤ YN0000: └ Completed in 14s 782ms
-➤ YN0000: ┌ Link step
-(node:65549) Warning: File descriptor 18 closed but not opened in unmanaged mode
-(Use `node --trace-warnings ...` to show where the warning was created)
-➤ 8;;https://yarnpkg.com/advanced/error-codes#yn0001---exceptionYN00018;;: │ AggregateError: While persisting /nix/build/nix-11488-2039140477/source/web/.yarn/cache/@babel-core-npm-7.29.0-a74bfc561b-5127d2e8e8.zip/node_modules/@babel/core/ -&gt; /nix/build/nix-11488-2039140477/source/web/node_modules/@babel/core EBADF: bad file descriptor, write
-    at node:fs:2293:20
-    at FSReqCallback.oncomplete (node:fs:185:23)
-➤ YN0000: └ Completed in 4s 763ms
-➤ YN0000: · Failed with errors in 21s 42ms</pre>
+mo-viewer
+<pre>    server_test.go:1723: timed out waiting for stale files to be removed
+2026/06/05 14:19:45 WARN failed to watch file path=/nix/build/nix-6037-2032855682/TestWatchedFile_RetainedAfterAtomicSaveRewrite3764321822/001/foo.md error=&quot;fsnotify: add /nix/build/nix-6037-2032855682/TestWatchedFile_RetainedAfterAtomicSaveRewrite3764321822/001/foo.md: FSEventStreamStart failed&quot;
+2026/06/05 14:19:45 INFO file added path=/nix/build/nix-6037-2032855682/TestWatchedFile_RetainedAfterAtomicSaveRewrite3764321822/001/foo.md group=default id=094e50c5
+2026/06/05 14:19:45 WARN failed to watch directory path=/nix/build/nix-6037-2032855682/TestWatchedFile_RetainedAfterAtomicSaveRewrite3764321822/001 error=&quot;fsnotify: add /nix/build/nix-6037-2032855682/TestWatchedFile_RetainedAfterAtomicSaveRewrite3764321822/001: FSEventStreamStart failed&quot;
+2026/06/05 14:19:47 INFO file added path=/nix/build/nix-6037-2032855682/TestAddFile_ExtractsTitle1347664438/001/doc.md group=default id=82d26941
+2026/06/05 14:19:47 INFO file added path=/nix/build/nix-6037-2032855682/TestAddFile_NoHeading2271789884/001/doc.md group=default id=134a1896
+2026/06/05 14:19:47 INFO uploaded file added name=note.md group=default id=u0a6faf6
+2026/06/05 14:19:47 INFO file added path=/nix/build/nix-6037-2032855682/TestNotifyFileChangedByPath_UpdatesTitle2536526045/001/evolving.md group=default id=4154f0ac
+2026/06/05 14:19:47 INFO file added path=/nix/build/nix-6037-2032855682/TestHandleGroups_IncludesTitle1921026416/001/titled.md group=default id=30e39f00
+2026/06/05 14:19:47 INFO file added path=/nix/build/nix-6037-2032855682/TestHandleFileContent_RemovesEntryWhenFileMissing2295164914/001/ghost.md group=default id=5cab9449
+2026/06/05 14:19:47 INFO file removed path=/nix/build/nix-6037-2032855682/TestHandleFileContent_RemovesEntryWhenFileMissing2295164914/001/ghost.md id=5cab9449 group=default
+2026/06/05 14:19:47 INFO file added path=/nix/build/nix-6037-2032855682/TestRemoveFilesByPath_RemovesAcrossGroupsAndCleansEmptyGroups2710451733/001/shared.md group=default id=f990c43c
+2026/06/05 14:19:47 INFO file added path=/nix/build/nix-6037-2032855682/TestRemoveFilesByPath_RemovesAcrossGroupsAndCleansEmptyGroups2710451733/001/shared.md group=other id=f990c43c
+2026/06/05 14:19:47 INFO file added path=/nix/build/nix-6037-2032855682/TestRemoveFilesByPath_RemovesAcrossGroupsAndCleansEmptyGroups2710451733/001/other.md group=other id=74a69173
+2026/06/05 14:19:47 INFO file removed path=/nix/build/nix-6037-2032855682/TestRemoveFilesByPath_RemovesAcrossGroupsAndCleansEmptyGroups2710451733/001/shared.md id=f990c43c group=default
+2026/06/05 14:19:47 INFO file removed path=/nix/build/nix-6037-2032855682/TestRemoveFilesByPath_RemovesAcrossGroupsAndCleansEmptyGroups2710451733/001/shared.md id=f990c43c group=other
+2026/06/05 14:19:47 INFO file added path=/nix/build/nix-6037-2032855682/TestHandleOpenFile_PercentEncodedNonASCII3837027147/001/日本語ファイル.md group=default id=647ae0ed
+FAIL
+FAIL	github.com/k1LoW/mo/internal/server	11.398s
+FAIL</pre>
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 8 packages failed to build:
+  :x: 1 package failed to build:
 
-- azure-cli-extensions.cloud-service
-- azure-cli-extensions.cloud-service.dist
-- barman
-- barman.dist
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- prowler
-- prowler.dist
-
-  :white_check_mark: 66 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- pgadmin4
-- pgadmin4.dist
-- python313Packages.azure-mgmt-commerce
-- python313Packages.azure-mgmt-commerce.dist
-- python313Packages.azure-mgmt-common
-- python313Packages.azure-mgmt-common.dist
-- python313Packages.azure-mgmt-compute
-- python313Packages.azure-mgmt-compute.dist
-- python313Packages.azure-mgmt-consumption
-- python313Packages.azure-mgmt-consumption.dist
-- python313Packages.azure-mgmt-datalake-analytics
-- python313Packages.azure-mgmt-datalake-analytics.dist
-- python313Packages.azure-mgmt-datalake-nspkg
-- python313Packages.azure-mgmt-datalake-nspkg.dist
-- python313Packages.azure-mgmt-datalake-store
-- python313Packages.azure-mgmt-datalake-store.dist
-- python313Packages.azure-mgmt-devspaces
-- python313Packages.azure-mgmt-devspaces.dist
-- python313Packages.azure-mgmt-iothubprovisioningservices
-- python313Packages.azure-mgmt-iothubprovisioningservices.dist
-- python313Packages.azure-mgmt-machinelearningcompute
-- python313Packages.azure-mgmt-machinelearningcompute.dist
-- python313Packages.azure-mgmt-managementpartner
-- python313Packages.azure-mgmt-managementpartner.dist
-- python313Packages.azure-mgmt-notificationhubs
-- python313Packages.azure-mgmt-notificationhubs.dist
-- python313Packages.azure-mgmt-nspkg
-- python313Packages.azure-mgmt-nspkg.dist
-- python313Packages.azure-mgmt-resource
-- python313Packages.azure-mgmt-resource.dist
-- python313Packages.azure-mgmt-storage
-- python313Packages.azure-mgmt-storage.dist
-- python314Packages.azure-mgmt-commerce
-- python314Packages.azure-mgmt-commerce.dist
-- python314Packages.azure-mgmt-common
-- python314Packages.azure-mgmt-common.dist
-- python314Packages.azure-mgmt-compute
-- python314Packages.azure-mgmt-compute.dist
-- python314Packages.azure-mgmt-consumption
-- python314Packages.azure-mgmt-consumption.dist
-- python314Packages.azure-mgmt-datalake-analytics
-- python314Packages.azure-mgmt-datalake-analytics.dist
-- python314Packages.azure-mgmt-datalake-nspkg
-- python314Packages.azure-mgmt-datalake-nspkg.dist
-- python314Packages.azure-mgmt-datalake-store
-- python314Packages.azure-mgmt-datalake-store.dist
-- python314Packages.azure-mgmt-devspaces
-- python314Packages.azure-mgmt-devspaces.dist
-- python314Packages.azure-mgmt-iothubprovisioningservices
-- python314Packages.azure-mgmt-iothubprovisioningservices.dist
-- python314Packages.azure-mgmt-machinelearningcompute
-- python314Packages.azure-mgmt-machinelearningcompute.dist
-- python314Packages.azure-mgmt-managementpartner
-- python314Packages.azure-mgmt-managementpartner.dist
-- python314Packages.azure-mgmt-notificationhubs
-- python314Packages.azure-mgmt-notificationhubs.dist
-- python314Packages.azure-mgmt-nspkg
-- python314Packages.azure-mgmt-nspkg.dist
-- python314Packages.azure-mgmt-resource
-- python314Packages.azure-mgmt-resource.dist
-- python314Packages.azure-mgmt-storage
-- python314Packages.azure-mgmt-storage.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
+- mo-viewer
 
 ---
 
-Error logs: `aarch64-darwin`
-
-azure-cli-extensions.cloud-service
-<pre>Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-Executing wheelUnpackPhase
-Finished executing wheelUnpackPhase
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for cloud_service-1.0.1-py3-none-any.whl
-  - azure-mgmt-compute~=33.0.0 not satisfied by version 37.1.0
-  - azure-mgmt-compute~=33.0.0 not satisfied by version 37.1.0</pre>
-
-barman
-<pre>tests/test_cloud.py: 10 warnings
-  /nix/build/nix-7462-3226560252/source/barman/cloud.py:1126: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
-    tf.extractall(path=dst)
-
-tests/test_cloud.py::TestCloudTarUploader::test_add[None]
-tests/test_cloud.py::TestCloudTarUploader::test_add[bz2]
-tests/test_cloud.py::TestCloudTarUploader::test_add[gz]
-tests/test_cloud.py::TestCloudTarUploader::test_add[snappy]
-tests/test_cloud.py::TestCloudTarUploader::test_add[lz4]
-  /nix/build/nix-7462-3226560252/source/tests/test_cloud.py:4507: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
-    tf.extractall(path=dest_path)
-
-tests/test_server.py: 18 warnings
-  /nix/build/nix-7462-3226560252/source/barman/server.py:3308: DeprecationWarning: &#x27;maxsplit&#x27; is passed as positional argument
-    checksum, path = re.split(r&quot; [* ]&quot;, line, 1)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_fs.py::TestUnixLocalCommand::test_get_path_device_number - barman.exceptions.FsOperationFailed: Failed to get file mode for /nix/build...
-= 1 failed, 3008 passed, 1 skipped, 14 deselected, 126 warnings in 99.32s (0:01:39) =</pre>
-
-pgadmin4-desktopmode
-<pre>➤ YN0000: │ /nix/build/nix-7462-3226560266/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: CHANGELOG.md
-➤ YN0000: │ /nix/build/nix-7462-3226560266/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: LICENSE
-➤ YN0000: │ /nix/build/nix-7462-3226560266/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: README.md
-➤ YN0000: │ /nix/build/nix-7462-3226560266/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: lib/bundle.js
-➤ YN0000: │ /nix/build/nix-7462-3226560266/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: lib/bundle.js.map
-➤ YN0000: │ /nix/build/nix-7462-3226560266/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: lib/index.d.ts
-➤ YN0000: │ /nix/build/nix-7462-3226560266/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: lib/index.js
-➤ YN0000: │ /nix/build/nix-7462-3226560266/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: lib/index.js.map
-➤ YN0000: │ /nix/build/nix-7462-3226560266/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: lib/styles.css
-➤ YN0000: │ /nix/build/nix-7462-3226560266/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: lib/styles.css.map
-➤ YN0000: │ /nix/build/nix-7462-3226560266/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: package.json
-➤ YN0000: │ /nix/build/nix-7462-3226560266/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: Package archive generated in /nix/build/nix-7462-3226560266/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4/package.tgz
-➤ YN0000: │ /nix/build/nix-7462-3226560266/source/web/.yarn/checkouts/8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 STDOUT ➤ YN0000: Done in 0s 79ms
-(node:31431) Warning: File descriptor 19 closed but not opened in unmanaged mode
-(Use `node --trace-warnings ...` to show where the warning was created)
-➤ YN0000: └ Completed in 8s 537ms
-➤ YN0000: ┌ Link step
-➤ 8;;https://yarnpkg.com/advanced/error-codes#yn0001---exceptionYN00018;;: │ Error: While persisting /nix/build/nix-7462-3226560266/source/web/.yarn/cache/autoprefixer-npm-10.4.27-ae1864f4ac-698ad9e234.zip/node_modules/autoprefixer/ -&gt; /nix/build/nix-7462-3226560266/source/web/node_modules/autoprefixer EBADF: bad file descriptor, close
-➤ YN0000: └ Completed in 4s 876ms
-➤ YN0000: · Failed with errors in 13s 706ms</pre>
+mo-viewer
+<pre>    server_test.go:1723: timed out waiting for stale files to be removed
+2026/06/05 14:16:47 WARN failed to watch file path=/nix/build/nix-5839-1697599939/TestWatchedFile_RetainedAfterAtomicSaveRewrite3374905339/001/foo.md error=&quot;fsnotify: add /nix/build/nix-5839-1697599939/TestWatchedFile_RetainedAfterAtomicSaveRewrite3374905339/001/foo.md: FSEventStreamStart failed&quot;
+2026/06/05 14:16:47 INFO file added path=/nix/build/nix-5839-1697599939/TestWatchedFile_RetainedAfterAtomicSaveRewrite3374905339/001/foo.md group=default id=b254fca2
+2026/06/05 14:16:47 WARN failed to watch directory path=/nix/build/nix-5839-1697599939/TestWatchedFile_RetainedAfterAtomicSaveRewrite3374905339/001 error=&quot;fsnotify: add /nix/build/nix-5839-1697599939/TestWatchedFile_RetainedAfterAtomicSaveRewrite3374905339/001: FSEventStreamStart failed&quot;
+2026/06/05 14:16:49 INFO file added path=/nix/build/nix-5839-1697599939/TestAddFile_ExtractsTitle301455093/001/doc.md group=default id=63172594
+2026/06/05 14:16:49 INFO file added path=/nix/build/nix-5839-1697599939/TestAddFile_NoHeading2851523321/001/doc.md group=default id=88efcae2
+2026/06/05 14:16:49 INFO uploaded file added name=note.md group=default id=u0a6faf6
+2026/06/05 14:16:49 INFO file added path=/nix/build/nix-5839-1697599939/TestNotifyFileChangedByPath_UpdatesTitle3261137548/001/evolving.md group=default id=b81dbfe7
+2026/06/05 14:16:49 INFO file added path=/nix/build/nix-5839-1697599939/TestHandleGroups_IncludesTitle297498722/001/titled.md group=default id=a682717d
+2026/06/05 14:16:49 INFO file added path=/nix/build/nix-5839-1697599939/TestHandleFileContent_RemovesEntryWhenFileMissing4135783720/001/ghost.md group=default id=582fa3c1
+2026/06/05 14:16:49 INFO file removed path=/nix/build/nix-5839-1697599939/TestHandleFileContent_RemovesEntryWhenFileMissing4135783720/001/ghost.md id=582fa3c1 group=default
+2026/06/05 14:16:49 INFO file added path=/nix/build/nix-5839-1697599939/TestRemoveFilesByPath_RemovesAcrossGroupsAndCleansEmptyGroups3307737179/001/shared.md group=default id=cfc9049e
+2026/06/05 14:16:49 INFO file added path=/nix/build/nix-5839-1697599939/TestRemoveFilesByPath_RemovesAcrossGroupsAndCleansEmptyGroups3307737179/001/shared.md group=other id=cfc9049e
+2026/06/05 14:16:49 INFO file added path=/nix/build/nix-5839-1697599939/TestRemoveFilesByPath_RemovesAcrossGroupsAndCleansEmptyGroups3307737179/001/other.md group=other id=50383b06
+2026/06/05 14:16:49 INFO file removed path=/nix/build/nix-5839-1697599939/TestRemoveFilesByPath_RemovesAcrossGroupsAndCleansEmptyGroups3307737179/001/shared.md id=cfc9049e group=other
+2026/06/05 14:16:49 INFO file removed path=/nix/build/nix-5839-1697599939/TestRemoveFilesByPath_RemovesAcrossGroupsAndCleansEmptyGroups3307737179/001/shared.md id=cfc9049e group=default
+2026/06/05 14:16:49 INFO file added path=/nix/build/nix-5839-1697599939/TestHandleOpenFile_PercentEncodedNonASCII3661777847/001/日本語ファイル.md group=default id=3fdaf510
+FAIL
+FAIL	github.com/k1LoW/mo/internal/server	10.363s
+FAIL</pre>
