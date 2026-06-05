@@ -1,19 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.jax: 0.10.0 -> 0.10.2
-Date: Fri, 05 Jun 2026 16:07:04 +0000
-Message-ID: <527987.r4437741077@nixpkgs.nixlore.dev>
-In-Reply-To: <527987@nixpkgs.nixlore.dev>
-References: <527987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libical: 3.0.20 -> 4.0.2
+Date: Fri, 05 Jun 2026 16:09:52 +0000
+Message-ID: <527664.c4633389245@nixpkgs.nixlore.dev>
+In-Reply-To: <527664@nixpkgs.nixlore.dev>
+References: <527664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527987#pullrequestreview-4437741077
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527664#issuecomment-4633389245
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff lgtm
-
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+This is a backwards incompatible change that last I tried breaks lots of dependent packages, including bluez, that don't have compatibility yet.  Do you have a plan for this?
