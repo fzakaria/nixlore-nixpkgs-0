@@ -1,15 +1,24 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockbook-desktop: 26.5.22 -> 26.6.1
-Date: Fri, 05 Jun 2026 15:45:16 +0000
-Message-ID: <528294.c4633200100@nixpkgs.nixlore.dev>
-In-Reply-To: <528294@nixpkgs.nixlore.dev>
-References: <528294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs31: init
+Date: Fri, 05 Jun 2026 15:45:20 +0000
+Message-ID: <528448.rc3363747300@nixpkgs.nixlore.dev>
+In-Reply-To: <528448.rc3363618386@nixpkgs.nixlore.dev>
+References: <528448@nixpkgs.nixlore.dev> <528448.rc3363618386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528294#issuecomment-4633200100
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3363747300
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -105,6 +105,36 @@ let
+>      };
+>  in
+>  {
+> +  emacs31 = import ./make-emacs.nix (mkArgs {
+> +    pname = "emacs";
+> +    version = "31.0.90";
+
+No strong opinion about mirror vs fetchgit.
