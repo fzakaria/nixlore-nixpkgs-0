@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cwl-utils: 0.41 -> 0.42
-Date: Fri, 05 Jun 2026 07:59:45 +0000
-Message-ID: <528270.c4629405819@nixpkgs.nixlore.dev>
-In-Reply-To: <528270@nixpkgs.nixlore.dev>
-References: <528270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-cli: 1.0.15433482 -> 1.0.15498356
+Date: Fri, 05 Jun 2026 08:00:51 +0000
+Message-ID: <528205.c4629415403@nixpkgs.nixlore.dev>
+In-Reply-To: <528205@nixpkgs.nixlore.dev>
+References: <528205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528270#issuecomment-4629405819
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528205#issuecomment-4629415403
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 528270`
-Commit: `424b9b030237dbfc658518afc30d62ec0b255414`
+Command: `nixpkgs-review pr 528205`
+Commit: `d2c4a7e1a30969bec4dcd6eacee3edcb93bae3f0`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- cwltool
-- python313Packages.cwl-utils
-- python314Packages.cwl-utils
+- android-cli
