@@ -1,50 +1,46 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.azure-mgmt-containerinstance: migrate to pyproject
-Date: Fri, 05 Jun 2026 07:18:20 +0000
-Message-ID: <528250.patch.3c7aa3bfffca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.azure-mgmt-containerinstance: modernize
+Date: Fri, 05 Jun 2026 07:18:21 +0000
+Message-ID: <528250.patch.46bf530adaa9@nixpkgs.nixlore.dev>
 In-Reply-To: <528250@nixpkgs.nixlore.dev>
 References: <528250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528250/commits/3c7aa3bfffca576fb8fe051bae31c4b4e10a3596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528250/commits/46bf530adaa9e9f25558b35a50be7486925371d7
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-mgmt-containerinstance/default.nix               | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../azure-mgmt-containerinstance/default.nix              | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/azure-mgmt-containerinstance/default.nix b/pkgs/development/python-modules/azure-mgmt-containerinstance/default.nix
-index 8213bd35cf3a..7762456a6762 100644
+index 7762456a6762..2f4d03594e68 100644
 --- a/pkgs/development/python-modules/azure-mgmt-containerinstance/default.nix
 +++ b/pkgs/development/python-modules/azure-mgmt-containerinstance/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   msrest,
-   msrestazure,
-   azure-common,
-@@ -11,7 +12,7 @@
- buildPythonPackage rec {
+@@ -9,13 +9,15 @@
+   azure-mgmt-core,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "azure-mgmt-containerinstance";
    version = "10.1.0";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit pname version;
-@@ -19,7 +20,9 @@ buildPythonPackage rec {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     extension = "zip";
      hash = "sha256-eNQ3rbKFdPRIyDjtXwH5ztN4GWCYBh3rWdn3AxcEwX4=";
    };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     msrest
-     msrestazure
-     azure-common
+@@ -40,4 +42,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ maxwilson ];
+   };
+-}
++})
