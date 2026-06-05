@@ -1,51 +1,49 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] lmms: use qt5 instead of libsForQt5.qt5
-Date: Fri, 05 Jun 2026 02:05:40 +0000
-Message-ID: <528188.patch.13a70fb17c34@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] isync: use qt5 instead of libsForQt5.qt5
+Date: Fri, 05 Jun 2026 02:05:41 +0000
+Message-ID: <528188.patch.aa7dbe4bf375@nixpkgs.nixlore.dev>
 In-Reply-To: <528188@nixpkgs.nixlore.dev>
 References: <528188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528188/commits/13a70fb17c343d51bf29e83014be9d10d5ee4156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528188/commits/aa7dbe4bf375e86d38ce994aa36849ec9fa890b1
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lm/lmms/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/in/insync/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/lm/lmms/package.nix b/pkgs/by-name/lm/lmms/package.nix
-index ecc8e43fadf1..3d9150708c24 100644
---- a/pkgs/by-name/lm/lmms/package.nix
-+++ b/pkgs/by-name/lm/lmms/package.nix
-@@ -17,7 +17,6 @@
-   libjack2,
-   libogg,
-   libpulseaudio,
+diff --git a/pkgs/by-name/in/insync/package.nix b/pkgs/by-name/in/insync/package.nix
+index 415b9fe4a2d1..0812aafe0514 100644
+--- a/pkgs/by-name/in/insync/package.nix
++++ b/pkgs/by-name/in/insync/package.nix
+@@ -12,7 +12,7 @@
+   libgcrypt,
+   xkeyboard_config,
+   libthai,
 -  libsForQt5,
-   libsamplerate,
-   libsoundio,
-   libsndfile,
-@@ -73,16 +72,16 @@ stdenv.mkDerivation (finalAttrs: {
++  qt5,
+ }:
  
-   nativeBuildInputs = [
-     cmake
--    libsForQt5.qt5.qttools
-+    qt5.qttools
-     pkg-config
-     qt5.wrapQtAppsHook
-   ];
+ let
+@@ -36,7 +36,7 @@ let
+     nativeBuildInputs = [
+       dpkg
+       autoPatchelfHook
+-      libsForQt5.qt5.wrapQtAppsHook
++      qt5.wrapQtAppsHook
+     ];
  
-   buildInputs = [
-     fftwFloat
--    libsForQt5.qt5.qtbase
--    libsForQt5.qt5.qtsvg
--    libsForQt5.qt5.qtx11extras
-+    qt5.qtbase
-+    qt5.qtsvg
-+    qt5.qtx11extras
-     libsamplerate
-     libsndfile
-   ]
+     buildInputs = [
+@@ -46,7 +46,7 @@ let
+       libgcrypt
+       libthai
+     ]
+-    ++ (with libsForQt5; [ qt5.qtvirtualkeyboard ]);
++    ++ [ qt5.qtvirtualkeyboard ];
+ 
+     installPhase = ''
+       runHook preInstall
