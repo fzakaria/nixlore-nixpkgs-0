@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.duckdb-simple: jailbreak
-Date: Fri, 05 Jun 2026 20:57:19 +0000
-Message-ID: <528095.merged.1780693039@nixpkgs.nixlore.dev>
-In-Reply-To: <528095@nixpkgs.nixlore.dev>
-References: <528095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] meta.generated: set for script-created package sets
+Date: Fri, 05 Jun 2026 21:09:03 +0000
+Message-ID: <528290.c4635541471@nixpkgs.nixlore.dev>
+In-Reply-To: <528290@nixpkgs.nixlore.dev>
+References: <528290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528095
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528290#issuecomment-4635541471
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 0d1190abf740058a29c24c3d46d2185dbf19cd95.
+Here's my diff: https://github.com/tweag/nixpkgs/commit/5034648fb077bf137181efb5f400beba11834d34
+
+It's not complete nor entirely correct, but a start. There's a bunch of position fixups as well, which are often used to determine whether something lives in a generated file when there's no other way.
+
+I'll probably be able to submit a PR for this this month along with the RFC#180 work
