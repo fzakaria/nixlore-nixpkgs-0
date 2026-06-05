@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.mshr-h.veriloghdl: 1.23.2 -> 1.25.0
-Date: Fri, 05 Jun 2026 19:53:02 +0000
-Message-ID: <528171.r4439202250@nixpkgs.nixlore.dev>
-In-Reply-To: <528171@nixpkgs.nixlore.dev>
-References: <528171@nixpkgs.nixlore.dev>
+Subject: Re: `concatMapAttrs` is a bad and slow function
+Date: Fri, 05 Jun 2026 19:53:23 +0000
+Message-ID: <528515.c4634993374@nixpkgs.nixlore.dev>
+In-Reply-To: <528515@nixpkgs.nixlore.dev>
+References: <528515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528171#pullrequestreview-4439202250
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528515#issuecomment-4634993374
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I wonder if using something based on [`lib.mergeAttrsList`](https://github.com/NixOS/nixpkgs/blob/fcfb4d2c1c245579fd415206be15147f3778629d/lib/attrsets.nix#L1607) (or a similar technique) would help too?
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+That avoids some allocations by doing a tree-like merge.
