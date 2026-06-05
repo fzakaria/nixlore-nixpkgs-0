@@ -1,70 +1,61 @@
-From: "phibkro" <71797726+phibkro@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lrzip: fix x86_64-darwin build (disable asm)
-Date: Fri, 05 Jun 2026 09:31:33 +0000
-Message-ID: <528314.patch.00e7fb062210@nixpkgs.nixlore.dev>
-In-Reply-To: <528314@nixpkgs.nixlore.dev>
-References: <528314@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_flutter_3.41_=E2=86=92_3.44?=
+Date: Fri, 05 Jun 2026 09:31:52 +0000
+Message-ID: <528315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528314/commits/00e7fb0622103dccc5b8acd5939c08eaeb9946bc
-X-GitHub-Login: phibkro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528315
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Hydra failure on x86_64-darwin (build 330240771) bails at link
-time with "archive member '7zCrcOpt_asm.o' ... is not mach-o". nasm
-emits ELF object files by default and lrzip's build system doesn't
-pass `-f macho64`, so the resulting `.o` is unlinkable on darwin.
+### Nixpkgs version
 
-Falling back to the C implementation via `--disable-asm` is the
-simplest fix — the perf delta on this codepath is negligible and
-matches what every other non-x86 platform already does (the
-existing `configureFlags` line had `--disable-asm` gated on
-`!isx86`). Extending the gate to also exclude darwin lifts nasm out
-of `nativeBuildInputs` too.
+- Unstable (26.11)
 
-Fixes https://hydra.nixos.org/build/330240771
+### Package name
 
-Assisted-by: Claude Opus 4.7 <noreply@anthropic.com>
+flutter
+
+### Upstream version
+
+3.44.0
+
+### Nixpkgs version
+
+3.41.9
+
+### Changelog
+
+https://docs.flutter.dev/release/release-notes/release-notes-3.44.0
+
+### Additional context
+
+`piliplus` 2.0.8 requires this update.
+
+### Notify maintainers
+
+@ericdallo @RossComputerGuy @FlafyDev @hacker1024 @mkg20001
+
 ---
- pkgs/by-name/lr/lrzip/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/lr/lrzip/package.nix b/pkgs/by-name/lr/lrzip/package.nix
-index 8a535bc5c4b9..4fa43fc7c191 100644
---- a/pkgs/by-name/lr/lrzip/package.nix
-+++ b/pkgs/by-name/lr/lrzip/package.nix
-@@ -12,7 +12,13 @@
- }:
- 
- let
--  inherit (stdenv.hostPlatform) isx86;
-+  inherit (stdenv.hostPlatform) isx86 isDarwin;
-+  # nasm emits ELF by default and lrzip's build system doesn't pass
-+  # `-f macho64`, so the resulting `7zCrcOpt_asm.o` is rejected at
-+  # link time on darwin with "archive member ... is not mach-o".
-+  # Falling back to the C path via --disable-asm is the simplest fix;
-+  # the perf delta is negligible for this codepath.
-+  useAsm = isx86 && !isDarwin;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lrzip";
-@@ -29,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-     autoreconfHook
-     perl
-   ]
--  ++ lib.optionals isx86 [ nasm ];
-+  ++ lib.optionals useAsm [ nasm ];
- 
-   buildInputs = [
-     zlib
-@@ -38,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     lz4
-   ];
- 
--  configureFlags = lib.optionals (!isx86) [
-+  configureFlags = lib.optionals (!useAsm) [
-     "--disable-asm"
-   ];
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/528315
