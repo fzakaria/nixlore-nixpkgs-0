@@ -1,25 +1,24 @@
-From: "fraggerfox" <fraggerfox@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] smc-fonts: Malayalam fonts maintained by Swathanthra Malayalam Computing
-Date: Fri, 05 Jun 2026 11:37:36 +0000
-Message-ID: <528119.c4631217464@nixpkgs.nixlore.dev>
-In-Reply-To: <528119@nixpkgs.nixlore.dev>
-References: <528119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] gnused: 4.9 -> 4.10
+Date: Fri, 05 Jun 2026 11:37:41 +0000
+Message-ID: <528362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528119#issuecomment-4631217464
-X-GitHub-Login: fraggerfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528362
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I installed and checked a few sample fonts, here are screenshots of
+Bot-based backport to `staging-25.11`, triggered by a label in #512368.
 
-- Manjari
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-https://github.com/user-attachments/assets/2277eed6-9a0a-4ff3-ad53-b02a1899bbeb
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-- Nupuram
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-https://github.com/user-attachments/assets/a0942e14-9b03-49ab-86a7-88bc6d783698
-
-cc: @Lassulus
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528362
+base-commit: d75964c0983b7c7639a0502103faa53b4f4083a1
