@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.oracle_oci: 8.15.0 -> 8.17.0
-Date: Fri, 05 Jun 2026 20:29:29 +0000
-Message-ID: <528491.merged.1780691369@nixpkgs.nixlore.dev>
-In-Reply-To: <528491@nixpkgs.nixlore.dev>
-References: <528491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fugit2-nvim: add gpgme as runtimeDeps
+Date: Fri, 05 Jun 2026 20:29:30 +0000
+Message-ID: <528513.r4439455648@nixpkgs.nixlore.dev>
+In-Reply-To: <528513@nixpkgs.nixlore.dev>
+References: <528513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528491
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528513#pullrequestreview-4439455648
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1642c63c19b5b7eb8f1310fd7f3147386018ae0b.
+Approved.
+
+note: Technically, this is an optional dependency. But I don't see any harm in adding it.
+~edit: Looking at the Lua source, it's optional as long as you don't have gpg signing enabled in your git config.~
+
+@enderger could you please test this? :pray:
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
