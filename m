@@ -1,52 +1,49 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.fugit2-nvim: add gpgme as runtimeDeps
-Date: Fri, 05 Jun 2026 17:41:57 +0000
-Message-ID: <528513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.fugit2-nvim: add gpgme as runtimeDeps
+Date: Fri, 05 Jun 2026 17:41:58 +0000
+Message-ID: <528513.patch.36310c6d3609@nixpkgs.nixlore.dev>
+In-Reply-To: <528513@nixpkgs.nixlore.dev>
+References: <528513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528513/commits/36310c6d3609d79ddce0a13d67cd117da84f5336
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves https://github.com/NixOS/nixpkgs/issues/527382
-
-Note: I don't really use gpg signing and don't know how to do it. If someone that uses it could test it, it would be really nice ;)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528513
-base-commit: ebe3110276effcf38572b01ba21bd3db72fefe1a
+ pkgs/applications/editors/vim/plugins/overrides.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index a3c9102eb9b3..dd87bdf7fb58 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -132,6 +132,8 @@
+   # tv.nvim dependency
+   television,
+   tree-sitter,
++  # fugit2-nvim
++  gpgme,
+ }:
+ self: super:
+ let
+@@ -1502,11 +1504,17 @@ assertNoAdditions {
+       plenary-nvim
+     ];
+     # Patch libgit2 library dependency
++    # Patch gpgme path
+     postPatch = ''
+       substituteInPlace lua/fugit2/core/libgit2.lua \
+         --replace-fail \
+         'M.library_path = "libgit2"' \
+         'M.library_path = "${lib.getLib libgit2}/lib/libgit2${stdenv.hostPlatform.extensions.sharedLibrary}"'
++
++      substituteInPlace lua/fugit2/core/gpgme.lua \
++        --replace-fail \
++        'local gpgme_library_path = "gpgme"' \
++        'local gpgme_library_path = "${lib.getLib gpgme}/lib/libgpgme${stdenv.hostPlatform.extensions.sharedLibrary}"'
+     '';
+   };
+ 
