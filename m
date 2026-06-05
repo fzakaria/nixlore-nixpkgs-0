@@ -1,30 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nadja-y" <nadja-y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyclonedx-python-lib: 11.7.0 -> 11.8.0
-Date: Fri, 05 Jun 2026 08:05:19 +0000
-Message-ID: <528271.c4629450352@nixpkgs.nixlore.dev>
-In-Reply-To: <528271@nixpkgs.nixlore.dev>
-References: <528271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean4, leanPackages.lean4: fix darwin build
+Date: Fri, 05 Jun 2026 08:05:35 +0000
+Message-ID: <528202.c4629452583@nixpkgs.nixlore.dev>
+In-Reply-To: <528202@nixpkgs.nixlore.dev>
+References: <528202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528271#issuecomment-4629450352
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528202#issuecomment-4629452583
+X-GitHub-Login: nadja-y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 528271`
-Commit: `837bc64fe690d04dda8c27583bd769125d34ab11`
+Command: `nixpkgs-review pr 528202`
+Commit: [`03752ca7cad3ff83007b72e4020c9a9a8d7eed9f`](https://github.com/NixOS/nixpkgs/commit/03752ca7cad3ff83007b72e4020c9a9a8d7eed9f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03752ca7cad3ff83007b72e4020c9a9a8d7eed9f..pull/528202/head))
+Merge: [`dfe088ad696c34ff0294998c9a238fa7467ba39d`](https://github.com/NixOS/nixpkgs/commit/dfe088ad696c34ff0294998c9a238fa7467ba39d)
+
+Logs: https://github.com/nadja-y/nixpkgs-review-gha/actions/runs/26994440406
 
 ---
 ### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 4 packages built:
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
 
-- cyclonedx-python
-- pip-audit
-- python313Packages.cyclonedx-python-lib
-- python314Packages.cyclonedx-python-lib
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 12 packages built:
+
+- lean4
+- leanPackages.Cli
+- leanPackages.LeanSearchClient
+- leanPackages.Qq
+- leanPackages.aesop
+- leanPackages.batteries
+- leanPackages.importGraph
+- leanPackages.lean4
+- leanPackages.mathlib__archive
+- leanPackages.plausible
+- leanPackages.proofwidgets
+- tests.lake.weak-minimax
