@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zashboard: 3.6.0 -> 3.7.1
-Date: Fri, 05 Jun 2026 17:02:54 +0000
-Message-ID: <528499.patch.af42a116c7b4@nixpkgs.nixlore.dev>
-In-Reply-To: <528499@nixpkgs.nixlore.dev>
-References: <528499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazyjj, blazingjj: mark as broken
+Date: Fri, 05 Jun 2026 17:04:55 +0000
+Message-ID: <528347.c4633749263@nixpkgs.nixlore.dev>
+In-Reply-To: <528347@nixpkgs.nixlore.dev>
+References: <528347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528499/commits/af42a116c7b44015de788891df088ed24423e123
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528347#issuecomment-4633749263
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zashboard/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/za/zashboard/package.nix b/pkgs/by-name/za/zashboard/package.nix
-index c9e6c517d91e..f138d9da8f52 100644
---- a/pkgs/by-name/za/zashboard/package.nix
-+++ b/pkgs/by-name/za/zashboard/package.nix
-@@ -12,13 +12,13 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "zashboard";
--  version = "3.6.0";
-+  version = "3.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "Zephyruso";
-     repo = "zashboard";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BaAU19xFEhfWHX9jA8DgXc6Kya7v1KRDiE3SbGaJVCM=";
-+    hash = "sha256-XMhMYYYxdseHIAC1iJVgd5N0A0cb9zDR/nEugLpmalk=";
-   };
- 
-   npmDeps = null;
+The test in both upstreams, `commander::files::tests::get_file_diff`, to me [are testing `jj diff` output](https://github.com/Cretezy/lazyjj/blob/1be13be98e9dd62a27fe3c93037de223b3615d32/src/commander/files.rs#L131), not the behaviour of the TUI itself. So to me that doesn't really matter and can be ignored. Thus I'd vouch for disabling that test and not marking as broken. Would probably save us from some frustrated users too, since a breaking change is always better than not building at all anymore...
