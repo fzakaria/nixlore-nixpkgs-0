@@ -1,15 +1,15 @@
 From: "9128hotel" <9128hotel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] okolors: adopt and touch up a bit (#528075)
-Date: Fri, 05 Jun 2026 18:42:59 +0000
-Message-ID: <528533.patch.1c117f5aff52@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] transmission_4: add nyanloutre as maintainer (#528239)
+Date: Fri, 05 Jun 2026 18:43:00 +0000
+Message-ID: <528533.patch.73b64bfec95d@nixpkgs.nixlore.dev>
 In-Reply-To: <528533@nixpkgs.nixlore.dev>
 References: <528533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528533/commits/1c117f5aff5200b7648587e05eb74c0c340211f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528533/commits/73b64bfec95d37dad2ab14a46e4caac0aa20ae38
 X-GitHub-Login: 9128hotel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1c117f5aff5200b7648587e05eb74c0c340211f2 is a merge and has no patch of its own.]
+[nixlore: commit 73b64bfec95d37dad2ab14a46e4caac0aa20ae38 is a merge and has no patch of its own.]
