@@ -1,40 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiremix: 0.10.0 -> 0.11.0
-Date: Fri, 05 Jun 2026 12:55:32 +0000
-Message-ID: <528401.patch.0b101e99a1fd@nixpkgs.nixlore.dev>
-In-Reply-To: <528401@nixpkgs.nixlore.dev>
-References: <528401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-mgmt-notificationhubs: migrate to pyproject
+Date: Fri, 05 Jun 2026 12:56:45 +0000
+Message-ID: <528388.c4631729418@nixpkgs.nixlore.dev>
+In-Reply-To: <528388@nixpkgs.nixlore.dev>
+References: <528388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528401/commits/0b101e99a1fd3a79a4709b9e812ff4683708031c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528388#issuecomment-4631729418
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wiremix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wi/wiremix/package.nix b/pkgs/by-name/wi/wiremix/package.nix
-index 5c126fc7ad78..4299bc0ad37f 100644
---- a/pkgs/by-name/wi/wiremix/package.nix
-+++ b/pkgs/by-name/wi/wiremix/package.nix
-@@ -8,14 +8,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wiremix";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-Ievr+xELhhWNYukqsiwv0WfCDRJqeCUdaZVeGsKQr2s=";
-+    hash = "sha256-aV/HTDw5lKzcA8Q+IziHEFlIu8OpL9eUvjNuvqoz3SQ=";
-   };
- 
--  cargoHash = "sha256-vTLoNXZMlGnOvGHLWJVva09SuwXUSb4BHA61DZ7zSJk=";
-+  cargoHash = "sha256-QT96vzK0PirBn4nf40SEghcbAt+aRplETUREONZtY3I=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528388`
+Commit: [`8212a2d007e9fc5ca5b3e308711999904b10a66f`](https://github.com/NixOS/nixpkgs/commit/8212a2d007e9fc5ca5b3e308711999904b10a66f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8212a2d007e9fc5ca5b3e308711999904b10a66f..pull/528388/head))
+Merge: [`26eaf4efae9c3c031c886ea9dc78639b52d61087`](https://github.com/NixOS/nixpkgs/commit/26eaf4efae9c3c031c886ea9dc78639b52d61087)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27015280428
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-mgmt-notificationhubs
+- python313Packages.azure-mgmt-notificationhubs.dist
+- python314Packages.azure-mgmt-notificationhubs
+- python314Packages.azure-mgmt-notificationhubs.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-mgmt-notificationhubs
+- python313Packages.azure-mgmt-notificationhubs.dist
+- python314Packages.azure-mgmt-notificationhubs
+- python314Packages.azure-mgmt-notificationhubs.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-mgmt-notificationhubs
+- python313Packages.azure-mgmt-notificationhubs.dist
+- python314Packages.azure-mgmt-notificationhubs
+- python314Packages.azure-mgmt-notificationhubs.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-mgmt-notificationhubs
+- python313Packages.azure-mgmt-notificationhubs.dist
+- python314Packages.azure-mgmt-notificationhubs
+- python314Packages.azure-mgmt-notificationhubs.dist
