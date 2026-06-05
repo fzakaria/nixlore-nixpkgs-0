@@ -1,49 +1,24 @@
-From: "Tomas Rivera" <tomas.riveral@icloud.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.fugit2-nvim: add gpgme as runtimeDeps
-Date: Fri, 05 Jun 2026 17:41:58 +0000
-Message-ID: <528513.patch.36310c6d3609@nixpkgs.nixlore.dev>
-In-Reply-To: <528513@nixpkgs.nixlore.dev>
-References: <528513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs31: init
+Date: Fri, 05 Jun 2026 17:42:57 +0000
+Message-ID: <528448.rc3364370700@nixpkgs.nixlore.dev>
+In-Reply-To: <528448.rc3363618386@nixpkgs.nixlore.dev>
+References: <528448@nixpkgs.nixlore.dev> <528448.rc3363618386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528513/commits/36310c6d3609d79ddce0a13d67cd117da84f5336
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3364370700
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -105,6 +105,36 @@ let
+>      };
+>  in
+>  {
+> +  emacs31 = import ./make-emacs.nix (mkArgs {
+> +    pname = "emacs";
+> +    version = "31.0.90";
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index a3c9102eb9b3..dd87bdf7fb58 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -132,6 +132,8 @@
-   # tv.nvim dependency
-   television,
-   tree-sitter,
-+  # fugit2-nvim
-+  gpgme,
- }:
- self: super:
- let
-@@ -1502,11 +1504,17 @@ assertNoAdditions {
-       plenary-nvim
-     ];
-     # Patch libgit2 library dependency
-+    # Patch gpgme path
-     postPatch = ''
-       substituteInPlace lua/fugit2/core/libgit2.lua \
-         --replace-fail \
-         'M.library_path = "libgit2"' \
-         'M.library_path = "${lib.getLib libgit2}/lib/libgit2${stdenv.hostPlatform.extensions.sharedLibrary}"'
-+
-+      substituteInPlace lua/fugit2/core/gpgme.lua \
-+        --replace-fail \
-+        'local gpgme_library_path = "gpgme"' \
-+        'local gpgme_library_path = "${lib.getLib gpgme}/lib/libgpgme${stdenv.hostPlatform.extensions.sharedLibrary}"'
-     '';
-   };
- 
+So, we would then replace the `fetchzip` that we use on `mainline` with a `fetchgit` that can fetch whatever release we want, be it a proper release, or a pre-release (it's a tag, after all). Did I get that right?
