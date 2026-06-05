@@ -1,15 +1,27 @@
 From: "phibkro" <phibkro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.158 -> 2.1.165
-Date: Fri, 05 Jun 2026 10:30:43 +0000
-Message-ID: <528331.c4630578376@nixpkgs.nixlore.dev>
-In-Reply-To: <528331@nixpkgs.nixlore.dev>
-References: <528331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode: 1.15.13 -> 1.16.0
+Date: Fri, 05 Jun 2026 10:31:38 +0000
+Message-ID: <528339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528331#issuecomment-4630578376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528339
 X-GitHub-Login: phibkro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch — bumped `vscode-extensions.anthropic.claude-code` to 2.1.165 in the same PR (commit f2dc20f). All 4 platform hashes refreshed; x86_64-linux verified locally.
+## Things done
+
+Diff: https://github.com/anomalyco/opencode/compare/v1.15.13...v1.16.0
+
+- Built on platform(s)
+  - [x] x86_64-linux (`nix-build -A opencode` lands `/nix/store/.../opencode-1.16.0`; `opencode --version` reports 1.16.0)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin (skipped — `meta.platforms = aarch64-darwin, linux-x86_64, aarch64-linux`)
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality
+- [x] Fits CONTRIBUTING.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528339
+base-commit: a1a3608f1683fd3be43834b8292dd1542d70aee2
