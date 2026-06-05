@@ -1,31 +1,63 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zuban: fix hash
-Date: Fri, 05 Jun 2026 15:12:56 +0000
-Message-ID: <528467.patch.aa080ad7ede1@nixpkgs.nixlore.dev>
-In-Reply-To: <528467@nixpkgs.nixlore.dev>
-References: <528467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-storage-file: migrate to pyproject
+Date: Fri, 05 Jun 2026 15:14:08 +0000
+Message-ID: <528406.c4632986719@nixpkgs.nixlore.dev>
+In-Reply-To: <528406@nixpkgs.nixlore.dev>
+References: <528406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528467/commits/aa080ad7ede1a7f5725f793fa6d7288525ebf000
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528406#issuecomment-4632986719
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zu/zuban/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zu/zuban/package.nix b/pkgs/by-name/zu/zuban/package.nix
-index 9b6fbda85dfd..5cb159efb42c 100644
---- a/pkgs/by-name/zu/zuban/package.nix
-+++ b/pkgs/by-name/zu/zuban/package.nix
-@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zubanls";
-     repo = "zuban";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/m66vCXutOBMXMJfulJ9nFeqRWVJCIrHVJiICOvs/+A=";
-+    hash = "sha256-mbBaOwJdYJhD7qUboHRSJfFo1t7ZLA+5/7moQWYjU3M=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528406`
+Commit: [`7eaa7170e4bf69e14de06554b48a18d35d34ff10`](https://github.com/NixOS/nixpkgs/commit/7eaa7170e4bf69e14de06554b48a18d35d34ff10) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7eaa7170e4bf69e14de06554b48a18d35d34ff10..pull/528406/head))
+Merge: [`35f30505b6225015ec695a0079925e3e3349d974`](https://github.com/NixOS/nixpkgs/commit/35f30505b6225015ec695a0079925e3e3349d974)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27016439042
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-storage-file
+- python313Packages.azure-storage-file.dist
+- python314Packages.azure-storage-file
+- python314Packages.azure-storage-file.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-storage-file
+- python313Packages.azure-storage-file.dist
+- python314Packages.azure-storage-file
+- python314Packages.azure-storage-file.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-storage-file
+- python313Packages.azure-storage-file.dist
+- python314Packages.azure-storage-file
+- python314Packages.azure-storage-file.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-storage-file
+- python313Packages.azure-storage-file.dist
+- python314Packages.azure-storage-file
+- python314Packages.azure-storage-file.dist
