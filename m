@@ -1,49 +1,15 @@
-From: "RossBrunton" <RossBrunton@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/matrix-appservice-discord: `nodeAppDir` missing error after update to 26.05
-Date: Fri, 05 Jun 2026 10:23:24 +0000
-Message-ID: <527654.c4630530642@nixpkgs.nixlore.dev>
-In-Reply-To: <527654@nixpkgs.nixlore.dev>
-References: <527654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pnpm_11: 11.4.0 -> 11.5.1
+Date: Fri, 05 Jun 2026 10:24:57 +0000
+Message-ID: <527942.merged.1780655097@nixpkgs.nixlore.dev>
+In-Reply-To: <527942@nixpkgs.nixlore.dev>
+References: <527942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527654#issuecomment-4630530642
-X-GitHub-Login: RossBrunton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527942
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For 26.05:
-```
-$ nix run nixpkgs#tree -- /nix/store/dagrnillkj5qwh0hc9ixcl47vf4c8gws-matrix-appservice-discord-4.0.0/ -L 4
-/nix/store/dagrnillkj5qwh0hc9ixcl47vf4c8gws-matrix-appservice-discord-4.0.0/
-├── bin
-│   ├── matrix-appservice-discord
-│   ├── matrix-appservice-discord-addbot
-│   ├── matrix-appservice-discord-addRoomsToDirectory
-│   ├── matrix-appservice-discord-adminme
-│   ├── matrix-appservice-discord-chanfix
-│   ├── matrix-appservice-discord-ghostfix
-│   ├── matrix-appservice-discord-toolshelper
-│   └── matrix-appservice-discord-userClientTools
-└── lib
-    └── node_modules
-        └── matrix-appservice-discord
-            ├── node_modules
-            ├── src
-            ├── test
-            └── tools
-
-9 directories, 8 files
-```
-
-A quick glance doesn't reveal any comparable directory.
-
-However, the following does seem to work and produce (as far as I can tell) a functioning bridge:
-
-```nix
-    package = pkgs.matrix-appservice-discord.overrideAttrs(old: {
-      passthru.nodeAppDir = "bin";
-    });
-```
-
-So it looks like `bin` is sufficient for the path.
+Merged into release-26.05 as 730193be88a559beb0754a2d90a10778aecd4aac.
