@@ -1,21 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.153.0 -> 1.154.0
-Date: Fri, 05 Jun 2026 16:17:47 +0000
-Message-ID: <528054.r4437809694@nixpkgs.nixlore.dev>
-In-Reply-To: <528054@nixpkgs.nixlore.dev>
-References: <528054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_22: 22.1.6 -> 22.1.7
+Date: Fri, 05 Jun 2026 16:20:04 +0000
+Message-ID: <527661.merged.1780676404@nixpkgs.nixlore.dev>
+In-Reply-To: <527661@nixpkgs.nixlore.dev>
+References: <527661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528054#pullrequestreview-4437809694
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527661
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Will merge in a few hours.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as 865fd95f81a64ac465420b79c1154d835838cb66.
