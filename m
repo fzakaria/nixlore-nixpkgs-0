@@ -1,15 +1,15 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/services/desktop-managers/plasma6 : "Region & Language" system settings GUI menu doesn't work with `i18n`
-Date: Fri, 05 Jun 2026 08:12:12 +0000
-Message-ID: <504794.c4629504721@nixpkgs.nixlore.dev>
-In-Reply-To: <504794@nixpkgs.nixlore.dev>
-References: <504794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctx7: init at 0.3.9
+Date: Fri, 05 Jun 2026 13:53:08 +0000
+Message-ID: <504942.c4632275238@nixpkgs.nixlore.dev>
+In-Reply-To: <504942@nixpkgs.nixlore.dev>
+References: <504942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504794#issuecomment-4629504721
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504942#issuecomment-4632275238
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900, that locales installed through `i18n` would be discoverable by the KDE Plasma System Settings GUI "Region & Language" menu, not requiring any override in `~/.config/plasma-localerc` to work properly
+Closed since #501343 is merged
