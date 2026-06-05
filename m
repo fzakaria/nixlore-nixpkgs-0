@@ -1,15 +1,27 @@
-From: "Erizur" <Erizur@users.noreply.github.com>
+From: "AgentElement" <AgentElement@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fooyin: 0.9.2 -> 0.11.1
-Date: Fri, 05 Jun 2026 20:38:39 +0000
-Message-ID: <504583.c4635355836@nixpkgs.nixlore.dev>
-In-Reply-To: <504583@nixpkgs.nixlore.dev>
-References: <504583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jai-jail: init at 0.3
+Date: Fri, 05 Jun 2026 20:53:08 +0000
+Message-ID: <504873.rc3365329898@nixpkgs.nixlore.dev>
+In-Reply-To: <504873.rc3364855539@nixpkgs.nixlore.dev>
+References: <504873@nixpkgs.nixlore.dev> <504873.rc3364855539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504583#issuecomment-4635355836
-X-GitHub-Login: Erizur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#discussion_r3365329898
+X-GitHub-Login: AgentElement
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please merge :>
+> diff --git a/pkgs/by-name/ja/jai-jail/package.nix b/pkgs/by-name/ja/jai-jail/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  pkg-config,
+> +  pandoc,
+> +  util-linux,
+> +  acl,
+> +}:
+> +
+> +gcc15Stdenv.mkDerivation (finalAttrs: {
+> +  pname = "jai";
+
+Fixed, thanks
