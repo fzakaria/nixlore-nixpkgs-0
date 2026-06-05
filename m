@@ -1,48 +1,93 @@
-From: "msdone-lwt" <msdone-lwt@users.noreply.github.com>
+From: "Xiangyan Sun" <wishstudio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] folo: 0.6.3 -> 1.9.0
-Date: Fri, 05 Jun 2026 13:56:19 +0000
-Message-ID: <528435@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] brlcad: reduce bext source size
+Date: Fri, 05 Jun 2026 13:56:20 +0000
+Message-ID: <528435.patch.dca03c1e851d@nixpkgs.nixlore.dev>
+In-Reply-To: <528435@nixpkgs.nixlore.dev>
+References: <528435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528435/commits/dca03c1e851d013b1ce041fc62e578736cba01d2
 X-GitHub-Login: msdone-lwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-Update folo (formerly Follow) from 0.6.3 to 1.9.0.
-
-This major version bump includes:
-- Upgraded AI summaries to Kimi model
-- Enhanced Obsidian plugin support
-- Improved mark-read functionality with batched updates
-- Multiple bug fixes for context menus, timeline pagination, and unread badges
-- Infrastructure: OTA-backed download delivery
-
-Full changelog: https://github.com/RSSNext/Folo/releases/tag/desktop/v1.9.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests in nixos/tests.
-  - [ ] Package tests at `passthru.tests`.
-  - [ ] Tests in lib/tests or pkgs/test for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR.
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-- [ ] Follows the automation/AI policy.
-
+(cherry picked from commit 3527189bd9d7661b90faa8bf79e0e4a8412972d8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528435
-base-commit: 6b316287bae2ee04c9b93c8c858d930fd07d7338
+ pkgs/by-name/br/brlcad/package.nix | 62 +++++++++++++++++++++++++++++-
+ 1 file changed, 61 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/br/brlcad/package.nix b/pkgs/by-name/br/brlcad/package.nix
+index 73a9883bc26c..9629fc86897e 100644
+--- a/pkgs/by-name/br/brlcad/package.nix
++++ b/pkgs/by-name/br/brlcad/package.nix
+@@ -46,8 +46,68 @@ let
+     owner = "BRL-CAD";
+     repo = "bext";
+     rev = "f9074f84c87605f89d912069cee1b1e710ead635"; # must match brlcad_bext_init() in CMakeLists.txt
+-    hash = "sha256-jCBw4aDk/bmz2Woe9qIA88mgLRRZSu7zDYM5pi3MbP8=";
++    hash = "sha256-wOzrHiEA+IVUnchSRRUAzIwKkGWtyvnrInnADi3KgiI=";
+     fetchSubmodules = true;
++    # remove unneeded subprojects to reduce NAR size
++    postFetch =
++      let
++        subprojectsToRemove = toString [
++          "appleseed"
++          "astyle"
++          "boost"
++          "clipper2"
++          "deflate"
++          "eigen"
++          "embree"
++          "expat"
++          "flexbison"
++          "fmt"
++          "gdal"
++          "geogram"
++          "gte"
++          "icu"
++          "ispc"
++          "jpeg"
++          "lief"
++          "llvm"
++          "lmdb"
++          "lz4"
++          "minizip-ng"
++          "mmesh"
++          "ncurses"
++          "netpbm"
++          "onetbb"
++          "opencolorio"
++          "opencv"
++          "openexr"
++          "openimageio"
++          "openmesh"
++          "osl"
++          "ospray"
++          "patchelf"
++          "plief"
++          "png"
++          "poissonrecon"
++          "proj"
++          "pugixml"
++          "pystring"
++          "qt"
++          "rkcommon"
++          "sqlite3"
++          "stepcode"
++          "tiff"
++          "tinygltf"
++          "xerces-c"
++          "xmltools"
++          "yaml-cpp"
++          "zstd"
++        ];
++      in
++      ''
++        for name in ${subprojectsToRemove}; do
++          rm -r $out/$name
++        done
++      '';
+   };
+ in
+ 
