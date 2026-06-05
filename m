@@ -1,58 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch-geometric: 2.7.0 -> 2.8.0
-Date: Fri, 05 Jun 2026 22:40:38 +0000
-Message-ID: <528601.c4636137437@nixpkgs.nixlore.dev>
-In-Reply-To: <528601@nixpkgs.nixlore.dev>
-References: <528601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chhoto-url: 7.1.5 -> 7.2.1
+Date: Fri, 05 Jun 2026 22:40:50 +0000
+Message-ID: <528616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528601#issuecomment-4636137437
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528616
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/SinTan1729/chhoto-url/releases/tag/7.2.1
+Diff: https://github.com/SinTan1729/chhoto-url/compare/7.1.5...7.2.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 528601`
-Commit: `7cfc4c4334ac8bf27d120e211bd3e7167d42ed02`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.compressai
-- python313Packages.torch-geometric
-- python314Packages.compressai
-- python314Packages.torch-geometric
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.compressai
-- python313Packages.torch-geometric
-- python314Packages.compressai
-- python314Packages.torch-geometric
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.torch-geometric
-- python314Packages.torch-geometric
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.compressai
-- python313Packages.torch-geometric
-- python314Packages.compressai
-- python314Packages.torch-geometric
+GitHub: https://github.com/NixOS/nixpkgs/pull/528616
+base-commit: 0381b3037a2256efc2b54b9c5f16b71d48e7d9a0
