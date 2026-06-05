@@ -1,38 +1,71 @@
-From: "phibkro" <phibkro@users.noreply.github.com>
+From: "phibkro" <71797726+phibkro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ollama: use tag rev for llama.cpp pin + drop redundant version comment
-Date: Fri, 05 Jun 2026 11:59:41 +0000
-Message-ID: <528374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ollama: use `tag` field for llama.cpp pin + drop redundant version comment
+Date: Fri, 05 Jun 2026 11:59:42 +0000
+Message-ID: <528374.patch.1e9315fd0c7b@nixpkgs.nixlore.dev>
+In-Reply-To: <528374@nixpkgs.nixlore.dev>
+References: <528374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528374/commits/1e9315fd0c7b8117528beaafa9a31ce72242963f
 X-GitHub-Login: phibkro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up to #528150 addressing @SuperSandro2000's review comments:
+Addresses two review comments — different reviewers, same direction:
 
-- **Line 118 (`rev`)** — *"Why are we not using tag if there is a tag?"* — switch from commit SHA + inline `# tag b9509` comment to bare `rev = "b9509"`. `fetchFromGitHub` resolves the tag to the same git object, so the hash is unchanged.
-- **Line 113 (prose comment)** — *"We should not repeat the version in this comment and have to update that, too, on every update."* — drop ``currently `b9509` `` from the comment; the remaining text explains the mechanism (tracks upstream's `LLAMA_CPP_VERSION` file, pre-staged because FetchContent can't network in the sandbox) without naming a specific version that would drift on every bump.
+* @SuperSandro2000 on the original PR #528150 (line 118 of
+  pkgs/by-name/ol/ollama/package.nix): "Why are we not using tag if
+  there is a tag?". Drop the SHA + `# tag b9509` shape that required
+  reviewers to cross-check the SHA matched the inline comment.
 
-Pure source-readability change. `nix-build -A ollama --no-out-link` on x86_64-linux produces the **same store path** as master, confirming the tag resolves to the same object → same tarball → same hash → no rebuild impact.
+* @prusnak on this follow-up #528374: "I think we should use `tag`
+  instead of `rev`." `fetchFromGitHub`'s dedicated `tag` field is
+  preferred over `rev = "<tag-string>"` — same git object, same
+  tarball, same hash, but signals intent at the schema level and
+  renders into the store path nicely.
 
-The same lines exist on `release-26.05` via the backport #528272; happy to mirror this fix there if you apply the `backport release-26.05` label.
+* Line 113 prose comment (the other half of SuperSandro's review on
+  #528150): "We should not repeat the version in this comment and
+  have to update that, too, on every update." Drop `currently b9509`
+  from the prose; the remaining text explains the mechanism (tracks
+  upstream's `LLAMA_CPP_VERSION` file, pre-staged because
+  FetchContent can't network in the sandbox) without naming a
+  specific version that would drift on every bump.
 
-###### Things done
+Pure source-readability change. `nix-build -A ollama --no-out-link`
+on x86_64-linux produces the same store path as master, confirming
+the tag resolves to the same git object → same tarball → same hash
+→ no rebuild impact.
 
-- Built on platform(s)
-    - [x] x86_64-linux
-    - [ ] aarch64-linux
-    - [ ] x86_64-darwin
-    - [ ] aarch64-darwin
-- [x] For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-    - [x] [Tested compilation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#how-to-build-and-test-your-changes) of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` (n/a — no rebuild, identical store path)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+The same lines exist on `release-26.05` via the original backport
+#528272; happy to mirror this fix there if you apply the
+`backport release-26.05` label.
 
-###### Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [pull requests you find important](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-merge-pull-requests).
-
+Assisted-by: Claude <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528374
-base-commit: e8a1394ebfa6a0267ac1c26959e5672e755f6f85
+ pkgs/by-name/ol/ollama/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index dc4acb7722d8..00a6b0d06fd2 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -109,13 +109,13 @@ let
+   cudaPath = lib.removeSuffix "-${cudaMajorVersion}" cudaToolkit;
+ 
+   # Since v0.30, llama.cpp is consumed via CMake FetchContent rather than
+-  # vendored in-tree. Pre-stage the pinned commit (read from upstream's
+-  # `LLAMA_CPP_VERSION` file — currently `b9509`) so the FetchContent step
+-  # uses our copy instead of trying to clone over the network in the sandbox.
++  # vendored in-tree. Pre-stage the pin (tracks upstream's
++  # `LLAMA_CPP_VERSION` file) so the FetchContent step uses our copy
++  # instead of trying to clone over the network in the sandbox.
+   llamaCppSrc = fetchFromGitHub {
+     owner = "ggml-org";
+     repo = "llama.cpp";
+-    rev = "6f3a9f3dee3c27545371044a3a38005721ac8a8e"; # tag b9509
++    tag = "b9509";
+     hash = "sha256-bO1ucb/+vidj/EYzNCssotjte9NlVLdjC794jToNNeM=";
+   };
+ 
