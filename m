@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] mailpit: 1.30.0 -> 1.30.1
-Date: Fri, 05 Jun 2026 02:02:10 +0000
-Message-ID: <528187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailpit: 1.30.0 -> 1.30.1
+Date: Fri, 05 Jun 2026 02:02:11 +0000
+Message-ID: <528187.patch.ab33851ba877@nixpkgs.nixlore.dev>
+In-Reply-To: <528187@nixpkgs.nixlore.dev>
+References: <528187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528187/commits/ab33851ba8777205f51549a0380853e53c5abf96
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #528049.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fc5a4186be38d79986197669f75df662c8897266)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528187
-base-commit: cc598dfd09b0a543d574a238d4b3473bb1c6d587
+ pkgs/by-name/ma/mailpit/source.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mailpit/source.nix b/pkgs/by-name/ma/mailpit/source.nix
+index bb8737aef7fe..d08c094b3283 100644
+--- a/pkgs/by-name/ma/mailpit/source.nix
++++ b/pkgs/by-name/ma/mailpit/source.nix
+@@ -1,6 +1,6 @@
+ {
+-  version = "1.30.0";
+-  hash = "sha256-lUynHDFfbX9BxwTdREbgAMil7S3+vwAl05myzMEWgGQ=";
+-  npmDepsHash = "sha256-snWhjSy9au81bJZwjh/KVvchjEaJJ05HYhyh3V8/Y5g=";
+-  vendorHash = "sha256-LMjS0YxRTvHZ8U10BOST/5Zthqhoi5OxngWWB+2CSeQ=";
++  version = "1.30.1";
++  hash = "sha256-Z/0Lh+2VLB3w4AHNf+imWRgHmarO1MMUmNqrcAVSQ2k=";
++  npmDepsHash = "sha256-eccYGPIbk98+BtNtBAq4G1z/ymj6HHwacuH6ZktuN0U=";
++  vendorHash = "sha256-FgwMdvND7DMrYWp9kB2IB+Gjyo1gm1LtLTeC9SfPw9U=";
+ }
