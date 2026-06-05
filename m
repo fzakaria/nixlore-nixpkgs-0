@@ -1,15 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waydroid-helper: {0.2.7 -> 0.2.9, bump to fuse3}
-Date: Fri, 05 Jun 2026 11:17:49 +0000
-Message-ID: <528340.c4631013541@nixpkgs.nixlore.dev>
-In-Reply-To: <528340@nixpkgs.nixlore.dev>
-References: <528340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2026.5.2 -> 2026.5.3
+Date: Fri, 05 Jun 2026 11:19:04 +0000
+Message-ID: <528354.merged.1780658344@nixpkgs.nixlore.dev>
+In-Reply-To: <528354@nixpkgs.nixlore.dev>
+References: <528354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528340#issuecomment-4631013541
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528354
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BatteredBunny, looks like this should be enough. https://github.com/waydroid-helper/waydroid-helper/issues/121#issuecomment-4630977747
+Merged into master as 392ee447d689bdd802ebc9d5a8a260092231da74.
