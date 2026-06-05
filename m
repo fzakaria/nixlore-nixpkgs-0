@@ -1,15 +1,41 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] algol68g: 3.12.1->3.12.2
-Date: Fri, 05 Jun 2026 14:26:09 +0000
-Message-ID: <527712.merged.1780669569@nixpkgs.nixlore.dev>
-In-Reply-To: <527712@nixpkgs.nixlore.dev>
-References: <527712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui-beta: 8.12.22-16.BETA -> 8.12.24-24.BETA
+Date: Fri, 05 Jun 2026 14:27:02 +0000
+Message-ID: <527794.c4632614766@nixpkgs.nixlore.dev>
+In-Reply-To: <527794@nixpkgs.nixlore.dev>
+References: <527794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527794#issuecomment-4632614766
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11ad86dc6a69333b3f5028c5ca4ac81be13a76dc.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527794`
+Commit: `dc3e800957a8f4058f4f359cc245e5f2e09d3977`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui-beta
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui-beta
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui-beta
