@@ -1,31 +1,51 @@
-From: "Rafael" <60099368+HttpRafa@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update HttpRafa
-Date: Fri, 05 Jun 2026 09:54:15 +0000
-Message-ID: <528323.patch.ca6bea3b2a70@nixpkgs.nixlore.dev>
-In-Reply-To: <528323@nixpkgs.nixlore.dev>
-References: <528323@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_glab:_1.99.0_=E2=86=92_1.101.0?=
+Date: Fri, 05 Jun 2026 09:58:01 +0000
+Message-ID: <528321.c4630326567@nixpkgs.nixlore.dev>
+In-Reply-To: <528321@nixpkgs.nixlore.dev>
+References: <528321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528323/commits/ca6bea3b2a70e86eae496199eceab85e9420496d
-X-GitHub-Login: HttpRafa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528321#issuecomment-4630326567
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e7b2f6df34fe..1628e3c257ca 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11084,7 +11084,7 @@
-     name = "Hugo Tavares Reis";
-   };
-   httprafa = {
--    email = "rafael.kienitz@gmail.com";
-+    email = "rafa.kienitz@proton.me";
-     github = "HttpRafa";
-     githubId = 60099368;
-     name = "Rafael Kienitz";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528321`
+Commit: [`db8b9a24937afe784f4cf4a01573b54bc9feb348`](https://github.com/NixOS/nixpkgs/commit/db8b9a24937afe784f4cf4a01573b54bc9feb348) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/db8b9a24937afe784f4cf4a01573b54bc9feb348..pull/528321/head))
+Merge: [`223c167fc4015452a0c5cf24981f5e8407e9bef5`](https://github.com/NixOS/nixpkgs/commit/223c167fc4015452a0c5cf24981f5e8407e9bef5)
+
+Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/27007756682
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glab
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glab
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- glab
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- glab
