@@ -1,17 +1,30 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs31: init
-Date: Fri, 05 Jun 2026 15:05:16 +0000
-Message-ID: <528448.r4437264231@nixpkgs.nixlore.dev>
-In-Reply-To: <528448@nixpkgs.nixlore.dev>
-References: <528448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix python3Packages.django-silk
+Date: Fri, 05 Jun 2026 15:06:06 +0000
+Message-ID: <528392.c4632927522@nixpkgs.nixlore.dev>
+In-Reply-To: <528392@nixpkgs.nixlore.dev>
+References: <528392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#pullrequestreview-4437264231
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528392#issuecomment-4632927522
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Thanks for the PR.  I did a quick review.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528392`
+Commit: `c26d2edff5a8e72d36eb9ed6ca4226d149022c4f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.django-silk
+- python313Packages.django-silk.dist
+- python314Packages.django-silk
+- python314Packages.django-silk.dist
