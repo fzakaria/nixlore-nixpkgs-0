@@ -1,52 +1,119 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pdfding: 1.7.2 -> 1.8.0
-Date: Fri, 05 Jun 2026 04:29:52 +0000
-Message-ID: <528214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pdfding: 1.7.2 -> 1.8.0
+Date: Fri, 05 Jun 2026 04:29:53 +0000
+Message-ID: <528214.patch.d31d4d39a8f1@nixpkgs.nixlore.dev>
+In-Reply-To: <528214@nixpkgs.nixlore.dev>
+References: <528214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528214/commits/d31d4d39a8f142fe3e4113aacb7d549ada44207e
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual updates required for pdfding because of `pythonRelaxDeps` changing for each version.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core"
-        functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in
-      `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and
-      other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528214
-base-commit: 15b4fcd2d9b4a3abe5769aecb50c4b3fc09993bd
+ pkgs/by-name/pd/pdfding/frontend.nix |  9 ++++++---
+ pkgs/by-name/pd/pdfding/package.nix  | 25 ++++++++++++++++---------
+ 2 files changed, 22 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/pd/pdfding/frontend.nix b/pkgs/by-name/pd/pdfding/frontend.nix
+index 13df27f63e66..63ef34ace23c 100644
+--- a/pkgs/by-name/pd/pdfding/frontend.nix
++++ b/pkgs/by-name/pd/pdfding/frontend.nix
+@@ -28,13 +28,13 @@ let
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+-  pname = "${pdfding.pname}-frontend";
++  pname = "pdfding-frontend";
+   inherit (pdfding) src version;
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+-    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+-    hash = "sha256-HOGnzDKg1ca/27u1oQEtOkOl6Cg/7k+aLJEJhbypUhE=";
++    name = "pdfding-${finalAttrs.version}-npm-deps";
++    hash = "sha256-fxhDP/kyDfL1uiZCUNr2Cd6vDnyb9V+gTSNPyjSIm18=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -44,6 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
+     tailwindcss_4
+   ];
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   # keeping the file structure same as upstream to minimise confusion
+   buildPhase = ''
+     runHook preBuild
+diff --git a/pkgs/by-name/pd/pdfding/package.nix b/pkgs/by-name/pd/pdfding/package.nix
+index 494924814094..8529f23bd20e 100644
+--- a/pkgs/by-name/pd/pdfding/package.nix
++++ b/pkgs/by-name/pd/pdfding/package.nix
+@@ -12,15 +12,18 @@ let
+ in
+ python.pkgs.buildPythonPackage (finalAttrs: {
+   pname = "pdfding";
+-  version = "1.7.2";
++  version = "1.8.0";
+   src = fetchFromGitHub {
+     owner = "mrmn2";
+     repo = "PdfDing";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-a12Rq4fd3XEW6ZTsm8ISklpMu0ZKpeBrZXNh9My3vUQ=";
++    hash = "sha256-ITOsKABToGMJDdCiWH3+nTuuTW5ZuMXcQYv0QyMb19I=";
+   };
+   pyproject = true;
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   # remove supervisor from dependencies
+   postPatch = ''
+     sed -i 's/supervisor.*$//' pyproject.toml
+@@ -107,9 +110,13 @@ python.pkgs.buildPythonPackage (finalAttrs: {
+   env.PDFDING_OUT_DIR = "${placeholder "out"}/${python.sitePackages}/pdfding";
+ 
+   makeWrapperArgs = [
+-    "--set-default DATA_DIR /var/lib/pdfding"
++    "--set-default"
++    "DATA_DIR"
++    "/var/lib/pdfding"
+     # allow for gunicorn processes to have access to Python packages
+-    "--prefix PYTHONPATH : "
++    "--prefix"
++    "PYTHONPATH"
++    ":"
+     "${python.pkgs.makePythonPath finalAttrs.passthru.dependencies}:${finalAttrs.env.PDFDING_OUT_DIR}"
+   ];
+ 
+@@ -117,21 +124,21 @@ python.pkgs.buildPythonPackage (finalAttrs: {
+     mkdir -p $out/bin
+ 
+     makeWrapper "$PDFDING_OUT_DIR/manage.py" $out/bin/pdfding-manage \
+-      $makeWrapperArgs
++      "''${makeWrapperArgs[@]}"
+ 
+     makeWrapper ${lib.getExe python.pkgs.gunicorn} $out/bin/pdfding-start \
+       --add-flags '--bind ''${HOST_IP:-127.0.0.1}:''${HOST_PORT:-8080} core.wsgi:application' \
+-      $makeWrapperArgs
++      "''${makeWrapperArgs[@]}"
+   '';
+ 
+   pythonRelaxDeps = [
+-    "rapidfuzz"
+-    "django"
++    "django-allauth"
+     "gunicorn"
++    "huey"
+     "nh3"
++    "psycopg2-binary"
+     "pypdf"
+     "pypdfium2"
+-    "whitenoise"
+   ];
+ 
+   checkInputs = with python.pkgs; [
