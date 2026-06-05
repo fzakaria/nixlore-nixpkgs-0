@@ -1,26 +1,57 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pnpmConfigHook: fix with `__structuredAttrs = true`
-Date: Fri, 05 Jun 2026 19:46:13 +0000
-Message-ID: <528547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine-full: 12.3.1 -> 12.3.2
+Date: Fri, 05 Jun 2026 19:46:36 +0000
+Message-ID: <528425.c4634942959@nixpkgs.nixlore.dev>
+In-Reply-To: <528425@nixpkgs.nixlore.dev>
+References: <528425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528547
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528425#issuecomment-4634942959
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building a pnpm package with `pnpmConfigHook`, a `pnpmWorkspaces` list is declared, for which the hook will install the corresponding `node_modules`.
+## `nixpkgs-review` result for [#528425](https://github.com/NixOS/nixpkgs/pull/528425)
 
-When `__structuredAttrs = false;`, `pnpmWorkspaces` is a space-separated string inside the sandbox. However, when `__structuredAttrs = true;`, it becomes an array, and, as such, `$pnpmWorkspaces` only returns the first element of the list.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-See:
+Command: `nixpkgs-review pr 528425 -p limine -p limine.passthru.tests`
+Commit: [`8f1ed870e1804df609778bf1befddc9d4a3442d9`](https://github.com/NixOS/nixpkgs/commit/8f1ed870e1804df609778bf1befddc9d4a3442d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8f1ed870e1804df609778bf1befddc9d4a3442d9..pull/528425/head))
+Merge: [`3e1d1f8421acf45a87927bfb60dacdffbef4226a`](https://github.com/NixOS/nixpkgs/commit/3e1d1f8421acf45a87927bfb60dacdffbef4226a)
 
-https://github.com/NixOS/nixpkgs/blob/891eaa77f0eed53352194677991bd30978f9b0ad/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh#L74-L79
-
-
-> [!NOTE]
-> This issue is already known to the `pnpmConfigHook` maintainers, but I created it so packages can reference this issue in TODO or FIXME messages for future changes.
+Logs: https://github.com/ryand56/nixpkgs-review-gha/actions/runs/27036139770
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/528547
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
+- limine.passthru.tests.bios
+- limine.passthru.tests.checksum
+- limine.passthru.tests.distroName
+- limine.passthru.tests.secureBoot
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
+
+---
+### `aarch64-linux`
+
+  :x: 5 packages failed to build:
+
+- limine.passthru.tests.checksum
+- limine.passthru.tests.distroName
+- limine.passthru.tests.secureBoot
+- limine.passthru.tests.specialisations
+- limine.passthru.tests.uefi
+
+  :white_check_mark: 4 packages built:
+
+- limine
+- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
+- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
+- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
