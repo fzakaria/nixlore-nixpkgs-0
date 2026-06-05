@@ -1,57 +1,39 @@
 From: "sephi" <sephi@nibelheim.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.django-silk: fix tests
-Date: Fri, 05 Jun 2026 12:47:30 +0000
-Message-ID: <528392.patch.0a95ede7cfc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.django-silk: 5.4.3 -> 5.5.0
+Date: Fri, 05 Jun 2026 12:47:31 +0000
+Message-ID: <528392.patch.c26d2edff5a8@nixpkgs.nixlore.dev>
 In-Reply-To: <528392@nixpkgs.nixlore.dev>
 References: <528392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528392/commits/0a95ede7cfc09d37f0fbb776076e02b372ef4b6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528392/commits/c26d2edff5a8e72d36eb9ed6ca4226d149022c4f
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-silk/default.nix       | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/django-silk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django-silk/default.nix b/pkgs/development/python-modules/django-silk/default.nix
-index 76573dd65565..c8da0c7cbdec 100644
+index c8da0c7cbdec..ee33261ed5f1 100644
 --- a/pkgs/development/python-modules/django-silk/default.nix
 +++ b/pkgs/development/python-modules/django-silk/default.nix
-@@ -13,6 +13,9 @@
-   pillow,
-   pydot,
-   pygments,
-+  pytestCheckHook,
-+  pytest-cov-stub,
-+  pytest-django,
-   python,
-   python-dateutil,
-   pytz,
-@@ -67,18 +70,17 @@ buildPythonPackage rec {
-     networkx
-     pydot
-     factory-boy
-+    pytestCheckHook
-+    pytest-cov-stub
-+    pytest-django
-   ];
+@@ -27,14 +27,14 @@
  
-   pythonImportsCheck = [ "silk" ];
+ buildPythonPackage rec {
+   pname = "django-silk";
+-  version = "5.4.3";
++  version = "5.5.0";
+   format = "setuptools";
  
--  checkPhase = ''
--    runHook preCheck
-+  preCheck = ''
-+    export DB_ENGINE=sqlite3 DB_NAME=':memory:'
+   src = fetchFromGitHub {
+     owner = "jazzband";
+     repo = "django-silk";
+     tag = version;
+-    hash = "sha256-VVgH4h2OeOu/NKGMSOHo2tg8Owj1t+HhEN8xWGrj3m8=";
++    hash = "sha256-F9IHxp2dx0hzu9iOaborJjLyzZjs86rccczhc5GPbtY=";
+   };
  
--    pushd project
--    DB_ENGINE=sqlite3 DB_NAME=':memory:' ${python.interpreter} manage.py test
--    popd # project
--
--    runHook postCheck
-+    cd project
-   '';
- 
-   meta = {
+   # "test_time_taken" tests aren't suitable for reproducible execution, but Django's
