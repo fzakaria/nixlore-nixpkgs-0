@@ -1,19 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wpa_supplicant: use lib.warn for warnings
-Date: Fri, 05 Jun 2026 17:36:56 +0000
-Message-ID: <528376.r4438330432@nixpkgs.nixlore.dev>
-In-Reply-To: <528376@nixpkgs.nixlore.dev>
-References: <528376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs31: init
+Date: Fri, 05 Jun 2026 17:37:02 +0000
+Message-ID: <528448.rc3364341589@nixpkgs.nixlore.dev>
+In-Reply-To: <528448.rc3364009767@nixpkgs.nixlore.dev>
+References: <528448@nixpkgs.nixlore.dev> <528448.rc3364009767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528376#pullrequestreview-4438330432
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3364341589
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -74,13 +80,21 @@ let
+>          '';
+>          changelog =
+>            {
+> +            "prerelease" = "https://git.savannah.gnu.org/cgit/emacs.git/tree/etc/NEWS?h=emacs-31";
 
-Tested with `nixosTests.wpa_supplicant` and triggering the warning. Thank you.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Ah, yes. Firefox renders the FormFeed `000C` character like that. Chromium/Chrome does not.
+When fed to a printer, it will end the current page, and feed another. I would have sworn that many years ago, the terminal emulator I used on linux did honor those, doing a clear screen whenever it found one on the stream…
