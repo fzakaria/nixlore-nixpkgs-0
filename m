@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-health-check: 4.4.1 -> 4.4.2
-Date: Fri, 05 Jun 2026 14:57:49 +0000
-Message-ID: <528455.patch.943711778eb0@nixpkgs.nixlore.dev>
-In-Reply-To: <528455@nixpkgs.nixlore.dev>
-References: <528455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs31: init
+Date: Fri, 05 Jun 2026 14:58:24 +0000
+Message-ID: <528448.rc3363495924@nixpkgs.nixlore.dev>
+In-Reply-To: <528448.patch.b95e7291f5f8@nixpkgs.nixlore.dev>
+References: <528448@nixpkgs.nixlore.dev> <528448.patch.b95e7291f5f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528455/commits/943711778eb0e487b252a7b31ee2c9adc0fd0c92
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3363495924
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-health-check/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -105,6 +105,36 @@ let
+> [...]
+> +    hash = "sha256-YWDxEcvblzJszwaXKUoIgiEMPGoFlmQtO7Y864SaBpA=";
+> +    # WIP: refresh/drop stale patches
+> +    patches = fetchpatch: [
+> +      (fetchpatch {
+> +        name = "fix-off-by-one-mistake-80851-CVE-2026-6861.patch";
+> +        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=8f535370b9efbc91673b20c6987a5cae4f6dc562";
+> +        hash = "sha256-ny44eIi8DUa9pQhVGzhGz4H6FXU4+ki86SITLXhkwpw=";
+> +      })
 
-diff --git a/pkgs/development/python-modules/django-health-check/default.nix b/pkgs/development/python-modules/django-health-check/default.nix
-index 48deb090ecd4..091b640f90c9 100644
---- a/pkgs/development/python-modules/django-health-check/default.nix
-+++ b/pkgs/development/python-modules/django-health-check/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-health-check";
--  version = "4.4.1";
-+  version = "4.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "codingjoe";
-     repo = "django-health-check";
-     tag = version;
--    hash = "sha256-ijlkgE1ZxlBPUadTeZcwIKYocZo51ZidQyQqFHOnEv4=";
-+    hash = "sha256-O/s++NN07B6I8YVi2HetIRY9IPtnh6Br5QzSH61NQy0=";
-   };
- 
-   build-system = [
+31 contains this commit: https://github.com/emacs-mirror/emacs/commit/8f535370b9efbc91673b20c6987a5cae4f6dc562
+
+This patch should be removed.
