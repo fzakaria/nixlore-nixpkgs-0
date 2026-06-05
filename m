@@ -1,42 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stackit-cli: 0.63.0 -> 0.64.0
-Date: Fri, 05 Jun 2026 13:10:05 +0000
-Message-ID: <528414.patch.0d6435dcf208@nixpkgs.nixlore.dev>
-In-Reply-To: <528414@nixpkgs.nixlore.dev>
-References: <528414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-mgmt-iothubprovisioningservices: migrate to pyproject
+Date: Fri, 05 Jun 2026 13:10:40 +0000
+Message-ID: <528385.c4631829003@nixpkgs.nixlore.dev>
+In-Reply-To: <528385@nixpkgs.nixlore.dev>
+References: <528385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528414/commits/0d6435dcf208204dd4606767b1813c1113791501
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528385#issuecomment-4631829003
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stackit-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stackit-cli/package.nix b/pkgs/by-name/st/stackit-cli/package.nix
-index c179f20a9503..fb8ddfd22c26 100644
---- a/pkgs/by-name/st/stackit-cli/package.nix
-+++ b/pkgs/by-name/st/stackit-cli/package.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "stackit-cli";
--  version = "0.63.0";
-+  version = "0.64.0";
- 
-   src = fetchFromGitHub {
-     owner = "stackitcloud";
-     repo = "stackit-cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-oow47NY+kVoReIXwfkhdLDY5zSPaBJhty9mjdjXmQuU=";
-+    hash = "sha256-bJ1gOmlSRxod3fSBI+TKByjEUXzBO8tS7dViJ/UrNFI=";
-   };
- 
--  vendorHash = "sha256-7Zxxom+RJJ4cjQ8Knl/96MUMRrQp3P4wQjSNUccLTYw=";
-+  vendorHash = "sha256-+/AgWBpz7Magn4wFyq+t4dg2Kh1+4nKU1N21erHQbZE=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528385`
+Commit: [`edaecb7cc99e02c9ec3ffd6533923f46d66ede3a`](https://github.com/NixOS/nixpkgs/commit/edaecb7cc99e02c9ec3ffd6533923f46d66ede3a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/edaecb7cc99e02c9ec3ffd6533923f46d66ede3a..pull/528385/head))
+Merge: [`cdaa25a50c582c61565d1e907118f7b3f08e8bd2`](https://github.com/NixOS/nixpkgs/commit/cdaa25a50c582c61565d1e907118f7b3f08e8bd2)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27015205831
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-mgmt-iothubprovisioningservices
+- python313Packages.azure-mgmt-iothubprovisioningservices.dist
+- python314Packages.azure-mgmt-iothubprovisioningservices
+- python314Packages.azure-mgmt-iothubprovisioningservices.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-mgmt-iothubprovisioningservices
+- python313Packages.azure-mgmt-iothubprovisioningservices.dist
+- python314Packages.azure-mgmt-iothubprovisioningservices
+- python314Packages.azure-mgmt-iothubprovisioningservices.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-mgmt-iothubprovisioningservices
+- python313Packages.azure-mgmt-iothubprovisioningservices.dist
+- python314Packages.azure-mgmt-iothubprovisioningservices
+- python314Packages.azure-mgmt-iothubprovisioningservices.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-mgmt-iothubprovisioningservices
+- python313Packages.azure-mgmt-iothubprovisioningservices.dist
+- python314Packages.azure-mgmt-iothubprovisioningservices
+- python314Packages.azure-mgmt-iothubprovisioningservices.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
