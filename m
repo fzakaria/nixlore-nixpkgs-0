@@ -1,31 +1,50 @@
-From: "phibkro" <phibkro@users.noreply.github.com>
+From: "phibkro" <71797726+phibkro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-webui: 0.9.5 -> 0.9.6
-Date: Fri, 05 Jun 2026 10:35:55 +0000
-Message-ID: <528342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-webui: 0.9.5 -> 0.9.6
+Date: Fri, 05 Jun 2026 10:35:56 +0000
+Message-ID: <528342.patch.44d376db3a9b@nixpkgs.nixlore.dev>
+In-Reply-To: <528342@nixpkgs.nixlore.dev>
+References: <528342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528342/commits/44d376db3a9bd5a16246263d688524d8c2f0b996
 X-GitHub-Login: phibkro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/open-webui/open-webui/compare/v0.9.5...v0.9.6
+
 Changelog: https://github.com/open-webui/open-webui/blob/v0.9.6/CHANGELOG.md
-
-Refreshed:
-- src hash
-- frontend npmDepsHash
-
-- Built on platform(s)
-  - [x] x86_64-linux (`nix-build -A open-webui` lands `/nix/store/.../open-webui-0.9.6`; pythonImportsCheckPhase green)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Fits CONTRIBUTING.md
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528342
-base-commit: 345a6a307471c3ae2d8320e69206348720f4d855
+ pkgs/by-name/op/open-webui/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index 3d7906cf5e2e..f5366a570a6e 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.9.5";
++  version = "0.9.6";
+ 
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-webui";
+     tag = "v${version}";
+-    hash = "sha256-RVmFRThK6dNJyqxKepk9WfxzXIwkRoYijZjR1HEhDm8=";
++    hash = "sha256-0d9GfBQY6YtsUbHeO6NTFPFHV6WE51D4fq+NfsM7J5g=";
+   };
+ 
+   frontend = buildNpmPackage rec {
+@@ -30,7 +30,7 @@ let
+       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
+     };
+ 
+-    npmDepsHash = "sha256-kAUbFAFNo5RHMGqO7sPHSxSEZw9Ky6Pxp/vddDyw90E=";
++    npmDepsHash = "sha256-NhDsqfP95RAbSarM07OSII8vbPYWScRMxtWt+gRQ/4c=";
+ 
+     npmFlags = [ "--force" ];
+ 
