@@ -1,15 +1,15 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gromacs: 2026.1 -> 2026.2
-Date: Fri, 05 Jun 2026 09:29:00 +0000
-Message-ID: <527967.c4630080385@nixpkgs.nixlore.dev>
-In-Reply-To: <527967@nixpkgs.nixlore.dev>
-References: <527967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slurm: 25-11-6-1 -> 26.05.0.1
+Date: Fri, 05 Jun 2026 09:29:52 +0000
+Message-ID: <527960.c4630086240@nixpkgs.nixlore.dev>
+In-Reply-To: <527960@nixpkgs.nixlore.dev>
+References: <527960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527967#issuecomment-4630080385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527960#issuecomment-4630086240
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gromacs gromacsMpi
+@ofborg test slurm
