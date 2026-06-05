@@ -1,15 +1,34 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eden: 0.2.0 -> 0.2.1
-Date: Fri, 05 Jun 2026 14:55:37 +0000
-Message-ID: <527691.merged.1780671337@nixpkgs.nixlore.dev>
-In-Reply-To: <527691@nixpkgs.nixlore.dev>
-References: <527691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miracle-wm: 0.9.0 -> 0.9.1
+Date: Fri, 05 Jun 2026 14:58:46 +0000
+Message-ID: <527592.c4632873346@nixpkgs.nixlore.dev>
+In-Reply-To: <527592@nixpkgs.nixlore.dev>
+References: <527592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527592#issuecomment-4632873346
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as febc9b74eeeb3131019600de1f4f970147504a6f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527592`
+Commit: `c35e90f7b5a055b8de5a56eb5dad4a2057d0c7bc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miracle-wm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miracle-wm
