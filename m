@@ -1,46 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] equicord: 2026-05-26 -> 2026-08-15
-Date: Fri, 05 Jun 2026 02:01:37 +0000
-Message-ID: <528186.patch.49f619cc029b@nixpkgs.nixlore.dev>
-In-Reply-To: <528186@nixpkgs.nixlore.dev>
-References: <528186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mailpit: 1.30.0 -> 1.30.1
+Date: Fri, 05 Jun 2026 02:02:10 +0000
+Message-ID: <528187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528186/commits/49f619cc029bce514e7073a8d7d83d80fd7d1364
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528187
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/eq/equicord/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #528049.
 
-diff --git a/pkgs/by-name/eq/equicord/package.nix b/pkgs/by-name/eq/equicord/package.nix
-index 15bea73ec89f..c3760ae717fa 100644
---- a/pkgs/by-name/eq/equicord/package.nix
-+++ b/pkgs/by-name/eq/equicord/package.nix
-@@ -20,20 +20,20 @@ stdenv.mkDerivation (finalAttrs: {
-   # the Equicord repository. Dates as tags (and automatic releases) were the compromise
-   # we came to with upstream. Please do not change the version schema (e.g., to semver)
-   # unless upstream changes the tag schema from dates.
--  version = "2026-05-26";
-+  version = "2026-08-15";
- 
-   src = fetchFromGitHub {
-     owner = "Equicord";
-     repo = "Equicord";
-     tag = finalAttrs.version;
--    hash = "sha256-m/BdSErumQrWCSyejRFm5HcSR4FwDS2JkAXvy9PejmI=";
-+    hash = "sha256-v5K9zGhqy/kj1XbCxBDlPUcB5eXkxDtpvRJ9vAqwvV0=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-RwppRWrEzIKZDb3QLVAMd1bHXyFwiatYNiNccVgrcWA=";
-+    hash = "sha256-WdSowp/yuPokdU7Sv/XBQOo/0JPs9AA5LRq6dx57Uyk=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528187
+base-commit: cc598dfd09b0a543d574a238d4b3473bb1c6d587
