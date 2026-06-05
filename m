@@ -1,38 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Nixpkgs manual browser performance
-Date: Fri, 05 Jun 2026 08:15:06 +0000
-Message-ID: <495817.c4629522858@nixpkgs.nixlore.dev>
-In-Reply-To: <495817@nixpkgs.nixlore.dev>
-References: <495817@nixpkgs.nixlore.dev>
+Subject: Re: Lets use the new `installFonts` hook
+Date: Fri, 05 Jun 2026 23:35:50 +0000
+Message-ID: <495640.c4636394779@nixpkgs.nixlore.dev>
+In-Reply-To: <495640@nixpkgs.nixlore.dev>
+References: <495640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495817#issuecomment-4629522858
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495640#issuecomment-4636394779
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is more of a symptom than the cause. Splitting the manual in prerendered pages with little js for interactivity (where needed). Running the Firefox profiler showed that a very big chunk is just the layout computation.
+> hey so should I add myself as maintainer even if a font already has one? I do use the font quite a lot, and would be willing to help maintain it
 
-I also notice when scrolling down - the incredibly long - manuals content loads slowly and gradually. The biggest leverage is currently to focus on scroll length. I saw you wrote up a couple of quick wins on the js-side. But to improve this problem from an architectural point would you be open for helping us with the page-splitting, which is a much bigger lever currently that also solves content discoverability.
-
-nixos manual:
-document.documentElement.scrollHeight
-451_723
-
-nixos option appendix:
-document.documentElement.scrollHeight
-9_615_242
-
-nixpkgs manual:
-document.documentElement.scrollHeight
-916_826
-
-For performance improvements i think the biggest levers are
-
-- reduce scroll length (biggest leverage)
-- use web-framework with static rendering (minor, currently)
-
-Browsers are not built to render a 10 million pixel (long) layout. The browser has to build a layout tree, compute positions, paint layers, and composite and it has to repeatedly do so on every scroll / resize.
-
-Apart from the performance problems, content is in discoverable and scrolling repeatedly killed my own browser, which doesn't help either.
+Sure. If the other maintainer is okay with it, more maintainers is usually always a good thing. Thank you for stepping up!
