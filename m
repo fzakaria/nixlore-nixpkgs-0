@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonplus: 0.5.19 -> 0.5.20
-Date: Fri, 05 Jun 2026 10:34:50 +0000
-Message-ID: <512281.merged.1780655690@nixpkgs.nixlore.dev>
-In-Reply-To: <512281@nixpkgs.nixlore.dev>
-References: <512281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnused: 4.9 -> 4.10
+Date: Fri, 05 Jun 2026 11:36:43 +0000
+Message-ID: <512368.merged.1780659403@nixpkgs.nixlore.dev>
+In-Reply-To: <512368@nixpkgs.nixlore.dev>
+References: <512368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512281
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512368
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 345a6a307471c3ae2d8320e69206348720f4d855.
+Merged into staging as bf9672a36cf6e465ad39c033b2688e354d4c9245.
