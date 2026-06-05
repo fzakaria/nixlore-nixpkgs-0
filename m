@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipython: 9.9.0 -> 9.14.0
-Date: Fri, 05 Jun 2026 06:16:17 +0000
-Message-ID: <526812.merged.1780640177@nixpkgs.nixlore.dev>
-In-Reply-To: <526812@nixpkgs.nixlore.dev>
-References: <526812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixelfed: 0.12.6 -> 0.12.7; fix build
+Date: Fri, 05 Jun 2026 08:40:51 +0000
+Message-ID: <526840.r4434870614@nixpkgs.nixlore.dev>
+In-Reply-To: <526840@nixpkgs.nixlore.dev>
+References: <526840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526812
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526840#pullrequestreview-4434870614
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6f5f556fa12fa08c9be0e95bb6cb5e9d39cfb77b.
+Approved.
+
+Thanks Phani.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
