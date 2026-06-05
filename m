@@ -1,48 +1,50 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] md-tui: 0.10.0 -> 0.10.1
-Date: Fri, 05 Jun 2026 21:40:29 +0000
-Message-ID: <528592.patch.e00ab5e88fd7@nixpkgs.nixlore.dev>
-In-Reply-To: <528592@nixpkgs.nixlore.dev>
-References: <528592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] tt-smi: 3.0.30 -> 5.2.0
+Date: Fri, 05 Jun 2026 21:40:33 +0000
+Message-ID: <528593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528592/commits/e00ab5e88fd702cf5335eae78bc67722700b792f
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528593
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/henriklovhaug/md-tui/compare/v0.10.0...v0.10.1
+## Things done
 
-Changelog: https://github.com/henriklovhaug/md-tui/blob/v0.10.1/CHANGELOG.md
+Follow up from #494239, bumps a bunch of things to finally get tt-smi working again.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/md/md-tui/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/md/md-tui/package.nix b/pkgs/by-name/md/md-tui/package.nix
-index 182e160c5919..e03046cbdc53 100644
---- a/pkgs/by-name/md/md-tui/package.nix
-+++ b/pkgs/by-name/md/md-tui/package.nix
-@@ -8,19 +8,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "md-tui";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   __structuredAttrs = true;
--  strictDeps = true;
- 
-   src = fetchFromGitHub {
-     owner = "henriklovhaug";
-     repo = "md-tui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZyCPaeY1fcUEx5LNHlp84BJ525BTeqiwLGxvGElWIVA=";
-+    hash = "sha256-bFL84y0735L93x0nWkKAAmTDMdZzs5DDoxqbQhgXUMQ=";
-   };
- 
--  cargoHash = "sha256-E/WW3LnD5qVJciyOYmAZSVBhXKRuTgEHbV0UHC18+Vw=";
-+  cargoHash = "sha256-xR9bWWDxerP2zGAb43ZWONLcsbmUn8KzMXwDEmrjioU=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/528593
+base-commit: 480848f8b229f1c4c67a148edebc435c7db6b2f5
