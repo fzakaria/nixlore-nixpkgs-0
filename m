@@ -1,19 +1,26 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazyjj: fix build
-Date: Fri, 05 Jun 2026 20:01:24 +0000
-Message-ID: <528551.r4439256935@nixpkgs.nixlore.dev>
-In-Reply-To: <528551@nixpkgs.nixlore.dev>
-References: <528551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/fuse: disable by default
+Date: Fri, 05 Jun 2026 20:02:10 +0000
+Message-ID: <528369.rc3365059689@nixpkgs.nixlore.dev>
+In-Reply-To: <528369.rc3364810345@nixpkgs.nixlore.dev>
+References: <528369@nixpkgs.nixlore.dev> <528369.rc3364810345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528551#pullrequestreview-4439256935
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528369#discussion_r3365059689
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/network-filesystems/kubo.nix b/nixos/modules/services/network-filesystems/kubo.nix
+> @@ -333,6 +333,7 @@ in
+>      boot.kernel.sysctl."net.core.wmem_max" = lib.mkDefault 7500000;
+>  
+>      programs.fuse = lib.mkIf (cfg.autoMount && cfg.settings.Mounts.FuseAllowOther) {
+> +      enable = true;
+>        userAllowOther = true;
+>      };
 
-It might be worth it to do the same for `blazingjj` if that hasn't been done already
+Updated. PTAL.
 
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Setting anything in `FuseAllowOther` requires `programs.fuse.enable` or the config file will not get written.
