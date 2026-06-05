@@ -1,12 +1,12 @@
 From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/initrd-openvpn: use inherit instead of broad with
-Date: Fri, 05 Jun 2026 20:23:28 +0000
-Message-ID: <528563.patch.a1466d663b43@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/stage-1: use inherit instead of broad with
+Date: Fri, 05 Jun 2026 20:23:29 +0000
+Message-ID: <528563.patch.277dee7b0c93@nixpkgs.nixlore.dev>
 In-Reply-To: <528563@nixpkgs.nixlore.dev>
 References: <528563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528563/commits/a1466d663b434b6e01d8d2f30da69c093def46a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528563/commits/277dee7b0c93ea132652e58125aa7745d0d0eb6e
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,14 @@ Content-Transfer-Encoding: 8bit
 with lib; at the top of the file brings in the full lexical scope of lib.
 which has performance implications on eval time
 ---
- nixos/modules/system/boot/initrd-openvpn.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ nixos/modules/system/boot/stage-1.nix | 25 +++++++++++++++++++++----
+ 1 file changed, 21 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/system/boot/initrd-openvpn.nix b/nixos/modules/system/boot/initrd-openvpn.nix
-index 450cff92440c..43708ea75dbc 100644
---- a/nixos/modules/system/boot/initrd-openvpn.nix
-+++ b/nixos/modules/system/boot/initrd-openvpn.nix
-@@ -4,11 +4,13 @@
+diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+index 08ab6bec05a1..46c1b2e3d7e1 100644
+--- a/nixos/modules/system/boot/stage-1.nix
++++ b/nixos/modules/system/boot/stage-1.nix
+@@ -11,11 +11,28 @@
    pkgs,
    ...
  }:
@@ -32,11 +32,26 @@ index 450cff92440c..43708ea75dbc 100644
  let
 -
 +  inherit (lib)
++    all
++    any
++    attrValues
++    concatMap
++    concatMapStringsSep
++    concatStringsSep
++    filter
++    filterAttrs
++    getBin
++    hasPrefix
++    hasSuffix
 +    literalExpression
++    literalMD
++    mapAttrsToList
 +    mkIf
++    mkMerge
 +    mkOption
++    optionalString
 +    types
 +    ;
-   cfg = config.boot.initrd.network.openvpn;
+   udev = config.systemd.package;
  
- in
+   kernel-name = config.boot.kernelPackages.kernel.name or "kernel";
