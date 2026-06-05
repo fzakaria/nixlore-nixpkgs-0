@@ -1,47 +1,56 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.azure-mgmt-cdn: migrate to pyproject
-Date: Fri, 05 Jun 2026 07:17:33 +0000
-Message-ID: <528245.patch.3265a6fa73fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.azure-mgmt-cdn: modernize
+Date: Fri, 05 Jun 2026 07:17:34 +0000
+Message-ID: <528245.patch.95b0332e9823@nixpkgs.nixlore.dev>
 In-Reply-To: <528245@nixpkgs.nixlore.dev>
 References: <528245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528245/commits/3265a6fa73fc6a875036c0bb877f389e8db7c4cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528245/commits/95b0332e982393daeb32b489ca9ea5976fc2ea0a
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-mgmt-cdn/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/azure-mgmt-cdn/default.nix        | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/azure-mgmt-cdn/default.nix b/pkgs/development/python-modules/azure-mgmt-cdn/default.nix
-index 5488c906c2ba..cb9bdb8e4993 100644
+index cb9bdb8e4993..42fd03a6dee8 100644
 --- a/pkgs/development/python-modules/azure-mgmt-cdn/default.nix
 +++ b/pkgs/development/python-modules/azure-mgmt-cdn/default.nix
-@@ -5,19 +5,22 @@
-   buildPythonPackage,
-   fetchPypi,
-   isodate,
-+  setuptools,
+@@ -8,13 +8,15 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "azure-mgmt-cdn";
    version = "13.1.1";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit pname version;
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
      hash = "sha256-RmMwTzG2Zy3sMgx857qXFcK5nn2LaEs3XwtO/9qQIQw=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
+@@ -29,11 +31,13 @@ buildPythonPackage rec {
+   # has no tests
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "azure.mgmt.cdn" ];
 +
-+  dependencies = [
-     isodate
-     azure-common
-     azure-mgmt-core
+   meta = {
+     description = "This is the Microsoft Azure CDN Management Client Library";
+     homepage = "https://github.com/Azure/azure-sdk-for-python";
+-    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-cdn_${version}/sdk/cdn/azure-mgmt-cdn/CHANGELOG.md";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-cdn_${finalAttrs.version}/sdk/cdn/azure-mgmt-cdn/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ maxwilson ];
+   };
+-}
++})
