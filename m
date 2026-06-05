@@ -1,34 +1,30 @@
 From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] songrec: add tomasrivera as maintainer
-Date: Fri, 05 Jun 2026 10:58:50 +0000
-Message-ID: <528351.patch.32bc26bfeb78@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] songrec: add changelog
+Date: Fri, 05 Jun 2026 10:58:51 +0000
+Message-ID: <528351.patch.3a219f6445e7@nixpkgs.nixlore.dev>
 In-Reply-To: <528351@nixpkgs.nixlore.dev>
 References: <528351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528351/commits/32bc26bfeb783da6578b7516e759327f761e9b4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528351/commits/3a219f6445e74752c69afe2eb7189dc40e9f028e
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/songrec/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/so/songrec/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/so/songrec/package.nix b/pkgs/by-name/so/songrec/package.nix
-index 9de4c5154238..7f5cb9c1b525 100644
+index 7f5cb9c1b525..42a4409893c9 100644
 --- a/pkgs/by-name/so/songrec/package.nix
 +++ b/pkgs/by-name/so/songrec/package.nix
-@@ -57,7 +57,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -55,6 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   meta = {
+     description = "Open-source Shazam client for Linux, written in Rust";
      homepage = "https://github.com/marin-m/SongRec";
++    changelog = "https://github.com/marin-m/SongRec/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.gpl3Plus;
      platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ tcbravo ];
-+    maintainers = with lib.maintainers; [
-+      tcbravo
-+      tomasrivera
-+    ];
-     mainProgram = "songrec";
-   };
- })
+     maintainers = with lib.maintainers; [
