@@ -1,17 +1,17 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] proton-authenticator: add maintainer
-Date: Fri, 05 Jun 2026 20:15:05 +0000
-Message-ID: <528553.r4439356234@nixpkgs.nixlore.dev>
-In-Reply-To: <528553@nixpkgs.nixlore.dev>
-References: <528553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.jjk.jjk: 0.10.0 -> 0.11.0
+Date: Fri, 05 Jun 2026 20:15:52 +0000
+Message-ID: <528370.r4439361731@nixpkgs.nixlore.dev>
+In-Reply-To: <528370@nixpkgs.nixlore.dev>
+References: <528370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528553#pullrequestreview-4439356234
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528370#pullrequestreview-4439361731
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: felschr <felschr@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
