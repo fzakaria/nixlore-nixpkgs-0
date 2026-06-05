@@ -1,82 +1,97 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chhoto-url: 7.1.5 -> 7.2.1
-Date: Fri, 05 Jun 2026 23:27:21 +0000
-Message-ID: <528616.c4636361722@nixpkgs.nixlore.dev>
-In-Reply-To: <528616@nixpkgs.nixlore.dev>
-References: <528616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyfetch: 2.0.5 -> 2.1.0
+Date: Fri, 05 Jun 2026 23:28:10 +0000
+Message-ID: <528619.c4636364566@nixpkgs.nixlore.dev>
+In-Reply-To: <528619@nixpkgs.nixlore.dev>
+References: <528619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528616#issuecomment-4636361722
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528619#issuecomment-4636364566
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## `nixpkgs-review` result for [#528619](https://github.com/NixOS/nixpkgs/pull/528619)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`55b46ce`](https://github.com/Defelo/nixpkgs-review-gha/commit/55b46ce6ad3e77e3f6fcbcc5b6c51ded6ecd144c))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 528616 -a chhoto-url.tests`
-Commit: [`1c791e2b49cd108df11b2be4a3f9b09346cf448c`](https://github.com/NixOS/nixpkgs/commit/1c791e2b49cd108df11b2be4a3f9b09346cf448c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1c791e2b49cd108df11b2be4a3f9b09346cf448c..pull/528616/head))
-Merge: [`6b3a3f8d7e2b9dc5ce4a0c91aa04602123585f7a`](https://github.com/NixOS/nixpkgs/commit/6b3a3f8d7e2b9dc5ce4a0c91aa04602123585f7a)
+Command: `nixpkgs-review pr 528619`
+Commit: [`887bd16a94340dd74a39f3cf859d1f006d4b64a6`](https://github.com/NixOS/nixpkgs/commit/887bd16a94340dd74a39f3cf859d1f006d4b64a6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/887bd16a94340dd74a39f3cf859d1f006d4b64a6..pull/528619/head))
+Merge: [`6e9545a80b5cbb62faab72a30083e0bf6bba1f34`](https://github.com/NixOS/nixpkgs/commit/6e9545a80b5cbb62faab72a30083e0bf6bba1f34)
 
-Triggered by @Defelo (41747605)
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/27045245626
+Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/27045019301
 
 Download packages from cache:
 
 - `x86_64-linux`
 ```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+nix-store -r --add-root nixpkgs-pr-528619-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
   --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
   ' \
-  /nix/store/j8x6gnlgk36qgpi7mlwvs0c9vw5hap4s-vm-test-run-chhoto-url \
-  /nix/store/2mj8k92k5da25h8dxmbavcqrzj94f5gi-chhoto-url-7.2.1
+  /nix/store/ms12ajq335l94jwl9i2wdzzl1bj7a20b-hyfetch-2.1.0 \
+  /nix/store/ql73l6vm2hlm91mb912l0lvwdr4ddjwf-hyfetch-2.1.0-man
 ```
 - `aarch64-linux`
 ```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+nix-store -r --add-root nixpkgs-pr-528619-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
   --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
   ' \
-  /nix/store/l2fy2q5ybg5ycyghiqyz8bx2d0lbkbv4-chhoto-url-7.2.1
+  /nix/store/fab7lk2c8wpz0f02pwgaymm4dqnpmfmz-hyfetch-2.1.0 \
+  /nix/store/bhfgl1ixlixxznfgd42njhav1gjsd74d-hyfetch-2.1.0-man
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-528619-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/4n94mlh6kw2plbvb823grgwal6x7r93c-hyfetch-2.1.0 \
+  /nix/store/ar6q8shy1a1nbjsb3aycabv6qixqycv5-hyfetch-2.1.0-man
 ```
 - `aarch64-darwin`
 ```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+nix-store -r --add-root nixpkgs-pr-528619-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
   --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
   ' \
-  /nix/store/yr7rjhryxf55gjsyxwswv182n41b3wig-chhoto-url-7.2.1
+  /nix/store/1jk54k01yx0dkrqvrvli1mc4p2v45l1y-hyfetch-2.1.0 \
+  /nix/store/mah4c0n3rprpdngkm3hqbwq597xwnmd1-hyfetch-2.1.0-man
 ```
 ---
 ### `x86_64-linux`
-:white_check_mark: 2 packages built:
 
-- chhoto-url
-- chhoto-url.tests.chhoto-url
+  :white_check_mark: 1 package built:
+
+- hyfetch
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- chhoto-url
-:grey_question: 1 package not supported on this runner:
+  :white_check_mark: 1 package built:
 
-- chhoto-url.tests.chhoto-url
+- hyfetch
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+### `x86_64-darwin` (sandbox = true)
 
-- chhoto-url
-:grey_question: 1 package not supported on this runner:
+  :white_check_mark: 1 package built:
 
-- chhoto-url.tests.chhoto-url
+- hyfetch
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- hyfetch
