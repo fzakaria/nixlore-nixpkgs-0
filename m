@@ -1,12 +1,12 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] emacs31: init
-Date: Fri, 05 Jun 2026 15:42:28 +0000
-Message-ID: <528448.rc3363732972@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2026 15:43:19 +0000
+Message-ID: <528448.rc3363737318@nixpkgs.nixlore.dev>
 In-Reply-To: <528448.r4437565110@nixpkgs.nixlore.dev>
 References: <528448@nixpkgs.nixlore.dev> <528448.r4437565110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3363732972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3363737318
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,7 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  # GNU Alpha releases
 > +  gnuAlpha = [
-> +    "https://alpha.gnu.org/gnu/emacs/pretest/"
 
-```suggestion
-    "https://alpha.gnu.org/gnu/"
-```
+more gnu alpha mirrors are listed here: https://www.gnu.org/prep/ftp.html
+
+Presumably, we should add some.
