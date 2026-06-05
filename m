@@ -1,60 +1,55 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "anntnzrb" <anntnzrb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.arxiv2bib: modernize
-Date: Fri, 05 Jun 2026 04:50:24 +0000
-Message-ID: <528220.patch.ce53d5ea6f01@nixpkgs.nixlore.dev>
-In-Reply-To: <528220@nixpkgs.nixlore.dev>
-References: <528220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yashiki: init at 0.14.0
+Date: Fri, 05 Jun 2026 04:50:29 +0000
+Message-ID: <528221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528220/commits/ce53d5ea6f01688c2c73e82fc3adb006d1264c7d
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528221
+X-GitHub-Login: anntnzrb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/arxiv2bib/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/arxiv2bib/default.nix b/pkgs/development/python-modules/arxiv2bib/default.nix
-index cf83988d5f6b..a27a25aed637 100644
---- a/pkgs/development/python-modules/arxiv2bib/default.nix
-+++ b/pkgs/development/python-modules/arxiv2bib/default.nix
-@@ -7,17 +7,19 @@
-   unittestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "arxiv2bib";
-   version = "1.0.8";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   # Missing tests on Pypi
-   src = fetchFromGitHub {
-     owner = "nathangrigg";
-     repo = "arxiv2bib";
--    rev = version;
--    sha256 = "1kp2iyx20lpc9dv4qg5fgwf83a1wx6f7hj1ldqyncg0kn9xcrhbg";
-+    tag = finalAttrs.version;
-+    hash = "sha256-b8HMerITPGY9bjRIeJzpPKiBHH+uPEx2S+xSILqP4s4=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -31,6 +33,8 @@ buildPythonPackage rec {
-     "tests"
-   ];
- 
-+  pythonImportsCheck = [ "arxiv2bib" ];
-+
-   meta = {
-     description = "Get a BibTeX entry from an arXiv id number, using the arxiv.org API";
-     mainProgram = "arxiv2bib";
-@@ -38,4 +42,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = [ lib.maintainers.nico202 ];
-   };
--}
-+})
+Adds `yashiki`, a macOS tiling window manager written in Rust.
+
+The package builds the Rust workspace from source and installs:
+- `yashiki`, `yashiki-layout-tatami`, and `yashiki-layout-byobu` binaries
+- upstream zsh completion
+- a minimal `.app` bundle at `$out/Applications/Yashiki.app`
+
+The `.app` bundle uses upstream `Info.plist.template`, with `CFBundleExecutable` changed from upstream's bash launcher to the actual `yashiki` binary.
+
+Both commits include `Assisted-by: OpenAI ChatGPT` trailers.
+
+## Things done
+
+- Built on platform(s)
+  - [x] `aarch64-darwin`
+  - [ ] `x86_64-darwin`
+  - [ ] `x86_64-linux`
+- For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = true`
+  - [x] `sandbox = false`
+- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review rev HEAD --print-result` and `nixpkgs-review wip --staged -r upstream -b master -p yashiki --print-result`
+- [x] Tested basic functionality of all binary files:
+  - [x] `result/bin/yashiki version`
+  - [x] `result/Applications/Yashiki.app/Contents/MacOS/yashiki version`
+- [x] Tested version check hook during package build
+- [x] Ran `nix-build lib/tests/maintainers.nix`
+- [x] Ran `git diff --check`
+- [x] Formatted changed Nix files with `nixfmt`
+
+## nixpkgs-review result
+
+```text
+1 package built:
+yashiki
+```
+
+Platform: `aarch64-darwin`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528221
+base-commit: 38d9adc8caf6f834d22df4ed59afe9056e3e39a1
