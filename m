@@ -1,49 +1,51 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] libsForQt5.qt5: remove attribute
-Date: Fri, 05 Jun 2026 02:05:36 +0000
-Message-ID: <528188@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] ttfautohint: use qt5 instead of libsForQt5.qt5
+Date: Fri, 05 Jun 2026 02:05:37 +0000
+Message-ID: <528188.patch.4051453c1e84@nixpkgs.nixlore.dev>
+In-Reply-To: <528188@nixpkgs.nixlore.dev>
+References: <528188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528188/commits/4051453c1e849d1a61fc3f6c99f42218eae31407
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528188
-base-commit: 471c1ab6d2a701628989e3440c88c4ef9b5417d5
+ pkgs/by-name/tt/ttfautohint/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/tt/ttfautohint/package.nix b/pkgs/by-name/tt/ttfautohint/package.nix
+index ec996dbbab78..3a0d20558275 100644
+--- a/pkgs/by-name/tt/ttfautohint/package.nix
++++ b/pkgs/by-name/tt/ttfautohint/package.nix
+@@ -7,7 +7,7 @@
+   perl,
+   freetype,
+   harfbuzz,
+-  libsForQt5,
++  qt5,
+   enableGUI ? true,
+ }:
+ 
+@@ -33,16 +33,16 @@ stdenv.mkDerivation (finalAttrs: {
+     perl
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ autoreconfHook ]
+-  ++ lib.optionals enableGUI [ libsForQt5.qt5.wrapQtAppsHook ];
++  ++ lib.optionals enableGUI [ qt5.wrapQtAppsHook ];
+ 
+   buildInputs = [
+     freetype
+     harfbuzz
+   ]
+-  ++ lib.optionals enableGUI [ libsForQt5.qt5.qtbase ];
++  ++ lib.optionals enableGUI [ qt5.qtbase ];
+ 
+   configureFlags = [
+-    "--with-qt=${if enableGUI then "${libsForQt5.qt5.qtbase}/lib" else "no"}"
++    "--with-qt=${if enableGUI then "${qt5.qtbase}/lib" else "no"}"
+   ]
+   ++ lib.optionals (!enableGUI) [ "--without-doc" ];
+ 
