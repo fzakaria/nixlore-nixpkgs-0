@@ -1,21 +1,28 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types.submoduleWith: add `apply` option
-Date: Fri, 05 Jun 2026 16:30:24 +0000
-Message-ID: <528474.c4633524320@nixpkgs.nixlore.dev>
-In-Reply-To: <528474@nixpkgs.nixlore.dev>
-References: <528474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs31: init
+Date: Fri, 05 Jun 2026 16:32:35 +0000
+Message-ID: <528448.rc3363998075@nixpkgs.nixlore.dev>
+In-Reply-To: <528448.rc3363618386@nixpkgs.nixlore.dev>
+References: <528448@nixpkgs.nixlore.dev> <528448.rc3363618386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528474#issuecomment-4633524320
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3363998075
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure I'd call that an anti-pattern, although I agree it can introduce footguns.
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -105,6 +105,36 @@ let
+>      };
+>  in
+>  {
+> +  emacs31 = import ./make-emacs.nix (mkArgs {
+> +    pname = "emacs";
+> +    version = "31.0.90";
 
-Canonicalizations are good. Logic for a backcompat also acceptable. More of a use sensibly kind of situation imo.
+Treating prelease as a variant is semantically wrong.  In addition, the repeating of pretest maintainers is quite ugly.
 
-Wouldn't https://github.com/NixOS/nixpkgs/pull/163601 solve this, with the added benefit of no overhead in the common case of no `apply`?
+re changelog:
 
-I haven't really pushed for it because usually option `apply` gets the job done, but if we want this feature, I think it should be general like that.
+IMHO, pretests having broken changelog links is not a big issue.  That being said, we can point changelog of mainline variant to savannah cgit so that both pretest and non-pretest can share the same chagelog link template.
