@@ -1,36 +1,76 @@
 From: "AnnoyingRains" <annoyingrain5@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add annoyingrains
-Date: Fri, 05 Jun 2026 10:42:15 +0000
-Message-ID: <528345.patch.2480949e85e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] _3beans: init at 0-unstable-2026-06-17
+Date: Fri, 05 Jun 2026 10:42:16 +0000
+Message-ID: <528345.patch.250a5883bf28@nixpkgs.nixlore.dev>
 In-Reply-To: <528345@nixpkgs.nixlore.dev>
 References: <528345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528345/commits/2480949e85e79d1b08718e1e4291a8e4f32f45fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528345/commits/250a5883bf2833a77d29d3d2cb1165038e25ffb2
 X-GitHub-Login: AnnoyingRain5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/_3/_3beans/package.nix | 51 +++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/_3/_3beans/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 122ea9f1f499..4bea269f38ea 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1949,6 +1949,13 @@
-     githubId = 143312793;
-     name = "Annin";
-   };
-+  annoyingrains = {
-+    email = "avali@avali.zone";
-+    matrix = "@avali:avali.zone";
-+    github = "AnnoyingRain5";
-+    githubId = 35289650;
-+    name = "AnnoyingRains";
+diff --git a/pkgs/by-name/_3/_3beans/package.nix b/pkgs/by-name/_3/_3beans/package.nix
+new file mode 100644
+index 000000000000..79d18886b412
+--- /dev/null
++++ b/pkgs/by-name/_3/_3beans/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  libepoxy,
++  wxwidgets_3_3,
++  wrapGAppsHook3,
++  portaudio,
++  pkg-config,
++  unstableGitUpdater,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "3beans";
++  version = "0-unstable-2026-06-17";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Hydr8gon";
++    repo = "3Beans";
++    rev = "2fc156ca6e2067ac8e66fcb17052f05b163c36d8";
++    hash = "sha256-DwzHZ/hM+dJUzKT4DGxD50vK+a54JbYyusO2LtpJATo=";
 +  };
-   anntnzrb = {
-     github = "anntnzrb";
-     githubId = 51257127;
++
++  nativeBuildInputs = [
++    pkg-config
++    wxwidgets_3_3
++    wrapGAppsHook3
++  ];
++  buildInputs = [
++    libepoxy
++    portaudio
++  ];
++
++  makeFlags = [
++    "DESTDIR=$(out)"
++  ];
++
++  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
++
++  meta = {
++    description = "Low-level 3DS emulator";
++    homepage = "https://github.com/Hydr8gon/3Beans";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.linux;
++    mainProgram = "3beans";
++    maintainers = with lib.maintainers; [ annoyingrains ];
++  };
++})
