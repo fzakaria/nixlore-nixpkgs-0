@@ -1,53 +1,89 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.modules.mkRemovedOptionModule: show full path of submodule options
-Date: Fri, 05 Jun 2026 20:16:21 +0000
-Message-ID: <528556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/tests/modules: test mkRemovedOptionModule
+Date: Fri, 05 Jun 2026 20:16:22 +0000
+Message-ID: <528556.patch.9bea08a7701e@nixpkgs.nixlore.dev>
+In-Reply-To: <528556@nixpkgs.nixlore.dev>
+References: <528556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528556/commits/9bea08a7701e264fda8762f1456aa31c3d6bc57f
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Adds test coverage for `mkRemovedOptionModule`, then fix option-path rendering for options with prefixes (i.e. sub-options).
-
-Discovered in https://github.com/nix-community/nixvim/pull/4376#discussion_r3364044627
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528556
-base-commit: 4bbd28ce3a3ef2d6ca5df8fb0e5c4f8ac04aff91
+ lib/tests/modules.sh                       |  6 ++++++
+ lib/tests/modules/assertions.nix           | 16 ++++++++++++++++
+ lib/tests/modules/mkRemoveOptionModule.nix | 22 ++++++++++++++++++++++
+ 3 files changed, 44 insertions(+)
+ create mode 100644 lib/tests/modules/assertions.nix
+ create mode 100644 lib/tests/modules/mkRemoveOptionModule.nix
+
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 4eb86ddd4962..1d5c8bda8afc 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -773,6 +773,12 @@ checkConfigOutput "^true$" config.result ./doRename-condition.nix ./doRename-con
+ checkConfigOutput "^true$" config.result ./doRename-condition.nix ./doRename-condition-no-enable.nix
+ checkConfigOutput "^true$" config.result ./doRename-condition.nix ./doRename-condition-migrated.nix
+ 
++# mkRemoveOptionModule
++checkConfigError 'error: The option `a\.b. can no longer be used since it'\''s been removed\. instructions\s*$' config.a.b ./mkRemoveOptionModule.nix
++checkConfigError 'error: The option `c\.d\.e. can no longer be used since it'\''s been removed\.\s*$' config.c.d.e ./mkRemoveOptionModule.nix
++checkConfigError 'error: list index . in .* is out of range\s*$' config.errors.1 ./mkRemoveOptionModule.nix
++checkConfigOutput '^"The option definition `a\.b. in `example-file. no longer has any effect; please remove it\.\\ninstructions\\n"$' config.errors.0 ./mkRemoveOptionModule.nix
++
+ # Anonymous modules get deduplicated by key
+ checkConfigOutput '^"pear"$' config.once.raw ./merge-module-with-key.nix
+ checkConfigOutput '^"pear\\npear"$' config.twice.raw ./merge-module-with-key.nix
+diff --git a/lib/tests/modules/assertions.nix b/lib/tests/modules/assertions.nix
+new file mode 100644
+index 000000000000..9607f2fcfcad
+--- /dev/null
++++ b/lib/tests/modules/assertions.nix
+@@ -0,0 +1,16 @@
++{ lib, ... }:
++# Based on <nixpkgs/nixos/modules/misc/assertions.nix>
++{
++  options = {
++    assertions = lib.mkOption {
++      type = lib.types.listOf lib.types.unspecified;
++      default = [ ];
++      internal = true;
++    };
++    warnings = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
++      default = [ ];
++      internal = true;
++    };
++  };
++}
+diff --git a/lib/tests/modules/mkRemoveOptionModule.nix b/lib/tests/modules/mkRemoveOptionModule.nix
+new file mode 100644
+index 000000000000..d328d9f74488
+--- /dev/null
++++ b/lib/tests/modules/mkRemoveOptionModule.nix
+@@ -0,0 +1,22 @@
++{ lib, config, ... }:
++{
++  imports = [
++    ./assertions.nix
++    (lib.mkRemovedOptionModule [ "a" "b" ] "instructions")
++    (lib.mkRemovedOptionModule [ "c" "d" "e" ] "")
++  ];
++
++  options = {
++    errors = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
++      default = map (x: x.message) (lib.filter (x: !x.assertion) config.assertions);
++    };
++  };
++
++  config = {
++    a.b = lib.mkDefinition {
++      file = "example-file";
++      value = 1234;
++    };
++  };
++}
