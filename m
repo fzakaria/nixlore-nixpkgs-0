@@ -1,78 +1,56 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "phibkro" <phibkro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.azure-mgmt-containerinstance: migrate to pyproject
-Date: Fri, 05 Jun 2026 09:38:10 +0000
-Message-ID: <528250.c4630141118@nixpkgs.nixlore.dev>
-In-Reply-To: <528250@nixpkgs.nixlore.dev>
-References: <528250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpExtensions.{shmop,sysvshm}, perlPackages.IPCShareLite: skip doCheck on darwin
+Date: Fri, 05 Jun 2026 09:38:15 +0000
+Message-ID: <528316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528250#issuecomment-4630141118
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528316
+X-GitHub-Login: phibkro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Three packages fail on x86_64-darwin Hydra with the same root cause: their tests create a SysV shared-memory segment via `shmop_open(IPC_PRIVATE)` / `IPC::ShareLite->new(...)`, which the darwin build sandbox denies. The extensions themselves work at runtime; only the tests trip the sandbox.
 
-Command: `nixpkgs-review pr 528250`
-Commit: [`77c35b03c60e41ed04abf53ff5f9e87ca91d995c`](https://github.com/NixOS/nixpkgs/commit/77c35b03c60e41ed04abf53ff5f9e87ca91d995c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/77c35b03c60e41ed04abf53ff5f9e87ca91d995c..pull/528250/head))
-Merge: [`5c5753255c713aed99f6677a9cbf32c32b901b08`](https://github.com/NixOS/nixpkgs/commit/5c5753255c713aed99f6677a9cbf32c32b901b08)
+**php-shmop / php-sysvshm** (representative tail):
+```
+FAIL shmop_open with IPC_PRIVATE creates private SHM [tests/shmop_open_private.phpt]
+Tests failed: 3 (60%); Tests passed: 0; FAILED TEST SUMMARY at make: *** [Makefile:135: test] Error 1
+```
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27004038945
+**perl IPCShareLite**:
+```
+t/sharelite.t .... 1/14 Failed to create share at t/sharelite.t line 18.
+Failed 13/14 subtests; Result: FAIL
+```
 
----
-### `x86_64-linux`
+Following the existing precedent at `perl-packages.nix:3439` and `php-packages.nix:697` (`soap` extension) — `doCheck = !isDarwin` for tests that exercise sandbox-forbidden capabilities. One PR covers all twelve php variant × extension combinations (shmop + sysvshm × 6 php attrs: default + php82/83/84/85 + per-variant aliases) plus the perl module.
 
-  :white_check_mark: 8 packages built:
+Verified on x86_64-darwin (macOS 15.6.1, Intel Mac):
+- `php84Extensions.shmop` → `/nix/store/.../php-shmop-8.4.21`
+- `php84Extensions.sysvshm` → `/nix/store/.../php-sysvshm-8.4.21`
+- `perlPackages.IPCShareLite` → `/nix/store/.../IPC-ShareLite-0.17`
 
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- python313Packages.azure-mgmt-containerinstance
-- python313Packages.azure-mgmt-containerinstance.dist
-- python314Packages.azure-mgmt-containerinstance
-- python314Packages.azure-mgmt-containerinstance.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
+x86_64-linux unchanged — the conditional evaluates to `true` there, matching prior behaviour.
 
----
-### `aarch64-linux`
+Fixes (representative Hydra failures):
+- https://hydra.nixos.org/job/nixpkgs/nixpkgs-26.05-darwin/php84Extensions.shmop.x86_64-darwin
+- https://hydra.nixos.org/job/nixpkgs/nixpkgs-26.05-darwin/php84Extensions.sysvshm.x86_64-darwin
+- https://hydra.nixos.org/job/nixpkgs/nixpkgs-26.05-darwin/perlPackages.IPCShareLite.x86_64-darwin
 
-  :white_check_mark: 7 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux (derivation hash unchanged on linux — conditional is true there)
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin (macOS 15.6.1 Sequoia, Intel Mac)
+  - [ ] aarch64-darwin
+- [x] Fits CONTRIBUTING.md
 
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- python313Packages.azure-mgmt-containerinstance
-- python313Packages.azure-mgmt-containerinstance.dist
-- python314Packages.azure-mgmt-containerinstance
-- python314Packages.azure-mgmt-containerinstance.dist
+## Backport
 
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- python313Packages.azure-mgmt-containerinstance
-- python313Packages.azure-mgmt-containerinstance.dist
-- python314Packages.azure-mgmt-containerinstance
-- python314Packages.azure-mgmt-containerinstance.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
+Candidate for `backport release-26.05` — same Hydra failure exists on stable + 26.05 is the last release to support x86_64-darwin. Could you apply the label when reviewing?
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- python313Packages.azure-mgmt-containerinstance
-- python313Packages.azure-mgmt-containerinstance.dist
-- python314Packages.azure-mgmt-containerinstance
-- python314Packages.azure-mgmt-containerinstance.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
+GitHub: https://github.com/NixOS/nixpkgs/pull/528316
+base-commit: e91830af5eb4b2394ddd405998dec32f0ef18a51
