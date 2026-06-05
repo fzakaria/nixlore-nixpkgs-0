@@ -1,56 +1,24 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.azure-storage-file: modernize
-Date: Fri, 05 Jun 2026 13:02:48 +0000
-Message-ID: <528406.patch.7eaa7170e4bf@nixpkgs.nixlore.dev>
-In-Reply-To: <528406@nixpkgs.nixlore.dev>
-References: <528406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] .github: Bump actions/checkout from 6.0.2 to 6.0.3
+Date: Fri, 05 Jun 2026 13:03:10 +0000
+Message-ID: <528407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528406/commits/7eaa7170e4bf69e14de06554b48a18d35d34ff10
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528407
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-storage-file/default.nix    | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #528355.
 
-diff --git a/pkgs/development/python-modules/azure-storage-file/default.nix b/pkgs/development/python-modules/azure-storage-file/default.nix
-index e2238d24d2c9..440ba22c21ae 100644
---- a/pkgs/development/python-modules/azure-storage-file/default.nix
-+++ b/pkgs/development/python-modules/azure-storage-file/default.nix
-@@ -9,14 +9,16 @@
-   futures ? null,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "azure-storage-file";
-   version = "2.1.0";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "3559b9c7ab13450c66ea833eb82c28233bee24f1bd8ca19aa7d27f8c23d5bc53";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-NVm5x6sTRQxm6oM+uCwoIzvuJPG9jKGap9J/jCPVvFM=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -30,10 +32,12 @@ buildPythonPackage rec {
-   # has no tests
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "azure.storage.file" ];
-+
-   meta = {
-     description = "Client library for Microsoft Azure Storage services containing the file service APIs";
-     homepage = "https://github.com/Azure/azure-sdk-for-python";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ cmcdragonkai ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528407
+base-commit: 95970ff269b79617f57bb9b781b548e5c6d878a6
