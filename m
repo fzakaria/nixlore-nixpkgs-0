@@ -1,15 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.32.2 -> 0.33.0
-Date: Fri, 05 Jun 2026 20:48:20 +0000
-Message-ID: <528510.merged.1780692500@nixpkgs.nixlore.dev>
-In-Reply-To: <528510@nixpkgs.nixlore.dev>
-References: <528510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.duckdb-simple: jailbreak
+Date: Fri, 05 Jun 2026 20:49:01 +0000
+Message-ID: <528095.c4635421259@nixpkgs.nixlore.dev>
+In-Reply-To: <528095@nixpkgs.nixlore.dev>
+References: <528095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528510
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528095#issuecomment-4635421259
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 648f9547aea0ae19ce1ca325c9f4b0aade30ae2f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528095`
+Commit: `9ec4c8e1b6247590af0aa98ab7de8a0331aebe25`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- haskellPackages.beam-duckdb
+- haskellPackages.beam-duckdb.doc
+- haskellPackages.duckdb-simple
+- haskellPackages.duckdb-simple.doc
