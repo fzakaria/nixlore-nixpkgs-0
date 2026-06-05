@@ -1,19 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "phibkro" <phibkro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boost: boost189 -> boost191
-Date: Thu, 04 Jun 2026 23:10:04 +0000
-Message-ID: <525607.c4626772507@nixpkgs.nixlore.dev>
-In-Reply-To: <525607@nixpkgs.nixlore.dev>
-References: <525607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-swap: 224 -> 230
+Date: Fri, 05 Jun 2026 03:46:51 +0000
+Message-ID: <525623.c4627909198@nixpkgs.nixlore.dev>
+In-Reply-To: <525623@nixpkgs.nixlore.dev>
+References: <525623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525607#issuecomment-4626772507
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525623#issuecomment-4627909198
+X-GitHub-Login: phibkro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's just a matter of doing this:
+`nix-build -A llama-swap` on x86_64-darwin (Intel Mac, macOS 15.6.1 Sequoia, nixpkgs master + this PR):
 
-Thanks :).
+```
+:white_check_mark: llama-swap — built clean
+```
 
-@Boosted-Bonobo thinking about this in general, I think it will be better to wait for `boost191` to reach `master` and to be available there for a month or so, so maintainers can at least more easily test it (without building it from `staging`). Hence I put this in a draft mode and I mark in my TODO to mark this PR as ready then.
+Should unstick the queued ofborg-darwin checks.
