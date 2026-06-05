@@ -1,15 +1,15 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] lockbook: 26.5.22 -> 26.6.1
-Date: Fri, 05 Jun 2026 17:00:18 +0000
-Message-ID: <528480.c4633719427@nixpkgs.nixlore.dev>
-In-Reply-To: <528480@nixpkgs.nixlore.dev>
-References: <528480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logseq: update to electron_41 because 39 is marked as insecure
+Date: Fri, 05 Jun 2026 17:00:43 +0000
+Message-ID: <528486.c4633722296@nixpkgs.nixlore.dev>
+In-Reply-To: <528486@nixpkgs.nixlore.dev>
+References: <528486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528480#issuecomment-4633719427
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528486#issuecomment-4633722296
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+It is still pinned to electron_39 because electron_40 and above breaks plugins loading!
