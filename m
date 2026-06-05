@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "WhiteHusky" <WhiteHusky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] simdjson: 4.6.0 -> 4.6.4
-Date: Fri, 05 Jun 2026 11:15:50 +0000
-Message-ID: <523704.merged.1780658150@nixpkgs.nixlore.dev>
-In-Reply-To: <523704@nixpkgs.nixlore.dev>
-References: <523704@nixpkgs.nixlore.dev>
+Subject: Re: steam: coredump on amdgpu
+Date: Fri, 05 Jun 2026 17:48:55 +0000
+Message-ID: <523714.c4634063458@nixpkgs.nixlore.dev>
+In-Reply-To: <523714@nixpkgs.nixlore.dev>
+References: <523714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523704
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523714#issuecomment-4634063458
+X-GitHub-Login: WhiteHusky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as fbec72d1b00f7cd73a4912b102d1381efffb891f.
+Disabling screen recording worked here too.
+Running KDE on NixOS 26.11pre1008282.331800de5053 (Zokor)
