@@ -1,46 +1,30 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.aqualogic: modernize
-Date: Fri, 05 Jun 2026 02:50:13 +0000
-Message-ID: <528196.patch.58dffdd5dd5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.aqualogic: add meta.changelog
+Date: Fri, 05 Jun 2026 02:50:14 +0000
+Message-ID: <528196.patch.c42c8c025bd4@nixpkgs.nixlore.dev>
 In-Reply-To: <528196@nixpkgs.nixlore.dev>
 References: <528196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528196/commits/58dffdd5dd5ee64d6d424c352bbcabcd63c09050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528196/commits/c42c8c025bd443428ac7fb6863aef956c7f65c39
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aqualogic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aqualogic/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/aqualogic/default.nix b/pkgs/development/python-modules/aqualogic/default.nix
-index 4ea564ff02a7..7c3f7840cd94 100644
+index 7c3f7840cd94..e8bcded1f399 100644
 --- a/pkgs/development/python-modules/aqualogic/default.nix
 +++ b/pkgs/development/python-modules/aqualogic/default.nix
-@@ -9,7 +9,7 @@
-   websockets,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "aqualogic";
-   version = "3.4";
-   pyproject = true;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "swilson";
-     repo = "aqualogic";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-hBg02Wypd+MyqM2SUD53djhm5OMP2QAmsp8Stf+UT2c=";
-   };
- 
-@@ -43,4 +43,4 @@ buildPythonPackage rec {
+@@ -40,6 +40,7 @@ buildPythonPackage (finalAttrs: {
+   meta = {
+     description = "Python library to interface with Hayward/Goldline AquaLogic/ProLogic pool controllers";
+     homepage = "https://github.com/swilson/aqualogic";
++    changelog = "https://github.com/swilson/aqualogic/releases/tag/${finalAttrs.version}";
      license = with lib.licenses; [ mit ];
      maintainers = with lib.maintainers; [ fab ];
    };
--}
-+})
