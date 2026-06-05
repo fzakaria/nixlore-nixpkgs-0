@@ -1,27 +1,30 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: 0.0.24 -> 0.0.25
-Date: Fri, 05 Jun 2026 17:59:12 +0000
-Message-ID: <528484.rc3364465178@nixpkgs.nixlore.dev>
-In-Reply-To: <528484.rc3363907409@nixpkgs.nixlore.dev>
-References: <528484@nixpkgs.nixlore.dev> <528484.rc3363907409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/prepare: qualify recommendation to retarget from nixos-*
+Date: Fri, 05 Jun 2026 17:59:50 +0000
+Message-ID: <528319.rc3364469247@nixpkgs.nixlore.dev>
+In-Reply-To: <528319.r4438485063@nixpkgs.nixlore.dev>
+References: <528319@nixpkgs.nixlore.dev> <528319.r4438485063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528484#discussion_r3364465178
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528319#discussion_r3364469247
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
-> @@ -143,54 +104,72 @@ stdenv.mkDerivation (
+> diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
+> @@ -40,12 +40,12 @@ module.exports = async ({ github, context, core, dry }) => {
 > [...]
-> +        ;
-> +
-> +      fetcherVersion = 3;
-> +      hash = "sha256-sllD+wtdoOJ0v9LXcQSBMFqDKl3lOkf/ntTFHpCEEMM=";
-> +    };
->  
-> -      runHook postConfigure
-> +    # pnpmConfigHook expects `$pnpmWorkspaces` to be a space-separated string,
+> -      const correctBranch = stable ? `release-${version}` : 'master'
+> +      const { version } = baseClassification
+> +      const stable = `release-${version}`
+>        const body = [
+>          'The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.',
+>          '',
+> -        `Please target \`${correctBranch}\` instead.`,
+> +        `Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then target \`${stable}\` or \`master\` instead.`,
 
-I've skipped the issue step and opened a fix for it: https://github.com/NixOS/nixpkgs/pull/528517
+Non-blocking, I'd personally phrase it something like:
+```suggestion
+        `Please ensure you know the [correct base branch](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) for your changes, then target \`${stable}\` or \`master\` instead.`,
+```
