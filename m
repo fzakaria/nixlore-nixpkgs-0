@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itgmaniaPackages.zmod-simply-love: 5.8.1-april -> 5.8.1-march
-Date: Fri, 05 Jun 2026 12:14:07 +0000
-Message-ID: <528378.patch.9b562b4f882b@nixpkgs.nixlore.dev>
-In-Reply-To: <528378@nixpkgs.nixlore.dev>
-References: <528378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] securefs: drop
+Date: Fri, 05 Jun 2026 12:15:49 +0000
+Message-ID: <528379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528378/commits/9b562b4f882bb40a64af7f8d91f7f5b7bf66c177
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528379
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/it/itgmania/themes/zmod-simply-love.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@linuxissuper are you okay with this? upstream has no plans to support fuse3 AFAICT https://github.com/netheril96/securefs/issues/181
 
-diff --git a/pkgs/by-name/it/itgmania/themes/zmod-simply-love.nix b/pkgs/by-name/it/itgmania/themes/zmod-simply-love.nix
-index 3d57f82120fa..609351057803 100644
---- a/pkgs/by-name/it/itgmania/themes/zmod-simply-love.nix
-+++ b/pkgs/by-name/it/itgmania/themes/zmod-simply-love.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zmod-simply-love";
--  version = "5.8.1-april";
-+  version = "5.8.1-march";
- 
-   src = fetchFromGitHub {
-     owner = "zarzob";
-     repo = "Simply-Love-SM5";
-     tag = finalAttrs.version;
--    hash = "sha256-4EkCR9M8xip2b8ddWyUIom2HM72Ba8KdVodIyc5h4p8=";
-+    hash = "sha256-v5UP6qQMCdkc+mZkLyZDd+VUMtNmQg5CokzTm0vsBpM=";
-   };
- 
-   postInstall = ''
+part of:
+- NixOS/nixpkgs/pull/521536
+- NixOS/nixpkgs/issues/526161
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528379
+base-commit: e8a1394ebfa6a0267ac1c26959e5672e755f6f85
