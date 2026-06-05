@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] lockbook: 26.5.22 -> 26.6.1
-Date: Fri, 05 Jun 2026 19:58:52 +0000
-Message-ID: <528480.c4635032344@nixpkgs.nixlore.dev>
-In-Reply-To: <528480@nixpkgs.nixlore.dev>
-References: <528480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] proton-authenticator: 1.1.4 -> 1.1.5
+Date: Fri, 05 Jun 2026 19:58:53 +0000
+Message-ID: <528524.c4635032483@nixpkgs.nixlore.dev>
+In-Reply-To: <528524@nixpkgs.nixlore.dev>
+References: <528524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528480#issuecomment-4635032344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528524#issuecomment-4635032483
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Parth wants to merge this PR.
+@pbek wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,11 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: Parth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Parth is a maintainer of all touched packages on the release-26.05 branch.
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: pbek is a maintainer of all touched packages on the release-26.05 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+> [!TIP]
+> Maintainers eligible to merge are:
+> - felschr
+
+:x: Pull Request could not be merged (#305350)
