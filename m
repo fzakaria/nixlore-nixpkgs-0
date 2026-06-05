@@ -1,38 +1,27 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "Davido264" <Davido264@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] procps: add `doc`, `man`, `dev` outputs
-Date: Fri, 05 Jun 2026 03:59:06 +0000
-Message-ID: <528209.patch.d4e5c45837e5@nixpkgs.nixlore.dev>
-In-Reply-To: <528209@nixpkgs.nixlore.dev>
-References: <528209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-cli: 1.0.15433482 -> 1.0.15498356
+Date: Fri, 05 Jun 2026 04:01:22 +0000
+Message-ID: <528205.c4627979892@nixpkgs.nixlore.dev>
+In-Reply-To: <528205@nixpkgs.nixlore.dev>
+References: <528205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528209/commits/d4e5c45837e5dedccf65e60f9955e5661a9af9fb
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528205#issuecomment-4627979892
+X-GitHub-Login: Davido264
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/procps-ng/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
-index b12df1dce429..ff53296d9aba 100644
---- a/pkgs/os-specific/linux/procps-ng/default.nix
-+++ b/pkgs/os-specific/linux/procps-ng/default.nix
-@@ -31,6 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-Z76m+8OkKlNaAjDJ6JHl3ftNnTlCLUZWWimQ0azhUhY=";
-   };
- 
-+  outputs = [
-+    "out"
-+    "man"
-+    "dev"
-+  ]
-+  ++ lib.optionals (!watchOnly) [
-+    "doc"
-+  ];
-+
-   buildInputs = [ ncurses ] ++ lib.optionals withSystemd [ systemdLibs ];
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528205`
+Commit: `00788aed2915388d7ac288bfcf9aa850d1a5b115`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- android-cli
