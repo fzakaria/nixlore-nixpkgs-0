@@ -1,31 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aqipy-atmotech: migrate to pyproject
-Date: Fri, 05 Jun 2026 07:24:10 +0000
-Message-ID: <528195.c4629168205@nixpkgs.nixlore.dev>
-In-Reply-To: <528195@nixpkgs.nixlore.dev>
-References: <528195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.azure-mgmt-cdn: migrate to pyproject
+Date: Fri, 05 Jun 2026 07:24:50 +0000
+Message-ID: <528245.c4629172245@nixpkgs.nixlore.dev>
+In-Reply-To: <528245@nixpkgs.nixlore.dev>
+References: <528245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528195#issuecomment-4629168205
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528245#issuecomment-4629172245
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 528195`
-Commit: `49bd1bcac3089c1a7d1cc646c148882726601881`
+Command: `nixpkgs-review pr 528245`
+Commit: [`95b0332e982393daeb32b489ca9ea5976fc2ea0a`](https://github.com/NixOS/nixpkgs/commit/95b0332e982393daeb32b489ca9ea5976fc2ea0a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/95b0332e982393daeb32b489ca9ea5976fc2ea0a..pull/528245/head))
+Merge: [`16ebdf83572c26e68d64fefa84715a6f8be8ba29`](https://github.com/NixOS/nixpkgs/commit/16ebdf83572c26e68d64fefa84715a6f8be8ba29)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27001259357
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :x: 4 packages failed to build:
 
-- python313Packages.aqipy-atmotech
-- python313Packages.nettigo-air-monitor
-- python314Packages.aqipy-atmotech
-- python314Packages.nettigo-air-monitor
-- tests.home-assistant-components.nam
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-mgmt-cdn
+- python313Packages.azure-mgmt-cdn.dist
+- python314Packages.azure-mgmt-cdn
+- python314Packages.azure-mgmt-cdn.dist
+
+---
+### `aarch64-linux`
+
+  :x: 3 packages failed to build:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-mgmt-cdn
+- python313Packages.azure-mgmt-cdn.dist
+- python314Packages.azure-mgmt-cdn
+- python314Packages.azure-mgmt-cdn.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 4 packages failed to build:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-mgmt-cdn
+- python313Packages.azure-mgmt-cdn.dist
+- python314Packages.azure-mgmt-cdn
+- python314Packages.azure-mgmt-cdn.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 4 packages failed to build:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-mgmt-cdn
+- python313Packages.azure-mgmt-cdn.dist
+- python314Packages.azure-mgmt-cdn
+- python314Packages.azure-mgmt-cdn.dist
