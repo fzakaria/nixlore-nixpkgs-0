@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama: 0.24.0 -> 0.30.4
-Date: Fri, 05 Jun 2026 10:59:47 +0000
-Message-ID: <527892.rc3362186636@nixpkgs.nixlore.dev>
-In-Reply-To: <527892.patch.6432d78bff4d@nixpkgs.nixlore.dev>
-References: <527892@nixpkgs.nixlore.dev> <527892.patch.6432d78bff4d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] zellijPlugins: init
+Date: Fri, 05 Jun 2026 11:04:02 +0000
+Message-ID: <528039.c4630840217@nixpkgs.nixlore.dev>
+In-Reply-To: <528039@nixpkgs.nixlore.dev>
+References: <528039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527892#discussion_r3362186636
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528039#issuecomment-4630840217
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -236,20 +255,75 @@ goBuild (finalAttrs: {
-> [...]
->        cmakeFlagsRocmTargets = lib.optionalString enableRocm "-DAMDGPU_TARGETS='${rocmTargets}'";
-> +      cmakeFlagsBackend = lib.optionalString (
-> +        llamaBackend != ""
-> +      ) "-DOLLAMA_LLAMA_BACKENDS=${llamaBackend}";
->  
->      in
->      ''
-> +      ${lib.optionalString enableVulkan ''
+Per official guideline, new packages are allowed to be backported
 
-Tip: Not doing string interpolation avoids extra intendation
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases
+
+The only restriction is backwards compatibility. And this can only break overlays if someone overrides zellij with custom arguments. AFAIK, overlays are not a public API, otherwise almost any update to a package would be backwards incompatible.
