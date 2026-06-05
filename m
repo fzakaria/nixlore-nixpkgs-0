@@ -1,27 +1,15 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-logind: allow service reloads to apply new configuration
-Date: Fri, 05 Jun 2026 08:18:35 +0000
-Message-ID: <523985.rc3361371049@nixpkgs.nixlore.dev>
-In-Reply-To: <523985.rc3313031886@nixpkgs.nixlore.dev>
-References: <523985@nixpkgs.nixlore.dev> <523985.rc3313031886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] assimp: 6.0.4 -> 6.0.5
+Date: Fri, 05 Jun 2026 11:17:40 +0000
+Message-ID: <523879.merged.1780658260@nixpkgs.nixlore.dev>
+In-Reply-To: <523879@nixpkgs.nixlore.dev>
+References: <523879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523985#discussion_r3361371049
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523879
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/logind.nix b/nixos/modules/system/boot/systemd/logind.nix
-> @@ -64,13 +64,15 @@
-> [...]
-> +    # However, reloading the service seems to do the trick of loading new configuration without breaking anything.
->      # - upstream commit: https://cgit.freedesktop.org/xorg/xserver/commit/?id=dc48bd653c7e101
->      # - systemd announcement: https://github.com/systemd/systemd/blob/22043e4317ecd2bc7834b48a6d364de76bb26d91/NEWS#L103-L112
->      # - this might be addressed in the future by xorg
->      #systemd.services.systemd-logind.restartTriggers = [ config.environment.etc."systemd/logind.conf".source ];
->      systemd.services.systemd-logind.restartIfChanged = false;
->      systemd.services.systemd-logind.stopIfChanged = false;
-> +    systemd.services.systemd-logind.reloadIfChanged = true;
-
-done, thanks!
+Merged into staging-26.05 as 55cf3e5a10adfe5117d48b18c1255784b53afec5.
