@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trealla: 2.100.9 -> 2.106.1
-Date: Fri, 05 Jun 2026 15:54:18 +0000
-Message-ID: <528478.patch.8c311d2b0482@nixpkgs.nixlore.dev>
-In-Reply-To: <528478@nixpkgs.nixlore.dev>
-References: <528478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] lockbook-desktop: 26.5.22 -> 26.6.1
+Date: Fri, 05 Jun 2026 15:54:30 +0000
+Message-ID: <528479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528478/commits/8c311d2b0482f26f2ccd1d1fef020f4bb847025d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528479
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trealla/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #528294.
 
-diff --git a/pkgs/by-name/tr/trealla/package.nix b/pkgs/by-name/tr/trealla/package.nix
-index e0b5a3167d17..6d04d20340dc 100644
---- a/pkgs/by-name/tr/trealla/package.nix
-+++ b/pkgs/by-name/tr/trealla/package.nix
-@@ -23,13 +23,13 @@ assert lib.elem lineEditingLibrary [
- ];
- stdenv.mkDerivation (finalAttrs: {
-   pname = "trealla";
--  version = "2.100.9";
-+  version = "2.106.1";
- 
-   src = fetchFromGitHub {
-     owner = "trealla-prolog";
-     repo = "trealla";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-lBNGZuI8zKpqVeCc1OYyFhIuL3iBXlNL0e2l/Ubkm6M=";
-+    hash = "sha256-21moIBYPAH9MF6NBfZRrnKMuQsFpLI+gxxe0kkoLDII=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528479
+base-commit: 35d351cdbd653bbe8f523b7fc6b901fc272ec75d
