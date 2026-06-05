@@ -1,72 +1,72 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] nixosTests/lvm2: replace direct bootctl call with switch-to-configuration invocation
-Date: Fri, 05 Jun 2026 21:44:58 +0000
-Message-ID: <528598.patch.ad1aef5382f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] nixosTests/systemd-initrd-btrfs-raid: replace direct bootctl call with switch-to-configuration invocation
+Date: Fri, 05 Jun 2026 21:44:59 +0000
+Message-ID: <528598.patch.eafa065980e6@nixpkgs.nixlore.dev>
 In-Reply-To: <528598@nixpkgs.nixlore.dev>
 References: <528598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528598/commits/ad1aef5382f4558a50fbba38701f280cc54c8107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528598/commits/eafa065980e67c4489fee64d245a0669a900ba1e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 709f14a90c243e36ee34b006b6cf11bf75b55447)
+(cherry picked from commit fc890171ad7539498984555c3a4981c793a548cb)
 ---
- nixos/tests/lvm2/systemd-stage-1.nix | 44 ++++++++++++++++------------
- 1 file changed, 25 insertions(+), 19 deletions(-)
+ nixos/tests/systemd-initrd-btrfs-raid.nix | 38 +++++++++++++----------
+ 1 file changed, 22 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/tests/lvm2/systemd-stage-1.nix b/nixos/tests/lvm2/systemd-stage-1.nix
-index e85493996220..c6aed70675e2 100644
---- a/nixos/tests/lvm2/systemd-stage-1.nix
-+++ b/nixos/tests/lvm2/systemd-stage-1.nix
-@@ -116,23 +116,29 @@ in
+diff --git a/nixos/tests/systemd-initrd-btrfs-raid.nix b/nixos/tests/systemd-initrd-btrfs-raid.nix
+index 1aa21fc326cd..05caa522b0d7 100644
+--- a/nixos/tests/systemd-initrd-btrfs-raid.nix
++++ b/nixos/tests/systemd-initrd-btrfs-raid.nix
+@@ -1,4 +1,4 @@
+-{ lib, pkgs, ... }:
++{ lib, ... }:
+ {
+   name = "systemd-initrd-btrfs-raid";
+ 
+@@ -33,21 +33,27 @@
        };
      };
  
 -  testScript = ''
--    machine.wait_for_unit("multi-user.target")
--    # Create a VG for the root
--    ${preparationCode}
--    machine.succeed("mkfs.xfs ${mkXfsFlags} /dev/test_vg/test_lv")
--    machine.succeed("mkdir -p /mnt && mount /dev/test_vg/test_lv /mnt && echo hello > /mnt/test && umount /mnt")
--
--    # Boot from LVM
--    machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-lvm.conf")
--    machine.succeed("sync")
--    machine.crash()
--    machine.wait_for_unit("multi-user.target")
--
--    # Ensure we have successfully booted from LVM
--    assert "(initrd)" in machine.succeed("systemd-analyze")  # booted with systemd in stage 1
--    assert "/dev/mapper/test_vg-test_lv on / type xfs" in machine.succeed("mount")
--    assert "hello" in machine.succeed("cat /test")
--    ${extraCheck}
--  '';
+-    # Create RAID
+-    machine.succeed("mkfs.btrfs -d raid0 /dev/vdb /dev/vdc")
+-    machine.succeed("mkdir -p /mnt && mount /dev/vdb /mnt && echo hello > /mnt/test && umount /mnt")
 +  testScript =
 +    { nodes, ... }:
 +    let
-+      boot-lvm = nodes.machine.specialisation.boot-lvm.configuration.system.build.toplevel;
++      boot-btrfs-raid = nodes.machine.specialisation.boot-btrfs-raid.configuration.system.build.toplevel;
 +    in
 +    # python
 +    ''
-+      machine.wait_for_unit("multi-user.target")
-+      # Create a VG for the root
-+      ${preparationCode}
-+      machine.succeed("mkfs.xfs ${mkXfsFlags} /dev/test_vg/test_lv")
-+      machine.succeed("mkdir -p /mnt && mount /dev/test_vg/test_lv /mnt && echo hello > /mnt/test && umount /mnt")
-+
-+      # Boot from LVM
-+      machine.succeed("${boot-lvm}/bin/switch-to-configuration boot")
++      # Create RAID
++      machine.succeed("mkfs.btrfs -d raid0 /dev/vdb /dev/vdc")
++      machine.succeed("mkdir -p /mnt && mount /dev/vdb /mnt && echo hello > /mnt/test && umount /mnt")
+ 
+-    # Boot from the RAID
+-    machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-btrfs-raid.conf")
+-    machine.succeed("sync")
+-    machine.crash()
+-    machine.wait_for_unit("multi-user.target")
++      # Boot from the RAID
++      machine.succeed("${boot-btrfs-raid}/bin/switch-to-configuration boot")
 +      machine.succeed("sync")
 +      machine.crash()
 +      machine.wait_for_unit("multi-user.target")
-+
-+      # Ensure we have successfully booted from LVM
+ 
+-    # Ensure we have successfully booted from the RAID
+-    assert "(initrd)" in machine.succeed("systemd-analyze")  # booted with systemd in stage 1
+-    assert "/dev/vdb on / type btrfs" in machine.succeed("mount")
+-    assert "hello" in machine.succeed("cat /test")
+-    assert "Total devices 2" in machine.succeed("btrfs filesystem show")
+-  '';
++      # Ensure we have successfully booted from the RAID
 +      assert "(initrd)" in machine.succeed("systemd-analyze")  # booted with systemd in stage 1
-+      assert "/dev/mapper/test_vg-test_lv on / type xfs" in machine.succeed("mount")
++      assert "/dev/vdb on / type btrfs" in machine.succeed("mount")
 +      assert "hello" in machine.succeed("cat /test")
-+      ${extraCheck}
++      assert "Total devices 2" in machine.succeed("btrfs filesystem show")
 +    '';
  }
