@@ -1,27 +1,63 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs31: init
-Date: Fri, 05 Jun 2026 14:55:08 +0000
-Message-ID: <528448.rc3363477354@nixpkgs.nixlore.dev>
-In-Reply-To: <528448.patch.57b71d2781b2@nixpkgs.nixlore.dev>
-References: <528448@nixpkgs.nixlore.dev> <528448.patch.57b71d2781b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-servicefabric: migrate to pyproject
+Date: Fri, 05 Jun 2026 14:57:34 +0000
+Message-ID: <528404.c4632864166@nixpkgs.nixlore.dev>
+In-Reply-To: <528404@nixpkgs.nixlore.dev>
+References: <528404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3363477354
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528404#issuecomment-4632864166
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-> @@ -97,7 +97,11 @@
->    withXwidgets ?
->      !noGui
->      && (withGTK3 || withPgtk || withNS || variant == "macport")
-> -    && (stdenv.hostPlatform.isDarwin || lib.versions.major version != "30"),
-> +    && (
-> +      stdenv.hostPlatform.isDarwin
-> +      || lib.versions.major version != "30" && lib.versions.major version != "31"
+## `nixpkgs-review` result
 
-31 re-enables xwidgets: https://github.com/emacs-mirror/emacs/commit/4e855f90d1b1c3996b408d3f5d9e02d0ca7fd792
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-This diff should be removed.
+Command: `nixpkgs-review pr 528404`
+Commit: [`27adac70a63977584a76ccf45112e7896414436b`](https://github.com/NixOS/nixpkgs/commit/27adac70a63977584a76ccf45112e7896414436b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27adac70a63977584a76ccf45112e7896414436b..pull/528404/head))
+Merge: [`108dbbef1a66e289b470c3a9310e09b6d1d0cb51`](https://github.com/NixOS/nixpkgs/commit/108dbbef1a66e289b470c3a9310e09b6d1d0cb51)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27016394463
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-servicefabric
+- python313Packages.azure-servicefabric.dist
+- python314Packages.azure-servicefabric
+- python314Packages.azure-servicefabric.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-servicefabric
+- python313Packages.azure-servicefabric.dist
+- python314Packages.azure-servicefabric
+- python314Packages.azure-servicefabric.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-servicefabric
+- python313Packages.azure-servicefabric.dist
+- python314Packages.azure-servicefabric
+- python314Packages.azure-servicefabric.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-servicefabric
+- python313Packages.azure-servicefabric.dist
+- python314Packages.azure-servicefabric
+- python314Packages.azure-servicefabric.dist
