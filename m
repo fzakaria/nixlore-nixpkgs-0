@@ -1,61 +1,17 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_flutter_3.41_=E2=86=92_3.44?=
-Date: Fri, 05 Jun 2026 09:31:52 +0000
-Message-ID: <528315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: reenable Hydra build
+Date: Fri, 05 Jun 2026 09:33:43 +0000
+Message-ID: <528135.c4630112051@nixpkgs.nixlore.dev>
+In-Reply-To: <528135@nixpkgs.nixlore.dev>
+References: <528135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528315
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528135#issuecomment-4630112051
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> I assume the reason it's been restricted to hydra-built packages is that it actually downloads builds and scans their `$out/bin`? For non-cached packages, it'd have to rely on `meta.mainProgram` alone, meaning it wouldn't index secondary executables.
 
-- Unstable (26.11)
-
-### Package name
-
-flutter
-
-### Upstream version
-
-3.44.0
-
-### Nixpkgs version
-
-3.41.9
-
-### Changelog
-
-https://docs.flutter.dev/release/release-notes/release-notes-3.44.0
-
-### Additional context
-
-`piliplus` 2.0.8 requires this update.
-
-### Notify maintainers
-
-@ericdallo @RossComputerGuy @FlafyDev @hacker1024 @mkg20001
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/528315
+almost: the binary cache exposes the packages' content in a queriable way (JSON probably), with paths and sizes. if it's not cached, `nix-index` can't query it
