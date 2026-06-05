@@ -1,23 +1,17 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] kdePackages: various: split `doc` and `man` outputs (from `out`) for some applicable packages
-Date: Fri, 05 Jun 2026 22:15:10 +0000
-Message-ID: <528199.c4635997008@nixpkgs.nixlore.dev>
-In-Reply-To: <528199@nixpkgs.nixlore.dev>
-References: <528199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpmConfigHook: add support for __structuredAttrs = true
+Date: Fri, 05 Jun 2026 22:16:36 +0000
+Message-ID: <528517.c4636005245@nixpkgs.nixlore.dev>
+In-Reply-To: <528517@nixpkgs.nixlore.dev>
+References: <528517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528199#issuecomment-4635997008
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528517#issuecomment-4636005245
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something like at most <20MiB of docs per package, iirc.
+I've cherry-picked the commit, leaving the author field as-is. I changed the commit message a bit to be more specific regarding the changes that were cherry-picked (the tests).
 
-For example, `kate` is about `40.2MiB` total, of which `15.2MiB` are docs. Now it gets split ~ `25` + `15.2`.
-
-Kwalletmanager has 1.2 out of 2.1 MiB in docs.
-
-okular has `13.7` out of `21.4`.
-
-kio-extras-kf5: 1.6 / 5.7.
+Thank you @cohei !
