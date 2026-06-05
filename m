@@ -1,15 +1,17 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groff: set meta.mainProgram
-Date: Fri, 05 Jun 2026 12:58:28 +0000
-Message-ID: <528390.c4631740328@nixpkgs.nixlore.dev>
-In-Reply-To: <528390@nixpkgs.nixlore.dev>
-References: <528390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github: Bump actions/checkout from 6.0.2 to 6.0.3
+Date: Fri, 05 Jun 2026 12:59:18 +0000
+Message-ID: <528355.r4436423286@nixpkgs.nixlore.dev>
+In-Reply-To: <528355@nixpkgs.nixlore.dev>
+References: <528355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528390#issuecomment-4631740328
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528355#pullrequestreview-4436423286
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently `meta.mainProgram` gets exposed as `env.NIX_MAIN_PROGRAM`, this is surprising to me. Will change base branch.
+Approved.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
