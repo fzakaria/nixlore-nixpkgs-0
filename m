@@ -1,27 +1,27 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/prepare: qualify recommendation to retarget from nixos-*
-Date: Fri, 05 Jun 2026 18:09:16 +0000
-Message-ID: <528319.rc3364523089@nixpkgs.nixlore.dev>
-In-Reply-To: <528319.rc3364469247@nixpkgs.nixlore.dev>
-References: <528319@nixpkgs.nixlore.dev> <528319.rc3364469247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpscan: 3.8.28 -> 4.0.0
+Date: Fri, 05 Jun 2026 18:09:19 +0000
+Message-ID: <528458.c4634223084@nixpkgs.nixlore.dev>
+In-Reply-To: <528458@nixpkgs.nixlore.dev>
+References: <528458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528319#discussion_r3364523089
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528458#issuecomment-4634223084
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
-> @@ -40,12 +40,12 @@ module.exports = async ({ github, context, core, dry }) => {
-> [...]
-> -      const correctBranch = stable ? `release-${version}` : 'master'
-> +      const { version } = baseClassification
-> +      const stable = `release-${version}`
->        const body = [
->          'The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.',
->          '',
-> -        `Please target \`${correctBranch}\` instead.`,
-> +        `Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then target \`${stable}\` or \`master\` instead.`,
+## `nixpkgs-review` result
 
-I copied this verbatim from the "commits from wrong branch" message below, but sure, I'll update it when I get the chance to test things (hopefully in the next couple days).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528458`
+Commit: `cf745a3753866a91e22918c6c986e94925e690e2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wpscan
