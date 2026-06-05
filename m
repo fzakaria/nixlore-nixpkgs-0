@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enzyme: 0.0.263 -> 0.0.264
-Date: Fri, 05 Jun 2026 01:33:00 +0000
-Message-ID: <528180.patch.dc9a3ff33afb@nixpkgs.nixlore.dev>
-In-Reply-To: <528180@nixpkgs.nixlore.dev>
-References: <528180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] dprint-plugins.dprint-plugin-biome: 0.12.11 -> 0.12.12
+Date: Fri, 05 Jun 2026 01:37:18 +0000
+Message-ID: <528062.c4627383434@nixpkgs.nixlore.dev>
+In-Reply-To: <528062@nixpkgs.nixlore.dev>
+References: <528062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528180/commits/dc9a3ff33afb79a4655f98c9b3f88399e53b9335
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528062#issuecomment-4627383434
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/enzyme/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/en/enzyme/package.nix b/pkgs/by-name/en/enzyme/package.nix
-index f72f9bfb10e4..7a189e3fa282 100644
---- a/pkgs/by-name/en/enzyme/package.nix
-+++ b/pkgs/by-name/en/enzyme/package.nix
-@@ -7,13 +7,13 @@
- }:
- llvmPackages.stdenv.mkDerivation rec {
-   pname = "enzyme";
--  version = "0.0.263";
-+  version = "0.0.264";
- 
-   src = fetchFromGitHub {
-     owner = "EnzymeAD";
-     repo = "Enzyme";
-     rev = "v${version}";
--    hash = "sha256-+Br2PS5IsHaAAJM5IJR7gXMx90pduixbdbSVNxL+kLo=";
-+    hash = "sha256-iv9BCN5b6Qn2N85vpyyuqHR3HlCSxPRYGgaf04D8bBk=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528062`
+Commit: [`518ddb999cf0f32b27af1eaa2e14fc4d6ee31ed4`](https://github.com/NixOS/nixpkgs/commit/518ddb999cf0f32b27af1eaa2e14fc4d6ee31ed4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/518ddb999cf0f32b27af1eaa2e14fc4d6ee31ed4..pull/528062/head))
+Merge: [`821c535df40991e690dde0877216f429ab143aa7`](https://github.com/NixOS/nixpkgs/commit/821c535df40991e690dde0877216f429ab143aa7)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/26989810786
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-biome
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-biome
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-biome
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-biome
