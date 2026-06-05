@@ -1,19 +1,24 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell-plugin-bson: 26.1100.0 -> 26.1130.0
-Date: Fri, 05 Jun 2026 05:06:34 +0000
-Message-ID: <527085.r4433518599@nixpkgs.nixlore.dev>
-In-Reply-To: <527085@nixpkgs.nixlore.dev>
-References: <527085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaleway-cli: disable time-dependent test
+Date: Fri, 05 Jun 2026 05:45:45 +0000
+Message-ID: <527216.c4628611111@nixpkgs.nixlore.dev>
+In-Reply-To: <527216@nixpkgs.nixlore.dev>
+References: <527216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527085#pullrequestreview-4433518599
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527216#issuecomment-4628611111
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: VuiMuich <VuiMuich@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-527216-to-release-25.11 origin/release-25.11
+cd .worktree/backport-527216-to-release-25.11
+git switch --create backport-527216-to-release-25.11
+git cherry-pick -x 2f198588314d8e31079822a87aa6c854e90ca5ba
+```
