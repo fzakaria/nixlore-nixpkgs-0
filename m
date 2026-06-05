@@ -1,15 +1,16 @@
-From: "Davido264" <Davido264@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-cli: 1.0.15433482 -> 1.0.15498356
-Date: Fri, 05 Jun 2026 06:40:12 +0000
-Message-ID: <528205.c4628899587@nixpkgs.nixlore.dev>
-In-Reply-To: <528205@nixpkgs.nixlore.dev>
-References: <528205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftrace: 0.26.0 -> 0.26.1
+Date: Fri, 05 Jun 2026 06:47:33 +0000
+Message-ID: <528191.c4628940395@nixpkgs.nixlore.dev>
+In-Reply-To: <528191@nixpkgs.nixlore.dev>
+References: <528191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528205#issuecomment-4628899587
-X-GitHub-Login: Davido264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528191#issuecomment-4628940395
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yep, it was my bad. I reverted those other commits and left the one I did
+Looks harmless enough:
+@NixOS/nixpkgs-merge-bot merge
