@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httm: 0.49.9 -> 0.50.0
-Date: Fri, 05 Jun 2026 20:03:28 +0000
-Message-ID: <528291.r4439271981@nixpkgs.nixlore.dev>
-In-Reply-To: <528291@nixpkgs.nixlore.dev>
-References: <528291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: upgraded to v0.0.25 with new code-cursor support
+Date: Fri, 05 Jun 2026 20:03:37 +0000
+Message-ID: <528528.c4635066849@nixpkgs.nixlore.dev>
+In-Reply-To: <528528@nixpkgs.nixlore.dev>
+References: <528528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528291#pullrequestreview-4439271981
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528528#issuecomment-4635066849
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Duplicate #528484
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+ehm not quite - this brings in the cursor dependency too
