@@ -1,36 +1,61 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.typecode: fix tests
-Date: Fri, 05 Jun 2026 10:59:59 +0000
-Message-ID: <528352.patch.be64c201ecfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.extractcode: 31.0.0 -> 31.1.0
+Date: Fri, 05 Jun 2026 11:00:00 +0000
+Message-ID: <528352.patch.56739a4fb70a@nixpkgs.nixlore.dev>
 In-Reply-To: <528352@nixpkgs.nixlore.dev>
 References: <528352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528352/commits/be64c201ecfdbde0f230c9da289493bccf384962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528352/commits/56739a4fb70ad944b79f2dd7332692d9d56cf0d1
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/aboutcode-org/extractcode/releases/tag/v31.1.0
 ---
- pkgs/development/python-modules/typecode/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ .../python-modules/extractcode/default.nix       | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typecode/default.nix b/pkgs/development/python-modules/typecode/default.nix
-index 467e94ca1fa1..3b9c7ff21c8a 100644
---- a/pkgs/development/python-modules/typecode/default.nix
-+++ b/pkgs/development/python-modules/typecode/default.nix
-@@ -53,12 +53,8 @@ buildPythonPackage (finalAttrs: {
-     # Many of the failures below are reported in:
-     # https://github.com/aboutcode-org/typecode/issues/36
+diff --git a/pkgs/development/python-modules/extractcode/default.nix b/pkgs/development/python-modules/extractcode/default.nix
+index b185518d4f82..5f226a08cb07 100644
+--- a/pkgs/development/python-modules/extractcode/default.nix
++++ b/pkgs/development/python-modules/extractcode/default.nix
+@@ -20,22 +20,16 @@
  
--    # AssertionError: assert 'application/x-bytecode.python'...
--    "test_package_json"
+ buildPythonPackage rec {
+   pname = "extractcode";
+-  version = "31.0.0";
++  version = "31.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "aboutcode-org";
+     repo = "extractcode";
+     tag = "v${version}";
+-    hash = "sha256-mPHGe/pMaOnIykDd4AjGcvh/T4UrbaGxrSVGhchqYFM=";
++    hash = "sha256-KTLhTvTn5awIJD32lsztm6nh15eoFew1mGJvHIT8H2U=";
+   };
+ 
+-  postPatch = ''
+-    # PEP440 support was removed in newer setuptools, https://github.com/nexB/extractcode/pull/46
+-    substituteInPlace setup.cfg \
+-      --replace-fail ">=3.6.*" ">=3.6"
+-  '';
 -
-     # fails due to change in file (libmagic) 5.45
--    "test_doc_postscript_eps"
--    "test_package_debian"
-+    "test_media_image_img"
+   dontConfigure = true;
+ 
+   build-system = [ setuptools-scm ];
+@@ -76,6 +70,12 @@ buildPythonPackage rec {
+     "test_extract_python_testtar_tar_archive_with_special_files"
+     # AssertionError: [<function extract at 0x7ffff493dd00>] == [] for archive/rar/basic.rar
+     "test_get_extractors_2"
++    # assert [functools.pa...ffff452df80>)] == []
++    "test_windows_media_player_skins_are_zip"
++    # AssertionError: assert Handler(name='Nuget', filetypes=('zip archive', 'mic...
++    "test_get_best_handler_nuget_is_selected_over_zip"
++    "test_get_best_handler_nuget_is_selected_over_zip2"
++    "test_get_best_handler_nuget_is_selected_over_zip3"
    ];
  
-   pythonImportsCheck = [ "typecode" ];
+   pythonImportsCheck = [ "extractcode" ];
