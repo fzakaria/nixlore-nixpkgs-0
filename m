@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs31: init
-Date: Fri, 05 Jun 2026 19:02:51 +0000
-Message-ID: <528448.r4438879735@nixpkgs.nixlore.dev>
-In-Reply-To: <528448@nixpkgs.nixlore.dev>
-References: <528448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpmConfigHook: add support for __structuredAttrs = true
+Date: Fri, 05 Jun 2026 19:03:54 +0000
+Message-ID: <528517.c4634612286@nixpkgs.nixlore.dev>
+In-Reply-To: <528517@nixpkgs.nixlore.dev>
+References: <528517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#pullrequestreview-4438879735
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528517#issuecomment-4634612286
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This seems to be a duplicate of https://github.com/NixOS/nixpkgs/pull/526492
