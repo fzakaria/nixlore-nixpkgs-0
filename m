@@ -1,15 +1,15 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] motrix-next: 3.9.0 -> 3.9.3
-Date: Fri, 05 Jun 2026 08:36:42 +0000
-Message-ID: <528198.c4629669995@nixpkgs.nixlore.dev>
-In-Reply-To: <528198@nixpkgs.nixlore.dev>
-References: <528198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-keyvault-nspkg: migrate to pyproject
+Date: Fri, 05 Jun 2026 08:37:05 +0000
+Message-ID: <528223.merged.1780648625@nixpkgs.nixlore.dev>
+In-Reply-To: <528223@nixpkgs.nixlore.dev>
+References: <528223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528198#issuecomment-4629669995
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528223
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 04d7e999015355cf58b2893292be94706038e137.
