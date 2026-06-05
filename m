@@ -1,24 +1,77 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] [Backport release-26.05] nixos/tests: fix tests that use direct bootctl call to be compatible with new ESP layout
-Date: Fri, 05 Jun 2026 21:44:53 +0000
-Message-ID: <528598@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] nixos/tests/zfs: switch to runTest
+Date: Fri, 05 Jun 2026 21:44:54 +0000
+Message-ID: <528598.patch.897b813dbb1f@nixpkgs.nixlore.dev>
+In-Reply-To: <528598@nixpkgs.nixlore.dev>
+References: <528598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528598/commits/897b813dbb1f114a6be633e8d119d401f88f1da7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #528485.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 133e0e44385aa540d20f7d960d2c48d4e1591f94)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528598
-base-commit: 833cb7c3fd19e9251c9d4f2fad681a1a7ba2e640
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/zfs.nix       | 17 +++++++----------
+ 2 files changed, 8 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f280ff071397..34e4cb1f27ae 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1845,7 +1845,7 @@ in
+   zammad = runTest ./zammad.nix;
+   zenohd = runTest ./zenohd.nix;
+   zeronet-conservancy = runTest ./zeronet-conservancy.nix;
+-  zfs = handleTest ./zfs.nix { };
++  zfs = import ./zfs.nix { inherit system pkgs runTest; };
+   zigbee2mqtt = runTest ./zigbee2mqtt.nix;
+   zipline = runTest ./zipline.nix;
+   zoneminder = runTest ./zoneminder.nix;
+diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
+index 418d7aeeda9b..9a5669b04fcb 100644
+--- a/nixos/tests/zfs.nix
++++ b/nixos/tests/zfs.nix
+@@ -1,12 +1,11 @@
+ {
+-  system ? builtins.currentSystem,
+-  config ? { },
+-  pkgs ? import ../.. { inherit system config; },
++  system,
++  pkgs,
++  runTest,
+ }:
+ 
+-with import ../lib/testing-python.nix { inherit system pkgs; };
+-
+ let
++  inherit (pkgs) lib;
+ 
+   makeZfsTest =
+     {
+@@ -15,11 +14,9 @@ let
+       zfsPackage,
+       extraTest ? "",
+     }:
+-    makeTest {
++    runTest {
+       name = zfsPackage.kernelModuleAttribute;
+-      meta = with pkgs.lib.maintainers; {
+-        maintainers = [ elvishjerricco ];
+-      };
++      meta.maintainers = with lib.maintainers; [ elvishjerricco ];
+ 
+       nodes.machine =
+         {
+@@ -250,7 +247,7 @@ in
+       systemdStage1 = true;
+     }).zfsroot;
+ 
+-  expand-partitions = makeTest {
++  expand-partitions = runTest {
+     name = "multi-disk-zfs";
+     nodes = {
+       machine =
