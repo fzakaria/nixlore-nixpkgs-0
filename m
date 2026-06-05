@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.azure-keyvault-nspkg: migrate to pyproject
-Date: Fri, 05 Jun 2026 05:09:40 +0000
-Message-ID: <528223.c4628418255@nixpkgs.nixlore.dev>
-In-Reply-To: <528223@nixpkgs.nixlore.dev>
-References: <528223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-loganalytics: migrate to pyproject
+Date: Fri, 05 Jun 2026 05:12:53 +0000
+Message-ID: <528224.c4628434058@nixpkgs.nixlore.dev>
+In-Reply-To: <528224@nixpkgs.nixlore.dev>
+References: <528224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528223#issuecomment-4628418255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528224#issuecomment-4628434058
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,48 +16,48 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 528223`
-Commit: [`30e80e973929c4bf2c64b30c90b7517924f581fc`](https://github.com/NixOS/nixpkgs/commit/30e80e973929c4bf2c64b30c90b7517924f581fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30e80e973929c4bf2c64b30c90b7517924f581fc..pull/528223/head))
-Merge: [`0d323339c2af4ce837cfb65124fd964d32503dfb`](https://github.com/NixOS/nixpkgs/commit/0d323339c2af4ce837cfb65124fd964d32503dfb)
+Command: `nixpkgs-review pr 528224`
+Commit: [`ba99d2677dd638ee2e989e44ee54303e37fd29ff`](https://github.com/NixOS/nixpkgs/commit/ba99d2677dd638ee2e989e44ee54303e37fd29ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba99d2677dd638ee2e989e44ee54303e37fd29ff..pull/528224/head))
+Merge: [`a2b773b2bb15c368c3ce08b4c4d5a5a78c632393`](https://github.com/NixOS/nixpkgs/commit/a2b773b2bb15c368c3ce08b4c4d5a5a78c632393)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26996136163
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26996158499
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.azure-keyvault-nspkg
-- python313Packages.azure-keyvault-nspkg.dist
-- python314Packages.azure-keyvault-nspkg
-- python314Packages.azure-keyvault-nspkg.dist
+- python313Packages.azure-loganalytics
+- python313Packages.azure-loganalytics.dist
+- python314Packages.azure-loganalytics
+- python314Packages.azure-loganalytics.dist
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.azure-keyvault-nspkg
-- python313Packages.azure-keyvault-nspkg.dist
-- python314Packages.azure-keyvault-nspkg
-- python314Packages.azure-keyvault-nspkg.dist
+- python313Packages.azure-loganalytics
+- python313Packages.azure-loganalytics.dist
+- python314Packages.azure-loganalytics
+- python314Packages.azure-loganalytics.dist
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.azure-keyvault-nspkg
-- python313Packages.azure-keyvault-nspkg.dist
-- python314Packages.azure-keyvault-nspkg
-- python314Packages.azure-keyvault-nspkg.dist
+- python313Packages.azure-loganalytics
+- python313Packages.azure-loganalytics.dist
+- python314Packages.azure-loganalytics
+- python314Packages.azure-loganalytics.dist
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.azure-keyvault-nspkg
-- python313Packages.azure-keyvault-nspkg.dist
-- python314Packages.azure-keyvault-nspkg
-- python314Packages.azure-keyvault-nspkg.dist
+- python313Packages.azure-loganalytics
+- python313Packages.azure-loganalytics.dist
+- python314Packages.azure-loganalytics
+- python314Packages.azure-loganalytics.dist
