@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch-geometric: 2.7.0 -> 2.8.0
-Date: Fri, 05 Jun 2026 22:55:48 +0000
-Message-ID: <528601.merged.1780700148@nixpkgs.nixlore.dev>
-In-Reply-To: <528601@nixpkgs.nixlore.dev>
-References: <528601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] home-assistant: 2026.6.0 -> 2026.6.1
+Date: Fri, 05 Jun 2026 22:58:58 +0000
+Message-ID: <528587.c4636242675@nixpkgs.nixlore.dev>
+In-Reply-To: <528587@nixpkgs.nixlore.dev>
+References: <528587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528601
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528587#issuecomment-4636242675
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b1dc96213e58a88b0326f321422b0ae00df78c1.
+I thought the homematicip_local update had fixed the test but never mind.
