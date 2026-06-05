@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.flower-card: 2026.4.1 -> 2026.6.0
-Date: Fri, 05 Jun 2026 11:09:41 +0000
-Message-ID: <528293.merged.1780657781@nixpkgs.nixlore.dev>
-In-Reply-To: <528293@nixpkgs.nixlore.dev>
-References: <528293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] pdfding: 1.7.2 -> 1.8.0
+Date: Fri, 05 Jun 2026 11:11:47 +0000
+Message-ID: <528306.r4435795795@nixpkgs.nixlore.dev>
+In-Reply-To: <528306@nixpkgs.nixlore.dev>
+References: <528306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528293
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528306#pullrequestreview-4435795795
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 685c7e2d262efd7851b10efe81ca5b47bf74afa5.
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
