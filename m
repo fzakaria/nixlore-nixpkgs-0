@@ -1,47 +1,51 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.azure-mgmt-maps: migrate to pyproject
-Date: Fri, 05 Jun 2026 12:37:01 +0000
-Message-ID: <528387.patch.10e668e80dab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.azure-mgmt-maps: modernize
+Date: Fri, 05 Jun 2026 12:37:02 +0000
+Message-ID: <528387.patch.a75d94b62aa7@nixpkgs.nixlore.dev>
 In-Reply-To: <528387@nixpkgs.nixlore.dev>
 References: <528387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528387/commits/10e668e80dab83167aa0ed35b49311b1b93b4998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528387/commits/a75d94b62aa72cf4af9328844c5a45d0be7d033a
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/azure-mgmt-maps/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/azure-mgmt-maps/default.nix         | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/azure-mgmt-maps/default.nix b/pkgs/development/python-modules/azure-mgmt-maps/default.nix
-index 1bf20bdd1a14..8eaa413fd83e 100644
+index 8eaa413fd83e..713621e7c2eb 100644
 --- a/pkgs/development/python-modules/azure-mgmt-maps/default.nix
 +++ b/pkgs/development/python-modules/azure-mgmt-maps/default.nix
-@@ -6,19 +6,22 @@
-   fetchPypi,
-   isodate,
-   msrest,
-+  setuptools,
+@@ -9,13 +9,15 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "azure-mgmt-maps";
    version = "2.1.0";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit pname version;
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
      hash = "sha256-XVaml4UuVBanYYHxjB1YT/PvExzgAPbD4gI3Hbc0dI0=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     isodate
-     azure-common
-     azure-mgmt-core
+@@ -38,8 +40,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "This is the Microsoft Azure Maps Client Library";
+     homepage = "https://github.com/Azure/azure-sdk-for-python";
+-    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/v${version}/sdk/maps/azure-mgmt-maps/CHANGELOG.md";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/v${finalAttrs.version}/sdk/maps/azure-mgmt-maps/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ maxwilson ];
+   };
+-}
++})
