@@ -1,56 +1,76 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] nixos/tests: fix tests that use direct bootctl call to be compatible with new ESP layout
-Date: Fri, 05 Jun 2026 16:01:26 +0000
-Message-ID: <528485@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] nixos/tests/zfs: switch to runTest
+Date: Fri, 05 Jun 2026 16:01:27 +0000
+Message-ID: <528485.patch.133e0e44385a@nixpkgs.nixlore.dev>
+In-Reply-To: <528485@nixpkgs.nixlore.dev>
+References: <528485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528485/commits/133e0e44385aa540d20f7d960d2c48d4e1591f94
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-See https://github.com/NixOS/nixpkgs/pull/447173#issuecomment-4631693227
-
-Issue was that the file names on the ESP changed to content hashes since that PR.
-
-Instead of calling `bootctl` directly, we now call `switch-to-configuration boot` for the specialisation that we want to boot next, which takes care of setting the boot default and doesn't rely on predicting the name of the config file on the ESP.
-
-The first two commits convert the lvm2 and zfs test suites from `handleTest` to `runTest` which makes evaluation a lot faster.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528485
-base-commit: 98f31c6d3260969076ab231936392669b62750d3
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/zfs.nix       | 17 +++++++----------
+ 2 files changed, 8 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7bc42039f2a3..6c257d735d87 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1849,7 +1849,7 @@ in
+   zammad = runTest ./zammad.nix;
+   zenohd = runTest ./zenohd.nix;
+   zeronet-conservancy = runTest ./zeronet-conservancy.nix;
+-  zfs = handleTest ./zfs.nix { };
++  zfs = import ./zfs.nix { inherit system pkgs runTest; };
+   zigbee2mqtt = runTest ./zigbee2mqtt.nix;
+   zipline = runTest ./zipline.nix;
+   zoneminder = runTest ./zoneminder.nix;
+diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
+index 418d7aeeda9b..9a5669b04fcb 100644
+--- a/nixos/tests/zfs.nix
++++ b/nixos/tests/zfs.nix
+@@ -1,12 +1,11 @@
+ {
+-  system ? builtins.currentSystem,
+-  config ? { },
+-  pkgs ? import ../.. { inherit system config; },
++  system,
++  pkgs,
++  runTest,
+ }:
+ 
+-with import ../lib/testing-python.nix { inherit system pkgs; };
+-
+ let
++  inherit (pkgs) lib;
+ 
+   makeZfsTest =
+     {
+@@ -15,11 +14,9 @@ let
+       zfsPackage,
+       extraTest ? "",
+     }:
+-    makeTest {
++    runTest {
+       name = zfsPackage.kernelModuleAttribute;
+-      meta = with pkgs.lib.maintainers; {
+-        maintainers = [ elvishjerricco ];
+-      };
++      meta.maintainers = with lib.maintainers; [ elvishjerricco ];
+ 
+       nodes.machine =
+         {
+@@ -250,7 +247,7 @@ in
+       systemdStage1 = true;
+     }).zfsroot;
+ 
+-  expand-partitions = makeTest {
++  expand-partitions = runTest {
+     name = "multi-disk-zfs";
+     nodes = {
+       machine =
