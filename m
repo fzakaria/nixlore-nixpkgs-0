@@ -1,57 +1,19 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.azure-mgmt-notificationhubs: modernize
-Date: Fri, 05 Jun 2026 12:37:48 +0000
-Message-ID: <528388.patch.8212a2d007e9@nixpkgs.nixlore.dev>
-In-Reply-To: <528388@nixpkgs.nixlore.dev>
-References: <528388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bootstrap rust
+Date: Fri, 05 Jun 2026 12:40:39 +0000
+Message-ID: <528074.c4631626124@nixpkgs.nixlore.dev>
+In-Reply-To: <528074@nixpkgs.nixlore.dev>
+References: <528074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528388/commits/8212a2d007e9fc5ca5b3e308711999904b10a66f
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528074#issuecomment-4631626124
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-mgmt-notificationhubs/default.nix          | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+> > @pyrox0 takes ~5-7 minutes per rust version on my machine. Was not fully loaded due lots of single threaded workload. The bootstrap versions are minimized
+> 
+> Including the version built by mrustc and the final version? I've talked with others and they're seeing short times on intermediate builds, but the first and last builds take 5+ hours just on their own. And again, this doesn't consider the chain length increase if it drifts further from most recent rust versions, as well as the LLVM version support. Can you answer all the questions I have, along with @winterqt 's question, in a single comment?
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-notificationhubs/default.nix b/pkgs/development/python-modules/azure-mgmt-notificationhubs/default.nix
-index 35fedf20cc0c..10f3e7e3b1e8 100644
---- a/pkgs/development/python-modules/azure-mgmt-notificationhubs/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-notificationhubs/default.nix
-@@ -10,15 +10,17 @@
-   azure-mgmt-nspkg,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "azure-mgmt-notificationhubs";
-   version = "8.0.0";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     extension = "zip";
--    sha256 = "4dd924f4704993e3ebf1d42e2be1cbe0b0d908e695857fa08c4369ae11d0eb36";
-+    hash = "sha256-Tdkk9HBJk+Pr8dQuK+HL4LDZCOaVhX+gjENprhHQ6zY=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -34,10 +36,12 @@ buildPythonPackage rec {
-   # has no tests
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "azure.mgmt.notificationhubs" ];
-+
-   meta = {
-     description = "This is the Microsoft Azure Notification Hubs Management Client Library";
-     homepage = "https://github.com/Azure/azure-sdk-for-python";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ maxwilson ];
-   };
--}
-+})
+Sorry, I invested in a real workstation after I regularly hit load 200 with a 32c/64 threadripper. mrustc took 30 minutes, mostly due single core compiling. The mrustc should be quite stable due based on bootstrap chain. The minimized rust build take 5-7 mins on my machine and will likely only build once. Much better then the 31k packages depending on this ;)
