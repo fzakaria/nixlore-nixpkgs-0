@@ -1,15 +1,23 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] widevine-cdm: 4.10.2934.0 -> 4.10.3050.0
-Date: Fri, 05 Jun 2026 22:06:45 +0000
-Message-ID: <528532.c4635941054@nixpkgs.nixlore.dev>
-In-Reply-To: <528532@nixpkgs.nixlore.dev>
-References: <528532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] kdePackages: various: split `doc` and `man` outputs (from `out`) for some applicable packages
+Date: Fri, 05 Jun 2026 22:07:16 +0000
+Message-ID: <528199.c4635944965@nixpkgs.nixlore.dev>
+In-Reply-To: <528199@nixpkgs.nixlore.dev>
+References: <528199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528532#issuecomment-4635941054
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528199#issuecomment-4635944965
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> What's the closure size impact on the graphical ISO?
+
+Presumably, either small shrinking or nothing at all. Depends on whether the nixos in the image keeps `doc` outputs for `environmentPackages` (I think this is controlled by some option like `system.documentation` or smth).
+
+These changes should not add new files to any closure. They simply do what is essentially `mv $out/share/doc $doc/share/doc` on a bunch of packages.
+
+__
+
+I will try to give building an image a chance, but rebuilding so much KDE stuff will take quite a while on my machine (Ryzen 5 4600H with 12 threads).
