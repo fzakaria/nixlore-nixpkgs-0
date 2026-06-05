@@ -1,51 +1,72 @@
-From: "inomish" <inomish@users.noreply.github.com>
+From: "Simon" <175155691+Simon-Weij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wails3: init at 3.0.0-alpha2.106
-Date: Fri, 05 Jun 2026 17:38:33 +0000
-Message-ID: <528511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wails3: init at 3.0.0-alpha2.106
+Date: Fri, 05 Jun 2026 17:38:34 +0000
+Message-ID: <528511.patch.6fe623bd25d7@nixpkgs.nixlore.dev>
+In-Reply-To: <528511@nixpkgs.nixlore.dev>
+References: <528511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528511/commits/6fe623bd25d72addbbae6b6503371a6909d19d6a
 X-GitHub-Login: inomish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-https://wails.io/
-This package is the alpha version of wails v3
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528511
-base-commit: b14a5d3de3569f9c8050e25386bf2b2c844ff069
+ pkgs/by-name/wa/wails3/package.nix | 47 ++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/wa/wails3/package.nix
+
+diff --git a/pkgs/by-name/wa/wails3/package.nix b/pkgs/by-name/wa/wails3/package.nix
+new file mode 100644
+index 000000000000..68a48b3dcee7
+--- /dev/null
++++ b/pkgs/by-name/wa/wails3/package.nix
+@@ -0,0 +1,47 @@
++{
++  buildGoModule,
++  fetchFromGitHub,
++  webkitgtk_6_0,
++  pkg-config,
++  lib,
++}:
++buildGoModule (finalAttrs: {
++  pname = "wails3";
++  version = "3.0.0-alpha2.106";
++
++  src = fetchFromGitHub {
++    owner = "wailsapp";
++    repo = "wails";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-tSX6HVkjtZ+XLVfkPedaF1K8JSqbLl+5si+86fEjZrA=";
++  };
++
++  vendorHash = "sha256-W6H9mviQdTVPfG+r4M1tNWaVP5JChY5/rLAv8kXG8rI=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    webkitgtk_6_0
++  ];
++
++  subPackages = [ "cmd/wails3" ];
++
++  proxyVendor = true;
++
++  env.GOWORK = "off";
++
++  __structuredAttrs = true;
++
++  sourceRoot = "${finalAttrs.src.name}/v3";
++
++  meta = {
++    description = "Build desktop applications using Go & Web Technologies";
++    homepage = "https://wails.io";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ Simon-Weij ];
++    mainProgram = "wails3";
++    platforms = lib.platforms.linux;
++  };
++})
