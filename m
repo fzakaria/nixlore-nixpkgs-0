@@ -1,21 +1,29 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] securefs: drop
-Date: Fri, 05 Jun 2026 13:40:15 +0000
-Message-ID: <528379.c4632115806@nixpkgs.nixlore.dev>
-In-Reply-To: <528379@nixpkgs.nixlore.dev>
-References: <528379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multica-cli: 0.3.9 -> 0.3.16
+Date: Fri, 05 Jun 2026 13:40:40 +0000
+Message-ID: <528383.c4632120498@nixpkgs.nixlore.dev>
+In-Reply-To: <528383@nixpkgs.nixlore.dev>
+References: <528383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528379#issuecomment-4632115806
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528383#issuecomment-4632120498
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ... is this too niche and if it's a problem the users can create an issue?
+@AkosSeres wants to merge this PR.
 
-that's my opinion here :) I'm open to other opinions though.  
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: AkosSeres is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: AkosSeres is a maintainer of all touched packages on the master branch.
 
-> also, shouldn't the securefs package get removed? (or does this happen in another pr?)
-
-wym? the package was under `/by-name` which means that deleting the file and adding the `throw` in `aliases.nix` is enough AFAIC. Am i missing something?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
