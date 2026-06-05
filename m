@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] lockbook: 26.5.22 -> 26.6.1
-Date: Fri, 05 Jun 2026 20:03:54 +0000
-Message-ID: <528480.merged.1780689834@nixpkgs.nixlore.dev>
-In-Reply-To: <528480@nixpkgs.nixlore.dev>
-References: <528480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.77.2 -> 0.77.3
+Date: Fri, 05 Jun 2026 20:04:05 +0000
+Message-ID: <528301.r4439276026@nixpkgs.nixlore.dev>
+In-Reply-To: <528301@nixpkgs.nixlore.dev>
+References: <528301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528480
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528301#pullrequestreview-4439276026
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as dbd5596f8b0351b0d425e2f5034e2ba5cd279045.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
