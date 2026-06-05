@@ -1,17 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] meta.generated: set for script-created package sets
-Date: Fri, 05 Jun 2026 08:46:05 +0000
-Message-ID: <528290.c4629727489@nixpkgs.nixlore.dev>
-In-Reply-To: <528290@nixpkgs.nixlore.dev>
-References: <528290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] pixelfed: 0.12.6 -> 0.12.7; fix build
+Date: Fri, 05 Jun 2026 08:47:20 +0000
+Message-ID: <528296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528290#issuecomment-4629727489
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528296
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a fairly complete diff to do this only for actual packages that were generated. On my phone right now but I'll make a note to share it later today.
+Bot-based backport to `release-26.05`, triggered by a label in #526840.
 
-For me the motivation is NixOS/rfcs#180, because we don't want to give warnings for maintainerless leaf packages if they're generated.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528296
+base-commit: d7715a8c839f24523618f58c55fe9186c74bda6a
