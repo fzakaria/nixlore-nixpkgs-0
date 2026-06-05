@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] kdePackages: various: split `doc` and `man` outputs (from `out`) for some applicable packages
-Date: Fri, 05 Jun 2026 19:58:36 +0000
-Message-ID: <528199.reopened.1780689516@nixpkgs.nixlore.dev>
-In-Reply-To: <528199@nixpkgs.nixlore.dev>
-References: <528199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.puae: 0-unstable-2026-05-21 -> 0-unstable-2026-06-03
+Date: Fri, 05 Jun 2026 19:58:40 +0000
+Message-ID: <528183.merged.1780689520@nixpkgs.nixlore.dev>
+In-Reply-To: <528183@nixpkgs.nixlore.dev>
+References: <528183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528199
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528183
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 3e25b16722f921912c4896dbeaf087f9cb11abde.
