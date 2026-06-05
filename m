@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inputplumber: 0.77.2 -> 0.77.3
-Date: Fri, 05 Jun 2026 20:04:05 +0000
-Message-ID: <528301.r4439276026@nixpkgs.nixlore.dev>
-In-Reply-To: <528301@nixpkgs.nixlore.dev>
-References: <528301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.0.24 -> 0.0.25
+Date: Fri, 05 Jun 2026 20:04:11 +0000
+Message-ID: <528484.c4635070840@nixpkgs.nixlore.dev>
+In-Reply-To: <528484@nixpkgs.nixlore.dev>
+References: <528484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528301#pullrequestreview-4439276026
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528484#issuecomment-4635070840
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+would you mind adding the cursor dependency as well?
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/528528
