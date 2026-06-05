@@ -1,93 +1,84 @@
 From: "pancho horrillo" <pancho@pancho.name>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/4]_emacs:_refactor:_fetchzip=E2=86=92fetchgit?=
-Date: Fri, 05 Jun 2026 14:36:32 +0000
-Message-ID: <528448.patch.04b2b5057bc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] emacs31: init
+Date: Fri, 05 Jun 2026 14:36:33 +0000
+Message-ID: <528448.patch.b95e7291f5f8@nixpkgs.nixlore.dev>
 In-Reply-To: <528448@nixpkgs.nixlore.dev>
 References: <528448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448/commits/04b2b5057bc33fa78cfc19a7fb414d84a622384d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448/commits/b95e7291f5f8d5c12479009fb271188000e7ac5c
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In preparation for fetching pre-releases, which are not available in the
-standard GNU mirrors, just in the ‘alpha’ ones.
+See the announcement here:
+https://lists.gnu.org/archive/html/emacs-devel/2026-06/msg00118.html
 
-srcRepo has been flipped, since repo states do not include the
-autoconf/automake generated files of the release tarballs.
-
-emacs-macport, which was already built from repo sources, had to enable
-srcRepo, which the flip makes it redundant, and hence is gone.
+Co-authored-by: LIN, Jian <me@linj.tech>
 ---
- pkgs/applications/editors/emacs/default.nix    | 9 ++-------
- pkgs/applications/editors/emacs/make-emacs.nix | 2 +-
- pkgs/applications/editors/emacs/sources.nix    | 8 ++++----
- 3 files changed, 7 insertions(+), 12 deletions(-)
+ pkgs/applications/editors/emacs/default.nix | 14 ++++++++++++++
+ pkgs/applications/editors/emacs/sources.nix |  8 ++++++++
+ pkgs/top-level/all-packages.nix             |  5 +++++
+ 3 files changed, 27 insertions(+)
 
 diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
-index 295579c7c085..fce218118a52 100644
+index fce218118a52..2c7253ffb7b7 100644
 --- a/pkgs/applications/editors/emacs/default.nix
 +++ b/pkgs/applications/editors/emacs/default.nix
-@@ -13,7 +13,7 @@ lib.makeScope pkgs.newScope (
-       inherit lib;
-       inherit (pkgs)
-         fetchFromGitHub
--        fetchzip
-+        fetchgit
+@@ -17,6 +17,20 @@ lib.makeScope pkgs.newScope (
          ;
      };
  
-@@ -31,11 +31,6 @@ lib.makeScope pkgs.newScope (
-       withPgtk = true;
-     };
++    emacs31 = callPackage (self.sources.emacs31) inheritedArgs;
++
++    emacs31-gtk3 = self.emacs31.override {
++      withGTK3 = true;
++    };
++
++    emacs31-nox = self.emacs31.override {
++      noGui = true;
++    };
++
++    emacs31-pgtk = self.emacs31.override {
++      withPgtk = true;
++    };
++
+     emacs30 = callPackage (self.sources.emacs30) inheritedArgs;
  
--    emacs30-macport = callPackage (self.sources.emacs30-macport) (
--      inheritedArgs
--      // {
--        srcRepo = true;
--      }
--    );
-+    emacs30-macport = callPackage (self.sources.emacs30-macport) inheritedArgs;
-   }
- )
-diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-index 8a39e96f900e..62c411aa1440 100644
---- a/pkgs/applications/editors/emacs/make-emacs.nix
-+++ b/pkgs/applications/editors/emacs/make-emacs.nix
-@@ -66,7 +66,7 @@
-   # Boolean flags
-   withNativeCompilation ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
-   noGui ? false,
--  srcRepo ? false,
-+  srcRepo ? true,
-   withAcl ? false,
-   withAlsaLib ? false,
-   withAthena ? false,
+     emacs30-gtk3 = self.emacs30.override {
 diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-index 750a9a44e528..663394e6a5ba 100644
+index 663394e6a5ba..e173831d0903 100644
 --- a/pkgs/applications/editors/emacs/sources.nix
 +++ b/pkgs/applications/editors/emacs/sources.nix
-@@ -1,7 +1,7 @@
+@@ -105,6 +105,14 @@ let
+     };
+ in
  {
-   lib,
-   fetchFromGitHub,
--  fetchzip,
-+  fetchgit,
- }:
++  emacs31 = import ./make-emacs.nix (mkArgs {
++    pname = "emacs";
++    version = "31.0.90";
++    variant = "mainline";
++    rev = "emacs-31.0.90";
++    hash = "sha256-Rzlnn+NKQ+jICXLNop27RnVInq79myn4hueJieDO2Ck=";
++  });
++
+   emacs30 = import ./make-emacs.nix (mkArgs {
+     pname = "emacs";
+     version = "30.2";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8c8357525f19..55cf78ba8b1c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8928,6 +8928,11 @@ with pkgs;
+   electrum-ltc = libsForQt5.callPackage ../applications/misc/electrum/ltc.nix { };
  
- let
-@@ -26,9 +26,9 @@ let
-       src =
-         {
-           "mainline" = (
--            fetchzip {
--              url = "mirror://gnu/emacs/${rev}.tar.xz";
--              inherit hash;
-+            fetchgit {
-+              url = "https://https.git.savannah.gnu.org/git/emacs.git";
-+              inherit rev hash;
-             }
-           );
-           "macport" = (
+   inherit (recurseIntoAttrs (callPackage ../applications/editors/emacs { }))
++    emacs31
++    emacs31-gtk3
++    emacs31-nox
++    emacs31-pgtk
++
+     emacs30
+     emacs30-gtk3
+     emacs30-nox
