@@ -1,31 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "codifryed" <codifryed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] music-assistant: 2.8.7 -> 2.9.4
-Date: Thu, 04 Jun 2026 23:16:27 +0000
-Message-ID: <523179.rc3359427430@nixpkgs.nixlore.dev>
-In-Reply-To: <523179.r4432123946@nixpkgs.nixlore.dev>
-References: <523179@nixpkgs.nixlore.dev> <523179.r4432123946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolercontrol: 4.3.0 -> 4.3.1
+Date: Fri, 05 Jun 2026 09:52:27 +0000
+Message-ID: <523395.c4630260225@nixpkgs.nixlore.dev>
+In-Reply-To: <523395@nixpkgs.nixlore.dev>
+References: <523395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523179#discussion_r3359427430
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523395#issuecomment-4630260225
+X-GitHub-Login: codifryed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/music-assistant/update-providers.py b/pkgs/by-name/mu/music-assistant/update-providers.py
-> @@ -223,26 +246,37 @@ async def resolve_providers(manifests) -> Set:
-> [...]
-> +                provider.available.append(requirement)
->          providers.add(provider)
->      if errors:
->          print("\n - ", end="")
->          print("\n - ".join(errors))
-> -    return providers
->  
-> +    builtins = list()
+Change added and confirmed that that test is now skipped.
 
-```suggestion
-    builtins = set()
-```
+> a Threadripper that I do many parallel builds with high per-build thread counts on, and the [IO device pressure](https://docs.kernel.org/accounting/psi.html) onto the single disk that covers my entire Nix store can get pretty bad at times
 
-If you can make it a set, there is rarely a good reason to make it a list.
+Ahh, that makes sense now. :) 
+
+> also happened to require a from-source build of Qt on my end
+
+I get this too occasionally. I always base my branch from current main, and boy does that Qt build take a long time.
+ (I have a 9950X doing these builds, not as killer as your threadripper, but still) I've had to do Qt builds from source in the past, so I'm always happy to have one of these chips when doing that work. :)
+ 
+ > end-users may choose to apply arbitrary patches to these packages that could affect internal logic
+ 
+ Valid point
+ 
+ > More tests is rarely a bad thing
+ 
+ Agreed. :) I'll still look at move any timing-sensitive tests into their own space to avoid this kind of thing in the future. The core CC engine handles various device & driver timing issues, fallbacks, failsafes, etc, so tests in this regard are somewhat unavoidable.
