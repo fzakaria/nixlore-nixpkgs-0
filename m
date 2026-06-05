@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: 10.07.0 -> 10.07.1
-Date: Fri, 05 Jun 2026 12:47:21 +0000
-Message-ID: <526484.c4631670842@nixpkgs.nixlore.dev>
-In-Reply-To: <526484@nixpkgs.nixlore.dev>
-References: <526484@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Migrate from fuse (2.x) to fuse3 (3.x)
+Date: Fri, 05 Jun 2026 14:41:02 +0000
+Message-ID: <526161.c4632736999@nixpkgs.nixlore.dev>
+In-Reply-To: <526161@nixpkgs.nixlore.dev>
+References: <526161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526484#issuecomment-4631670842
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526161#issuecomment-4632736999
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: `staging-25.11` is most likely dead now, never to reach a channel.
+cc @emilytrau for fuse-ext2
