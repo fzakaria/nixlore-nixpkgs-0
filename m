@@ -1,15 +1,51 @@
-From: "9128hotel" <9128hotel@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] ladybugdb: 0.15.3 -> 0.17.0 (#517218)
-Date: Fri, 05 Jun 2026 18:44:28 +0000
-Message-ID: <528533.patch.e91830af5eb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] ntfy-sh: 2.23.0 -> 2.24.0
+Date: Fri, 05 Jun 2026 18:44:29 +0000
+Message-ID: <528533.patch.1974596e5dce@nixpkgs.nixlore.dev>
 In-Reply-To: <528533@nixpkgs.nixlore.dev>
 References: <528533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528533/commits/e91830af5eb4b2394ddd405998dec32f0ef18a51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528533/commits/1974596e5dce9e5016fae43be530e19861210c87
 X-GitHub-Login: 9128hotel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e91830af5eb4b2394ddd405998dec32f0ef18a51 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/nt/ntfy-sh/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/nt/ntfy-sh/package.nix b/pkgs/by-name/nt/ntfy-sh/package.nix
+index bb599013e2af..bb26ca2f89d2 100644
+--- a/pkgs/by-name/nt/ntfy-sh/package.nix
++++ b/pkgs/by-name/nt/ntfy-sh/package.nix
+@@ -18,7 +18,7 @@ buildGoModule (
+     ui = buildNpmPackage {
+       inherit (finalAttrs) src version;
+       pname = "ntfy-sh-ui";
+-      npmDepsHash = "sha256-Zrukg48eo3+GfeOU690vVrbMUc6sVjIAdB5LpRtOn1M=";
++      npmDepsHash = "sha256-ASh88vfDrR+uf4IFOjj/SK2Hb+gwSNuKQwTGYBTogXo=";
+ 
+       prePatch = ''
+         cd web/
+@@ -38,16 +38,16 @@ buildGoModule (
+   in
+   {
+     pname = "ntfy-sh";
+-    version = "2.23.0";
++    version = "2.24.0";
+ 
+     src = fetchFromGitHub {
+       owner = "binwiederhier";
+       repo = "ntfy";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-mNQERjVzkwrbFbgiUwZijJMoWQ30UMTgagOPFyLoISo=";
++      hash = "sha256-ca04r8kMSAqWiEN6F36n75hy46Alb21UUtQ1/mwpQcY=";
+     };
+ 
+-    vendorHash = "sha256-1rFx7HCrF3JiNUCOdlvsUKDn8ugT1Ltl0JsnaP0eisE=";
++    vendorHash = "sha256-9xrqa/eDpyzeLBMM31Q8CsRhdATB2DYkOoE/CxycgzY=";
+ 
+     doCheck = false;
+ 
