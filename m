@@ -1,63 +1,53 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.azure-storage-file: migrate to pyproject
-Date: Fri, 05 Jun 2026 15:14:08 +0000
-Message-ID: <528406.c4632986719@nixpkgs.nixlore.dev>
-In-Reply-To: <528406@nixpkgs.nixlore.dev>
-References: <528406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] afuse: drop
+Date: Fri, 05 Jun 2026 15:15:24 +0000
+Message-ID: <528468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528406#issuecomment-4632986719
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528468
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+last commit 3y ago, one before that 8y
+part of:
+- NixOS/nixpkgs/pull/521536
+- NixOS/nixpkgs/issues/526161
 
-Command: `nixpkgs-review pr 528406`
-Commit: [`7eaa7170e4bf69e14de06554b48a18d35d34ff10`](https://github.com/NixOS/nixpkgs/commit/7eaa7170e4bf69e14de06554b48a18d35d34ff10) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7eaa7170e4bf69e14de06554b48a18d35d34ff10..pull/528406/head))
-Merge: [`35f30505b6225015ec695a0079925e3e3349d974`](https://github.com/NixOS/nixpkgs/commit/35f30505b6225015ec695a0079925e3e3349d974)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27016439042
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-storage-file
-- python313Packages.azure-storage-file.dist
-- python314Packages.azure-storage-file
-- python314Packages.azure-storage-file.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-storage-file
-- python313Packages.azure-storage-file.dist
-- python314Packages.azure-storage-file
-- python314Packages.azure-storage-file.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-storage-file
-- python313Packages.azure-storage-file.dist
-- python314Packages.azure-storage-file
-- python314Packages.azure-storage-file.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-storage-file
-- python313Packages.azure-storage-file.dist
-- python314Packages.azure-storage-file
-- python314Packages.azure-storage-file.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/528468
+base-commit: 6255b3be0864762f02c78237d332736f24cf9f9b
