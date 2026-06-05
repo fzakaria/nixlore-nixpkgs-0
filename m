@@ -1,24 +1,29 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs31: init
-Date: Fri, 05 Jun 2026 15:48:34 +0000
-Message-ID: <528448.rc3363764609@nixpkgs.nixlore.dev>
-In-Reply-To: <528448.rc3363618386@nixpkgs.nixlore.dev>
-References: <528448@nixpkgs.nixlore.dev> <528448.rc3363618386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook: 26.5.22 -> 26.6.1
+Date: Fri, 05 Jun 2026 15:48:42 +0000
+Message-ID: <528292.c4633223081@nixpkgs.nixlore.dev>
+In-Reply-To: <528292@nixpkgs.nixlore.dev>
+References: <528292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3363764609
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528292#issuecomment-4633223081
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-> @@ -105,6 +105,36 @@ let
->      };
->  in
->  {
-> +  emacs31 = import ./make-emacs.nix (mkArgs {
-> +    pname = "emacs";
-> +    version = "31.0.90";
+@Parth wants to merge this PR.
 
-Hmm, I am not a fan of treating `prerelease` as a `variant`.  So I would say I prefer `fetchgit` 😄
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Parth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Parth is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
