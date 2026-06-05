@@ -1,17 +1,34 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "HttpRafa" <HttpRafa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_flutter_3.41_=E2=86=92_3.44?=
-Date: Fri, 05 Jun 2026 09:50:54 +0000
-Message-ID: <528315.c4630241783@nixpkgs.nixlore.dev>
-In-Reply-To: <528315@nixpkgs.nixlore.dev>
-References: <528315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: update HttpRafa
+Date: Fri, 05 Jun 2026 09:54:14 +0000
+Message-ID: <528323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528315#issuecomment-4630241783
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528323
+X-GitHub-Login: HttpRafa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qzylinra had a PR (#522824) that was almost ready, but they seem to have deleted both that and their entire account??
+This PR only changes the email to a new email address that I actually use.
 
-Anyway, I've been using it and it's been working pretty well. I'll throw up a new PR.
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528323
+base-commit: e91830af5eb4b2394ddd405998dec32f0ef18a51
