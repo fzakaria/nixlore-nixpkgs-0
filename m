@@ -1,54 +1,50 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.azure-mgmt-trafficmanager: modernize
-Date: Fri, 05 Jun 2026 12:49:40 +0000
-Message-ID: <528397.patch.d3c6a58e8941@nixpkgs.nixlore.dev>
-In-Reply-To: <528397@nixpkgs.nixlore.dev>
-References: <528397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.azure-nspkg: migrate to pyproject
+Date: Fri, 05 Jun 2026 12:50:08 +0000
+Message-ID: <528398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528397/commits/d3c6a58e8941036d298cb2df8d9b55cc4627214d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528398
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-mgmt-trafficmanager/default.nix              | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+- #515974 (Part Of)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-trafficmanager/default.nix b/pkgs/development/python-modules/azure-mgmt-trafficmanager/default.nix
-index 2b82ec516917..99a2ee0040ea 100644
---- a/pkgs/development/python-modules/azure-mgmt-trafficmanager/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-trafficmanager/default.nix
-@@ -11,13 +11,15 @@
-   isPy3k,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "azure-mgmt-trafficmanager";
-   version = "1.1.0";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     extension = "zip";
-     hash = "sha256-Nb8ZAr8VidYm41lx5aqgCeiECUZytHm3mM0buNTy/fk=";
-   };
-@@ -35,10 +37,12 @@ buildPythonPackage rec {
-   # has no tests
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "azure.mgmt.trafficmanager" ];
-+
-   meta = {
-     description = "This is the Microsoft Azure Traffic Manager Client Library";
-     homepage = "https://github.com/Azure/azure-sdk-for-python";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ maxwilson ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528398
+base-commit: 5da2ffddbc26e18659bf1cbea40960e9a9269db7
