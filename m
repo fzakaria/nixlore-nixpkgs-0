@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxmox-auto-install-assistant: 9.1.6 -> 9.2.5
-Date: Fri, 05 Jun 2026 04:50:17 +0000
-Message-ID: <525252.merged.1780635017@nixpkgs.nixlore.dev>
-In-Reply-To: <525252@nixpkgs.nixlore.dev>
-References: <525252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pcscd: expose package as option; pcsclite: enable structuredAttrs, separateDebugInfo, strictDeps
+Date: Fri, 05 Jun 2026 07:38:40 +0000
+Message-ID: <525482.c4629259272@nixpkgs.nixlore.dev>
+In-Reply-To: <525482@nixpkgs.nixlore.dev>
+References: <525482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525252
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525482#issuecomment-4629259272
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22c78c0c759598074020618d6c0fd6f1641f26b8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3065
