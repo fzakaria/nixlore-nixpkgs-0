@@ -1,53 +1,50 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] pixelfed: 0.12.6 -> 0.12.7; fix build
-Date: Fri, 05 Jun 2026 09:14:24 +0000
-Message-ID: <528296.c4629977293@nixpkgs.nixlore.dev>
-In-Reply-To: <528296@nixpkgs.nixlore.dev>
-References: <528296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] replaceVarsWith: properly set pname, version
+Date: Fri, 05 Jun 2026 09:14:34 +0000
+Message-ID: <528305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528296#issuecomment-4629977293
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528305
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Link: https://github.com/NixOS/nixpkgs/issues/485742
 
-Command: `nixpkgs-review pr 528296 -a pixelfed.passthru.tests`
-Commit: [`251e82b864dac9367110f4a9f336758cab90a5ee`](https://github.com/NixOS/nixpkgs/commit/251e82b864dac9367110f4a9f336758cab90a5ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/251e82b864dac9367110f4a9f336758cab90a5ee..pull/528296/head))
-Merge: [`52a607a3e7b731420f94ca4446cc16f2e4191358`](https://github.com/NixOS/nixpkgs/commit/52a607a3e7b731420f94ca4446cc16f2e4191358)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/27005515597
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pixelfed
-- pixelfed.passthru.tests.standard
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pixelfed
-- pixelfed.passthru.tests.standard
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- pixelfed
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- pixelfed
+GitHub: https://github.com/NixOS/nixpkgs/pull/528305
+base-commit: aa732b3335d537882fa594c3c5dc1889d9f94f61
