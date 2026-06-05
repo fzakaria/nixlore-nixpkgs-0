@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefoxpwa: fix build failure with wrapper
-Date: Fri, 05 Jun 2026 15:24:48 +0000
-Message-ID: <528460.merged.1780673088@nixpkgs.nixlore.dev>
-In-Reply-To: <528460@nixpkgs.nixlore.dev>
-References: <528460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {encfs, gencfsm}: drop
+Date: Fri, 05 Jun 2026 15:25:26 +0000
+Message-ID: <528462.c4633066477@nixpkgs.nixlore.dev>
+In-Reply-To: <528462@nixpkgs.nixlore.dev>
+References: <528462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528460
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528462#issuecomment-4633066477
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39707e06ed5f16a52c83ced14d36b7e678e7436d.
+I think we should be fine to drop encfs, gocryptfs has been default for years now, and people can roll back if they need to migrate an old vault.
