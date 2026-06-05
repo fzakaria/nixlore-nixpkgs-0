@@ -1,16 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: fix cross compilation
-Date: Fri, 05 Jun 2026 17:32:49 +0000
-Message-ID: <526197.c4633944912@nixpkgs.nixlore.dev>
-In-Reply-To: <526197@nixpkgs.nixlore.dev>
-References: <526197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpmConfigHook: fix pnpmWorkspaces with multiple entries under __structuredAttrs
+Date: Fri, 05 Jun 2026 19:45:48 +0000
+Message-ID: <526492.rc3364978441@nixpkgs.nixlore.dev>
+In-Reply-To: <526492.patch.0aa20575fea5@nixpkgs.nixlore.dev>
+References: <526492@nixpkgs.nixlore.dev> <526492.patch.0aa20575fea5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526197#issuecomment-4633944912
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526492#discussion_r3364978441
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #528509
+> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
+> @@ -80,11 +80,17 @@ pnpmConfigHook() {
+>      fi
+>  
+>      echo "Installing dependencies"
+> -    if [[ -n "$pnpmWorkspaces" ]]; then
+
+Note: this guard got removed (even from the non structured attrs path) but it was redundant. Now the for loop will run 0 iterations instead of being skipped.
