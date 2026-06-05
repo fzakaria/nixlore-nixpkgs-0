@@ -1,64 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] semgrep: 1.164.0 -> 1.170.0
-Date: Fri, 05 Jun 2026 21:35:09 +0000
-Message-ID: <528590.patch.277511a9808a@nixpkgs.nixlore.dev>
-In-Reply-To: <528590@nixpkgs.nixlore.dev>
-References: <528590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] rustPlatform.fetchCargoVendor: de-duplicate git sources by selector
+Date: Fri, 05 Jun 2026 21:37:03 +0000
+Message-ID: <528591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528590/commits/277511a9808aff925acee75c099aaf0f5095f1a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528591
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/semgrep/common.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+(cherry picked from commit 100e23324c871a3b9210bd50c59d4f22e6cc452c)
 
-diff --git a/pkgs/development/python-modules/semgrep/common.nix b/pkgs/development/python-modules/semgrep/common.nix
-index e6343b7edba9..9435cf781292 100644
---- a/pkgs/development/python-modules/semgrep/common.nix
-+++ b/pkgs/development/python-modules/semgrep/common.nix
-@@ -1,9 +1,9 @@
- { lib }:
- 
- rec {
--  version = "1.164.0";
-+  version = "1.170.0";
- 
--  srcHash = "sha256-ced287/jH+as/1rGBOfoZ06UuQ1sf1YI4AMHbHrtnHU=";
-+  srcHash = "sha256-RSehhm/NHJAu2N+mvfRRcm+fCCXrrGE9uFjD61EioUA=";
- 
-   # This tag is used to select the correct wheel from PyPI.
-   # It is updated by the update.sh script.
-@@ -17,8 +17,8 @@ rec {
-     "cli/src/semgrep/semgrep_interfaces" = {
-       owner = "semgrep";
-       repo = "semgrep-interfaces";
--      rev = "f4a74a03e8ec3dd368b96101648a3210e03fa61e";
--      hash = "sha256-dy+oOB0QmZjMpTYINSPIjzhpN6d/45DaajqumKIYxC4=";
-+      rev = "9ad32cd0e17f8aa437ad12adf445c4f0244c267e";
-+      hash = "sha256-9MtlXLETTrsS5LqSbVsandCdA4EzqDN6WBTtUvOrvuw=";
-     };
-   };
- 
-@@ -29,15 +29,15 @@ rec {
-   core = {
-     x86_64-linux = {
-       platform = "manylinux_2_34_x86_64";
--      hash = "sha256-dFrlzhvvfJsDyStDHRdMpu54AaXioEfGSsIQTH5pUvs=";
-+      hash = "sha256-Cafo7v9eJUkWESSVcYTzVm9IQ3CqYSfkJYl873JeuZs=";
-     };
-     aarch64-linux = {
-       platform = "manylinux_2_34_aarch64";
--      hash = "sha256-N24E9xOyRO7pXopRs+gSQM2nwHE214GfcntcoH7H7Kk=";
-+      hash = "sha256-quoIDSTXilz8RrAqQJngUnUmT6sH0IB1OPN9VirzRIE=";
-     };
-     aarch64-darwin = {
-       platform = "macosx_11_0_arm64";
--      hash = "sha256-AsKxA5Wmy3NEQJ0kS6ylE33d0W86e9F494aiIkwyrcA=";
-+      hash = "sha256-3nyG2RY77dSCxUlgkvHyvK7kX1c64nA2IEOP/f8vAW8=";
-     };
-   };
- 
+Manual backport of https://github.com/NixOS/nixpkgs/pull/501979
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528591
+base-commit: c89d27cd4f40d8db8eb3b49f3978fcc7b848bcbe
