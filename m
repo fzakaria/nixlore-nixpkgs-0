@@ -1,16 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockbook: 26.5.22 -> 26.6.1
+Subject: Re: [PATCH 0/1] lockbook-desktop: 26.5.22 -> 26.6.1
 Date: Fri, 05 Jun 2026 15:54:32 +0000
-Message-ID: <528292.c4633266869@nixpkgs.nixlore.dev>
-In-Reply-To: <528292@nixpkgs.nixlore.dev>
-References: <528292@nixpkgs.nixlore.dev>
+Message-ID: <528294.c4633266842@nixpkgs.nixlore.dev>
+In-Reply-To: <528294@nixpkgs.nixlore.dev>
+References: <528294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528292#issuecomment-4633266869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528294#issuecomment-4633266842
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Successfully created backport PR for `release-26.05`:
-- #528480
+- #528479
