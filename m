@@ -1,21 +1,27 @@
-From: "phibkro" <phibkro@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playerctl: unbreak on darwin
-Date: Fri, 05 Jun 2026 03:46:53 +0000
-Message-ID: <527306.c4627909318@nixpkgs.nixlore.dev>
-In-Reply-To: <527306@nixpkgs.nixlore.dev>
-References: <527306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell-plugin-bson: 26.1100.0 -> 26.1130.0
+Date: Fri, 05 Jun 2026 05:06:33 +0000
+Message-ID: <527085.c4628404701@nixpkgs.nixlore.dev>
+In-Reply-To: <527085@nixpkgs.nixlore.dev>
+References: <527085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527306#issuecomment-4627909318
-X-GitHub-Login: phibkro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527085#issuecomment-4628404701
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-build -A playerctl` on x86_64-darwin (Intel Mac, macOS 15.6.1 Sequoia, nixpkgs master + this PR):
+## `nixpkgs-review` result
 
-```
-:white_check_mark: playerctl — built clean
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Should unstick the queued ofborg-darwin checks.
+Command: `nixpkgs-review pr 527085`
+Commit: `5b38f3020078df01e26e094847d0d57bc0fc6868`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nushell-plugin-bson (nushellPlugins.bson)
