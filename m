@@ -1,52 +1,70 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.spsdk: 3.6.0 -> 3.9.0
-Date: Fri, 05 Jun 2026 20:45:33 +0000
-Message-ID: <528570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.libusbsio: 2.1.13 -> 2.2.0
+Date: Fri, 05 Jun 2026 20:45:34 +0000
+Message-ID: <528570.patch.e7c25c0b3a53@nixpkgs.nixlore.dev>
+In-Reply-To: <528570@nixpkgs.nixlore.dev>
+References: <528570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528570/commits/e7c25c0b3a53e831f57f20086ba86d50e8c73bcd
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Diff: https://github.com/nxp-mcuxpresso/spsdk/compare/v3.6.0...v3.9.0
-Changelog: https://github.com/nxp-mcuxpresso/spsdk/blob/v3.9.0/docs/release_notes.rst
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528570
-base-commit: 480848f8b229f1c4c67a148edebc435c7db6b2f5
+ .../python-modules/libusbsio/default.nix      | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/libusbsio/default.nix b/pkgs/development/python-modules/libusbsio/default.nix
+index 5255924f6526..b4ff453b8be1 100644
+--- a/pkgs/development/python-modules/libusbsio/default.nix
++++ b/pkgs/development/python-modules/libusbsio/default.nix
+@@ -3,18 +3,19 @@
+   buildPythonPackage,
+   fetchPypi,
+   libusbsio,
++  setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "libusbsio";
+-  format = "setuptools";
+-  version = "2.1.13";
+   # If the versions come back into sync switch back to inheriting from c lib
+   # inherit (libusbsio) version;
++  version = "2.2.0";
++  pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-3xudSyqfXq3wsFdOgBeGK1nSY0NZjx9UhmTqbQGXWyU=";
++    inherit (finalAttrs) pname version;
++    hash = "sha256-zs4LXyTQzrUrepp4ZEI+0rEq5F1BAXFmGaE85KLIqwA=";
+   };
+ 
+   # The source includes both the python module directly and also prebuilt binaries
+@@ -22,9 +23,15 @@ buildPythonPackage rec {
+   postPatch = ''
+     rm -rf libusbsio/bin
+     substituteInPlace libusbsio/libusbsio.py \
+-        --replace "dllpath = LIBUSBSIO._lookup_dll_path(dfltdir, dllname)" 'dllpath = "${libusbsio}/lib/" + dllname'
++        --replace-fail \
++          "dllpath = LIBUSBSIO._lookup_dll_path(dfltdir, dllname)" \
++          'dllpath = "${lib.getLib libusbsio}/lib/" + dllname'
+   '';
+ 
++  build-system = [
++    setuptools
++  ];
++
+   buildInputs = [ libusbsio ];
+ 
+   doCheck = false; # they require a device to be connected over USB
+@@ -38,4 +45,4 @@ buildPythonPackage rec {
+     maintainers = [
+     ];
+   };
+-}
++})
