@@ -1,51 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] motrix-next: 3.9.0 -> 3.9.3
-Date: Fri, 05 Jun 2026 03:10:00 +0000
-Message-ID: <528198.patch.dabf00d42274@nixpkgs.nixlore.dev>
-In-Reply-To: <528198@nixpkgs.nixlore.dev>
-References: <528198@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/32] kdePackages: various: split `doc` and `man` outputs (from `out`) for some applicable packages
+Date: Fri, 05 Jun 2026 03:10:41 +0000
+Message-ID: <528199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528198/commits/dabf00d4227470ce35a7362842172f0419c427ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528199
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/motrix-next/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Not exhaustive
 
-diff --git a/pkgs/by-name/mo/motrix-next/package.nix b/pkgs/by-name/mo/motrix-next/package.nix
-index 65ad9c42d0c3..0f9b3e7fc9fc 100644
---- a/pkgs/by-name/mo/motrix-next/package.nix
-+++ b/pkgs/by-name/mo/motrix-next/package.nix
-@@ -25,16 +25,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "motrix-next";
--  version = "3.9.0";
-+  version = "3.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "AnInsomniacy";
-     repo = "motrix-next";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qeI9lXykd1LxX/x7Ls5I7wxJGwsd5X/XOryin6V9zsc=";
-+    hash = "sha256-TK3M9fL+g1F9vFibZL4TXYCBeID1uz6+gRPtOxAAmLs=";
-   };
- 
--  cargoHash = "sha256-nRBDVxHGm5PzfV1GycsIPaUg+A0igKwr6MS9LMZjaOE=";
-+  cargoHash = "sha256-IUAoV6PAW4ae0BMBYfdfdezJXyOzaqKtPlqkSVCaqJk=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs)
-@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       src
-       ;
-     inherit pnpm;
--    hash = "sha256-6+any7Ptq0KTPoXS4V+wOt+7hyxtOMi4P6xZzj4cAaI=";
-+    hash = "sha256-lpb98qIA6DZLLfUoiv0gAvMWS6QYvbL6zW0z75tcDCM=";
-     fetcherVersion = 3;
-   };
- 
+- cc https://github.com/NixOS/nixpkgs/issues/515268
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528199
+base-commit: 40cd11208d2ec409968379ac7b728d210028f259
