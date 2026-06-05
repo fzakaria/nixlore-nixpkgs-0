@@ -1,60 +1,29 @@
-From: "Tomas Rivera" <tomas.riveral@icloud.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] songrec: 0.6.7 -> 0.7.3
-Date: Fri, 05 Jun 2026 10:58:55 +0000
-Message-ID: <528351.patch.48675b5df37f@nixpkgs.nixlore.dev>
-In-Reply-To: <528351@nixpkgs.nixlore.dev>
-References: <528351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bootstrap rust
+Date: Fri, 05 Jun 2026 10:58:59 +0000
+Message-ID: <528074.rc3362182351@nixpkgs.nixlore.dev>
+In-Reply-To: <528074.patch.b4e0d9b9dbf5@nixpkgs.nixlore.dev>
+References: <528074@nixpkgs.nixlore.dev> <528074.patch.b4e0d9b9dbf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528351/commits/48675b5df37ff6ae53dd5ce6b7ad6e3bfe576223
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528074#discussion_r3362182351
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/songrec/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/rust/make-rustc-chain.nix b/pkgs/development/compilers/rust/make-rustc-chain.nix
+> @@ -0,0 +1,166 @@
+> [...]
+> +#     no rustc-dev); only the final link does the full build.
+> +#
+> +# `mrustcStage0` must be an attrset `{ rustc; cargo; }` exposing rustc 1.90.0 and
+> +# a matching cargo (e.g. `{ rustc = mrustc-bootstrap; cargo = mrustc-bootstrap; }`,
+> +# since that derivation provides both `bin/rustc` and `bin/cargo`).
+> +#
+> +# The whole chain builds on LLVM 21, which matches rustc 1.90–1.96 and is the
+> +# Nixpkgs default `llvmPackages`. x86_64-linux only (matches mrustc).
 
-diff --git a/pkgs/by-name/so/songrec/package.nix b/pkgs/by-name/so/songrec/package.nix
-index c53227fb1077..a61ef8400419 100644
---- a/pkgs/by-name/so/songrec/package.nix
-+++ b/pkgs/by-name/so/songrec/package.nix
-@@ -14,24 +14,26 @@
-   libpulseaudio,
-   versionCheckHook,
-   nix-update-script,
-+  pipewire,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "songrec";
--  version = "0.6.7";
-+  version = "0.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "marin-m";
-     repo = "songrec";
-     tag = finalAttrs.version;
--    hash = "sha256-lCwFMBQ6IimNtXYMfTnFOpwOO2qbwijOEZ+oMsQKAP0=";
-+    hash = "sha256-6DT5KY6Y3CPTFLNG+EostAlMgZ35SLv8r9EXtRadC2U=";
-   };
- 
--  cargoHash = "sha256-BhDFGkvY6c8XbhJpFX1w8CSXK9IY/HiysNoooytFT9I=";
-+  cargoHash = "sha256-9R7HwTwjeCBIxX2xHs++9Zl0SMRmHPHDD1OHNa4q+jI=";
- 
-   nativeBuildInputs = [
-     pkg-config
-     wrapGAppsHook4
-+    rustPlatform.bindgenHook
-   ];
- 
-   buildInputs = [
-@@ -42,6 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libadwaita
-     libpulseaudio
-     libsoup_3
-+    pipewire
-   ];
- 
-   preFixup = ''
+I think I'd like a bit more expansion on "x86_64-linux only". It seems to me that it should -- at least in theory -- be possible to use this toolchain to compile an x86_64-linux rust compiler without the rust binary bootstrap, and then use that compiler to cross-compile rust compilers for other platforms, meaning we can avoid binary-bootstrap of rust anywhere that cross-compilation works.
+
+I don't think that cross-compilation work needs to happen here, to be clear! But I'd like this comment to either (a) make it explicit that "x86_64-linux only" means the scheme I've explained above is impossible, and why, or (b) make it explicit that we're _currently_ restricted to using this toolchain on x86_64-linux because that's what mrustc supports, but future work could potentially lift that restriction.
