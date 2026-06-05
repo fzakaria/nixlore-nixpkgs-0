@@ -1,35 +1,31 @@
 From: "dfjay" <mail@dfjay.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add dfjay
-Date: Fri, 05 Jun 2026 22:05:49 +0000
-Message-ID: <528605.patch.96bff11764d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] jan: add dfjay as maintainer
+Date: Fri, 05 Jun 2026 22:05:50 +0000
+Message-ID: <528605.patch.037cb5b6fd9a@nixpkgs.nixlore.dev>
 In-Reply-To: <528605@nixpkgs.nixlore.dev>
 References: <528605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528605/commits/96bff11764d44c7206e043b2c55b7446a9841232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528605/commits/037cb5b6fd9ab6b69ee43cf30432cc96cbe923a7
 X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ja/jan/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1628e3c257ca..a5f5d37ddc9f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6804,6 +6804,12 @@
-     github = "dfithian";
-     githubId = 8409320;
-   };
-+  dfjay = {
-+    email = "github@dfjay.com";
-+    name = "Pavel Yozhikov";
-+    github = "dfjay";
-+    githubId = 41841630;
-+  };
-   dflores = {
-     email = "dflores.country455@passinbox.com";
-     name = "David Flores";
+diff --git a/pkgs/by-name/ja/jan/package.nix b/pkgs/by-name/ja/jan/package.nix
+index e3870a6b4056..80c0c89f5688 100644
+--- a/pkgs/by-name/ja/jan/package.nix
++++ b/pkgs/by-name/ja/jan/package.nix
+@@ -35,7 +35,7 @@ let
+     homepage = "https://github.com/janhq/jan";
+     license = lib.licenses.asl20;
+     mainProgram = "Jan";
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ dfjay ];
+     platforms =
+       lib.platforms.darwin
+       ++ (with lib.systems.inspect; patternLogicalAnd patterns.isLinux patterns.isx86_64);
