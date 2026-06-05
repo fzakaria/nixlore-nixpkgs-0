@@ -1,63 +1,50 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.azure-mgmt-machinelearningcompute: migrate to pyproject
-Date: Fri, 05 Jun 2026 12:45:14 +0000
-Message-ID: <528386.c4631657782@nixpkgs.nixlore.dev>
-In-Reply-To: <528386@nixpkgs.nixlore.dev>
-References: <528386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.azure-mgmt-nspkg: migrate to pyproject
+Date: Fri, 05 Jun 2026 12:45:32 +0000
+Message-ID: <528389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528386#issuecomment-4631657782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528389
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- #515974 (Part Of)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 528386`
-Commit: [`6e2d3859dfc585ee2d3645067d6662955cb7b4c7`](https://github.com/NixOS/nixpkgs/commit/6e2d3859dfc585ee2d3645067d6662955cb7b4c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e2d3859dfc585ee2d3645067d6662955cb7b4c7..pull/528386/head))
-Merge: [`43a3e1840e8e414c8523c58f6c44324d8824a6b3`](https://github.com/NixOS/nixpkgs/commit/43a3e1840e8e414c8523c58f6c44324d8824a6b3)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27015222011
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-mgmt-machinelearningcompute
-- python313Packages.azure-mgmt-machinelearningcompute.dist
-- python314Packages.azure-mgmt-machinelearningcompute
-- python314Packages.azure-mgmt-machinelearningcompute.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-mgmt-machinelearningcompute
-- python313Packages.azure-mgmt-machinelearningcompute.dist
-- python314Packages.azure-mgmt-machinelearningcompute
-- python314Packages.azure-mgmt-machinelearningcompute.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-mgmt-machinelearningcompute
-- python313Packages.azure-mgmt-machinelearningcompute.dist
-- python314Packages.azure-mgmt-machinelearningcompute
-- python314Packages.azure-mgmt-machinelearningcompute.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-mgmt-machinelearningcompute
-- python313Packages.azure-mgmt-machinelearningcompute.dist
-- python314Packages.azure-mgmt-machinelearningcompute
-- python314Packages.azure-mgmt-machinelearningcompute.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/528389
+base-commit: a89386c67c20fc6a1fcd4301538b387483535a84
