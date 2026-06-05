@@ -1,27 +1,20 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: 0.0.24 -> 0.0.25
-Date: Fri, 05 Jun 2026 16:20:12 +0000
-Message-ID: <528484.rc3363935023@nixpkgs.nixlore.dev>
-In-Reply-To: <528484.rc3363912680@nixpkgs.nixlore.dev>
-References: <528484@nixpkgs.nixlore.dev> <528484.rc3363912680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {encfs, gencfsm}: drop
+Date: Fri, 05 Jun 2026 16:20:57 +0000
+Message-ID: <528462.rc3363939319@nixpkgs.nixlore.dev>
+In-Reply-To: <528462.patch.948e656d818f@nixpkgs.nixlore.dev>
+References: <528462@nixpkgs.nixlore.dev> <528462.patch.948e656d818f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528484#discussion_r3363935023
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528462#discussion_r3363939319
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
-> @@ -143,54 +104,72 @@ stdenv.mkDerivation (
-> [...]
-> -      done
-> +      node scripts/update-release-package-versions.ts ${finalAttrs.version}
-> +
-> +      export npm_config_nodedir=${nodejs}
-> +      export ELECTRON_SKIP_BINARY_DOWNLOAD=1
-> +      pnpm rebuild --pending "''${pnpmInstallFlags[@]}"
-> +
-> +      pnpm vp run \
+> diff --git a/pkgs/kde/plasma/plasma-vault/default.nix b/pkgs/kde/plasma/plasma-vault/default.nix
+> @@ -15,8 +13,6 @@ mkKdeDerivation {
+>    patches = [
+>      (replaceVars ./hardcode-paths.patch {
 
-Hm, this one isn't documented as well, but I've verified it exists. I'll see what can be changed with it!
+I would assume the patch would also need changing
