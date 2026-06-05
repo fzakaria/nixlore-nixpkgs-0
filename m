@@ -1,15 +1,15 @@
-From: "orzklv" <orzklv@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitte: init at 0.6.1
-Date: Thu, 04 Jun 2026 21:01:55 +0000
-Message-ID: <524465.c4626075466@nixpkgs.nixlore.dev>
-In-Reply-To: <524465@nixpkgs.nixlore.dev>
-References: <524465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixpkgs-plugin-update: misc tweaks
+Date: Fri, 05 Jun 2026 00:40:02 +0000
+Message-ID: <524502.merged.1780620002@nixpkgs.nixlore.dev>
+In-Reply-To: <524502@nixpkgs.nixlore.dev>
+References: <524502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524465#issuecomment-4626075466
-X-GitHub-Login: orzklv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524502
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much @dyegoaurelio! Applied the patch and bumped version to latest. Also, I'm really sorry for not applying the patch via "am", am threw error and had to go with "apply" and write Co-author.
+Merged into master as f4d2fa6b5c9e2f1555ef1c7559993d00714d1bf3.
