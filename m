@@ -1,47 +1,60 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.arxiv2bib: migrate to pyproject
-Date: Fri, 05 Jun 2026 04:50:23 +0000
-Message-ID: <528220.patch.970e4565a536@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.arxiv2bib: modernize
+Date: Fri, 05 Jun 2026 04:50:24 +0000
+Message-ID: <528220.patch.ce53d5ea6f01@nixpkgs.nixlore.dev>
 In-Reply-To: <528220@nixpkgs.nixlore.dev>
 References: <528220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528220/commits/970e4565a536bca81d62338daa3604d33848250d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528220/commits/ce53d5ea6f01688c2c73e82fc3adb006d1264c7d
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/arxiv2bib/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../development/python-modules/arxiv2bib/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/arxiv2bib/default.nix b/pkgs/development/python-modules/arxiv2bib/default.nix
-index 90a9c31a4c07..cf83988d5f6b 100644
+index cf83988d5f6b..a27a25aed637 100644
 --- a/pkgs/development/python-modules/arxiv2bib/default.nix
 +++ b/pkgs/development/python-modules/arxiv2bib/default.nix
-@@ -3,13 +3,14 @@
-   lib,
-   fetchFromGitHub,
-   mock,
-+  setuptools,
+@@ -7,17 +7,19 @@
    unittestCheckHook,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "arxiv2bib";
    version = "1.0.8";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    # Missing tests on Pypi
    src = fetchFromGitHub {
-@@ -19,6 +20,8 @@ buildPythonPackage rec {
-     sha256 = "1kp2iyx20lpc9dv4qg5fgwf83a1wx6f7hj1ldqyncg0kn9xcrhbg";
+     owner = "nathangrigg";
+     repo = "arxiv2bib";
+-    rev = version;
+-    sha256 = "1kp2iyx20lpc9dv4qg5fgwf83a1wx6f7hj1ldqyncg0kn9xcrhbg";
++    tag = finalAttrs.version;
++    hash = "sha256-b8HMerITPGY9bjRIeJzpPKiBHH+uPEx2S+xSILqP4s4=";
    };
  
-+  build-system = [ setuptools ];
+   build-system = [ setuptools ];
+@@ -31,6 +33,8 @@ buildPythonPackage rec {
+     "tests"
+   ];
+ 
++  pythonImportsCheck = [ "arxiv2bib" ];
 +
-   nativeCheckInputs = [
-     unittestCheckHook
-     mock
+   meta = {
+     description = "Get a BibTeX entry from an arXiv id number, using the arxiv.org API";
+     mainProgram = "arxiv2bib";
+@@ -38,4 +42,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd3;
+     maintainers = [ lib.maintainers.nico202 ];
+   };
+-}
++})
