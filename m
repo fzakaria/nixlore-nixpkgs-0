@@ -1,17 +1,24 @@
-From: "linuxissuper" <linuxissuper@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {encfs, gencfsm}: drop
-Date: Fri, 05 Jun 2026 15:36:52 +0000
-Message-ID: <528462.r4437530053@nixpkgs.nixlore.dev>
-In-Reply-To: <528462@nixpkgs.nixlore.dev>
-References: <528462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs31: init
+Date: Fri, 05 Jun 2026 15:40:14 +0000
+Message-ID: <528448.rc3363721430@nixpkgs.nixlore.dev>
+In-Reply-To: <528448.rc3363618386@nixpkgs.nixlore.dev>
+References: <528448@nixpkgs.nixlore.dev> <528448.rc3363618386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528462#pullrequestreview-4437530053
-X-GitHub-Login: linuxissuper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3363721430
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -105,6 +105,36 @@ let
+>      };
+>  in
+>  {
+> +  emacs31 = import ./make-emacs.nix (mkArgs {
+> +    pname = "emacs";
+> +    version = "31.0.90";
 
-Reviewed-by: linuxissuper <linuxissuper@users.noreply.github.com>
+(I've broken something, working on it)
