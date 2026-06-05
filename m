@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmbd: 0.13.0 -> 0.14.0
-Date: Fri, 05 Jun 2026 08:42:42 +0000
-Message-ID: <527372.merged.1780648962@nixpkgs.nixlore.dev>
-In-Reply-To: <527372@nixpkgs.nixlore.dev>
-References: <527372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.md-toc: fix build
+Date: Fri, 05 Jun 2026 08:44:58 +0000
+Message-ID: <527272.c4629720562@nixpkgs.nixlore.dev>
+In-Reply-To: <527272@nixpkgs.nixlore.dev>
+References: <527272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527372
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527272#issuecomment-4629720562
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73fc375c3e1dfd96e64def8489e98dd0f0b50662.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527272`
+Commit: `728d61cb51a219b448321ef35f05808a454b7b42`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.md-toc
+- python314Packages.md-toc
