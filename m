@@ -1,88 +1,190 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] nixosTests/systemd-initrd-swraid: replace direct bootctl call with switch-to-configuration invocation
-Date: Fri, 05 Jun 2026 21:45:05 +0000
-Message-ID: <528598.patch.c52f73ffa7ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] nixosTests/zfs: replace direct bootctl call with switch-to-configuration invocation
+Date: Fri, 05 Jun 2026 21:45:06 +0000
+Message-ID: <528598.patch.9d33e8a548fc@nixpkgs.nixlore.dev>
 In-Reply-To: <528598@nixpkgs.nixlore.dev>
 References: <528598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528598/commits/c52f73ffa7edc82e1e510e08bfe42d56847ac1b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528598/commits/9d33e8a548fce62e801e284b9ac174f77f2fabcb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 395784d0ef7d118340272c22b33c897e31559537)
+(cherry picked from commit 074f246ca9f6476e63082b5de0b50d802ea30a9e)
 ---
- nixos/tests/systemd-initrd-swraid.nix | 52 +++++++++++++++------------
- 1 file changed, 29 insertions(+), 23 deletions(-)
+ nixos/tests/zfs.nix | 160 +++++++++++++++++++++++---------------------
+ 1 file changed, 84 insertions(+), 76 deletions(-)
 
-diff --git a/nixos/tests/systemd-initrd-swraid.nix b/nixos/tests/systemd-initrd-swraid.nix
-index 997235ecfcd1..01fc9141997e 100644
---- a/nixos/tests/systemd-initrd-swraid.nix
-+++ b/nixos/tests/systemd-initrd-swraid.nix
-@@ -1,4 +1,4 @@
--{ lib, pkgs, ... }:
-+{ lib, ... }:
- {
-   name = "systemd-initrd-swraid";
+diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
+index 9a5669b04fcb..fc5eb975226c 100644
+--- a/nixos/tests/zfs.nix
++++ b/nixos/tests/zfs.nix
+@@ -121,82 +121,90 @@ let
+           };
+         };
  
-@@ -41,30 +41,36 @@
-       specialisation.build-old-initrd.configuration.boot.initrd.systemd.enable = lib.mkForce false;
+-      testScript = ''
+-        machine.wait_for_unit("multi-user.target")
+-        machine.succeed(
+-            "zpool status",
+-            "parted --script /dev/vdb mklabel msdos",
+-            "parted --script /dev/vdb -- mkpart primary 1024M -1s",
+-            "parted --script /dev/vdc mklabel msdos",
+-            "parted --script /dev/vdc -- mkpart primary 1024M -1s",
+-        )
+-
+-        with subtest("sharesmb works"):
+-            machine.succeed(
+-                "zpool create rpool /dev/vdb1",
+-                "zfs create -o mountpoint=legacy rpool/root",
+-                # shared datasets cannot have legacy mountpoint
+-                "zfs create rpool/shared_smb",
+-                "bootctl set-default nixos-generation-1-specialisation-samba.conf",
+-                "sync",
+-            )
+-            machine.crash()
+-            machine.wait_for_unit("multi-user.target")
+-            machine.succeed("zfs set sharesmb=on rpool/shared_smb")
+-            machine.succeed(
+-                "smbclient -gNL localhost | grep rpool_shared_smb",
+-                "umount /tmp/mnt",
+-                "zpool destroy rpool",
+-            )
+-
+-        with subtest("encryption works"):
+-            machine.succeed(
+-                'echo password | zpool create -O mountpoint=legacy '
+-                + "-O encryption=aes-256-gcm -O keyformat=passphrase automatic /dev/vdb1",
+-                "zpool create -O mountpoint=legacy manual /dev/vdc1",
+-                "echo otherpass | zfs create "
+-                + "-o encryption=aes-256-gcm -o keyformat=passphrase manual/encrypted",
+-                "zfs create -o encryption=aes-256-gcm -o keyformat=passphrase "
+-                + "-o keylocation=http://localhost/zfskey manual/httpkey",
+-                "bootctl set-default nixos-generation-1-specialisation-encryption.conf",
+-                "sync",
+-                "zpool export automatic",
+-                "zpool export manual",
+-            )
+-            machine.crash()
+-            machine.start()
+-            machine.wait_for_console_text("Starting password query on")
+-            machine.send_console("password\n")
+-            machine.wait_for_unit("multi-user.target")
+-            machine.succeed(
+-                "zfs get -Ho value keystatus manual/encrypted | grep -Fx unavailable",
+-                "echo otherpass | zfs load-key manual/encrypted",
+-                "systemctl start manual-encrypted.mount",
+-                "zfs load-key manual/httpkey",
+-                "systemctl start manual-httpkey.mount",
+-                "umount /automatic /manual/encrypted /manual/httpkey /manual",
+-                "zpool destroy automatic",
+-                "zpool destroy manual",
+-            )
+-
+-        with subtest("boot.zfs.forceImportAll works"):
+-            machine.succeed(
+-                "rm /etc/hostid",
+-                "zgenhostid deadcafe",
+-                "zpool create forcepool /dev/vdb1 -O mountpoint=legacy",
+-                "bootctl set-default nixos-generation-1-specialisation-forcepool.conf",
+-                "rm /etc/hostid",
+-                "sync",
+-            )
+-            machine.crash()
+-            machine.wait_for_unit("multi-user.target")
+-            machine.fail("zpool import forcepool")
+-            machine.succeed(
+-                "systemctl start forcepool.mount",
+-                "mount | grep forcepool",
+-            )
+-      ''
+-      + extraTest;
++      testScript =
++        { nodes, ... }:
++        let
++          samba = nodes.machine.specialisation.samba.configuration.system.build.toplevel;
++          encryption = nodes.machine.specialisation.encryption.configuration.system.build.toplevel;
++          forcepool = nodes.machine.specialisation.forcepool.configuration.system.build.toplevel;
++        in
++        # python
++        ''
++          machine.wait_for_unit("multi-user.target")
++          machine.succeed(
++              "zpool status",
++              "parted --script /dev/vdb mklabel msdos",
++              "parted --script /dev/vdb -- mkpart primary 1024M -1s",
++              "parted --script /dev/vdc mklabel msdos",
++              "parted --script /dev/vdc -- mkpart primary 1024M -1s",
++          )
++
++          with subtest("sharesmb works"):
++              machine.succeed(
++                  "zpool create rpool /dev/vdb1",
++                  "zfs create -o mountpoint=legacy rpool/root",
++                  # shared datasets cannot have legacy mountpoint
++                  "zfs create rpool/shared_smb",
++                  "${samba}/bin/switch-to-configuration boot",
++                  "sync",
++              )
++              machine.crash()
++              machine.wait_for_unit("multi-user.target")
++              machine.succeed("zfs set sharesmb=on rpool/shared_smb")
++              machine.succeed(
++                  "smbclient -gNL localhost | grep rpool_shared_smb",
++                  "umount /tmp/mnt",
++                  "zpool destroy rpool",
++              )
++
++          with subtest("encryption works"):
++              machine.succeed(
++                  'echo password | zpool create -O mountpoint=legacy '
++                  + "-O encryption=aes-256-gcm -O keyformat=passphrase automatic /dev/vdb1",
++                  "zpool create -O mountpoint=legacy manual /dev/vdc1",
++                  "echo otherpass | zfs create "
++                  + "-o encryption=aes-256-gcm -o keyformat=passphrase manual/encrypted",
++                  "zfs create -o encryption=aes-256-gcm -o keyformat=passphrase "
++                  + "-o keylocation=http://localhost/zfskey manual/httpkey",
++                  "${encryption}/bin/switch-to-configuration boot",
++                  "sync",
++                  "zpool export automatic",
++                  "zpool export manual",
++              )
++              machine.crash()
++              machine.start()
++              machine.wait_for_console_text("Starting password query on")
++              machine.send_console("password\n")
++              machine.wait_for_unit("multi-user.target")
++              machine.succeed(
++                  "zfs get -Ho value keystatus manual/encrypted | grep -Fx unavailable",
++                  "echo otherpass | zfs load-key manual/encrypted",
++                  "systemctl start manual-encrypted.mount",
++                  "zfs load-key manual/httpkey",
++                  "systemctl start manual-httpkey.mount",
++                  "umount /automatic /manual/encrypted /manual/httpkey /manual",
++                  "zpool destroy automatic",
++                  "zpool destroy manual",
++              )
++
++          with subtest("boot.zfs.forceImportAll works"):
++              machine.succeed(
++                  "rm /etc/hostid",
++                  "zgenhostid deadcafe",
++                  "zpool create forcepool /dev/vdb1 -O mountpoint=legacy",
++                  "${forcepool}/bin/switch-to-configuration boot",
++                  "rm /etc/hostid",
++                  "sync",
++              )
++              machine.crash()
++              machine.wait_for_unit("multi-user.target")
++              machine.fail("zpool import forcepool")
++              machine.succeed(
++                  "systemctl start forcepool.mount",
++                  "mount | grep forcepool",
++              )
++        ''
++        + extraTest;
+ 
      };
  
--  testScript = ''
--    # Create RAID
--    machine.succeed("mdadm --create --force /dev/md0 -n 2 --level=raid1 /dev/vdb /dev/vdc --metadata=0.90 --bitmap=internal")
--    machine.succeed("mkfs.ext4 -L testraid /dev/md0")
--    machine.succeed("mkdir -p /mnt && mount /dev/md0 /mnt && echo hello > /mnt/test && umount /mnt")
-+  testScript =
-+    { nodes, ... }:
-+    let
-+      boot-swraid = nodes.machine.specialisation.boot-swraid.configuration.system.build.toplevel;
-+    in
-+    # python
-+    ''
-+      # Create RAID
-+      machine.succeed("mdadm --create --force /dev/md0 -n 2 --level=raid1 /dev/vdb /dev/vdc --metadata=0.90 --bitmap=internal")
-+      machine.succeed("mkfs.ext4 -L testraid /dev/md0")
-+      machine.succeed("mkdir -p /mnt && mount /dev/md0 /mnt && echo hello > /mnt/test && umount /mnt")
- 
--    # Boot from the RAID
--    machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-swraid.conf")
--    machine.succeed("sync")
--    machine.crash()
--    machine.wait_for_unit("multi-user.target")
-+      # Boot from the RAID
-+      machine.succeed("${boot-swraid}/bin/switch-to-configuration boot")
-+      machine.succeed("sync")
-+      machine.crash()
-+      machine.wait_for_unit("multi-user.target")
- 
--    # Ensure we have successfully booted from the RAID
--    assert "(initrd)" in machine.succeed("systemd-analyze")  # booted with systemd in stage 1
--    assert "/dev/md0 on / type ext4" in machine.succeed("mount")
--    assert "hello" in machine.succeed("cat /test")
--    assert "md0" in machine.succeed("cat /proc/mdstat")
-+      # Ensure we have successfully booted from the RAID
-+      assert "(initrd)" in machine.succeed("systemd-analyze")  # booted with systemd in stage 1
-+      assert "/dev/md0 on / type ext4" in machine.succeed("mount")
-+      assert "hello" in machine.succeed("cat /test")
-+      assert "md0" in machine.succeed("cat /proc/mdstat")
- 
--    # Verify the RAID array was properly auto-detected and assembled
--    detail = machine.succeed("mdadm --detail /dev/md0")
--    assert "raid1" in detail, f"Expected raid1 in mdadm detail output: {detail}"
--    assert "/dev/vdb" in detail, f"Expected /dev/vdb in array: {detail}"
--    assert "/dev/vdc" in detail, f"Expected /dev/vdc in array: {detail}"
-+      # Verify the RAID array was properly auto-detected and assembled
-+      detail = machine.succeed("mdadm --detail /dev/md0")
-+      assert "raid1" in detail, f"Expected raid1 in mdadm detail output: {detail}"
-+      assert "/dev/vdb" in detail, f"Expected /dev/vdb in array: {detail}"
-+      assert "/dev/vdc" in detail, f"Expected /dev/vdc in array: {detail}"
- 
--    machine.wait_for_unit("mdmonitor.service")
--  '';
-+      machine.wait_for_unit("mdmonitor.service")
-+    '';
- }
