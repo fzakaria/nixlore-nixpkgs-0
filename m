@@ -1,43 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkstyle: 13.4.2 -> 13.5.0
-Date: Fri, 05 Jun 2026 03:14:47 +0000
-Message-ID: <528201.patch.4190b1c0cdb1@nixpkgs.nixlore.dev>
-In-Reply-To: <528201@nixpkgs.nixlore.dev>
-References: <528201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.applicationinsights: migrate to pyproject
+Date: Fri, 05 Jun 2026 03:15:06 +0000
+Message-ID: <528192.c4627770626@nixpkgs.nixlore.dev>
+In-Reply-To: <528192@nixpkgs.nixlore.dev>
+References: <528192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528201/commits/4190b1c0cdb1f5bfd37cc9859e71773116ef71d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528192#issuecomment-4627770626
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/checkstyle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ch/checkstyle/package.nix b/pkgs/by-name/ch/checkstyle/package.nix
-index 92a2392ddb0f..e08f9d5d1c5f 100644
---- a/pkgs/by-name/ch/checkstyle/package.nix
-+++ b/pkgs/by-name/ch/checkstyle/package.nix
-@@ -8,17 +8,17 @@
- }:
- 
- maven.buildMavenPackage (finalAttrs: {
--  version = "13.4.2";
-+  version = "13.5.0";
-   pname = "checkstyle";
- 
-   src = fetchFromGitHub {
-     owner = "checkstyle";
-     repo = "checkstyle";
-     tag = "checkstyle-${finalAttrs.version}";
--    hash = "sha256-0ENLO/hP/MXVU358Ys83cH1Adl8CTbT/zcG9/tOBIC8=";
-+    hash = "sha256-2v6ccNG4t8cXObMdztX+Y+PVuiqt4Fd5IR7j5bk5IaA=";
-   };
- 
--  mvnHash = "sha256-eRNJOrSP9GcuF226kZi5ef3shm1PdTEsGvjpi46cfSw=";
-+  mvnHash = "sha256-M830+mpd7fAbzZGUQiTJZUKPe64zYUKp6QRqTrSOy7w=";
- 
-   nativeBuildInputs = [
-     maven
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528192`
+Commit: [`b0e1f5b65f354054119657b89267403c4d5b83ec`](https://github.com/NixOS/nixpkgs/commit/b0e1f5b65f354054119657b89267403c4d5b83ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b0e1f5b65f354054119657b89267403c4d5b83ec..pull/528192/head))
+Merge: [`99fee54340ec05a6fa18f1456791259e68a492c5`](https://github.com/NixOS/nixpkgs/commit/99fee54340ec05a6fa18f1456791259e68a492c5)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26992165048
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.applicationinsights
+- python313Packages.applicationinsights.dist
+- python314Packages.applicationinsights
+- python314Packages.applicationinsights.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.applicationinsights
+- python313Packages.applicationinsights.dist
+- python314Packages.applicationinsights
+- python314Packages.applicationinsights.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.applicationinsights
+- python313Packages.applicationinsights.dist
+- python314Packages.applicationinsights
+- python314Packages.applicationinsights.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.applicationinsights
+- python313Packages.applicationinsights.dist
+- python314Packages.applicationinsights
+- python314Packages.applicationinsights.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
