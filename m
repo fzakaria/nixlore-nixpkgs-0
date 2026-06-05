@@ -1,31 +1,28 @@
-From: "dfjay" <mail@dfjay.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jan: add dfjay as maintainer
-Date: Fri, 05 Jun 2026 22:05:50 +0000
-Message-ID: <528605.patch.037cb5b6fd9a@nixpkgs.nixlore.dev>
-In-Reply-To: <528605@nixpkgs.nixlore.dev>
-References: <528605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tt-smi: 3.0.30 -> 5.2.0
+Date: Fri, 05 Jun 2026 22:07:06 +0000
+Message-ID: <528593.rc3365640154@nixpkgs.nixlore.dev>
+In-Reply-To: <528593.patch.77bdaafa0db6@nixpkgs.nixlore.dev>
+References: <528593@nixpkgs.nixlore.dev> <528593.patch.77bdaafa0db6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528605/commits/037cb5b6fd9ab6b69ee43cf30432cc96cbe923a7
-X-GitHub-Login: dfjay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528593#discussion_r3365640154
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jan/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/lu/luwen/package.nix b/pkgs/by-name/lu/luwen/package.nix
+> @@ -6,25 +6,20 @@
+>  }:
+>  rustPlatform.buildRustPackage (finalAttrs: {
+>    pname = "luwen";
+> -  version = "0.7.14";
+> +  version = "0.8.5";
 
-diff --git a/pkgs/by-name/ja/jan/package.nix b/pkgs/by-name/ja/jan/package.nix
-index e3870a6b4056..80c0c89f5688 100644
---- a/pkgs/by-name/ja/jan/package.nix
-+++ b/pkgs/by-name/ja/jan/package.nix
-@@ -35,7 +35,7 @@ let
-     homepage = "https://github.com/janhq/jan";
-     license = lib.licenses.asl20;
-     mainProgram = "Jan";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ dfjay ];
-     platforms =
-       lib.platforms.darwin
-       ++ (with lib.systems.inspect; patternLogicalAnd patterns.isLinux patterns.isx86_64);
+```suggestion
+  version = "0.8.5";
+  
+  __structuredAttrs = true;
+```
+nit
