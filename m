@@ -1,51 +1,38 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "phibkro" <phibkro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pizauth: use upstream's install targets
-Date: Fri, 05 Jun 2026 11:58:51 +0000
-Message-ID: <528059.c4631343461@nixpkgs.nixlore.dev>
-In-Reply-To: <528059@nixpkgs.nixlore.dev>
-References: <528059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ollama: use tag rev for llama.cpp pin + drop redundant version comment
+Date: Fri, 05 Jun 2026 11:59:41 +0000
+Message-ID: <528374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528059#issuecomment-4631343461
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528374
+X-GitHub-Login: phibkro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Follow-up to #528150 addressing @SuperSandro2000's review comments:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- **Line 118 (`rev`)** — *"Why are we not using tag if there is a tag?"* — switch from commit SHA + inline `# tag b9509` comment to bare `rev = "b9509"`. `fetchFromGitHub` resolves the tag to the same git object, so the hash is unchanged.
+- **Line 113 (prose comment)** — *"We should not repeat the version in this comment and have to update that, too, on every update."* — drop ``currently `b9509` `` from the comment; the remaining text explains the mechanism (tracks upstream's `LLAMA_CPP_VERSION` file, pre-staged because FetchContent can't network in the sandbox) without naming a specific version that would drift on every bump.
 
-Command: `nixpkgs-review pr 528059`
-Commit: [`4b0398fd2c8205ce10c81aef2f1b63cadd75241a`](https://github.com/NixOS/nixpkgs/commit/4b0398fd2c8205ce10c81aef2f1b63cadd75241a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4b0398fd2c8205ce10c81aef2f1b63cadd75241a..pull/528059/head))
-Merge: [`b4c5a2422cb210cbd6d6009e313e77f5b62051c5`](https://github.com/NixOS/nixpkgs/commit/b4c5a2422cb210cbd6d6009e313e77f5b62051c5)
+Pure source-readability change. `nix-build -A ollama --no-out-link` on x86_64-linux produces the **same store path** as master, confirming the tag resolves to the same object → same tarball → same hash → no rebuild impact.
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/27012921439
+The same lines exist on `release-26.05` via the backport #528272; happy to mirror this fix there if you apply the `backport release-26.05` label.
 
----
-### `x86_64-linux`
+###### Things done
 
-  :white_check_mark: 1 package built:
+- Built on platform(s)
+    - [x] x86_64-linux
+    - [ ] aarch64-linux
+    - [ ] x86_64-darwin
+    - [ ] aarch64-darwin
+- [x] For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+    - [x] [Tested compilation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#how-to-build-and-test-your-changes) of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` (n/a — no rebuild, identical store path)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
 
-- pizauth
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pizauth
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pizauth
+###### Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [pull requests you find important](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-merge-pull-requests).
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pizauth
+GitHub: https://github.com/NixOS/nixpkgs/pull/528374
+base-commit: e8a1394ebfa6a0267ac1c26959e5672e755f6f85
