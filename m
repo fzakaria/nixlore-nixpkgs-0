@@ -1,49 +1,42 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] isync: use qt5 instead of libsForQt5.qt5
-Date: Fri, 05 Jun 2026 02:05:41 +0000
-Message-ID: <528188.patch.aa7dbe4bf375@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] ideamaker: use qt5 instead of libsForQt5.qt5
+Date: Fri, 05 Jun 2026 02:05:42 +0000
+Message-ID: <528188.patch.cea626bd84d2@nixpkgs.nixlore.dev>
 In-Reply-To: <528188@nixpkgs.nixlore.dev>
 References: <528188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528188/commits/aa7dbe4bf375e86d38ce994aa36849ec9fa890b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528188/commits/cea626bd84d2ff81b49864c6866f5f10ce8a795d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/insync/package.nix | 6 +++---
+ pkgs/by-name/id/ideamaker/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/in/insync/package.nix b/pkgs/by-name/in/insync/package.nix
-index 415b9fe4a2d1..0812aafe0514 100644
---- a/pkgs/by-name/in/insync/package.nix
-+++ b/pkgs/by-name/in/insync/package.nix
+diff --git a/pkgs/by-name/id/ideamaker/package.nix b/pkgs/by-name/id/ideamaker/package.nix
+index 3cf22b635dc9..f4d55a9be41e 100644
+--- a/pkgs/by-name/id/ideamaker/package.nix
++++ b/pkgs/by-name/id/ideamaker/package.nix
 @@ -12,7 +12,7 @@
-   libgcrypt,
-   xkeyboard_config,
-   libthai,
+   lib,
+   libGLU,
+   libpsl,
 -  libsForQt5,
 +  qt5,
- }:
+   libredirect,
+   libx11,
+   lz4,
+@@ -55,8 +55,8 @@ stdenv.mkDerivation {
+     gtk3
+     nghttp2
+     libpsl
+-    libsForQt5.qtbase
+-    libsForQt5.qt5.qtwayland
++    qt5.qtbase
++    qt5.qtwayland
+   ];
  
- let
-@@ -36,7 +36,7 @@ let
-     nativeBuildInputs = [
-       dpkg
-       autoPatchelfHook
--      libsForQt5.qt5.wrapQtAppsHook
-+      qt5.wrapQtAppsHook
-     ];
- 
-     buildInputs = [
-@@ -46,7 +46,7 @@ let
-       libgcrypt
-       libthai
-     ]
--    ++ (with libsForQt5; [ qt5.qtvirtualkeyboard ]);
-+    ++ [ qt5.qtvirtualkeyboard ];
- 
-     installPhase = ''
-       runHook preInstall
+   installPhase = ''
