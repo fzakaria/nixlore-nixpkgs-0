@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] python3Packages.mypy-boto3-guardduty: 1.43.20 -> 1.43.23
-Date: Fri, 05 Jun 2026 07:19:58 +0000
-Message-ID: <528251.patch.6e71b205cdc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] python3Packages.mypy-boto3-ivs: 1.43.10 -> 1.43.23
+Date: Fri, 05 Jun 2026 07:19:59 +0000
+Message-ID: <528251.patch.588c61d12a7c@nixpkgs.nixlore.dev>
 In-Reply-To: <528251@nixpkgs.nixlore.dev>
 References: <528251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528251/commits/6e71b205cdc7da401be3a89ab3197a493f0e1363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528251/commits/588c61d12a7c22c4a55db1f192cfd433b3d84e77
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 610255243cd4..435d0cb855ea 100644
+index 435d0cb855ea..a635046e4052 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -590,8 +590,8 @@ in
-       "sha256-+DDeD9YWo98meLZU2Mzu5AE0S7HFg6kfxeUWUh9XcQA=";
+@@ -694,8 +694,8 @@ in
+       "sha256-CAn84uzip9Cd8Xr33gxAx6+iQ9hRYPO0u718BtYCr84=";
  
-   mypy-boto3-guardduty =
--    buildMypyBoto3Package "guardduty" "1.43.20"
--      "sha256-wTB+ajpXaGLWpM5vbMibB1q/PVejn3eK+v5Lfh57wqo=";
-+    buildMypyBoto3Package "guardduty" "1.43.23"
-+      "sha256-8lpdVOn5hPKmOTTCtEJiCv4bsWhX6NtEtx4cgsKMDp0=";
+   mypy-boto3-ivs =
+-    buildMypyBoto3Package "ivs" "1.43.10"
+-      "sha256-2Q3yLbuHE/x96RtF1ZW8fBTvQfmujLC9ZxXGmc5lJCg=";
++    buildMypyBoto3Package "ivs" "1.43.23"
++      "sha256-GDrOFtAVGeiZKnHUs6Jyy0Rw+4qX7vujzlmw6YorfN4=";
  
-   mypy-boto3-health =
-     buildMypyBoto3Package "health" "1.43.0"
+   mypy-boto3-ivs-realtime =
+     buildMypyBoto3Package "ivs-realtime" "1.43.0"
