@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpng: 1.6.56 -> 1.6.58
-Date: Fri, 05 Jun 2026 11:39:47 +0000
-Message-ID: <528350.c4631230835@nixpkgs.nixlore.dev>
-In-Reply-To: <528350@nixpkgs.nixlore.dev>
-References: <528350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] perl: backport security fixes
+Date: Fri, 05 Jun 2026 11:40:03 +0000
+Message-ID: <528366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528350#issuecomment-4631230835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528366
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.11`:
-- #528365
+Bot-based backport to `staging-26.05`, triggered by a label in #528021.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528366
+base-commit: d8418ebb924d1d5cef6709f68967c762e268fdf3
