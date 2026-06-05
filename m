@@ -1,50 +1,77 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nirimon: init at 2026.605.1
-Date: Fri, 05 Jun 2026 12:24:50 +0000
-Message-ID: <528382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nirimon: init at 2026.605.1
+Date: Fri, 05 Jun 2026 12:24:51 +0000
+Message-ID: <528382.patch.742d9516f4b7@nixpkgs.nixlore.dev>
+In-Reply-To: <528382@nixpkgs.nixlore.dev>
+References: <528382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528382/commits/742d9516f4b791dd749813e337bd3e4641a84db3
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/stepbrobd/nirimon/releases/tag/2026.605.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528382
-base-commit: a89386c67c20fc6a1fcd4301538b387483535a84
+ pkgs/by-name/ni/nirimon/package.nix | 52 +++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nirimon/package.nix
+
+diff --git a/pkgs/by-name/ni/nirimon/package.nix b/pkgs/by-name/ni/nirimon/package.nix
+new file mode 100644
+index 000000000000..43645f4ef3b3
+--- /dev/null
++++ b/pkgs/by-name/ni/nirimon/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  makeWrapper,
++  nix-update-script,
++  versionCheckHook,
++  wl-mirror,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "nirimon";
++  version = "2026.605.1";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "stepbrobd";
++    repo = "nirimon";
++    tag = finalAttrs.version;
++    hash = "sha256-mdBl2QuvAYEltGB2kE0EJhQtWSSZ78qdpSzWKreDZUY=";
++  };
++
++  vendorHash = "sha256-txuaYMyYYalKGQ5RIuPL/ERyDt/eMeo85aZSgx4HbZk=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.Version=${finalAttrs.version}"
++  ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postFixup = ''
++    wrapProgram $out/bin/nirimon --prefix PATH : "${lib.makeBinPath [ wl-mirror ]}"
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "-version";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "TUI monitor configuration tool for niri with visual layout, drag-and-drop, and profile management";
++    homepage = "https://github.com/stepbrobd/nirimon";
++    license = lib.licenses.asl20;
++    mainProgram = "nirimon";
++    maintainers = with lib.maintainers; [ stepbrobd ];
++    platforms = lib.platforms.linux;
++  };
++})
