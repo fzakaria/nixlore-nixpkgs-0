@@ -1,15 +1,51 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waydroid-helper: {0.2.7 -> 0.2.9, bump to fuse3}
-Date: Fri, 05 Jun 2026 12:30:47 +0000
-Message-ID: <528340.c4631550764@nixpkgs.nixlore.dev>
-In-Reply-To: <528340@nixpkgs.nixlore.dev>
-References: <528340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.15.13 -> 1.16.0
+Date: Fri, 05 Jun 2026 12:32:38 +0000
+Message-ID: <528339.c4631565697@nixpkgs.nixlore.dev>
+In-Reply-To: <528339@nixpkgs.nixlore.dev>
+References: <528339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528340#issuecomment-4631550764
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528339#issuecomment-4631565697
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay so probably best to bump the package to 0.2.9 and then apply https://github.com/waydroid-helper/waydroid-helper/commit/eb8ccf7a276f95b31972edbd063245704b2b5b2e as a patch. Can drop fuse as dependency all together i think after that
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528339`
+Commit: [`95c4fd2aff880407541cde8d77bab36bea25c78d`](https://github.com/NixOS/nixpkgs/commit/95c4fd2aff880407541cde8d77bab36bea25c78d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/95c4fd2aff880407541cde8d77bab36bea25c78d..pull/528339/head))
+Merge: [`6451c4e980e9f79427603d9aa102202526ccc4c8`](https://github.com/NixOS/nixpkgs/commit/6451c4e980e9f79427603d9aa102202526ccc4c8)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/27014554243
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
