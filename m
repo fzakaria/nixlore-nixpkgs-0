@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pdfding: 1.7.2 -> 1.8.0
-Date: Fri, 05 Jun 2026 04:29:53 +0000
-Message-ID: <528214.patch.d31d4d39a8f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.pdfding: fix tests on aarch64-linux gha
+Date: Fri, 05 Jun 2026 04:29:54 +0000
+Message-ID: <528214.patch.48d341a797f9@nixpkgs.nixlore.dev>
 In-Reply-To: <528214@nixpkgs.nixlore.dev>
 References: <528214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528214/commits/d31d4d39a8f142fe3e4113aacb7d549ada44207e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528214/commits/48d341a797f9c594a55fc6c1f8d3a7cb9ae01d05
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,106 +14,69 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/pd/pdfding/frontend.nix |  9 ++++++---
- pkgs/by-name/pd/pdfding/package.nix  | 25 ++++++++++++++++---------
- 2 files changed, 22 insertions(+), 12 deletions(-)
+ nixos/tests/web-apps/pdfding/basic.nix      | 4 ++++
+ nixos/tests/web-apps/pdfding/e2e.nix        | 4 ++++
+ nixos/tests/web-apps/pdfding/postgres.nix   | 4 ++++
+ nixos/tests/web-apps/pdfding/s3-backups.nix | 4 ++++
+ 4 files changed, 16 insertions(+)
 
-diff --git a/pkgs/by-name/pd/pdfding/frontend.nix b/pkgs/by-name/pd/pdfding/frontend.nix
-index 13df27f63e66..63ef34ace23c 100644
---- a/pkgs/by-name/pd/pdfding/frontend.nix
-+++ b/pkgs/by-name/pd/pdfding/frontend.nix
-@@ -28,13 +28,13 @@ let
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
--  pname = "${pdfding.pname}-frontend";
-+  pname = "pdfding-frontend";
-   inherit (pdfding) src version;
+diff --git a/nixos/tests/web-apps/pdfding/basic.nix b/nixos/tests/web-apps/pdfding/basic.nix
+index 9126fde0b96f..5dec3de378e3 100644
+--- a/nixos/tests/web-apps/pdfding/basic.nix
++++ b/nixos/tests/web-apps/pdfding/basic.nix
+@@ -34,6 +34,10 @@
  
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
--    hash = "sha256-HOGnzDKg1ca/27u1oQEtOkOl6Cg/7k+aLJEJhbypUhE=";
-+    name = "pdfding-${finalAttrs.version}-npm-deps";
-+    hash = "sha256-fxhDP/kyDfL1uiZCUNr2Cd6vDnyb9V+gTSNPyjSIm18=";
-   };
- 
-   nativeBuildInputs = [
-@@ -44,6 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
-     tailwindcss_4
-   ];
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
+         # enable mailpit
+         services.mailpit.instances.default = { };
 +
-   # keeping the file structure same as upstream to minimise confusion
-   buildPhase = ''
-     runHook preBuild
-diff --git a/pkgs/by-name/pd/pdfding/package.nix b/pkgs/by-name/pd/pdfding/package.nix
-index 494924814094..8529f23bd20e 100644
---- a/pkgs/by-name/pd/pdfding/package.nix
-+++ b/pkgs/by-name/pd/pdfding/package.nix
-@@ -12,15 +12,18 @@ let
- in
- python.pkgs.buildPythonPackage (finalAttrs: {
-   pname = "pdfding";
--  version = "1.7.2";
-+  version = "1.8.0";
-   src = fetchFromGitHub {
-     owner = "mrmn2";
-     repo = "PdfDing";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-a12Rq4fd3XEW6ZTsm8ISklpMu0ZKpeBrZXNh9My3vUQ=";
-+    hash = "sha256-ITOsKABToGMJDdCiWH3+nTuuTW5ZuMXcQYv0QyMb19I=";
++        # allows running nixos test on qemu without kvm, eg. github actions on aarch64-linux
++        systemd.settings.Manager.DefaultDeviceTimeoutSec = lib.mkForce 1800;
++        boot.initrd.kernelModules = [ "virtio_console" ];
+       };
    };
-   pyproject = true;
  
-+  strictDeps = true;
-+  __structuredAttrs = true;
+diff --git a/nixos/tests/web-apps/pdfding/e2e.nix b/nixos/tests/web-apps/pdfding/e2e.nix
+index d8b11c8f5513..d4dfa0a04cd7 100644
+--- a/nixos/tests/web-apps/pdfding/e2e.nix
++++ b/nixos/tests/web-apps/pdfding/e2e.nix
+@@ -42,6 +42,10 @@
+             # it only cares about files in static/
+           ))
+         ];
 +
-   # remove supervisor from dependencies
-   postPatch = ''
-     sed -i 's/supervisor.*$//' pyproject.toml
-@@ -107,9 +110,13 @@ python.pkgs.buildPythonPackage (finalAttrs: {
-   env.PDFDING_OUT_DIR = "${placeholder "out"}/${python.sitePackages}/pdfding";
++        # allows running nixos test on qemu without kvm, eg. github actions on aarch64-linux
++        systemd.settings.Manager.DefaultDeviceTimeoutSec = lib.mkForce 1800;
++        boot.initrd.kernelModules = [ "virtio_console" ];
+       };
+   };
  
-   makeWrapperArgs = [
--    "--set-default DATA_DIR /var/lib/pdfding"
-+    "--set-default"
-+    "DATA_DIR"
-+    "/var/lib/pdfding"
-     # allow for gunicorn processes to have access to Python packages
--    "--prefix PYTHONPATH : "
-+    "--prefix"
-+    "PYTHONPATH"
-+    ":"
-     "${python.pkgs.makePythonPath finalAttrs.passthru.dependencies}:${finalAttrs.env.PDFDING_OUT_DIR}"
-   ];
+diff --git a/nixos/tests/web-apps/pdfding/postgres.nix b/nixos/tests/web-apps/pdfding/postgres.nix
+index 96cf6426f5bf..c6a82fad839a 100644
+--- a/nixos/tests/web-apps/pdfding/postgres.nix
++++ b/nixos/tests/web-apps/pdfding/postgres.nix
+@@ -25,6 +25,10 @@
+         environment.systemPackages = [
+           config.services.postgresql.finalPackage
+         ];
++
++        # allows running nixos test on qemu without kvm, eg. github actions on aarch64-linux
++        systemd.settings.Manager.DefaultDeviceTimeoutSec = lib.mkForce 1800;
++        boot.initrd.kernelModules = [ "virtio_console" ];
+       };
+   };
  
-@@ -117,21 +124,21 @@ python.pkgs.buildPythonPackage (finalAttrs: {
-     mkdir -p $out/bin
+diff --git a/nixos/tests/web-apps/pdfding/s3-backups.nix b/nixos/tests/web-apps/pdfding/s3-backups.nix
+index 8a9539afea1b..a3955c968b0d 100644
+--- a/nixos/tests/web-apps/pdfding/s3-backups.nix
++++ b/nixos/tests/web-apps/pdfding/s3-backups.nix
+@@ -92,6 +92,10 @@ in
+           minio-client
+           sqlite
+         ];
++
++        # allows running nixos test on qemu without kvm, eg. github actions on aarch64-linux
++        systemd.settings.Manager.DefaultDeviceTimeoutSec = lib.mkForce 1800;
++        boot.initrd.kernelModules = [ "virtio_console" ];
+       };
+   };
  
-     makeWrapper "$PDFDING_OUT_DIR/manage.py" $out/bin/pdfding-manage \
--      $makeWrapperArgs
-+      "''${makeWrapperArgs[@]}"
- 
-     makeWrapper ${lib.getExe python.pkgs.gunicorn} $out/bin/pdfding-start \
-       --add-flags '--bind ''${HOST_IP:-127.0.0.1}:''${HOST_PORT:-8080} core.wsgi:application' \
--      $makeWrapperArgs
-+      "''${makeWrapperArgs[@]}"
-   '';
- 
-   pythonRelaxDeps = [
--    "rapidfuzz"
--    "django"
-+    "django-allauth"
-     "gunicorn"
-+    "huey"
-     "nh3"
-+    "psycopg2-binary"
-     "pypdf"
-     "pypdfium2"
--    "whitenoise"
-   ];
- 
-   checkInputs = with python.pkgs; [
