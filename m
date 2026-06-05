@@ -1,42 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyworxcloud: 6.3.6 -> 6.4.0
-Date: Fri, 05 Jun 2026 07:41:19 +0000
-Message-ID: <528262.patch.8b00c310145e@nixpkgs.nixlore.dev>
-In-Reply-To: <528262@nixpkgs.nixlore.dev>
-References: <528262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202606031 -> 0.1.202606051
+Date: Fri, 05 Jun 2026 07:41:35 +0000
+Message-ID: <528244.c4629279156@nixpkgs.nixlore.dev>
+In-Reply-To: <528244@nixpkgs.nixlore.dev>
+References: <528244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528262/commits/8b00c310145ec3a8698cfee4db2a84685ccae2ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528244#issuecomment-4629279156
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MTrab/pyworxcloud/compare/v6.3.6...v6.4.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/MTrab/pyworxcloud/releases/tag/v6.4.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528244`
+Commit: `881567d3bed40be24eddfe6e1e0055c7f153e496`
+
 ---
- pkgs/development/python-modules/pyworxcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pyworxcloud/default.nix b/pkgs/development/python-modules/pyworxcloud/default.nix
-index 107f65847846..a4d1fc80da8f 100644
---- a/pkgs/development/python-modules/pyworxcloud/default.nix
-+++ b/pkgs/development/python-modules/pyworxcloud/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyworxcloud";
--  version = "6.3.6";
-+  version = "6.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "MTrab";
-     repo = "pyworxcloud";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9UBtzSo+CKbY8KXERdN+Cxu+D03qf33oTrXp288Qgik=";
-+    hash = "sha256-r3v9cGr3ko/ALkM56mKsPUoUv+r5hmX5hflNdyKol58=";
-   };
- 
-   pythonRelaxDeps = [ "awsiotsdk" ];
+  :white_check_mark: 5 packages built:
+
+- prowler
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
