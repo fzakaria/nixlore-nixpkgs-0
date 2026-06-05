@@ -1,41 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcluster: 0.33.2 -> 0.34.1
-Date: Fri, 05 Jun 2026 13:51:48 +0000
-Message-ID: <527257.c4632256345@nixpkgs.nixlore.dev>
-In-Reply-To: <527257@nixpkgs.nixlore.dev>
-References: <527257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nono: 0.57.0 -> 0.61.1
+Date: Fri, 05 Jun 2026 13:56:47 +0000
+Message-ID: <527191.r4436846824@nixpkgs.nixlore.dev>
+In-Reply-To: <527191@nixpkgs.nixlore.dev>
+References: <527191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527257#issuecomment-4632256345
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527191#pullrequestreview-4436846824
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 527257`
-Commit: `38d55813ff53eba94d44a13eb6d09e0535f0d46d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vcluster
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vcluster
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vcluster
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
