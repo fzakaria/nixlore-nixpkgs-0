@@ -1,38 +1,60 @@
 From: "Jack Rosenberg" <mail@jackr.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] waydroid-helper: 0.2.7 -> 0.2.9
-Date: Fri, 05 Jun 2026 10:33:32 +0000
-Message-ID: <528340.patch.0110fbc56e58@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] waydroid-helper: bump to fuse3
+Date: Fri, 05 Jun 2026 10:33:33 +0000
+Message-ID: <528340.patch.4ef2ebdc7291@nixpkgs.nixlore.dev>
 In-Reply-To: <528340@nixpkgs.nixlore.dev>
 References: <528340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528340/commits/0110fbc56e584287ca9cb3e64ee4bcca79f29fff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528340/commits/4ef2ebdc7291b849c43bb84b53049a416fae290c
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/waydroid-helper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wa/waydroid-helper/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/wa/waydroid-helper/package.nix b/pkgs/by-name/wa/waydroid-helper/package.nix
-index c997c37425a1..4ff9b33fb448 100644
+index 4ff9b33fb448..828e9caf19c9 100644
 --- a/pkgs/by-name/wa/waydroid-helper/package.nix
 +++ b/pkgs/by-name/wa/waydroid-helper/package.nix
-@@ -26,13 +26,13 @@
+@@ -17,12 +17,12 @@
+   android-tools,
+   e2fsprogs,
+   fakeroot,
+-  fuse,
+   libadwaita,
+   libxml2,
+   systemd,
+   unzip,
+   nix-update-script,
++  fetchpatch,
  }:
  
  let
--  version = "0.2.7";
-+  version = "0.2.9";
+@@ -40,6 +40,15 @@ python3Packages.buildPythonApplication {
+   inherit version src;
+   pyproject = false; # uses meson
  
-   src = fetchFromGitHub {
-     owner = "ayasa520";
-     repo = "waydroid-helper";
-     tag = "v${version}";
--    hash = "sha256-I8DwaPQQz4eSyuTCwkbidhXACfpdOYcmGjP7d03DIU0=";
-+    hash = "sha256-6mVb4GPD2NCsvyaqQAOFox0rNIlyOttiaZKbHBS40Rg=";
-   };
- in
- python3Packages.buildPythonApplication {
++  patches = [
++    # remove for next release
++    (fetchpatch {
++      name = "USE_UMOUNT_NOT_FUSERMOUNT";
++      url = "https://github.com/waydroid-helper/waydroid-helper/commit/eb8ccf7a276f95b31972edbd063245704b2b5b2e.patch";
++      hash = "sha256-z0PWBZTox3RpPCm8/fGYEukU0v41U7/TFcYE0Ec5Zeg=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace dbus/meson.build \
+       --replace-fail "dbus_policy_dir," "'$out/share/dbus-1/system.d'," \
+@@ -99,7 +108,6 @@ python3Packages.buildPythonApplication {
+         bindfs
+         e2fsprogs
+         fakeroot
+-        fuse
+         unzip
+       ]
+     }"
