@@ -1,48 +1,24 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.azure-storage-nspkg: modernize
-Date: Fri, 05 Jun 2026 13:03:15 +0000
-Message-ID: <528408.patch.10edff9f0c0e@nixpkgs.nixlore.dev>
-In-Reply-To: <528408@nixpkgs.nixlore.dev>
-References: <528408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] .github: Bump actions/checkout from 6.0.2 to 6.0.3
+Date: Fri, 05 Jun 2026 13:03:32 +0000
+Message-ID: <528409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528408/commits/10edff9f0c0e02f2f596f7a6b672fb2c059cec5e
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528409
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-storage-nspkg/default.nix     | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #528355.
 
-diff --git a/pkgs/development/python-modules/azure-storage-nspkg/default.nix b/pkgs/development/python-modules/azure-storage-nspkg/default.nix
-index 268e75c8cd5c..bbd7c2c59420 100644
---- a/pkgs/development/python-modules/azure-storage-nspkg/default.nix
-+++ b/pkgs/development/python-modules/azure-storage-nspkg/default.nix
-@@ -6,14 +6,16 @@
-   azure-nspkg,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "azure-storage-nspkg";
-   version = "3.1.0";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "6f3bbe8652d5f542767d8433e7f96b8df7f518774055ac7c92ed7ca85f653811";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-bzu+hlLV9UJ2fYQz5/lrjff1GHdAVax8ku18qF9lOBE=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -29,4 +31,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ cmcdragonkai ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528409
+base-commit: 171252d55e0d1ff18ce81120b29b9e425fb78420
