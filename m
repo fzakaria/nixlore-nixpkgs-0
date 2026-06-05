@@ -1,37 +1,27 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixosTests/cosmic: move core logic into a dedicated script
-Date: Fri, 05 Jun 2026 08:12:54 +0000
-Message-ID: <519448.rc3361337714@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2026 08:15:35 +0000
+Message-ID: <519448.rc3361354424@nixpkgs.nixlore.dev>
 In-Reply-To: <519448.patch.5b01aec3e870@nixpkgs.nixlore.dev>
 References: <519448@nixpkgs.nixlore.dev> <519448.patch.5b01aec3e870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519448#discussion_r3361337714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519448#discussion_r3361354424
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/cosmic/default.nix b/nixos/tests/cosmic/default.nix
-> @@ -0,0 +1,179 @@
+> diff --git a/nixos/tests/cosmic/test-script.py b/nixos/tests/cosmic/test-script.py
+> @@ -0,0 +1,319 @@
 > [...]
-> +        --polkit-agent-helper-path ${config.node.pkgs.polkit.out}/lib/polkit-1/polkit-agent-helper-1 \
-> +        --root-user-password ${user.password} \
-> +        --ydotool-drv-store-path ${config.node.pkgs.ydotool}
-> +  '';
-> +  cosmicTestDesktop = config.node.pkgs.makeDesktopItem {
-> +    name = "cosmicTest";
-> +    desktopName = "COSMIC NixOS VM test (${testName})";
-> +    exec = "${cosmicTest}/bin/cosmicTest";
+> +    """
+> +    The ydotool requires a daemon to be running.
+> +    """
+> +    xdg_runtime_dir = os.getenv("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
+> +    ydotool_daemon_socket_path = f"{xdg_runtime_dir}/.ydotool_socket"
+> +    ydotool_daemon_process = subprocess.Popen(
+> +        [
+> +            f"{cli_args.ydotool_drv_store_path}/bin/ydotoold",
 
-```suggestion
-    exec = lib.getExe' cosmicTest "cosmicTest";
-```
-
-That being said, this might even be better off as
-
-```suggestion
-    exec = "cosmicTest";
-```
-
-See https://github.com/NixOS/nixpkgs/issues/308324
+Any reason we're not relying on PATH here? It would simplify this script quite a bit.
