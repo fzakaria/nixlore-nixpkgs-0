@@ -1,29 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/prepare: qualify recommendation to retarget from nixos-*
-Date: Fri, 05 Jun 2026 18:37:08 +0000
-Message-ID: <528319.rc3364655295@nixpkgs.nixlore.dev>
-In-Reply-To: <528319.rc3364469247@nixpkgs.nixlore.dev>
-References: <528319@nixpkgs.nixlore.dev> <528319.rc3364469247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.victron-mqtt: 2026.5.9 -> 2026.6.1
+Date: Fri, 05 Jun 2026 18:37:16 +0000
+Message-ID: <528512.merged.1780684636@nixpkgs.nixlore.dev>
+In-Reply-To: <528512@nixpkgs.nixlore.dev>
+References: <528512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528319#discussion_r3364655295
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528512
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
-> @@ -40,12 +40,12 @@ module.exports = async ({ github, context, core, dry }) => {
-> [...]
-> -      const correctBranch = stable ? `release-${version}` : 'master'
-> +      const { version } = baseClassification
-> +      const stable = `release-${version}`
->        const body = [
->          'The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.',
->          '',
-> -        `Please target \`${correctBranch}\` instead.`,
-> +        `Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then target \`${stable}\` or \`master\` instead.`,
-
-> I copied this verbatim from [...] below
-
-Ah, in that case better to keep them both consistent. My bad.
+Merged into master as 143cf931cc6c87f818338a5e87f1d3b701ff4e7c.
