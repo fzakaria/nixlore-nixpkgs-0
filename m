@@ -1,48 +1,52 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qbz: 1.2.14 -> 1.2.15
-Date: Fri, 05 Jun 2026 19:53:49 +0000
-Message-ID: <528549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qbz: 1.2.14 -> 1.2.15
+Date: Fri, 05 Jun 2026 19:53:50 +0000
+Message-ID: <528549.patch.9aab88c8bd74@nixpkgs.nixlore.dev>
+In-Reply-To: <528549@nixpkgs.nixlore.dev>
+References: <528549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528549/commits/9aab88c8bd745e624b6f3492f0ad7cf2c588676d
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528549
-base-commit: 0c19f4b9d27bb5efd7124532fc8060127136d0e0
+ pkgs/by-name/qb/qbz/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/qb/qbz/package.nix b/pkgs/by-name/qb/qbz/package.nix
+index 24903c62a071..8781faf21834 100644
+--- a/pkgs/by-name/qb/qbz/package.nix
++++ b/pkgs/by-name/qb/qbz/package.nix
+@@ -24,16 +24,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "qbz";
+-  version = "1.2.14";
++  version = "1.2.15";
+ 
+   src = fetchFromGitHub {
+     owner = "vicrodh";
+     repo = "qbz";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WWTigVnsCex/7DPu4way80UL6Tusj38qTAQe9WGwc04=";
++    hash = "sha256-G7wR5HV0qwlrCPmKTv68+EeDTTyCAvvmPr7GDhrwTaA=";
+   };
+ 
+-  cargoHash = "sha256-Pj+60pr8IUXlDsDYVO9ahlZdeWDwTRzzYXIHn3y336o=";
++  cargoHash = "sha256-nF3hoKn6NA5uuRLgKit83Yxqrc0r+/IaI+xFjrw+oG8=";
+   cargoRoot = "src-tauri";
+   buildAndTestSubdir = finalAttrs.cargoRoot;
+ 
+@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   npmDeps = fetchNpmDeps {
+     name = "qbz-${finalAttrs.version}-npm-deps";
+     inherit (finalAttrs) src;
+-    hash = "sha256-FOj1wPFOiswm2GGfkgrUtMGtqPbwjjYqp09ccrDz8AY=";
++    hash = "sha256-RIR3erHN27fU9tTNQdUK0/5QDS9Dgd+O03PfqlYfRcM=";
+   };
+ 
+   env.LIBCLANG_PATH = "${lib.getLib llvmPackages.libclang}/lib";
