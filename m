@@ -1,31 +1,20 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] snouty: enable networking on darwin
-Date: Fri, 05 Jun 2026 22:20:15 +0000
-Message-ID: <528610.patch.b9fb78fae740@nixpkgs.nixlore.dev>
-In-Reply-To: <528610@nixpkgs.nixlore.dev>
-References: <528610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] home-assistant: 2026.6.0 -> 2026.6.1
+Date: Fri, 05 Jun 2026 22:22:41 +0000
+Message-ID: <528587.c4636037759@nixpkgs.nixlore.dev>
+In-Reply-To: <528587@nixpkgs.nixlore.dev>
+References: <528587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528610/commits/b9fb78fae740e61df5a50ccf8783e67eb4a407c3
-X-GitHub-Login: quinneden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528587#issuecomment-4636037759
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snouty/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@makefu Are you makefoo on reddit? You could repost hexa's Discourse reply to Reddit.
+I'd also be curious what your reasoning for
 
-diff --git a/pkgs/by-name/sn/snouty/package.nix b/pkgs/by-name/sn/snouty/package.nix
-index 0fa03747f8d9..2f9609b9b534 100644
---- a/pkgs/by-name/sn/snouty/package.nix
-+++ b/pkgs/by-name/sn/snouty/package.nix
-@@ -52,6 +52,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   versionCheckProgramArg = "version";
-   doInstallCheck = true;
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+> I personally also gave up and am running docker Hass for simplicity and the ability to change stuff via ui
+
+is and would love to hear your perspective on #homeautomation:nixos.org.
