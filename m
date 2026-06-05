@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: don't use sha256 and non-sri hashes in user docs
-Date: Fri, 05 Jun 2026 08:55:29 +0000
-Message-ID: <522716.rc3361552671@nixpkgs.nixlore.dev>
-In-Reply-To: <522716.patch.309d5c169b87@nixpkgs.nixlore.dev>
-References: <522716@nixpkgs.nixlore.dev> <522716.patch.309d5c169b87@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2026 08:56:41 +0000
+Message-ID: <522716.rc3361560493@nixpkgs.nixlore.dev>
+In-Reply-To: <522716.rc3361552671@nixpkgs.nixlore.dev>
+References: <522716@nixpkgs.nixlore.dev> <522716.rc3361552671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522716#discussion_r3361552671
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522716#discussion_r3361560493
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      sha256 = "026mprs324330pfazlgbw987qmsa8ligglarvqbcxzig2kgw0lqg";
 > +      hash = "sha256-D1PA3xQv/s4W3lnR9yJFSld8UOLr0a/cBWMQMXS+1Qg=";
 
-These instructions don't work on NixOS 25.11.
+They should, given a new enough Nix?
