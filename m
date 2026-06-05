@@ -1,27 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] installIconsHook: init
-Date: Fri, 05 Jun 2026 15:44:06 +0000
-Message-ID: <527753.rc3363741314@nixpkgs.nixlore.dev>
-In-Reply-To: <527753.rc3352281738@nixpkgs.nixlore.dev>
-References: <527753@nixpkgs.nixlore.dev> <527753.rc3352281738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Cosmic stable 1.0.15
+Date: Fri, 05 Jun 2026 15:46:09 +0000
+Message-ID: <527825.rc3363751946@nixpkgs.nixlore.dev>
+In-Reply-To: <527825.rc3363119269@nixpkgs.nixlore.dev>
+References: <527825@nixpkgs.nixlore.dev> <527825.rc3363119269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527753#discussion_r3363741314
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527825#discussion_r3363751946
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/installIconsHook.section.md b/doc/hooks/installIconsHook.section.md
-> @@ -0,0 +1,165 @@
+> diff --git a/pkgs/by-name/co/cosmic-osd/dedup-cosmic-settings.patch b/pkgs/by-name/co/cosmic-osd/dedup-cosmic-settings.patch
+> @@ -0,0 +1,13 @@
 > [...]
-> +An attribute set of icons to install, and the path to install them from.
-> +This path is relative to the current working directory, usually [`sourceRoot`](#var-stdenv-sourceRoot).
-> +
-> +There are specific attributes that are looked at by the hook, any others will be ignored.
-> +
-> +All of the attributes are optional, and do not need to all be filled in. Any combination is valid.
-> +
-> +The following attributes interpreted as PNG images. Setting the path to other formats may result in unpredicable behavior at realization time, or at closure runtime.
+> +--- a/Cargo.lock
+> ++++ b/Cargo.lock
+> +@@ -1137,7 +1137,7 @@ dependencies = [
+> + [[package]]
+> + name = "cosmic-settings-daemon-subscription"
+> + version = "1.0.7"
+> +-source = "git+https://github.com/pop-os/cosmic-settings#81912bed6cdebe2719e29e6bd1453e7b977acb0e"
+> ++source = "git+https://github.com/pop-os/cosmic-settings#78644a32e3741f8f80e9b8ce65c3550c85f9c1f8"
 
-Even better, `file` is already in stdenv. I did not know that. All we need is to know that mime is correct.
+Sorry about that, I'll make this change and the commit right now
