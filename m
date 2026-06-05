@@ -1,30 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.duckdb-simple: jailbreak
-Date: Fri, 05 Jun 2026 20:49:01 +0000
-Message-ID: <528095.c4635421259@nixpkgs.nixlore.dev>
-In-Reply-To: <528095@nixpkgs.nixlore.dev>
-References: <528095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fugit2-nvim: add gpgme as runtimeDeps
+Date: Fri, 05 Jun 2026 20:53:43 +0000
+Message-ID: <528513.r4439620167@nixpkgs.nixlore.dev>
+In-Reply-To: <528513@nixpkgs.nixlore.dev>
+References: <528513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528095#issuecomment-4635421259
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528513#pullrequestreview-4439620167
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+issue: after looking at [the futgit2 FFI code](https://github.com/SuperBo/fugit2.nvim/blob/d6513bfc443470a85426ab366be591aadd444053/lua/fugit2/core/gpgme.lua#L5):
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```lua
+local gpgme_library_path = "gpgme"
+```
 
-Command: `nixpkgs-review pr 528095`
-Commit: `9ec4c8e1b6247590af0aa98ab7de8a0331aebe25`
+... adding `gpgme` to the `runtimeDeps` won't be enough to fix #527382.
+This will require a `postPatch` with something like this:
 
----
-### `x86_64-linux`
+```bash
+substituteInPlace lua/fugit2/core/gpgme.lua \
+  --replace-fail \
+  'local gpgme_library_path = "gpgme"' \
+  'local gpgme_library_path = "${lib.getLib gpgme}/lib/libgpgme${stdenv.hostPlatform.extensions.sharedLibrary}"'
+```
 
-  :white_check_mark: 4 packages built:
-
-- haskellPackages.beam-duckdb
-- haskellPackages.beam-duckdb.doc
-- haskellPackages.duckdb-simple
-- haskellPackages.duckdb-simple.doc
+This means that `gpgme` isn't an optional dependency.
