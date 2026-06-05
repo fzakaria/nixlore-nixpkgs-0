@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httm: 0.49.9 -> 0.50.0
-Date: Fri, 05 Jun 2026 20:14:17 +0000
-Message-ID: <528291.merged.1780690457@nixpkgs.nixlore.dev>
-In-Reply-To: <528291@nixpkgs.nixlore.dev>
-References: <528291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.77.2 -> 0.77.3
+Date: Fri, 05 Jun 2026 20:14:45 +0000
+Message-ID: <528301.merged.1780690485@nixpkgs.nixlore.dev>
+In-Reply-To: <528301@nixpkgs.nixlore.dev>
+References: <528301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528301
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da51a32a704f1201405d92d60dae25ad89710e87.
+Merged into master as 1881fc2a5c82e80297d0b40f9db0d2e3ef380557.
