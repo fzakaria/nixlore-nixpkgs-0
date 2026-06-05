@@ -1,10 +1,12 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "2kybe3" <kybe@kybe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dezoomify-rs: 2.15.0 -> 2.16.0
-Date: Fri, 05 Jun 2026 13:38:41 +0000
-Message-ID: <528427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dezoomify-rs: 2.15.0 -> 2.16.0
+Date: Fri, 05 Jun 2026 13:38:42 +0000
+Message-ID: <528427.patch.c9e375b23c6e@nixpkgs.nixlore.dev>
+In-Reply-To: <528427@nixpkgs.nixlore.dev>
+References: <528427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528427/commits/c9e375b23c6ec7d7ce470b3f83c0db74e14ab294
 X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,64 @@ Content-Transfer-Encoding: 8bit
 
 diff: https://github.com/lovasoa/dezoomify-rs/compare/v2.15.0...v2.16.0
 changelog: https://github.com/lovasoa/dezoomify-rs/releases/tag/v2.16.0
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528427
-base-commit: e8a1394ebfa6a0267ac1c26959e5672e755f6f85
+ pkgs/by-name/de/dezoomify-rs/package.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/de/dezoomify-rs/package.nix b/pkgs/by-name/de/dezoomify-rs/package.nix
+index 101220e3344d..96df189c77aa 100644
+--- a/pkgs/by-name/de/dezoomify-rs/package.nix
++++ b/pkgs/by-name/de/dezoomify-rs/package.nix
+@@ -6,17 +6,20 @@
+   nix-update-script,
+   pkg-config,
+   openssl,
++  cacert,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "dezoomify-rs";
+-  version = "2.15.0";
++  version = "2.16.0";
++
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "lovasoa";
+     repo = "dezoomify-rs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gx/h9i+VPU0AtpQEkN/zCLmeyaW5wSUCfdY52hPwm3Q=";
++    hash = "sha256-45Vlgle605s3uvPh+Lr+KAk72AzIoolnSuhFzRCORC4=";
+   };
+ 
+   nativeBuildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [
+@@ -27,9 +30,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     openssl
+   ];
+ 
++  nativeCheckInputs = [
++    cacert
++  ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+-  cargoHash = "sha256-Jh1a5DW25a4wzuZbOAoTn/crp/ioLsmq3jDiqIctCCM=";
++  cargoHash = "sha256-tfeknHPrY11rSmHyEAUvJgCLDwmIpo9jk8BLgzgQCrc=";
+ 
+   # hyper uses SystemConfiguration.framework to read system proxy settings.
+   # Allow access to the Mach service to prevent the tests from failing.
+@@ -39,9 +46,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   meta = {
+     description = "Zoomable image downloader for Google Arts & Culture, Zoomify, IIIF, and others";
++    changelog = "https://github.com/lovasoa/dezoomify-rs/releases/tag/${finalAttrs.src.tag}";
+     homepage = "https://github.com/lovasoa/dezoomify-rs/";
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ fsagbuya ];
++    maintainers = with lib.maintainers; [
++      fsagbuya
++      kybe236
++    ];
+     mainProgram = "dezoomify-rs";
+   };
+ })
