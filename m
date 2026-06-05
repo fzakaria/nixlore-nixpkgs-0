@@ -1,27 +1,19 @@
 From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nushell-plugin-bson: 26.1100.0 -> 26.1130.0
-Date: Fri, 05 Jun 2026 05:06:33 +0000
-Message-ID: <527085.c4628404701@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2026 05:06:34 +0000
+Message-ID: <527085.r4433518599@nixpkgs.nixlore.dev>
 In-Reply-To: <527085@nixpkgs.nixlore.dev>
 References: <527085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527085#issuecomment-4628404701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527085#pullrequestreview-4433518599
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 527085`
-Commit: `5b38f3020078df01e26e094847d0d57bc0fc6868`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nushell-plugin-bson (nushellPlugins.bson)
+Reviewed-by: VuiMuich <VuiMuich@users.noreply.github.com>
