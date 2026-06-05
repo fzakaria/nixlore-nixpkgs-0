@@ -1,27 +1,74 @@
-From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] traccar: 6.15.2 -> 6.15.3
-Date: Fri, 05 Jun 2026 06:09:34 +0000
-Message-ID: <516776.rc3360732959@nixpkgs.nixlore.dev>
-In-Reply-To: <516776.rc3276451368@nixpkgs.nixlore.dev>
-References: <516776@nixpkgs.nixlore.dev> <516776.rc3276451368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] par-lang: 0-unstable-2026-03-03 -> 0-unstable-2026-05-04
+Date: Fri, 05 Jun 2026 17:23:30 +0000
+Message-ID: <516938.c4633878494@nixpkgs.nixlore.dev>
+In-Reply-To: <516938@nixpkgs.nixlore.dev>
+References: <516938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516776#discussion_r3360732959
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516938#issuecomment-4633878494
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/traccar/package.nix b/pkgs/by-name/tr/traccar/package.nix
-> @@ -1,43 +1,88 @@
-> [...]
-> +  doCheck = true;
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin
-> +    cp -r {schema,target/*,templates} $out
-> +    cp -r traccar-web/build $out/web
-> +    cp -r traccar-web/src/resources/l10n $out/templates/translations
+## `nixpkgs-review` result
 
-ping
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`eef41a5`](https://github.com/Defelo/nixpkgs-review-gha/commit/eef41a54d59020b7a18e6a69f73a8c09ad888929))
+
+Command: `nixpkgs-review pr 516938`
+Commit: [`6525b94be5531dbf821d3d5ca049912f7308046c`](https://github.com/NixOS/nixpkgs/commit/6525b94be5531dbf821d3d5ca049912f7308046c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6525b94be5531dbf821d3d5ca049912f7308046c..pull/516938/head))
+Merge: [`c1ac5cf543525a0c63deac4560224da71f48822d`](https://github.com/NixOS/nixpkgs/commit/c1ac5cf543525a0c63deac4560224da71f48822d)
+
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/27029481905
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/g99awijycsyx3alsslvrjav4alwciqgf-par-lang-0-unstable-2026-05-04
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/58xwc41rs4z5xyfraqikhxpz52qdcfwm-par-lang-0-unstable-2026-05-04
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/55wkm5dkp6gq7w2glfn7n3764baskzjs-par-lang-0-unstable-2026-05-04
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- par-lang
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- par-lang
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- par-lang
