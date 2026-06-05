@@ -1,20 +1,27 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {encfs, gencfsm}: drop
-Date: Fri, 05 Jun 2026 16:44:19 +0000
-Message-ID: <528462.rc3364057784@nixpkgs.nixlore.dev>
-In-Reply-To: <528462.rc3363939319@nixpkgs.nixlore.dev>
-References: <528462@nixpkgs.nixlore.dev> <528462.rc3363939319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs31: init
+Date: Fri, 05 Jun 2026 16:44:43 +0000
+Message-ID: <528448.rc3364059938@nixpkgs.nixlore.dev>
+In-Reply-To: <528448.rc3364054517@nixpkgs.nixlore.dev>
+References: <528448@nixpkgs.nixlore.dev> <528448.rc3364054517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528462#discussion_r3364057784
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3364059938
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/plasma/plasma-vault/default.nix b/pkgs/kde/plasma/plasma-vault/default.nix
-> @@ -15,8 +13,6 @@ mkKdeDerivation {
->    patches = [
->      (replaceVars ./hardcode-paths.patch {
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -105,6 +120,14 @@ let
+> [...]
+>  in
+>  {
+> +  emacs31 = import ./make-emacs.nix (mkArgs {
+> +    pname = "emacs";
+> +    version = "31.0.90";
+> +    variant = "prerelease";
+> +    rev = "emacs-31.0.90";
+> +    hash = "sha256-Kptar2/yVZSX41AVYnFiFa3Znbw+Kui7lskwTBEa4Rk=";
 
-fair assumption, although it looks like ~~encfs-cli was actually unused lol~~ nvm it was named ctl 🫠 . Fixed
+Tried that, but still got a different hash.
