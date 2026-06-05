@@ -1,79 +1,110 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.types.submoduleWith: add `apply` option
-Date: Fri, 05 Jun 2026 15:32:10 +0000
-Message-ID: <528474.patch.5562981b9632@nixpkgs.nixlore.dev>
-In-Reply-To: <528474@nixpkgs.nixlore.dev>
-References: <528474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-storage-common: migrate to pyproject
+Date: Fri, 05 Jun 2026 15:32:13 +0000
+Message-ID: <528405.c4633111023@nixpkgs.nixlore.dev>
+In-Reply-To: <528405@nixpkgs.nixlore.dev>
+References: <528405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528474/commits/5562981b9632f51c6dd7e73255e320d1a53d2639
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528405#issuecomment-4633111023
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows applying final transformations to the merge result.
+## `nixpkgs-review` result
 
-For example, one could remove internal sub-options from the final value:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-    value: removeAttrs value [
-      "warnings"
-      "assertions"
-    ]
+Command: `nixpkgs-review pr 528405`
+Commit: [`139ab9feea835b7bf9e583a16fd482e7c1d82efc`](https://github.com/NixOS/nixpkgs/commit/139ab9feea835b7bf9e583a16fd482e7c1d82efc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/139ab9feea835b7bf9e583a16fd482e7c1d82efc..pull/528405/head))
+Merge: [`38be614db7aa85aac370b5c8731c69959ec3f753`](https://github.com/NixOS/nixpkgs/commit/38be614db7aa85aac370b5c8731c69959ec3f753)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27016417842
+
 ---
- lib/types.nix                                       |  3 ++-
- .../doc/manual/development/option-types.section.md  | 13 ++++++++++++-
- 2 files changed, 14 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 3cb3c64baf05..f29ec2b2288a 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -1412,6 +1412,7 @@ rec {
-       modules,
-       specialArgs ? { },
-       shorthandOnlyDefinesConfig ? false,
-+      apply ? lib.id,
-       description ? null,
-       class ? null,
-     }@attrs:
-@@ -1500,7 +1501,7 @@ rec {
-           in
-           {
-             headError = checkDefsForError check loc defs;
--            value = configuration.config;
-+            value = apply configuration.config;
-             valueMeta = { inherit configuration; };
-           };
-       };
-diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
-index 720f5823d068..7dcb6b18f473 100644
---- a/nixos/doc/manual/development/option-types.section.md
-+++ b/nixos/doc/manual/development/option-types.section.md
-@@ -282,7 +282,7 @@ Submodules are detailed in [Submodule](#section-option-types-submodule).
-     options. This is equivalent to
-     `types.submoduleWith { modules = toList o; shorthandOnlyDefinesConfig = true; }`.
- 
--`types.submoduleWith` { *`modules`*, *`specialArgs`* ? {}, *`shorthandOnlyDefinesConfig`* ? false }
-+`types.submoduleWith` { *`modules`*, *`specialArgs`* ? {}, *`shorthandOnlyDefinesConfig`* ? false, *`apply`* ? `lib.id` }
- 
- :   Like `types.submodule`, but more flexible and with better defaults.
-     It has parameters
-@@ -322,6 +322,17 @@ Submodules are detailed in [Submodule](#section-option-types-submodule).
-         requires using a function:
-         `the-submodule = { ... }: { options = { ... }; }`.
- 
-+    -   *`apply`* A function applied to the merged value.
-+        Allows applying final transformations to the merge result.
-+
-+        For example, one could remove internal sub-options from the final value:
-+        ```nix
-+        value: removeAttrs value [
-+          "warnings"
-+          "assertions"
-+        ]
-+        ```
-+
- `types.deferredModule`
- 
- :   Whereas `submodule` represents an option tree, `deferredModule` represents
+  :white_check_mark: 16 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-cosmosdb-table
+- python313Packages.azure-cosmosdb-table.dist
+- python313Packages.azure-storage-common
+- python313Packages.azure-storage-common.dist
+- python313Packages.azure-storage-file
+- python313Packages.azure-storage-file.dist
+- python314Packages.azure-cosmosdb-table
+- python314Packages.azure-cosmosdb-table.dist
+- python314Packages.azure-storage-common
+- python314Packages.azure-storage-common.dist
+- python314Packages.azure-storage-file
+- python314Packages.azure-storage-file.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-cosmosdb-table
+- python313Packages.azure-cosmosdb-table.dist
+- python313Packages.azure-storage-common
+- python313Packages.azure-storage-common.dist
+- python313Packages.azure-storage-file
+- python313Packages.azure-storage-file.dist
+- python314Packages.azure-cosmosdb-table
+- python314Packages.azure-cosmosdb-table.dist
+- python314Packages.azure-storage-common
+- python314Packages.azure-storage-common.dist
+- python314Packages.azure-storage-file
+- python314Packages.azure-storage-file.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 16 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-cosmosdb-table
+- python313Packages.azure-cosmosdb-table.dist
+- python313Packages.azure-storage-common
+- python313Packages.azure-storage-common.dist
+- python313Packages.azure-storage-file
+- python313Packages.azure-storage-file.dist
+- python314Packages.azure-cosmosdb-table
+- python314Packages.azure-cosmosdb-table.dist
+- python314Packages.azure-storage-common
+- python314Packages.azure-storage-common.dist
+- python314Packages.azure-storage-file
+- python314Packages.azure-storage-file.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 16 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-cosmosdb-table
+- python313Packages.azure-cosmosdb-table.dist
+- python313Packages.azure-storage-common
+- python313Packages.azure-storage-common.dist
+- python313Packages.azure-storage-file
+- python313Packages.azure-storage-file.dist
+- python314Packages.azure-cosmosdb-table
+- python314Packages.azure-cosmosdb-table.dist
+- python314Packages.azure-storage-common
+- python314Packages.azure-storage-common.dist
+- python314Packages.azure-storage-file
+- python314Packages.azure-storage-file.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
