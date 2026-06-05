@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama: 0.30.4 -> 0.30.5
+Subject: Re: [PATCH 0/1] betterleaks: 1.3.1 -> 1.4.0
 Date: Fri, 05 Jun 2026 08:08:21 +0000
-Message-ID: <528150.c4629475541@nixpkgs.nixlore.dev>
-In-Reply-To: <528150@nixpkgs.nixlore.dev>
-References: <528150@nixpkgs.nixlore.dev>
+Message-ID: <528241.merged.1780646901@nixpkgs.nixlore.dev>
+In-Reply-To: <528241@nixpkgs.nixlore.dev>
+References: <528241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528150#issuecomment-4629475541
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528241
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #528272
+Merged into master as 5c1fffb413121221adef3ff8b1c41296add4c81d.
