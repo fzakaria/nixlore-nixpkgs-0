@@ -1,104 +1,30 @@
-From: "vpochapuis" <vpochapuis@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS Manual: Potential wrong argument in new system.nix code snippet example
-Date: Fri, 05 Jun 2026 03:45:56 +0000
-Message-ID: <528208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: reenable Hydra build
+Date: Fri, 05 Jun 2026 03:47:04 +0000
+Message-ID: <528135.c4627910393@nixpkgs.nixlore.dev>
+In-Reply-To: <528135@nixpkgs.nixlore.dev>
+References: <528135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528208
-X-GitHub-Login: vpochapuis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528135#issuecomment-4627910393
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> Building the wrapper in Hydra and fetching locally is actually more expensive than just [building] the wrapper locally
 
-- Stable (26.05)
+This is often true, and it's why we have the [`preferLocalBuild`](https://nix.dev/manual/nix/2.34/language/advanced-attributes.html#adv-attr-preferLocalBuild) and [`allowSubstitutes`](https://nix.dev/manual/nix/2.34/language/advanced-attributes.html#adv-attr-allowSubstitutes) derivation attributes (these are what `runCommandLocal` uses).
 
-### Describe the bug
+Setting `hydraPlatforms = []` is still useful, to avoid hydra doing wasted work, or being blocked by flaky builds. But if the goal is to have packages built locally, then the above options should be used too (first).
 
-Dear Nixpkgs maintainers,
+EDIT: worth noting that anything cheap enough to justify `allowSubstitutes = false`, is _probably_ also cheap enough that hydra will hardly notice the additional workload of building it. I assume.
 
-(Note: this issue is about a potential quirk in the official release documentation, if this isn't the place for it, please let me know where to notify about this kind of problems and I will directly close it)
-
-I have successfully upgraded from NixOS 25.11 to 26.05 following the provided instructions at: https://nixos.org/manual/nixos/stable/release-notes#sec-release-26.05
-
-However, during this upgrade i encountered the issue that the `builtins.fetchTarball` attribute `hash` that is mentioned in the official documentation linked above, doesn't exist and instead should be `sha256`.
-Related error message:
-> error: unsupported argument 'hash' to 'fetchTarball'
-
-Official Example:
-```nix
-nixpkgs = builtins.fetchTarball {
-    url = "https://github.com/NixOS/nixpkgs/archive/c217913993d6.tar.gz";
-    hash = "sha256-D1PA3xQv/s4W3lnR9yJFSld8UOLr0a/cBWMQMXS+1Qg="; # Culprit
-  };
-```
-
-Modified  Example:
-```nix
-nixpkgs = builtins.fetchTarball {
-    url = "https://github.com/NixOS/nixpkgs/archive/c217913993d6.tar.gz";
-    sha256 = "sha256-D1PA3xQv/s4W3lnR9yJFSld8UOLr0a/cBWMQMXS+1Qg="; # Working
-  };
-```
-
-I wanted to report this potential issue in case other people that were trying to use the new `system.nix` file stumbled on this, in the hope of making things smoother for everyone.
-
-
-### Steps to reproduce
-
-Follow the instructions at https://nixos.org/manual/nixos/stable/release-notes#sec-release-26.05 and reuse the `system.nix` code snippet example.
-
-### Expected behaviour
-
-`nixos-rebuild` to work smoothly.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.34, NixOS, 26.05 (Yarara), 26.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - channels(root): `"home-manager-25.11.tar.gz, nixos-26.05"`
- - nixpkgs: `/nix/store/qxz469l4pfyg9i0ssch3jwll7k5faq6m-nixos-26.05/nixos`
-
-### Notify maintainers
-
-
+EDIT2: `symlinkJoin` also configures these attributes by default:
+https://github.com/NixOS/nixpkgs/blob/b10396a109aa18102ffc2dc611fdab658656af79/pkgs/build-support/trivial-builders/default.nix#L546-L547
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+I agree that nix-index shouldn't be restricted to hydra-built packages. It should ideally see the same thing as NixOS Search.
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/528208
+I assume the reason it's been restricted to hydra-built packages is that it actually downloads builds and scans their `$out/bin`? For non-cached packages, it'd have to rely on `meta.mainProgram` alone, meaning it wouldn't index secondary executables.
