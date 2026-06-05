@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aioautomower: 2.7.5 -> 2.7.6
-Date: Fri, 05 Jun 2026 07:46:08 +0000
-Message-ID: <528266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aioautomower: 2.7.5 -> 2.7.6
+Date: Fri, 05 Jun 2026 07:46:09 +0000
+Message-ID: <528266.patch.b0a5fd06e617@nixpkgs.nixlore.dev>
+In-Reply-To: <528266@nixpkgs.nixlore.dev>
+References: <528266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528266/commits/b0a5fd06e617acdb4f1198552cb9906efb9f1e43
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Thomas55555/aioautomower/compare/v2.7.5...v2.7.6
 
 Changelog: https://github.com/Thomas55555/aioautomower/releases/tag/v2.7.6
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528266
-base-commit: c45d6cdbe7ffaab404f2bb6e231b17b1b8ff5d5c
+ pkgs/development/python-modules/aioautomower/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioautomower/default.nix b/pkgs/development/python-modules/aioautomower/default.nix
+index a8cd95c60bcb..3ab2d1d4e0c3 100644
+--- a/pkgs/development/python-modules/aioautomower/default.nix
++++ b/pkgs/development/python-modules/aioautomower/default.nix
+@@ -22,14 +22,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aioautomower";
+-  version = "2.7.5";
++  version = "2.7.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Thomas55555";
+     repo = "aioautomower";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6McuzSo3CanhafN8ooB/fQkD+BAVpaPqPDNHSSsVLgA=";
++    hash = "sha256-oQyKIwcVMNW9ez7T0jNGUbPOJoJL6idP9ZgRVwDPX3A=";
+   };
+ 
+   postPatch = ''
