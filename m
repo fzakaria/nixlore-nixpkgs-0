@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: backport security fixes
-Date: Fri, 05 Jun 2026 11:40:06 +0000
-Message-ID: <528021.c4631232612@nixpkgs.nixlore.dev>
-In-Reply-To: <528021@nixpkgs.nixlore.dev>
-References: <528021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: update to b9503 and use nodejs_latest
+Date: Fri, 05 Jun 2026 11:49:04 +0000
+Message-ID: <527923.c4631285587@nixpkgs.nixlore.dev>
+In-Reply-To: <527923@nixpkgs.nixlore.dev>
+References: <527923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528021#issuecomment-4631232612
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527923#issuecomment-4631285587
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #528366
+tabby has been broken for months, it's not been updated in a while. llama-cpp works as intended.
