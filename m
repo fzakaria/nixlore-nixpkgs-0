@@ -1,50 +1,48 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/kernel: use inherit instead of broad with
-Date: Fri, 05 Jun 2026 20:23:24 +0000
-Message-ID: <528563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/kernel: use inherit instead of broad with
+Date: Fri, 05 Jun 2026 20:23:25 +0000
+Message-ID: <528563.patch.414d51d31509@nixpkgs.nixlore.dev>
+In-Reply-To: <528563@nixpkgs.nixlore.dev>
+References: <528563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528563/commits/414d51d31509aff1e17eda1ec6468dbf6c57af1f
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with lib; at the top of the file brings in the full lexical scope of lib. which has small performance implications on eval time.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+with lib; at the top of the file brings in the full lexical scope of lib.
+which has performance implications on eval time
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528563
-base-commit: c6423821fea0f77c7644cd065cae1817a30c30b1
+ nixos/modules/system/boot/kernel.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+index 6a9ec9571391..0dfb98b5b4c9 100644
+--- a/nixos/modules/system/boot/kernel.nix
++++ b/nixos/modules/system/boot/kernel.nix
+@@ -4,10 +4,20 @@
+   pkgs,
+   ...
+ }:
+-
+-with lib;
+-
+ let
++  inherit (lib)
++    concatStringsSep
++    literalExpression
++    mkDefault
++    mkEnableOption
++    mkIf
++    mkMerge
++    mkOption
++    mkRemovedOptionModule
++    optionals
++    optionalString
++    types
++    ;
+ 
+   inherit (config.boot) kernelPatches;
+   inherit (config.boot.kernel) features randstructSeed;
