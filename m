@@ -1,17 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-health-check: 4.4.1 -> 4.4.2
-Date: Fri, 05 Jun 2026 20:26:51 +0000
-Message-ID: <528455.r4439436310@nixpkgs.nixlore.dev>
-In-Reply-To: <528455@nixpkgs.nixlore.dev>
-References: <528455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balatro: rename conflicting src attribute
+Date: Fri, 05 Jun 2026 20:27:04 +0000
+Message-ID: <528116.rc3365192389@nixpkgs.nixlore.dev>
+In-Reply-To: <528116.rc3365141502@nixpkgs.nixlore.dev>
+References: <528116@nixpkgs.nixlore.dev> <528116.rc3365141502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528455#pullrequestreview-4439436310
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528116#discussion_r3365192389
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ba/balatro/package.nix b/pkgs/by-name/ba/balatro/package.nix
+> @@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>              and run
+>  
+> -            nix-store --add-fixed sha256 Balatro.exe
+> +            nix-store --add-fixed sha256 Balatro-${finalAttrs.version}.exe
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+No, it is named Balatro.exe
