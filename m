@@ -1,38 +1,17 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlt: several improvements
-Date: Fri, 05 Jun 2026 01:10:48 +0000
-Message-ID: <528168.c4627278297@nixpkgs.nixlore.dev>
-In-Reply-To: <528168@nixpkgs.nixlore.dev>
-References: <528168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: reenable Hydra build
+Date: Fri, 05 Jun 2026 01:11:21 +0000
+Message-ID: <528135.c4627280270@nixpkgs.nixlore.dev>
+In-Reply-To: <528135@nixpkgs.nixlore.dev>
+References: <528135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528168#issuecomment-4627278297
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528135#issuecomment-4627280270
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hmm, I guess there should be something to be said generically for wrappers that are not cached, i.e. - nh or neovim. Either comma would have to adjust look up to packages not in nix-index or the index database would have to defer to non-cached packages somehow. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 528168`
-Commit: `a83202d1c33e32176ecb67b5999e6359515e0ef7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- flowblade
-- hikounomizu
-- kdePackages.kdenlive
-- kdePackages.mlt (qt6Packages.mlt)
-- krita
-- krita-plugin-gmic
-- krita-unwrapped
-- mlt
-- python313Packages.mlt
-- python314Packages.mlt
-- shotcut
-- synfigstudio
+I'm not completely sure what is the best decision here. But I do know that this comma issue is broader than just nh since some other wrapper packages do the same "no hydra builds" kind of thing.
