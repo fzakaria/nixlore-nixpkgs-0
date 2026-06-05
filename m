@@ -1,42 +1,63 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.aioautomower: 2.7.5 -> 2.7.6
-Date: Fri, 05 Jun 2026 18:43:38 +0000
-Message-ID: <528533.patch.b0a5fd06e617@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.aiohomeconnect: 0.36.0 -> 0.36.1
+Date: Fri, 05 Jun 2026 18:43:39 +0000
+Message-ID: <528533.patch.72bdabcf0dad@nixpkgs.nixlore.dev>
 In-Reply-To: <528533@nixpkgs.nixlore.dev>
 References: <528533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528533/commits/b0a5fd06e617acdb4f1198552cb9906efb9f1e43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528533/commits/72bdabcf0dad731479aff32391de73870e1de89f
 X-GitHub-Login: 9128hotel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Thomas55555/aioautomower/compare/v2.7.5...v2.7.6
-
-Changelog: https://github.com/Thomas55555/aioautomower/releases/tag/v2.7.6
+Changelog: https://github.com/MartinHjelmare/aiohomeconnect/blob/v0.36.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/aioautomower/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/aiohomeconnect/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioautomower/default.nix b/pkgs/development/python-modules/aioautomower/default.nix
-index a8cd95c60bcb..3ab2d1d4e0c3 100644
---- a/pkgs/development/python-modules/aioautomower/default.nix
-+++ b/pkgs/development/python-modules/aioautomower/default.nix
-@@ -22,14 +22,14 @@
+diff --git a/pkgs/development/python-modules/aiohomeconnect/default.nix b/pkgs/development/python-modules/aiohomeconnect/default.nix
+index 40a4e45abe13..d63da6a8ba14 100644
+--- a/pkgs/development/python-modules/aiohomeconnect/default.nix
++++ b/pkgs/development/python-modules/aiohomeconnect/default.nix
+@@ -12,20 +12,21 @@
+   pytest-httpx,
+   pytestCheckHook,
+   setuptools,
++  sybil,
+   typer,
+   uvicorn,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "aioautomower";
--  version = "2.7.5";
-+  version = "2.7.6";
+   pname = "aiohomeconnect";
+-  version = "0.36.0";
++  version = "0.36.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Thomas55555";
-     repo = "aioautomower";
+     owner = "MartinHjelmare";
+     repo = "aiohomeconnect";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-6McuzSo3CanhafN8ooB/fQkD+BAVpaPqPDNHSSsVLgA=";
-+    hash = "sha256-oQyKIwcVMNW9ez7T0jNGUbPOJoJL6idP9ZgRVwDPX3A=";
+-    hash = "sha256-tm8CEIv2QfawDs26oCnwXZ4cX/9785h7IX/kuCzjCWc=";
++    hash = "sha256-dzDNwqAYS1Sqhcd9koNTtSkXZ/t78WC/YIKOaA4uqzI=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
+@@ -50,13 +51,14 @@ buildPythonPackage (finalAttrs: {
+     pytest-cov-stub
+     pytest-httpx
+     pytestCheckHook
++    sybil
+   ]
+   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   pythonImportsCheck = [ "aiohomeconnect" ];
+ 
+   meta = {
+-    description = "asyncio client for the Home Connect API";
++    description = "Client for the Home Connect API";
+     homepage = "https://github.com/MartinHjelmare/aiohomeconnect";
+     changelog = "https://github.com/MartinHjelmare/aiohomeconnect/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
