@@ -1,15 +1,29 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: upgraded to v0.0.25 with new code-cursor support
-Date: Fri, 05 Jun 2026 18:36:34 +0000
-Message-ID: <528528.closed.1780684594@nixpkgs.nixlore.dev>
-In-Reply-To: <528528@nixpkgs.nixlore.dev>
-References: <528528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/prepare: qualify recommendation to retarget from nixos-*
+Date: Fri, 05 Jun 2026 18:37:08 +0000
+Message-ID: <528319.rc3364655295@nixpkgs.nixlore.dev>
+In-Reply-To: <528319.rc3364469247@nixpkgs.nixlore.dev>
+References: <528319@nixpkgs.nixlore.dev> <528319.rc3364469247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528528
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528319#discussion_r3364655295
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
+> @@ -40,12 +40,12 @@ module.exports = async ({ github, context, core, dry }) => {
+> [...]
+> -      const correctBranch = stable ? `release-${version}` : 'master'
+> +      const { version } = baseClassification
+> +      const stable = `release-${version}`
+>        const body = [
+>          'The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.',
+>          '',
+> -        `Please target \`${correctBranch}\` instead.`,
+> +        `Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then target \`${stable}\` or \`master\` instead.`,
+
+> I copied this verbatim from [...] below
+
+Ah, in that case better to keep them both consistent. My bad.
