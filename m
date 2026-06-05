@@ -1,15 +1,15 @@
-From: "9128hotel" <9128hotel@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jugglinglab: fix typo in description
-Date: Fri, 05 Jun 2026 18:42:00 +0000
-Message-ID: <527965.closed.1780684920@nixpkgs.nixlore.dev>
-In-Reply-To: <527965@nixpkgs.nixlore.dev>
-References: <527965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openthread-border-router: 0-unstable-2025-06-12 -> 2026.06.0
+Date: Fri, 05 Jun 2026 18:53:51 +0000
+Message-ID: <528019.c4634543153@nixpkgs.nixlore.dev>
+In-Reply-To: <528019@nixpkgs.nixlore.dev>
+References: <528019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527965
-X-GitHub-Login: 9128hotel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528019#issuecomment-4634543153
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I fixed the lint issue.
