@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kulala-core: 0.7.0 -> 0.13.0
-Date: Fri, 05 Jun 2026 20:23:29 +0000
-Message-ID: <528048.merged.1780691009@nixpkgs.nixlore.dev>
-In-Reply-To: <528048@nixpkgs.nixlore.dev>
-References: <528048@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: balatro
+Date: Fri, 05 Jun 2026 20:26:47 +0000
+Message-ID: <527857.c4635252072@nixpkgs.nixlore.dev>
+In-Reply-To: <527857@nixpkgs.nixlore.dev>
+References: <527857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528048
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527857#issuecomment-4635252072
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 399deb5c3f3faf4cbbd0d71e5eb5529aabed1958.
+I still don't understand.  Seems like there are a bunch of people in these two threads that do.
+
+Feels weird for this bug to be filed now when it's been in nixpkgs for like 6 months.  Did something change that's causing an issue?  Are you trying to use it without setting `src` and nobody's done that before?
