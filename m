@@ -1,32 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] widevine-cdm: 4.10.2934.0 -> 4.10.3050.0
-Date: Fri, 05 Jun 2026 18:36:26 +0000
-Message-ID: <528532.patch.7fd167f85398@nixpkgs.nixlore.dev>
-In-Reply-To: <528532@nixpkgs.nixlore.dev>
-References: <528532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: upgraded to v0.0.25 with new code-cursor support
+Date: Fri, 05 Jun 2026 18:36:34 +0000
+Message-ID: <528528.c4634420757@nixpkgs.nixlore.dev>
+In-Reply-To: <528528@nixpkgs.nixlore.dev>
+References: <528528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528532/commits/7fd167f85398e901376343bf5e26cce0421740ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528528#issuecomment-4634420757
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/widevine-cdm/x86_64-manifest.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/wi/widevine-cdm/x86_64-manifest.json b/pkgs/by-name/wi/widevine-cdm/x86_64-manifest.json
-index c54afe5fb095..adf237f2acce 100644
---- a/pkgs/by-name/wi/widevine-cdm/x86_64-manifest.json
-+++ b/pkgs/by-name/wi/widevine-cdm/x86_64-manifest.json
-@@ -1,6 +1,6 @@
- {
-   "platform_key": "Linux_x86_64-gcc3",
--  "url": "https://edgedl.me.gvt1.com/edgedl/release2/chrome_component/accssjtqfpf5qicscrptql4jyyxa_4.10.2934.0/oimompecagnajdejgnnjijobebaeigek_4.10.2934.0_linux_ph722a3wl2goebkpserszm6bde.crx3",
--  "sri": "sha512-QhIUIQoJqfntjOSC74V/HCspzhc5JA0eyZphyqPYDbM5N1InVyK99fUDSJ8Sp1MhX+igyC3jrKI3gNT/5XkusQ==",
--  "version": "4.10.2934.0"
-+  "url": "https://edgedl.me.gvt1.com/edgedl/release2/chrome_component/bywu6vkyg6gmcthxdaetzfkptm_4.10.3050.0/oimompecagnajdejgnnjijobebaeigek_4.10.3050.0_linux_aduyhcxcs7a2znuo6ss5tffn5jpa.crx3",
-+  "sri": "sha512-5Xiy7tesiH4T79VZ6RfkiOzkO+tJ20ChM8GPV7+fbtXaVDRTTnD3/Dz07v25x2YWS2VZxRPhc46JnYTXlD1Xeg==",
-+  "version": "4.10.3050.0"
- }
+Duplicate https://github.com/NixOS/nixpkgs/pull/528484
