@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "voronind-com" <voronind-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherry-studio: 1.9.4 -> 1.9.9
-Date: Fri, 05 Jun 2026 07:21:32 +0000
-Message-ID: <523901.merged.1780644092@nixpkgs.nixlore.dev>
-In-Reply-To: <523901@nixpkgs.nixlore.dev>
-References: <523901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-logind: allow service reloads to apply new configuration
+Date: Fri, 05 Jun 2026 08:18:35 +0000
+Message-ID: <523985.rc3361371049@nixpkgs.nixlore.dev>
+In-Reply-To: <523985.rc3313031886@nixpkgs.nixlore.dev>
+References: <523985@nixpkgs.nixlore.dev> <523985.rc3313031886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523901
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523985#discussion_r3361371049
+X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d21aa20d8a65d3ed8e3e1cc01c46df9396658279.
+> diff --git a/nixos/modules/system/boot/systemd/logind.nix b/nixos/modules/system/boot/systemd/logind.nix
+> @@ -64,13 +64,15 @@
+> [...]
+> +    # However, reloading the service seems to do the trick of loading new configuration without breaking anything.
+>      # - upstream commit: https://cgit.freedesktop.org/xorg/xserver/commit/?id=dc48bd653c7e101
+>      # - systemd announcement: https://github.com/systemd/systemd/blob/22043e4317ecd2bc7834b48a6d364de76bb26d91/NEWS#L103-L112
+>      # - this might be addressed in the future by xorg
+>      #systemd.services.systemd-logind.restartTriggers = [ config.environment.etc."systemd/logind.conf".source ];
+>      systemd.services.systemd-logind.restartIfChanged = false;
+>      systemd.services.systemd-logind.stopIfChanged = false;
+> +    systemd.services.systemd-logind.reloadIfChanged = true;
+
+done, thanks!
