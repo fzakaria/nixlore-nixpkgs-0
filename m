@@ -1,24 +1,78 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs31: init
+Subject: Re: [PATCH 0/2] python3Packages.azure-mgmt-iotcentral: migrate to pyproject
 Date: Fri, 05 Jun 2026 18:24:37 +0000
-Message-ID: <528448.rc3364594089@nixpkgs.nixlore.dev>
-In-Reply-To: <528448.patch.b95e7291f5f8@nixpkgs.nixlore.dev>
-References: <528448@nixpkgs.nixlore.dev> <528448.patch.b95e7291f5f8@nixpkgs.nixlore.dev>
+Message-ID: <528504.c4634339058@nixpkgs.nixlore.dev>
+In-Reply-To: <528504@nixpkgs.nixlore.dev>
+References: <528504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3364594089
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528504#issuecomment-4634339058
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
+## `nixpkgs-review` result
 
-re nixpkgs-vet error:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Checks are [more strict for new packages][0].  However, that does not work well with the cases where multiple packages sharing nix code, like Emacs.  Unfortunately, currently there is [no way][1] to skip some checks.
+Command: `nixpkgs-review pr 528504`
+Commit: [`a1090402a06a7d00015f18a4f4f2a641a3dbb176`](https://github.com/NixOS/nixpkgs/commit/a1090402a06a7d00015f18a4f4f2a641a3dbb176) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a1090402a06a7d00015f18a4f4f2a641a3dbb176..pull/528504/head))
+Merge: [`d9acc6d394dbb67fbd6f12f85b4f3d0f2b51c190`](https://github.com/NixOS/nixpkgs/commit/d9acc6d394dbb67fbd6f12f85b4f3d0f2b51c190)
 
-So to work around the limitation of nixpkgs-vet, we have to enable `strictDeps` and `__structuredAttrs` for Emacs first, maybe in another PR.  
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27029846457
 
-[0]: https://github.com/NixOS/nixpkgs-vet/pull/203
-[1]: https://github.com/NixOS/nixpkgs-vet/issues/138
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-mgmt-iotcentral
+- python313Packages.azure-mgmt-iotcentral.dist
+- python314Packages.azure-mgmt-iotcentral
+- python314Packages.azure-mgmt-iotcentral.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-mgmt-iotcentral
+- python313Packages.azure-mgmt-iotcentral.dist
+- python314Packages.azure-mgmt-iotcentral
+- python314Packages.azure-mgmt-iotcentral.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-mgmt-iotcentral
+- python313Packages.azure-mgmt-iotcentral.dist
+- python314Packages.azure-mgmt-iotcentral
+- python314Packages.azure-mgmt-iotcentral.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-mgmt-iotcentral
+- python313Packages.azure-mgmt-iotcentral.dist
+- python314Packages.azure-mgmt-iotcentral
+- python314Packages.azure-mgmt-iotcentral.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
