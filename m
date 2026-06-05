@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] velocity: 3.5.0-unstable-2026-05-24 -> 3.5.0-unstable-2026-06-02
-Date: Fri, 05 Jun 2026 14:18:11 +0000
-Message-ID: <528442.patch.1f080aeeb0ca@nixpkgs.nixlore.dev>
-In-Reply-To: <528442@nixpkgs.nixlore.dev>
-References: <528442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cromfs: drop
+Date: Fri, 05 Jun 2026 14:18:13 +0000
+Message-ID: <528432.rc3363249006@nixpkgs.nixlore.dev>
+In-Reply-To: <528432.patch.3f809e62dd34@nixpkgs.nixlore.dev>
+References: <528432@nixpkgs.nixlore.dev> <528432.patch.3f809e62dd34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528442/commits/1f080aeeb0ca43f92390f836c3c989727c724aeb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528432#discussion_r3363249006
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/velocity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -568,6 +568,7 @@ mapAliases {
+>    crispyDoom = throw "'crispyDoom' has been renamed to/replaced by 'crispy-doom'"; # Converted to throw 2025-10-27
+>    critcl = throw "'critcl' has been renamed to/replaced by 'tclPackages.critcl'"; # Converted to throw 2025-10-27
+>    criticality-score = throw "'criticality-score' has been removed, as it is unmaintained upstream"; # Added 2026-02-18
+> +  cromfs = throw "'cromfs' has been removed due to lack of fuse 3 support"; # Added 2026-06-05
 
-diff --git a/pkgs/by-name/ve/velocity/package.nix b/pkgs/by-name/ve/velocity/package.nix
-index d2195b8405a9..10122caae12d 100644
---- a/pkgs/by-name/ve/velocity/package.nix
-+++ b/pkgs/by-name/ve/velocity/package.nix
-@@ -34,13 +34,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "velocity";
--  version = "3.5.0-unstable-2026-05-24";
-+  version = "3.5.0-unstable-2026-06-02";
- 
-   src = fetchFromGitHub {
-     owner = "PaperMC";
-     repo = "Velocity";
--    rev = "25fbd833cd847a76f1e46ce15b70e077e41b72e2";
--    hash = "sha256-sCAD4Altk6aZyP4eR7+QnkGlo8Rubcd1EzBCbz92ycg=";
-+    rev = "1b64a70a00722e2381b267ec2ebd250fa8d3a589";
-+    hash = "sha256-p/p7Smkzm+bCHX0i62ZBs4rPF3mpjENOXXYdRZeIxIc=";
-   };
- 
-   nativeBuildInputs = [
+Please add note recommending to migrate to https://github.com/mhx/dwarfs
+
+It has same functionality and is a direct successor https://github.com/mhx/dwarfs#with-cromfs
