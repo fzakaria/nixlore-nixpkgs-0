@@ -1,17 +1,17 @@
-From: "pelikanade" <pelikanade@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] libsForQt5.qt5: remove attribute
-Date: Fri, 05 Jun 2026 03:30:50 +0000
-Message-ID: <528188.c4627831008@nixpkgs.nixlore.dev>
-In-Reply-To: <528188@nixpkgs.nixlore.dev>
-References: <528188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dix: 1.4.2 -> 2.0.0
+Date: Fri, 05 Jun 2026 03:34:46 +0000
+Message-ID: <528159.r4433140426@nixpkgs.nixlore.dev>
+In-Reply-To: <528159@nixpkgs.nixlore.dev>
+References: <528159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528188#issuecomment-4627831008
-X-GitHub-Login: pelikanade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528159#pullrequestreview-4433140426
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM for `sqlitestudio`
+Approved.
 
-https://github.com/user-attachments/assets/553fd627-1ae9-40ca-9f49-cc5ec01c5126
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
