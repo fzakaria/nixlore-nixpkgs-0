@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libical: 3.0.20 -> 4.0.2
-Date: Fri, 05 Jun 2026 09:22:28 +0000
-Message-ID: <527664.r4435123876@nixpkgs.nixlore.dev>
-In-Reply-To: <527664@nixpkgs.nixlore.dev>
-References: <527664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gromacs: 2026.1 -> 2026.2
+Date: Fri, 05 Jun 2026 09:29:00 +0000
+Message-ID: <527967.c4630080385@nixpkgs.nixlore.dev>
+In-Reply-To: <527967@nixpkgs.nixlore.dev>
+References: <527967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527664#pullrequestreview-4435123876
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527967#issuecomment-4630080385
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+@ofborg build gromacs gromacsMpi
