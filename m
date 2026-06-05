@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cvxpy: 1.9.0 -> 1.9.1
-Date: Fri, 05 Jun 2026 10:17:45 +0000
-Message-ID: <528336.patch.a4fe7a4f84bd@nixpkgs.nixlore.dev>
-In-Reply-To: <528336@nixpkgs.nixlore.dev>
-References: <528336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.23.0 -> 2.24.0
+Date: Fri, 05 Jun 2026 10:18:09 +0000
+Message-ID: <528318.c4630496593@nixpkgs.nixlore.dev>
+In-Reply-To: <528318@nixpkgs.nixlore.dev>
+References: <528318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528336/commits/a4fe7a4f84bde7a99479c3fa1acd43cf37aacd3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528318#issuecomment-4630496593
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cvxpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
-index f2b3eef531f5..28edbb845ae3 100644
---- a/pkgs/development/python-modules/cvxpy/default.nix
-+++ b/pkgs/development/python-modules/cvxpy/default.nix
-@@ -28,7 +28,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cvxpy";
--  version = "1.9.0";
-+  version = "1.9.1";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -36,7 +36,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "cvxpy";
-     repo = "cvxpy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-48tczmRdNExerlVTNMuRNi1dC5XhUSXNBwIGbJ9vFnU=";
-+    hash = "sha256-xQ2WD0S4GiFLYqQlOE+3V23bIs7AqJY6Xn9m4sjc10I=";
-   };
- 
-   postPatch =
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528318`
+Commit: `1974596e5dce9e5016fae43be530e19861210c87`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ntfy-sh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ntfy-sh
