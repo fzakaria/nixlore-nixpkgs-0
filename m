@@ -1,127 +1,71 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] nixosTests/luks: replace direct bootctl call with switch-to-configuration invocation
-Date: Fri, 05 Jun 2026 16:01:30 +0000
-Message-ID: <528485.patch.ec10ce872eb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] nixosTests/lvm2: replace direct bootctl call with switch-to-configuration invocation
+Date: Fri, 05 Jun 2026 16:01:31 +0000
+Message-ID: <528485.patch.709f14a90c24@nixpkgs.nixlore.dev>
 In-Reply-To: <528485@nixpkgs.nixlore.dev>
 References: <528485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528485/commits/ec10ce872eb66b1392d74347270e3e857711edce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528485/commits/709f14a90c243e36ee34b006b6cf11bf75b55447
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/luks.nix | 94 ++++++++++++++++++++++++++------------------
- 1 file changed, 56 insertions(+), 38 deletions(-)
+ nixos/tests/lvm2/systemd-stage-1.nix | 44 ++++++++++++++++------------
+ 1 file changed, 25 insertions(+), 19 deletions(-)
 
-diff --git a/nixos/tests/luks.nix b/nixos/tests/luks.nix
-index db2672eefdc0..08f465c006d1 100644
---- a/nixos/tests/luks.nix
-+++ b/nixos/tests/luks.nix
-@@ -1,6 +1,6 @@
- # Tests LUKS specifically with scripted stage 1. Remove in 26.11.
- 
--{ lib, pkgs, ... }:
-+{ lib, ... }:
- {
-   name = "luks";
- 
-@@ -47,41 +47,59 @@
- 
-   enableOCR = true;
+diff --git a/nixos/tests/lvm2/systemd-stage-1.nix b/nixos/tests/lvm2/systemd-stage-1.nix
+index e85493996220..c6aed70675e2 100644
+--- a/nixos/tests/lvm2/systemd-stage-1.nix
++++ b/nixos/tests/lvm2/systemd-stage-1.nix
+@@ -116,23 +116,29 @@ in
+       };
+     };
  
 -  testScript = ''
--    # Create encrypted volume
 -    machine.wait_for_unit("multi-user.target")
--    machine.succeed("echo -n supersecret | cryptsetup luksFormat -q --iter-time=1 /dev/vdb -")
--    machine.succeed("echo -n supersecret | cryptsetup luksOpen -q /dev/vdb cryptroot")
--    machine.succeed("mkfs.ext4 /dev/mapper/cryptroot")
+-    # Create a VG for the root
+-    ${preparationCode}
+-    machine.succeed("mkfs.xfs ${mkXfsFlags} /dev/test_vg/test_lv")
+-    machine.succeed("mkdir -p /mnt && mount /dev/test_vg/test_lv /mnt && echo hello > /mnt/test && umount /mnt")
 -
--    machine.succeed("echo -n supersecret | cryptsetup luksFormat -q --iter-time=1 /dev/vdc -")
--    machine.succeed("echo -n supersecret | cryptsetup luksOpen -q /dev/vdc cryptroot2")
--    machine.succeed("mkfs.ext4 /dev/mapper/cryptroot2")
--
--    # Boot from the encrypted disk
--    machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-luks.conf")
+-    # Boot from LVM
+-    machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-lvm.conf")
 -    machine.succeed("sync")
 -    machine.crash()
--
--    # Boot and decrypt the disk
--    machine.start()
--    machine.wait_for_text("Passphrase for")
--    machine.send_chars("supersecret\n")
 -    machine.wait_for_unit("multi-user.target")
 -
--    assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount")
--
--    # Boot from the encrypted disk with custom keymap
--    machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-luks-custom-keymap.conf")
--    machine.succeed("sync")
--    machine.crash()
--
--    # Boot and decrypt the disk
--    machine.start()
--    machine.wait_for_text("Passphrase for")
--    machine.send_chars("havfkhfrkfl\n")
--    machine.wait_for_unit("multi-user.target")
--
--    assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount")
+-    # Ensure we have successfully booted from LVM
+-    assert "(initrd)" in machine.succeed("systemd-analyze")  # booted with systemd in stage 1
+-    assert "/dev/mapper/test_vg-test_lv on / type xfs" in machine.succeed("mount")
+-    assert "hello" in machine.succeed("cat /test")
+-    ${extraCheck}
 -  '';
 +  testScript =
 +    { nodes, ... }:
 +    let
-+      toplevel = nodes.machine.system.build.toplevel;
-+      boot-luks = nodes.machine.specialisation.boot-luks.configuration.system.build.toplevel;
-+      boot-luks-custom-keymap =
-+        nodes.machine.specialisation.boot-luks-custom-keymap.configuration.system.build.toplevel;
++      boot-lvm = nodes.machine.specialisation.boot-lvm.configuration.system.build.toplevel;
 +    in
 +    # python
 +    ''
-+      # Create encrypted volume
 +      machine.wait_for_unit("multi-user.target")
-+      machine.succeed("echo -n supersecret | cryptsetup luksFormat -q --iter-time=1 /dev/vdb -")
-+      machine.succeed("echo -n supersecret | cryptsetup luksOpen -q /dev/vdb cryptroot")
-+      machine.succeed("mkfs.ext4 /dev/mapper/cryptroot")
++      # Create a VG for the root
++      ${preparationCode}
++      machine.succeed("mkfs.xfs ${mkXfsFlags} /dev/test_vg/test_lv")
++      machine.succeed("mkdir -p /mnt && mount /dev/test_vg/test_lv /mnt && echo hello > /mnt/test && umount /mnt")
 +
-+      machine.succeed("echo -n supersecret | cryptsetup luksFormat -q --iter-time=1 /dev/vdc -")
-+      machine.succeed("echo -n supersecret | cryptsetup luksOpen -q /dev/vdc cryptroot2")
-+      machine.succeed("mkfs.ext4 /dev/mapper/cryptroot2")
-+
-+      # Boot from the encrypted disk
-+      machine.succeed("${boot-luks}/bin/switch-to-configuration boot")
++      # Boot from LVM
++      machine.succeed("${boot-lvm}/bin/switch-to-configuration boot")
 +      machine.succeed("sync")
 +      machine.crash()
-+
-+      # Boot and decrypt the disk
-+      machine.start()
-+      machine.wait_for_text("Passphrase for")
-+      machine.send_chars("supersecret\n")
 +      machine.wait_for_unit("multi-user.target")
 +
-+      assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount")
-+
-+      # The new root is empty, so it has no /nix/var/nix/profiles. Without a
-+      # system profile, systemd-boot-builder finds zero generations and
-+      # bails. So we manually create the one profile link that we need.
-+      machine.succeed(
-+          "mkdir -p /nix/var/nix/profiles",
-+          "ln -sfn ${toplevel} /nix/var/nix/profiles/system-1-link",
-+          "ln -sfn system-1-link /nix/var/nix/profiles/system",
-+      )
-+
-+      # Boot from the encrypted disk with custom keymap
-+      machine.succeed("${boot-luks-custom-keymap}/bin/switch-to-configuration boot")
-+      machine.succeed("sync")
-+      machine.crash()
-+
-+      # Boot and decrypt the disk
-+      machine.start()
-+      machine.wait_for_text("Passphrase for")
-+      machine.send_chars("havfkhfrkfl\n")
-+      machine.wait_for_unit("multi-user.target")
-+
-+      assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount")
++      # Ensure we have successfully booted from LVM
++      assert "(initrd)" in machine.succeed("systemd-analyze")  # booted with systemd in stage 1
++      assert "/dev/mapper/test_vg-test_lv on / type xfs" in machine.succeed("mount")
++      assert "hello" in machine.succeed("cat /test")
++      ${extraCheck}
 +    '';
  }
