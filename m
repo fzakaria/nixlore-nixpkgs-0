@@ -1,55 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 13.0.1+security-01 -> 13.0.2
-Date: Fri, 05 Jun 2026 00:35:22 +0000
-Message-ID: <528173.patch.68654d7626e4@nixpkgs.nixlore.dev>
-In-Reply-To: <528173@nixpkgs.nixlore.dev>
-References: <528173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hassil: 3.5.0 -> 3.6.0
+Date: Fri, 05 Jun 2026 00:36:33 +0000
+Message-ID: <528172.r4432456443@nixpkgs.nixlore.dev>
+In-Reply-To: <528172@nixpkgs.nixlore.dev>
+References: <528172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528173/commits/68654d7626e4abd2f22c6fadbee7859feaae93d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528172#pullrequestreview-4432456443
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/gr/grafana/package.nix b/pkgs/by-name/gr/grafana/package.nix
-index bcf26505351c..19e9c093ff56 100644
---- a/pkgs/by-name/gr/grafana/package.nix
-+++ b/pkgs/by-name/gr/grafana/package.nix
-@@ -21,7 +21,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grafana";
--  version = "13.0.1+security-01";
-+  version = "13.0.2";
- 
-   subPackages = [
-     "pkg/cmd/grafana"
-@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
-     owner = "grafana";
-     repo = "grafana";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-v/6a0Xlj11nZ0u8xtFzw5i674rB1YV21iLCuLc5af+I=";
-+    hash = "sha256-knalINdJPFrvj6HNxWPV6wu6TSkrRvgkZjOnECOsWwU=";
-   };
- 
-   patches = [
-@@ -55,12 +55,12 @@ buildGoModule (finalAttrs: {
-   # Since this is not a dependency attribute the buildPackages has to be specified.
-   offlineCache = buildPackages.yarn-berry_4-fetcher.fetchYarnBerryDeps {
-     inherit (finalAttrs) src missingHashes patches;
--    hash = "sha256-uOl9PemVZiKwGfhLUpAAByMvt5A8JyA5qyJ6Cdl6od4=";
-+    hash = "sha256-NXDXmed2TsMQS99breDt0Ky6X2ZyuWkJ5KyKz5Apkt8=";
-   };
- 
-   disallowedRequisites = [ finalAttrs.offlineCache ];
- 
--  vendorHash = "sha256-PEGgrkTguHvqrclzvZDQ7yk6rwTKDLXdUSjeaQFnYtU=";
-+  vendorHash = "sha256-rFGwtplr+n0qgIulycNQ5L/lh4ZFoHCrYeIfbb+e/h4=";
- 
-   # Grafana seems to just set it to the latest version available
-   # nowadays.
+The PR's base branch is set to `master`, but this PR causes 1134 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
