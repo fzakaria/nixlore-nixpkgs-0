@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ci/eval/compare: mass rebuids will ping non-relevant maintainers
-Date: Thu, 04 Jun 2026 22:02:22 +0000
-Message-ID: <516896.c4626427168@nixpkgs.nixlore.dev>
-In-Reply-To: <516896@nixpkgs.nixlore.dev>
-References: <516896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] traccar: 6.15.2 -> 6.15.3
+Date: Fri, 05 Jun 2026 06:01:35 +0000
+Message-ID: <516776.c4628694150@nixpkgs.nixlore.dev>
+In-Reply-To: <516776@nixpkgs.nixlore.dev>
+References: <516776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516896#issuecomment-4626427168
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516776#issuecomment-4628694150
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is already done; the limit is 16. See https://github.com/NixOS/nixpkgs/blob/bfa83392cb94577ad995335b44ed74ea4615e847/ci/github-script/reviewers.js#L39.
+closes: https://github.com/NixOS/nixpkgs/issues/522507
