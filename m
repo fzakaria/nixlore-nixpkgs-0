@@ -1,31 +1,25 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fugit2-nvim: add gpgme as runtimeDeps
-Date: Fri, 05 Jun 2026 20:53:43 +0000
-Message-ID: <528513.r4439620167@nixpkgs.nixlore.dev>
-In-Reply-To: <528513@nixpkgs.nixlore.dev>
-References: <528513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/fuse: disable by default
+Date: Fri, 05 Jun 2026 20:56:10 +0000
+Message-ID: <528369.c4635461622@nixpkgs.nixlore.dev>
+In-Reply-To: <528369@nixpkgs.nixlore.dev>
+References: <528369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528513#pullrequestreview-4439620167
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528369#issuecomment-4635461622
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-issue: after looking at [the futgit2 FFI code](https://github.com/SuperBo/fugit2.nvim/blob/d6513bfc443470a85426ab366be591aadd444053/lua/fugit2/core/gpgme.lua#L5):
+> borgbackup (https://borgbackup.readthedocs.io/en/stable/usage/mount.html) @dotlambda @Scrumplex
 
-```lua
-local gpgme_library_path = "gpgme"
+As `borg mount` is executed interactively I don't see much of an issue here.
+
+Output from `borg mount` when `programs.fuse.enable = false;`:
+```
+On calling fusermount posix_spawn failed: No such file or directory
+posix_spawn(p)() for fusermount3 failed: No such file or directoryRuntime Error: FUSE mount failed
 ```
 
-... adding `gpgme` to the `runtimeDeps` won't be enough to fix #527382.
-This will require a `postPatch` with something like this:
-
-```bash
-substituteInPlace lua/fugit2/core/gpgme.lua \
-  --replace-fail \
-  'local gpgme_library_path = "gpgme"' \
-  'local gpgme_library_path = "${lib.getLib gpgme}/lib/libgpgme${stdenv.hostPlatform.extensions.sharedLibrary}"'
-```
-
-This means that `gpgme` isn't an optional dependency.
+I think as long as it's documented, this should be okay.
