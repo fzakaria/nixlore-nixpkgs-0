@@ -1,78 +1,30 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.azure-mgmt-containerinstance: migrate to pyproject
-Date: Fri, 05 Jun 2026 08:04:37 +0000
-Message-ID: <528250.c4629445295@nixpkgs.nixlore.dev>
-In-Reply-To: <528250@nixpkgs.nixlore.dev>
-References: <528250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cyclonedx-python-lib: 11.7.0 -> 11.8.0
+Date: Fri, 05 Jun 2026 08:05:19 +0000
+Message-ID: <528271.c4629450352@nixpkgs.nixlore.dev>
+In-Reply-To: <528271@nixpkgs.nixlore.dev>
+References: <528271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528250#issuecomment-4629445295
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528271#issuecomment-4629450352
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 528250`
-Commit: [`46bf530adaa9e9f25558b35a50be7486925371d7`](https://github.com/NixOS/nixpkgs/commit/46bf530adaa9e9f25558b35a50be7486925371d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46bf530adaa9e9f25558b35a50be7486925371d7..pull/528250/head))
-Merge: [`13ba0610028546ac1d1215a1930600386b9e75fd`](https://github.com/NixOS/nixpkgs/commit/13ba0610028546ac1d1215a1930600386b9e75fd)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27001289860
+Command: `nixpkgs-review pr 528271`
+Commit: `837bc64fe690d04dda8c27583bd769125d34ab11`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 4 packages built:
 
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- python313Packages.azure-mgmt-containerinstance
-- python313Packages.azure-mgmt-containerinstance.dist
-- python314Packages.azure-mgmt-containerinstance
-- python314Packages.azure-mgmt-containerinstance.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- python313Packages.azure-mgmt-containerinstance
-- python313Packages.azure-mgmt-containerinstance.dist
-- python314Packages.azure-mgmt-containerinstance
-- python314Packages.azure-mgmt-containerinstance.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- python313Packages.azure-mgmt-containerinstance
-- python313Packages.azure-mgmt-containerinstance.dist
-- python314Packages.azure-mgmt-containerinstance
-- python314Packages.azure-mgmt-containerinstance.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-cli.dist
-- python313Packages.azure-mgmt-containerinstance
-- python313Packages.azure-mgmt-containerinstance.dist
-- python314Packages.azure-mgmt-containerinstance
-- python314Packages.azure-mgmt-containerinstance.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
+- cyclonedx-python
+- pip-audit
+- python313Packages.cyclonedx-python-lib
+- python314Packages.cyclonedx-python-lib
