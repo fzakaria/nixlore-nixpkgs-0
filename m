@@ -1,58 +1,42 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pnpmConfigHook: add support for __structuredAttrs = true
-Date: Fri, 05 Jun 2026 17:58:09 +0000
-Message-ID: <528517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pnpmConfigHook: add support for __structuredAttrs = true
+Date: Fri, 05 Jun 2026 17:58:10 +0000
+Message-ID: <528517.patch.4fb02c0c8fec@nixpkgs.nixlore.dev>
+In-Reply-To: <528517@nixpkgs.nixlore.dev>
+References: <528517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528517/commits/4fb02c0c8fec8d241a79581c857d40977852e154
 X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When `__structuredAttrs = true`, `pnpmWorkspaces` is a bash array. As such, `for ws in $pnpmWorkspaces` only iterates over the first element.
-
-To fix it, we declare an array and then use `concatTo` to add the workspaces to that array. This is the same strategy used in `pnpmBuildHook`.
-
-See:
-
-https://github.com/NixOS/nixpkgs/blob/e8a1394ebfa6a0267ac1c26959e5672e755f6f85/pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh#L11-L12
-
-Fixes #528547.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528517
-base-commit: 472840a2d59ab151ea2064b00f480d4d7302db4b
+ .../node/fetch-pnpm-deps/pnpm-config-hook.sh        | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
+index 5cafdd6d1d8b..38f6eb97b56b 100644
+--- a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
++++ b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
+@@ -71,12 +71,13 @@ pnpmConfigHook() {
+     pnpm config set package-import-method clone-or-copy
+ 
+     echo "Installing dependencies"
+-    if [[ -n "$pnpmWorkspaces" ]]; then
+-        local IFS=" "
+-        for ws in $pnpmWorkspaces; do
+-            pnpmInstallFlags+=("--filter=$ws")
+-        done
+-    fi
++
++    local -a pnpmWorkspacesArray
++    concatTo pnpmWorkspacesArray pnpmWorkspaces
++
++    for ws in "${pnpmWorkspacesArray[@]}"; do
++        pnpmInstallFlags+=("--filter=$ws")
++    done
+ 
+     runHook prePnpmInstall
+ 
