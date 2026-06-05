@@ -1,26 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/fuse: disable by default
-Date: Fri, 05 Jun 2026 20:02:10 +0000
-Message-ID: <528369.rc3365059689@nixpkgs.nixlore.dev>
-In-Reply-To: <528369.rc3364810345@nixpkgs.nixlore.dev>
-References: <528369@nixpkgs.nixlore.dev> <528369.rc3364810345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] proton-authenticator: add maintainer
+Date: Fri, 05 Jun 2026 20:03:04 +0000
+Message-ID: <528553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528369#discussion_r3365059689
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528553
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/kubo.nix b/nixos/modules/services/network-filesystems/kubo.nix
-> @@ -333,6 +333,7 @@ in
->      boot.kernel.sysctl."net.core.wmem_max" = lib.mkDefault 7500000;
->  
->      programs.fuse = lib.mkIf (cfg.autoMount && cfg.settings.Mounts.FuseAllowOther) {
-> +      enable = true;
->        userAllowOther = true;
->      };
+Bot-based backport to `release-26.05`, triggered by a label in #527707.
 
-Updated. PTAL.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Setting anything in `FuseAllowOther` requires `programs.fuse.enable` or the config file will not get written.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528553
+base-commit: 83888082fece37b71123f4ac3b8c53f8ffa28e62
