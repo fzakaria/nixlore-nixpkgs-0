@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Thomasdezeeuw" <Thomasdezeeuw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.md-toc: fix build
-Date: Fri, 05 Jun 2026 08:45:21 +0000
-Message-ID: <527272.r4434894133@nixpkgs.nixlore.dev>
-In-Reply-To: <527272@nixpkgs.nixlore.dev>
-References: <527272@nixpkgs.nixlore.dev>
+Subject: Re: switch-to-configuration: 100% cpu usage
+Date: Fri, 05 Jun 2026 08:48:05 +0000
+Message-ID: <527469.c4629739825@nixpkgs.nixlore.dev>
+In-Reply-To: <527469@nixpkgs.nixlore.dev>
+References: <527469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527272#pullrequestreview-4434894133
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527469#issuecomment-4629739825
+X-GitHub-Login: Thomasdezeeuw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The problem might be in the following code:  https://github.com/NixOS/nixpkgs/blob/6b316287bae2ee04c9b93c8c858d930fd07d7338/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs#L1082
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+It doesn't seem to handle the possible error and instead keeps looping and trying again.
