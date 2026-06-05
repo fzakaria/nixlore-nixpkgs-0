@@ -1,80 +1,78 @@
-From: "Cathal Mullan" <contact@cathal.dev>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-lc: 1.69.0 -> 1.73.0
-Date: Fri, 05 Jun 2026 13:53:11 +0000
-Message-ID: <528433.patch.b4f4f5abffec@nixpkgs.nixlore.dev>
-In-Reply-To: <528433@nixpkgs.nixlore.dev>
-References: <528433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-mgmt-servicelinker: migrate to pyproject
+Date: Fri, 05 Jun 2026 13:54:59 +0000
+Message-ID: <528393.c4632302925@nixpkgs.nixlore.dev>
+In-Reply-To: <528393@nixpkgs.nixlore.dev>
+References: <528393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528433/commits/b4f4f5abffecd93eb9b99ca72ab59b463dd08407
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528393#issuecomment-4632302925
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-lc/package.nix | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-index 82c9506c9ca5..c4742b8d2d68 100644
---- a/pkgs/by-name/aw/aws-lc/package.nix
-+++ b/pkgs/by-name/aw/aws-lc/package.nix
-@@ -4,20 +4,23 @@
-   cmakeMinimal,
-   fetchFromGitHub,
-   ninja,
-+  rust-bindgen,
-+  rustfmt,
-   testers,
-   aws-lc,
-   nix-update-script,
-   useSharedLibraries ? !stdenv.hostPlatform.isStatic,
-+  withRustBindings ? true,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-lc";
--  version = "1.69.0";
-+  version = "1.73.0";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-lc";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ykpPbMONAJK6rEANOn0O7JfIkXPSoPXs1Zr4Bv+eXqQ=";
-+    hash = "sha256-fDDkAN/dIqcvAWCE23zveQB5ZPOAesAxSk9GRJzTDzw=";
-   };
- 
-   outputs = [
-@@ -29,10 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmakeMinimal
-     ninja
-+  ]
-+  ++ lib.optionals withRustBindings [
-+    rust-bindgen
-+    rustfmt
-   ];
- 
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_SHARED_LIBS" useSharedLibraries)
-+    (lib.cmakeBool "GENERATE_RUST_BINDINGS" withRustBindings)
-     "-GNinja"
-     "-DDISABLE_GO=ON"
-     "-DDISABLE_PERL=ON"
-@@ -54,6 +62,15 @@ stdenv.mkDerivation (finalAttrs: {
-     ]
-   );
- 
-+  postInstall = ''
-+    # Break output cycle
-+    moveToOutput lib/crypto/cmake "$dev"
-+    moveToOutput lib/ssl/cmake "$dev"
-+  ''
-+  + lib.optionalString withRustBindings ''
-+    moveToOutput share/rust "$dev"
-+  '';
-+
-   __darwinAllowLocalNetworking = true;
- 
-   passthru = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528393`
+Commit: [`76abc5fb2aad6b980ba4613f61bf588e54881223`](https://github.com/NixOS/nixpkgs/commit/76abc5fb2aad6b980ba4613f61bf588e54881223) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/76abc5fb2aad6b980ba4613f61bf588e54881223..pull/528393/head))
+Merge: [`0bd942b6a897cdb409ef2445f12f9b1a8fdc30a6`](https://github.com/NixOS/nixpkgs/commit/0bd942b6a897cdb409ef2445f12f9b1a8fdc30a6)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27015736190
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-mgmt-servicelinker
+- python313Packages.azure-mgmt-servicelinker.dist
+- python314Packages.azure-mgmt-servicelinker
+- python314Packages.azure-mgmt-servicelinker.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-mgmt-servicelinker
+- python313Packages.azure-mgmt-servicelinker.dist
+- python314Packages.azure-mgmt-servicelinker
+- python314Packages.azure-mgmt-servicelinker.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-mgmt-servicelinker
+- python313Packages.azure-mgmt-servicelinker.dist
+- python314Packages.azure-mgmt-servicelinker
+- python314Packages.azure-mgmt-servicelinker.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-mgmt-servicelinker
+- python313Packages.azure-mgmt-servicelinker.dist
+- python314Packages.azure-mgmt-servicelinker
+- python314Packages.azure-mgmt-servicelinker.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
