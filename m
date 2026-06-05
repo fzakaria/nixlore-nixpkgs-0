@@ -1,21 +1,31 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] granted: 0.38.0 -> 0.39.0
-Date: Fri, 05 Jun 2026 18:06:07 +0000
-Message-ID: <504704.r4438532569@nixpkgs.nixlore.dev>
-In-Reply-To: <504704@nixpkgs.nixlore.dev>
-References: <504704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jai-jail: init at 0.3
+Date: Fri, 05 Jun 2026 19:19:20 +0000
+Message-ID: <504873.rc3364855539@nixpkgs.nixlore.dev>
+In-Reply-To: <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
+References: <504873@nixpkgs.nixlore.dev> <504873.patch.8a642ae706d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504704#pullrequestreview-4438532569
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504873#discussion_r3364855539
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ja/jai-jail/package.nix b/pkgs/by-name/ja/jai-jail/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  pkg-config,
+> +  pandoc,
+> +  util-linux,
+> +  acl,
+> +}:
+> +
+> +gcc15Stdenv.mkDerivation (finalAttrs: {
+> +  pname = "jai";
 
-@mfournier Thank you so much for this PR, and apologies for only getting to see this today... Greatly appreciate taking the time to do this, and thank you @MiniHarinn for the review!
+As I noted before:
 
-(nit) @mfournier (or a maintainer before merging): kindly ask you to edit the PR title to `granted: 0.38.0 -> 0.39.0`.
-
-Reviewed-by: jlbribeiro <jlbribeiro@users.noreply.github.com>
+```suggestion
+  pname = "jai-jail";
+```
