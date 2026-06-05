@@ -1,27 +1,31 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "Leixb" <Leixb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nocturne: 1.2.1 -> 1.2.2
-Date: Fri, 05 Jun 2026 12:56:56 +0000
-Message-ID: <527518.c4631730695@nixpkgs.nixlore.dev>
-In-Reply-To: <527518@nixpkgs.nixlore.dev>
-References: <527518@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rustdesk
+Date: Fri, 05 Jun 2026 13:05:02 +0000
+Message-ID: <527155.c4631786080@nixpkgs.nixlore.dev>
+In-Reply-To: <527155@nixpkgs.nixlore.dev>
+References: <527155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527518#issuecomment-4631730695
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527155#issuecomment-4631786080
+X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I don't know why you are able to build it. Cache?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+It shouldn't, I built in a development machine without rustdesk.
 
-Command: `nixpkgs-review pr 527518`
-Commit: `607961ef2c9603f06438102670dde64c6c531081`
+Just tried nuking `~/.cache/nix` and the `vendor-staging` build still works:
 
----
-### `x86_64-linux`
+I attach the build log of `rustdesk.cargoDeps.vendorStaging` for reference:
+```
+NIXPKGS_ALLOW_UNFREE=1 nix build 'github:NixOS/nixpkgs/6b316287bae2ee04c9b93c8c858d930fd07d7338#rustdesk.cargoDeps.vendorStaging' --impure --rebuild -L
+```
+[rustdesk-vendor-staging.log](https://github.com/user-attachments/files/28639321/rustdesk-vendor-staging.log)
 
-  :white_check_mark: 1 package built:
+> There's also a PR already to fix the build
 
-- nocturne
+Yes, just wanted to check if a backport was needed and figure out why it broke. @theCapypara could you try the PR and confirm it fixes you issue?
+
+Either way, I'll add the backport since it's a patch release, and it shouldn't hurt.
