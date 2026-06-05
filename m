@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] factor: deploy script reports its path (fixes 0.101 compat) + setting 0.101 as the default
-Date: Fri, 05 Jun 2026 13:45:58 +0000
-Message-ID: <527945.c4632180728@nixpkgs.nixlore.dev>
-In-Reply-To: <527945@nixpkgs.nixlore.dev>
-References: <527945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport 26.05] feishin: 1.11.0 -> 1.13.0
+Date: Fri, 05 Jun 2026 13:50:50 +0000
+Message-ID: <527876.merged.1780667450@nixpkgs.nixlore.dev>
+In-Reply-To: <527876@nixpkgs.nixlore.dev>
+References: <527876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527945#issuecomment-4632180728
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527876
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build factorPackages-0_101.factor-lang.tests factorPackages-0_100.factor-lang.tests factorPackages-0_99.factor-lang.tests
+Merged into release-26.05 as 7eaeb796e36066c91884d2213060c80cc31ff8f0.
