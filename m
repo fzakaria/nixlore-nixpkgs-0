@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyworxcloud: 6.3.6 -> 6.4.0
-Date: Fri, 05 Jun 2026 07:41:18 +0000
-Message-ID: <528262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyworxcloud: 6.3.6 -> 6.4.0
+Date: Fri, 05 Jun 2026 07:41:19 +0000
+Message-ID: <528262.patch.8b00c310145e@nixpkgs.nixlore.dev>
+In-Reply-To: <528262@nixpkgs.nixlore.dev>
+References: <528262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528262/commits/8b00c310145ec3a8698cfee4db2a84685ccae2ae
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/MTrab/pyworxcloud/compare/v6.3.6...v6.4.0
 
 Changelog: https://github.com/MTrab/pyworxcloud/releases/tag/v6.4.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528262
-base-commit: 9f75d5091465ddea480c8a416f30e2a6c31c749f
+ pkgs/development/python-modules/pyworxcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyworxcloud/default.nix b/pkgs/development/python-modules/pyworxcloud/default.nix
+index 107f65847846..a4d1fc80da8f 100644
+--- a/pkgs/development/python-modules/pyworxcloud/default.nix
++++ b/pkgs/development/python-modules/pyworxcloud/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pyworxcloud";
+-  version = "6.3.6";
++  version = "6.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "MTrab";
+     repo = "pyworxcloud";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9UBtzSo+CKbY8KXERdN+Cxu+D03qf33oTrXp288Qgik=";
++    hash = "sha256-r3v9cGr3ko/ALkM56mKsPUoUv+r5hmX5hflNdyKol58=";
+   };
+ 
+   pythonRelaxDeps = [ "awsiotsdk" ];
