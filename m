@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-cli: 1.0.15433482 -> 1.0.15498356
+Subject: Re: [PATCH 0/2] python3Packages.aioaquarite: init at 0.6.1
 Date: Fri, 05 Jun 2026 08:19:28 +0000
-Message-ID: <528205.merged.1780647568@nixpkgs.nixlore.dev>
-In-Reply-To: <528205@nixpkgs.nixlore.dev>
-References: <528205@nixpkgs.nixlore.dev>
+Message-ID: <528215.merged.1780647568@nixpkgs.nixlore.dev>
+In-Reply-To: <528215@nixpkgs.nixlore.dev>
+References: <528215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528205
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528215
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5033b3f585f983a2dac2e11e0b9de1eb3e9f105f.
+Merged into master as 48cc7538c8eb1cd7ec18373dba09a7c68ad03bde.
