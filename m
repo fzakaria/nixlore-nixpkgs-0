@@ -1,158 +1,50 @@
-From: "Elliot Berman" <eberman@anduril.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cuda-modules: Allow SBSA Orin to use CUDA 13+
-Date: Fri, 05 Jun 2026 20:23:23 +0000
-Message-ID: <528562.patch.e4d4b7fa7058@nixpkgs.nixlore.dev>
-In-Reply-To: <528562@nixpkgs.nixlore.dev>
-References: <528562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nixos/kernel: use inherit instead of broad with
+Date: Fri, 05 Jun 2026 20:23:24 +0000
+Message-ID: <528563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528562/commits/e4d4b7fa70589f205bf26889967cb8ea3ae04a95
-X-GitHub-Login: elliotberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528563
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NVIDIA announced an SBSA software stack for the Jetson Orin (capability
-8.7) using CUDA 13.2 [1]. Update the redist system selection logic and
-assertions to support Orin SBSA.
+with lib; at the top of the file brings in the full lexical scope of lib. which has small performance implications on eval time.
 
-[1]: https://forums.developer.nvidia.com/t/jetpack-7-2-jetson-linux-r39-2-on-jetson-agx-orin-developer-kit-getting-started-and-feedback-thread/372156
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../cuda-modules/_cuda/lib/default.nix        |  1 +
- .../cuda-modules/_cuda/lib/redist.nix         | 34 ++++++++++++++++---
- .../cuda-modules/backendStdenv/default.nix    | 24 +++++++------
- 3 files changed, 43 insertions(+), 16 deletions(-)
-
-diff --git a/pkgs/development/cuda-modules/_cuda/lib/default.nix b/pkgs/development/cuda-modules/_cuda/lib/default.nix
-index 376abcd27f7b..53ee8a1247a3 100644
---- a/pkgs/development/cuda-modules/_cuda/lib/default.nix
-+++ b/pkgs/development/cuda-modules/_cuda/lib/default.nix
-@@ -29,6 +29,7 @@
- 
-   # See ./redist.nix for documentation.
-   inherit (import ./redist.nix { inherit _cuda lib; })
-+    _getJetsonMinSbsaCapability
-     _redistSystemIsSupported
-     getNixSystems
-     getRedistSystem
-diff --git a/pkgs/development/cuda-modules/_cuda/lib/redist.nix b/pkgs/development/cuda-modules/_cuda/lib/redist.nix
-index 3138097c1694..bee8f9fc16b9 100644
---- a/pkgs/development/cuda-modules/_cuda/lib/redist.nix
-+++ b/pkgs/development/cuda-modules/_cuda/lib/redist.nix
-@@ -108,13 +108,35 @@
-     else
-       [ ];
- 
-+  /**
-+    The lowest Jetson CUDA capability which uses the `linux-sbsa` redist (rather than `linux-aarch64`) for a given
-+    CUDA version. Jetson capabilities below this threshold use `linux-aarch64`.
-+
-+    The threshold depends on the CUDA version because NVIDIA moved Jetson onto the SBSA software stack incrementally:
-+    - CUDA 12 (JetPack 6): only Thor (10.1) is SBSA; Orin (8.7) is `linux-aarch64`.
-+    - CUDA 13 (JetPack 7.2): Orin (8.7) and Thor (11.0) are both SBSA.
-+
-+    # Type
-+
-+    ```
-+    _getJetsonMinSbsaCapability :: (cudaMajorMinorVersion :: String) -> CudaCapability
-+    ```
-+
-+    # Inputs
-+
-+    `cudaMajorMinorVersion`
-+
-+    : The major and minor version of CUDA (e.g. "12.6")
-+  */
-+  _getJetsonMinSbsaCapability =
-+    cudaMajorMinorVersion: if lib.versionAtLeast cudaMajorMinorVersion "13.0" then "8.7" else "10.1";
-+
-   /**
-     Maps a Nix system to a NVIDIA redistributable system.
- 
-     NOTE: Certain Nix systems can map to multiple NVIDIA redistributable systems. In particular, ARM systems can map to
-     either `linux-sbsa` (for server-grade ARM chips) or `linux-aarch64` (for Jetson devices). Complicating matters
--    further, as of CUDA 13.0, Jetson Thor devices use `linux-sbsa` instead of `linux-aarch64`. (It is unknown whether
--    NVIDIA plans to make the Orin series use `linux-sbsa` as well for the CUDA 13.0 release.)
-+    further, as of CUDA 13.0, Jetson Thor and Orin devices use `linux-sbsa` instead of `linux-aarch64`.
- 
-     NOTE: This function *will* be called by unsupported systems because `cudaPackages` is evaluated on all systems. As
-     such, we need to handle unsupported systems gracefully.
-@@ -189,11 +211,13 @@
-     if system == "x86_64-linux" then
-       "linux-x86_64"
-     else if system == "aarch64-linux" then
--      # If all the Jetson devices are at least 10.1 (Thor, CUDA 12.9; CUDA 13.0 and later use 11.0 for Thor), then
--      # we've got SBSA.
-+      # If all the Jetson devices are SBSA-compatible, then we've got SBSA.
-       if
-+        let
-+          sbsaJetsonCapability = _cuda.lib._getJetsonMinSbsaCapability cudaMajorMinorVersion;
-+        in
-         lib.all (
--          cap: _cuda.db.cudaCapabilityToInfo.${cap}.isJetson -> lib.versionAtLeast cap "10.1"
-+          cap: _cuda.db.cudaCapabilityToInfo.${cap}.isJetson -> lib.versionAtLeast cap sbsaJetsonCapability
-         ) cudaCapabilities
-       then
-         "linux-sbsa"
-diff --git a/pkgs/development/cuda-modules/backendStdenv/default.nix b/pkgs/development/cuda-modules/backendStdenv/default.nix
-index 762e0901f88b..b0358fa442e3 100644
---- a/pkgs/development/cuda-modules/backendStdenv/default.nix
-+++ b/pkgs/development/cuda-modules/backendStdenv/default.nix
-@@ -24,6 +24,7 @@ let
-   inherit (_cuda.lib)
-     _cudaCapabilityIsDefault
-     _cudaCapabilityIsSupported
-+    _getJetsonMinSbsaCapability
-     _mkFailedAssertionsString
-     getRedistSystem
-     mkVersionedName
-@@ -121,11 +122,12 @@ let
- 
-   assertions =
-     let
--      # Jetson devices (pre-Thor) cannot be targeted by the same binaries which target non-Jetson devices. While
-+      # Jetson devices (pre-Orin) cannot be targeted by the same binaries which target non-Jetson devices. While
-       # NVIDIA provides both `linux-aarch64` and `linux-sbsa` packages, which both target `aarch64`,
-       # they are built with different settings and cannot be mixed.
--      preThorJetsonCudaCapabilities = filter (flip versionOlder "10.1") passthruExtra.requestedJetsonCudaCapabilities;
--      postThorJetsonCudaCapabilities = filter (flip versionAtLeast "10.1") passthruExtra.requestedJetsonCudaCapabilities;
-+      sbsaJetsonCapability = _getJetsonMinSbsaCapability cudaMajorMinorVersion;
-+      preSbsaJetsonCudaCapabilities = filter (flip versionOlder sbsaJetsonCapability) passthruExtra.requestedJetsonCudaCapabilities;
-+      postSbsaJetsonCudaCapabilities = filter (flip versionAtLeast sbsaJetsonCapability) passthruExtra.requestedJetsonCudaCapabilities;
- 
-       # Remove all known capabilities from the user's list to find unrecognized capabilities.
-       unrecognizedCudaCapabilities = subtractLists allSortedCudaCapabilities passthruExtra.cudaCapabilities;
-@@ -166,25 +168,25 @@ let
-       }
-       {
-         message =
--          "Requested pre-Thor (10.1) Jetson CUDA capabilities (${toJSON preThorJetsonCudaCapabilities}) cannot be "
--          + "specified with other capabilities (${toJSON (subtractLists preThorJetsonCudaCapabilities passthruExtra.cudaCapabilities)})";
-+          "Requested pre-SBSA (${sbsaJetsonCapability}) Jetson CUDA capabilities (${toJSON preSbsaJetsonCudaCapabilities}) cannot be "
-+          + "specified with other capabilities (${toJSON (subtractLists preSbsaJetsonCudaCapabilities passthruExtra.cudaCapabilities)})";
-         assertion =
-           # If there are preThorJetsonCudaCapabilities, they must be the only requested capabilities.
--          preThorJetsonCudaCapabilities != [ ]
--          -> preThorJetsonCudaCapabilities == passthruExtra.cudaCapabilities;
-+          preSbsaJetsonCudaCapabilities != [ ]
-+          -> preSbsaJetsonCudaCapabilities == passthruExtra.cudaCapabilities;
-       }
-       {
-         message =
--          "Requested pre-Thor (10.1) Jetson CUDA capabilities (${toJSON preThorJetsonCudaCapabilities}) require "
-+          "Requested pre-SBSA (${sbsaJetsonCapability}) Jetson CUDA capabilities (${toJSON preSbsaJetsonCudaCapabilities}) require "
-           + "computed NVIDIA hostRedistSystem (${passthruExtra.hostRedistSystem}) to be linux-aarch64";
-         assertion =
--          preThorJetsonCudaCapabilities != [ ] -> passthruExtra.hostRedistSystem == "linux-aarch64";
-+          preSbsaJetsonCudaCapabilities != [ ] -> passthruExtra.hostRedistSystem == "linux-aarch64";
-       }
-       {
-         message =
--          "Requested post-Thor (10.1) Jetson CUDA capabilities (${toJSON postThorJetsonCudaCapabilities}) require "
-+          "Requested post-SBSA (${sbsaJetsonCapability}) Jetson CUDA capabilities (${toJSON postSbsaJetsonCudaCapabilities}) require "
-           + "computed NVIDIA hostRedistSystem (${passthruExtra.hostRedistSystem}) to be linux-sbsa";
--        assertion = postThorJetsonCudaCapabilities != [ ] -> passthruExtra.hostRedistSystem == "linux-sbsa";
-+        assertion = postSbsaJetsonCudaCapabilities != [ ] -> passthruExtra.hostRedistSystem == "linux-sbsa";
-       }
-     ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/528563
+base-commit: c6423821fea0f77c7644cd065cae1817a30c30b1
