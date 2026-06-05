@@ -1,36 +1,50 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blazingjj: fix build
-Date: Fri, 05 Jun 2026 20:10:21 +0000
-Message-ID: <528554.patch.4e6a8838d6d8@nixpkgs.nixlore.dev>
-In-Reply-To: <528554@nixpkgs.nixlore.dev>
-References: <528554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.15.15 -> 0.15.16
+Date: Fri, 05 Jun 2026 20:13:12 +0000
+Message-ID: <528543.c4635143714@nixpkgs.nixlore.dev>
+In-Reply-To: <528543@nixpkgs.nixlore.dev>
+References: <528543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528554/commits/4e6a8838d6d8f930523f43e01f83462f8f309c96
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528543#issuecomment-4635143714
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-skip a test that failed due to changes to `jj diff` see:
-https://github.com/NixOS/nixpkgs/pull/528347#issuecomment-4633749263
----
- pkgs/by-name/bl/blazingjj/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bl/blazingjj/package.nix b/pkgs/by-name/bl/blazingjj/package.nix
-index e399293e9b26..a8668045d26e 100644
---- a/pkgs/by-name/bl/blazingjj/package.nix
-+++ b/pkgs/by-name/bl/blazingjj/package.nix
-@@ -35,6 +35,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
-   doInstallCheck = true;
- 
-+  checkFlags = [
-+    # This tests checks the output of `jj diff`. However, `jj diff` had a change upstream making the test fail. Skip for now, until the test is updated.
-+    "--skip=commander::files::tests::get_file_diff"
-+  ];
-+
-   __structuredAttrs = true;
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528543 --package ruff --package ruff.tests`
+Commit: `38e91d642391ae2fb7fb52c5b53a26440e7af8e7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ruff
+- ruff.tests.nixos-test-driver-busybox
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ruff
+- ruff.tests.nixos-test-driver-busybox
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ruff
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ruff
