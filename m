@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] replaceVarsWith: properly set pname, version
-Date: Fri, 05 Jun 2026 09:30:04 +0000
-Message-ID: <528305.closed.1780651804@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2026 09:30:06 +0000
+Message-ID: <528305.reopened.1780651806@nixpkgs.nixlore.dev>
 In-Reply-To: <528305@nixpkgs.nixlore.dev>
 References: <528305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
