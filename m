@@ -1,17 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: 0.0.24 -> 0.0.25
-Date: Fri, 05 Jun 2026 20:00:45 +0000
-Message-ID: <528484.r4439252152@nixpkgs.nixlore.dev>
-In-Reply-To: <528484@nixpkgs.nixlore.dev>
-References: <528484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-psx: 0-unstable-2026-05-23 -> 0-unstable-2026-06-02
+Date: Fri, 05 Jun 2026 20:01:18 +0000
+Message-ID: <528548.r4439256121@nixpkgs.nixlore.dev>
+In-Reply-To: <528548@nixpkgs.nixlore.dev>
+References: <528548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528484#pullrequestreview-4439252152
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528548#pullrequestreview-4439256121
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
