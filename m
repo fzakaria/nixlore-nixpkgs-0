@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] antigravity-cli: 1.0.5 -> 1.0.6
-Date: Fri, 05 Jun 2026 16:11:22 +0000
-Message-ID: <526763.merged.1780675882@nixpkgs.nixlore.dev>
-In-Reply-To: <526763@nixpkgs.nixlore.dev>
-References: <526763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/profiles/bashless: disable importd service
+Date: Fri, 05 Jun 2026 16:19:46 +0000
+Message-ID: <526951.c4633456899@nixpkgs.nixlore.dev>
+In-Reply-To: <526951@nixpkgs.nixlore.dev>
+References: <526951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526763
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526951#issuecomment-4633456899
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8143658428cee4e0c96c208257c350004c4fd2c.
+Problem already resolved by #527976
