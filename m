@@ -1,47 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deck: 1.62.0 -> 1.62.1
-Date: Fri, 05 Jun 2026 05:08:28 +0000
-Message-ID: <528227.patch.d7dab35189f1@nixpkgs.nixlore.dev>
-In-Reply-To: <528227@nixpkgs.nixlore.dev>
-References: <528227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.azure-keyvault-nspkg: migrate to pyproject
+Date: Fri, 05 Jun 2026 05:09:40 +0000
+Message-ID: <528223.c4628418255@nixpkgs.nixlore.dev>
+In-Reply-To: <528223@nixpkgs.nixlore.dev>
+References: <528223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528227/commits/d7dab35189f161b03741c04919a29b97bf650296
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528223#issuecomment-4628418255
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deck/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/deck/package.nix b/pkgs/by-name/de/deck/package.nix
-index aef439d2f520..fa168150fb57 100644
---- a/pkgs/by-name/de/deck/package.nix
-+++ b/pkgs/by-name/de/deck/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "deck";
--  version = "1.62.0";
-+  version = "1.62.1";
- 
-   src = fetchFromGitHub {
-     owner = "Kong";
-     repo = "deck";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0XluNSLZ1yly/hfBvV9xOVROyS7dtK348fFdT2Iplsg=";
-+    hash = "sha256-14M0MTfELHvCmkGhzghXTSg1n2gl7S6a4yoGgjLfHzI=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
-   ];
- 
-   proxyVendor = true; # darwin/linux hash mismatch
--  vendorHash = "sha256-77fkJJB/aHdxX2NItiwMAyVyH/OPE7N00PSTYHG0szA=";
-+  vendorHash = "sha256-pUA8GhDX6oQ1z1VvuAZyRf0trDFip5BfqnNcc37tAng=";
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd deck \
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528223`
+Commit: [`30e80e973929c4bf2c64b30c90b7517924f581fc`](https://github.com/NixOS/nixpkgs/commit/30e80e973929c4bf2c64b30c90b7517924f581fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30e80e973929c4bf2c64b30c90b7517924f581fc..pull/528223/head))
+Merge: [`0d323339c2af4ce837cfb65124fd964d32503dfb`](https://github.com/NixOS/nixpkgs/commit/0d323339c2af4ce837cfb65124fd964d32503dfb)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26996136163
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-keyvault-nspkg
+- python313Packages.azure-keyvault-nspkg.dist
+- python314Packages.azure-keyvault-nspkg
+- python314Packages.azure-keyvault-nspkg.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-keyvault-nspkg
+- python313Packages.azure-keyvault-nspkg.dist
+- python314Packages.azure-keyvault-nspkg
+- python314Packages.azure-keyvault-nspkg.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-keyvault-nspkg
+- python313Packages.azure-keyvault-nspkg.dist
+- python314Packages.azure-keyvault-nspkg
+- python314Packages.azure-keyvault-nspkg.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.azure-keyvault-nspkg
+- python313Packages.azure-keyvault-nspkg.dist
+- python314Packages.azure-keyvault-nspkg
+- python314Packages.azure-keyvault-nspkg.dist
