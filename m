@@ -1,19 +1,37 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gonic: make mpv dependency optional
-Date: Fri, 05 Jun 2026 12:20:43 +0000
-Message-ID: <525593.r4436178717@nixpkgs.nixlore.dev>
-In-Reply-To: <525593@nixpkgs.nixlore.dev>
-References: <525593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-csp-collector: 0.0.17 -> 0.0.22
+Date: Fri, 05 Jun 2026 12:22:46 +0000
+Message-ID: <525812.c4631498620@nixpkgs.nixlore.dev>
+In-Reply-To: <525812@nixpkgs.nixlore.dev>
+References: <525812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525593#pullrequestreview-4436178717
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525812#issuecomment-4631498620
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I'm looking at the documentation, the jukebox cannot be disabled at buildtime, but can be at runtime. In that case I think your original suggestion is fine - since it's an opt-in change, it's fair to assume that users who disable it will have their instance configured appropriately. Sorry for the confusion.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: autrimpo <autrimpo@users.noreply.github.com>
+Command: `nixpkgs-review pr 525812`
+Commit: [`4e6803508679973995755e7360dd0a3eb7f0d3b5`](https://github.com/NixOS/nixpkgs/commit/4e6803508679973995755e7360dd0a3eb7f0d3b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e6803508679973995755e7360dd0a3eb7f0d3b5..pull/525812/head))
+Merge: [`dc5ed227e4b7e930069a81112629af6589ce3f51`](https://github.com/NixOS/nixpkgs/commit/dc5ed227e4b7e930069a81112629af6589ce3f51)
+
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/27014409936
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-csp-collector
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-csp-collector
