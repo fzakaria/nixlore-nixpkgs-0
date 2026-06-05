@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "msdone-lwt" <msdone-lwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc-theme: refactor
-Date: Fri, 05 Jun 2026 14:04:16 +0000
-Message-ID: <528121.r4436900706@nixpkgs.nixlore.dev>
-In-Reply-To: <528121@nixpkgs.nixlore.dev>
-References: <528121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folo: 0.6.3 -> 1.9.0
+Date: Fri, 05 Jun 2026 14:04:32 +0000
+Message-ID: <528438.closed.1780668272@nixpkgs.nixlore.dev>
+In-Reply-To: <528438@nixpkgs.nixlore.dev>
+References: <528438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528121#pullrequestreview-4436900706
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528438
+X-GitHub-Login: msdone-lwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Closed without merging.
