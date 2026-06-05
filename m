@@ -1,15 +1,17 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.simplemma: 1.1.2 -> 1.2.0
-Date: Fri, 05 Jun 2026 21:45:31 +0000
-Message-ID: <528583.c4635774264@nixpkgs.nixlore.dev>
-In-Reply-To: <528583@nixpkgs.nixlore.dev>
-References: <528583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [Backport release-26.05] nixos/tests: fix tests that use direct bootctl call to be compatible with new ESP layout
+Date: Fri, 05 Jun 2026 21:45:34 +0000
+Message-ID: <528598.r4439940312@nixpkgs.nixlore.dev>
+In-Reply-To: <528598@nixpkgs.nixlore.dev>
+References: <528598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528583#issuecomment-4635774264
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528598#pullrequestreview-4439940312
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python 3.8 and 9 dropped lots of modernization
+Approved.
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
