@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazyjj: fix build
-Date: Fri, 05 Jun 2026 20:04:58 +0000
-Message-ID: <528551.c4635076595@nixpkgs.nixlore.dev>
-In-Reply-To: <528551@nixpkgs.nixlore.dev>
-References: <528551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iio-niri: 2.0.0 -> 2.1.0
+Date: Fri, 05 Jun 2026 20:05:04 +0000
+Message-ID: <528134.merged.1780689904@nixpkgs.nixlore.dev>
+In-Reply-To: <528134@nixpkgs.nixlore.dev>
+References: <528134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528551#issuecomment-4635076595
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528134
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It might be worth it to do the same for `blazingjj` if that hasn't been done already
-
-Compiling and testing right now, PR coming up in a few minutes.
+Merged into master as 8cbd9c6e8daa9a26680c916b83ca90390f9ef757.
