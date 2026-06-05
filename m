@@ -1,83 +1,56 @@
 From: "Tristan Ross" <tristan.ross@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.luwen: 0.7.11 -> 0.8.5
-Date: Fri, 05 Jun 2026 21:40:35 +0000
-Message-ID: <528593.patch.77bdaafa0db6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] tt-smi: 3.0.30 -> 5.2.0
+Date: Fri, 05 Jun 2026 21:40:36 +0000
+Message-ID: <528593.patch.25dfa100da30@nixpkgs.nixlore.dev>
 In-Reply-To: <528593@nixpkgs.nixlore.dev>
 References: <528593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528593/commits/77bdaafa0db6075f4cb198d75fb826e7381cc1ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528593/commits/25dfa100da30e692d3d0f8cb666336eb8fe26e06
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lu/luwen/package.nix              |  1 +
- .../python-modules/pyluwen/default.nix         | 18 +++++++++---------
- 2 files changed, 10 insertions(+), 9 deletions(-)
+ pkgs/by-name/tt/tt-smi/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lu/luwen/package.nix b/pkgs/by-name/lu/luwen/package.nix
-index b4f204b5d508..35dc01452d8d 100644
---- a/pkgs/by-name/lu/luwen/package.nix
-+++ b/pkgs/by-name/lu/luwen/package.nix
-@@ -7,6 +7,7 @@
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "luwen";
-   version = "0.8.5";
+diff --git a/pkgs/by-name/tt/tt-smi/package.nix b/pkgs/by-name/tt/tt-smi/package.nix
+index 9fced72b8bfd..912e59170ec4 100644
+--- a/pkgs/by-name/tt/tt-smi/package.nix
++++ b/pkgs/by-name/tt/tt-smi/package.nix
+@@ -4,17 +4,19 @@
+   fetchFromGitHub,
+   pre-commit,
+   versionCheckHook,
++  tt-umd,
+ }:
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "tt-smi";
+-  version = "3.0.30";
++  version = "5.2.0";
+   pyproject = true;
 +  __structuredAttrs = true;
  
    src = fetchFromGitHub {
      owner = "tenstorrent";
-diff --git a/pkgs/development/python-modules/pyluwen/default.nix b/pkgs/development/python-modules/pyluwen/default.nix
-index 3afae477af77..37fc91f0dd17 100644
---- a/pkgs/development/python-modules/pyluwen/default.nix
-+++ b/pkgs/development/python-modules/pyluwen/default.nix
-@@ -7,25 +7,25 @@
-   maturin,
-   protobuf_30,
- }:
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyluwen";
--  version = "0.7.11";
-+  version = "0.8.5";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "tenstorrent";
-     repo = "luwen";
--    tag = "v${version}";
--    hash = "sha256-eQpKEeuy0mVrmu8ssAOWBcXi7zutStu+RbZOEF/IJ98=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-lY7cZ+8C0UEGGYxufl4Vi8g0L4AJFXaGqn7XE2ivTcQ=";
+     repo = "tt-smi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-C6CfcS0H3rFew/Y1uhmzICdFp1UYU7H9h3YPeAKlcbE=";
++    hash = "sha256-meDqvDvGBXx/zbHbtgLUb+Kv8LSmsu9OvYCFhmEPAdQ=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit src;
--    hash = "sha256-INzF8ORkrmPQMJbGSNm5QkfMOgE+HJ3taU1EZ9i+HJg=";
-+    inherit (finalAttrs) src;
-+    hash = "sha256-QBGXbRiBk4WIQFopq1OccmUHgx5GzR/PKhMH4Ie+fyg=";
-   };
+   build-system = with python3Packages; [
+@@ -33,8 +35,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     tt-tools-common
+     setuptools
+     tomli
++    tt-umd
+   ];
  
--  sourceRoot = "${src.name}/crates/${pname}";
-+  sourceRoot = "${finalAttrs.src.name}/bind/${finalAttrs.pname}";
- 
-   prePatch = ''
-     chmod -R u+w ../../
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-   postPatch = ''
-     cd ../$sourceRoot
-     cp --no-preserve=ownership,mode ../../Cargo.lock .
--    sed -i '0,/version = /{s/version = "*.*.*"/version = "${version}"/g}' Cargo.toml
-+    sed -i '0,/version = /{s/version = "*.*.*"/version = "${finalAttrs.version}"/g}' Cargo.toml
-   '';
- 
-   nativeBuildInputs = with rustPlatform; [
-@@ -52,4 +52,4 @@ buildPythonPackage rec {
-     maintainers = with lib.maintainers; [ RossComputerGuy ];
-     license = with lib.licenses; [ asl20 ];
-   };
--}
-+})
++  pythonRelaxDeps = [ "tt-umd" ];
++
+   nativeCheckInputs = [
+     versionCheckHook
+   ];
