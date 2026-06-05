@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.azure-keyvault: migrate to pyproject
-Date: Fri, 05 Jun 2026 08:30:16 +0000
-Message-ID: <528222.r4434816347@nixpkgs.nixlore.dev>
-In-Reply-To: <528222@nixpkgs.nixlore.dev>
-References: <528222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.google-cloud-automl: 2.19.0 -> 2.20.0
+Date: Fri, 05 Jun 2026 08:31:10 +0000
+Message-ID: <528100.merged.1780648270@nixpkgs.nixlore.dev>
+In-Reply-To: <528100@nixpkgs.nixlore.dev>
+References: <528100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528222#pullrequestreview-4434816347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528100
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 0c1b06dfa1b0c9be7ff88269bdbc8b2b97fec258.
