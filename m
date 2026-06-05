@@ -1,42 +1,28 @@
-From: "Alexandros Feuerstein" <32029275+afeuerstein@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf: only do LTO on linux
-Date: Fri, 05 Jun 2026 22:00:26 +0000
-Message-ID: <528604.patch.50e92c439d4c@nixpkgs.nixlore.dev>
-In-Reply-To: <528604@nixpkgs.nixlore.dev>
-References: <528604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.spsdk: 3.6.0 -> 3.9.0
+Date: Fri, 05 Jun 2026 22:00:52 +0000
+Message-ID: <528570.rc3365617028@nixpkgs.nixlore.dev>
+In-Reply-To: <528570.patch.0fc34fd699b9@nixpkgs.nixlore.dev>
+References: <528570@nixpkgs.nixlore.dev> <528570.patch.0fc34fd699b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528604/commits/50e92c439d4ca01d5461be3b3849c779ddccb143
-X-GitHub-Login: afeuerstein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528570#discussion_r3365617028
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librewolf-unwrapped/librewolf.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/spsdk/default.nix b/pkgs/development/python-modules/spsdk/default.nix
+> @@ -48,23 +49,24 @@
+> [...]
+> -      --replace-fail "setuptools>=72.1,<74" "setuptools" \
+> -      --replace-fail "setuptools_scm<8.2" "setuptools_scm"
+> -  '';
+> +  # postPatch = ''
+> +  #   substituteInPlace pyproject.toml \
+> +  #     --replace-fail "setuptools>=72.1,<74" "setuptools" \
+> +  #     --replace-fail "setuptools_scm<8.2" "setuptools_scm"
+> +  # '';
 
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-index 4eaa532ebe08..8db148066c60 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-+++ b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-@@ -1,4 +1,9 @@
--{ callPackage, runCommand }:
-+{
-+  callPackage,
-+  runCommand,
-+  lib,
-+  stdenv,
-+}:
- let
-   src = callPackage ./src.nix { };
- in
-@@ -14,6 +19,8 @@ rec {
-     # Flags based on discussion in https://github.com/NixOS/nixpkgs/issues/482250
-     "--disable-debug"
-     "--disable-debug-symbols"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-     "--enable-lto=thin,cross"
-   ];
- 
+```suggestion
+```
