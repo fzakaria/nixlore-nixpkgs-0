@@ -1,46 +1,30 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `concatMapAttrs` is a bad and slow function
-Date: Fri, 05 Jun 2026 23:00:14 +0000
-Message-ID: <528515.c4636248192@nixpkgs.nixlore.dev>
-In-Reply-To: <528515@nixpkgs.nixlore.dev>
-References: <528515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia-mono: use installFonts
+Date: Fri, 05 Jun 2026 23:06:25 +0000
+Message-ID: <528259.r4440351788@nixpkgs.nixlore.dev>
+In-Reply-To: <528259@nixpkgs.nixlore.dev>
+References: <528259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528515#issuecomment-4636248192
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528259#pullrequestreview-4440351788
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `mergeAttrsList`, the original function becomes _much_ better. I bumped up the list to a million elements, since both were pretty fast. The mergeAttrsList version takes 5.2 seconds, while the listToAttrs version takes 3.5 seconds. 
+Approved.
 
-Stats diff for the `mergeAttrsList` vs the `attrValues` approach:
-```json
-{
-  "attrset": {
-    "lookups": "+16666633.33%",
-    "merges": "-100%",
-    "mergeCopies": "-100%"
-  },
-  "list": {
-    "concats": false
-  },
-  "parser": {
-    "expressions": null
-  },
-  "memory": {
-    "envs": "-42.86%",
-    "list": "+200%",
-    "sets": "-71.03%",
-    "symbols": null,
-    "values": "-23.08%",
-    "total": "-53.8%"
-  },
-  "speed": {
-    "primops": "-90%",
-    "functionCalls": "-42.86%",
-    "thunksMade": "-11.11%",
-    "thunksAvoided": "-83.33%"
-  }
-}
 ```
+--- result-local
++++ result-remote
+├── stat {}
+│ @@ -1,7 +1,7 @@
+│  
+│    Size: 63        	Blocks: 8          IO Block: 4096   symbolic link
+│  Device: 259,3	Access: (0777/lrwxrwxrwx)  Uid: ( 1000/sigmanificient)   Gid: (  100/   users)
+│  
+│ -Modify: 2026-06-05 23:05:17.752862249 +0000
+│ +Modify: 2026-06-05 23:05:18.103226920 +00
+```
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
