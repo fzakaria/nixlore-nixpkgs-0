@@ -1,17 +1,38 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: reenable Hydra build
-Date: Fri, 05 Jun 2026 01:06:09 +0000
-Message-ID: <528135.c4627260416@nixpkgs.nixlore.dev>
-In-Reply-To: <528135@nixpkgs.nixlore.dev>
-References: <528135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlt: several improvements
+Date: Fri, 05 Jun 2026 01:10:48 +0000
+Message-ID: <528168.c4627278297@nixpkgs.nixlore.dev>
+In-Reply-To: <528168@nixpkgs.nixlore.dev>
+References: <528168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528135#issuecomment-4627260416
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528168#issuecomment-4627278297
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@midischwarz12 I believe such a PR would actually need to be for [nix-index](https://github.com/nix-community/nix-index), not comma itself. See also nix-community/comma#63 and nix-community/comma#94 which are closed issues about unfree packages not being found by comma.
+## `nixpkgs-review` result
 
-How would you implement nix-index without using the cache from Hydra, though?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528168`
+Commit: `a83202d1c33e32176ecb67b5999e6359515e0ef7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- flowblade
+- hikounomizu
+- kdePackages.kdenlive
+- kdePackages.mlt (qt6Packages.mlt)
+- krita
+- krita-plugin-gmic
+- krita-unwrapped
+- mlt
+- python313Packages.mlt
+- python314Packages.mlt
+- shotcut
+- synfigstudio
