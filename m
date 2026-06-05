@@ -1,13 +1,13 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.azure-mgmt-devspaces: migrate to pyproject
-Date: Fri, 05 Jun 2026 12:43:10 +0000
-Message-ID: <528384.c4631644859@nixpkgs.nixlore.dev>
-In-Reply-To: <528384@nixpkgs.nixlore.dev>
-References: <528384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.9.5 -> 0.9.6
+Date: Fri, 05 Jun 2026 12:44:46 +0000
+Message-ID: <528342.c4631654745@nixpkgs.nixlore.dev>
+In-Reply-To: <528342@nixpkgs.nixlore.dev>
+References: <528342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528384#issuecomment-4631644859
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528342#issuecomment-4631654745
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,48 +16,30 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 528384`
-Commit: [`2b4e34b47c524c3e0c77fc6c6e04e9e1c8320f45`](https://github.com/NixOS/nixpkgs/commit/2b4e34b47c524c3e0c77fc6c6e04e9e1c8320f45) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b4e34b47c524c3e0c77fc6c6e04e9e1c8320f45..pull/528384/head))
-Merge: [`60d3261fde7d9e51e05e714ffe4b1ed1d31b3f39`](https://github.com/NixOS/nixpkgs/commit/60d3261fde7d9e51e05e714ffe4b1ed1d31b3f39)
+Command: `nixpkgs-review pr 528342`
+Commit: [`44d376db3a9bd5a16246263d688524d8c2f0b996`](https://github.com/NixOS/nixpkgs/commit/44d376db3a9bd5a16246263d688524d8c2f0b996) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/44d376db3a9bd5a16246263d688524d8c2f0b996..pull/528342/head))
+Merge: [`f035c55f9b3f30d0eae928b045a077e93ff56499`](https://github.com/NixOS/nixpkgs/commit/f035c55f9b3f30d0eae928b045a077e93ff56499)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27015140401
+Logs: https://github.com/codgician/nixpkgs-review-gha/actions/runs/27015270343
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.azure-mgmt-devspaces
-- python313Packages.azure-mgmt-devspaces.dist
-- python314Packages.azure-mgmt-devspaces
-- python314Packages.azure-mgmt-devspaces.dist
+- open-webui
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.azure-mgmt-devspaces
-- python313Packages.azure-mgmt-devspaces.dist
-- python314Packages.azure-mgmt-devspaces
-- python314Packages.azure-mgmt-devspaces.dist
+- open-webui
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-mgmt-devspaces
-- python313Packages.azure-mgmt-devspaces.dist
-- python314Packages.azure-mgmt-devspaces
-- python314Packages.azure-mgmt-devspaces.dist
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.azure-mgmt-devspaces
-- python313Packages.azure-mgmt-devspaces.dist
-- python314Packages.azure-mgmt-devspaces
-- python314Packages.azure-mgmt-devspaces.dist
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
