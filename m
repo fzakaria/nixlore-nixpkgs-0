@@ -1,18 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {encfs, gencfsm}: drop
-Date: Fri, 05 Jun 2026 16:47:55 +0000
-Message-ID: <528462.c4633638488@nixpkgs.nixlore.dev>
-In-Reply-To: <528462@nixpkgs.nixlore.dev>
-References: <528462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] littlefs-fuse: drop
+Date: Fri, 05 Jun 2026 16:48:33 +0000
+Message-ID: <528445.merged.1780678113@nixpkgs.nixlore.dev>
+In-Reply-To: <528445@nixpkgs.nixlore.dev>
+References: <528445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528462#issuecomment-4633638488
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528445
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> plasma-vault LGTM assuming it builds.
-
-https://github.com/user-attachments/assets/b0e52da5-aa4d-4a10-87ec-4b625d206d57
-this is where i would put my nixpkgs-review log, if i had one. It's currently broken with Lix :(
+Merged into master as b355ae7d612ad08f622414bab7108c6f14847127.
