@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "svrana" <svrana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yaziPlugins: update on 2026-06-04
-Date: Fri, 05 Jun 2026 04:03:42 +0000
-Message-ID: <528001.merged.1780632222@nixpkgs.nixlore.dev>
-In-Reply-To: <528001@nixpkgs.nixlore.dev>
-References: <528001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctlptl: 0.9.3 -> 0.9.4
+Date: Fri, 05 Jun 2026 04:06:28 +0000
+Message-ID: <527864.r4433253973@nixpkgs.nixlore.dev>
+In-Reply-To: <527864@nixpkgs.nixlore.dev>
+References: <527864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528001
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527864#pullrequestreview-4433253973
+X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8a6b8a0b0c5ab276934ef390d9df262d71d0631.
+Approved.
+
+Reviewed-by: svrana <svrana@users.noreply.github.com>
