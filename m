@@ -1,63 +1,29 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.anyqt: migrate to pyproject
-Date: Fri, 05 Jun 2026 03:12:56 +0000
-Message-ID: <527956.c4627762395@nixpkgs.nixlore.dev>
-In-Reply-To: <527956@nixpkgs.nixlore.dev>
-References: <527956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yaziPlugins: update on 2026-06-04
+Date: Fri, 05 Jun 2026 03:58:35 +0000
+Message-ID: <528001.c4627967121@nixpkgs.nixlore.dev>
+In-Reply-To: <528001@nixpkgs.nixlore.dev>
+References: <528001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527956#issuecomment-4627762395
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528001#issuecomment-4627967121
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@XYenon wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: XYenon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: XYenon is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 527956`
-Commit: [`64aee2f5767e2245fbdbf6e19454bf3a7d900ee7`](https://github.com/NixOS/nixpkgs/commit/64aee2f5767e2245fbdbf6e19454bf3a7d900ee7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64aee2f5767e2245fbdbf6e19454bf3a7d900ee7..pull/527956/head))
-Merge: [`f7ac447a82c8cc08a74206cf0f62aa9cd4e2485e`](https://github.com/NixOS/nixpkgs/commit/f7ac447a82c8cc08a74206cf0f62aa9cd4e2485e)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/26992828633
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.anyqt
-- python313Packages.anyqt.dist
-- python314Packages.anyqt
-- python314Packages.anyqt.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.anyqt
-- python313Packages.anyqt.dist
-- python314Packages.anyqt
-- python314Packages.anyqt.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.anyqt
-- python313Packages.anyqt.dist
-- python314Packages.anyqt
-- python314Packages.anyqt.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.anyqt
-- python313Packages.anyqt.dist
-- python314Packages.anyqt
-- python314Packages.anyqt.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
