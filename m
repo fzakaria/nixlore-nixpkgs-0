@@ -1,44 +1,24 @@
-From: =?utf-8?q?Hendrik_H=C3=BCls?= <151649116+hendrik-huels@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.grafana.grafana-alloy: init at 0.2.0
-Date: Fri, 05 Jun 2026 11:39:30 +0000
-Message-ID: <528364.patch.3e0a1edf88e4@nixpkgs.nixlore.dev>
-In-Reply-To: <528364@nixpkgs.nixlore.dev>
-References: <528364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] libpng: 1.6.56 -> 1.6.58
+Date: Fri, 05 Jun 2026 11:39:44 +0000
+Message-ID: <528365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528364/commits/3e0a1edf88e45b9e20a2697434b55c0635bd545b
-X-GitHub-Login: hendrik-huels
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528365
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix         | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Bot-based backport to `staging-25.11`, triggered by a label in #528350.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 613520c114ed..ee3bfadaaa01 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2048,6 +2048,21 @@ let
- 
-       gplane.wasm-language-tools = callPackage ./gplane.wasm-language-tools { };
- 
-+      grafana.grafana-alloy = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "grafana-alloy";
-+          publisher = "grafana";
-+          version = "0.2.0";
-+          hash = "sha256-XcoiEDCPp6GzYQDhJArZBEWxSnZrSTHofIyLFegsbh0=";
-+        };
-+        meta = {
-+          changelog = "https://github.com/grafana/vscode-alloy/releases";
-+          description = "Grafana Alloy support for VSCode";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=grafana.grafana-alloy";
-+          license = lib.licenses.asl20;
-+        };
-+      };
-+
-       grapecity.gc-excelviewer = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "gc-excelviewer";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528365
+base-commit: d75964c0983b7c7639a0502103faa53b4f4083a1
