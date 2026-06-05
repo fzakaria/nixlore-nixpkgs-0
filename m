@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] par-lang: 0-unstable-2026-03-03 -> 0-unstable-2026-05-04
-Date: Fri, 05 Jun 2026 17:23:30 +0000
-Message-ID: <516938.c4633878494@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2026 20:13:05 +0000
+Message-ID: <516938.c4635142816@nixpkgs.nixlore.dev>
 In-Reply-To: <516938@nixpkgs.nixlore.dev>
 References: <516938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516938#issuecomment-4633878494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516938#issuecomment-4635142816
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`eef41a5`](https://github.com/Defelo/nixpkgs-review-gha/commit/eef41a54d59020b7a18e6a69f73a8c09ad888929))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`87df0a6`](https://github.com/Defelo/nixpkgs-review-gha/commit/87df0a6117453efacec2df5105ebf9497ba36b67))
 
 Command: `nixpkgs-review pr 516938`
 Commit: [`6525b94be5531dbf821d3d5ca049912f7308046c`](https://github.com/NixOS/nixpkgs/commit/6525b94be5531dbf821d3d5ca049912f7308046c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6525b94be5531dbf821d3d5ca049912f7308046c..pull/516938/head))
 Merge: [`c1ac5cf543525a0c63deac4560224da71f48822d`](https://github.com/NixOS/nixpkgs/commit/c1ac5cf543525a0c63deac4560224da71f48822d)
 
 Triggered by @Defelo (41747605)
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/27029481905
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/27037548064
 
 Download packages from cache:
 
