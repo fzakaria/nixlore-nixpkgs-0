@@ -1,8 +1,8 @@
 From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xlibre-xserver: init at unstable-2026-08-01
-Date: Fri, 05 Jun 2026 22:52:00 +0000
-Message-ID: <494200.reopened.1780699920@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2026 23:27:16 +0000
+Message-ID: <494200.closed.1780702036@nixpkgs.nixlore.dev>
 In-Reply-To: <494200@nixpkgs.nixlore.dev>
 References: <494200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
