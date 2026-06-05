@@ -1,15 +1,28 @@
-From: "luringens" <luringens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq: Refusing to evaluate with Electron version 39.8.10 is EOL
-Date: Fri, 05 Jun 2026 07:30:45 +0000
-Message-ID: <528213.c4629209950@nixpkgs.nixlore.dev>
-In-Reply-To: <528213@nixpkgs.nixlore.dev>
-References: <528213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.109 -> 3.1.110
+Date: Fri, 05 Jun 2026 07:30:56 +0000
+Message-ID: <528249.c4629211074@nixpkgs.nixlore.dev>
+In-Reply-To: <528249@nixpkgs.nixlore.dev>
+References: <528249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528213#issuecomment-4629209950
-X-GitHub-Login: luringens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528249#issuecomment-4629211074
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently logseq plugins break if you try to force the current version to run on a newer Electron. But there is a recent nightly release that support it, which this PR is working on: https://github.com/NixOS/nixpkgs/pull/516682
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528249`
+Commit: `52b98113779af8e62ff4765817f8716733299791`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python
