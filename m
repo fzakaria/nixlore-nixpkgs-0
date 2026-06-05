@@ -1,19 +1,28 @@
-From: "Jakob Stender Guldberg" <jakob1379@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] t3code: upgraded to v0.0.25 with new code-cursor support
-Date: Fri, 05 Jun 2026 18:11:20 +0000
-Message-ID: <528523.patch.6afb783f7f38@nixpkgs.nixlore.dev>
-In-Reply-To: <528523@nixpkgs.nixlore.dev>
-References: <528523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-deepseek: 1.0.1 -> 1.1.0
+Date: Fri, 05 Jun 2026 18:11:21 +0000
+Message-ID: <528447.c4634241315@nixpkgs.nixlore.dev>
+In-Reply-To: <528447@nixpkgs.nixlore.dev>
+References: <528447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528523/commits/6afb783f7f3886c9affffbc47fcf83dff8193ebd
-X-GitHub-Login: jakob1379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528447#issuecomment-4634241315
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528447`
+Commit: `f2815afb25e0327e7e091694f46288738fc24e6f`
 
 ---
-[nixlore: this commit changes 52760 files, too many to show as a patch.]
+### `aarch64-darwin`
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/6afb783f7f3886c9affffbc47fcf83dff8193ebd.patch
+  :white_check_mark: 2 packages built:
+
+- python313Packages.langchain-deepseek
+- python314Packages.langchain-deepseek
