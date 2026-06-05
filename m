@@ -1,15 +1,23 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/tests: fix tests that use direct bootctl call to be compatible with new ESP layout
-Date: Fri, 05 Jun 2026 20:35:40 +0000
-Message-ID: <528485.merged.1780691740@nixpkgs.nixlore.dev>
-In-Reply-To: <528485@nixpkgs.nixlore.dev>
-References: <528485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balatro: rename conflicting src attribute
+Date: Fri, 05 Jun 2026 20:36:35 +0000
+Message-ID: <528116.rc3365246435@nixpkgs.nixlore.dev>
+In-Reply-To: <528116.rc3365141502@nixpkgs.nixlore.dev>
+References: <528116@nixpkgs.nixlore.dev> <528116.rc3365141502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528485
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528116#discussion_r3365246435
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3edd10a299c60b17a6d39a39d2f4f86f66be11fa.
+> diff --git a/pkgs/by-name/ba/balatro/package.nix b/pkgs/by-name/ba/balatro/package.nix
+> @@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>              and run
+>  
+> -            nix-store --add-fixed sha256 Balatro.exe
+> +            nix-store --add-fixed sha256 Balatro-${finalAttrs.version}.exe
+
+In that case, the name in `requireFile` should change to match the actual filename.
