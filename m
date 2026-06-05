@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] kdePackages: various: split `doc` and `man` outputs (from `out`) for some applicable packages
-Date: Fri, 05 Jun 2026 20:08:01 +0000
-Message-ID: <528199.c4635101530@nixpkgs.nixlore.dev>
-In-Reply-To: <528199@nixpkgs.nixlore.dev>
-References: <528199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.0.24 -> 0.0.25
+Date: Fri, 05 Jun 2026 20:08:13 +0000
+Message-ID: <528484.c4635103524@nixpkgs.nixlore.dev>
+In-Reply-To: <528484@nixpkgs.nixlore.dev>
+References: <528484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528199#issuecomment-4635101530
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528484#issuecomment-4635103524
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the closure size impact on the graphical ISO?
+> would you mind adding the cursor dependency as well?
+> 
+> #528528
+
+I don't mind doing it, but it would likely be in a separate PR to make this PR easier to digest.
+
+So, my suggestion is, if you're trying to become a more frequent contributor to nixpkgs and want to learn the workflows, conventions, etc., you can open that PR, adding that specific functionality, and get some feedback on it.
+
+If you really just want the dependency in the wrapper, and aren't really interested in becoming a nixpkgs contributor, I can do it for you, no problem (in a separate PR).
