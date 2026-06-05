@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: refuse to wipe ESP when no generations found
-Date: Fri, 05 Jun 2026 20:37:38 +0000
-Message-ID: <528461.c4635348621@nixpkgs.nixlore.dev>
-In-Reply-To: <528461@nixpkgs.nixlore.dev>
-References: <528461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogup: 1.1.4 -> 1.2.0
+Date: Fri, 05 Jun 2026 20:39:16 +0000
+Message-ID: <528536.merged.1780691956@nixpkgs.nixlore.dev>
+In-Reply-To: <528536@nixpkgs.nixlore.dev>
+References: <528536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528461#issuecomment-4635348621
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528536
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran all the systemd-boot tests. We also do the same in Lanzaboote and it has saved us from catastropic loss during development. Merging.
+Merged into master as 94c1185ef42a06744776c4236f802092fc413591.
