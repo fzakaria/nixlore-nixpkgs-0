@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] dprint-plugins.dprint-plugin-biome: 0.12.11 -> 0.12.12
-Date: Fri, 05 Jun 2026 02:30:04 +0000
-Message-ID: <528062.c4627599104@nixpkgs.nixlore.dev>
-In-Reply-To: <528062@nixpkgs.nixlore.dev>
-References: <528062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mailpit: 1.30.0 -> 1.30.1
+Date: Fri, 05 Jun 2026 02:30:07 +0000
+Message-ID: <528187.c4627599307@nixpkgs.nixlore.dev>
+In-Reply-To: <528187@nixpkgs.nixlore.dev>
+References: <528187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528062#issuecomment-4627599104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528187#issuecomment-4627599307
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
