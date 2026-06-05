@@ -1,26 +1,50 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/prepare: qualify recommendation to retarget from nixos-*
-Date: Fri, 05 Jun 2026 18:03:48 +0000
-Message-ID: <528319.r4438485063@nixpkgs.nixlore.dev>
-In-Reply-To: <528319@nixpkgs.nixlore.dev>
-References: <528319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.babelgladeextractor: migrate to pyproject
+Date: Fri, 05 Jun 2026 18:04:22 +0000
+Message-ID: <528518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528319#pullrequestreview-4438485063
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528518
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- #515974 (Part Of)
 
-Concept SGTM now I've re-read your updated explanation. Sorry for the confusion.
+## Things done
 
-I've also not tested, but the diff LGTM. \
-LMK if you do test this on a fork, or using the local [test harness](https://github.com/NixOS/nixpkgs/tree/master/ci/github-script#readme). The changes seem fairly simple though.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Will wait a while for further input. If nothing happens after a week or so, ping me and I'll merge at a time I can monitor and react.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Thanks for the improvement!
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528518
+base-commit: 95543ad778d6f526bf8fbceb8659695a1fe6b2d2
