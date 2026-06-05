@@ -1,50 +1,58 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] filebrowser: use nodejs-slim for frontend, refactor
-Date: Fri, 05 Jun 2026 18:58:02 +0000
-Message-ID: <528537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] filebrowser: use generic builder instead buildNpmPackage for frontend
+Date: Fri, 05 Jun 2026 18:58:03 +0000
+Message-ID: <528537.patch.41320d7fa9cd@nixpkgs.nixlore.dev>
+In-Reply-To: <528537@nixpkgs.nixlore.dev>
+References: <528537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528537/commits/41320d7fa9cdc53a6c33269ee795d7ddf120b26d
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no builder for pnpm yet and the npm builder causes troubles, for now pnpm projects should stick to a minimal builder and add pnpm hooks.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528537
-base-commit: 7dafc48c91b02f143cd5e80327fb238a90214cac
+ pkgs/by-name/fi/filebrowser/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/fi/filebrowser/package.nix b/pkgs/by-name/fi/filebrowser/package.nix
+index d44983cc8e8a..3adfbf9da5f4 100644
+--- a/pkgs/by-name/fi/filebrowser/package.nix
++++ b/pkgs/by-name/fi/filebrowser/package.nix
+@@ -2,9 +2,10 @@
+   lib,
+   fetchFromGitHub,
+   buildGoModule,
+-  buildNpmPackage,
++  stdenvNoCC,
+   fetchPnpmDeps,
+   pnpmConfigHook,
++  pnpmBuildHook,
+   nodejs_24,
+   pnpm_10,
+   nix-update-script,
+@@ -21,16 +22,18 @@ let
+     hash = "sha256-/X/TztbZDC1hkRL97jkm6Ak8QmKFDMycekLl6NVPS0k=";
+   };
+ 
+-  frontend = buildNpmPackage rec {
++  frontend = stdenvNoCC.mkDerivation rec {
+     pname = "filebrowser-frontend";
+     inherit version src;
+ 
+     sourceRoot = "${src.name}/frontend";
+ 
+-    nativeBuildInputs = [ pnpm_10 ];
+-    npmConfigHook = pnpmConfigHook;
+-    npmDeps = pnpmDeps;
+-    nodejs = nodejs_24;
++    nativeBuildInputs = [
++      nodejs_24
++      pnpmConfigHook
++      pnpmBuildHook
++      pnpm_10
++    ];
+ 
+     pnpmDeps = fetchPnpmDeps {
+       inherit
