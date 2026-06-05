@@ -1,93 +1,41 @@
-From: "Xiangyan Sun" <wishstudio@gmail.com>
+From: "Eduardo Fortes" <eduardofortesr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] brlcad: reduce bext source size
-Date: Fri, 05 Jun 2026 13:56:20 +0000
-Message-ID: <528435.patch.dca03c1e851d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] irpf: 2026-1.2 -> 2026-1.3
+Date: Fri, 05 Jun 2026 13:56:21 +0000
+Message-ID: <528435.patch.4a329e09f5d9@nixpkgs.nixlore.dev>
 In-Reply-To: <528435@nixpkgs.nixlore.dev>
 References: <528435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528435/commits/dca03c1e851d013b1ce041fc62e578736cba01d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528435/commits/4a329e09f5d922a76bc7ce22a581fa27b2482ca3
 X-GitHub-Login: msdone-lwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3527189bd9d7661b90faa8bf79e0e4a8412972d8)
+(cherry picked from commit fa9569b67f46d9e8eec53bedc64b55718b228526)
 ---
- pkgs/by-name/br/brlcad/package.nix | 62 +++++++++++++++++++++++++++++-
- 1 file changed, 61 insertions(+), 1 deletion(-)
+ pkgs/by-name/ir/irpf/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/br/brlcad/package.nix b/pkgs/by-name/br/brlcad/package.nix
-index 73a9883bc26c..9629fc86897e 100644
---- a/pkgs/by-name/br/brlcad/package.nix
-+++ b/pkgs/by-name/br/brlcad/package.nix
-@@ -46,8 +46,68 @@ let
-     owner = "BRL-CAD";
-     repo = "bext";
-     rev = "f9074f84c87605f89d912069cee1b1e710ead635"; # must match brlcad_bext_init() in CMakeLists.txt
--    hash = "sha256-jCBw4aDk/bmz2Woe9qIA88mgLRRZSu7zDYM5pi3MbP8=";
-+    hash = "sha256-wOzrHiEA+IVUnchSRRUAzIwKkGWtyvnrInnADi3KgiI=";
-     fetchSubmodules = true;
-+    # remove unneeded subprojects to reduce NAR size
-+    postFetch =
-+      let
-+        subprojectsToRemove = toString [
-+          "appleseed"
-+          "astyle"
-+          "boost"
-+          "clipper2"
-+          "deflate"
-+          "eigen"
-+          "embree"
-+          "expat"
-+          "flexbison"
-+          "fmt"
-+          "gdal"
-+          "geogram"
-+          "gte"
-+          "icu"
-+          "ispc"
-+          "jpeg"
-+          "lief"
-+          "llvm"
-+          "lmdb"
-+          "lz4"
-+          "minizip-ng"
-+          "mmesh"
-+          "ncurses"
-+          "netpbm"
-+          "onetbb"
-+          "opencolorio"
-+          "opencv"
-+          "openexr"
-+          "openimageio"
-+          "openmesh"
-+          "osl"
-+          "ospray"
-+          "patchelf"
-+          "plief"
-+          "png"
-+          "poissonrecon"
-+          "proj"
-+          "pugixml"
-+          "pystring"
-+          "qt"
-+          "rkcommon"
-+          "sqlite3"
-+          "stepcode"
-+          "tiff"
-+          "tinygltf"
-+          "xerces-c"
-+          "xmltools"
-+          "yaml-cpp"
-+          "zstd"
-+        ];
-+      in
-+      ''
-+        for name in ${subprojectsToRemove}; do
-+          rm -r $out/$name
-+        done
-+      '';
-   };
+diff --git a/pkgs/by-name/ir/irpf/package.nix b/pkgs/by-name/ir/irpf/package.nix
+index c0f62e8f5ce5..219d98f0d49b 100644
+--- a/pkgs/by-name/ir/irpf/package.nix
++++ b/pkgs/by-name/ir/irpf/package.nix
+@@ -17,7 +17,7 @@ let
  in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "irpf";
+-  version = "2026-1.2";
++  version = "2026-1.3";
  
+   # https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf
+   # Para outros sistemas operacionais -> Multi
+@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     in
+     fetchzip {
+       url = "https://downloadirpf.receita.fazenda.gov.br/irpf/${year}/irpf/arquivos/IRPF${finalAttrs.version}.zip";
+-      hash = "sha256-Zw/QtmbINCV1VPz52KCxam+WFgkh8Kjz1v0e7oVeZCs=";
++      hash = "sha256-5CX+HaIfQRoeWQHvXTGBhqRAaCM7UH2Duq8+6+3Ai7o=";
+     };
+ 
+   nativeBuildInputs = [
