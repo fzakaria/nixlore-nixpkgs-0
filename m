@@ -1,13 +1,13 @@
-From: "darkone-linux" <darkone-linux@users.noreply.github.com>
+From: "flashonfire" <flashonfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oxicloud: init module
-Date: Fri, 05 Jun 2026 19:25:59 +0000
-Message-ID: <516113.rc3364886838@nixpkgs.nixlore.dev>
-In-Reply-To: <516113.patch.739df6f3e126@nixpkgs.nixlore.dev>
-References: <516113@nixpkgs.nixlore.dev> <516113.patch.739df6f3e126@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2026 20:22:58 +0000
+Message-ID: <516113.rc3365169972@nixpkgs.nixlore.dev>
+In-Reply-To: <516113.rc3364886838@nixpkgs.nixlore.dev>
+References: <516113@nixpkgs.nixlore.dev> <516113.rc3364886838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516113#discussion_r3364886838
-X-GitHub-Login: darkone-linux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516113#discussion_r3365169972
+X-GitHub-Login: flashonfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          description = "Enable per-user storage quotas.";
 > +        };
 
-Even though this option is set to `false`, the quota is enabled on my system (1 GB per user)
+Well the env var seems to be properly exported and i don't see a typo, so i'd guess it's probably an upstream issue?
