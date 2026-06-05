@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glooctl: 1.21.6 -> 1.21.7
-Date: Fri, 05 Jun 2026 18:58:33 +0000
-Message-ID: <528538.patch.e3459d0dffb4@nixpkgs.nixlore.dev>
-In-Reply-To: <528538@nixpkgs.nixlore.dev>
-References: <528538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs31: init
+Date: Fri, 05 Jun 2026 19:01:58 +0000
+Message-ID: <528448.rc3364773467@nixpkgs.nixlore.dev>
+In-Reply-To: <528448.r4438879735@nixpkgs.nixlore.dev>
+References: <528448@nixpkgs.nixlore.dev> <528448.r4438879735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528538/commits/e3459d0dffb42420726e38e889722cb2811e21eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3364773467
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glooctl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
+> @@ -86,6 +86,23 @@
+> [...]
+> +    "https://mirrors.nju.edu.cn/gnu-alpha/"
+> +    "https://mirror.marwan.ma/gnualpha/"
+> +    "https://gnu.c3sl.ufpr.br/alpha/"
+> +
+> +    # This one is the master repository, and thus it's always up-to-date
+> +    "https://alpha.gnu.org/gnu/"
+> +  ];
+> +
 
-diff --git a/pkgs/by-name/gl/glooctl/package.nix b/pkgs/by-name/gl/glooctl/package.nix
-index b41ae97b3f66..869241bdc43a 100644
---- a/pkgs/by-name/gl/glooctl/package.nix
-+++ b/pkgs/by-name/gl/glooctl/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "glooctl";
--  version = "1.21.6";
-+  version = "1.21.7";
- 
-   src = fetchFromGitHub {
-     owner = "solo-io";
-     repo = "gloo";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-KZh0ZUCZ5zUJRmt/JpfqowADrjuGgK27XoIJ/1TBgzA=";
-+    hash = "sha256-bEFf6paNWstNftUZ3YDKkZmfSp4y4Q3k64p8r1yxzw4=";
-   };
- 
-   vendorHash = "sha256-1bY+69XKEmcV+8HV2X2JYA6S9A29KbHTLaXSZbkFbhg=";
+This diff is not needed and should be deleted.
