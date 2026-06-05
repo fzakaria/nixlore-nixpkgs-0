@@ -1,35 +1,33 @@
 From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/32] kdePackages.spectacle: add `doc` & `man` outputs
-Date: Fri, 05 Jun 2026 03:11:10 +0000
-Message-ID: <528199.patch.7f348135ce97@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/32] kdePackages.bluedevil: add `doc` & `man` outputs
+Date: Fri, 05 Jun 2026 03:11:11 +0000
+Message-ID: <528199.patch.da506f0b7bf8@nixpkgs.nixlore.dev>
 In-Reply-To: <528199@nixpkgs.nixlore.dev>
 References: <528199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528199/commits/7f348135ce97103afeaf33e00c112fc8c3cbbcd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528199/commits/da506f0b7bf8216b75fe38d0ba336a3dbcc2ac5e
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/kde/plasma/spectacle/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/kde/plasma/bluedevil/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/kde/plasma/spectacle/default.nix b/pkgs/kde/plasma/spectacle/default.nix
-index 098bc2394cca..58aa6c854a0c 100644
---- a/pkgs/kde/plasma/spectacle/default.nix
-+++ b/pkgs/kde/plasma/spectacle/default.nix
-@@ -20,6 +20,12 @@ mkKdeDerivation {
-     })
-   ];
+diff --git a/pkgs/kde/plasma/bluedevil/default.nix b/pkgs/kde/plasma/bluedevil/default.nix
+index 3a6695833654..a6b514e42ff2 100644
+--- a/pkgs/kde/plasma/bluedevil/default.nix
++++ b/pkgs/kde/plasma/bluedevil/default.nix
+@@ -5,5 +5,10 @@
+ mkKdeDerivation {
+   pname = "bluedevil";
  
-+  outputs = [
++  outptus = [
 +    "out"
 +    "doc"
-+    "man"
 +  ];
 +
-   extraNativeBuildInputs = [ pkg-config ];
- 
-   extraBuildInputs = [
+   extraNativeBuildInputs = [ shared-mime-info ];
+ }
