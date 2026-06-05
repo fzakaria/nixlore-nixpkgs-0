@@ -1,87 +1,88 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] nixosTests/systemd-initrd-luks-unl0kr: replace direct bootctl call with switch-to-configuration invocation
-Date: Fri, 05 Jun 2026 21:45:04 +0000
-Message-ID: <528598.patch.6d483d3d0b30@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] nixosTests/systemd-initrd-swraid: replace direct bootctl call with switch-to-configuration invocation
+Date: Fri, 05 Jun 2026 21:45:05 +0000
+Message-ID: <528598.patch.c52f73ffa7ed@nixpkgs.nixlore.dev>
 In-Reply-To: <528598@nixpkgs.nixlore.dev>
 References: <528598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528598/commits/6d483d3d0b30886945d0836c3c194cd81aba990a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528598/commits/c52f73ffa7edc82e1e510e08bfe42d56847ac1b7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b7e08105608ebfff482d85c99226b0620429150c)
+(cherry picked from commit 395784d0ef7d118340272c22b33c897e31559537)
 ---
- nixos/tests/systemd-initrd-luks-unl0kr.nix | 54 ++++++++++++----------
- 1 file changed, 30 insertions(+), 24 deletions(-)
+ nixos/tests/systemd-initrd-swraid.nix | 52 +++++++++++++++------------
+ 1 file changed, 29 insertions(+), 23 deletions(-)
 
-diff --git a/nixos/tests/systemd-initrd-luks-unl0kr.nix b/nixos/tests/systemd-initrd-luks-unl0kr.nix
-index 6844357a729f..b48bd2d1588f 100644
---- a/nixos/tests/systemd-initrd-luks-unl0kr.nix
-+++ b/nixos/tests/systemd-initrd-luks-unl0kr.nix
-@@ -82,33 +82,39 @@ in
-       };
+diff --git a/nixos/tests/systemd-initrd-swraid.nix b/nixos/tests/systemd-initrd-swraid.nix
+index 997235ecfcd1..01fc9141997e 100644
+--- a/nixos/tests/systemd-initrd-swraid.nix
++++ b/nixos/tests/systemd-initrd-swraid.nix
+@@ -1,4 +1,4 @@
+-{ lib, pkgs, ... }:
++{ lib, ... }:
+ {
+   name = "systemd-initrd-swraid";
+ 
+@@ -41,30 +41,36 @@
+       specialisation.build-old-initrd.configuration.boot.initrd.systemd.enable = lib.mkForce false;
      };
  
 -  testScript = ''
--    machine.wait_for_unit("multi-user.target")
+-    # Create RAID
+-    machine.succeed("mdadm --create --force /dev/md0 -n 2 --level=raid1 /dev/vdb /dev/vdc --metadata=0.90 --bitmap=internal")
+-    machine.succeed("mkfs.ext4 -L testraid /dev/md0")
+-    machine.succeed("mkdir -p /mnt && mount /dev/md0 /mnt && echo hello > /mnt/test && umount /mnt")
 +  testScript =
 +    { nodes, ... }:
 +    let
-+      boot-luks = nodes.machine.specialisation.boot-luks.configuration.system.build.toplevel;
++      boot-swraid = nodes.machine.specialisation.boot-swraid.configuration.system.build.toplevel;
 +    in
 +    # python
 +    ''
-+      machine.wait_for_unit("multi-user.target")
++      # Create RAID
++      machine.succeed("mdadm --create --force /dev/md0 -n 2 --level=raid1 /dev/vdb /dev/vdc --metadata=0.90 --bitmap=internal")
++      machine.succeed("mkfs.ext4 -L testraid /dev/md0")
++      machine.succeed("mkdir -p /mnt && mount /dev/md0 /mnt && echo hello > /mnt/test && umount /mnt")
  
--    machine.succeed("echo -n ${passphrase} | cryptsetup luksFormat -q --iter-time=1 /dev/vdb -")
--    machine.succeed("echo -n ${passphrase} | cryptsetup luksOpen   -q               /dev/vdb cryptroot")
--    machine.succeed("mkfs.ext4 /dev/mapper/cryptroot")
-+      machine.succeed("echo -n ${passphrase} | cryptsetup luksFormat -q --iter-time=1 /dev/vdb -")
-+      machine.succeed("echo -n ${passphrase} | cryptsetup luksOpen   -q               /dev/vdb cryptroot")
-+      machine.succeed("mkfs.ext4 /dev/mapper/cryptroot")
- 
--    machine.succeed("echo -n ${passphrase} | cryptsetup luksFormat -q --iter-time=1 /dev/vdc -")
--    machine.succeed("echo -n ${passphrase} | cryptsetup luksOpen   -q               /dev/vdc cryptroot2")
--    machine.succeed("mkfs.ext4 /dev/mapper/cryptroot2")
-+      machine.succeed("echo -n ${passphrase} | cryptsetup luksFormat -q --iter-time=1 /dev/vdc -")
-+      machine.succeed("echo -n ${passphrase} | cryptsetup luksOpen   -q               /dev/vdc cryptroot2")
-+      machine.succeed("mkfs.ext4 /dev/mapper/cryptroot2")
- 
--    # Boot from the encrypted disk
--    machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-luks.conf")
+-    # Boot from the RAID
+-    machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-swraid.conf")
 -    machine.succeed("sync")
 -    machine.crash()
-+      # Boot from the encrypted disk
-+        machine.succeed("${boot-luks}/bin/switch-to-configuration boot")
+-    machine.wait_for_unit("multi-user.target")
++      # Boot from the RAID
++      machine.succeed("${boot-swraid}/bin/switch-to-configuration boot")
 +      machine.succeed("sync")
 +      machine.crash()
- 
--    # Boot and decrypt the disk. This part of the test is SLOW.
--    machine.start()
--    machine.wait_for_unit("unl0kr-agent.service")
--    machine.screenshot("prompt")
--    machine.send_chars("${passphrase}")
--    machine.screenshot("pw")
--    machine.send_chars("\n")
--    machine.switch_root()
--    machine.wait_for_unit("multi-user.target")
-+      # Boot and decrypt the disk. This part of the test is SLOW.
-+      machine.start()
-+      machine.wait_for_unit("unl0kr-agent.service")
-+      machine.screenshot("prompt")
-+      machine.send_chars("${passphrase}")
-+      machine.screenshot("pw")
-+      machine.send_chars("\n")
-+      machine.switch_root()
 +      machine.wait_for_unit("multi-user.target")
  
--    assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount"), "/dev/mapper/cryptroot do not appear in mountpoints list"
--    assert "/dev/mapper/cryptroot2 on /cryptroot2 type ext4" in machine.succeed("mount")
+-    # Ensure we have successfully booted from the RAID
+-    assert "(initrd)" in machine.succeed("systemd-analyze")  # booted with systemd in stage 1
+-    assert "/dev/md0 on / type ext4" in machine.succeed("mount")
+-    assert "hello" in machine.succeed("cat /test")
+-    assert "md0" in machine.succeed("cat /proc/mdstat")
++      # Ensure we have successfully booted from the RAID
++      assert "(initrd)" in machine.succeed("systemd-analyze")  # booted with systemd in stage 1
++      assert "/dev/md0 on / type ext4" in machine.succeed("mount")
++      assert "hello" in machine.succeed("cat /test")
++      assert "md0" in machine.succeed("cat /proc/mdstat")
+ 
+-    # Verify the RAID array was properly auto-detected and assembled
+-    detail = machine.succeed("mdadm --detail /dev/md0")
+-    assert "raid1" in detail, f"Expected raid1 in mdadm detail output: {detail}"
+-    assert "/dev/vdb" in detail, f"Expected /dev/vdb in array: {detail}"
+-    assert "/dev/vdc" in detail, f"Expected /dev/vdc in array: {detail}"
++      # Verify the RAID array was properly auto-detected and assembled
++      detail = machine.succeed("mdadm --detail /dev/md0")
++      assert "raid1" in detail, f"Expected raid1 in mdadm detail output: {detail}"
++      assert "/dev/vdb" in detail, f"Expected /dev/vdb in array: {detail}"
++      assert "/dev/vdc" in detail, f"Expected /dev/vdc in array: {detail}"
+ 
+-    machine.wait_for_unit("mdmonitor.service")
 -  '';
-+      assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount"), "/dev/mapper/cryptroot do not appear in mountpoints list"
-+      assert "/dev/mapper/cryptroot2 on /cryptroot2 type ext4" in machine.succeed("mount")
++      machine.wait_for_unit("mdmonitor.service")
 +    '';
  }
