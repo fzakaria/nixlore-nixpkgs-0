@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytrydan: 1.0.0 -> 1.0.1
-Date: Fri, 05 Jun 2026 08:11:14 +0000
-Message-ID: <528261.merged.1780647074@nixpkgs.nixlore.dev>
-In-Reply-To: <528261@nixpkgs.nixlore.dev>
-References: <528261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyworxcloud: 6.3.6 -> 6.4.0
+Date: Fri, 05 Jun 2026 08:12:41 +0000
+Message-ID: <528262.merged.1780647161@nixpkgs.nixlore.dev>
+In-Reply-To: <528262@nixpkgs.nixlore.dev>
+References: <528262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528262
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5eafe79cf6964496b5304590af2330c45cad9ea0.
+Merged into master as b195e7636400bdb7a52ec6c517ad8937fb0d7ffc.
