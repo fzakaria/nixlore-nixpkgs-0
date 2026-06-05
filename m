@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pappl: 1.4.10 -> 1.4.11
-Date: Fri, 05 Jun 2026 21:42:19 +0000
-Message-ID: <528597.patch.46f5fe2a356e@nixpkgs.nixlore.dev>
-In-Reply-To: <528597@nixpkgs.nixlore.dev>
-References: <528597@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] [Backport release-26.05] nixos/tests: fix tests that use direct bootctl call to be compatible with new ESP layout
+Date: Fri, 05 Jun 2026 21:44:53 +0000
+Message-ID: <528598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528597/commits/46f5fe2a356eb57b458e85a0b5e50a048005d292
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528598
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pappl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #528485.
 
-diff --git a/pkgs/by-name/pa/pappl/package.nix b/pkgs/by-name/pa/pappl/package.nix
-index 15a4ac9cf02b..5213c8b7054c 100644
---- a/pkgs/by-name/pa/pappl/package.nix
-+++ b/pkgs/by-name/pa/pappl/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pappl";
--  version = "1.4.10";
-+  version = "1.4.11";
- 
-   src = fetchFromGitHub {
-     owner = "michaelrsweet";
-     repo = "pappl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nSjJLmkM730edY+rzxY7JSvwJoQdJiW/XBBsD+TY2ys=";
-+    hash = "sha256-ai5cOyTdjIaOeLvWZBtn59dKHtaTeYZMJVdl4so1Zkc=";
-   };
- 
-   outputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528598
+base-commit: 833cb7c3fd19e9251c9d4f2fad681a1a7ba2e640
