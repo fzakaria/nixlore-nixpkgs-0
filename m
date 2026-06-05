@@ -1,54 +1,36 @@
-From: "flashonfire" <flashonfire@users.noreply.github.com>
+From: "FlashOnFire_" <flashonfire@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oxicloud: remove target-cpu=native flag to make builds more portable
-Date: Fri, 05 Jun 2026 20:52:46 +0000
-Message-ID: <528574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oxicloud: remove target-cpu=native flag to make builds more portable
+Date: Fri, 05 Jun 2026 20:52:47 +0000
+Message-ID: <528574.patch.8dea11636de1@nixpkgs.nixlore.dev>
+In-Reply-To: <528574@nixpkgs.nixlore.dev>
+References: <528574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528574/commits/8dea11636de12461aea44d8618bf479da14bb4dc
 X-GitHub-Login: flashonfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream pins `target-cpu=native`, making the binary non-portable which makes the cached binary not portable.
-Build for the generic baseline instead.
-
-Fixes #528502
-Patch from @darkone-linux
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Darkone Linux <darkone@darkone.yt>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528574
-base-commit: 63891c13cf65238fd4ae414f806a97a1f0ddc271
+ pkgs/by-name/ox/oxicloud/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ox/oxicloud/package.nix b/pkgs/by-name/ox/oxicloud/package.nix
+index fe82bef6610e..d2a5d566400f 100644
+--- a/pkgs/by-name/ox/oxicloud/package.nix
++++ b/pkgs/by-name/ox/oxicloud/package.nix
+@@ -29,6 +29,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoBuildFlags = [ "--bin=oxicloud" ];
+ 
++  postPatch = ''
++    # Upstream pins `target-cpu=native`, making the binary non-portable
++    # (breaks the binary cache). Build for the generic baseline instead.
++    rm -f .cargo/config.toml
++  '';
++
+   postInstall = ''
+     mkdir -p $out/share/oxicloud
+     cp -r static-dist $out/share/oxicloud/static
