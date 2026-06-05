@@ -1,51 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HttpRafa" <HttpRafa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ntfy-sh: 2.23.0 -> 2.24.0
-Date: Fri, 05 Jun 2026 09:42:30 +0000
-Message-ID: <528318.patch.1974596e5dce@nixpkgs.nixlore.dev>
-In-Reply-To: <528318@nixpkgs.nixlore.dev>
-References: <528318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labymod-launcher: 2.1.13 -> 3.0.1
+Date: Fri, 05 Jun 2026 09:42:49 +0000
+Message-ID: <528174.c4630172427@nixpkgs.nixlore.dev>
+In-Reply-To: <528174@nixpkgs.nixlore.dev>
+References: <528174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528318/commits/1974596e5dce9e5016fae43be530e19861210c87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528174#issuecomment-4630172427
+X-GitHub-Login: HttpRafa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nt/ntfy-sh/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/nt/ntfy-sh/package.nix b/pkgs/by-name/nt/ntfy-sh/package.nix
-index bb599013e2af..bb26ca2f89d2 100644
---- a/pkgs/by-name/nt/ntfy-sh/package.nix
-+++ b/pkgs/by-name/nt/ntfy-sh/package.nix
-@@ -18,7 +18,7 @@ buildGoModule (
-     ui = buildNpmPackage {
-       inherit (finalAttrs) src version;
-       pname = "ntfy-sh-ui";
--      npmDepsHash = "sha256-Zrukg48eo3+GfeOU690vVrbMUc6sVjIAdB5LpRtOn1M=";
-+      npmDepsHash = "sha256-ASh88vfDrR+uf4IFOjj/SK2Hb+gwSNuKQwTGYBTogXo=";
- 
-       prePatch = ''
-         cd web/
-@@ -38,16 +38,16 @@ buildGoModule (
-   in
-   {
-     pname = "ntfy-sh";
--    version = "2.23.0";
-+    version = "2.24.0";
- 
-     src = fetchFromGitHub {
-       owner = "binwiederhier";
-       repo = "ntfy";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-mNQERjVzkwrbFbgiUwZijJMoWQ30UMTgagOPFyLoISo=";
-+      hash = "sha256-ca04r8kMSAqWiEN6F36n75hy46Alb21UUtQ1/mwpQcY=";
-     };
- 
--    vendorHash = "sha256-1rFx7HCrF3JiNUCOdlvsUKDn8ugT1Ltl0JsnaP0eisE=";
-+    vendorHash = "sha256-9xrqa/eDpyzeLBMM31Q8CsRhdATB2DYkOoE/CxycgzY=";
- 
-     doCheck = false;
- 
+@NixOS/nixpkgs-merge-bot merge
