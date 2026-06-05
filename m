@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "flashonfire" <flashonfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sish: 2.22.1 -> 2.23.0
-Date: Fri, 05 Jun 2026 20:18:28 +0000
-Message-ID: <528310.merged.1780690708@nixpkgs.nixlore.dev>
-In-Reply-To: <528310@nixpkgs.nixlore.dev>
-References: <528310@nixpkgs.nixlore.dev>
+Subject: Re: oxicloud: binary is non-portable: `target-cpu=native` breaks the binary-cache contract
+Date: Fri, 05 Jun 2026 20:18:31 +0000
+Message-ID: <528502.c4635190739@nixpkgs.nixlore.dev>
+In-Reply-To: <528502@nixpkgs.nixlore.dev>
+References: <528502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528310
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528502#issuecomment-4635190739
+X-GitHub-Login: flashonfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22fee93495d03a9a11be4db7dc31dc31b2f73194.
+Nice catch, i'll open a PR to fix this
