@@ -1,65 +1,57 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] python3Packages.idasen: 0.12.0 -> 0.13.1
-Date: Fri, 05 Jun 2026 21:16:15 +0000
-Message-ID: <528587.patch.bd19bae499f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] python3Packages.idasen-ha: 2.6.5 -> 2.7.0
+Date: Fri, 05 Jun 2026 21:16:16 +0000
+Message-ID: <528587.patch.7ad8175a9fb7@nixpkgs.nixlore.dev>
 In-Reply-To: <528587@nixpkgs.nixlore.dev>
 References: <528587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528587/commits/bd19bae499f4c0dfe7d009a06d441d442cbf638e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528587/commits/7ad8175a9fb78ae36bb3202205ece0ee6cbfb955
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/newAM/idasen/compare/v0.12.0...v0.13.1
+Diff: https://github.com/abmantis/idasen-ha/compare/2.6.5...2.7.0
 
-Changelog: https://github.com/newAM/idasen/blob/v0.13.1/CHANGELOG.md
+Changelog: https://github.com/abmantis/idasen-ha/releases/tag/2.7.0
 ---
- .../python-modules/idasen/default.nix            | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/idasen-ha/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/idasen/default.nix b/pkgs/development/python-modules/idasen/default.nix
-index 6ce8f0de6883..057c975b885e 100644
---- a/pkgs/development/python-modules/idasen/default.nix
-+++ b/pkgs/development/python-modules/idasen/default.nix
-@@ -7,22 +7,22 @@
-   voluptuous,
-   pytestCheckHook,
-   pytest-asyncio,
--  poetry-core,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/idasen-ha/default.nix b/pkgs/development/python-modules/idasen-ha/default.nix
+index c16194db8176..5b9451078020 100644
+--- a/pkgs/development/python-modules/idasen-ha/default.nix
++++ b/pkgs/development/python-modules/idasen-ha/default.nix
+@@ -1,4 +1,5 @@
+ {
++  bleak-retry-connector,
+   buildPythonPackage,
+   fetchFromGitHub,
+   idasen,
+@@ -10,19 +11,22 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "idasen";
--  version = "0.12.0";
-+  version = "0.13.1";
+ buildPythonPackage rec {
+   pname = "idasen-ha";
+-  version = "2.6.5";
++  version = "2.7.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "newAM";
-     repo = "idasen";
--    tag = "v${version}";
--    hash = "sha256-TQ+DBFpG+IeZ4/dN+YKMw3AM4Dl1rpqA1kRcb3Tb3jA=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ejKfXAVvHyWIkg06XqC2pKJjpPuOgHEciPzBb/TGiSU=";
+     owner = "abmantis";
+     repo = "idasen-ha";
+     tag = version;
+-    hash = "sha256-Ksckc4aayv33Xd4tmfzCUq8e5kWPnxw7xAlPKOIlmow=";
++    hash = "sha256-1BciJ3Hox9Ky1HuNw+8jWGaMX3amAhGNTGAXqwWEDX8=";
    };
  
--  build-system = [ poetry-core ];
-+  build-system = [ setuptools ];
+   build-system = [ setuptools ];
  
-   dependencies = [
-     bleak
-@@ -41,8 +41,8 @@ buildPythonPackage rec {
-     description = "Python API and CLI for the ikea IDÅSEN desk";
-     mainProgram = "idasen";
-     homepage = "https://github.com/newAM/idasen";
--    changelog = "https://github.com/newAM/idasen/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/newAM/idasen/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ newam ];
-   };
--}
-+})
+-  dependencies = [ idasen ];
++  dependencies = [
++    bleak-retry-connector
++    idasen
++  ];
+ 
+   pythonImportsCheck = [ "idasen_ha" ];
+ 
