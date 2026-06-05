@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/18] python3Packages.mypy-boto3-kendra: 1.43.0 -> 1.43.23
-Date: Fri, 05 Jun 2026 07:20:00 +0000
-Message-ID: <528251.patch.141365bdf603@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/18] python3Packages.mypy-boto3-sagemaker: 1.43.20 -> 1.43.23
+Date: Fri, 05 Jun 2026 07:20:01 +0000
+Message-ID: <528251.patch.fb3392c5c1d8@nixpkgs.nixlore.dev>
 In-Reply-To: <528251@nixpkgs.nixlore.dev>
 References: <528251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528251/commits/141365bdf603153003c251c56353c3640ec22e01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528251/commits/fb3392c5c1d812727ed9c3e170a9f4027a8b9901
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index a635046e4052..02c577d921fd 100644
+index 02c577d921fd..24b776a6327f 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -714,8 +714,8 @@ in
-       "sha256-FM/OFQLL6E/ikP6PIFF7sMwNjBoVfufLWH99tL/B7xA=";
+@@ -1170,8 +1170,8 @@ in
+       "sha256-T+JIJpHxD7IzAwq8yxgq6zbVMj/btpbhKnylMyfFvvU=";
  
-   mypy-boto3-kendra =
--    buildMypyBoto3Package "kendra" "1.43.0"
--      "sha256-7zx7u3kh6NiBuL7O1nlbg0oxBnPSh1HMRnyTrf/AyV8=";
-+    buildMypyBoto3Package "kendra" "1.43.23"
-+      "sha256-zrQQQNejq/o1IQTpwQO2roa5RYTegdkRxPsmEEZKCFc=";
+   mypy-boto3-sagemaker =
+-    buildMypyBoto3Package "sagemaker" "1.43.20"
+-      "sha256-EAuXDoQfGv/Fk/nQfcWNt4WSHir9y0cF8vRr0yPcNqM=";
++    buildMypyBoto3Package "sagemaker" "1.43.23"
++      "sha256-1UBh6FC9qhhzBL4ede41SlHGigrKcbdexAnnMWW9XOM=";
  
-   mypy-boto3-kendra-ranking =
-     buildMypyBoto3Package "kendra-ranking" "1.43.0"
+   mypy-boto3-sagemaker-a2i-runtime =
+     buildMypyBoto3Package "sagemaker-a2i-runtime" "1.43.0"
