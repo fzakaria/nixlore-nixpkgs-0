@@ -1,27 +1,24 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs31: init
-Date: Fri, 05 Jun 2026 17:17:51 +0000
-Message-ID: <528448.rc3364230201@nixpkgs.nixlore.dev>
-In-Reply-To: <528448.rc3364054517@nixpkgs.nixlore.dev>
-References: <528448@nixpkgs.nixlore.dev> <528448.rc3364054517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] lima-full: 2.1.1 -> 2.1.2
+Date: Fri, 05 Jun 2026 17:22:56 +0000
+Message-ID: <528501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3364230201
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528501
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-> @@ -105,6 +120,14 @@ let
-> [...]
->  in
->  {
-> +  emacs31 = import ./make-emacs.nix (mkArgs {
-> +    pname = "emacs";
-> +    version = "31.0.90";
-> +    variant = "prerelease";
-> +    rev = "emacs-31.0.90";
-> +    hash = "sha256-Kptar2/yVZSX41AVYnFiFa3Znbw+Kui7lskwTBEa4Rk=";
+Bot-based backport to `release-26.05`, triggered by a label in #526749.
 
-The key is to add `--unpack` because `fetchzip` hash the unpacked dir.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528501
+base-commit: f95d2fb869d0128ad5b39be61a0fda6b963f979f
