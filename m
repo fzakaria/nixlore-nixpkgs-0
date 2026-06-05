@@ -1,15 +1,18 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlar: drop
-Date: Fri, 05 Jun 2026 16:47:51 +0000
-Message-ID: <528353.merged.1780678071@nixpkgs.nixlore.dev>
-In-Reply-To: <528353@nixpkgs.nixlore.dev>
-References: <528353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {encfs, gencfsm}: drop
+Date: Fri, 05 Jun 2026 16:47:55 +0000
+Message-ID: <528462.c4633638488@nixpkgs.nixlore.dev>
+In-Reply-To: <528462@nixpkgs.nixlore.dev>
+References: <528462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528353
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528462#issuecomment-4633638488
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f714b89ac447ac170b2cb26dda78e9baf01ca8d8.
+> plasma-vault LGTM assuming it builds.
+
+https://github.com/user-attachments/assets/b0e52da5-aa4d-4a10-87ec-4b625d206d57
+this is where i would put my nixpkgs-review log, if i had one. It's currently broken with Lix :(
