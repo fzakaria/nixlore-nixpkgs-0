@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.pypdf: 6.10.2 -> 6.12.2
-Date: Fri, 05 Jun 2026 06:17:56 +0000
-Message-ID: <528237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pypdf: 6.10.2 -> 6.12.2
+Date: Fri, 05 Jun 2026 06:17:57 +0000
+Message-ID: <528237.patch.801f759e6927@nixpkgs.nixlore.dev>
+In-Reply-To: <528237@nixpkgs.nixlore.dev>
+References: <528237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528237/commits/801f759e6927f8547f913026e51bfc0654293a9d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526527.
+Diff: https://github.com/py-pdf/pypdf/compare/6.10.2...6.12.2
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/py-pdf/pypdf/blob/6.12.2/CHANGELOG.md
+(cherry picked from commit ce8db96ab06bfff062587d1171660af37e93e364)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528237
-base-commit: f44602cdc2b7f9ad71055973a106f060385ff7ce
+ pkgs/development/python-modules/pypdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
+index dc6123994982..c31050919373 100644
+--- a/pkgs/development/python-modules/pypdf/default.nix
++++ b/pkgs/development/python-modules/pypdf/default.nix
+@@ -23,7 +23,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pypdf";
+-  version = "6.10.2";
++  version = "6.12.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     tag = version;
+     # fetch sample files used in tests
+     fetchSubmodules = true;
+-    hash = "sha256-f7U9kZrAnUHv0nBrcHI+Otd49jIJz0d1uWRHymWJnYo=";
++    hash = "sha256-rRvRAasPgE5nCChYJYB9olSE3RWmztYSJoAbmh+a3Q0=";
+   };
+ 
+   outputs = [
