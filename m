@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] procps: split outputs (`out`, `dev`, `man`, `doc`)
-Date: Fri, 05 Jun 2026 04:04:30 +0000
-Message-ID: <528209.closed.1780632270@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2026 04:04:31 +0000
+Message-ID: <528209.reopened.1780632271@nixpkgs.nixlore.dev>
 In-Reply-To: <528209@nixpkgs.nixlore.dev>
 References: <528209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
