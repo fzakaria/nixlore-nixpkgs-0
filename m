@@ -1,51 +1,55 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "msdone-lwt" <msdone-lwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dezoomify-rs: 2.15.0 -> 2.16.0
-Date: Fri, 05 Jun 2026 14:00:02 +0000
-Message-ID: <528427.c4632376304@nixpkgs.nixlore.dev>
-In-Reply-To: <528427@nixpkgs.nixlore.dev>
-References: <528427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] folo: 0.6.3 -> 1.9.0
+Date: Fri, 05 Jun 2026 14:01:14 +0000
+Message-ID: <528438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528427#issuecomment-4632376304
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528438
+X-GitHub-Login: msdone-lwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- Version number: 0.6.3 -> 1.9.0
+- Git tag formatting change: `v${version}` -> `desktop/v${version}`
+- Source hash update
+- pnpmDeps hash update
+- Environment variable updates (API URLs and Firebase configuration)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 528427`
-Commit: [`c9e375b23c6ec7d7ce470b3f83c0db74e14ab294`](https://github.com/NixOS/nixpkgs/commit/c9e375b23c6ec7d7ce470b3f83c0db74e14ab294) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9e375b23c6ec7d7ce470b3f83c0db74e14ab294..pull/528427/head))
-Merge: [`6c67ace89a87738d0edfbbf119c2f3a8a1291599`](https://github.com/NixOS/nixpkgs/commit/6c67ace89a87738d0edfbbf119c2f3a8a1291599)
+## Description
+Update folo (formerly Follow) from 0.6.3 to 1.9.0.
 
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/27018238682
+This major version bump includes:
+- Upgraded AI summaries to Kimi model
+- Enhanced Obsidian plugin support
+- Improved mark-read functionality with batched updates
+- Multiple bug fixes for context menus, timeline pagination, and unread badges
+- Infrastructure: OTA-backed download delivery
+
+Full changelog: https://github.com/RSSNext/Folo/releases/tag/desktop/v1.9.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests in nixos/tests.
+  - [ ] Package tests at `passthru.tests`.
+  - [ ] Tests in lib/tests or pkgs/test for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+- [ ] Follows the automation/AI policy.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dezoomify-rs
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dezoomify-rs
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- dezoomify-rs
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- dezoomify-rs
+GitHub: https://github.com/NixOS/nixpkgs/pull/528438
+base-commit: 6b316287bae2ee04c9b93c8c858d930fd07d7338
