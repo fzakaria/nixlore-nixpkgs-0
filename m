@@ -1,27 +1,24 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: 0.0.24 -> 0.0.25
-Date: Fri, 05 Jun 2026 17:32:31 +0000
-Message-ID: <528484.rc3364312922@nixpkgs.nixlore.dev>
-In-Reply-To: <528484.rc3363912680@nixpkgs.nixlore.dev>
-References: <528484@nixpkgs.nixlore.dev> <528484.rc3363912680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] git: fix cross compilation
+Date: Fri, 05 Jun 2026 17:32:48 +0000
+Message-ID: <528509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528484#discussion_r3364312922
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528509
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
-> @@ -143,54 +104,72 @@ stdenv.mkDerivation (
-> [...]
-> -      done
-> +      node scripts/update-release-package-versions.ts ${finalAttrs.version}
-> +
-> +      export npm_config_nodedir=${nodejs}
-> +      export ELECTRON_SKIP_BINARY_DOWNLOAD=1
-> +      pnpm rebuild --pending "''${pnpmInstallFlags[@]}"
-> +
-> +      pnpm vp run \
+Bot-based backport to `release-26.05`, triggered by a label in #526197.
 
-Also done! Had to do some shenanigans with `pnpmWorkspaces` because `pnpmConfigHook` doesn't support structuredAttrs, but `pnpmBuildHook` does...
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528509
+base-commit: f95d2fb869d0128ad5b39be61a0fda6b963f979f
