@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] kdePackages: various: split `doc` and `man` outputs (from `out`) for some applicable packages
-Date: Fri, 05 Jun 2026 22:38:56 +0000
-Message-ID: <528199.c4636128625@nixpkgs.nixlore.dev>
-In-Reply-To: <528199@nixpkgs.nixlore.dev>
-References: <528199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpmConfigHook: add support for __structuredAttrs = true
+Date: Fri, 05 Jun 2026 22:39:16 +0000
+Message-ID: <528517.c4636130494@nixpkgs.nixlore.dev>
+In-Reply-To: <528517@nixpkgs.nixlore.dev>
+References: <528517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528199#issuecomment-4636128625
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528517#issuecomment-4636130494
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Look, I understand what the PR is doing. What I don't understand is how much closure size we'll be gaining for the additional maintenance costs. The ISO is a good proxy for that, because it is 1) fairly large and 2) compressed.
+I've verified that the tests pass for `pnpm_{9,10,11,10_29_2}`. They don't work with `pnpm_8`, but that's because the lockfile version is 9.0. This is not relevant, though, because the tests use `pnpm`, which currently is an alias for `pnpm_11`.
+
+I'm happy with this PR as-is. If you have any further feedback/questions, let me know!
