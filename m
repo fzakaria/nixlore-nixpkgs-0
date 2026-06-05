@@ -1,34 +1,29 @@
-From: "Tim Schumacher" <timschumi@gmx.de>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik: Reenable upstream package checks
-Date: Fri, 05 Jun 2026 16:17:34 +0000
-Message-ID: <528489.patch.4205569e2830@nixpkgs.nixlore.dev>
-In-Reply-To: <528489@nixpkgs.nixlore.dev>
-References: <528489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.0.24 -> 0.0.25
+Date: Fri, 05 Jun 2026 16:18:03 +0000
+Message-ID: <528484.rc3363924091@nixpkgs.nixlore.dev>
+In-Reply-To: <528484.rc3363887529@nixpkgs.nixlore.dev>
+References: <528484@nixpkgs.nixlore.dev> <528484.rc3363887529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528489/commits/4205569e283098ffb032919ba9f15d4c53286dff
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528484#discussion_r3363924091
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those appear to have been disabled in
-c3c876462b1884d77e7b3d41740b07977a27c1e6 with no clear indication of
-why.
----
- pkgs/by-name/tr/traefik/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+> @@ -143,54 +104,72 @@ stdenv.mkDerivation (
+> [...]
+> +      inherit (finalAttrs)
+> +        pname
+> +        version
+> +        src
+> +        pnpmWorkspaces
+> +        ;
+> +
+> +      fetcherVersion = 3;
 
-diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
-index 121f91e360aa..e2491a289edd 100644
---- a/pkgs/by-name/tr/traefik/package.nix
-+++ b/pkgs/by-name/tr/traefik/package.nix
-@@ -36,8 +36,6 @@ buildGo125Module (finalAttrs: {
-     ldflags+=" -X github.com/traefik/traefik/v${lib.versions.major finalAttrs.version}/pkg/version.Codename=$CODENAME"
-   '';
- 
--  doCheck = false;
--
-   passthru.tests = {
-     inherit (nixosTests) traefik;
-   };
+The Nixpkgs Reference Manual states that new packages should use version 3. Version 4 is not even documented there. https://nixos.org/manual/nixpkgs/unstable/#javascript-pnpm-fetcherVersion
+
+Is this a lack of documentation in the manual?
