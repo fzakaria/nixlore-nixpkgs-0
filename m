@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.30.0 -> 1.30.1
-Date: Fri, 05 Jun 2026 02:02:11 +0000
-Message-ID: <528049.c4627483480@nixpkgs.nixlore.dev>
-In-Reply-To: <528049@nixpkgs.nixlore.dev>
-References: <528049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.anyqt: migrate to pyproject
+Date: Fri, 05 Jun 2026 02:41:49 +0000
+Message-ID: <527956.rc3360023156@nixpkgs.nixlore.dev>
+In-Reply-To: <527956.rc3359310314@nixpkgs.nixlore.dev>
+References: <527956@nixpkgs.nixlore.dev> <527956.rc3359310314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528049#issuecomment-4627483480
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527956#discussion_r3360023156
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #528187
+> diff --git a/pkgs/development/python-modules/anyqt/default.nix b/pkgs/development/python-modules/anyqt/default.nix
+
+I actually found a better way to make this work, just need some setup in `preCheck`.
