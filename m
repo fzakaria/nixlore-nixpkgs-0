@@ -1,19 +1,24 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waydroid-helper: {0.2.7 -> 0.2.9, bump to fuse3}
-Date: Fri, 05 Jun 2026 10:40:53 +0000
-Message-ID: <528340.r4435590935@nixpkgs.nixlore.dev>
-In-Reply-To: <528340@nixpkgs.nixlore.dev>
-References: <528340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bootstrap rust
+Date: Fri, 05 Jun 2026 10:41:01 +0000
+Message-ID: <528074.rc3362090521@nixpkgs.nixlore.dev>
+In-Reply-To: <528074.patch.b4e0d9b9dbf5@nixpkgs.nixlore.dev>
+References: <528074@nixpkgs.nixlore.dev> <528074.patch.b4e0d9b9dbf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528340#pullrequestreview-4435590935
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528074#discussion_r3362090521
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/mrustc/bootstrap.nix b/pkgs/development/compilers/mrustc/bootstrap.nix
+> @@ -18,11 +18,21 @@
+>  }:
+>  
+>  let
+> -  mrustcTargetVersion = "1.54";
+> -  rustcVersion = "1.54.0";
+> +  # rustc 1.90 is built with LLVM 21 (matches Nixpkgs' default llvmPackages).
 
-Will this actually work? waydroid-helper seems to call ``fusermount`` https://github.com/waydroid-helper/waydroid-helper/blob/ef27e407ef1cd158ae4b03e21a3892c256f4ba23/waydroid_helper/tools/mount_service.py#L77 
-
-but fuse3 provides it as ``fusermount3``
+"matches Nixpkgs' default llvmPackages" might be true now, but I'm very wary of adding this sort of comment unless there's some reason we think either (a) it's going to be true indefinitely or (b) if and when it changes, there's something to make sure we update this comment.
