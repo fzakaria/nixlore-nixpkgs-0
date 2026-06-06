@@ -1,79 +1,52 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bencode-py: migrate to pyproject
-Date: Sat, 06 Jun 2026 09:35:28 +0000
-Message-ID: <528730.c4638135195@nixpkgs.nixlore.dev>
-In-Reply-To: <528730@nixpkgs.nixlore.dev>
-References: <528730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.DBI: 1.644 -> 1.648
+Date: Sat, 06 Jun 2026 09:36:19 +0000
+Message-ID: <528741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528730#issuecomment-4638135195
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528741
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes CVE-2026-9698
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+https://metacpan.org/release/HMBRAND/DBI-1.648/source/ChangeLog
 
-Command: `nixpkgs-review pr 528730`
-Commit: [`032ba37a5d12a309b67bdf8de5ff7e751f54289e`](https://github.com/NixOS/nixpkgs/commit/032ba37a5d12a309b67bdf8de5ff7e751f54289e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/032ba37a5d12a309b67bdf8de5ff7e751f54289e..pull/528730/head))
-Merge: [`93f521fa096bcb0c0a0c219a580a30cac2a50254`](https://github.com/NixOS/nixpkgs/commit/93f521fa096bcb0c0a0c219a580a30cac2a50254)
+## Things done
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27058657326
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 8 packages built:
-
-- pyrosimple
-- pyrosimple.dist
-- python313Packages.bencode-py
-- python313Packages.bencode-py.dist
-- python314Packages.bencode-py
-- python314Packages.bencode-py.dist
-- qbit-manage
-- qbit-manage.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- pyrosimple
-- pyrosimple.dist
-- python313Packages.bencode-py
-- python313Packages.bencode-py.dist
-- python314Packages.bencode-py
-- python314Packages.bencode-py.dist
-- qbit-manage
-- qbit-manage.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- pyrosimple
-- pyrosimple.dist
-- python313Packages.bencode-py
-- python313Packages.bencode-py.dist
-- python314Packages.bencode-py
-- python314Packages.bencode-py.dist
-- qbit-manage
-- qbit-manage.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- pyrosimple
-- pyrosimple.dist
-- python313Packages.bencode-py
-- python313Packages.bencode-py.dist
-- python314Packages.bencode-py
-- python314Packages.bencode-py.dist
-- qbit-manage
-- qbit-manage.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/528741
+base-commit: c35e2ad7c76e709260fb452028a8ab7b6124ad48
