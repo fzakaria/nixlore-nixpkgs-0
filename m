@@ -1,47 +1,60 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.base36: migrate to pyproject
-Date: Sat, 06 Jun 2026 08:02:44 +0000
-Message-ID: <528695.patch.6f64e7b1aa9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.base36: modernize
+Date: Sat, 06 Jun 2026 08:02:45 +0000
+Message-ID: <528695.patch.5c3201bd2940@nixpkgs.nixlore.dev>
 In-Reply-To: <528695@nixpkgs.nixlore.dev>
 References: <528695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528695/commits/6f64e7b1aa9a5a7fd1f61b7dfeed508c1b71b741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528695/commits/5c3201bd2940482a29e7c90edbb3cdaf1b05dbb5
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/base36/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/base36/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/base36/default.nix b/pkgs/development/python-modules/base36/default.nix
-index e1fd894a2922..ff9d22aa24ea 100644
+index ff9d22aa24ea..429938a554e7 100644
 --- a/pkgs/development/python-modules/base36/default.nix
 +++ b/pkgs/development/python-modules/base36/default.nix
-@@ -2,13 +2,14 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
+@@ -6,24 +6,26 @@
    pytestCheckHook,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "base36";
    version = "0.1.1";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchFromGitHub {
      owner = "tonyseek";
-@@ -17,6 +18,8 @@ buildPythonPackage rec {
-     sha256 = "076nmk9s0zkmgs2zqzkaqij5cmzhf4mrhivbb9n6cvz52i1mppr5";
+     repo = "python-base36";
+-    rev = "v${version}";
+-    sha256 = "076nmk9s0zkmgs2zqzkaqij5cmzhf4mrhivbb9n6cvz52i1mppr5";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Jd9bQxTlb2ZsWmtHmCtx8FdWZMRqfvyFfnV+oNOs1hw=";
    };
  
-+  build-system = [ setuptools ];
-+
+   build-system = [ setuptools ];
+ 
    postPatch = ''
      substituteInPlace setup.cfg \
-       --replace "[pytest]" "[tool:pytest]" \
+-      --replace "[pytest]" "[tool:pytest]" \
+-      --replace "--pep8 --cov" ""
++      --replace-fail "[pytest]" "[tool:pytest]" \
++      --replace-fail "--pep8 --cov" ""
+   '';
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+@@ -37,4 +39,4 @@ buildPythonPackage rec {
+     license = with lib.licenses; [ mit ];
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
