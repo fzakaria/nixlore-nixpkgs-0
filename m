@@ -1,33 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.dart-code.flutter: 3.134.0 -> 3.136.0
-Date: Sat, 06 Jun 2026 15:10:23 +0000
-Message-ID: <528834.patch.bd9fecab9182@nixpkgs.nixlore.dev>
-In-Reply-To: <528834@nixpkgs.nixlore.dev>
-References: <528834@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.bottleneck: re-enable previously-disabled tests
+Date: Sat, 06 Jun 2026 15:10:24 +0000
+Message-ID: <528833.patch.6874b4a20df5@nixpkgs.nixlore.dev>
+In-Reply-To: <528833@nixpkgs.nixlore.dev>
+References: <528833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528834/commits/bd9fecab918245e313e47b3a2ec6d79f1b009d37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528833/commits/6874b4a20df56ed9268db249144ded5f6d75aefc
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/bottleneck/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 0c4749f7a520..84d0232d006c 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1215,8 +1215,8 @@ let
-         mktplcRef = {
-           name = "flutter";
-           publisher = "dart-code";
--          version = "3.134.0";
--          hash = "sha256-wWANxBh9Tg3VkfbcrR0NgOIC8cpeZJCNfOevT7E4zKY=";
-+          version = "3.136.0";
-+          hash = "sha256-RK493qHjEK/k8oy/OIzO3bvNnFo+ZftQhZMIAmBCaJk=";
-         };
+diff --git a/pkgs/development/python-modules/bottleneck/default.nix b/pkgs/development/python-modules/bottleneck/default.nix
+index 0fc0f176ea4e..9d655d87f282 100644
+--- a/pkgs/development/python-modules/bottleneck/default.nix
++++ b/pkgs/development/python-modules/bottleneck/default.nix
+@@ -33,8 +33,6 @@ buildPythonPackage (finalAttrs: {
+   preCheck = "pushd $out";
+   postCheck = "popd";
  
-         meta.license = lib.licenses.mit;
+-  disabledTests = [ "test_make_c_files" ];
+-
+   pythonImportsCheck = [ "bottleneck" ];
+ 
+   meta = {
