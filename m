@@ -1,47 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosign: 3.0.6 -> 3.1.1
-Date: Sat, 06 Jun 2026 12:47:45 +0000
-Message-ID: <528787.patch.a51221bbc9a2@nixpkgs.nixlore.dev>
-In-Reply-To: <528787@nixpkgs.nixlore.dev>
-References: <528787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.trackpy: migrate to pyproject
+Date: Sat, 06 Jun 2026 12:47:47 +0000
+Message-ID: <528778.c4638625129@nixpkgs.nixlore.dev>
+In-Reply-To: <528778@nixpkgs.nixlore.dev>
+References: <528778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528787/commits/a51221bbc9a2440f91f47a4fc28ce01388f4806f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528778#issuecomment-4638625129
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosign/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cosign/package.nix b/pkgs/by-name/co/cosign/package.nix
-index 92a57b76eb3f..3f8b82bf9771 100644
---- a/pkgs/by-name/co/cosign/package.nix
-+++ b/pkgs/by-name/co/cosign/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cosign";
--  version = "3.0.6";
-+  version = "3.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = "cosign";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Flvi+dVb9RcaS5f1X8A8kevfzNbiSyglEYfJfievVfM=";
-+    hash = "sha256-DOsGLU6W0JrUGpthILTZfKv3fC45SlIXkvt+idUn5Tc=";
-   };
- 
-   buildInputs = lib.optional (stdenv.hostPlatform.isLinux && pivKeySupport) (lib.getDev pcsclite);
-@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
-     installShellFiles
-   ];
- 
--  vendorHash = "sha256-q9dB54s9LD0klbDW8bWlXmFzPIPrFBcWJrhYRkyKTp0=";
-+  vendorHash = "sha256-AeVvp+6iKiTZ4dWy5kjAS2njI3IU+ANgTdUxOFcihSg=";
- 
-   subPackages = [
-     "cmd/cosign"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528778`
+Commit: [`53813bc60361b1e3b4e26e52b9b2ca33e5ab605e`](https://github.com/NixOS/nixpkgs/commit/53813bc60361b1e3b4e26e52b9b2ca33e5ab605e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/53813bc60361b1e3b4e26e52b9b2ca33e5ab605e..pull/528778/head))
+Merge: [`34338e93462afa957ce6f499ee5cbdc026e6e9fb`](https://github.com/NixOS/nixpkgs/commit/34338e93462afa957ce6f499ee5cbdc026e6e9fb)
+
+Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/27062440774
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.trackpy
+- python314Packages.trackpy
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.trackpy
+- python314Packages.trackpy
