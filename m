@@ -1,49 +1,65 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matterjs-server: add myself as a maintainer
-Date: Sat, 06 Jun 2026 16:01:26 +0000
-Message-ID: <528858.patch.cfad978796f5@nixpkgs.nixlore.dev>
-In-Reply-To: <528858@nixpkgs.nixlore.dev>
-References: <528858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.brunt: migrate to pyproject
+Date: Sat, 06 Jun 2026 16:03:20 +0000
+Message-ID: <528841.c4639596352@nixpkgs.nixlore.dev>
+In-Reply-To: <528841@nixpkgs.nixlore.dev>
+References: <528841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528858/commits/cfad978796f5f7c36dc180f3ab40227c214bca5f
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528841#issuecomment-4639596352
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/home-automation/matterjs-server.nix | 5 ++++-
- pkgs/by-name/ma/matterjs-server/package.nix                | 5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/home-automation/matterjs-server.nix b/nixos/modules/services/home-automation/matterjs-server.nix
-index e6cfd2dbcfb3..874572600712 100644
---- a/nixos/modules/services/home-automation/matterjs-server.nix
-+++ b/nixos/modules/services/home-automation/matterjs-server.nix
-@@ -123,5 +123,8 @@ in
-     };
-   };
- 
--  meta.maintainers = with lib.maintainers; [ kranzes ];
-+  meta.maintainers = with lib.maintainers; [
-+    kranzes
-+    marie
-+  ];
- }
-diff --git a/pkgs/by-name/ma/matterjs-server/package.nix b/pkgs/by-name/ma/matterjs-server/package.nix
-index 45afc8f9c4cc..0131f27d05ff 100644
---- a/pkgs/by-name/ma/matterjs-server/package.nix
-+++ b/pkgs/by-name/ma/matterjs-server/package.nix
-@@ -72,7 +72,10 @@ buildNpmPackage (finalAttrs: {
-     homepage = "https://github.com/matter-js/matterjs-server";
-     changelog = "https://github.com/matter-js/matterjs-server/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ kranzes ];
-+    maintainers = with lib.maintainers; [
-+      kranzes
-+      marie
-+    ];
-     mainProgram = "matterjs-server";
-     platforms = lib.platforms.linux;
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528841`
+Commit: [`98b2e390fc8bc3780438dcfcf28c599755720237`](https://github.com/NixOS/nixpkgs/commit/98b2e390fc8bc3780438dcfcf28c599755720237) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98b2e390fc8bc3780438dcfcf28c599755720237..pull/528841/head))
+Merge: [`de57fa3affb49feedbdf7a2783931e301e4c9f3f`](https://github.com/NixOS/nixpkgs/commit/de57fa3affb49feedbdf7a2783931e301e4c9f3f)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27065941727
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.brunt
+- python313Packages.brunt.dist
+- python314Packages.brunt
+- python314Packages.brunt.dist
+- tests.home-assistant-components.brunt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.brunt
+- python313Packages.brunt.dist
+- python314Packages.brunt
+- python314Packages.brunt.dist
+- tests.home-assistant-components.brunt
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.brunt
+- python313Packages.brunt.dist
+- python314Packages.brunt
+- python314Packages.brunt.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.brunt
+- python313Packages.brunt.dist
+- python314Packages.brunt
+- python314Packages.brunt.dist
