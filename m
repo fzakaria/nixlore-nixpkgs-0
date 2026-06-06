@@ -1,15 +1,17 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pizauth: use upstream's install targets
-Date: Sat, 06 Jun 2026 17:57:17 +0000
-Message-ID: <528059.c4639903600@nixpkgs.nixlore.dev>
-In-Reply-To: <528059@nixpkgs.nixlore.dev>
-References: <528059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qt6Packages: avoid using kdePackages
+Date: Sat, 06 Jun 2026 18:01:23 +0000
+Message-ID: <528151.c4639912287@nixpkgs.nixlore.dev>
+In-Reply-To: <528151@nixpkgs.nixlore.dev>
+References: <528151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528059#issuecomment-4639903600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528151#issuecomment-4639912287
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-ci maybe you'd like to investigate this incident with @NixOS/nixpkgs-merge-bot ?
+> kdePackages is special because it uses unified KDE tooling for package set maintenance. It should not be flattened.
+
+Are you saying you are against e.g including packages like `fcitx5-configtool` and `fcitx5-with-addons` in `kdePackages`? I won't mind moving them to top-level.
