@@ -1,27 +1,52 @@
-From: "HexoKnight" <HexoKnight@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.*: ensure `passthru.vimPlugin = true`
-Date: Sat, 06 Jun 2026 22:49:42 +0000
-Message-ID: <528883.rc3368399192@nixpkgs.nixlore.dev>
-In-Reply-To: <528883.rc3368150746@nixpkgs.nixlore.dev>
-References: <528883@nixpkgs.nixlore.dev> <528883.rc3368150746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.guntamatic: init at 1.9.0
+Date: Sat, 06 Jun 2026 22:51:31 +0000
+Message-ID: <528969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528883#discussion_r3368399192
-X-GitHub-Login: HexoKnight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528969
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/notmuch-vim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/notmuch-vim/default.nix
-> @@ -1 +1,6 @@
-> -{ notmuch }: notmuch.vim
-> +{ notmuch }:
-> +notmuch.vim.overrideAttrs (old: {
+- https://pypi.org/project/guntamatic/
+- https://github.com/JensTimmerman/guntamatic
+- https://www.home-assistant.io/integrations/guntamatic/
 
-Yeah, it looks like `buildVimPlugin` creates the derivation (copying relevant vim plugin files, etc.) then calls `toVimPlugin` to turn it into a vim plugin (including adding `passthru.vimPlugin`).
+## Things done
 
-Looking at existing `non-generated` plugins, `notmuch` is similar to `skim` (it provides a `vim` output) so I've used the same method of passing that into `buildVimPlugin`. `parinfer-rust` just puts vim plugin stuff in `out` so I did the same thing there.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-We could separate out a `vim` output from `parinfer-rust.out` but people _might_ be relying on the plugin being in `out` so idk. On the whole, I don't think there's a clear consensus on how vim plugins should be packaged :(
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Also in the midst of this I realised `notmuch` has an entirely unorthodox plugin layout `share/{vim-plugins,nvim}` but that's a separate issue and I've left it as is.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528969
+base-commit: d7fea76137f270b805f0eb524ef5a824cf289078
