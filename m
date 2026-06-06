@@ -1,34 +1,91 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tests.overriding: attach fetchgit tests
-Date: Sat, 06 Jun 2026 07:08:22 +0000
-Message-ID: <528679.patch.c7816616742f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tests.overriding: tests-fetchgit: use generated non-zero hashes
+Date: Sat, 06 Jun 2026 07:08:23 +0000
+Message-ID: <528679.patch.7328b0d9f1a2@nixpkgs.nixlore.dev>
 In-Reply-To: <528679@nixpkgs.nixlore.dev>
 References: <528679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528679/commits/c7816616742f057d529e42963e2887115e5c060d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528679/commits/7328b0d9f1a29debcdb29ab6c141fbacc292f6a6
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests-fetchgit was implemented in commit 4e37d03ba265
-("fetchgit: reference hash from finalAttrs.hash"),
-but not attach to tests.overriding,
-hence this fix.
+Don't use zero hashes where the hash is supposed to be non-zero.
+
+Don't depend on nix.src.hash as nix.src might be wrapped to accept patches.
 ---
- pkgs/test/overriding.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/test/overriding.nix | 38 ++++++++++++++++++++++++++++++++++----
+ 1 file changed, 34 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
-index 5e6fe09b7890..4f3f6cd0245e 100644
+index 4f3f6cd0245e..2c38c6bf17e8 100644
 --- a/pkgs/test/overriding.nix
 +++ b/pkgs/test/overriding.nix
-@@ -8,6 +8,7 @@ let
-   tests =
-     tests-stdenv
-     // test-extendMkDerivation
-+    // tests-fetchgit
-     // tests-fetchhg
-     // tests-fetchurl
-     // tests-go
+@@ -148,11 +148,41 @@ let
+       };
+     };
+ 
++  /**
++    Take two positional arguments `fakeHash` and `partialHash`,
++    and return a modified version of fakeHash whose hash body is partially substituted by `partialHash` from the beginning,
++    used to assert a specific fake hash variant is used by an overridden FOD.
++
++    # Inputs
++
++    `fakeHash`
++
++    : The specified zero fake hash
++
++    `partialHash`
++
++    : A trimmed non-zero hash body, to substitute the beginning of the zero hash body.
++  */
++  genNonzeroFakeHash =
++    fakeHash:
++    let
++      isSRIHash = lib.hasInfix "-" fakeHash;
++      defaultHashAlgo = lib.optionalString isSRIHash lib.head (lib.splitString "-" lib.fakeHash);
++      defaultHashPrefix = lib.optionalString isSRIHash (defaultHashAlgo + "-");
++      defaultHashBody = lib.removePrefix defaultHashPrefix fakeHash;
++    in
++    partialHash:
++    defaultHashPrefix
++    + partialHash
++    + (lib.substring (lib.stringLength partialHash) (lib.stringLength defaultHashBody) defaultHashBody);
++
+   tests-fetchgit =
+     let
++      fakeSha256-1 = genNonzeroFakeHash lib.fakeSha256 "1";
++      fakeHash-2 = genNonzeroFakeHash lib.fakeHash "B";
+       src-with-sha256 = pkgs.fetchgit {
+         url = "https://example.com/source.git";
+-        sha256 = lib.fakeSha256;
++        sha256 = fakeSha256-1;
+       };
+     in
+     {
+@@ -164,19 +194,19 @@ let
+             ;
+         };
+         expected = {
+-          outputHash = lib.fakeSha256;
++          outputHash = fakeSha256-1;
+           outputHashAlgo = "sha256";
+         };
+       };
+       test-fetchgit-overrideAttrs-hash = {
+         expr = {
+-          inherit (src-with-sha256.overrideAttrs { hash = pkgs.nix.src.hash; })
++          inherit (src-with-sha256.overrideAttrs { hash = fakeHash-2; })
+             outputHash
+             outputHashAlgo
+             ;
+         };
+         expected = {
+-          outputHash = pkgs.nix.src.hash;
++          outputHash = fakeHash-2;
+           outputHashAlgo = null;
+         };
+       };
