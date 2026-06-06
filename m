@@ -1,79 +1,63 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/swap: swapfile created by this module is suboptimal for f2fs.
-Date: Sat, 06 Jun 2026 13:10:13 +0000
-Message-ID: <528793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.blinkstick: migrate to pyproject
+Date: Sat, 06 Jun 2026 13:11:05 +0000
+Message-ID: <528791.c4638742635@nixpkgs.nixlore.dev>
+In-Reply-To: <528791@nixpkgs.nixlore.dev>
+References: <528791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528793
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528791#issuecomment-4638742635
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 528791`
+Commit: [`95dfba485c64c8a6e78b3b6adff5c8b3638c4d7b`](https://github.com/NixOS/nixpkgs/commit/95dfba485c64c8a6e78b3b6adff5c8b3638c4d7b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/95dfba485c64c8a6e78b3b6adff5c8b3638c4d7b..pull/528791/head))
+Merge: [`bbb36679cf4e4eb83015cd43942a8d275cd55196`](https://github.com/NixOS/nixpkgs/commit/bbb36679cf4e4eb83015cd43942a8d275cd55196)
 
-When using a swapfile on a f2fs partition, I get this in dmesg:
-
-```
-F2FS-fs (mmcblk0p2): Swapfile (118) is not align to section: 1) creat(), 2) ioctl(F2FS_IOC_SET_PIN_FILE), 3) fallocate(2097152 * N)
-```
-
-This causes f2fs to migrate unaligned blocks during `swapon`, the end result is `swapon` blocking for a really long time, esp. on slow devices.
-
-Additionally, the `mkswap-*` script uses `dd`, which is also slow. `fallocate` should be used on supported file systems, such as f2fs.
-
-### Steps to reproduce
-
-enable setting `swapDevice` using a swapfile path placed on a f2fs partition.
-
-### Expected behaviour
-
-no f2fs warnings in dmesg
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-26.11
-
-### Notify maintainers
-
-
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27063076115
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 4 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- python313Packages.blinkstick
+- python313Packages.blinkstick.dist
+- python314Packages.blinkstick
+- python314Packages.blinkstick.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/528793
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.blinkstick
+- python313Packages.blinkstick.dist
+- python314Packages.blinkstick
+- python314Packages.blinkstick.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.blinkstick
+- python313Packages.blinkstick.dist
+- python314Packages.blinkstick
+- python314Packages.blinkstick.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.blinkstick
+- python313Packages.blinkstick.dist
+- python314Packages.blinkstick
+- python314Packages.blinkstick.dist
