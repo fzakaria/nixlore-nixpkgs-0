@@ -1,30 +1,35 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openthread-border-router: 0-unstable-2025-06-12 -> 2026.06.0
-Date: Sat, 06 Jun 2026 10:33:15 +0000
-Message-ID: <528019.c4638258570@nixpkgs.nixlore.dev>
-In-Reply-To: <528019@nixpkgs.nixlore.dev>
-References: <528019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.tokenspeed-{mla,triton}: init
+Date: Sat, 06 Jun 2026 10:47:25 +0000
+Message-ID: <527879.c4638287253@nixpkgs.nixlore.dev>
+In-Reply-To: <527879@nixpkgs.nixlore.dev>
+References: <527879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528019#issuecomment-4638258570
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527879#issuecomment-4638287253
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```patch
-diff --git a/pkgs/by-name/op/openthread-border-router/package.nix b/pkgs/by-name/op/openthread-border-router/package.nix
-index 134d0b3500..0d1507d9c2 100644
---- a/pkgs/by-name/op/openthread-border-router/package.nix
-+++ b/pkgs/by-name/op/openthread-border-router/package.nix
-@@ -90,6 +90,8 @@
-     (lib.cmakeBool "OTBR_TREL" true)
- 
-     (lib.cmakeFeature "OTBR_VERSION" version)
-+    (lib.cmakeFeature "OTBR_VENDOR_NAME" "NixOS")
-+    (lib.cmakeFeature "OTBR_PRODUCT_NAME" "OpenThread Border Router")
-     # OTBR_MDNS=openthread turns on the OT-core advertising and discovery proxies by default.
-     # The discovery proxy gives us the DNS-SD server OTBR_DNS_UPSTREAM_QUERY needs.
-     (lib.cmakeBool "OTBR_DNS_UPSTREAM_QUERY" true)
-```
-This makes it work
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527879 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `5387185762a64e5e7f001bccb53baaf782e7dd33`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- python313Packages.tokenspeed-mla
+- python313Packages.tokenspeed-mla-bin
+- python313Packages.tokenspeed-triton
+- python313Packages.tokenspeed-triton-bin
+- python314Packages.tokenspeed-mla
+- python314Packages.tokenspeed-mla-bin
+- python314Packages.tokenspeed-triton
+- python314Packages.tokenspeed-triton-bin
+- tokenspeed-triton-llvm
