@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dash: 0.5.13.3 -> 0.5.13.4
-Date: Thu, 04 Jun 2026 13:22:27 +0000
-Message-ID: <518509.merged.1780579347@nixpkgs.nixlore.dev>
-In-Reply-To: <518509@nixpkgs.nixlore.dev>
-References: <518509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dawarich: 1.7.5 -> 1.7.11
+Date: Sat, 06 Jun 2026 20:09:03 +0000
+Message-ID: <518517.merged.1780776543@nixpkgs.nixlore.dev>
+In-Reply-To: <518517@nixpkgs.nixlore.dev>
+References: <518517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518509
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518517
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9f830c9dd1412956f713eccd39be090acd17803d.
+Merged into master as 466fa6ebb620299d2826c4d454a150346aa7f7ae.
