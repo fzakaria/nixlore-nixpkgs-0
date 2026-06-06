@@ -1,17 +1,51 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "behrangsa" <behrangsa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.ujson: migrate to pyproject, add changelog, use finalAttrs
-Date: Sat, 06 Jun 2026 13:05:55 +0000
-Message-ID: <528788.r4442698032@nixpkgs.nixlore.dev>
-In-Reply-To: <528788@nixpkgs.nixlore.dev>
-References: <528788@nixpkgs.nixlore.dev>
+Subject: Re: zoxide: detected a possible configuration issue
+Date: Sat, 06 Jun 2026 13:07:11 +0000
+Message-ID: <528653.c4638714618@nixpkgs.nixlore.dev>
+In-Reply-To: <528653@nixpkgs.nixlore.dev>
+References: <528653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528788#pullrequestreview-4442698032
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528653#issuecomment-4638714618
+X-GitHub-Login: behrangsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 3760 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+I think you have to enable direnv, fzf, and starship too:
+
+```nix
+{
+  programs.fish = {
+    enable = true;
+
+    vendor = {
+      config.enable = true;
+      completions.enable = true;
+      functions.enable = true;
+    };
+
+    generateCompletions = true;
+
+    shellInit = ''
+      set -U fish_greeting "Hello, World!"
+    '';
+  };
+
+  programs.starship = {
+    enable = true;
+  };
+
+  programs.zoxide = {
+    enable = true;
+  };
+
+  programs.direnv = {
+    enable = true;
+    silent = true;
+    settings = {
+      warn_timeout = "0s";
+    };
+  };
+}
+```
