@@ -1,15 +1,23 @@
-From: "devinamar" <devinamar@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitwig-studio: Desktops windows when saving or exporting fails to render in wayland
-Date: Sat, 06 Jun 2026 14:09:29 +0000
-Message-ID: <496155.c4639117037@nixpkgs.nixlore.dev>
-In-Reply-To: <496155@nixpkgs.nixlore.dev>
-References: <496155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sigtools: disable failing test
+Date: Sat, 06 Jun 2026 14:10:43 +0000
+Message-ID: <496247.rc3367486212@nixpkgs.nixlore.dev>
+In-Reply-To: <496247.rc3322389540@nixpkgs.nixlore.dev>
+References: <496247@nixpkgs.nixlore.dev> <496247.rc3322389540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496155#issuecomment-4639117037
-X-GitHub-Login: devinamar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496247#discussion_r3367486212
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested without the wrapper in 6.0.6 and its still showing the same behavior for me.
+> diff --git a/pkgs/development/python-modules/sigtools/default.nix b/pkgs/development/python-modules/sigtools/default.nix
+> @@ -31,6 +33,12 @@ buildPythonPackage rec {
+>      unittestCheckHook
+>    ];
+>  
+> +  unittestFlags = lib.optionals (pythonAtLeast "3.14") [
+> +    "-s sigtools/tests"
+
+I see.
