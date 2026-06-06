@@ -1,50 +1,68 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] source-han-*: use installFonts, modernize
-Date: Sat, 06 Jun 2026 21:43:26 +0000
-Message-ID: <528954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] source-han-*: use installFonts, modernize
+Date: Sat, 06 Jun 2026 21:43:27 +0000
+Message-ID: <528954.patch.259ad945e933@nixpkgs.nixlore.dev>
+In-Reply-To: <528954@nixpkgs.nixlore.dev>
+References: <528954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528954/commits/259ad945e933b57a8f8ba13637c1beb37acb60f9
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Related: https://github.com/NixOS/nixpkgs/issues/495640
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528954
-base-commit: 51a526f32102536dd1228b14ecdd84659fec8288
+ pkgs/data/fonts/source-han/default.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/data/fonts/source-han/default.nix b/pkgs/data/fonts/source-han/default.nix
+index f68a2c75ca55..06554c1b9af0 100644
+--- a/pkgs/data/fonts/source-han/default.nix
++++ b/pkgs/data/fonts/source-han/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchurl,
++  installFonts,
+   unzip,
+ }:
+ 
+@@ -18,16 +19,19 @@ let
+     let
+       Family = lib.toUpper (lib.substring 0 1 family) + lib.substring 1 (lib.stringLength family) family;
+     in
+-    stdenvNoCC.mkDerivation rec {
++    stdenvNoCC.mkDerivation {
+       pname = "source-han-${family}";
+       version = lib.removeSuffix "R" rev;
+ 
++      __structuredAttrs = true;
++      strictDeps = true;
++
+       src = fetchurl {
+         url = "https://github.com/adobe-fonts/source-han-${family}/releases/download/${rev}/${prefix}SourceHan${Family}.ttc${zip}";
+         inherit hash;
+       };
+ 
+-      nativeBuildInputs = lib.optionals (zip == ".zip") [ unzip ];
++      nativeBuildInputs = [ installFonts ] ++ lib.optionals (zip == ".zip") [ unzip ];
+ 
+       unpackPhase =
+         lib.optionalString (zip == "") ''
+@@ -37,14 +41,6 @@ let
+           unzip $src
+         '';
+ 
+-      installPhase = ''
+-        runHook preInstall
+-
+-        install -Dm444 *.ttc -t $out/share/fonts/opentype/${pname}
+-
+-        runHook postInstall
+-      '';
+-
+       meta = {
+         description = "Open source Pan-CJK ${description} typeface";
+         homepage = "https://github.com/adobe-fonts/source-han-${family}";
