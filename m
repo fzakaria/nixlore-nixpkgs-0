@@ -1,100 +1,62 @@
 From: "MaxCan-Code" <35848843+MaxCan-Code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ngn-k: drop patches
-Date: Sat, 06 Jun 2026 19:07:56 +0000
-Message-ID: <528907.patch.fe68694cbc09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ngn-k: add passthru.tests
+Date: Sat, 06 Jun 2026 19:07:57 +0000
+Message-ID: <528907.patch.4944af2366cc@nixpkgs.nixlore.dev>
 In-Reply-To: <528907@nixpkgs.nixlore.dev>
 References: <528907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528907/commits/fe68694cbc09e346cf45fc7196f563aa73e07bc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528907/commits/4944af2366cc199f27f6e1913e61c9a1a300b5e0
 X-GitHub-Login: MaxCan-Code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ng/ngn-k/package.nix             | 12 ++++++------
- pkgs/by-name/ng/ngn-k/repl-argv-1.patch       | 13 -------------
- pkgs/by-name/ng/ngn-k/repl-license-path.patch | 13 -------------
- 3 files changed, 6 insertions(+), 32 deletions(-)
- delete mode 100644 pkgs/by-name/ng/ngn-k/repl-argv-1.patch
- delete mode 100644 pkgs/by-name/ng/ngn-k/repl-license-path.patch
+ pkgs/by-name/ng/ngn-k/package.nix | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ng/ngn-k/package.nix b/pkgs/by-name/ng/ngn-k/package.nix
-index 92ab2e867624..2d7ccc58ac1e 100644
+index 2d7ccc58ac1e..58d987457a4a 100644
 --- a/pkgs/by-name/ng/ngn-k/package.nix
 +++ b/pkgs/by-name/ng/ngn-k/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
+@@ -4,9 +4,11 @@
    fetchFromCodeberg,
-+  makeWrapper,
+   makeWrapper,
    runtimeShell,
++  runCommand,
++  util-linux,
  }:
  
-@@ -16,10 +17,7 @@ stdenv.mkDerivation {
-     hash = "sha256-rUMi+VetQc139PjbFJXlSkmYEuK5wtM6LpQ/f1tcB1s=";
-   };
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ngn-k";
+   version = "0-unstable-2025-11-17";
  
--  patches = [
--    ./repl-license-path.patch
--    ./repl-argv-1.patch
--  ];
-+  nativeBuildInputs = [ makeWrapper ];
- 
-   postPatch = ''
-     # don't use hardcoded /bin/sh
-@@ -46,11 +44,13 @@ stdenv.mkDerivation {
-   installPhase = ''
-     runHook preInstall
-     install -Dm755 k "$out/bin/k"
--    install -Dm755 repl.k "$out/bin/k-repl"
-+    install -Dm755 repl.k "$out/bin/repl.k"
-     install -Dm755 libk.so "$lib/lib/libk.so"
-     install -Dm644 k.h "$dev/include/k.h"
-     install -Dm644 LICENSE -t "$out/share/ngn-k"
--    substituteInPlace "$out/bin/k-repl" --replace-fail "#!k" "#!$out/bin/k"
-+    substituteInPlace "$out/bin/repl.k" --replace-fail "#!k" "#!$out/bin/k"
-+    ln -s ../share/ngn-k/LICENSE "$out/bin/LICENSE"
-+    makeWrapper "$out/bin/repl.k" "$out/bin/k-repl"
+@@ -54,6 +56,20 @@ stdenv.mkDerivation {
      runHook postInstall
    '';
  
-diff --git a/pkgs/by-name/ng/ngn-k/repl-argv-1.patch b/pkgs/by-name/ng/ngn-k/repl-argv-1.patch
-deleted file mode 100644
-index 0e54a0845e4a..000000000000
---- a/pkgs/by-name/ng/ngn-k/repl-argv-1.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/repl.k b/repl.k
--index dc89832c..33780850 100755
----- a/repl.k
--+++ b/repl.k
--@@ -28,7 +28,7 @@ joinpath:{$[x~,".";y;"/"~*|x;x,y;x,"/",y]}
-- line0:{c:{0x07~*-2#*x}{(l;r):x;(1:1;r,,(-2_l))}/(x;());"\n"/(*|c),,*c}
-- line1:{$[#x;;:0];x:-1_x;$[(3>#x)&("\\"=*x)&~^(!cmds)?x 1;cmds[x 1]x 1;.[`1:(fmt;fmtx)[" "~*x]@.:;,x;{`0:`err[]}]];`1:prompt;1}
-- line:line1@line0@
---$["repl.k"~basename`argv 1;{cmds::@[cmds;x[1]1;:;{y;`0:x}2_x]}'{(&x~\:80#"-")_x:(1+*&x~\:,"/")_-1_x}@0:`argv 1;];
--+$["k-repl"~basename`argv 1;{cmds::@[cmds;x[1]1;:;{y;`0:x}2_x]}'{(&x~\:80#"-")_x:(1+*&x~\:,"/")_-1_x}@0:`argv 1;];
-- run:{`1:banner,prompt;{line@1:`}::/`;}
-- \d .
-- 
-diff --git a/pkgs/by-name/ng/ngn-k/repl-license-path.patch b/pkgs/by-name/ng/ngn-k/repl-license-path.patch
-deleted file mode 100644
-index d3cd8c781b6b..000000000000
---- a/pkgs/by-name/ng/ngn-k/repl-license-path.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/repl.k b/repl.k
--index dc89832c..7a6e0dcf 100755
----- a/repl.k
--+++ b/repl.k
--@@ -21,7 +21,7 @@ tbl:{[w;u;x]h:`k'!x;d:`k''.x;W:(#'h)|/'#''d
--  r,par'dd[w-2]'sem/'+@[W;&~^`i`d?_@'.x;-:]$'d}
-- cell:{$[|/`i`d=@y;-x;x]$z}
-- par:{opn,x,cls}
---cmds:(,"a")!{`1:1:joinpath[dirname`argv 0]"LICENSE";}
--+cmds:(,"a")!{`1:1:joinpath[dirname`argv 0]"../share/ngn-k/LICENSE";}
-- basename:{*|"/"\x}
-- dirname:{$[#x:"/"/-1_"/"\x;x;,"."]}
-- joinpath:{$[x~,".";y;"/"~*|x;x,y;x,"/",y]}
++  passthru.tests.repl = runCommand "ngn-k-repl-test" { nativeBuildInputs = [ util-linux ]; } ''
++    printf '\\a\n 2!!7!4\n' \
++      | script -qec ${lib.getExe' finalAttrs.finalPackage "k-repl"} /dev/null \
++        > "$out" 2>&1 || true
++    grep -q 'GNU AFFERO GENERAL PUBLIC LICENSE' "$out"
++    grep -q '0 1 0 1' "$out"
++  '';
++
++  passthru.tests.eval = runCommand "ngn-k-eval-test" { } ''
++    echo '2!!7!4' > prog.k
++    ${lib.getExe' finalAttrs.finalPackage "k"} prog.k > "$out"
++    [ "$(cat "$out")" = "0 1 0 1" ]
++  '';
++
+   meta = {
+     description = "Simple fast vector programming language";
+     homepage = "https://codeberg.org/ngn/k";
+@@ -61,4 +77,4 @@ stdenv.mkDerivation {
+     maintainers = [ lib.maintainers.sternenseemann ];
+     platforms = lib.platforms.linux ++ lib.platforms.freebsd;
+   };
+-}
++})
