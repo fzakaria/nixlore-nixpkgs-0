@@ -1,30 +1,22 @@
-From: "Yuxuan Shui" <yshuiv7@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scx.rustscheds: aarch64-linux is good
-Date: Sat, 06 Jun 2026 14:04:26 +0000
-Message-ID: <528806.patch.9d010c79c3c2@nixpkgs.nixlore.dev>
-In-Reply-To: <528806@nixpkgs.nixlore.dev>
-References: <528806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimal-bootstrap.gnumake-musl: fix build
+Date: Sat, 06 Jun 2026 14:06:20 +0000
+Message-ID: <528802.r4442838848@nixpkgs.nixlore.dev>
+In-Reply-To: <528802@nixpkgs.nixlore.dev>
+References: <528802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528806/commits/9d010c79c3c2ae076eb5cd32e51cd797c201c79c
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528802#pullrequestreview-4442838848
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/scx/scx_rustscheds.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-index 42d8e672d7e0..809277cd53d1 100644
---- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-+++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-@@ -114,7 +114,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     changelog = "https://github.com/sched-ext/scx/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.linux;
--    badPlatforms = [ "aarch64-linux" ];
-     maintainers = with lib.maintainers; [
-       johnrtitor
-       Gliczy
+The PR's base branch is set to `master`, but 885 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto cbb5cf358f50aa6acc9efd6113b7bcfbc352cd73 566982b70a67723ec4ff8deef85b794f4242405c
+  git push --force-with-lease
+  ```
