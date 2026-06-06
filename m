@@ -1,363 +1,218 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] switch-to-configuration-ng: honour X-* directives in user-unit migration pass
-Date: Sat, 06 Jun 2026 19:06:44 +0000
-Message-ID: <528906.patch.8a4a1651c818@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] switch-to-configuration-ng: rework user-unit migration candidate selection
+Date: Sat, 06 Jun 2026 19:06:45 +0000
+Message-ID: <528906.patch.1cc051d86d41@nixpkgs.nixlore.dev>
 In-Reply-To: <528906@nixpkgs.nixlore.dev>
 References: <528906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528906/commits/8a4a1651c8181e34353562de2817c730c8a8fbd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528906/commits/1cc051d86d415945c6350ea0606a465b1b6b92fa
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The post-activation pass added in 5cc82c4922f8 to handle units migrating
-from a per-user manager (home-manager) to NixOS unconditionally restarts
-or starts any candidate. dbus-broker.service explicitly opts out of
-restarts via reloadIfChanged because restarting the session bus kills
-running clients; the second pass ignored that and restarted it anyway.
+The previous "FragmentPath not under /etc" deny-list swept up units that
+were never managed by a per-user manager (e.g. dbus-broker, whose
+FragmentPath systemd reports under /run/current-system/sw/share via
+systemd.packages) and missed nothing it should have caught, but for the
+wrong reason.
 
-Apply the same X-ReloadIfChanged / X-RestartIfChanged / RefuseManualStop /
-RefuseManualStart / X-OnlyManualStart checks that handle_modified_unit
-performs, so a migrated unit is reloaded, skipped, restarted or started
-as its directives require.
+Make the intent explicit. A unit is a migration candidate iff it is
+active, the new generation defines it in /etc/systemd/user, and either
+  * its FragmentPath is under $XDG_CONFIG_HOME/systemd/user (the
+    home-manager case; ~/.config shadows /etc, so we must wait for
+    sd-switch to remove the copy), or
+  * its FragmentPath is anywhere else outside /etc and the previous
+    generation did not have it in /etc (package-shipped units found via
+    $XDG_DATA_HOME / $XDG_DATA_DIRS, e.g. ~/.nix-profile/share; /etc
+    outranks these so it wins on daemon-reload).
 
-Covered by new switch-test specialisations for reloadIfChanged and
-restartIfChanged = false.
+The "previous generation did not have it" guard keeps units that have
+always been in /etc, but whose FragmentPath systemd reports elsewhere, out
+of the candidate set, and the existing now_etc check verifies /etc
+actually won before acting. Compare FragmentPath by parent directory
+instead of string prefix while here.
 
-(cherry picked from commit 76c8d4509934c8d32a8203a62c36df5aadf7de43)
+Covered by a new switch-test case that seeds a unit in
+~/.local/share/systemd/user.
+
+(cherry picked from commit 6ced06a1b337cdf403b1e53407cac9cb156b856b)
 ---
- nixos/tests/switch-test.nix                   |  39 ++++
- .../sw/switch-to-configuration-ng/src/main.rs | 216 ++++++++++++++++--
- 2 files changed, 238 insertions(+), 17 deletions(-)
+ nixos/tests/switch-test.nix                   | 39 +++++++++
+ .../sw/switch-to-configuration-ng/src/main.rs | 85 +++++++++++++++----
+ 2 files changed, 108 insertions(+), 16 deletions(-)
 
 diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
-index 480d284ada1d..e83e43430fae 100644
+index e83e43430fae..4126645f59e0 100644
 --- a/nixos/tests/switch-test.nix
 +++ b/nixos/tests/switch-test.nix
-@@ -739,6 +739,22 @@ in
-             '';
-           };
- 
-+          # As above, but with reloadIfChanged: pass 2 must reload, not
-+          # restart.
-+          userServiceMigratedToNixosReloadOnly.configuration = {
-+            imports = [ userServiceMigratedToNixosNoStop.configuration ];
-+            systemd.user.services.migrated = {
-+              reloadIfChanged = true;
-+              serviceConfig.ExecReload = "${pkgs.coreutils}/bin/true";
-+            };
-+          };
+@@ -826,6 +826,15 @@ in
+         RemainAfterExit=true
+         ExecStart=${pkgs.runtimeShell} -c 'echo home > %t/migrated-owner'
+       '';
 +
-+          # As above, but with restartIfChanged = false: pass 2 must skip it.
-+          userServiceMigratedToNixosNoRestart.configuration = {
-+            imports = [ userServiceMigratedToNixosNoStop.configuration ];
-+            systemd.user.services.migrated.restartIfChanged = false;
-+          };
-+
-           no_inhibitors.configuration.system.switch.inhibitors = lib.mkForce { };
- 
-           inhibitors.configuration.system.switch.inhibitors = lib.mkForce {
-@@ -1818,6 +1834,29 @@ in
++      # Unit file placed in ~/.local/share/systemd/user (lower priority than
++      # /etc) to simulate a package-shipped unit.
++      dataMigratedUnit = pkgs.writeText "migrated.service" ''
++        [Service]
++        Type=oneshot
++        RemainAfterExit=true
++        ExecStart=${pkgs.runtimeShell} -c 'echo data > %t/migrated-owner'
++      '';
+     in
+     # python
+     ''
+@@ -1857,6 +1866,36 @@ in
            out = machine.succeed(f"sudo -u usertest {user_env} cat /run/user/1001/migrated-owner")
-           assert_contains(out, "nixos")
+           assert_contains(out, "home")
  
-+          # Pass 2 must honour reloadIfChanged.
++          # Migration from a lower-priority search-path entry ($XDG_DATA_HOME
++          # here, standing in for ~/.nix-profile/share etc.). /etc outranks
++          # these, so pass 2 must restart onto the /etc definition.
 +          switch_to_specialisation("${machine}", "")
 +          machine.fail(f"sudo -u usertest {user_env} systemctl --user is-active migrated.service")
-+          seed_home_unit()
-+          out = switch_to_specialisation("${machine}", "userServiceMigratedToNixosReloadOnly")
-+          assert_lacks(out, "restarting (post-activation) the following user units: migrated.service")
-+          assert_contains(out, "reloading (post-activation) the following user units: migrated.service")
-+          user_systemctl("is-active migrated.service")
-+          # Reloaded only, so the home ExecStart never re-ran.
-+          out = machine.succeed(f"sudo -u usertest {user_env} cat /run/user/1001/migrated-owner")
-+          assert_contains(out, "home")
-+
-+          # Pass 2 must honour restartIfChanged = false.
-+          switch_to_specialisation("${machine}", "")
-+          machine.fail(f"sudo -u usertest {user_env} systemctl --user is-active migrated.service")
-+          seed_home_unit()
-+          out = switch_to_specialisation("${machine}", "userServiceMigratedToNixosNoRestart")
-+          assert_lacks(out, "\nrestarting (post-activation) the following user units: migrated.service")
-+          assert_contains(out, "NOT restarting (post-activation) the following user units: migrated.service")
++          machine.succeed(
++              "sudo -u usertest mkdir -p ~usertest/.local/share/systemd/user",
++              "sudo -u usertest cp ${dataMigratedUnit} ~usertest/.local/share/systemd/user/migrated.service",
++          )
++          user_systemctl("daemon-reload")
++          user_systemctl("start migrated.service")
 +          user_systemctl("is-active migrated.service")
 +          out = machine.succeed(f"sudo -u usertest {user_env} cat /run/user/1001/migrated-owner")
-+          assert_contains(out, "home")
++          assert_contains(out, "data")
++          out = user_systemctl("show -p FragmentPath migrated.service")
++          assert_contains(out, "/.local/share/systemd/user/migrated.service")
++          out = switch_to_specialisation("${machine}", "userServiceMigratedShadowed")
++          assert_contains(out, "restarting (post-activation) the following user units: migrated.service")
++          user_systemctl("is-active migrated.service")
++          out = user_systemctl("show -p FragmentPath migrated.service")
++          assert_contains(out, "/etc/systemd/user/migrated.service")
++          out = machine.succeed(f"sudo -u usertest {user_env} cat /run/user/1001/migrated-owner")
++          assert_contains(out, "nixos")
++          # Switching again must NOT touch it: /etc already had it, so it is
++          # not a candidate even though the lower-priority copy is still there.
++          out = switch_to_specialisation("${machine}", "userServiceMigratedShadowed")
++          assert_lacks(out, "migrated.service")
++          machine.succeed("sudo -u usertest rm -rf ~usertest/.local/share/systemd")
++          user_systemctl("daemon-reload")
 +
            # Units that remain shadowed by ~/.config must be left alone in both
            # passes even though /etc now also defines them.
            switch_to_specialisation("${machine}", "")
 diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
-index d9568c7b5464..6046d3437ae0 100644
+index 6046d3437ae0..bebf3c46a4bf 100644
 --- a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
 +++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
-@@ -688,12 +688,7 @@ fn handle_modified_unit(
-     let reload_list = scope.reload_list_file();
-     let use_restart_as_stop_and_start = new_unit_info.is_none();
+@@ -1395,26 +1395,79 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
  
--    if matches!(
--        unit,
--        "sysinit.target" | "basic.target" | "multi-user.target" | "graphical.target"
--    ) || unit.ends_with(".unit")
--        || unit.ends_with(".slice")
--    {
-+    if cannot_be_restarted_directly(unit) {
-         // Do nothing.  These cannot be restarted directly.
+     let current_active_units = get_active_units(&systemd)?;
  
-         // Slices and Paths don't have to be restarted since properties (resource limits and
-@@ -940,6 +935,17 @@ fn parse_fstab(fstab: impl BufRead) -> (HashMap<String, Filesystem>, HashMap<Str
-     (filesystems, swaps)
- }
- 
-+/// Whether a unit cannot be (re)started directly. Special targets are pulled
-+/// in by their dependents; slices and paths get their properties applied on
-+/// daemon-reload.
-+fn cannot_be_restarted_directly(unit: &str) -> bool {
-+    matches!(
-+        unit,
-+        "sysinit.target" | "basic.target" | "multi-user.target" | "graphical.target"
-+    ) || unit.ends_with(".path")
-+        || unit.ends_with(".slice")
-+}
++    let old_unit_dir = old_toplevel.join(scope.etc_dir());
+     let new_unit_dir = toplevel.join(scope.etc_dir());
+-    let fragment_prefix = scope
+-        .current_dir()
+-        .to_str()
+-        .expect("scope dir is valid UTF-8");
++    let fragment_dir = scope.current_dir();
 +
- // Returns a HashMap containing the same contents as the passed in `units`, minus the units in
- // `units_to_filter`.
- fn filter_units(
-@@ -957,6 +963,50 @@ fn filter_units(
-     res
- }
- 
-+/// Action to take on a unit that migrated to NixOS ownership during the
-+/// post-activation pass. Honours the same X-* directives as
-+/// `handle_modified_unit`.
-+#[derive(Debug, PartialEq)]
-+enum MigrationAction {
-+    Skip,
-+    Reload,
-+    Restart,
-+    Start,
-+}
-+
-+impl MigrationAction {
-+    /// Action to take on a migrated unit that is still active.
-+    fn for_active_unit(unit: &str, new_unit_info: &UnitInfo) -> Self {
-+        if cannot_be_restarted_directly(unit) {
-+            return Self::Skip;
++    // Determine $XDG_CONFIG_HOME/systemd/user from the user manager's own
++    // environment (we are spawned with env_clear()).
++    let user_config_unit_dir: Option<PathBuf> = match systemd.environment() {
++        Err(err) => {
++            log::debug!("Failed to read user manager environment: {err}");
++            None
 +        }
-+
-+        if parse_systemd_bool(Some(new_unit_info), "Service", "X-ReloadIfChanged", false) {
-+            return Self::Reload;
++        Ok(env) => {
++            let lookup = |key: &str| {
++                env.iter().find_map(|kv| {
++                    kv.strip_prefix(key)
++                        .and_then(|rest| rest.strip_prefix('='))
++                        .filter(|v| Path::new(v).is_absolute())
++                        .map(PathBuf::from)
++                })
++            };
++            let config_home =
++                lookup("XDG_CONFIG_HOME").or_else(|| lookup("HOME").map(|h| h.join(".config")));
++            if config_home.is_none() {
++                log::debug!(
++                    "Neither $XDG_CONFIG_HOME nor $HOME is set in the user manager's environment"
++                );
++            }
++            config_home.map(|config_home| config_home.join("systemd/user"))
 +        }
-+
-+        if !parse_systemd_bool(Some(new_unit_info), "Service", "X-RestartIfChanged", true)
-+            || parse_systemd_bool(Some(new_unit_info), "Unit", "RefuseManualStop", false)
-+            || parse_systemd_bool(Some(new_unit_info), "Unit", "X-OnlyManualStart", false)
-+        {
-+            return Self::Skip;
-+        }
-+
-+        Self::Restart
++    };
+ 
+-    // Units that are currently running from a non-/etc location (typically
+-    // ~/.config/systemd/user, i.e. home-manager) but that the new NixOS
+-    // configuration also defines. Pass 1 will skip these because of the
+-    // FragmentPath filter; if the per-user activation (sd-switch) later drops
+-    // its copy, we need a second pass to bring the NixOS-owned definition up.
++    if user_config_unit_dir.is_none() {
++        log::debug!(
++            "Could not determine $XDG_CONFIG_HOME/systemd/user; \
++             units shadowed by ~/.config will not be considered for migration"
++        );
 +    }
 +
-+    /// Action to take on a migrated unit that the previous owner stopped.
-+    fn for_stopped_unit(new_unit_info: &UnitInfo) -> Self {
-+        if parse_systemd_bool(Some(new_unit_info), "Unit", "RefuseManualStart", false)
-+            || parse_systemd_bool(Some(new_unit_info), "Unit", "X-OnlyManualStart", false)
-+        {
-+            return Self::Skip;
-+        }
++    // Units active from a non-/etc location that the new generation defines
++    // in /etc/systemd/user. Pass 1 skips these (FragmentPath filter); pass 2
++    // brings the /etc definition into effect once /etc has won. Two cases:
++    //   * ~/.config/systemd/user (home-manager): shadows /etc, so wait for
++    //     the per-user activation (sd-switch) to remove its copy.
++    //   * anywhere else outside /etc ($XDG_DATA_HOME, $XDG_DATA_DIRS, ...):
++    //     /etc outranks these, so only act when /etc is gaining the unit;
++    //     if the previous generation already had it, leave it alone.
++    // Pass 2's `now_etc` check verifies /etc actually won before acting.
+     let migration_candidates: Vec<String> = current_active_units
+         .iter()
+         .filter(|(unit, _)| new_unit_dir.join(unit).exists())
+-        .filter(|(_, unit_state)| {
+-            !unit_state
++        .filter(|(unit, unit_state)| {
++            let Ok(fragment_path) = unit_state
+                 .proxy
+-                .get("org.freedesktop.systemd1.Unit", "FragmentPath")
+-                .map(|p: String| p.starts_with(fragment_prefix))
+-                .unwrap_or(false)
++                .get::<String>("org.freedesktop.systemd1.Unit", "FragmentPath")
++            else {
++                return false;
++            };
++            let fragment_parent = Path::new(&fragment_path).parent();
 +
-+        Self::Start
-+    }
-+}
++            // Already in /etc: handled by pass 1.
++            if fragment_parent == Some(fragment_dir) {
++                return false;
++            }
 +
- fn unit_is_active(conn: &LocalConnection, unit: &str) -> Result<bool> {
-     let unit_object_path = conn
-         .with_proxy(
-@@ -1510,29 +1560,40 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
- 
-         let active_after = get_active_units(&systemd)?;
- 
-+        let mut to_reload = HashMap::new();
-         let mut to_restart = HashMap::new();
-         let mut to_start = HashMap::new();
-+        let mut to_skip = HashMap::new();
- 
-         for unit in &migration_candidates {
--            match active_after.get(unit) {
-+            // Honour X-* directives so reloadIfChanged/restartIfChanged hold.
-+            let new_unit_file = new_unit_dir.join(unit);
-+            let new_unit_info = parse_unit(&new_unit_file, &new_unit_file)?;
++            // Loaded from ~/.config/systemd/user, which shadows /etc.
++            if let Some(dir) = &user_config_unit_dir {
++                if fragment_parent == Some(dir.as_path()) {
++                    return true;
++                }
++            }
 +
-+            let action = match active_after.get(unit) {
-                 Some(unit_state) => {
-+                    // Only act if /etc now wins (i.e. the higher-priority
-+                    // copy is gone). Read errors are treated as "leave alone".
++            // Elsewhere: only act if /etc is gaining the unit this switch.
++            !old_unit_dir.join(unit).exists()
+         })
+         .map(|(unit, _)| unit.clone())
+         .collect();
+@@ -1422,7 +1475,7 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
+     collect_unit_changes(
+         &toplevel,
+         scope,
+-        &old_toplevel.join(scope.etc_dir()),
++        &old_unit_dir,
+         &new_unit_dir,
+         &current_active_units,
+         &mut units_to_stop,
+@@ -1577,7 +1630,7 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
                      let now_etc = unit_state
                          .proxy
                          .get("org.freedesktop.systemd1.Unit", "FragmentPath")
-                         .map(|p: String| p.starts_with(fragment_prefix))
+-                        .map(|p: String| p.starts_with(fragment_prefix))
++                        .map(|p: String| Path::new(&p).parent() == Some(fragment_dir))
                          .unwrap_or(false);
--                    if now_etc {
--                        // Still running with the previous manager's binary;
--                        // restart so the /etc definition takes effect.
--                        to_restart.insert(unit.clone(), ());
-+                    if !now_etc {
-+                        // Still shadowed (or read error); leave it alone.
-+                        continue;
-                     }
--                    // else: still shadowed by ~/.config, leave it alone.
-+                    MigrationAction::for_active_unit(unit, &new_unit_info)
-                 }
--                None => {
--                    // Stopped by the previous manager; start the /etc copy.
--                    to_start.insert(unit.clone(), ());
--                }
--            }
-+                // Stopped by the previous manager; start the /etc copy.
-+                None => MigrationAction::for_stopped_unit(&new_unit_info),
-+            };
-+            match action {
-+                MigrationAction::Skip => to_skip.insert(unit.clone(), ()),
-+                MigrationAction::Reload => to_reload.insert(unit.clone(), ()),
-+                MigrationAction::Restart => to_restart.insert(unit.clone(), ()),
-+                MigrationAction::Start => to_start.insert(unit.clone(), ()),
-+            };
-         }
- 
-         // Re-start active targets so any other newly-unmasked dependencies are
-@@ -1543,6 +1604,24 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
-             }
-         }
- 
-+        if !to_skip.is_empty() {
-+            print_units("NOT restarting (post-activation)", &to_skip);
-+        }
-+
-+        print_units("reloading (post-activation)", &to_reload);
-+        for unit in to_reload.keys() {
-+            match systemd.reload_unit(unit, "replace") {
-+                Ok(job_path) => {
-+                    submitted_jobs.borrow_mut().insert(job_path, Job::Reload);
-+                }
-+                Err(err) => {
-+                    eprintln!("Failed to reload user unit {unit}: {err}");
-+                    exit_code = 4;
-+                }
-+            }
-+        }
-+        block_on_jobs(&dbus_conn, &submitted_jobs);
-+
-         print_units("restarting (post-activation)", &to_restart);
-         for unit in to_restart.keys() {
-             match systemd.restart_unit(unit, "replace") {
-@@ -2863,4 +2942,107 @@ After=dev-disk-by\x2dlabel-root.device
-             );
-         }
-     }
-+
-+    fn unit_info(
-+        sections: &[(&str, &[(&str, &str)])],
-+    ) -> HashMap<String, HashMap<String, Vec<String>>> {
-+        sections
-+            .iter()
-+            .map(|(section, kvs)| {
-+                (
-+                    section.to_string(),
-+                    kvs.iter()
-+                        .map(|(k, v)| (k.to_string(), vec![v.to_string()]))
-+                        .collect(),
-+                )
-+            })
-+            .collect()
-+    }
-+
-+    #[test]
-+    fn migration_action_for_active_unit() {
-+        use super::MigrationAction;
-+
-+        // Plain service: restart.
-+        assert_eq!(
-+            MigrationAction::for_active_unit("foo.service", &unit_info(&[])),
-+            MigrationAction::Restart
-+        );
-+
-+        // reloadIfChanged must reload, not restart.
-+        assert_eq!(
-+            MigrationAction::for_active_unit(
-+                "foo.service",
-+                &unit_info(&[("Service", &[("X-ReloadIfChanged", "true")])])
-+            ),
-+            MigrationAction::Reload
-+        );
-+
-+        // X-RestartIfChanged=false (restartIfChanged = false) must skip.
-+        assert_eq!(
-+            MigrationAction::for_active_unit(
-+                "foo.service",
-+                &unit_info(&[("Service", &[("X-RestartIfChanged", "false")])])
-+            ),
-+            MigrationAction::Skip
-+        );
-+
-+        // RefuseManualStop must skip.
-+        assert_eq!(
-+            MigrationAction::for_active_unit(
-+                "foo.service",
-+                &unit_info(&[("Unit", &[("RefuseManualStop", "yes")])])
-+            ),
-+            MigrationAction::Skip
-+        );
-+
-+        // X-OnlyManualStart must skip.
-+        assert_eq!(
-+            MigrationAction::for_active_unit(
-+                "foo.service",
-+                &unit_info(&[("Unit", &[("X-OnlyManualStart", "yes")])])
-+            ),
-+            MigrationAction::Skip
-+        );
-+
-+        // Units that cannot be restarted directly must skip.
-+        for unit in [
-+            "sysinit.target",
-+            "basic.target",
-+            "multi-user.target",
-+            "graphical.target",
-+            "foo.path",
-+            "bar.slice",
-+        ] {
-+            assert_eq!(
-+                MigrationAction::for_active_unit(unit, &unit_info(&[])),
-+                MigrationAction::Skip,
-+                "{unit}"
-+            );
-+        }
-+    }
-+
-+    #[test]
-+    fn migration_action_for_stopped_unit() {
-+        use super::MigrationAction;
-+
-+        assert_eq!(
-+            MigrationAction::for_stopped_unit(&unit_info(&[])),
-+            MigrationAction::Start
-+        );
-+        assert_eq!(
-+            MigrationAction::for_stopped_unit(&unit_info(&[(
-+                "Unit",
-+                &[("RefuseManualStart", "true")]
-+            )])),
-+            MigrationAction::Skip
-+        );
-+        assert_eq!(
-+            MigrationAction::for_stopped_unit(&unit_info(&[(
-+                "Unit",
-+                &[("X-OnlyManualStart", "true")]
-+            )])),
-+            MigrationAction::Skip
-+        );
-+    }
- }
+                     if !now_etc {
+                         // Still shadowed (or read error); leave it alone.
