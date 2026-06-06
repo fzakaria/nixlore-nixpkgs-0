@@ -1,15 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_vintagestory:_1.22.2_=E2=86=92_1.22.3?=
-Date: Sat, 06 Jun 2026 00:46:15 +0000
-Message-ID: <525965.c4636662518@nixpkgs.nixlore.dev>
-In-Reply-To: <525965@nixpkgs.nixlore.dev>
-References: <525965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.instrument-control: 0.10.0 -> 0.10.1
+Date: Sat, 06 Jun 2026 01:17:58 +0000
+Message-ID: <525845.c4636783971@nixpkgs.nixlore.dev>
+In-Reply-To: <525845@nixpkgs.nixlore.dev>
+References: <525845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525965#issuecomment-4636662518
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525845#issuecomment-4636783971
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@artturin could merge if I'm not mistaken.
+Closed in favor of #528634, which fixes testing issues.
+
+This package still cannot run the package tests in CI because they rely on TCP & UDP connections to external servers over the network. These tests are not easy to disable (Octave has no mechanism to disable tests) or change to local (within the test) servers, since they rely on certain HTTP headers coming back.
