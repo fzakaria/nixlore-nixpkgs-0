@@ -1,79 +1,32 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bincopy: migrate to pyproject
-Date: Sat, 06 Jun 2026 10:31:23 +0000
-Message-ID: <528736.c4638255049@nixpkgs.nixlore.dev>
-In-Reply-To: <528736@nixpkgs.nixlore.dev>
-References: <528736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: enable __structuredAttrs
+Date: Sat, 06 Jun 2026 10:32:58 +0000
+Message-ID: <528753.rc3367148987@nixpkgs.nixlore.dev>
+In-Reply-To: <528753.patch.bb6913c30411@nixpkgs.nixlore.dev>
+References: <528753@nixpkgs.nixlore.dev> <528753.patch.bb6913c30411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528736#issuecomment-4638255049
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528753#discussion_r3367148987
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -488,6 +488,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      };
+>    };
+>  
+> +  __structuredAttrs = true;
+> +  __strictDeps = true;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```suggestion
+  __structuredAttrs = true;
+  strictDeps = true;
+```
 
-Command: `nixpkgs-review pr 528736`
-Commit: [`0a1416733381981d45c6835475ce0a1491c2e0c4`](https://github.com/NixOS/nixpkgs/commit/0a1416733381981d45c6835475ce0a1491c2e0c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a1416733381981d45c6835475ce0a1491c2e0c4..pull/528736/head))
-Merge: [`3d79d1d2265bcc41441fc314b04a5c49d8c73977`](https://github.com/NixOS/nixpkgs/commit/3d79d1d2265bcc41441fc314b04a5c49d8c73977)
+I would use `emacs: enable strictDeps and __structuredAttrs` as PR title.  At least, I would mention strictDeps and __structuredAttrs in the PR title.
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27058726958
+In addition, I would enable each of them in a separated commit.  Probably, enabling each of them requires some other change in `make-emacs.nix`.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.bincopy
-- python313Packages.bincopy.dist
-- python313Packages.spsdk
-- python313Packages.spsdk.dist
-- python314Packages.bincopy
-- python314Packages.bincopy.dist
-- python314Packages.spsdk
-- python314Packages.spsdk.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.bincopy
-- python313Packages.bincopy.dist
-- python313Packages.spsdk
-- python313Packages.spsdk.dist
-- python314Packages.bincopy
-- python314Packages.bincopy.dist
-- python314Packages.spsdk
-- python314Packages.spsdk.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.bincopy
-- python313Packages.bincopy.dist
-- python313Packages.spsdk
-- python313Packages.spsdk.dist
-- python314Packages.bincopy
-- python314Packages.bincopy.dist
-- python314Packages.spsdk
-- python314Packages.spsdk.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.bincopy
-- python313Packages.bincopy.dist
-- python313Packages.spsdk
-- python313Packages.spsdk.dist
-- python314Packages.bincopy
-- python314Packages.bincopy.dist
-- python314Packages.spsdk
-- python314Packages.spsdk.dist
+(BTW, we won't encounter that nixpkgs-vet error until we add `emacs32`)
