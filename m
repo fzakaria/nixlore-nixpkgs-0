@@ -1,37 +1,27 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "HexoKnight" <HexoKnight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripgrep: modernize
-Date: Sat, 06 Jun 2026 22:45:53 +0000
-Message-ID: <528968.patch.87262e656968@nixpkgs.nixlore.dev>
-In-Reply-To: <528968@nixpkgs.nixlore.dev>
-References: <528968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.*: ensure `passthru.vimPlugin = true`
+Date: Sat, 06 Jun 2026 22:49:42 +0000
+Message-ID: <528883.rc3368399192@nixpkgs.nixlore.dev>
+In-Reply-To: <528883.rc3368150746@nixpkgs.nixlore.dev>
+References: <528883@nixpkgs.nixlore.dev> <528883.rc3368150746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528968/commits/87262e6569680a49998fb858ca7bd88004428d0e
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528883#discussion_r3368399192
+X-GitHub-Login: HexoKnight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ri/ripgrep/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/notmuch-vim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/notmuch-vim/default.nix
+> @@ -1 +1,6 @@
+> -{ notmuch }: notmuch.vim
+> +{ notmuch }:
+> +notmuch.vim.overrideAttrs (old: {
 
-diff --git a/pkgs/by-name/ri/ripgrep/package.nix b/pkgs/by-name/ri/ripgrep/package.nix
-index 69d06b695139..fbfb4fc87bfc 100644
---- a/pkgs/by-name/ri/ripgrep/package.nix
-+++ b/pkgs/by-name/ri/ripgrep/package.nix
-@@ -19,10 +19,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ripgrep";
-   version = "15.1.0";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "BurntSushi";
-     repo = "ripgrep";
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     hash = "sha256-0gjwYMUlXYnmIWQS1SVzF1yQw1lpveRLw5qp049lc3I=";
-   };
- 
+Yeah, it looks like `buildVimPlugin` creates the derivation (copying relevant vim plugin files, etc.) then calls `toVimPlugin` to turn it into a vim plugin (including adding `passthru.vimPlugin`).
+
+Looking at existing `non-generated` plugins, `notmuch` is similar to `skim` (it provides a `vim` output) so I've used the same method of passing that into `buildVimPlugin`. `parinfer-rust` just puts vim plugin stuff in `out` so I did the same thing there.
+
+We could separate out a `vim` output from `parinfer-rust.out` but people _might_ be relying on the plugin being in `out` so idk. On the whole, I don't think there's a clear consensus on how vim plugins should be packaged :(
+
+Also in the midst of this I realised `notmuch` has an entirely unorthodox plugin layout `share/{vim-plugins,nvim}` but that's a separate issue and I've left it as is.
