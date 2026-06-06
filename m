@@ -1,27 +1,27 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.attrsets.mergeAttrsList: small arithmetic performance improvements
-Date: Sat, 06 Jun 2026 18:30:39 +0000
-Message-ID: <528677.rc3368019881@nixpkgs.nixlore.dev>
-In-Reply-To: <528677.patch.2d99119aa0e6@nixpkgs.nixlore.dev>
-References: <528677@nixpkgs.nixlore.dev> <528677.patch.2d99119aa0e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cert-x-gen: init at 1.1.1
+Date: Sat, 06 Jun 2026 18:31:04 +0000
+Message-ID: <528892.c4639978824@nixpkgs.nixlore.dev>
+In-Reply-To: <528892@nixpkgs.nixlore.dev>
+References: <528892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528677#discussion_r3368019881
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528892#issuecomment-4639978824
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -1612,13 +1612,14 @@ rec {
-> [...]
-> +        else
->            # If there's at least 2 elements, split the range in two, recurse on each part and merge the result
->            # The invariant is satisfied because each half will have at least 1 element
-> -          binaryMerge start (start + (end - start) / 2) // binaryMerge (start + (end - start) / 2) end
-> -        else
-> -          # Otherwise there will be exactly 1 element due to the invariant, in which case we just return it directly
-> -          elemAt list start;
-> +          binaryMerge start ((start + end) / 2) // binaryMerge ((start + end) / 2) end;
+## `nixpkgs-review` result
 
-sneaky floor, maybe worth adding a comment, if we touch it anyways.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528892`
+Commit: `e07a87da56919ff421ba5ea3c6aec09e7b3e2b62`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cert-x-gen
