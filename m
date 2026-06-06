@@ -1,13 +1,13 @@
-From: "alvr" <alvr@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wakapi: fix empty warning
-Date: Sat, 06 Jun 2026 22:18:49 +0000
-Message-ID: <528961.c4640599817@nixpkgs.nixlore.dev>
-In-Reply-To: <528961@nixpkgs.nixlore.dev>
-References: <528961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kulala-core: 0.13.0 -> 0.14.1, kulala-fmt: 1.4.0 -> 3.1.0
+Date: Sat, 06 Jun 2026 22:19:23 +0000
+Message-ID: <528816.c4640602878@nixpkgs.nixlore.dev>
+In-Reply-To: <528816@nixpkgs.nixlore.dev>
+References: <528816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528961#issuecomment-4640599817
-X-GitHub-Login: alvr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528816#issuecomment-4640602878
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 528961`
-Commit: `55b8fc76140df3db67adf29087defcf5cb18dd23`
+Command: `nixpkgs-review pr 528816`
+Commit: `21963ee1bc53c74a64af40e0dfb6541c2d0a9d34`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 2 packages built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+- kulala-core
+- kulala-fmt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kulala-core
+- kulala-fmt
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- kulala-core
+- kulala-fmt
