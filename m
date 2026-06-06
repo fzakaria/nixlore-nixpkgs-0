@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kavita: IDOR in /api/Download/*
-Date: Sat, 06 Jun 2026 21:29:45 +0000
-Message-ID: <525287.closed.1780781385@nixpkgs.nixlore.dev>
-In-Reply-To: <525287@nixpkgs.nixlore.dev>
-References: <525287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-lovelace-modules.trash-card: init at 2.4.7
+Date: Sat, 06 Jun 2026 22:39:55 +0000
+Message-ID: <525127.rc3368387329@nixpkgs.nixlore.dev>
+In-Reply-To: <525127.patch.3f1fb205c274@nixpkgs.nixlore.dev>
+References: <525127@nixpkgs.nixlore.dev> <525127.patch.3f1fb205c274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525287
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525127#discussion_r3368387329
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/trash-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/trash-card/package.nix
+> @@ -0,0 +1,38 @@
+> +{
+> +  lib,
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildNpmPackage rec {
+
+```suggestion
+buildNpmPackage (finalAttrs: {
+```
