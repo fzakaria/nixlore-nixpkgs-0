@@ -1,29 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite: 0-unstable-2026-05-25 -> 0-unstable-2026-06-06
-Date: Sat, 06 Jun 2026 14:55:46 +0000
-Message-ID: <528797.c4639311071@nixpkgs.nixlore.dev>
-In-Reply-To: <528797@nixpkgs.nixlore.dev>
-References: <528797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rpy2: 3.6.4 -> 3.6.7
+Date: Sat, 06 Jun 2026 14:58:59 +0000
+Message-ID: <528755.c4639323246@nixpkgs.nixlore.dev>
+In-Reply-To: <528755@nixpkgs.nixlore.dev>
+References: <528755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528797#issuecomment-4639311071
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528755#issuecomment-4639323246
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timon-schelling wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: timon-schelling is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: timon-schelling is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 528755`
+Commit: `e9b11db082cd3e2b40eb15e9affafa8e654cabef`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- pyspread
+- python313Packages.otter-grader
+- python313Packages.rpy2
+- python314Packages.otter-grader
+- python314Packages.rpy2
+- sage
+- sageWithDoc
