@@ -1,51 +1,100 @@
-From: "MaxCan-Code" <MaxCan-Code@users.noreply.github.com>
+From: "MaxCan-Code" <35848843+MaxCan-Code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ngn-k: drop patches, add passthru.tests
-Date: Sat, 06 Jun 2026 19:07:55 +0000
-Message-ID: <528907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ngn-k: drop patches
+Date: Sat, 06 Jun 2026 19:07:56 +0000
+Message-ID: <528907.patch.fe68694cbc09@nixpkgs.nixlore.dev>
+In-Reply-To: <528907@nixpkgs.nixlore.dev>
+References: <528907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528907/commits/fe68694cbc09e346cf45fc7196f563aa73e07bc0
 X-GitHub-Login: MaxCan-Code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **ngn-k: drop patches**
-- **ngn-k: add passthru.tests**
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528907
-base-commit: d2d9daa81545984cff0f54ab17993ab07e3e8a4e
+ pkgs/by-name/ng/ngn-k/package.nix             | 12 ++++++------
+ pkgs/by-name/ng/ngn-k/repl-argv-1.patch       | 13 -------------
+ pkgs/by-name/ng/ngn-k/repl-license-path.patch | 13 -------------
+ 3 files changed, 6 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/by-name/ng/ngn-k/repl-argv-1.patch
+ delete mode 100644 pkgs/by-name/ng/ngn-k/repl-license-path.patch
+
+diff --git a/pkgs/by-name/ng/ngn-k/package.nix b/pkgs/by-name/ng/ngn-k/package.nix
+index 92ab2e867624..2d7ccc58ac1e 100644
+--- a/pkgs/by-name/ng/ngn-k/package.nix
++++ b/pkgs/by-name/ng/ngn-k/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromCodeberg,
++  makeWrapper,
+   runtimeShell,
+ }:
+ 
+@@ -16,10 +17,7 @@ stdenv.mkDerivation {
+     hash = "sha256-rUMi+VetQc139PjbFJXlSkmYEuK5wtM6LpQ/f1tcB1s=";
+   };
+ 
+-  patches = [
+-    ./repl-license-path.patch
+-    ./repl-argv-1.patch
+-  ];
++  nativeBuildInputs = [ makeWrapper ];
+ 
+   postPatch = ''
+     # don't use hardcoded /bin/sh
+@@ -46,11 +44,13 @@ stdenv.mkDerivation {
+   installPhase = ''
+     runHook preInstall
+     install -Dm755 k "$out/bin/k"
+-    install -Dm755 repl.k "$out/bin/k-repl"
++    install -Dm755 repl.k "$out/bin/repl.k"
+     install -Dm755 libk.so "$lib/lib/libk.so"
+     install -Dm644 k.h "$dev/include/k.h"
+     install -Dm644 LICENSE -t "$out/share/ngn-k"
+-    substituteInPlace "$out/bin/k-repl" --replace-fail "#!k" "#!$out/bin/k"
++    substituteInPlace "$out/bin/repl.k" --replace-fail "#!k" "#!$out/bin/k"
++    ln -s ../share/ngn-k/LICENSE "$out/bin/LICENSE"
++    makeWrapper "$out/bin/repl.k" "$out/bin/k-repl"
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/by-name/ng/ngn-k/repl-argv-1.patch b/pkgs/by-name/ng/ngn-k/repl-argv-1.patch
+deleted file mode 100644
+index 0e54a0845e4a..000000000000
+--- a/pkgs/by-name/ng/ngn-k/repl-argv-1.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/repl.k b/repl.k
+-index dc89832c..33780850 100755
+---- a/repl.k
+-+++ b/repl.k
+-@@ -28,7 +28,7 @@ joinpath:{$[x~,".";y;"/"~*|x;x,y;x,"/",y]}
+- line0:{c:{0x07~*-2#*x}{(l;r):x;(1:1;r,,(-2_l))}/(x;());"\n"/(*|c),,*c}
+- line1:{$[#x;;:0];x:-1_x;$[(3>#x)&("\\"=*x)&~^(!cmds)?x 1;cmds[x 1]x 1;.[`1:(fmt;fmtx)[" "~*x]@.:;,x;{`0:`err[]}]];`1:prompt;1}
+- line:line1@line0@
+--$["repl.k"~basename`argv 1;{cmds::@[cmds;x[1]1;:;{y;`0:x}2_x]}'{(&x~\:80#"-")_x:(1+*&x~\:,"/")_-1_x}@0:`argv 1;];
+-+$["k-repl"~basename`argv 1;{cmds::@[cmds;x[1]1;:;{y;`0:x}2_x]}'{(&x~\:80#"-")_x:(1+*&x~\:,"/")_-1_x}@0:`argv 1;];
+- run:{`1:banner,prompt;{line@1:`}::/`;}
+- \d .
+- 
+diff --git a/pkgs/by-name/ng/ngn-k/repl-license-path.patch b/pkgs/by-name/ng/ngn-k/repl-license-path.patch
+deleted file mode 100644
+index d3cd8c781b6b..000000000000
+--- a/pkgs/by-name/ng/ngn-k/repl-license-path.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/repl.k b/repl.k
+-index dc89832c..7a6e0dcf 100755
+---- a/repl.k
+-+++ b/repl.k
+-@@ -21,7 +21,7 @@ tbl:{[w;u;x]h:`k'!x;d:`k''.x;W:(#'h)|/'#''d
+-  r,par'dd[w-2]'sem/'+@[W;&~^`i`d?_@'.x;-:]$'d}
+- cell:{$[|/`i`d=@y;-x;x]$z}
+- par:{opn,x,cls}
+--cmds:(,"a")!{`1:1:joinpath[dirname`argv 0]"LICENSE";}
+-+cmds:(,"a")!{`1:1:joinpath[dirname`argv 0]"../share/ngn-k/LICENSE";}
+- basename:{*|"/"\x}
+- dirname:{$[#x:"/"/-1_"/"\x;x;,"."]}
+- joinpath:{$[x~,".";y;"/"~*|x;x,y;x,"/",y]}
