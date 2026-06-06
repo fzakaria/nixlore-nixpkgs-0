@@ -1,17 +1,19 @@
-From: "eleinah" <eleinah@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitwig-studio: Desktops windows when saving or exporting fails to render in wayland
-Date: Sat, 06 Jun 2026 21:10:10 +0000
-Message-ID: <496155.c4640368516@nixpkgs.nixlore.dev>
-In-Reply-To: <496155@nixpkgs.nixlore.dev>
-References: <496155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensearch-dashboards: init at 3.8.0
+Date: Sat, 06 Jun 2026 21:14:55 +0000
+Message-ID: <496303.r4443801905@nixpkgs.nixlore.dev>
+In-Reply-To: <496303@nixpkgs.nixlore.dev>
+References: <496303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496155#issuecomment-4640368516
-X-GitHub-Login: eleinah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496303#pullrequestreview-4443801905
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tested without the wrapper in 6.0.6 and its still showing the same behavior for me.
+Approved.
 
-Have you upgraded to 26.05?
+as discussed, shymega added me as co-maintainer. PR looks good and contains proposed changes (disable security, vm test)
+
+Reviewed-by: makefu <makefu@users.noreply.github.com>
