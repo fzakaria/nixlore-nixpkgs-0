@@ -1,46 +1,30 @@
 From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.whichcraft: migrate to pyproject
-Date: Sat, 06 Jun 2026 17:27:10 +0000
-Message-ID: <528879.patch.296e40d75f02@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.whichcraft: add changelog
+Date: Sat, 06 Jun 2026 17:27:11 +0000
+Message-ID: <528879.patch.ea0b42ff4015@nixpkgs.nixlore.dev>
 In-Reply-To: <528879@nixpkgs.nixlore.dev>
 References: <528879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528879/commits/296e40d75f02a676e09e4ed752ce2cd1042c0c2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528879/commits/ea0b42ff401558f6743bcab05aec28a948da5b99
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/whichcraft/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/whichcraft/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/whichcraft/default.nix b/pkgs/development/python-modules/whichcraft/default.nix
-index 407c431512af..bc48ee9a5155 100644
+index bc48ee9a5155..56b0c55356d9 100644
 --- a/pkgs/development/python-modules/whichcraft/default.nix
 +++ b/pkgs/development/python-modules/whichcraft/default.nix
-@@ -2,19 +2,22 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   pytest,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "whichcraft";
-   version = "0.6.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
-     sha256 = "11yfkzyplizdgndy34vyd5qlmr1n5mxis3a3svxmx8fnccdvknxc";
+@@ -27,6 +27,7 @@ buildPythonPackage (finalAttrs: {
+   meta = {
+     homepage = "https://github.com/pydanny/whichcraft";
+     description = "Cross-platform cross-python shutil.which functionality";
++    changelog = "https://github.com/cookiecutter/whichcraft/blob/${finalAttrs.version}/HISTORY.rst";
+     license = lib.licenses.bsd3;
    };
- 
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [ pytest ];
- 
-   checkPhase = ''
+ })
