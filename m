@@ -1,29 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okteto: 3.19.0 -> 3.20.0
-Date: Sat, 06 Jun 2026 08:29:59 +0000
-Message-ID: <528096.c4637964497@nixpkgs.nixlore.dev>
-In-Reply-To: <528096@nixpkgs.nixlore.dev>
-References: <528096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/fuse: disable by default
+Date: Sat, 06 Jun 2026 08:32:02 +0000
+Message-ID: <528369.rc3366992503@nixpkgs.nixlore.dev>
+In-Reply-To: <528369.patch.bd44b6318872@nixpkgs.nixlore.dev>
+References: <528369@nixpkgs.nixlore.dev> <528369.patch.bd44b6318872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528096#issuecomment-4637964497
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528369#discussion_r3366992503
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronjheng wants to merge this PR.
+> diff --git a/nixos/modules/services/network-filesystems/kubo.nix b/nixos/modules/services/network-filesystems/kubo.nix
+> @@ -332,8 +332,9 @@ in
+> [...]
+>      boot.kernel.sysctl."net.core.wmem_max" = lib.mkDefault 7500000;
+>  
+> -    programs.fuse = lib.mkIf (cfg.autoMount && cfg.settings.Mounts.FuseAllowOther) {
+> -      userAllowOther = true;
+> +    programs.fuse = {
+> +      enable = cfg.autoMount;
+> +      userAllowOther = cfg.settings.Mounts.fuseAllowOther;
+>      };
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I don't think this is the right way to do this either. If the user sets `services.kubo.autoMount` to `false` (or leaves it at the default), then `programs.fuse.enable` is set to `false`, while the user may want to enable fuse.
+Does the following work instead?
+```diff
+--- a/nixos/modules/services/network-filesystems/kubo.nix
++++ b/nixos/modules/services/network-filesystems/kubo.nix
+@@ -332,9 +332,14 @@ in
+     boot.kernel.sysctl."net.core.rmem_max" = lib.mkDefault 7500000;
+     boot.kernel.sysctl."net.core.wmem_max" = lib.mkDefault 7500000;
+ 
+-    programs.fuse = lib.mkIf (cfg.autoMount && cfg.settings.Mounts.FuseAllowOther) {
+-      userAllowOther = true;
+-    };
++    programs.fuse = lib.mkMerge [
++      (lib.mkIf cfg.autoMount {
++        enable = true;
++      })
++      (lib.mkIf (cfg.autoMount && cfg.settings.Mounts.FuseAllowOther) {
++        userAllowOther = true;
++      })
++    ];
+ 
+     users.users = lib.mkIf (cfg.user == "ipfs") {
+       ipfs = {
+```
