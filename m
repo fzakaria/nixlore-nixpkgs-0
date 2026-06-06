@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk: 1.4.6 -> 1.4.7
-Date: Sat, 06 Jun 2026 19:20:06 +0000
-Message-ID: <527831.c4640105682@nixpkgs.nixlore.dev>
-In-Reply-To: <527831@nixpkgs.nixlore.dev>
-References: <527831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cook-cli: build js during preBuild
+Date: Sat, 06 Jun 2026 19:21:43 +0000
+Message-ID: <527569.merged.1780773703@nixpkgs.nixlore.dev>
+In-Reply-To: <527569@nixpkgs.nixlore.dev>
+References: <527569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527831#issuecomment-4640105682
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527569
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #528914
+Merged into master as 2d1d31091d0e8a9477ec433b3a588c4d8f325815.
