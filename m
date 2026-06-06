@@ -1,37 +1,79 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.DBI: 1.644 -> 1.648
-Date: Sat, 06 Jun 2026 09:36:20 +0000
-Message-ID: <528741.patch.5083b1377152@nixpkgs.nixlore.dev>
-In-Reply-To: <528741@nixpkgs.nixlore.dev>
-References: <528741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bencoder: migrate to pyproject
+Date: Sat, 06 Jun 2026 09:38:33 +0000
+Message-ID: <528731.c4638141651@nixpkgs.nixlore.dev>
+In-Reply-To: <528731@nixpkgs.nixlore.dev>
+References: <528731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528741/commits/5083b1377152b05e24edcc78f6e1c26575b39178
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528731#issuecomment-4638141651
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a10771a65cb2..e88965bcac17 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -9997,11 +9997,11 @@ with self;
- 
-   DBI = buildPerlPackage {
-     pname = "DBI";
--    version = "1.644";
-+    version = "1.648";
- 
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/H/HM/HMBRAND/DBI-1.644.tar.gz";
--      hash = "sha256-Ipe5neCeZwhmQLWQaZ4OmC+0adpjqT/ijcFHgtt6U8g=";
-+      url = "mirror://cpan/authors/id/H/HM/HMBRAND/DBI-1.648.tgz";
-+      hash = "sha256-7yZqrWAQzi6rt+Rl69c8owILxYFQ9pib2Jwrj5usaoY=";
-     };
- 
-     env = lib.optionalAttrs stdenv.cc.isGNU {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528731`
+Commit: [`62f0f8f2816a02fa57f867db4354754e898d32ed`](https://github.com/NixOS/nixpkgs/commit/62f0f8f2816a02fa57f867db4354754e898d32ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62f0f8f2816a02fa57f867db4354754e898d32ed..pull/528731/head))
+Merge: [`73f7acf777fa95ddbbfdd6fb2f3e90ffc3c0c854`](https://github.com/NixOS/nixpkgs/commit/73f7acf777fa95ddbbfdd6fb2f3e90ffc3c0c854)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27058668830
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- fertilizer
+- fertilizer.dist
+- gazelle-origin
+- gazelle-origin.dist
+- python313Packages.bencoder
+- python313Packages.bencoder.dist
+- python314Packages.bencoder
+- python314Packages.bencoder.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- fertilizer
+- fertilizer.dist
+- gazelle-origin
+- gazelle-origin.dist
+- python313Packages.bencoder
+- python313Packages.bencoder.dist
+- python314Packages.bencoder
+- python314Packages.bencoder.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- fertilizer
+- fertilizer.dist
+- gazelle-origin
+- gazelle-origin.dist
+- python313Packages.bencoder
+- python313Packages.bencoder.dist
+- python314Packages.bencoder
+- python314Packages.bencoder.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- fertilizer
+- fertilizer.dist
+- gazelle-origin
+- gazelle-origin.dist
+- python313Packages.bencoder
+- python313Packages.bencoder.dist
+- python314Packages.bencoder
+- python314Packages.bencoder.dist
