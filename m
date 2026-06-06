@@ -1,50 +1,152 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kulala-core: 0.13.0 -> 0.14.1
-Date: Sat, 06 Jun 2026 14:31:44 +0000
-Message-ID: <528816.patch.ed8bb235409b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kulala-fmt: 1.4.0 -> 3.1.0
+Date: Sat, 06 Jun 2026 14:31:45 +0000
+Message-ID: <528816.patch.21963ee1bc53@nixpkgs.nixlore.dev>
 In-Reply-To: <528816@nixpkgs.nixlore.dev>
 References: <528816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528816/commits/ed8bb235409babb92ebc8c2d5a2e490e0bb9a36c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528816/commits/21963ee1bc53c74a64af40e0dfb6541c2d0a9d34
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mistweaverco/kulala-core/compare/v0.13.0...v0.14.1
+Changelog: https://github.com/mistweaverco/kulala-fmt/compare/v1.4.0...v3.1.0
 ---
- pkgs/by-name/ku/kulala-core/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ku/kulala-fmt/package.nix | 104 ++++++++++++++++++++++---
+ 1 file changed, 92 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/ku/kulala-core/package.nix b/pkgs/by-name/ku/kulala-core/package.nix
-index 1a9af47f754b..e16c7f26174f 100644
---- a/pkgs/by-name/ku/kulala-core/package.nix
-+++ b/pkgs/by-name/ku/kulala-core/package.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/by-name/ku/kulala-fmt/package.nix b/pkgs/by-name/ku/kulala-fmt/package.nix
+index 08c80cb86ef2..b1b29d22a2df 100644
+--- a/pkgs/by-name/ku/kulala-fmt/package.nix
++++ b/pkgs/by-name/ku/kulala-fmt/package.nix
+@@ -1,36 +1,116 @@
+ {
+   lib,
+-  buildGoModule,
++  stdenv,
++  bun,
+   fetchFromGitHub,
++  kulala-core,
++  makeBinaryWrapper,
++  nodejs,
++  writableTmpDirAsHomeHook,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kulala-core";
--  version = "0.13.0";
-+  version = "0.14.1";
+-buildGoModule (finalAttrs: {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "kulala-fmt";
+-  version = "1.4.0";
++  version = "3.1.0";
++
++  strictDeps = true;
++  __structuredAttrs = true;
  
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "mistweaverco";
-     repo = "kulala-core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pUBG8tlybpd/YPArIssCEy5Op47MVPLJsOOolVItZpU=";
-+    hash = "sha256-1EtYAKulMQbtYWHZ8MkUA1fMcL3V07/Sz1sjl5PnaI4=";
+     repo = "kulala-fmt";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-yq7DMrt+g5wM/tynI7Cf6MBJs/d+fP3IppndKnTJMTw=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-4rVsw3dyoKrC6lj8m2R42iZmBk5G2LIVtV6Ro9pHSBo=";
    };
  
-   node_modules = stdenv.mkDerivation {
-@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+-  vendorHash = "sha256-GazDEm/qv0nh8vYT+Tf0n4QDGHlcYtbMIj5rlZBvpKo=";
++  node_modules = stdenv.mkDerivation {
++    pname = "${finalAttrs.pname}-node_modules";
++    inherit (finalAttrs) version src;
++
++    strictDeps = true;
++    __structuredAttrs = true;
++
++    nativeBuildInputs = [
++      bun
++      writableTmpDirAsHomeHook
++    ];
++
++    dontConfigure = true;
++
++    buildPhase = ''
++      runHook preBuild
++
++      bun install \
++        --cpu="*" \
++        --frozen-lockfile \
++        --ignore-scripts \
++        --no-progress \
++        --os="*"
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out
++      cp -R node_modules $out/
++
++      runHook postInstall
++    '';
++
++    dontFixup = true;
  
-     dontFixup = true;
+-  env.CGO_ENABLED = 0;
++    outputHash = "sha256-z+jQC2RCav3VG/agWizcWFat8KgkGdBzaGQriviEbyo=";
++    outputHashAlgo = "sha256";
++    outputHashMode = "recursive";
++  };
  
--    outputHash = "sha256-NjHm6KU6Cd0ZyL1c+bmNbEHb5E83/xjQ5UGRjY1hzgQ=";
-+    outputHash = "sha256-XQlBawD3vt8pVc7Gy9XeiGie89HWbljNJt7kUEDaDKk=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/mistweaverco/kulala-fmt/cmd/kulalafmt.VERSION=${finalAttrs.version}"
++  nativeBuildInputs = [
++    bun
++    makeBinaryWrapper
++    nodejs
+   ];
+ 
++  dontConfigure = true;
++
++  buildPhase = ''
++    runHook preBuild
++
++    cp -R ${finalAttrs.node_modules}/node_modules .
++    patchShebangs node_modules
++    bun run build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 dist/cli.cjs $out/lib/kulala-fmt/cli.cjs
++    makeBinaryWrapper ${lib.getExe nodejs} $out/bin/kulala-fmt \
++      --add-flags $out/lib/kulala-fmt/cli.cjs \
++      --set KULALA_CORE_PATH ${lib.getExe kulala-core}
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    $out/bin/kulala-fmt --version | grep -x ${lib.escapeShellArg finalAttrs.version}
++    printf '%s\n' 'GET https://example.com' | $out/bin/kulala-fmt format --stdin | grep 'GET https://example.com'
++
++    runHook postInstallCheck
++  '';
++
+   meta = {
+     description = "Opinionated .http and .rest files linter and formatter";
+     homepage = "https://github.com/mistweaverco/kulala-fmt";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ CnTeng ];
+     mainProgram = "kulala-fmt";
+-    platforms = lib.platforms.all;
++    platforms = nodejs.meta.platforms;
    };
+ })
