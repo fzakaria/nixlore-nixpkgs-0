@@ -1,30 +1,38 @@
-From: "smaeul" <smaeul@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/swapDevices: randomEncryption swap times out at boot with SYSTEMD_READY=0
-Date: Sat, 06 Jun 2026 21:33:11 +0000
-Message-ID: <524389.c4640418063@nixpkgs.nixlore.dev>
-In-Reply-To: <524389@nixpkgs.nixlore.dev>
-References: <524389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny-wii-backup-manager: init at 6.0.4
+Date: Sat, 06 Jun 2026 21:39:27 +0000
+Message-ID: <524391.r4443829603@nixpkgs.nixlore.dev>
+In-Reply-To: <524391@nixpkgs.nixlore.dev>
+References: <524391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524389#issuecomment-4640418063
-X-GitHub-Login: smaeul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524391#pullrequestreview-4443829603
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the workaround in a form that can be applied generically as a module:
+Approved.
 
-```
-{ config, lib, ... }:
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] `meta.mainProgram` is set, if applicable.
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched from an official or trusted location
+- [x] source is fetched using the appropriate function
+- [x] the motives for any special packaging choices are documented
+- [x] the list of `phases` is not overridden
+- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored
 
-systemd.services = lib.genAttrs' (builtins.filter (sw: sw.randomEncryption.enable) config.swapDevices) (sw: {
-  name = "mkswap-" + sw.deviceName;
-  value = {
-    script = lib.mkAfter ''
-      udevadm trigger ${sw.realDevice}
-    '';
-  };
-});
-```
+pretty neat, it's been a decade since i last touched my wbfs drive
 
-See also the previous upstream issue https://github.com/systemd/systemd/issues/10179 and fix https://github.com/systemd/systemd/pull/15836 (further explanation at https://systemd.io/BLOCK_DEVICE_LOCKING/). I tried wrapping `mkswap` in `flock(1)` which should be equivalent, but that didn't help in my case.
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
