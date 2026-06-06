@@ -1,19 +1,31 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "grische" <grische@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fugit2-nvim: add gpgme as runtimeDeps
-Date: Sat, 06 Jun 2026 10:17:50 +0000
-Message-ID: <528513.c4638228323@nixpkgs.nixlore.dev>
-In-Reply-To: <528513@nixpkgs.nixlore.dev>
-References: <528513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unstructured: bundle NLTK data to fix import-time download
+Date: Sat, 06 Jun 2026 10:18:29 +0000
+Message-ID: <528525.c4638229469@nixpkgs.nixlore.dev>
+In-Reply-To: <528525@nixpkgs.nixlore.dev>
+References: <528525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528513#issuecomment-4638228323
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528525#issuecomment-4638229469
+X-GitHub-Login: grische
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Got the problem, it was the changes proposed here by Perchun ([(earlier comment)](https://github.com/NixOS/nixpkgs/pull/528513#discussion_r3366959141)) (I don't know if it is his proposed change that caused the problem or me missunderstanding it ;) ). We need to keep two substituteInPlace as they don't patch the same file.
-> 
-> I'm not very accustomed with substituteInPlace, there might be a cleaner way to do this, but deleting the second substituteInPlace isn't one of them.
+## `nixpkgs-review` result
 
-Oh, sorry, I didn't notice that they don't touch the same file
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528525`
+Commit: `56892c177ef779c2939f9998f58ed8bb0a929e54`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.unstructured
+- python313Packages.unstructured.dist
+- python314Packages.unstructured
+- python314Packages.unstructured.dist
+- unstructured-api
