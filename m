@@ -1,32 +1,79 @@
-From: "pancho horrillo" <pancho@pancho.name>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: enable __structuredAttrs
-Date: Sat, 06 Jun 2026 10:27:23 +0000
-Message-ID: <528753.patch.bb6913c30411@nixpkgs.nixlore.dev>
-In-Reply-To: <528753@nixpkgs.nixlore.dev>
-References: <528753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bincopy: migrate to pyproject
+Date: Sat, 06 Jun 2026 10:31:23 +0000
+Message-ID: <528736.c4638255049@nixpkgs.nixlore.dev>
+In-Reply-To: <528736@nixpkgs.nixlore.dev>
+References: <528736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528753/commits/bb6913c30411a078c177a012bd4a31388d59cca4
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528736#issuecomment-4638255049
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: LIN, Jian <me@linj.tech>
----
- pkgs/applications/editors/emacs/make-emacs.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-index cf0bdf44e488..7178b8931ca5 100644
---- a/pkgs/applications/editors/emacs/make-emacs.nix
-+++ b/pkgs/applications/editors/emacs/make-emacs.nix
-@@ -408,6 +408,8 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.withFeature withSelinux "selinux")
-   ];
- 
-+  __structuredAttrs = true;
-+
-   env =
-     lib.optionalAttrs withNativeCompilation {
-       NATIVE_FULL_AOT = "1";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528736`
+Commit: [`0a1416733381981d45c6835475ce0a1491c2e0c4`](https://github.com/NixOS/nixpkgs/commit/0a1416733381981d45c6835475ce0a1491c2e0c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a1416733381981d45c6835475ce0a1491c2e0c4..pull/528736/head))
+Merge: [`3d79d1d2265bcc41441fc314b04a5c49d8c73977`](https://github.com/NixOS/nixpkgs/commit/3d79d1d2265bcc41441fc314b04a5c49d8c73977)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27058726958
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.bincopy
+- python313Packages.bincopy.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist
+- python314Packages.bincopy
+- python314Packages.bincopy.dist
+- python314Packages.spsdk
+- python314Packages.spsdk.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.bincopy
+- python313Packages.bincopy.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist
+- python314Packages.bincopy
+- python314Packages.bincopy.dist
+- python314Packages.spsdk
+- python314Packages.spsdk.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.bincopy
+- python313Packages.bincopy.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist
+- python314Packages.bincopy
+- python314Packages.bincopy.dist
+- python314Packages.spsdk
+- python314Packages.spsdk.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.bincopy
+- python313Packages.bincopy.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist
+- python314Packages.bincopy
+- python314Packages.bincopy.dist
+- python314Packages.spsdk
+- python314Packages.spsdk.dist
