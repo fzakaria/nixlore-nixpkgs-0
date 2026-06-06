@@ -1,51 +1,24 @@
-From: "IogaMaster" <iogamastercode@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustdesk: 1.4.6 -> 1.4.7
-Date: Sat, 06 Jun 2026 19:20:05 +0000
-Message-ID: <528914.patch.4947e460ac57@nixpkgs.nixlore.dev>
-In-Reply-To: <528914@nixpkgs.nixlore.dev>
-References: <528914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ci/github-script/merge: ignore case when checking for merge bot comment
+Date: Sat, 06 Jun 2026 19:20:36 +0000
+Message-ID: <528915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528914/commits/4947e460ac574565eab53c8554e257b698372641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528915
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/rustdesk/rustdesk/releases/tag/1.4.7
+Bot-based backport to `release-25.11`, triggered by a label in #528891.
 
-Fixed build failure, added `__structuredAttrs = true;` to follow modern
-standards.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Fixes: #527155
-(cherry picked from commit 0566aebe67a2e03d6bc6623a04a92677cb4363d4)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/ru/rustdesk/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ru/rustdesk/package.nix b/pkgs/by-name/ru/rustdesk/package.nix
-index 3de3312894c9..bd0e6c6883be 100644
---- a/pkgs/by-name/ru/rustdesk/package.nix
-+++ b/pkgs/by-name/ru/rustdesk/package.nix
-@@ -38,17 +38,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustdesk";
--  version = "1.4.6";
-+  version = "1.4.7";
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "rustdesk";
-     repo = "rustdesk";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-2MZOM+SHDrjFhCIHcFB7zABpwC7hNtS0XNFx2FpaqIE=";
-+    hash = "sha256-k4hJjr6xN1EOPfxRoTZMAUXZCFrwod3c+jVtBbqqO0U=";
-   };
- 
--  cargoHash = "sha256-BYVqeuARE+B1AZLH0s5KlYz2/4qTB18LzzgiGBLXRYg=";
-+  cargoHash = "sha256-vK0Z/BUlsmAIfbG8utHKNVDM3ZHPzHML+4l2tE6aU78=";
- 
-   patches = [
-     ./make-build-reproducible.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/528915
+base-commit: a24b8e3f56195274095021fdf2ea6a6a9703c81b
