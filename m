@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crossmacro-daemon: 1.1.0 -> 1.2.0-pre.1
-Date: Sat, 06 Jun 2026 15:32:32 +0000
-Message-ID: <528854.patch.555d02282da1@nixpkgs.nixlore.dev>
-In-Reply-To: <528854@nixpkgs.nixlore.dev>
-References: <528854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xneur: drop
+Date: Sat, 06 Jun 2026 15:35:31 +0000
+Message-ID: <528750.rc3367712326@nixpkgs.nixlore.dev>
+In-Reply-To: <528750.patch.959ab72a8f09@nixpkgs.nixlore.dev>
+References: <528750@nixpkgs.nixlore.dev> <528750.patch.959ab72a8f09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528854/commits/555d02282da16b063c6c58e90b1a6e9f901e127e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528750#discussion_r3367712326
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crossmacro-daemon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2397,6 +2397,7 @@ mapAliases {
+>    xloadimage = throw "'xloadimage' has been removed as it was unmaintained upstream"; # Added 2026-05-05
+>    xmlada = throw "'xmlada' has been renamed to/replaced by 'gnatPackages.xmlada'"; # Converted to throw 2025-10-27
+>    xmlroff = throw "'xmlroff' has been removed as it is unmaintained and broken"; # Added 2025-05-18
+> +  xneur = throw "'xneur' has been removed as it is unmaintained and depends on pcre, which is deprecated"; # Added 2026-05-06
 
-diff --git a/pkgs/by-name/cr/crossmacro-daemon/package.nix b/pkgs/by-name/cr/crossmacro-daemon/package.nix
-index f9b31c295935..c84576d6a4ed 100644
---- a/pkgs/by-name/cr/crossmacro-daemon/package.nix
-+++ b/pkgs/by-name/cr/crossmacro-daemon/package.nix
-@@ -14,13 +14,13 @@
- 
- buildDotnetModule rec {
-   pname = "crossmacro-daemon";
--  version = "1.1.0";
-+  version = "1.2.0-pre.1";
- 
-   src = fetchFromGitHub {
-     owner = "alper-han";
-     repo = "CrossMacro";
-     tag = "v${version}";
--    hash = "sha256-M+Mat8pYeUyzomuvDdHdTHbyquTBDqrHHObVixTM3is=";
-+    hash = "sha256-4ThIl5Gr9lM03b8QPJLjuKlKI/1VYz78GWsNFqcvdQs=";
-   };
- 
-   projectFile = "src/CrossMacro.Daemon/CrossMacro.Daemon.csproj";
+```suggestion
+  xneur = throw "'xneur' has been removed as it is unmaintained and depends on pcre, which is deprecated"; # Added 2026-06-06
+```
