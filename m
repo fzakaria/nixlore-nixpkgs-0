@@ -1,36 +1,27 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziFlavors: init; move kanagawa and nord to flavors
-Date: Sat, 06 Jun 2026 16:44:54 +0000
-Message-ID: <528862.c4639714087@nixpkgs.nixlore.dev>
-In-Reply-To: <528862@nixpkgs.nixlore.dev>
-References: <528862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlequalizer: 1.1.1 -> 1.2.1
+Date: Sat, 06 Jun 2026 16:46:44 +0000
+Message-ID: <528582.c4639723238@nixpkgs.nixlore.dev>
+In-Reply-To: <528582@nixpkgs.nixlore.dev>
+References: <528582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528862#issuecomment-4639714087
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528582#issuecomment-4639723238
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 528862`
-Commit: [`f6d9553bcc38415d49e08069eec58800a9c1e5f7`](https://github.com/NixOS/nixpkgs/commit/f6d9553bcc38415d49e08069eec58800a9c1e5f7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6d9553bcc38415d49e08069eec58800a9c1e5f7..pull/528862/head))
-Merge: [`07c6133fdab9ba25f9989d737100673bf862d624`](https://github.com/NixOS/nixpkgs/commit/07c6133fdab9ba25f9989d737100673bf862d624)
-
-Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/27067966939
-
+Command: `nixpkgs-review pr 528582`
+Commit: `e59dabc436e1f5c5edab0057915e210119c1fdec`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
 
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+  :white_check_mark: 1 package built:
 
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- zlequalizer
