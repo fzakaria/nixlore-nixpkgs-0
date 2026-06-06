@@ -1,17 +1,23 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] proxsuite: 0.7.2 -> 0.7.3, python3Packages.daqp: 0.7.2 -> 0.8.4, python3Packages.qpsolvers: 4.11.0 -> 4.12.0, python3Packages.aerosandbox: add missing pythonRemoveDeps
-Date: Fri, 05 Jun 2026 18:37:28 +0000
-Message-ID: <519501.r4438728382@nixpkgs.nixlore.dev>
-In-Reply-To: <519501@nixpkgs.nixlore.dev>
-References: <519501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsecurelock: make authproto_{pamtester,htacceess} optional
+Date: Sat, 06 Jun 2026 16:33:34 +0000
+Message-ID: <519515.rc3367841657@nixpkgs.nixlore.dev>
+In-Reply-To: <519515.patch.92b1f62d02c7@nixpkgs.nixlore.dev>
+References: <519515@nixpkgs.nixlore.dev> <519515.patch.92b1f62d02c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519501#pullrequestreview-4438728382
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519515#discussion_r3367841657
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/xs/xsecurelock/package.nix b/pkgs/by-name/xs/xsecurelock/package.nix
+> @@ -22,6 +20,10 @@
+>    xscreensaver ? null,
+>    withDocs ? false,
+>    pandoc ? null,
+> +  withHtaccess ? false,
+> +  apacheHttpd ? null,
 
-Reviewed-by: renesat <renesat@users.noreply.github.com>
+I moved this down and made it `null` by default to mimic the `xscreensaver` and `pandoc` dependencies, but I'm not sure if that's conventional or just a quirk of this package.
