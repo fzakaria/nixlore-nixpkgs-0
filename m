@@ -1,44 +1,24 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.42 -> 0.1.43
-Date: Sat, 06 Jun 2026 19:38:18 +0000
-Message-ID: <528913.c4640160688@nixpkgs.nixlore.dev>
-In-Reply-To: <528913@nixpkgs.nixlore.dev>
-References: <528913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rgx: 0.12.4 -> 0.12.6
+Date: Sat, 06 Jun 2026 19:40:47 +0000
+Message-ID: <528921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528913#issuecomment-4640160688
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528921
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #527868.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 528913`
-Commit: [`340b7f937a7c0900700770119cfea2eb5544ddbe`](https://github.com/NixOS/nixpkgs/commit/340b7f937a7c0900700770119cfea2eb5544ddbe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/340b7f937a7c0900700770119cfea2eb5544ddbe..pull/528913/head))
-Merge: [`a3fc97499243cf3cb0a7b5592b5e51b6b018eca1`](https://github.com/NixOS/nixpkgs/commit/a3fc97499243cf3cb0a7b5592b5e51b6b018eca1)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/27071544268
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pgdog
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pgdog
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pgdog
+GitHub: https://github.com/NixOS/nixpkgs/pull/528921
+base-commit: 20872773637de0b44f7ac04cde2098db1286e6d5
