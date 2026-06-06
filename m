@@ -1,72 +1,32 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.python-multipart: 0.0.22 -> 0.0.29
-Date: Sat, 06 Jun 2026 19:06:01 +0000
-Message-ID: <528906.patch.5010b8e892a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.asgi-csrf: mark broken
+Date: Sat, 06 Jun 2026 19:06:02 +0000
+Message-ID: <528906.patch.b928e51eac5a@nixpkgs.nixlore.dev>
 In-Reply-To: <528906@nixpkgs.nixlore.dev>
 References: <528906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528906/commits/5010b8e892a3e3d0a514051904f89e330c7252f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528906/commits/b928e51eac5a88edf9dca5f35e4dfeb341a21ecf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kludex/python-multipart/compare/0.0.22...0.0.29
-
-Changelog: https://github.com/Kludex/python-multipart/blob/0.0.29/CHANGELOG.md
-(cherry picked from commit 83594b903142a5f02015987a98b706416e4161ec)
+(cherry picked from commit 1355d225b662faa1bb9bdbbfce935c416e2a17a0)
 ---
- .../python-modules/python-multipart/default.nix  | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/asgi-csrf/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-multipart/default.nix b/pkgs/development/python-modules/python-multipart/default.nix
-index 4781d391f0a2..ed476d568dd8 100644
---- a/pkgs/development/python-modules/python-multipart/default.nix
-+++ b/pkgs/development/python-modules/python-multipart/default.nix
-@@ -2,10 +2,8 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   hatchling,
-   pytestCheckHook,
--  mock,
-   pyyaml,
+diff --git a/pkgs/development/python-modules/asgi-csrf/default.nix b/pkgs/development/python-modules/asgi-csrf/default.nix
+index f3ec2670d6f8..9c36730fd74c 100644
+--- a/pkgs/development/python-modules/asgi-csrf/default.nix
++++ b/pkgs/development/python-modules/asgi-csrf/default.nix
+@@ -49,6 +49,8 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "asgi_csrf" ];
  
-   # for passthru.tests
-@@ -18,32 +16,22 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-multipart";
--  version = "0.0.22";
-+  version = "0.0.29";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Kludex";
-     repo = "python-multipart";
-     tag = finalAttrs.version;
--    hash = "sha256-UegnwGxiXQalbp18t1dl2JOQH6BY975cpBa9uo3SOuk=";
-+    hash = "sha256-1aV7gWLuulINesm3L8Wm3+prmeD9+OY/ihm36rtQPRs=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "CVE-2026-40347-part-1.patch";
--      url = "https://github.com/Kludex/python-multipart/commit/6a7b76dd2653d99d8e5981d7ff09a4a047750b37.patch";
--      hash = "sha256-W1nyYMMoaf+lsNze3ppPeAXN+swG1dScDibazePSt+k=";
--    })
--    ./CVE-2026-40347-part-2.patch
--  ];
--
-   build-system = [ hatchling ];
- 
-   pythonImportsCheck = [ "python_multipart" ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
--    mock
-     pyyaml
-   ];
- 
+   meta = {
++    # https://github.com/simonw/asgi-csrf/issues/38
++    broken = lib.versionAtLeast python-multipart.version "0.0.26";
+     description = "ASGI middleware for protecting against CSRF attacks";
+     license = lib.licenses.asl20;
+     homepage = "https://github.com/simonw/asgi-csrf";
