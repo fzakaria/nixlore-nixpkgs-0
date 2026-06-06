@@ -1,50 +1,49 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.bt-proximity: migrate to pyproject
-Date: Sat, 06 Jun 2026 15:14:39 +0000
-Message-ID: <528843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.bt-proximity: migrate to pyproject
+Date: Sat, 06 Jun 2026 15:14:40 +0000
+Message-ID: <528843.patch.2aaa03fd3093@nixpkgs.nixlore.dev>
+In-Reply-To: <528843@nixpkgs.nixlore.dev>
+References: <528843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528843/commits/2aaa03fd309389d17ac58ca679589337364f8708
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #515974 (Part Of)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528843
-base-commit: 94662b8fcf766cea7fc98460869d6400c1e3e096
+ pkgs/development/python-modules/bt-proximity/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bt-proximity/default.nix b/pkgs/development/python-modules/bt-proximity/default.nix
+index d153cd94a6b0..5f08ce1b433c 100644
+--- a/pkgs/development/python-modules/bt-proximity/default.nix
++++ b/pkgs/development/python-modules/bt-proximity/default.nix
+@@ -2,13 +2,14 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   pybluez,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "bt-proximity";
+   version = "0.2.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "bt_proximity";
+@@ -16,7 +17,9 @@ buildPythonPackage rec {
+     sha256 = "0xlif91vblbz065531yjf8nmlcahrl4q5pz52bc1jmzz7iv9hpgq";
+   };
+ 
+-  propagatedBuildInputs = [ pybluez ];
++  build-system = [ setuptools ];
++
++  dependencies = [ pybluez ];
+ 
+   # there are no tests
+   doCheck = false;
