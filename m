@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qt6Packages: avoid using kdePackages
-Date: Sat, 06 Jun 2026 18:02:41 +0000
-Message-ID: <528151.c4639915229@nixpkgs.nixlore.dev>
-In-Reply-To: <528151@nixpkgs.nixlore.dev>
-References: <528151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pizauth: use upstream's install targets
+Date: Sat, 06 Jun 2026 18:14:10 +0000
+Message-ID: <528059.c4639943015@nixpkgs.nixlore.dev>
+In-Reply-To: <528059@nixpkgs.nixlore.dev>
+References: <528059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528151#issuecomment-4639915229
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528059#issuecomment-4639943015
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The general idea is that if it doesn't use `mkKdeDerivation`, it doesn't belong in `kdePackages`.
+Surprising this wasn't caught before!
+
+* #528891
