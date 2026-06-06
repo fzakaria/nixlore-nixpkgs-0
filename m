@@ -1,28 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.tokenspeed-{mla,triton}: init
-Date: Sat, 06 Jun 2026 10:18:05 +0000
-Message-ID: <527879.rc3367135369@nixpkgs.nixlore.dev>
-In-Reply-To: <527879.patch.cf6aef351e3d@nixpkgs.nixlore.dev>
-References: <527879@nixpkgs.nixlore.dev> <527879.patch.cf6aef351e3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openthread-border-router: 0-unstable-2025-06-12 -> 2026.06.0
+Date: Sat, 06 Jun 2026 10:33:15 +0000
+Message-ID: <528019.c4638258570@nixpkgs.nixlore.dev>
+In-Reply-To: <528019@nixpkgs.nixlore.dev>
+References: <528019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527879#discussion_r3367135369
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528019#issuecomment-4638258570
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tokenspeed-mla/default.nix b/pkgs/development/python-modules/tokenspeed-mla/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  version = "0.1.5";
-> +  pyproject = true;
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "lightseekorg";
-> +    repo = "tokenspeed";
-> +    rev = "a39b3854dfd9b08a410028dbe5260eda08ef6b63";
-
-When tags are not available, I encourage you to open an issue on the upstream repo.
-https://github.com/lightseekorg/tokenspeed/issues/368
+```patch
+diff --git a/pkgs/by-name/op/openthread-border-router/package.nix b/pkgs/by-name/op/openthread-border-router/package.nix
+index 134d0b3500..0d1507d9c2 100644
+--- a/pkgs/by-name/op/openthread-border-router/package.nix
++++ b/pkgs/by-name/op/openthread-border-router/package.nix
+@@ -90,6 +90,8 @@
+     (lib.cmakeBool "OTBR_TREL" true)
+ 
+     (lib.cmakeFeature "OTBR_VERSION" version)
++    (lib.cmakeFeature "OTBR_VENDOR_NAME" "NixOS")
++    (lib.cmakeFeature "OTBR_PRODUCT_NAME" "OpenThread Border Router")
+     # OTBR_MDNS=openthread turns on the OT-core advertising and discovery proxies by default.
+     # The discovery proxy gives us the DNS-SD server OTBR_DNS_UPSTREAM_QUERY needs.
+     (lib.cmakeBool "OTBR_DNS_UPSTREAM_QUERY" true)
+```
+This makes it work
