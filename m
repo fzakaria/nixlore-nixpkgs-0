@@ -1,59 +1,39 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] cargo: add patches for CVE-2026-5222 and CVE-2026-5223
-Date: Sat, 06 Jun 2026 19:06:51 +0000
-Message-ID: <528906.patch.5f1133b2f1e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] libaec: 1.1.6 -> 1.1.7
+Date: Sat, 06 Jun 2026 19:06:52 +0000
+Message-ID: <528906.patch.8d7f1c326fed@nixpkgs.nixlore.dev>
 In-Reply-To: <528906@nixpkgs.nixlore.dev>
 References: <528906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528906/commits/5f1133b2f1e36b654119f042b8eaf9f16aff706c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528906/commits/8d7f1c326fedc792e8e3cb12345f1cba1625537f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream pull request: https://github.com/rust-lang/cargo/pull/17031
-
-Fixes: CVE-2026-5222, https://blog.rust-lang.org/2026/05/25/cve-2026-5222/
-Fixes: CVE-2026-5223, https://blog.rust-lang.org/2026/05/25/cve-2026-5223/
-Not-cherry-picked-because: master will get these fixes via the rust 1.96 upgrade on 2026-05-28
+(cherry picked from commit 6a792a71bfd22611ad167767298bee9244d5c339)
 ---
- pkgs/development/compilers/rust/cargo.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/by-name/li/libaec/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-index a86e4a3d186d..7c3d4eb2a5e0 100644
---- a/pkgs/development/compilers/rust/cargo.nix
-+++ b/pkgs/development/compilers/rust/cargo.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   pkgsHostHost,
-   pkgsBuildBuild,
-+  fetchpatch,
-   file,
-   curl,
-   pkg-config,
-@@ -26,6 +27,23 @@ rustPlatform.buildRustPackage.override
-     pname = "cargo";
-     inherit (rustc.unwrapped) version src;
+diff --git a/pkgs/by-name/li/libaec/package.nix b/pkgs/by-name/li/libaec/package.nix
+index c9824823b669..3b7b1768c93b 100644
+--- a/pkgs/by-name/li/libaec/package.nix
++++ b/pkgs/by-name/li/libaec/package.nix
+@@ -7,13 +7,13 @@
  
-+    patches = [
-+      (fetchpatch {
-+        name = "CVE-2026-5222.patch";
-+        url = "https://github.com/rust-lang/cargo/commit/c4d63a44234de22dc745231c416b80ed848d997f.patch";
-+        stripLen = 1;
-+        extraPrefix = "src/tools/cargo/";
-+        hash = "sha256-YG7xtC308z+o1xVzrV81qqWov1121GVouyAXKflyBF8=";
-+      })
-+      (fetchpatch {
-+        name = "CVE-2026-5223.patch";
-+        url = "https://github.com/rust-lang/cargo/commit/285cebf58911eca5b7f177f5d0b1c53e1f646577.patch";
-+        stripLen = 1;
-+        extraPrefix = "src/tools/cargo/";
-+        hash = "sha256-DbmPQ31N4AIYZEBiwwGAn59hgPsFEVTzA6PrI071LXE=";
-+      })
-+    ];
-+
-     # the rust source tarball already has all the dependencies vendored, no need to fetch them again
-     cargoVendorDir = "vendor";
-     buildAndTestSubdir = "src/tools/cargo";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libaec";
+-  version = "1.1.6";
++  version = "1.1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "Deutsches-Klimarechenzentrum";
+     repo = "libaec";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cxDP+JNwokxgzH9hO2zw+rIcz8XG7E8ujbAbWpgUEW8=";
++    hash = "sha256-aBm+CXCq7sdJb6Qq9sNuTzNj0nRwTJI20HsqUg1Qi/8=";
+   };
+ 
+   nativeBuildInputs = [
