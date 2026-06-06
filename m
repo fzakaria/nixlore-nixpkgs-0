@@ -1,15 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bicep: 0.36.177 -> 0.39.26
-Date: Tue, 02 Jun 2026 15:59:14 +0000
-Message-ID: <469509.merged.1780415954@nixpkgs.nixlore.dev>
-In-Reply-To: <469509@nixpkgs.nixlore.dev>
-References: <469509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydub: ffmpeg-full -> ffmpeg
+Date: Sat, 06 Jun 2026 21:30:19 +0000
+Message-ID: <469076.r4443819675@nixpkgs.nixlore.dev>
+In-Reply-To: <469076@nixpkgs.nixlore.dev>
+References: <469076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469509
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469076#pullrequestreview-4443819675
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 000fb84b9d388ace81975705cfc01ac90498a1d7.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
