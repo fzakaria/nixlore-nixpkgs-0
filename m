@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] php: 8.5.6 -> 8.5.7, 8.4.21 -> 8.4.22
-Date: Sat, 06 Jun 2026 17:40:44 +0000
-Message-ID: <528810.merged.1780767644@nixpkgs.nixlore.dev>
-In-Reply-To: <528810@nixpkgs.nixlore.dev>
-References: <528810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-cli: 3.84.0 -> 3.85.0
+Date: Sat, 06 Jun 2026 17:43:13 +0000
+Message-ID: <528589.merged.1780767793@nixpkgs.nixlore.dev>
+In-Reply-To: <528589@nixpkgs.nixlore.dev>
+References: <528589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528810
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528589
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as c9f344136fd4c4173e3ec972ab03b632cda712ef.
+Merged into master as 532bfd996fe8bad3fc6579fdf93229c367ae187d.
