@@ -1,27 +1,19 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anilibria-winmaclinux: 2.2.35 -> 2.2.36
-Date: Sat, 06 Jun 2026 21:42:08 +0000
-Message-ID: <528165.c4640443782@nixpkgs.nixlore.dev>
-In-Reply-To: <528165@nixpkgs.nixlore.dev>
-References: <528165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qt6Packages: avoid using kdePackages
+Date: Sat, 06 Jun 2026 21:52:42 +0000
+Message-ID: <528151.c4640482087@nixpkgs.nixlore.dev>
+In-Reply-To: <528151@nixpkgs.nixlore.dev>
+References: <528151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528165#issuecomment-4640443782
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528151#issuecomment-4640482087
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> The general idea is that if it doesn't use `mkKdeDerivation`, it doesn't belong in `kdePackages`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hmm is that truly a good criterion? What do you think specifically about `qtstyleplugin-kvantum`? There's also `libsForQt5.qtstyleplugin-kvantum` so I'm pretty sure I can't use there `mkKdeDerivation` if we want to keep `libsForQt5.qtstyleplugin-kvantum`. Note that the Qt6 / KDE derivation depends on `kdePackages.kwindowsystem`.
 
-Command: `nixpkgs-review pr 528165`
-Commit: `c33e95b9f5d92af050182e08a692f0d35ae4adb4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- anilibria-winmaclinux
+I moved `fcitx5-{with-addons,configtool}` to top-level as they are also not very much KDE related. As for the other packages, I made them use `mkKdeDerivation` (and it introduces changes to the derivations but I chekced and they all still build).
