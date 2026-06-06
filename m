@@ -1,27 +1,28 @@
-From: "MaxCan-Code" <MaxCan-Code@users.noreply.github.com>
+From: "alvr" <alvr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ngn-k: drop patches, add passthru.tests
-Date: Sat, 06 Jun 2026 22:18:14 +0000
-Message-ID: <528907.rc3368359507@nixpkgs.nixlore.dev>
-In-Reply-To: <528907.rc3368338473@nixpkgs.nixlore.dev>
-References: <528907@nixpkgs.nixlore.dev> <528907.rc3368338473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakapi: fix empty warning
+Date: Sat, 06 Jun 2026 22:18:49 +0000
+Message-ID: <528961.c4640599817@nixpkgs.nixlore.dev>
+In-Reply-To: <528961@nixpkgs.nixlore.dev>
+References: <528961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528907#discussion_r3368359507
-X-GitHub-Login: MaxCan-Code
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528961#issuecomment-4640599817
+X-GitHub-Login: alvr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ng/ngn-k/package.nix b/pkgs/by-name/ng/ngn-k/package.nix
-> @@ -46,11 +44,13 @@ stdenv.mkDerivation {
-> [...]
-> -    install -Dm755 repl.k "$out/bin/k-repl"
-> +    install -Dm755 repl.k "$out/bin/repl.k"
->      install -Dm755 libk.so "$lib/lib/libk.so"
->      install -Dm644 k.h "$dev/include/k.h"
->      install -Dm644 LICENSE -t "$out/share/ngn-k"
-> -    substituteInPlace "$out/bin/k-repl" --replace-fail "#!k" "#!$out/bin/k"
-> +    substituteInPlace "$out/bin/repl.k" --replace-fail "#!k" "#!$out/bin/k"
-> +    ln -s ../share/ngn-k/LICENSE "$out/bin/LICENSE"
+## `nixpkgs-review` result
 
-Can also try `substituteInPlace "$out/bin/repl.k" --replace-fail "LICENSE" "../share/ngn-k/LICENSE"`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528961`
+Commit: `55b8fc76140df3db67adf29087defcf5cb18dd23`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
