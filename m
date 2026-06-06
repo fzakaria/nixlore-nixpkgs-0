@@ -1,15 +1,15 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs31: init
-Date: Sat, 06 Jun 2026 04:44:17 +0000
-Message-ID: <528448.c4637415713@nixpkgs.nixlore.dev>
-In-Reply-To: <528448@nixpkgs.nixlore.dev>
-References: <528448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] prl-tools: 26.3.2-57398 -> 26.3.3-57507
+Date: Sat, 06 Jun 2026 05:05:44 +0000
+Message-ID: <528497.c4637471160@nixpkgs.nixlore.dev>
+In-Reply-To: <528497@nixpkgs.nixlore.dev>
+References: <528497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#issuecomment-4637415713
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528497#issuecomment-4637471160
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: https://nixpk.gs/pr-tracker.html?pr=528448
+@NixOS/nixpkgs-merge-bot merge
