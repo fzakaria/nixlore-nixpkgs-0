@@ -1,50 +1,48 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.brelpy: migrate to pyproject
-Date: Sat, 06 Jun 2026 15:11:31 +0000
-Message-ID: <528837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.brelpy: migrate to pyproject
+Date: Sat, 06 Jun 2026 15:11:32 +0000
+Message-ID: <528837.patch.46267d428d96@nixpkgs.nixlore.dev>
+In-Reply-To: <528837@nixpkgs.nixlore.dev>
+References: <528837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528837/commits/46267d428d9667b161f980eb9168e6c4abb213b3
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #515974 (Part Of)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528837
-base-commit: 9c833c35d8012a534aad04c3ac26079b4722fa2a
+ pkgs/development/python-modules/brelpy/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/brelpy/default.nix b/pkgs/development/python-modules/brelpy/default.nix
+index 8c82abd5304f..439e2d306419 100644
+--- a/pkgs/development/python-modules/brelpy/default.nix
++++ b/pkgs/development/python-modules/brelpy/default.nix
+@@ -2,20 +2,23 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   pycryptodome,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "brelpy";
+   version = "0.0.3";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-MYWSKYd7emHZfY+W/UweQtTg62GSUMybpecL9BR8dhg=";
+   };
+ 
+-  propagatedBuildInputs = [ pycryptodome ];
++  build-system = [ setuptools ];
++
++  dependencies = [ pycryptodome ];
+ 
+   # Source not tagged and PyPI releases don't contain tests
+   doCheck = false;
