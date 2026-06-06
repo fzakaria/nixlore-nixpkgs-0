@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pizauth: use upstream's install targets
-Date: Sat, 06 Jun 2026 17:36:14 +0000
-Message-ID: <528059.c4639859488@nixpkgs.nixlore.dev>
-In-Reply-To: <528059@nixpkgs.nixlore.dev>
-References: <528059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthingtray: 2.1.1 -> 2.1.2
+Date: Sat, 06 Jun 2026 17:37:33 +0000
+Message-ID: <528413.merged.1780767453@nixpkgs.nixlore.dev>
+In-Reply-To: <528413@nixpkgs.nixlore.dev>
+References: <528413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528059#issuecomment-4639859488
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528413
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #528884
+Merged into master as 4bea1fa4614cc6009997ff4dbb4666bbd631cf15.
