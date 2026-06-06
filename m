@@ -1,13 +1,13 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.curl-cffi: 0.14.0 -> 0.15.0
-Date: Sat, 06 Jun 2026 16:25:56 +0000
-Message-ID: <528539.rc3367828854@nixpkgs.nixlore.dev>
-In-Reply-To: <528539@nixpkgs.nixlore.dev>
-References: <528539@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jun 2026 16:32:42 +0000
+Message-ID: <528539.rc3367840127@nixpkgs.nixlore.dev>
+In-Reply-To: <528539.rc3367828854@nixpkgs.nixlore.dev>
+References: <528539@nixpkgs.nixlore.dev> <528539.rc3367828854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528539#discussion_r3367828854
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528539#discussion_r3367840127
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rev = "0f45ecc920f31c3c5704c62bad8da2e2844ff9bc";
 > +    # tag = finalAttrs.version;
 
-I think it would be better to just have a comment explaining why we're using this specific version than just having tag version commented out?
+Done.
