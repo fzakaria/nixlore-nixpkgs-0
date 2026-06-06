@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] compass: move to by-name
-Date: Sat, 06 Jun 2026 18:58:14 +0000
-Message-ID: <526029.merged.1780772294@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jun 2026 18:58:50 +0000
+Message-ID: <526029.c4640036685@nixpkgs.nixlore.dev>
 In-Reply-To: <526029@nixpkgs.nixlore.dev>
 References: <526029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526029
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526029#issuecomment-4640036685
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4306a7bbf9648c414b8a0c25c2cba5367cda601.
+Successfully created backport PR for `release-26.05`:
+- #528901
