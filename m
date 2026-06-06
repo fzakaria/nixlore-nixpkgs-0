@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphite: 0-unstable-2026-05-25 -> 0-unstable-2026-06-06
-Date: Sat, 06 Jun 2026 13:29:06 +0000
-Message-ID: <528797.patch.449258d6b1ba@nixpkgs.nixlore.dev>
-In-Reply-To: <528797@nixpkgs.nixlore.dev>
-References: <528797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.2.2 -> 0.2.8
+Date: Sat, 06 Jun 2026 13:29:24 +0000
+Message-ID: <528632.c4638901874@nixpkgs.nixlore.dev>
+In-Reply-To: <528632@nixpkgs.nixlore.dev>
+References: <528632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528797/commits/449258d6b1bac0e4633bf9c4098df0d99b81707f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528632#issuecomment-4638901874
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/graphite/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/by-name/gr/graphite/package.nix b/pkgs/by-name/gr/graphite/package.nix
-index b8d4c50571cf..bdd515c272bc 100644
---- a/pkgs/by-name/gr/graphite/package.nix
-+++ b/pkgs/by-name/gr/graphite/package.nix
-@@ -30,12 +30,12 @@
- }:
- 
- let
--  version = "0-unstable-2026-05-25";
--  rev = "bbbe04903f28673a86203910b250bf12f3d38b55";
-+  version = "0-unstable-2026-06-06";
-+  rev = "2c29d2c40614a0ea51b8be113daba2f7f54c4209";
- 
--  srcHash = "sha256-aEOH0NFUIt0iQNKNlAdKXobVPqbZbeQYB96lDzEsJ3U=";
-+  srcHash = "sha256-0arLP1xUAZRUezNkTvxuVLn470Zl7EKlGecdBb5xw0Q=";
-   shaderHash = "sha256-4lKBrGh1rfhTBczmCDvIF2KxLyEHzHdKVGgQ+jLd/Dw=";
--  cargoHash = "sha256-iW1hk67zexp/b7HO4q4le8/7ARIn+/VJIZ54RBau238=";
-+  cargoHash = "sha256-LAb279Acwl57aY5ijJ70c9rRMrBLGpGJ7Q5gVnEcRT0=";
-   npmHash = "sha256-AX5Jqk2E+WyQJyHbgvvq74MRsYmWUju4bOkabhYoeig=";
- 
-   brandingRev = "0d004aa61e6b48d316e8e5db6d59ccc4788f192d";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
