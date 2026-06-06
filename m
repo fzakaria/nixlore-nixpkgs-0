@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ena: 2.16.0 -> 2.17.0
-Date: Sun, 31 May 2026 11:50:11 +0000
-Message-ID: <469931.merged.1780228211@nixpkgs.nixlore.dev>
-In-Reply-To: <469931@nixpkgs.nixlore.dev>
-References: <469931@nixpkgs.nixlore.dev>
+Subject: Re: ALVR: Errors with 'Failed to create VAAPI encoder'
+Date: Sat, 06 Jun 2026 09:28:23 +0000
+Message-ID: <469740.c4638112053@nixpkgs.nixlore.dev>
+In-Reply-To: <469740@nixpkgs.nixlore.dev>
+References: <469740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469931
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469740#issuecomment-4638112053
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d771a0111968c88f16b5c51deaaab1316ae0c552.
+Somebody better test out https://github.com/NixOS/nixpkgs/pull/508407 and https://github.com/NixOS/nixpkgs/pull/508409 . I've made both PRs, confirmed them to be working myself, but I _really_ need some help form people having these issues to test them and confirm that it solves their issue. The VAAPI encoder is fixed, but the ffmpeg_6 just makes it correct. The other PR actually fixes AMD GPUs not working with ALVR. Please try it out.
