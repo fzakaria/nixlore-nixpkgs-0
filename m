@@ -1,29 +1,17 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fretboard: fix darwin build
-Date: Sat, 06 Jun 2026 10:08:50 +0000
-Message-ID: <528748.patch.f9f5c0662091@nixpkgs.nixlore.dev>
-In-Reply-To: <528748@nixpkgs.nixlore.dev>
-References: <528748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfyaml: fix libfyaml.pc on darwin
+Date: Sat, 06 Jun 2026 10:10:09 +0000
+Message-ID: <528747.r4442382020@nixpkgs.nixlore.dev>
+In-Reply-To: <528747@nixpkgs.nixlore.dev>
+References: <528747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528748/commits/f9f5c0662091ee07de5e6ba20aae4a36ef2718b5
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528747#pullrequestreview-4442382020
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/fretboard/package.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/by-name/fr/fretboard/package.nix b/pkgs/by-name/fr/fretboard/package.nix
-index 115e311419e8..a1c0e3a6707a 100644
---- a/pkgs/by-name/fr/fretboard/package.nix
-+++ b/pkgs/by-name/fr/fretboard/package.nix
-@@ -69,6 +69,5 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "fretboard";
-     teams = [ lib.teams.gnome-circle ];
-     platforms = lib.platforms.unix;
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- })
+The PR's base branch is set to `master`, but this PR causes 4084 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
