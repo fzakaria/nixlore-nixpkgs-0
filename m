@@ -1,53 +1,53 @@
 From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.treelog: migrate to pyproject
-Date: Sat, 06 Jun 2026 13:00:53 +0000
-Message-ID: <528784.c4638682495@nixpkgs.nixlore.dev>
-In-Reply-To: <528784@nixpkgs.nixlore.dev>
-References: <528784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.ujson: migrate to pyproject, add changelog, use finalAttrs
+Date: Sat, 06 Jun 2026 13:01:07 +0000
+Message-ID: <528788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528784#issuecomment-4638682495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528788
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- https://github.com/NixOS/nixpkgs/issues/515974
+- ~~Update to [5.12.1](https://github.com/ultrajson/ultrajson/releases/tag/5.12.1), skipping over [5.12.0](https://github.com/ultrajson/ultrajson/releases/tag/5.12.0)~~ The package has been updated to 5.13.0 in #541370
+- Add a changelog link
+- Use `finalAttrs` instead of `rec`
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 528784`
-Commit: [`d6a5a17f9e3fb715d619f6f2cbb4e4bcfd5a5bb3`](https://github.com/NixOS/nixpkgs/commit/d6a5a17f9e3fb715d619f6f2cbb4e4bcfd5a5bb3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6a5a17f9e3fb715d619f6f2cbb4e4bcfd5a5bb3..pull/528784/head))
-Merge: [`b6e95b0584bd5e4742d613a2cd1a14dfc77e9440`](https://github.com/NixOS/nixpkgs/commit/b6e95b0584bd5e4742d613a2cd1a14dfc77e9440)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/27062616628
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.nutils
-- python313Packages.treelog
-- python314Packages.nutils
-- python314Packages.treelog
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.nutils
-- python313Packages.treelog
-- python314Packages.nutils
-- python314Packages.treelog
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.nutils
-- python313Packages.treelog
-- python314Packages.nutils
-- python314Packages.treelog
+GitHub: https://github.com/NixOS/nixpkgs/pull/528788
+base-commit: 69269c09dae3d2962f29352a0fc6d95aa98f6ba8
