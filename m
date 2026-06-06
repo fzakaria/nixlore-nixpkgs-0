@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oskolist" <oskolist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-audit: 0.22.1 -> 0.22.2
-Date: Sat, 06 Jun 2026 01:38:06 +0000
-Message-ID: <528638.patch.00ac9a150921@nixpkgs.nixlore.dev>
-In-Reply-To: <528638@nixpkgs.nixlore.dev>
-References: <528638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] handbrake: 1.10.2 -> 1.11.1
+Date: Sat, 06 Jun 2026 01:52:32 +0000
+Message-ID: <528639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528638/commits/00ac9a150921e07b5d3fc885ecaa613eb028bfde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528639
+X-GitHub-Login: oskolist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-audit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
+updated svt-av1 and ffmpeg to version specified in contrib/ directory because otherwise i get build error
+I tested and confirmed it works on my x86_64-linux NixOS
 
-diff --git a/pkgs/by-name/ca/cargo-audit/package.nix b/pkgs/by-name/ca/cargo-audit/package.nix
-index d7827e46db66..e48d3efa5a42 100644
---- a/pkgs/by-name/ca/cargo-audit/package.nix
-+++ b/pkgs/by-name/ca/cargo-audit/package.nix
-@@ -9,14 +9,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-audit";
--  version = "0.22.1";
-+  version = "0.22.2";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-/K84iYr3mRNH8lbqHHa7Tsh7M3ykQ2hs6T1k/qrSsnA=";
-+    hash = "sha256-hrkkDRJvXe2fltWjEW2A0/uKVFWq+9O+wRphsJjT1tE=";
-   };
- 
--  cargoHash = "sha256-Hr3CliJeb9ljHylx8mjkGyf4ybX79Fmt6CaFb6FMRts=";
-+  cargoHash = "sha256-pdFoawDRzJ8gPYAAQHwrCVYeaa1ShSqYA8nwpCAnS1s=";
- 
-   nativeBuildInputs = [
-     pkg-config
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528639
+base-commit: c326d7aede3170da1a92ec9af0be1c3a28c25a64
