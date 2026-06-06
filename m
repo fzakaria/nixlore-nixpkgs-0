@@ -1,29 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_glab:_1.99.0_=E2=86=92_1.101.0?=
-Date: Sat, 06 Jun 2026 16:37:05 +0000
-Message-ID: <528321.c4639688549@nixpkgs.nixlore.dev>
-In-Reply-To: <528321@nixpkgs.nixlore.dev>
-References: <528321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bootstrap rust
+Date: Sat, 06 Jun 2026 16:39:18 +0000
+Message-ID: <528074.c4639694441@nixpkgs.nixlore.dev>
+In-Reply-To: <528074@nixpkgs.nixlore.dev>
+References: <528074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528321#issuecomment-4639688549
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528074#issuecomment-4639694441
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TureBentzin wants to merge this PR.
+> > In addition to @pyrox0's comment: can you please verify that you followed the AI policy?
+> 
+> The last knowledge of AI I have is that I must be in the loop. I used opus 4.8 to plan and implement this, codex was the first review and some bugfixing. Then I looked on it myself and had nothing to complain. I don't see wording problems - not a native english speaker with spelling problems so - not going to proofread an AI that knows how to spell better then me.
+> 
+> And yes, I test everything I PR
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: TureBentzin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: TureBentzin is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Read the [Automation and AI Policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and please update your commits and any other requirements per it. thank you.
