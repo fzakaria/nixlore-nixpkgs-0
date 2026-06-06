@@ -1,52 +1,38 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] octavePackages.instrument-control: Build from source and 0.10.0 -> 0.10.1
-Date: Sat, 06 Jun 2026 01:16:08 +0000
-Message-ID: <528634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] octavePackages.instrument-control: 0.10.0 -> 0.10.1
+Date: Sat, 06 Jun 2026 01:16:09 +0000
+Message-ID: <528634.patch.78d63060c76d@nixpkgs.nixlore.dev>
+In-Reply-To: <528634@nixpkgs.nixlore.dev>
+References: <528634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528634/commits/78d63060c76d53430b6593fe4820e6d3ba91c99b
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same 0.10.0 -> 0.10.1 update from #525845. Now we build from source so more tests can pass in CI.
-
-It is not easy to run the unit tests, because those open both UDP and TCP connections to remote servers to determine if all features are functioning. This may have to remain a package that requires manual supervision, unless someone comes along and figures out the nice way to handle this in Nixpkgs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528634
-base-commit: c326d7aede3170da1a92ec9af0be1c3a28c25a64
+ .../development/octave-modules/instrument-control/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/octave-modules/instrument-control/default.nix b/pkgs/development/octave-modules/instrument-control/default.nix
+index 907c8e6b771a..de7a6b18ba8d 100644
+--- a/pkgs/development/octave-modules/instrument-control/default.nix
++++ b/pkgs/development/octave-modules/instrument-control/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildOctavePackage rec {
+   pname = "instrument-control";
+-  version = "0.10.0";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "gnu-octave";
+     repo = "instrument-control";
+     tag = "release-${version}";
+-    sha256 = "sha256-eXlH7BFRh4Vq/2LiBsmTvZNhXm4IbeCHK+OsKMQI0tY=";
++    sha256 = "sha256-oasZryYK/KgrIMZWU6j8g24MJMr5R6LwPvuqojAXbm4=";
+   };
+ 
+   passthru.updateScript = nix-update-script {
