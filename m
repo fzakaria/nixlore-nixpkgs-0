@@ -1,60 +1,29 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lexend: use installFonts, modernize
-Date: Sat, 06 Jun 2026 21:58:14 +0000
-Message-ID: <528956.patch.9f507825e699@nixpkgs.nixlore.dev>
-In-Reply-To: <528956@nixpkgs.nixlore.dev>
-References: <528956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adrs: 0.7.3 -> 0.7.4
+Date: Sat, 06 Jun 2026 22:00:46 +0000
+Message-ID: <528945.c4640502597@nixpkgs.nixlore.dev>
+In-Reply-To: <528945@nixpkgs.nixlore.dev>
+References: <528945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528956/commits/9f507825e699756437458519d12e4de2e594787f
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528945#issuecomment-4640502597
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/le/lexend/package.nix | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+@DanNixon wants to merge this PR.
 
-diff --git a/pkgs/by-name/le/lexend/package.nix b/pkgs/by-name/le/lexend/package.nix
-index b01c2662ac93..98466c17f6bb 100644
---- a/pkgs/by-name/le/lexend/package.nix
-+++ b/pkgs/by-name/le/lexend/package.nix
-@@ -2,30 +2,24 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  installFonts,
- }:
- 
- stdenvNoCC.mkDerivation {
-   pname = "lexend";
-   version = "0.pre+date=2022-09-22";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "googlefonts";
-     repo = "lexend";
-     rev = "cd26b9c2538d758138c20c3d2f10362ed613854b";
--    sha256 = "ZKogntyJ/44GBZmFwbtw5Ujw5Gnvv0tVB59ciKqR4c8=";
-+    hash = "sha256-ZKogntyJ/44GBZmFwbtw5Ujw5Gnvv0tVB59ciKqR4c8=";
-   };
- 
--  installPhase = ''
--    runHook preInstall
--
--    cd fonts
--    for f in *; do
--      install -D -t $out/share/fonts/truetype/lexend/$f $f/ttf/*
--      install -D -t $out/share/fonts/variable/lexend/$f $f/variable/*
--    done
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     homepage = "https://www.lexend.com";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: DanNixon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DanNixon is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
