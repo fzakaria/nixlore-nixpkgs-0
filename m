@@ -1,50 +1,51 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.brottsplatskartan: modernize
-Date: Sat, 06 Jun 2026 15:12:32 +0000
-Message-ID: <528839.patch.0090e8fcde7c@nixpkgs.nixlore.dev>
-In-Reply-To: <528839@nixpkgs.nixlore.dev>
-References: <528839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bluepy-devices: migrate to pyproject
+Date: Sat, 06 Jun 2026 15:12:40 +0000
+Message-ID: <528824.c4639373136@nixpkgs.nixlore.dev>
+In-Reply-To: <528824@nixpkgs.nixlore.dev>
+References: <528824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528839/commits/0090e8fcde7c4212372bdfd5543da4c23663e2af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528824#issuecomment-4639373136
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/brottsplatskartan/default.nix       | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/brottsplatskartan/default.nix b/pkgs/development/python-modules/brottsplatskartan/default.nix
-index e3dc08bb5a37..8868d88e0992 100644
---- a/pkgs/development/python-modules/brottsplatskartan/default.nix
-+++ b/pkgs/development/python-modules/brottsplatskartan/default.nix
-@@ -8,16 +8,18 @@
-   requests,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "brottsplatskartan";
-   version = "1.0.5";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "chrillux";
-     repo = "brottsplatskartan";
--    rev = version;
--    sha256 = "07iwmnchvpw156j23yfccg4c32izbwm8b02bjr1xgmcwzbq21ks9";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Sc8g8Pqc1ddDlkuAhSpfP4rByGPM+SGkKYHfDZmtPB4=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -37,4 +39,4 @@ buildPythonPackage rec {
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528824`
+Commit: [`16624665e40e8e2703eae974198009743693c82b`](https://github.com/NixOS/nixpkgs/commit/16624665e40e8e2703eae974198009743693c82b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/16624665e40e8e2703eae974198009743693c82b..pull/528824/head))
+Merge: [`a4fd884152a0886f3d2f8afe8bec719f2fe286d4`](https://github.com/NixOS/nixpkgs/commit/a4fd884152a0886f3d2f8afe8bec719f2fe286d4)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27065726296
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.bluepy-devices
+- python313Packages.bluepy-devices.dist
+- python314Packages.bluepy-devices
+- python314Packages.bluepy-devices.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.bluepy-devices
+- python313Packages.bluepy-devices.dist
+- python314Packages.bluepy-devices
+- python314Packages.bluepy-devices.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
