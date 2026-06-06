@@ -1,27 +1,48 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ngn-k: drop patches, add passthru.tests
-Date: Sat, 06 Jun 2026 22:06:34 +0000
-Message-ID: <528907.rc3368338473@nixpkgs.nixlore.dev>
-In-Reply-To: <528907.patch.edc6fa00c6c7@nixpkgs.nixlore.dev>
-References: <528907@nixpkgs.nixlore.dev> <528907.patch.edc6fa00c6c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chunk: use installFonts
+Date: Sat, 06 Jun 2026 22:07:03 +0000
+Message-ID: <528959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528907#discussion_r3368338473
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528959
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ng/ngn-k/package.nix b/pkgs/by-name/ng/ngn-k/package.nix
-> @@ -46,11 +44,13 @@ stdenv.mkDerivation {
-> [...]
-> -    install -Dm755 repl.k "$out/bin/k-repl"
-> +    install -Dm755 repl.k "$out/bin/repl.k"
->      install -Dm755 libk.so "$lib/lib/libk.so"
->      install -Dm644 k.h "$dev/include/k.h"
->      install -Dm644 LICENSE -t "$out/share/ngn-k"
-> -    substituteInPlace "$out/bin/k-repl" --replace-fail "#!k" "#!$out/bin/k"
-> +    substituteInPlace "$out/bin/repl.k" --replace-fail "#!k" "#!$out/bin/k"
-> +    ln -s ../share/ngn-k/LICENSE "$out/bin/LICENSE"
+## Things done
 
-`bin` should not contain extra files that may clash in name.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528959
+base-commit: 7bd506b59d3634024ce81f3075680b9947b2af74
