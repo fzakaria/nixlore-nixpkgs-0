@@ -1,139 +1,124 @@
 From: "Jack Rosenberg" <mail@jackr.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] shadowsocks-libev: drop
-Date: Sat, 06 Jun 2026 15:05:31 +0000
-Message-ID: <528827.patch.9f8575e55f39@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] {nixos/tests/shadowsocks, nixos/shadowsocks}: swap to shadowsocks-rust
+Date: Sat, 06 Jun 2026 15:05:32 +0000
+Message-ID: <528827.patch.7aa5d7479076@nixpkgs.nixlore.dev>
 In-Reply-To: <528827@nixpkgs.nixlore.dev>
 References: <528827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528827/commits/9f8575e55f39a2530f71d21f15867e9ab237c636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528827/commits/7aa5d747907657d1cf9ac6d49ae611709e3c1fdb
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/shadowsocks-libev/package.nix | 101 ------------------
- pkgs/top-level/aliases.nix                    |   1 +
- 2 files changed, 1 insertion(+), 101 deletions(-)
- delete mode 100644 pkgs/by-name/sh/shadowsocks-libev/package.nix
+ .../services/networking/shadowsocks.nix       | 20 +++++--------------
+ nixos/tests/shadowsocks/common.nix            |  2 +-
+ nixos/tests/shadowsocks/default.nix           | 12 -----------
+ 3 files changed, 6 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/by-name/sh/shadowsocks-libev/package.nix b/pkgs/by-name/sh/shadowsocks-libev/package.nix
-deleted file mode 100644
-index f324d0cda36c..000000000000
---- a/pkgs/by-name/sh/shadowsocks-libev/package.nix
-+++ /dev/null
-@@ -1,101 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  fetchpatch,
--  cmake,
--  libsodium,
--  mbedtls,
--  libev,
--  c-ares,
--  pcre,
--  asciidoc,
--  xmlto,
--  docbook_xml_dtd_45,
--  docbook_xsl,
--  libxslt,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "shadowsocks-libev";
--  version = "3.3.5";
--
--  # Git tag includes CMake build files which are much more convenient.
--  src = fetchFromGitHub {
--    owner = "shadowsocks";
--    repo = "shadowsocks-libev";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-vDmzQ8N3uDpiKCNB8CtR6SbfMjevKwR6WI2UMTusF8c=";
--    fetchSubmodules = true;
+diff --git a/nixos/modules/services/networking/shadowsocks.nix b/nixos/modules/services/networking/shadowsocks.nix
+index 79a0b66d260c..56848dfde185 100644
+--- a/nixos/modules/services/networking/shadowsocks.nix
++++ b/nixos/modules/services/networking/shadowsocks.nix
+@@ -29,14 +29,6 @@ let
+ 
+   configFile = pkgs.writeText "shadowsocks.json" (builtins.toJSON opts);
+ 
+-  executablesMap = {
+-    "${getName pkgs.shadowsocks-libev}" = {
+-      server = "ss-server";
+-    };
+-    "${getName pkgs.shadowsocks-rust}" = {
+-      server = "ssserver";
+-    };
+-  };
+ in
+ {
+ 
+@@ -50,12 +42,12 @@ in
+         type = types.bool;
+         default = false;
+         description = ''
+-          Whether to run shadowsocks-libev shadowsocks server.
++          Whether to run shadowsocks-rust shadowsocks server.
+         '';
+       };
+ 
+       package = mkPackageOption pkgs "Shadowsocks" {
+-        default = "shadowsocks-libev";
++        default = "shadowsocks-rust";
+       };
+ 
+       localAddress = mkOption {
+@@ -157,8 +149,8 @@ in
+           provided options. The provided attrset will be serialized to JSON and
+           has to contain valid shadowsocks options. Unfortunately most
+           additional options are undocumented but it's easy to find out what is
+-          available by looking into the source code of
+-          <https://github.com/shadowsocks/shadowsocks-libev/blob/master/src/jconf.c>
++          available by looking at the wiki
++          <https://github.com/shadowsocks/shadowsocks/wiki>
+         '';
+       };
+     };
+@@ -171,8 +163,6 @@ in
+     assertions = [
+       {
+         # xor, make sure either password or passwordFile be set.
+-        # shadowsocks-libev not support plain/none encryption method
+-        # which indicated that password must set.
+         assertion =
+           let
+             noPasswd = cfg.password == null;
+@@ -202,7 +192,7 @@ in
+         ${optionalString (cfg.passwordFile != null) ''
+           cat ${configFile} | jq --arg password "$(cat "${cfg.passwordFile}")" '. + { password: $password }' > /tmp/shadowsocks.json
+         ''}
+-        exec ${(executablesMap.${getName cfg.package}).server} -c ${
++        exec ${lib.getExe' cfg.package "ssserver"} -c ${
+           if cfg.passwordFile != null then "/tmp/shadowsocks.json" else configFile
+         }
+       '';
+diff --git a/nixos/tests/shadowsocks/common.nix b/nixos/tests/shadowsocks/common.nix
+index 1ce54101a8be..086391c29200 100644
+--- a/nixos/tests/shadowsocks/common.nix
++++ b/nixos/tests/shadowsocks/common.nix
+@@ -61,7 +61,7 @@ import ../make-test-python.nix (
+           description = "connect to shadowsocks";
+           after = [ "network.target" ];
+           wantedBy = [ "multi-user.target" ];
+-          path = with pkgs; [ shadowsocks-libev ];
++          path = with pkgs; [ shadowsocks-rust ];
+           script = ''
+             exec ss-local \
+                 -s 192.168.0.1 \
+diff --git a/nixos/tests/shadowsocks/default.nix b/nixos/tests/shadowsocks/default.nix
+index 62e67d59afd6..cb30c3b50c90 100644
+--- a/nixos/tests/shadowsocks/default.nix
++++ b/nixos/tests/shadowsocks/default.nix
+@@ -5,23 +5,11 @@
+ }:
+ 
+ {
+-  "basic-libev" = import ./common.nix {
+-    name = "basic-libev";
+-    package = pkgs.shadowsocks-libev;
 -  };
 -
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/shadowsocks/shadowsocks-libev/commit/9afa3cacf947f910be46b69fc5a7a1fdd02fd5e6.patch";
--      hash = "sha256-rpWXe8f95UU1DjQpbKMVMwA6r5yGVaDHwH/iWxW7wcw=";
--    })
--  ];
--
--  buildInputs = [
--    libsodium
--    mbedtls
--    libev
--    c-ares
--    pcre
--  ];
--  nativeBuildInputs = [
--    cmake
--    asciidoc
--    xmlto
--    docbook_xml_dtd_45
--    docbook_xsl
--    libxslt
--  ];
--
--  cmakeFlags = [
--    "-DWITH_STATIC=OFF"
--    "-DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON"
--    # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
--    "-DCMAKE_SKIP_BUILD_RPATH=ON"
--  ];
--
--  postPatch = ''
--    # cmake 4 compatibility
--    substituteInPlace CMakeLists.txt \
--      --replace-fail "cmake_minimum_required(VERSION 3.2)" "cmake_minimum_required(VERSION 3.10)"
--
--    # https://github.com/shadowsocks/shadowsocks-libev/issues/2901
--    substituteInPlace CMakeLists.txt \
--      --replace-fail '# pkg-config' \
--                '# pkg-config
--                 include(GNUInstallDirs)'
--    substituteInPlace cmake/shadowsocks-libev.pc.cmake \
--      --replace-fail @prefix@ @CMAKE_INSTALL_PREFIX@ \
--      --replace-fail '$'{prefix}/@CMAKE_INSTALL_BINDIR@ @CMAKE_INSTALL_FULL_BINDIR@ \
--      --replace-fail '$'{exec_prefix}/@CMAKE_INSTALL_FULL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
--      --replace-fail '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@ \
--      --replace-fail '$'{prefix}/@CMAKE_INSTALL_DATAROOTDIR@ @CMAKE_INSTALL_FULL_DATAROOTDIR@ \
--      --replace-fail '$'{prefix}/@CMAKE_INSTALL_MANDIR@ @CMAKE_INSTALL_FULL_MANDIR@
--
--    # https://github.com/dcreager/libcork/issues/173 but needs a different patch (yay vendoring)
--    substituteInPlace libcork/src/libcork.pc.in \
--      --replace-fail '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
--      --replace-fail '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
--  '';
--
--  postInstall = ''
--    cp lib/* $out/lib
--  '';
--
--  meta = {
--    description = "Lightweight secured SOCKS5 proxy";
--    longDescription = ''
--      Shadowsocks-libev is a lightweight secured SOCKS5 proxy for embedded devices and low-end boxes.
--      It is a port of Shadowsocks created by @clowwindy, which is maintained by @madeye and @linusyang.
--    '';
--    homepage = "https://github.com/shadowsocks/shadowsocks-libev";
--    license = lib.licenses.gpl3Plus;
--    maintainers = [ ];
--    platforms = lib.platforms.all;
+   "basic-rust" = import ./common.nix {
+     name = "basic-rust";
+     package = pkgs.shadowsocks-rust;
+   };
+ 
+-  "v2ray-plugin-libev" = import ./common.nix {
+-    name = "v2ray-plugin-libev";
+-    package = pkgs.shadowsocks-libev;
+-    plugin = "${pkgs.shadowsocks-v2ray-plugin}/bin/v2ray-plugin";
+-    pluginOpts = "host=nixos.org";
 -  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 860584e73a64..55f048fde3b7 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1966,6 +1966,7 @@ mapAliases {
-   sgx-ssl = throw "'sgx-ssl' has been removed as it was unmaintained and broken"; # Added 2026-02-20
-   shadered = throw "shadered has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-01
-   shades-of-gray-theme = throw "'shades-of-gray-theme' has been removed because upstream is a 404"; # Added 2025-12-20
-+  shadowsocks-libev = throw "'shadowsocks-libev' depends on pcre, and is deprecated in favor of 'shadowsocks-rust'"; # Added 2026-05-06
-   shared_desktop_ontologies = throw "'shared_desktop_ontologies' has been removed as it had been abandoned upstream"; # Added 2025-11-09
-   shipyard = throw "'shipyard' has been renamed to/replaced by 'jumppad'"; # Converted to throw 2025-10-27
-   shisho = throw "'shisho' has been removed, as it is archived upstream. Consider using 'semgrep', 'opengrep', or 'ast-grep' instead"; # Added 2026-04-28
+-
+   "v2ray-plugin-rust" = import ./common.nix {
+     name = "v2ray-plugin-rust";
+     package = pkgs.shadowsocks-rust;
