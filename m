@@ -1,15 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fpc: add Darwin support
-Date: Tue, 02 Jun 2026 18:22:03 +0000
-Message-ID: <523511.c4605788268@nixpkgs.nixlore.dev>
-In-Reply-To: <523511@nixpkgs.nixlore.dev>
-References: <523511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 1.0.138 -> 1.0.141
+Date: Sat, 06 Jun 2026 19:33:51 +0000
+Message-ID: <523515.merged.1780774431@nixpkgs.nixlore.dev>
+In-Reply-To: <523515@nixpkgs.nixlore.dev>
+References: <523515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523511#issuecomment-4605788268
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523515
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c I BELIEVE this was fixed in the most recent commit. This is a "best guess" based on what I saw from a read through of the fpc.cfg so I'm glad you have ofborg setup :) Praying this works !
+Merged into master as 3dc6e968cfeb1ec4c88493957d3f056d85db7074.
