@@ -1,51 +1,24 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bluepy-devices: migrate to pyproject
-Date: Sat, 06 Jun 2026 15:12:40 +0000
-Message-ID: <528824.c4639373136@nixpkgs.nixlore.dev>
-In-Reply-To: <528824@nixpkgs.nixlore.dev>
-References: <528824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] nixos/pantheon: Re-enable x-d-p-pantheon
+Date: Sat, 06 Jun 2026 15:13:22 +0000
+Message-ID: <528840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528824#issuecomment-4639373136
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528840
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #528011.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 528824`
-Commit: [`16624665e40e8e2703eae974198009743693c82b`](https://github.com/NixOS/nixpkgs/commit/16624665e40e8e2703eae974198009743693c82b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/16624665e40e8e2703eae974198009743693c82b..pull/528824/head))
-Merge: [`a4fd884152a0886f3d2f8afe8bec719f2fe286d4`](https://github.com/NixOS/nixpkgs/commit/a4fd884152a0886f3d2f8afe8bec719f2fe286d4)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27065726296
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.bluepy-devices
-- python313Packages.bluepy-devices.dist
-- python314Packages.bluepy-devices
-- python314Packages.bluepy-devices.dist
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.bluepy-devices
-- python313Packages.bluepy-devices.dist
-- python314Packages.bluepy-devices
-- python314Packages.bluepy-devices.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/528840
+base-commit: 97183b40cac080345dee475850f51bb1b78fa02d
