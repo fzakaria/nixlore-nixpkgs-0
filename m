@@ -1,30 +1,22 @@
-From: "Gabriel Soldani" <gabriel@gabrielsoldani.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: don't strip upstream binaries on darwin
-Date: Sat, 06 Jun 2026 18:34:25 +0000
-Message-ID: <528893.patch.ff36900ebeeb@nixpkgs.nixlore.dev>
-In-Reply-To: <528893@nixpkgs.nixlore.dev>
-References: <528893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.attrsets.mergeAttrsList: small arithmetic performance improvements
+Date: Sat, 06 Jun 2026 18:34:53 +0000
+Message-ID: <528677.r4443542715@nixpkgs.nixlore.dev>
+In-Reply-To: <528677@nixpkgs.nixlore.dev>
+References: <528677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528893/commits/ff36900ebeebee157762ef16afe72aa3f3bd140d
-X-GitHub-Login: gabrielsoldani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528677#pullrequestreview-4443542715
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/darwin.nix             | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-index 649dd753d9ff..c440becd5da4 100644
---- a/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-@@ -107,6 +107,7 @@ stdenv.mkDerivation {
-   sourceRoot = ".";
- 
-   dontUnpack = true;
-+  dontStrip = true;
- 
-   installPhase = ''
-     runHook preInstall
+Lgtm.
+
+I'm a bit worried about the test suite, since it contains only merge tests with 2 or 4 elements.
+I manually confirmed now that uneven lists also preserve semantics. (As expected, but always good to run an extra test)
+
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
