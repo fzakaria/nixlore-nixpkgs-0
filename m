@@ -1,12 +1,12 @@
 From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python3Packages.pystemmer: update homepage
-Date: Sat, 06 Jun 2026 22:05:12 +0000
-Message-ID: <528957.patch.ef286c76dddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python3Packages.pystemmer: migrate to pyproject
+Date: Sat, 06 Jun 2026 22:05:13 +0000
+Message-ID: <528957.patch.67304ae10a48@nixpkgs.nixlore.dev>
 In-Reply-To: <528957@nixpkgs.nixlore.dev>
 References: <528957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528957/commits/ef286c76dddbd1a41dcafd4ad64fbc5e27871f9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528957/commits/67304ae10a484294cafddab48158873d7937e98d
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pystemmer/default.nix b/pkgs/development/python-modules/pystemmer/default.nix
-index 8e589b2a48ed..cf9d85ec00c0 100644
+index cf9d85ec00c0..7e5eae7f9bed 100644
 --- a/pkgs/development/python-modules/pystemmer/default.nix
 +++ b/pkgs/development/python-modules/pystemmer/default.nix
-@@ -47,8 +47,7 @@ buildPythonPackage rec {
+@@ -11,8 +11,7 @@
+ buildPythonPackage rec {
+   pname = "pystemmer";
+   version = "3.0.0";
+-  format = "setuptools";
+-  pyproejct = true;
++  pyproject = true;
  
-   meta = {
-     description = "Snowball stemming algorithms, for information retrieval";
--    downloadPage = "https://github.com/snowballstem/pystemmer";
--    homepage = "http://snowball.tartarus.org/";
-+    homepage = "https://github.com/snowballstem/pystemmer";
-     license = with lib.licenses; [
-       bsd3
-       mit
+   src = fetchFromGitHub {
+     owner = "snowballstem";
