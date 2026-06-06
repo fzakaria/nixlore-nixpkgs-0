@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] murmure: init at 1.9.0
-Date: Fri, 05 Jun 2026 21:36:37 +0000
-Message-ID: <455882.rc3365513957@nixpkgs.nixlore.dev>
-In-Reply-To: <455882.patch.e75ba88607ee@nixpkgs.nixlore.dev>
-References: <455882@nixpkgs.nixlore.dev> <455882.patch.e75ba88607ee@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jun 2026 10:35:12 +0000
+Message-ID: <455882.rc3367151539@nixpkgs.nixlore.dev>
+In-Reply-To: <455882.rc3365513957@nixpkgs.nixlore.dev>
+References: <455882@nixpkgs.nixlore.dev> <455882.rc3365513957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455882#discussion_r3365513957
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455882#discussion_r3367151539
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +        "libappindicator3.so.1" \
 > +        "${libappindicator-gtk3}/lib/libappindicator3.so.1"
 
-Don't we only need only one of these two?
+Indeed, removed.
+We still need `libappindicator-gtk3` in `buildInputs` though, otherwise the build fails with
+```
+    Finished `release` profile [optimized] target(s) in 4m 30s
+       Built application at: /build/source/target/x86_64-unknown-linux-gnu/release/murmure
+
+thread 'main' (1881) panicked at crates/tauri-cli/src/interface/rust.rs:1705:17:
+Can't detect any appindicator library
+```
