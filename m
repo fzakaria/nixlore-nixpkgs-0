@@ -1,15 +1,17 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite: 0-unstable-2026-05-25 -> 0-unstable-2026-06-06
-Date: Sat, 06 Jun 2026 14:34:02 +0000
-Message-ID: <528797.c4639222400@nixpkgs.nixlore.dev>
-In-Reply-To: <528797@nixpkgs.nixlore.dev>
-References: <528797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xev: adopt
+Date: Sat, 06 Jun 2026 14:35:14 +0000
+Message-ID: <528623.r4442941135@nixpkgs.nixlore.dev>
+In-Reply-To: <528623@nixpkgs.nixlore.dev>
+References: <528623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528797#issuecomment-4639222400
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528623#pullrequestreview-4442941135
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
