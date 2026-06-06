@@ -1,15 +1,28 @@
-From: "rptb1" <rptb1@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install: Installing NixOS makes other NixOS installation unbootable
-Date: Sat, 06 Jun 2026 06:42:54 +0000
-Message-ID: <528133.c4637712005@nixpkgs.nixlore.dev>
-In-Reply-To: <528133@nixpkgs.nixlore.dev>
-References: <528133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tilelang: init at 0.1.10
+Date: Sat, 06 Jun 2026 06:49:48 +0000
+Message-ID: <528303.c4637726106@nixpkgs.nixlore.dev>
+In-Reply-To: <528303@nixpkgs.nixlore.dev>
+References: <528303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528133#issuecomment-4637712005
-X-GitHub-Login: rptb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528303#issuecomment-4637726106
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should add that the reason I have a multi-root system is that I *frequently* reboot into different kernels with different drivers, especially graphics drivers, to do stuff that cannot be virtualized.  Although I'm not doing this much with NixOS yet, there's a case for it, especially since Nix doesn't (and maybe can't) work with low level drivers in the way it does with most software.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528303 --extra-nixpkgs-config '{ cudaSupport = true; allowBroken = true; allowUnfree = true; }'`
+Commit: `cc4b8f958cf4557abbf3bb8aa229f35394aa58c0`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tilelang
+- python314Packages.tilelang
