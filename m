@@ -1,51 +1,45 @@
-From: "RMTT" <RMTT@users.noreply.github.com>
+From: "RMT" <iamrmttt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] satty: 0.20.1 -> 0.21.1
-Date: Sat, 06 Jun 2026 03:51:43 +0000
-Message-ID: <528651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] satty: 0.20.1 -> 0.21.1
+Date: Sat, 06 Jun 2026 03:51:44 +0000
+Message-ID: <528651.patch.c6124f5ab1c1@nixpkgs.nixlore.dev>
+In-Reply-To: <528651@nixpkgs.nixlore.dev>
+References: <528651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528651/commits/c6124f5ab1c10d00c7dda53abb057c635bedb6bf
 X-GitHub-Login: RMTT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Satty-org/Satty/releases/tag/v0.21.0
-https://github.com/Satty-org/Satty/releases/tag/v0.21.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528651
-base-commit: 17dd3227bd5364058d4a715c100c5de38029a9c3
+ pkgs/by-name/sa/satty/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sa/satty/package.nix b/pkgs/by-name/sa/satty/package.nix
+index dd3ca2c0e3e8..0862e4efc40f 100644
+--- a/pkgs/by-name/sa/satty/package.nix
++++ b/pkgs/by-name/sa/satty/package.nix
+@@ -17,16 +17,19 @@
+ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   pname = "satty";
+-  version = "0.20.1";
++  version = "0.21.1";
+ 
+   src = fetchFromGitHub {
+     owner = "gabm";
+     repo = "Satty";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-pR3Mc5Eue4YcIMcrzkyDhZPpovRFa8TW1PjL/ysH/7s=";
++    hash = "sha256-pD91+MbieZ5/YoUR0lcKnJ9bA1fn7I97NbnIwm/kL7E=";
+   };
+ 
+-  cargoHash = "sha256-/WewpLpBmD4XnjwY7NmzbglYGNKmgMLjg1pvUdqEIwo=";
++  cargoHash = "sha256-Oavfb2Jp9WO0eaT5TqRwSxU3+rm9lBxwuWTWnc2CnZ0=";
++
++  # Generate shell completions and man file
++  buildFeatures = [ "ci-release" ];
+ 
+   nativeBuildInputs = [
+     copyDesktopItems
