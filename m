@@ -1,50 +1,33 @@
-From: "gabrielsoldani" <gabrielsoldani@users.noreply.github.com>
+From: "Gabriel Soldani" <gabriel@gabrielsoldani.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chatgpt: 1.2026.048 -> 1.2026.119
-Date: Sat, 06 Jun 2026 20:45:52 +0000
-Message-ID: <528937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chatgpt: 1.2026.048 -> 1.2026.119
+Date: Sat, 06 Jun 2026 20:45:53 +0000
+Message-ID: <528937.patch.4c1ecd939bd6@nixpkgs.nixlore.dev>
+In-Reply-To: <528937@nixpkgs.nixlore.dev>
+References: <528937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528937/commits/4c1ecd939bd63b6d406cfe7d3d9d4052e8dfd1fa
 X-GitHub-Login: gabrielsoldani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates to new binary release. OpenAI changed its signing certificate following a [supply chain attack](https://openai.com/index/axios-developer-tool-compromise/) begining with v1.2026.051. The current version in nixpkgs, v1.2026.048, is now detected as malware on recent versions of macOS.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528937
-base-commit: ae20d46e3a6901209260854e55570a3684b24470
+ pkgs/by-name/ch/chatgpt/source.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ch/chatgpt/source.nix b/pkgs/by-name/ch/chatgpt/source.nix
+index 30fe580a11f0..722c0470785d 100644
+--- a/pkgs/by-name/ch/chatgpt/source.nix
++++ b/pkgs/by-name/ch/chatgpt/source.nix
+@@ -1,7 +1,7 @@
+ {
+-  version = "1.2026.048";
++  version = "1.2026.119";
+   src = {
+-    url = "https://persistent.oaistatic.com/sidekick/public/ChatGPT_Desktop_public_1.2026.048_1771630681.dmg";
+-    hash = "sha256-6V3H0sA9dlLa/FygZrOO9FqjSVsVgkdH1ZAYLdbET9U=";
++    url = "https://persistent.oaistatic.com/sidekick/public/ChatGPT_Desktop_public_1.2026.119_1780053722.dmg";
++    hash = "sha256-2RNQ7KS/Bf1boJHpC5qWNdFsWf+NoOVlXqZVEUf7Kh0=";
+   };
+ }
