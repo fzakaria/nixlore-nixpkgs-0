@@ -1,12 +1,12 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tests.overriding: tests-fetchgit: use generated non-zero hashes
-Date: Sat, 06 Jun 2026 07:08:23 +0000
-Message-ID: <528679.patch.7328b0d9f1a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tests.overriding: tests-fetchurl: use generated non-zero hashes
+Date: Sat, 06 Jun 2026 07:08:24 +0000
+Message-ID: <528679.patch.eb76b9877060@nixpkgs.nixlore.dev>
 In-Reply-To: <528679@nixpkgs.nixlore.dev>
 References: <528679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528679/commits/7328b0d9f1a29debcdb29ab6c141fbacc292f6a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528679/commits/eb76b98770601cfd6888240612b68499010f04c1
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,57 +16,27 @@ Don't use zero hashes where the hash is supposed to be non-zero.
 
 Don't depend on nix.src.hash as nix.src might be wrapped to accept patches.
 ---
- pkgs/test/overriding.nix | 38 ++++++++++++++++++++++++++++++++++----
- 1 file changed, 34 insertions(+), 4 deletions(-)
+ pkgs/test/overriding.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
-index 4f3f6cd0245e..2c38c6bf17e8 100644
+index 2c38c6bf17e8..f0244c530bf4 100644
 --- a/pkgs/test/overriding.nix
 +++ b/pkgs/test/overriding.nix
-@@ -148,11 +148,41 @@ let
-       };
-     };
+@@ -226,9 +226,11 @@ let
  
-+  /**
-+    Take two positional arguments `fakeHash` and `partialHash`,
-+    and return a modified version of fakeHash whose hash body is partially substituted by `partialHash` from the beginning,
-+    used to assert a specific fake hash variant is used by an overridden FOD.
-+
-+    # Inputs
-+
-+    `fakeHash`
-+
-+    : The specified zero fake hash
-+
-+    `partialHash`
-+
-+    : A trimmed non-zero hash body, to substitute the beginning of the zero hash body.
-+  */
-+  genNonzeroFakeHash =
-+    fakeHash:
-+    let
-+      isSRIHash = lib.hasInfix "-" fakeHash;
-+      defaultHashAlgo = lib.optionalString isSRIHash lib.head (lib.splitString "-" lib.fakeHash);
-+      defaultHashPrefix = lib.optionalString isSRIHash (defaultHashAlgo + "-");
-+      defaultHashBody = lib.removePrefix defaultHashPrefix fakeHash;
-+    in
-+    partialHash:
-+    defaultHashPrefix
-+    + partialHash
-+    + (lib.substring (lib.stringLength partialHash) (lib.stringLength defaultHashBody) defaultHashBody);
-+
-   tests-fetchgit =
+   tests-fetchurl =
      let
 +      fakeSha256-1 = genNonzeroFakeHash lib.fakeSha256 "1";
 +      fakeHash-2 = genNonzeroFakeHash lib.fakeHash "B";
-       src-with-sha256 = pkgs.fetchgit {
-         url = "https://example.com/source.git";
+       src-with-sha256 = pkgs.fetchurl {
+         url = "https://example.com/source.tar.gz";
 -        sha256 = lib.fakeSha256;
 +        sha256 = fakeSha256-1;
        };
      in
      {
-@@ -164,19 +194,19 @@ let
+@@ -240,19 +242,19 @@ let
              ;
          };
          expected = {
@@ -75,16 +45,16 @@ index 4f3f6cd0245e..2c38c6bf17e8 100644
            outputHashAlgo = "sha256";
          };
        };
-       test-fetchgit-overrideAttrs-hash = {
+       test-fetchurl-overrideAttrs-hash = {
          expr = {
--          inherit (src-with-sha256.overrideAttrs { hash = pkgs.nix.src.hash; })
+-          inherit (src-with-sha256.overrideAttrs { hash = pkgs.hello.src.hash; })
 +          inherit (src-with-sha256.overrideAttrs { hash = fakeHash-2; })
              outputHash
              outputHashAlgo
              ;
          };
          expected = {
--          outputHash = pkgs.nix.src.hash;
+-          outputHash = pkgs.hello.src.hash;
 +          outputHash = fakeHash-2;
            outputHashAlgo = null;
          };
