@@ -1,58 +1,50 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.basiciw: modernize
-Date: Sat, 06 Jun 2026 08:10:55 +0000
-Message-ID: <528702.patch.e1d51552ce58@nixpkgs.nixlore.dev>
-In-Reply-To: <528702@nixpkgs.nixlore.dev>
-References: <528702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.baycomp: migrate to pyproject
+Date: Sat, 06 Jun 2026 08:11:26 +0000
+Message-ID: <528703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528702/commits/e1d51552ce58f327982b112846b9774aaad62d7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528703
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/basiciw/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+- #515974 (Part Of)
 
-diff --git a/pkgs/development/python-modules/basiciw/default.nix b/pkgs/development/python-modules/basiciw/default.nix
-index 7e67d1f38362..38c4f313ef31 100644
---- a/pkgs/development/python-modules/basiciw/default.nix
-+++ b/pkgs/development/python-modules/basiciw/default.nix
-@@ -8,16 +8,18 @@
-   isPyPy,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "basiciw";
-   version = "0.2.2";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   disabled = isPyPy;
- 
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "1ajmflvvlkflrcmqmkrx0zaira84z8kv4ssb2jprfwvjh8vfkysb";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-S/vpNoJyc5evFEtrsif6BKkc1Qc9z4ory9RNujd1Vao=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -25,10 +27,12 @@ buildPythonPackage rec {
-   buildInputs = [ gcc ];
-   dependencies = [ wirelesstools ];
- 
-+  pythonImportsCheck = [ "basiciw" ];
-+
-   meta = {
-     description = "Get info about wireless interfaces using libiw";
-     homepage = "https://github.com/enkore/basiciw";
-     platforms = lib.platforms.linux;
-     license = lib.licenses.gpl2;
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528703
+base-commit: 96a797e0e3a442ca9f1c198ace5db453e7095fe4
