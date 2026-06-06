@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "errodevs-ford" <errodevs-ford@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrcvideocacher: 2026.5.1 -> 2026.5.2
-Date: Sat, 06 Jun 2026 21:10:14 +0000
-Message-ID: <526584.merged.1780780214@nixpkgs.nixlore.dev>
-In-Reply-To: <526584@nixpkgs.nixlore.dev>
-References: <526584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stripe-cli: 1.37.2 -> 1.41.2
+Date: Sat, 06 Jun 2026 23:53:21 +0000
+Message-ID: <526623.c4640828385@nixpkgs.nixlore.dev>
+In-Reply-To: <526623@nixpkgs.nixlore.dev>
+References: <526623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526584
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526623#issuecomment-4640828385
+X-GitHub-Login: errodevs-ford
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3c88a8cad30e963479c2d6564619a4de4448240.
+Hey, @06kellyjac. Just following up, is there any issues with this or can it be merged. Hoping to use it soon :D
