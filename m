@@ -1,48 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lancedb: 0.32.0 -> 0.34.0
-Date: Sat, 06 Jun 2026 13:40:06 +0000
-Message-ID: <528798.patch.2a0b3b528172@nixpkgs.nixlore.dev>
-In-Reply-To: <528798@nixpkgs.nixlore.dev>
-References: <528798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vsketch: init at 1.2.0, vpype: init at 1.15.0, pnoise: init at 0.2.0
+Date: Sat, 06 Jun 2026 13:43:44 +0000
+Message-ID: <528799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528798/commits/2a0b3b5281728f0a439d243276bf52e86c802b44
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528799
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lancedb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/lancedb/default.nix b/pkgs/development/python-modules/lancedb/default.nix
-index d06a03ae56ba..037474b006c6 100644
---- a/pkgs/development/python-modules/lancedb/default.nix
-+++ b/pkgs/development/python-modules/lancedb/default.nix
-@@ -42,7 +42,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lancedb";
--  version = "0.32.0";
-+  version = "0.34.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -50,14 +50,14 @@ buildPythonPackage (finalAttrs: {
-     owner = "lancedb";
-     repo = "lancedb";
-     tag = "python-v${finalAttrs.version}";
--    hash = "sha256-OIoQCk0YlWpaaau4AiWxarvH4oy1rAjaS9yvs3mIzzo=";
-+    hash = "sha256-QCHh0ap3VAY+pUo4FquCxk+qXo4sXR7Nshrptg+dkBY=";
-   };
- 
-   buildAndTestSubdir = "python";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-rfAhvC6byg134NF21CR5n0A0DL42CLGy7VvHi9aZUrw=";
-+    hash = "sha256-wfChrpkMATp7WfvgkSOzl6GXZMBMfv5ZAAGdFXNlQBw=";
-   };
- 
-   build-system = [ rustPlatform.maturinBuildHook ];
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528799
+base-commit: 9d7d4211eeae967bfdba1cababb154784e391870
