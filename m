@@ -1,58 +1,24 @@
-From: "Jan-Niklas Burfeind" <git@aiyionpri.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] threadcat: init at 0.1.2
-Date: Sat, 06 Jun 2026 12:02:58 +0000
-Message-ID: <528770.patch.2600144a9cc5@nixpkgs.nixlore.dev>
-In-Reply-To: <528770@nixpkgs.nixlore.dev>
-References: <528770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] threadcat: init at 0.1.2
+Date: Sat, 06 Jun 2026 12:03:14 +0000
+Message-ID: <528771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528770/commits/2600144a9cc5b38f345fa1148488d8abd4dc99c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528771
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ae6a1c5699f55f627f88bddd5dd55768326b966e)
----
- pkgs/by-name/th/threadcat/package.nix | 32 +++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/th/threadcat/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #513405.
 
-diff --git a/pkgs/by-name/th/threadcat/package.nix b/pkgs/by-name/th/threadcat/package.nix
-new file mode 100644
-index 000000000000..ad8e86a238c9
---- /dev/null
-+++ b/pkgs/by-name/th/threadcat/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  fetchFromCodeberg,
-+  nix-update-script,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "threadcat";
-+  version = "0.1.2";
-+
-+  src = fetchFromCodeberg {
-+    owner = "blinry";
-+    repo = "threadcat";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-AbdxEgnUM5iqFTKrMK2FnFWvELk46PEEWSVAlv1MBzQ=";
-+  };
-+
-+  cargoHash = "sha256-F46gEUWcKl1nFS1faXeWJLV0lmCrJhBN3XpOiTcGXEc=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Converts a Mastodon thread to Markdown, and downloads all contained media files";
-+    homepage = "https://codeberg.org/blinry/threadcat";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.aiyion ];
-+    mainProgram = "threadcat";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528771
+base-commit: 6218be72812a02cc175de5ea423eaf943c32e261
