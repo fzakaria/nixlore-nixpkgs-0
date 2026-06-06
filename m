@@ -1,41 +1,67 @@
-From: "Colin" <colin@uninsane.org>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] capnproto: fix static/cross compilation
-Date: Sat, 06 Jun 2026 15:22:29 +0000
-Message-ID: <528851.patch.e2a1dcb873d7@nixpkgs.nixlore.dev>
-In-Reply-To: <528851@nixpkgs.nixlore.dev>
-References: <528851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bnnumerizer: migrate to pyproject
+Date: Sat, 06 Jun 2026 15:23:03 +0000
+Message-ID: <528825.c4639410209@nixpkgs.nixlore.dev>
+In-Reply-To: <528825@nixpkgs.nixlore.dev>
+References: <528825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528851/commits/e2a1dcb873d73d1ef6fe8d20c6d2b5b590637364
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528825#issuecomment-4639410209
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes `nix-build -A pkgsCross.aarch64-multiplatform.pkgsStatic.capnproto`
+## `nixpkgs-review` result
 
-`${binutils}/bin/ar` is an executable for the host platform;
-we can't execute it during a build. use the stdenv's `ar` instead.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528825`
+Commit: [`93e6226740d8d01e90759aaa06f75ab94c8873d6`](https://github.com/NixOS/nixpkgs/commit/93e6226740d8d01e90759aaa06f75ab94c8873d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93e6226740d8d01e90759aaa06f75ab94c8873d6..pull/528825/head))
+Merge: [`8a4ef2e1304ec5875c571e9ab1c3916e75328577`](https://github.com/NixOS/nixpkgs/commit/8a4ef2e1304ec5875c571e9ab1c3916e75328577)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27065736271
+
 ---
- pkgs/by-name/ca/capnproto/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ca/capnproto/package.nix b/pkgs/by-name/ca/capnproto/package.nix
-index 04a8c602610b..6b5dff1de610 100644
---- a/pkgs/by-name/ca/capnproto/package.nix
-+++ b/pkgs/by-name/ca/capnproto/package.nix
-@@ -1,5 +1,4 @@
- {
--  binutils,
-   lib,
-   libucontext,
-   pkg-config,
-@@ -21,7 +20,7 @@ let
-     dontUnpack = true;
-     installPhase = ''
-       mkdir -p "$out"/lib
--      "${binutils}"/bin/ar r "$out"/lib/libgcc_eh.a
-+      ${clangStdenv.cc.targetPrefix}ar r "$out"/lib/libgcc_eh.a
-     '';
-   };
- in
+  :white_check_mark: 6 packages built:
+
+- python313Packages.bnnumerizer
+- python313Packages.bnnumerizer.dist
+- python314Packages.bnnumerizer
+- python314Packages.bnnumerizer.dist
+- tts
+- tts.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.bnnumerizer
+- python313Packages.bnnumerizer.dist
+- python314Packages.bnnumerizer
+- python314Packages.bnnumerizer.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.bnnumerizer
+- python313Packages.bnnumerizer.dist
+- python314Packages.bnnumerizer
+- python314Packages.bnnumerizer.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.bnnumerizer
+- python313Packages.bnnumerizer.dist
+- python314Packages.bnnumerizer
+- python314Packages.bnnumerizer.dist
+- tts
+- tts.dist
