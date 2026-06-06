@@ -1,58 +1,50 @@
-From: "Jan-Niklas Burfeind" <git@aiyionpri.me>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] threadcat: init at 0.1.2
-Date: Sat, 06 Jun 2026 12:03:15 +0000
-Message-ID: <528771.patch.2fef72642d7e@nixpkgs.nixlore.dev>
-In-Reply-To: <528771@nixpkgs.nixlore.dev>
-References: <528771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zotero: add nix test that builds with checks
+Date: Sat, 06 Jun 2026 12:03:40 +0000
+Message-ID: <528772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528771/commits/2fef72642d7eb105061c65d971f4c4f48bd49699
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528772
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ae6a1c5699f55f627f88bddd5dd55768326b966e)
----
- pkgs/by-name/th/threadcat/package.nix | 32 +++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/th/threadcat/package.nix
+After I learned that nixpkgs-update also makes PRs on failing tests, I want to add this here. It is kept independent of the main build, but ensures some additional testing for updates.
 
-diff --git a/pkgs/by-name/th/threadcat/package.nix b/pkgs/by-name/th/threadcat/package.nix
-new file mode 100644
-index 000000000000..ad8e86a238c9
---- /dev/null
-+++ b/pkgs/by-name/th/threadcat/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  fetchFromCodeberg,
-+  nix-update-script,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "threadcat";
-+  version = "0.1.2";
-+
-+  src = fetchFromCodeberg {
-+    owner = "blinry";
-+    repo = "threadcat";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-AbdxEgnUM5iqFTKrMK2FnFWvELk46PEEWSVAlv1MBzQ=";
-+  };
-+
-+  cargoHash = "sha256-F46gEUWcKl1nFS1faXeWJLV0lmCrJhBN3XpOiTcGXEc=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Converts a Mastodon thread to Markdown, and downloads all contained media files";
-+    homepage = "https://codeberg.org/blinry/threadcat";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.aiyion ];
-+    mainProgram = "threadcat";
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528772
+base-commit: 88e3199fe99ccaa73f7bf0d116df8f0e0be55e70
