@@ -1,68 +1,61 @@
-From: "2kybe3" <kybe@kybe.xyz>
+From: "0fflineuser" <0fflineuser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vsketch: init at 1.2.0
-Date: Sat, 06 Jun 2026 13:43:47 +0000
-Message-ID: <528799.patch.201cb8af20ea@nixpkgs.nixlore.dev>
-In-Reply-To: <528799@nixpkgs.nixlore.dev>
-References: <528799@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_mopidy_3.4.2_=E2=86=92_4.0.1?=
+Date: Sat, 06 Jun 2026 13:45:41 +0000
+Message-ID: <528800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528799/commits/201cb8af20ea7f411736cb5a03a6a18470ca47e6
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528800
+X-GitHub-Login: 0fflineuser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vs/vsketch/package.nix | 43 +++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/vs/vsketch/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/vs/vsketch/package.nix b/pkgs/by-name/vs/vsketch/package.nix
-new file mode 100644
-index 000000000000..61019bf5e2c1
---- /dev/null
-+++ b/pkgs/by-name/vs/vsketch/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchPypi,
-+}:
-+
-+python3Packages.buildPythonPackage (finalAttrs: {
-+  pname = "vsketch";
-+  version = "1.2.0";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-hRYcJsmSF5+4p4q/akO3PiLgwekw4uZi0JuHebd7S+Q=";
-+  };
-+
-+  dependencies = with python3Packages; [
-+    cookiecutter
-+    matplotlib
-+    multiprocess
-+    numpy
-+    pnoise
-+    pyside6
-+    shapely
-+    vpype
-+    watchfiles
-+  ];
-+
-+  build-system = with python3Packages; [
-+    poetry-core
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/abey79/vsketch/blob/${finalAttrs.version}/CHANGELOG.md";
-+    description = "Generative plotter art environment for Python";
-+    homepage = "https://github.com/abey79/vsketch";
-+    license = lib.licenses.mit;
-+    mainProgram = "vsk";
-+    maintainers = with lib.maintainers; [ kybe236 ];
-+  };
-+})
+- Stable (26.05)
+
+### Package name
+
+mopidy
+
+### Upstream version
+
+4.0.1
+
+### Nixpkgs version
+
+3.4.2
+
+### Changelog
+
+https://docs.mopidy.com/stable/changelog/#v401-2026-05-16
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@fpletz 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/528800
