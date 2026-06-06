@@ -1,29 +1,21 @@
 From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ly: settings with typed options
-Date: Sat, 06 Jun 2026 13:54:04 +0000
-Message-ID: <469020.rc3367460594@nixpkgs.nixlore.dev>
-In-Reply-To: <469020.patch.dea39fe3dce6@nixpkgs.nixlore.dev>
-References: <469020@nixpkgs.nixlore.dev> <469020.patch.dea39fe3dce6@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jun 2026 13:59:13 +0000
+Message-ID: <469020.r4432682520@nixpkgs.nixlore.dev>
+In-Reply-To: <469020@nixpkgs.nixlore.dev>
+References: <469020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469020#discussion_r3367460594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469020#pullrequestreview-4432682520
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/display-managers/ly.nix b/nixos/modules/services/display-managers/ly.nix
-> @@ -28,40 +24,56 @@ let
-> [...]
->      term_reset_cmd = "${pkgs.ncurses}/bin/tput reset";
->      term_restore_cursor_cmd = "${pkgs.ncurses}/bin/tput cnorm";
-> -    waylandsessions = "${dmcfg.sessionData.desktops}/share/wayland-sessions";
-> -    xsessions = "${dmcfg.sessionData.desktops}/share/xsessions";
-> -    xauth_cmd = lib.optionalString xcfg.enable "${pkgs.xauth}/bin/xauth";
-> -    x_cmd = lib.optionalString xcfg.enable xserverWrapper;
-> -    setup_cmd = dmcfg.sessionData.wrapper;
-> +    setup_cmd = "${dmcfg.sessionData.wrapper}";
+Changes requested.
 
-```suggestion
-    setup_cmd = dmcfg.sessionData.wrapper;
-```
+> However I didn't set the config attribute inside the submodule because, while trying to build the nix manual, those values where being accessed and they depend on NixOS' config leading to an impure build.
+
+Makes sense, I missed that issue.
+
+Diff looks good, just have a few suggestions for things to change.
