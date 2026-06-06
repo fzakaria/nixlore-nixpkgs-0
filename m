@@ -1,41 +1,51 @@
-From: "Gabriel Soldani" <gabriel@gabrielsoldani.com>
+From: "singhc7" <singhc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-vpn (darwin): 6.4.0 -> 6.5.0
-Date: Sat, 06 Jun 2026 21:10:46 +0000
-Message-ID: <528944.patch.a322b0e7aee9@nixpkgs.nixlore.dev>
-In-Reply-To: <528944@nixpkgs.nixlore.dev>
-References: <528944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atmos: 1.194.1 -> 1.220.0
+Date: Sat, 06 Jun 2026 21:11:27 +0000
+Message-ID: <528939.c4640371378@nixpkgs.nixlore.dev>
+In-Reply-To: <528939@nixpkgs.nixlore.dev>
+References: <528939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528944/commits/a322b0e7aee99de7f8efd9dac724936ce0f4d25c
-X-GitHub-Login: gabrielsoldani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528939#issuecomment-4640371378
+X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-vpn/darwin.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/proton-vpn/darwin.nix b/pkgs/by-name/pr/proton-vpn/darwin.nix
-index 14df551ac737..b5985c5e7ae4 100644
---- a/pkgs/by-name/pr/proton-vpn/darwin.nix
-+++ b/pkgs/by-name/pr/proton-vpn/darwin.nix
-@@ -8,13 +8,16 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "proton-vpn";
--  version = "6.4.0";
-+  version = "6.5.0";
- 
-   src = fetchurl {
-     url = "https://github.com/ProtonVPN/ios-mac-app/releases/download/mac%2F${finalAttrs.version}/ProtonVPN_mac_v${finalAttrs.version}.dmg";
--    hash = "sha256-F5NS7NNqxNJcl7gFaqWtWxBxBbV6Btp7cyyDpegEGLQ=";
-+    hash = "sha256-lB44pIA5AxdcYQ/iccWcqJDOrQkVLRVl0vy1HuPPl8o=";
-   };
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   sourceRoot = ".";
- 
-   nativeBuildInputs = [ _7zz ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528939`
+Commit: [`c70539c601c9ccffb11e95997b41bb4c2c429c88`](https://github.com/NixOS/nixpkgs/commit/c70539c601c9ccffb11e95997b41bb4c2c429c88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c70539c601c9ccffb11e95997b41bb4c2c429c88..pull/528939/head))
+Merge: [`f7c104ef964949809703cf3fa957fe9567554c93`](https://github.com/NixOS/nixpkgs/commit/f7c104ef964949809703cf3fa957fe9567554c93)
+
+Logs: https://github.com/singhc7/nixpkgs-review-gha/actions/runs/27073671281
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atmos
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atmos
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- atmos
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- atmos
