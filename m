@@ -1,40 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ctranslate2: 4.7.2 -> 4.8.0
-Date: Sat, 06 Jun 2026 20:01:11 +0000
-Message-ID: <528926.patch.a68ab6c8372a@nixpkgs.nixlore.dev>
-In-Reply-To: <528926@nixpkgs.nixlore.dev>
-References: <528926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rgx: 0.12.4 -> 0.12.6
+Date: Sat, 06 Jun 2026 20:01:31 +0000
+Message-ID: <528921.c4640213359@nixpkgs.nixlore.dev>
+In-Reply-To: <528921@nixpkgs.nixlore.dev>
+References: <528921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528926/commits/a68ab6c8372ac6a85ff7f043168c8a7e71180e5c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528921#issuecomment-4640213359
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OpenNMT/CTranslate2/blob/v4.8.0/CHANGELOG.md
----
- pkgs/by-name/ct/ctranslate2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ct/ctranslate2/package.nix b/pkgs/by-name/ct/ctranslate2/package.nix
-index bf13d9e7044f..5838cd4540fb 100644
---- a/pkgs/by-name/ct/ctranslate2/package.nix
-+++ b/pkgs/by-name/ct/ctranslate2/package.nix
-@@ -28,14 +28,14 @@ let
- in
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "ctranslate2";
--  version = "4.7.2";
-+  version = "4.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenNMT";
-     repo = "CTranslate2";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-jtOfMrC5kFKQN4eFEZeawo0blWHbpMu+peM3XtTSf5w=";
-+    hash = "sha256-Z7Gq+kXIfMdZs48WeptRGXhXnLfehegAwTtQpTbPM4U=";
-   };
- 
-   # Fix CMake 4 compatibility
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528921`
+Commit: [`90c14af08abaf613569b767a6c7d8835e878d357`](https://github.com/NixOS/nixpkgs/commit/90c14af08abaf613569b767a6c7d8835e878d357) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/90c14af08abaf613569b767a6c7d8835e878d357..pull/528921/head))
+Merge: [`5f9421f8d9866b021a148907c2b92ff6fdd9a993`](https://github.com/NixOS/nixpkgs/commit/5f9421f8d9866b021a148907c2b92ff6fdd9a993)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/27072125539
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rgx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rgx
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rgx
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rgx
