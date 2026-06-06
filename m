@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "naggie" <naggie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {palemoon-bin,palemoon-gtk2-bin}: 34.2.2 -> 34.3.0
-Date: Sat, 06 Jun 2026 14:22:37 +0000
-Message-ID: <527675.c4639172716@nixpkgs.nixlore.dev>
-In-Reply-To: <527675@nixpkgs.nixlore.dev>
-References: <527675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] usb-modeswitch: fix systemd service
+Date: Sat, 06 Jun 2026 14:33:44 +0000
+Message-ID: <527559.c4639221293@nixpkgs.nixlore.dev>
+In-Reply-To: <527559@nixpkgs.nixlore.dev>
+References: <527559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527675#issuecomment-4639172716
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527559#issuecomment-4639221293
+X-GitHub-Login: naggie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #528814
+Is the CI stuck or just very busy? It's been running for over a day
