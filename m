@@ -1,63 +1,27 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "mbtns" <mbtns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bitvavo-aio: migrate to pyproject
-Date: Sat, 06 Jun 2026 10:47:15 +0000
-Message-ID: <528740.c4638286912@nixpkgs.nixlore.dev>
-In-Reply-To: <528740@nixpkgs.nixlore.dev>
-References: <528740@nixpkgs.nixlore.dev>
+Subject: Re: pcloud: fails to start on NixOS 26.05 with missing EGL libraries
+Date: Sat, 06 Jun 2026 10:54:33 +0000
+Message-ID: <528746.c4638300688@nixpkgs.nixlore.dev>
+In-Reply-To: <528746@nixpkgs.nixlore.dev>
+References: <528746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528740#issuecomment-4638286912
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528746#issuecomment-4638300688
+X-GitHub-Login: mbtns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Huh, interesting - but starting pCloud from terminal works, right?
+> 
+> > [..] Gnome autostart breaks when path is updated with new NixOS build
+> 
+> You might have luck with https://nix-community.github.io/home-manager/options.xhtml#opt-xdg.autostart.entries (note it's home-manager, not something built into NixOS itself).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Hi, 
 
-Command: `nixpkgs-review pr 528740`
-Commit: [`5ad0be813a7fa92c23ceb659dbc6aac2aa9ad7c6`](https://github.com/NixOS/nixpkgs/commit/5ad0be813a7fa92c23ceb659dbc6aac2aa9ad7c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ad0be813a7fa92c23ceb659dbc6aac2aa9ad7c6..pull/528740/head))
-Merge: [`ab15dba0094070e05d1fbdbd613a8b8ac843064b`](https://github.com/NixOS/nixpkgs/commit/ab15dba0094070e05d1fbdbd613a8b8ac843064b)
+Yes appears to work now both from terminal and just launched via GNOME after I removed the systemd service. 
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27058791700
+I tried to avoid home manager as it adds a lot of complexity and I feel I do not really need most of its functionality, but if autostart would break after rebuild I will give it a shot! 
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.bitvavo-aio
-- python313Packages.bitvavo-aio.dist
-- python314Packages.bitvavo-aio
-- python314Packages.bitvavo-aio.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.bitvavo-aio
-- python313Packages.bitvavo-aio.dist
-- python314Packages.bitvavo-aio
-- python314Packages.bitvavo-aio.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.bitvavo-aio
-- python313Packages.bitvavo-aio.dist
-- python314Packages.bitvavo-aio
-- python314Packages.bitvavo-aio.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.bitvavo-aio
-- python313Packages.bitvavo-aio.dist
-- python314Packages.bitvavo-aio
-- python314Packages.bitvavo-aio.dist
+Thanks for maintaining the package btw!
