@@ -1,43 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lang-Qiu" <Lang-Qiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keybase: 6.5.1 -> 6.6.3
-Date: Sat, 06 Jun 2026 19:48:15 +0000
-Message-ID: <528922.patch.4f5270f6975a@nixpkgs.nixlore.dev>
-In-Reply-To: <528922@nixpkgs.nixlore.dev>
-References: <528922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add docstring to public function 'ninja'
+Date: Sat, 06 Jun 2026 19:50:27 +0000
+Message-ID: <528923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528922/commits/4f5270f6975a93f5fc761e4872dbbe8d1988c161
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528923
+X-GitHub-Login: Lang-Qiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/keybase/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Problem Background
+The public function `ninja` in the stub module was missing a docstring, which could lead to reduced code readability and incomplete documentation. This makes it harder for users and developers to understand the function's purpose at a glance.
 
-diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index 0053edce69e9..a6c2c2d7c812 100644
---- a/pkgs/tools/security/keybase/default.nix
-+++ b/pkgs/tools/security/keybase/default.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule rec {
-   pname = "keybase";
--  version = "6.5.1";
-+  version = "6.6.3";
- 
-   modRoot = "go";
-   subPackages = [
-@@ -22,9 +22,9 @@ buildGoModule rec {
-     owner = "keybase";
-     repo = "client";
-     rev = "v${version}";
--    hash = "sha256-B3vedsxQM4FDZVpkMKR67DF7FtaTPhGIJ1e2lViKYzg=";
-+    hash = "sha256-TRDJINzuObgn6JWZ9CoHWxKO23I9sceDlB4MmnqlOvw=";
-   };
--  vendorHash = "sha256-uw1tiaYoMpMXCYt5bPL5OBbK09PJmAQYQDrDwuPShxU=";
-+  vendorHash = "sha256-OGavtp0vYqK0D4P+ypVyEF8GsvDvfIDQXsjlKmpKJJ4=";
- 
-   patches = [
-     (replaceVars ./fix-paths-keybase.patch {
+## Changes Made
+Added a docstring to the `ninja` function to clearly describe its functionality as running the ninja build system with command-line arguments. This improves code clarity and aligns with Python best practices for documenting public APIs.
+
+## Verification
+The change is purely documentary and does not affect the code's external behavior or API. Verified by reviewing the added docstring for accuracy and ensuring it matches the function's implementation. No functional tests are required as this is a non-functional update.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528923
+base-commit: a292eade0eaad990860123315ffc7ccbe0936034
