@@ -1,39 +1,47 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Paul Grandperrin" <paul.grandperrin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] nixos/user-activation-scripts: refactor assert
-Date: Sat, 06 Jun 2026 19:06:47 +0000
-Message-ID: <528906.patch.5b3d86380af4@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] systemd: fix tmpfiles errors when mount is noatime
+Date: Sat, 06 Jun 2026 19:06:48 +0000
+Message-ID: <528906.patch.6c3ff7403247@nixpkgs.nixlore.dev>
 In-Reply-To: <528906@nixpkgs.nixlore.dev>
 References: <528906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528906/commits/5b3d86380af47150cb635f84f73a8b26893c6729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528906/commits/6c3ff740324716f92fba901032bd2511dd9af7f5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By using unittest's assertEqual you actually see how often the
-activation script was being run, i.e. the expected value.
+fixes #520485
 
-(cherry picked from commit 864a84d3e9dff8cbc24ebdadfd8fbae2d2b5e3b7)
-(cherry picked from commit b1a881edb95a7caa4b9afbf8114fa718e106dbe1)
+(cherry picked from commit d28f57cdff13598302f9cbebf024a02530893d03)
 ---
- nixos/tests/user-activation-scripts.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/systemd/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/nixos/tests/user-activation-scripts.nix b/nixos/tests/user-activation-scripts.nix
-index 8e29a0ab3ae1..f43332af033f 100644
---- a/nixos/tests/user-activation-scripts.nix
-+++ b/nixos/tests/user-activation-scripts.nix
-@@ -18,8 +18,9 @@
- 
-   testScript = ''
-     def verify_user_activation_run_count(n):
--        machine.succeed(
--            '[[ "$(find /home/alice/ -name user-activation-ran.\\* | wc -l)" == %s ]]' % n
-+        t.assertEqual(
-+            n,
-+            int(machine.succeed('find /home/alice/ -name user-activation-ran.\\* | wc -l').rstrip())
-         )
- 
- 
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index e589188a6099..a6dd663aef3c 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -5,6 +5,7 @@
+   pkgsCross,
+   testers,
+   fetchFromGitHub,
++  fetchpatch,
+   buildPackages,
+   makeBinaryWrapper,
+   ninja,
+@@ -237,6 +238,13 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0003-add-rootprefix-to-lookup-dir-paths.patch
+     ./0004-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
+     ./0005-core-don-t-taint-on-unmerged-usr.patch
++
++    # TODO: remove the following patch when systemd v261 is released.
++    # see upstream PR: https://github.com/systemd/systemd/pull/41232
++    (fetchpatch {
++      url = "https://github.com/systemd/systemd/commit/df45055942330fcd2b77389e449905e7f6ca34ec.patch";
++      hash = "sha256-PDh4mP9rYGCglp25346nExU2v6P0WYPfLZgu+YwzZ9c=";
++    })
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isGnu) [
+     ./0006-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch
