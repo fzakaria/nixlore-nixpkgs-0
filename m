@@ -1,17 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tilelang: init at 0.1.10
-Date: Sat, 06 Jun 2026 06:50:36 +0000
-Message-ID: <528303.r4442007160@nixpkgs.nixlore.dev>
-In-Reply-To: <528303@nixpkgs.nixlore.dev>
-References: <528303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fugit2-nvim: add gpgme as runtimeDeps
+Date: Sat, 06 Jun 2026 06:57:01 +0000
+Message-ID: <528513.c4637740365@nixpkgs.nixlore.dev>
+In-Reply-To: <528513@nixpkgs.nixlore.dev>
+References: <528513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528303#pullrequestreview-4442007160
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528513#issuecomment-4637740365
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thefossguy <thefossguy@users.noreply.github.com>
+That should do it. I'm gonna try setting up gpg signing and gonna test it.
