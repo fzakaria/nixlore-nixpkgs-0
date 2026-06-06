@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] notblood: init at 1.0.0
-Date: Sat, 06 Jun 2026 16:04:09 +0000
-Message-ID: <525870.reopened.1780761849@nixpkgs.nixlore.dev>
-In-Reply-To: <525870@nixpkgs.nixlore.dev>
-References: <525870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] exim: 4.99.3 -> 4.99.4
+Date: Sat, 06 Jun 2026 17:31:27 +0000
+Message-ID: <525904.merged.1780767087@nixpkgs.nixlore.dev>
+In-Reply-To: <525904@nixpkgs.nixlore.dev>
+References: <525904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525870
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525904
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into release-26.05 as 8402b6d0f78491a087e8c2b18c0ea63f76532569.
