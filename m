@@ -1,27 +1,29 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] browsertrix-crawler: init at 1.12.4
-Date: Fri, 05 Jun 2026 21:23:32 +0000
-Message-ID: <441904.c4635629578@nixpkgs.nixlore.dev>
-In-Reply-To: <441904@nixpkgs.nixlore.dev>
-References: <441904@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jun 2026 05:40:59 +0000
+Message-ID: <441904.rc3366747888@nixpkgs.nixlore.dev>
+In-Reply-To: <441904.rc3365428981@nixpkgs.nixlore.dev>
+References: <441904@nixpkgs.nixlore.dev> <441904.rc3365428981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441904#issuecomment-4635629578
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441904#discussion_r3366747888
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/br/browsertrix-crawler/package.nix b/pkgs/by-name/br/browsertrix-crawler/package.nix
+> @@ -0,0 +1,155 @@
+> [...]
+> +          x11vnc
+> +          xvfb
+> +        ]
+> +      } \
+> +      --set BROWSER_BIN ${lib.getExe google-chrome} \
+> +      --set BROWSER_VERSION ${google-chrome.version} \
+> +      --set-default GEOMETRY "1360x1020x16" \
+> +      --set-default VNC_PASS "vncpassw0rd!" \
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This environment variable is not used for any kind of security as far as I can tell. For example, the process has an endpoint that returns this value when asked: [link](https://github.com/webrecorder/browsertrix-crawler/blob/14bfa1fb6110fc952302c058b56f5d1a3027cc8d/src/create-login-profile.ts#L603). This placeholder is also used [in the Dockerfile](https://github.com/webrecorder/browsertrix-crawler/blob/14bfa1fb6110fc952302c058b56f5d1a3027cc8d/Dockerfile#L18).
 
-Command: `nixpkgs-review pr 441904`
-Commit: `d6fa94697cca9386c831aac7d89e0866d0afbbc6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- browsertrix-crawler
+If there is the possibility that this is an issue, I can create a wrapper script that generates a cryptographically secure VNC password for each invocation, as it just needs to match.
