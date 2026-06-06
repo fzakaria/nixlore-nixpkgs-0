@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {geany,geany-with-vte}: move to by-name
-Date: Sat, 06 Jun 2026 18:56:17 +0000
-Message-ID: <525993.c4640031245@nixpkgs.nixlore.dev>
-In-Reply-To: <525993@nixpkgs.nixlore.dev>
-References: <525993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compass: move to by-name
+Date: Sat, 06 Jun 2026 18:58:14 +0000
+Message-ID: <526029.merged.1780772294@nixpkgs.nixlore.dev>
+In-Reply-To: <526029@nixpkgs.nixlore.dev>
+References: <526029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525993#issuecomment-4640031245
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526029
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #528900
+Merged into master as b4306a7bbf9648c414b8a0c25c2cba5367cda601.
