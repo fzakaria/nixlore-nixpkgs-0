@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnused: 4.9 -> 4.10
-Date: Fri, 05 Jun 2026 11:38:20 +0000
-Message-ID: <512368.c4631221786@nixpkgs.nixlore.dev>
-In-Reply-To: <512368@nixpkgs.nixlore.dev>
-References: <512368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {hister,nixos/hister,nixosTests.hister}: init at 0.17.0
+Date: Sat, 06 Jun 2026 10:55:53 +0000
+Message-ID: <512162.c4638303371@nixpkgs.nixlore.dev>
+In-Reply-To: <512162@nixpkgs.nixlore.dev>
+References: <512162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512368#issuecomment-4631221786
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512162#issuecomment-4638303371
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #528363
+Has merge conflicts, and there is a new version.
