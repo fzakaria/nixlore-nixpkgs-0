@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oci-cli: 3.84.0 -> 3.85.0
-Date: Sat, 06 Jun 2026 17:38:42 +0000
-Message-ID: <528589.c4639864693@nixpkgs.nixlore.dev>
-In-Reply-To: <528589@nixpkgs.nixlore.dev>
-References: <528589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hubble: 1.19.3 -> 1.19.4
+Date: Sat, 06 Jun 2026 17:38:44 +0000
+Message-ID: <528611.c4639864770@nixpkgs.nixlore.dev>
+In-Reply-To: <528611@nixpkgs.nixlore.dev>
+References: <528611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528589#issuecomment-4639864693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528611#issuecomment-4639864770
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
