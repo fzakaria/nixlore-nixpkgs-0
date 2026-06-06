@@ -1,15 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "u3kkasha" <u3kkasha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3fs: 1.95 -> 1.97
-Date: Sat, 06 Jun 2026 05:58:13 +0000
-Message-ID: <526659.closed.1780725493@nixpkgs.nixlore.dev>
-In-Reply-To: <526659@nixpkgs.nixlore.dev>
-References: <526659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] antigravity-cli: clean up derivation and updateScript
+Date: Sat, 06 Jun 2026 08:00:23 +0000
+Message-ID: <527053.c4637894749@nixpkgs.nixlore.dev>
+In-Reply-To: <527053@nixpkgs.nixlore.dev>
+References: <527053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526659
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527053#issuecomment-4637894749
+X-GitHub-Login: u3kkasha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ethancedwards8 Can you kindly resolve the merge conflicts,  also @drupol if you are okay with the PR would it be possible to merge it after the conflicts are resolved?
