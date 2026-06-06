@@ -1,13 +1,13 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pq-parquet: init at 1.0.8
-Date: Sat, 06 Jun 2026 10:29:06 +0000
-Message-ID: <520394.rc3367144908@nixpkgs.nixlore.dev>
-In-Reply-To: <520394.patch.451d1252f64f@nixpkgs.nixlore.dev>
-References: <520394@nixpkgs.nixlore.dev> <520394.patch.451d1252f64f@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jun 2026 11:19:18 +0000
+Message-ID: <520394.rc3367194397@nixpkgs.nixlore.dev>
+In-Reply-To: <520394.rc3367144908@nixpkgs.nixlore.dev>
+References: <520394@nixpkgs.nixlore.dev> <520394.rc3367144908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520394#discussion_r3367144908
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520394#discussion_r3367194397
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # tag = "v${finalAttrs.version}";
 > +    rev = "8703bc83def866bb3fe7d66f73b2713627a0fef4";
 
-`tag` should be preferred, no?
+the tag 1.0.8 is not rev 8703bc83def866bb3fe7d66f73b2713627a0fef4.
+
+tag 1.0.8 has 1.0.7 in cargo.toml which can't pass versionCheckHook
