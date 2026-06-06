@@ -1,25 +1,24 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcloud: fails to start on NixOS 26.05 with missing EGL libraries
-Date: Sat, 06 Jun 2026 18:51:18 +0000
-Message-ID: <528746.c4640020593@nixpkgs.nixlore.dev>
-In-Reply-To: <528746@nixpkgs.nixlore.dev>
-References: <528746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/fwupd: allow fwupd-refresh user to refresh metadata via polkit
+Date: Sat, 06 Jun 2026 18:51:22 +0000
+Message-ID: <528894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528746#issuecomment-4640020593
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528894
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes appears to work now both from terminal and just launched via GNOME after I removed the systemd service.
+Bot-based backport to `release-26.05`, triggered by a label in #526476.
 
-Interesting! It's possible that using a systemd service causes pCloud to start too soon, before some another crucial service is loaded (no idea what that other service could be, just guessing).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Can you test with a delay, something like this?
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-```
-ExecStartPre = "/run/current-system/sw/bin/sleep 10";
-```
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-(ofc. this wouldn't be the solution, but if adding sleep works, then it narrows down the possible causes)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528894
+base-commit: 2152e7caa5a20bad9d048f97077dc59458402305
