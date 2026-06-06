@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-relevant-history: switch to pyproject
-Date: Fri, 05 Jun 2026 23:01:40 +0000
-Message-ID: <522899.merged.1780700500@nixpkgs.nixlore.dev>
-In-Reply-To: <522899@nixpkgs.nixlore.dev>
-References: <522899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinpog: init at 1.0
+Date: Sat, 06 Jun 2026 06:23:59 +0000
+Message-ID: <522991.r4441935048@nixpkgs.nixlore.dev>
+In-Reply-To: <522991@nixpkgs.nixlore.dev>
+References: <522991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522899
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522991#pullrequestreview-4441935048
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 945c492bc5f31ee2fe26b172f1fa7b978e996f48.
+Approved.
+
+i like the idea and enthusiasm but question the utility of this game
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
