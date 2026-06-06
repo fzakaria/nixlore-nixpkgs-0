@@ -1,16 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alexandros Feuerstein" <32029275+afeuerstein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: only do LTO on linux
+Subject: [PATCH 1/1] librewolf: only do LTO on linux
 Date: Sat, 06 Jun 2026 17:45:19 +0000
-Message-ID: <528604.c4639878789@nixpkgs.nixlore.dev>
-In-Reply-To: <528604@nixpkgs.nixlore.dev>
-References: <528604@nixpkgs.nixlore.dev>
+Message-ID: <528887.patch.3d54c5f24256@nixpkgs.nixlore.dev>
+In-Reply-To: <528887@nixpkgs.nixlore.dev>
+References: <528887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528604#issuecomment-4639878789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528887/commits/3d54c5f242561d47705f8339d4af02e48f2c5e9c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #528887
+(cherry picked from commit 50e92c439d4ca01d5461be3b3849c779ddccb143)
+---
+ pkgs/by-name/li/librewolf-unwrapped/librewolf.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
+index 4eaa532ebe08..8db148066c60 100644
+--- a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
++++ b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
+@@ -1,4 +1,9 @@
+-{ callPackage, runCommand }:
++{
++  callPackage,
++  runCommand,
++  lib,
++  stdenv,
++}:
+ let
+   src = callPackage ./src.nix { };
+ in
+@@ -14,6 +19,8 @@ rec {
+     # Flags based on discussion in https://github.com/NixOS/nixpkgs/issues/482250
+     "--disable-debug"
+     "--disable-debug-symbols"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     "--enable-lto=thin,cross"
+   ];
+ 
