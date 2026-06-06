@@ -1,27 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "elliotberman" <elliotberman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ngn-k: drop patches, add passthru.tests
-Date: Sat, 06 Jun 2026 22:22:46 +0000
-Message-ID: <528907.rc3368366218@nixpkgs.nixlore.dev>
-In-Reply-To: <528907.rc3368338473@nixpkgs.nixlore.dev>
-References: <528907@nixpkgs.nixlore.dev> <528907.rc3368338473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages.tensorrt: Init 10.16.1
+Date: Sat, 06 Jun 2026 22:24:16 +0000
+Message-ID: <528565.c4640626184@nixpkgs.nixlore.dev>
+In-Reply-To: <528565@nixpkgs.nixlore.dev>
+References: <528565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528907#discussion_r3368366218
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528565#issuecomment-4640626184
+X-GitHub-Login: elliotberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ng/ngn-k/package.nix b/pkgs/by-name/ng/ngn-k/package.nix
-> @@ -46,11 +44,13 @@ stdenv.mkDerivation {
-> [...]
-> -    install -Dm755 repl.k "$out/bin/k-repl"
-> +    install -Dm755 repl.k "$out/bin/repl.k"
->      install -Dm755 libk.so "$lib/lib/libk.so"
->      install -Dm644 k.h "$dev/include/k.h"
->      install -Dm644 LICENSE -t "$out/share/ngn-k"
-> -    substituteInPlace "$out/bin/k-repl" --replace-fail "#!k" "#!$out/bin/k"
-> +    substituteInPlace "$out/bin/repl.k" --replace-fail "#!k" "#!$out/bin/k"
-> +    ln -s ../share/ngn-k/LICENSE "$out/bin/LICENSE"
+I realized this change (alone) should maybe be in cuda-legacy?
 
-Why?
+I guess for this change to make sense, we'd also want to change the default version from 10.14.1 -> 10.16.1. Should I do that?
+
+---
+
+I've also got the manifests for TensorRT 11.0.0 here: https://github.com/elliotberman/nixpkgs/pull/1 (base is this PR). There were some URL changes which I've incorporated in the helper.bash
