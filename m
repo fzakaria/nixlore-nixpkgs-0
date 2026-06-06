@@ -1,31 +1,15 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.bech32: fix meta.homepage URL
-Date: Sat, 06 Jun 2026 08:45:46 +0000
-Message-ID: <528720.patch.5c812b4e7078@nixpkgs.nixlore.dev>
-In-Reply-To: <528720@nixpkgs.nixlore.dev>
-References: <528720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.atari800: 0-unstable-2026-05-11 -> 0-unstable-2026-05-28
+Date: Sat, 06 Jun 2026 08:45:51 +0000
+Message-ID: <528707.merged.1780735551@nixpkgs.nixlore.dev>
+In-Reply-To: <528707@nixpkgs.nixlore.dev>
+References: <528707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528720/commits/5c812b4e7078300f05b5d6a236f32e4bbc859f9f
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528707
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bech32/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/bech32/default.nix b/pkgs/development/python-modules/bech32/default.nix
-index dbe73744fc39..4754471728ab 100644
---- a/pkgs/development/python-modules/bech32/default.nix
-+++ b/pkgs/development/python-modules/bech32/default.nix
-@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
-   pythonImportsCheck = [ "bech32" ];
- 
-   meta = {
--    homepage = "https://pypi.org/project/bech32/";
-+    homepage = "https://github.com/fiatjaf/bech32";
-     license = with lib.licenses; [ mit ];
-   };
- })
+Merged into master as 3ea261e8e3ab8012820e2df6b5450a4930d5f77a.
