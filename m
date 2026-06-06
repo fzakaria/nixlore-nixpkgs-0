@@ -1,35 +1,24 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] picocrypt-ng: add ryand56 as maintainer
-Date: Sat, 06 Jun 2026 04:48:05 +0000
-Message-ID: <528658.patch.5c1c1e55efd4@nixpkgs.nixlore.dev>
-In-Reply-To: <528658@nixpkgs.nixlore.dev>
-References: <528658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] joplin-desktop: fix WMClass to match icon with open window
+Date: Sat, 06 Jun 2026 04:49:52 +0000
+Message-ID: <528659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528658/commits/5c1c1e55efd4d5743c970d63c0ccfc594331d8f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528659
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 794d74dc72c8222a412c27ec2fdf3b8fa1d6a2be)
----
- pkgs/by-name/pi/picocrypt-ng/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #526838.
 
-diff --git a/pkgs/by-name/pi/picocrypt-ng/package.nix b/pkgs/by-name/pi/picocrypt-ng/package.nix
-index a8ebe6f82de0..4ef584d36a41 100644
---- a/pkgs/by-name/pi/picocrypt-ng/package.nix
-+++ b/pkgs/by-name/pi/picocrypt-ng/package.nix
-@@ -76,7 +76,10 @@ buildGoModule (finalAttrs: {
-     homepage = "https://github.com/Picocrypt-NG/Picocrypt-NG";
-     changelog = "https://github.com/Picocrypt-NG/Picocrypt-NG/blob/${finalAttrs.version}/Changelog.md";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ tbutter ];
-+    maintainers = with lib.maintainers; [
-+      tbutter
-+      ryand56
-+    ];
-     mainProgram = "picocrypt-ng-gui";
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528659
+base-commit: 81ad4742c40f90debeb58a77abedad1e91138c30
