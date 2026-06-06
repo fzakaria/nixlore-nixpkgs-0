@@ -1,88 +1,79 @@
-From: "Timo Gottszky" <timogottszky+git@gmail.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] htgettoken: wrap secondary programs
-Date: Sat, 06 Jun 2026 08:53:46 +0000
-Message-ID: <528722.patch.f388a9732492@nixpkgs.nixlore.dev>
-In-Reply-To: <528722@nixpkgs.nixlore.dev>
-References: <528722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.beautiful-date: migrate to pyproject
+Date: Sat, 06 Jun 2026 08:54:48 +0000
+Message-ID: <528719.c4638026872@nixpkgs.nixlore.dev>
+In-Reply-To: <528719@nixpkgs.nixlore.dev>
+References: <528719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528722/commits/f388a973249278f3a92770ba73186df8e31e3fa3
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528719#issuecomment-4638026872
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/htgettoken/package.nix | 45 ++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ht/htgettoken/package.nix b/pkgs/by-name/ht/htgettoken/package.nix
-index 4fc0bbd98f1e..2827257ff15a 100644
---- a/pkgs/by-name/ht/htgettoken/package.nix
-+++ b/pkgs/by-name/ht/htgettoken/package.nix
-@@ -1,7 +1,14 @@
- {
-   lib,
-   fetchFromGitHub,
-+  makeBinaryWrapper,
-   python3,
-+  bash,
-+  curl,
-+  coreutils,
-+  gnused,
-+  jq,
-+  scitokens-cpp,
- }:
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-@@ -20,12 +27,50 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     setuptools
-   ];
- 
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+  ];
-+
-+  buildInputs = [
-+    bash
-+    curl
-+    coreutils
-+    jq
-+    scitokens-cpp
-+  ];
-+
-   dependencies = with python3.pkgs; [
-     gssapi
-     paramiko
-     urllib3
-   ];
- 
-+  postInstall = ''
-+    wrapProgram $out/bin/htdecodetoken \
-+        --prefix PATH : ${
-+          lib.makeBinPath [
-+            coreutils
-+            jq
-+            scitokens-cpp
-+          ]
-+        }
-+    wrapProgram $out/bin/htdestroytoken \
-+        --prefix PATH : $out/bin:${
-+          lib.makeBinPath [
-+            coreutils
-+            curl
-+          ]
-+        }
-+    wrapProgram $out/bin/httokensh \
-+        --prefix PATH : $out/bin:${
-+          lib.makeBinPath [
-+            coreutils
-+            gnused
-+            jq
-+          ]
-+        }
-+  '';
-+
-   meta = {
-     description = "Gets OIDC authentication tokens for High Throughput Computing via a Hashicorp vault server ";
-     license = lib.licenses.bsd3;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528719`
+Commit: [`68b4ac2e473af7e91e23d445a9df4dcd90d5fd66`](https://github.com/NixOS/nixpkgs/commit/68b4ac2e473af7e91e23d445a9df4dcd90d5fd66) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/68b4ac2e473af7e91e23d445a9df4dcd90d5fd66..pull/528719/head))
+Merge: [`d5079e171e508076a6ddd16eec0e3b574ac9c15c`](https://github.com/NixOS/nixpkgs/commit/d5079e171e508076a6ddd16eec0e3b574ac9c15c)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27057762289
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.beautiful-date
+- python313Packages.beautiful-date.dist
+- python313Packages.gcsa
+- python313Packages.gcsa.dist
+- python314Packages.beautiful-date
+- python314Packages.beautiful-date.dist
+- python314Packages.gcsa
+- python314Packages.gcsa.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.beautiful-date
+- python313Packages.beautiful-date.dist
+- python313Packages.gcsa
+- python313Packages.gcsa.dist
+- python314Packages.beautiful-date
+- python314Packages.beautiful-date.dist
+- python314Packages.gcsa
+- python314Packages.gcsa.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.beautiful-date
+- python313Packages.beautiful-date.dist
+- python313Packages.gcsa
+- python313Packages.gcsa.dist
+- python314Packages.beautiful-date
+- python314Packages.beautiful-date.dist
+- python314Packages.gcsa
+- python314Packages.gcsa.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.beautiful-date
+- python313Packages.beautiful-date.dist
+- python313Packages.gcsa
+- python313Packages.gcsa.dist
+- python314Packages.beautiful-date
+- python314Packages.beautiful-date.dist
+- python314Packages.gcsa
+- python314Packages.gcsa.dist
