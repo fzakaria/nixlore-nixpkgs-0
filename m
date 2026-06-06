@@ -1,32 +1,61 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "Talia-12" <Talia-12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] clipse: use strictDeps and structuredAttrs
-Date: Sat, 06 Jun 2026 00:51:54 +0000
-Message-ID: <528630.patch.66e65fc82e5a@nixpkgs.nixlore.dev>
-In-Reply-To: <528630@nixpkgs.nixlore.dev>
-References: <528630@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_jujutsu_0.41.0_=E2=86=92_0.42.0?=
+Date: Sat, 06 Jun 2026 00:56:07 +0000
+Message-ID: <528631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528630/commits/66e65fc82e5a8f04accdb695bffdff07346cc537
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528631
+X-GitHub-Login: Talia-12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clipse/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/cl/clipse/package.nix b/pkgs/by-name/cl/clipse/package.nix
-index 6268cbb742c5..07920fd3aa08 100644
---- a/pkgs/by-name/cl/clipse/package.nix
-+++ b/pkgs/by-name/cl/clipse/package.nix
-@@ -33,6 +33,9 @@ buildGoModule (finalAttrs: {
-     hash = "sha256-iDMHEhYuxspBYG54WivnVj2GfMxAc5dcrjNxtAMhsck=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   vendorHash = "sha256-LxwST4Zjxq6Fwc47VeOdv19J3g/DHZ7Fywp2ZvVR06I=";
- 
-   tags =
+- Unstable (26.11)
+
+### Package name
+
+jujutsu
+
+### Upstream version
+
+0.42.0
+
+### Nixpkgs version
+
+0.41.0
+
+### Changelog
+
+https://github.com/jj-vcs/jj/releases/tag/v0.42.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@0x4A6F @thoughtpolice @emilazy @bbigras
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/528631
