@@ -1,19 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qt6Packages: avoid using kdePackages
-Date: Sat, 06 Jun 2026 21:52:42 +0000
-Message-ID: <528151.c4640482087@nixpkgs.nixlore.dev>
-In-Reply-To: <528151@nixpkgs.nixlore.dev>
-References: <528151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tilelang: init at 0.1.10
+Date: Sat, 06 Jun 2026 22:28:09 +0000
+Message-ID: <528303.rc3368374458@nixpkgs.nixlore.dev>
+In-Reply-To: <528303.rc3367115937@nixpkgs.nixlore.dev>
+References: <528303@nixpkgs.nixlore.dev> <528303.rc3367115937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528151#issuecomment-4640482087
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528303#discussion_r3368374458
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The general idea is that if it doesn't use `mkKdeDerivation`, it doesn't belong in `kdePackages`.
+> diff --git a/pkgs/development/python-modules/tilelang/default.nix b/pkgs/development/python-modules/tilelang/default.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +    hash = "sha256-ZxdmKyq21wMxXNbae/jiayPjZu48he0sutGIc06++lI=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail '"z3-solver' '# "z3-solver' \
+> +      --replace-fail '"patchelf' '# "patchelf'
+> +
 
-Hmm is that truly a good criterion? What do you think specifically about `qtstyleplugin-kvantum`? There's also `libsForQt5.qtstyleplugin-kvantum` so I'm pretty sure I can't use there `mkKdeDerivation` if we want to keep `libsForQt5.qtstyleplugin-kvantum`. Note that the Qt6 / KDE derivation depends on `kdePackages.kwindowsystem`.
-
-I moved `fcitx5-{with-addons,configtool}` to top-level as they are also not very much KDE related. As for the other packages, I made them use `mkKdeDerivation` (and it introduces changes to the derivations but I chekced and they all still build).
+Oh right, sorry.
