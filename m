@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.brunt: migrate to pyproject
-Date: Sat, 06 Jun 2026 22:20:26 +0000
-Message-ID: <528841.merged.1780784426@nixpkgs.nixlore.dev>
-In-Reply-To: <528841@nixpkgs.nixlore.dev>
-References: <528841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ngn-k: drop patches, add passthru.tests
+Date: Sat, 06 Jun 2026 22:22:46 +0000
+Message-ID: <528907.rc3368366218@nixpkgs.nixlore.dev>
+In-Reply-To: <528907.rc3368338473@nixpkgs.nixlore.dev>
+References: <528907@nixpkgs.nixlore.dev> <528907.rc3368338473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528841
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528907#discussion_r3368366218
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e796c129a6d1ebc73b034e6aaf34d947dbc1fa59.
+> diff --git a/pkgs/by-name/ng/ngn-k/package.nix b/pkgs/by-name/ng/ngn-k/package.nix
+> @@ -46,11 +44,13 @@ stdenv.mkDerivation {
+> [...]
+> -    install -Dm755 repl.k "$out/bin/k-repl"
+> +    install -Dm755 repl.k "$out/bin/repl.k"
+>      install -Dm755 libk.so "$lib/lib/libk.so"
+>      install -Dm644 k.h "$dev/include/k.h"
+>      install -Dm644 LICENSE -t "$out/share/ngn-k"
+> -    substituteInPlace "$out/bin/k-repl" --replace-fail "#!k" "#!$out/bin/k"
+> +    substituteInPlace "$out/bin/repl.k" --replace-fail "#!k" "#!$out/bin/k"
+> +    ln -s ../share/ngn-k/LICENSE "$out/bin/LICENSE"
+
+Why?
