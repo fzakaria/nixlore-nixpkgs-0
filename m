@@ -1,32 +1,17 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.blinkstick: fix invalid unstable version scheme
-Date: Sat, 06 Jun 2026 13:04:32 +0000
-Message-ID: <528791.patch.f005f4d5e737@nixpkgs.nixlore.dev>
-In-Reply-To: <528791@nixpkgs.nixlore.dev>
-References: <528791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.ujson: migrate to pyproject, add changelog, use finalAttrs
+Date: Sat, 06 Jun 2026 13:05:55 +0000
+Message-ID: <528788.r4442698032@nixpkgs.nixlore.dev>
+In-Reply-To: <528788@nixpkgs.nixlore.dev>
+References: <528788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528791/commits/f005f4d5e73788540f45c626574dd0f1a4b4e6d2
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528788#pullrequestreview-4442698032
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
----
- pkgs/development/python-modules/blinkstick/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/blinkstick/default.nix b/pkgs/development/python-modules/blinkstick/default.nix
-index 96663e722797..61ac0b0c0670 100644
---- a/pkgs/development/python-modules/blinkstick/default.nix
-+++ b/pkgs/development/python-modules/blinkstick/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage {
-   pname = "blinkstick";
--  version = "unstable-2023-05-04";
-+  version = "1.2.0-unstable-2023-05-04";
-   pyproject = true;
- 
-   __structuredAttrs = true;
+The PR's base branch is set to `master`, but this PR causes 3760 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
