@@ -1,43 +1,29 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.trackpy: migrate to pyproject
-Date: Sat, 06 Jun 2026 12:47:47 +0000
-Message-ID: <528778.c4638625129@nixpkgs.nixlore.dev>
-In-Reply-To: <528778@nixpkgs.nixlore.dev>
-References: <528778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpactor: 2025.12.21.1 -> 2026.05.30.1
+Date: Sat, 06 Jun 2026 12:48:37 +0000
+Message-ID: <528667.c4638627587@nixpkgs.nixlore.dev>
+In-Reply-To: <528667@nixpkgs.nixlore.dev>
+References: <528667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528778#issuecomment-4638625129
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528667#issuecomment-4638627587
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@patka-123 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 528778`
-Commit: [`53813bc60361b1e3b4e26e52b9b2ca33e5ab605e`](https://github.com/NixOS/nixpkgs/commit/53813bc60361b1e3b4e26e52b9b2ca33e5ab605e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/53813bc60361b1e3b4e26e52b9b2ca33e5ab605e..pull/528778/head))
-Merge: [`34338e93462afa957ce6f499ee5cbdc026e6e9fb`](https://github.com/NixOS/nixpkgs/commit/34338e93462afa957ce6f499ee5cbdc026e6e9fb)
-
-Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/27062440774
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.trackpy
-- python314Packages.trackpy
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.trackpy
-- python314Packages.trackpy
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
