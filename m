@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.azure-mgmt-core: migrate to pyproject
-Date: Sat, 06 Jun 2026 23:14:00 +0000
-Message-ID: <528252.merged.1780787640@nixpkgs.nixlore.dev>
-In-Reply-To: <528252@nixpkgs.nixlore.dev>
-References: <528252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.136.0 -> 0.137.0
+Date: Sat, 06 Jun 2026 23:16:26 +0000
+Message-ID: <528330.merged.1780787786@nixpkgs.nixlore.dev>
+In-Reply-To: <528330@nixpkgs.nixlore.dev>
+References: <528330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528252
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528330
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ddc7b584f63bb12242b2a71bb7a7bb324291d66.
+Merged into master as 3594f9576a1dfd30184131bc9fc12d17bbb4af26.
