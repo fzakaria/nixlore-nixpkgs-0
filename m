@@ -1,48 +1,46 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.brelpy: migrate to pyproject
-Date: Sat, 06 Jun 2026 15:11:32 +0000
-Message-ID: <528837.patch.46267d428d96@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.brelpy: modernize
+Date: Sat, 06 Jun 2026 15:11:33 +0000
+Message-ID: <528837.patch.0de00ad7b907@nixpkgs.nixlore.dev>
 In-Reply-To: <528837@nixpkgs.nixlore.dev>
 References: <528837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528837/commits/46267d428d9667b161f980eb9168e6c4abb213b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528837/commits/0de00ad7b907f8b6ba5a81cf92a3a70bdc3fc0b9
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/brelpy/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/brelpy/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/brelpy/default.nix b/pkgs/development/python-modules/brelpy/default.nix
-index 8c82abd5304f..439e2d306419 100644
+index 439e2d306419..cb7d87995360 100644
 --- a/pkgs/development/python-modules/brelpy/default.nix
 +++ b/pkgs/development/python-modules/brelpy/default.nix
-@@ -2,20 +2,23 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
+@@ -6,13 +6,15 @@
    pycryptodome,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "brelpy";
    version = "0.0.3";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit pname version;
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
      hash = "sha256-MYWSKYd7emHZfY+W/UweQtTg62GSUMybpecL9BR8dhg=";
    };
  
--  propagatedBuildInputs = [ pycryptodome ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ pycryptodome ];
- 
-   # Source not tagged and PyPI releases don't contain tests
-   doCheck = false;
+@@ -31,4 +33,4 @@ buildPythonPackage rec {
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
