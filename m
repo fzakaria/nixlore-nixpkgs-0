@@ -1,61 +1,117 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.strawberry-graphql: migrate to finalAttrs
-Date: Sat, 06 Jun 2026 09:13:25 +0000
-Message-ID: <528725.patch.d34c103df231@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.cross-web: 0.4.1 -> 0.7.0
+Date: Sat, 06 Jun 2026 09:13:26 +0000
+Message-ID: <528725.patch.c451f91f5d00@nixpkgs.nixlore.dev>
 In-Reply-To: <528725@nixpkgs.nixlore.dev>
 References: <528725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528725/commits/d34c103df231f66aeec60c630ef8d9972dd6f7e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528725/commits/c451f91f5d000b1bc74e9f8b84dd474e4b62ea60
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/usecross/cross-web/blob/0.7.0/CHANGELOG.md
 ---
- .../python-modules/strawberry-graphql/default.nix      | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/cross-web/default.nix      | 56 +++++++++----------
+ 1 file changed, 25 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
-index b8524a2405fd..8e0e164918e8 100644
---- a/pkgs/development/python-modules/strawberry-graphql/default.nix
-+++ b/pkgs/development/python-modules/strawberry-graphql/default.nix
-@@ -42,7 +42,7 @@
-   graphlib-backport,
+diff --git a/pkgs/development/python-modules/cross-web/default.nix b/pkgs/development/python-modules/cross-web/default.nix
+index 738faa760522..827ce4c250ff 100644
+--- a/pkgs/development/python-modules/cross-web/default.nix
++++ b/pkgs/development/python-modules/cross-web/default.nix
+@@ -1,54 +1,43 @@
+ {
+   lib,
++  aiohttp,
+   buildPythonPackage,
++  chalice,
++  django,
++  fastapi,
+   fetchFromGitHub,
+-
+-  # build-system
++  flask,
+   hatchling,
+-
+-  # dependencies
+-  typing-extensions,
+-
+-  # optional-dependencies
+-  fastapi,
+   httpx,
++  litestar,
++  pytest-asyncio,
++  pytest-django,
++  pytestCheckHook,
+   python-multipart,
++  quart,
++  sanic-testing,
++  sanic,
+   starlette,
+-  django,
+-  flask,
++  typing-extensions,
+   werkzeug,
+-  sanic,
+-  aiohttp,
+   yarl,
+-  quart,
+-  chalice,
+-  litestar,
+-  sanic-testing,
+-
+-  # tests
+-  pytest-asyncio,
+-  pytestCheckHook,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "strawberry-graphql";
-   version = "0.289.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "cross-web";
+-  version = "0.4.1";
++  version = "0.7.0";
    pyproject = true;
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "strawberry-graphql";
-     repo = "strawberry";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-eiIyAYId5MHKWmn87Cj/TCNN4YU5KkAWMEMhoMIR8xM=";
+     owner = "usecross";
+     repo = "cross-web";
+     rev = finalAttrs.version;
+-    hash = "sha256-CH7SKePJcBgLPrdb3/qoim0Wzdx78+rNpJFWDHO7JWA=";
++    hash = "sha256-JxwzTU17jCQMFNCtmcZVAZQnwDZjHNxCGNdKhkCMoPs=";
    };
  
-@@ -138,7 +138,7 @@ buildPythonPackage rec {
+-  build-system = [
+-    hatchling
+-  ];
++  build-system = [ hatchling ];
+ 
+-  dependencies = [
+-    typing-extensions
+-  ];
++  dependencies = [ typing-extensions ];
+ 
+   optional-dependencies = {
+     integrations = [
+@@ -71,13 +60,18 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
++    pytest-django
      pytestCheckHook
-     sanic-testing
    ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
  
-   pythonImportsCheck = [ "strawberry" ];
+-  pythonImportsCheck = [
+-    "cross_web"
+-  ];
++  pythonImportsCheck = [ "cross_web" ];
++
++  preCheck = ''
++    export PYTHONPATH="$PYTHONPATH:$PWD/tests"
++  '';
++
++  env.DJANGO_SETTINGS_MODULE = "testing._django_settings";
  
-@@ -163,9 +163,9 @@ buildPythonPackage rec {
    meta = {
-     description = "GraphQL library for Python that leverages type annotations";
-     homepage = "https://strawberry.rocks";
--    changelog = "https://github.com/strawberry-graphql/strawberry/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/strawberry-graphql/strawberry/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ izorkin ];
-     mainProgram = "strawberry";
-   };
--}
-+})
+     description = "Universal web framework adapter for Python";
