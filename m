@@ -1,42 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iamdata: 0.1.202606051 -> 0.1.202606061
-Date: Sat, 06 Jun 2026 07:45:05 +0000
-Message-ID: <528690.patch.6f028a807eb3@nixpkgs.nixlore.dev>
-In-Reply-To: <528690@nixpkgs.nixlore.dev>
-References: <528690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] splayer: 3.0.0 -> 3.1.1
+Date: Sat, 06 Jun 2026 07:45:20 +0000
+Message-ID: <528682.c4637859758@nixpkgs.nixlore.dev>
+In-Reply-To: <528682@nixpkgs.nixlore.dev>
+References: <528682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528690/commits/6f028a807eb3c007c4db8c26fa3883c8d07e3eeb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528682#issuecomment-4637859758
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202606051...v0.1.202606061
+## `nixpkgs-review` result
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202606061
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528682`
+Commit: [`806105cc98c9e69aa4e498d0ef0b94103d02b1a1`](https://github.com/NixOS/nixpkgs/commit/806105cc98c9e69aa4e498d0ef0b94103d02b1a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/806105cc98c9e69aa4e498d0ef0b94103d02b1a1..pull/528682/head))
+Merge: [`a26c4d7c6eca301f0a109ba56ff61e41ecafae22`](https://github.com/NixOS/nixpkgs/commit/a26c4d7c6eca301f0a109ba56ff61e41ecafae22)
+
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/27056286650
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 29c81d429812..02300e28f180 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202606051";
-+  version = "0.1.202606061";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-B3yKeS7lKU98oilFWHBfx24A7bbnZwqZ7oBU0kTppGE=";
-+    hash = "sha256-YF173OPIYdGR6m33wJEiH6gznVlAj2tMn1KDCzFND08=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+  :white_check_mark: 1 package built:
+
+- splayer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- splayer
