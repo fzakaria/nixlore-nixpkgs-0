@@ -1,63 +1,50 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.binaryornot: modernize
-Date: Sat, 06 Jun 2026 09:30:12 +0000
-Message-ID: <528735.patch.52991c2d160d@nixpkgs.nixlore.dev>
-In-Reply-To: <528735@nixpkgs.nixlore.dev>
-References: <528735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.bincopy: migrate to pyproject
+Date: Sat, 06 Jun 2026 09:31:04 +0000
+Message-ID: <528736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528735/commits/52991c2d160d8d12821bcf3b8418f11b73706064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528736
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/binaryornot/default.nix         | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+- #515974 (Part Of)
 
-diff --git a/pkgs/development/python-modules/binaryornot/default.nix b/pkgs/development/python-modules/binaryornot/default.nix
-index be3650b7ccb4..496ffc574703 100644
---- a/pkgs/development/python-modules/binaryornot/default.nix
-+++ b/pkgs/development/python-modules/binaryornot/default.nix
-@@ -7,14 +7,16 @@
-   hypothesis,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "binaryornot";
-   version = "0.4.4";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "359501dfc9d40632edc9fac890e19542db1a287bbcfa58175b66658392018061";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-NZUB38nUBjLtyfrIkOGVQtsaKHu8+lgXW2Zlg5IBgGE=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -22,16 +24,18 @@ buildPythonPackage rec {
-   prePatch = ''
-     # TypeError: binary() got an unexpected keyword argument 'average_size'
-     substituteInPlace tests/test_check.py \
--      --replace "average_size=512" ""
-+      --replace-fail "average_size=512" ""
-   '';
- 
-   dependencies = [ chardet ];
- 
-   nativeCheckInputs = [ hypothesis ];
- 
-+  pythonImportsCheck = [ "binaryornot" ];
-+
-   meta = {
-     homepage = "https://github.com/audreyr/binaryornot";
-     description = "Ultra-lightweight pure Python package to check if a file is binary or text";
-     license = lib.licenses.bsd3;
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528736
+base-commit: afa1e4eb3d97c795bd574665b83c08afdda94f01
