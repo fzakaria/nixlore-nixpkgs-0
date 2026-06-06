@@ -1,34 +1,104 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: init
-Date: Sat, 06 Jun 2026 11:17:14 +0000
-Message-ID: <527621.rc3367192418@nixpkgs.nixlore.dev>
-In-Reply-To: <527621.rc3358611011@nixpkgs.nixlore.dev>
-References: <527621@nixpkgs.nixlore.dev> <527621.rc3358611011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.tokenspeed-{mla,triton}: init
+Date: Sat, 06 Jun 2026 11:37:31 +0000
+Message-ID: <527879.c4638389773@nixpkgs.nixlore.dev>
+In-Reply-To: <527879@nixpkgs.nixlore.dev>
+References: <527879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527621#discussion_r3367192418
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527879#issuecomment-4638389773
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/matrix-authentication-service.nix b/nixos/modules/services/matrix/matrix-authentication-service.nix
-> @@ -0,0 +1,474 @@
-> [...]
-> +    ];
-> +
-> +    systemd.services.matrix-authentication-service = rec {
-> +      after = optional cfg.createDatabase "postgresql.service" ++ cfg.serviceDependencies;
-> +      wants = after;
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        User = "matrix-authentication-service";
+## `nixpkgs-review` result
 
-That sounds good theoretically.
-However, mas try to access: `"${cfg.package}/share/matrix-authentication-service"`
-And because of dynamic users, it fails to do so.
-In short, I'm getting errors like : 
-```
-juin 06 13:21:53 jonquille mas-cli[845544]: 2026-06-06T11:21:53.102363Z  INFO mas_templates:242 Loading templates from filesystem root=/nix/store/9kcq33rpsf1nk916qvns3ynflcdqqd0a-matrix-authentication-service-1.17.0/share/matrix-authentication-service/templates
-juin 06 13:21:53 jonquille mas-cli[845544]: Error: Permission denied (os error 13)
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527879`
+Commit: `5387185762a64e5e7f001bccb53baaf782e7dd33`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.tokenspeed-triton
+- python313Packages.tokenspeed-triton-bin
+- python314Packages.tokenspeed-triton
+- python314Packages.tokenspeed-triton-bin
+- tokenspeed-triton-llvm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.tokenspeed-triton
+- python313Packages.tokenspeed-triton-bin
+- python314Packages.tokenspeed-triton
+- python314Packages.tokenspeed-triton-bin
+- tokenspeed-triton-llvm
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- tokenspeed-triton-llvm
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- tokenspeed-triton-llvm
+
+---
+
+tokenspeed-triton-llvm
+<pre>[ 58%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/StackSafetyAnalysis.cpp.o
+[ 58%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/StructuralHash.cpp.o
+[ 58%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/SyntheticCountsUtils.cpp.o
+[ 59%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/TFLiteUtils.cpp.o
+[ 59%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/TargetLibraryInfo.cpp.o
+[ 59%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/TargetTransformInfo.cpp.o
+[ 59%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/TensorSpec.cpp.o
+[ 59%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/Trace.cpp.o
+[ 59%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/TrainingLogger.cpp.o
+[ 59%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/TypeBasedAliasAnalysis.cpp.o
+[ 59%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/TypeMetadataUtils.cpp.o
+[ 59%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/UniformityAnalysis.cpp.o
+[ 59%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/ScopedNoAliasAA.cpp.o
+[ 59%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/ValueLattice.cpp.o
+[ 59%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/ValueLatticeUtils.cpp.o
+[ 59%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/ValueTracking.cpp.o
+[ 59%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/VectorUtils.cpp.o
+[ 59%] Linking CXX static library ../libLLVMAnalysis.a
+[ 59%] Built target LLVMAnalysis
+make: *** [Makefile:156: all] Error 2</pre>
+
+---
+
+tokenspeed-triton-llvm
+<pre>[ 85%] Built target MLIRTransformTuneExtension
+[ 85%] Building CXX object tools/mlir/lib/Conversion/ArithToAMDGPU/CMakeFiles/obj.MLIRArithToAMDGPU.dir/ArithToAMDGPU.cpp.o
+ld: can&#x27;t write to output file: ../../../../bin/clang-check, errno=28 for architecture arm64
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+make[2]: *** [tools/clang/tools/clang-check/CMakeFiles/clang-check.dir/build.make:206: bin/clang-check] Error 1
+make[1]: *** [CMakeFiles/Makefile2:239591: tools/clang/tools/clang-check/CMakeFiles/clang-check.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[ 85%] Building CXX object tools/mlir/lib/Dialect/Arith/Transforms/CMakeFiles/obj.MLIRArithTransforms.dir/BufferViewFlowOpInterfaceImpl.cpp.o
+[ 85%] Building CXX object tools/mlir/lib/Dialect/Arith/Transforms/CMakeFiles/obj.MLIRArithTransforms.dir/EmulateUnsupportedFloats.cpp.o
+[ 85%] Building CXX object tools/mlir/lib/Dialect/Arith/Transforms/CMakeFiles/obj.MLIRArithTransforms.dir/EmulateWideInt.cpp.o
+[ 85%] Built target obj.MLIRSPIRVTarget
+[ 85%] Building CXX object tools/mlir/lib/Dialect/Arith/Transforms/CMakeFiles/obj.MLIRArithTransforms.dir/EmulateNarrowType.cpp.o
+[ 85%] Building CXX object tools/mlir/lib/Dialect/Arith/Transforms/CMakeFiles/obj.MLIRArithTransforms.dir/ExpandOps.cpp.o
+[ 85%] Building CXX object tools/mlir/lib/Dialect/Arith/Transforms/CMakeFiles/obj.MLIRArithTransforms.dir/IntRangeOptimizations.cpp.o
+[ 85%] Building CXX object tools/mlir/lib/Dialect/Arith/Transforms/CMakeFiles/obj.MLIRArithTransforms.dir/ReifyValueBounds.cpp.o
+[ 85%] Built target obj.MLIRArithToAMDGPU
+[ 85%] Building CXX object tools/mlir/lib/Dialect/Arith/Transforms/CMakeFiles/obj.MLIRArithTransforms.dir/ShardingInterfaceImpl.cpp.o
+[ 85%] Building CXX object tools/mlir/lib/Dialect/Arith/Transforms/CMakeFiles/obj.MLIRArithTransforms.dir/UnsignedWhenEquivalent.cpp.o
+[ 85%] Built target obj.MLIRArithTransforms
+make: *** [Makefile:156: all] Error 2</pre>
