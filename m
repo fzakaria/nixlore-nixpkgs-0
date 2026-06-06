@@ -1,27 +1,29 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.curl-cffi: 0.14.0 -> 0.15.0
-Date: Sat, 06 Jun 2026 16:32:42 +0000
-Message-ID: <528539.rc3367840127@nixpkgs.nixlore.dev>
-In-Reply-To: <528539.rc3367828854@nixpkgs.nixlore.dev>
-References: <528539@nixpkgs.nixlore.dev> <528539.rc3367828854@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_glab:_1.99.0_=E2=86=92_1.101.0?=
+Date: Sat, 06 Jun 2026 16:37:05 +0000
+Message-ID: <528321.c4639688549@nixpkgs.nixlore.dev>
+In-Reply-To: <528321@nixpkgs.nixlore.dev>
+References: <528321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528539#discussion_r3367840127
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528321#issuecomment-4639688549
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-> @@ -27,19 +27,22 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "yt-dlp";
->      repo = "yt-dlp";
-> -    tag = version;
-> -    hash = "sha256-A4LUCuKCjpVAOJ8jNoYaC3mRCiKH0/wtcsle0YfZyTA=";
-> +    rev = "0f45ecc920f31c3c5704c62bad8da2e2844ff9bc";
-> +    # tag = finalAttrs.version;
+@TureBentzin wants to merge this PR.
 
-Done.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: TureBentzin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TureBentzin is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
