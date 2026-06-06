@@ -1,49 +1,68 @@
-From: "Robert" <robertgorak91@googlemail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tradicted-trading-journal: fix formatting and add strictDeps + __structuredAttrs
-Date: Sat, 06 Jun 2026 09:43:01 +0000
-Message-ID: <528742.patch.c2e1cb41ba7c@nixpkgs.nixlore.dev>
-In-Reply-To: <528742@nixpkgs.nixlore.dev>
-References: <528742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycrdt-websocket: 0.16.1 -> 0.16.2
+Date: Sat, 06 Jun 2026 09:45:30 +0000
+Message-ID: <528737.c4638157567@nixpkgs.nixlore.dev>
+In-Reply-To: <528737@nixpkgs.nixlore.dev>
+References: <528737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528742/commits/c2e1cb41ba7cc23fd617f63b414f0d828da25b7c
-X-GitHub-Login: tradicted
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528737#issuecomment-4638157567
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/tr/tradicted-trading-journal/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/tradicted-trading-journal/package.nix b/pkgs/by-name/tr/tradicted-trading-journal/package.nix
-index 7e3555ae8573..445c486ca1e3 100644
---- a/pkgs/by-name/tr/tradicted-trading-journal/package.nix
-+++ b/pkgs/by-name/tr/tradicted-trading-journal/package.nix
-@@ -1,6 +1,7 @@
--{ lib
--, appimageTools
--, fetchurl
-+{
-+  lib,
-+  appimageTools,
-+  fetchurl,
- }:
- 
- appimageTools.wrapType2 {
-@@ -12,11 +13,14 @@ appimageTools.wrapType2 {
-     hash = "sha256-OzGwDiFrC4vdX+b1BBg5RQXyNW9ejlPFpODnoYEkt0g=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Free open-source desktop trading journal by Tradicted";
-     homepage = "https://www.tradicted.com";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = [ ];
-     platforms = [ "x86_64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528737`
+Commit: `15bce03badd8bcc4f454f0f5956471b819fd3dd8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-server-ydoc
+- python313Packages.pycrdt-websocket
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-server-ydoc
+- python314Packages.pycrdt-websocket
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-server-ydoc
+- python313Packages.pycrdt-websocket
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-server-ydoc
+- python314Packages.pycrdt-websocket
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-server-ydoc
+- python313Packages.pycrdt-websocket
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-server-ydoc
+- python314Packages.pycrdt-websocket
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-server-ydoc
+- python313Packages.pycrdt-websocket
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-server-ydoc
+- python314Packages.pycrdt-websocket
