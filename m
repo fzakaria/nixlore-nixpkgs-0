@@ -1,15 +1,24 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] rgx: 0.12.4 -> 0.12.6
-Date: Sat, 06 Jun 2026 21:14:10 +0000
-Message-ID: <528921.c4640377152@nixpkgs.nixlore.dev>
-In-Reply-To: <528921@nixpkgs.nixlore.dev>
-References: <528921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] unityhub: add p7zip as dependency to allow Unity Hub to extract Windows Build Support
+Date: Sat, 06 Jun 2026 21:15:22 +0000
+Message-ID: <528946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528921#issuecomment-4640377152
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528946
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-26.05`, triggered by a label in #500431.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528946
+base-commit: 20872773637de0b44f7ac04cde2098db1286e6d5
