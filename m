@@ -1,15 +1,15 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: only do LTO on linux
-Date: Sat, 06 Jun 2026 15:51:23 +0000
-Message-ID: <528604.merged.1780761083@nixpkgs.nixlore.dev>
-In-Reply-To: <528604@nixpkgs.nixlore.dev>
-References: <528604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: do not pass crossOverlays redundantly
+Date: Sat, 06 Jun 2026 15:52:56 +0000
+Message-ID: <528635.c4639544020@nixpkgs.nixlore.dev>
+In-Reply-To: <528635@nixpkgs.nixlore.dev>
+References: <528635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528635#issuecomment-4639544020
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ae743524a56f647a6ead4380e3b43cb94bb9ce1.
+Just you, no Claude, @qweered?
