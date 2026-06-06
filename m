@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] azure-cli-extensions.oracle-database: 2.0.1 -> 2.0.3
-Date: Sat, 06 Jun 2026 11:22:29 +0000
-Message-ID: <528758.patch.d94d053017fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] azure-cli-extensions.fleet: 1.10.0 -> 1.10.1
+Date: Sat, 06 Jun 2026 11:22:30 +0000
+Message-ID: <528758.patch.8d6b29a81ce5@nixpkgs.nixlore.dev>
 In-Reply-To: <528758@nixpkgs.nixlore.dev>
 References: <528758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528758/commits/d94d053017fdee4220120cadc0bcde266e47aaf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528758/commits/8d6b29a81ce5d57e695152c70335ba156b88fba1
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index a6de2cd6b252..803ca2c442fc 100644
+index 803ca2c442fc..34357b4dcb0a 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -862,9 +862,9 @@
+@@ -519,9 +519,9 @@
    },
-   "oracle-database": {
-     "pname": "oracle-database",
--    "version": "2.0.1",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/oracle_database-2.0.1-py3-none-any.whl",
--    "hash": "sha256-VlKOK9xP9e3NfPTO8jiqjdhJMkKzRpR8IWZ1hh0Z86Y=",
-+    "version": "2.0.3",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/oracle_database-2.0.3-py3-none-any.whl",
-+    "hash": "sha256-Qd9WtF7opKFbotazhgJsCb6CdGO/xQ1/5De+LcIaAiY=",
-     "description": "Microsoft Azure Command-Line Tools OracleDatabase Extension"
+   "fleet": {
+     "pname": "fleet",
+-    "version": "1.10.0",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/fleet-1.10.0-py3-none-any.whl",
+-    "hash": "sha256-hgAwdLExAvKR0G9Ey81rTSa2QLxeoMnUZ7KRaCYhfM8=",
++    "version": "1.10.1",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/fleet-1.10.1-py3-none-any.whl",
++    "hash": "sha256-MEtlIj9z69GM/vktWbethZEr6hXyBpH310PT9A5Rtk8=",
+     "description": "Microsoft Azure Command-Line Tools Fleet Extension"
    },
-   "orbital": {
+   "fluid-relay": {
