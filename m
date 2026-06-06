@@ -1,155 +1,110 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "mbtns" <mbtns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bibtexparser: migrate to pyproject
-Date: Sat, 06 Jun 2026 10:02:50 +0000
-Message-ID: <528734.c4638197029@nixpkgs.nixlore.dev>
-In-Reply-To: <528734@nixpkgs.nixlore.dev>
-References: <528734@nixpkgs.nixlore.dev>
+Subject: pcloud: fails to start on NixOS 26.05 with missing EGL libraries
+Date: Sat, 06 Jun 2026 10:03:12 +0000
+Message-ID: <528746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528734#issuecomment-4638197029
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528746
+X-GitHub-Login: mbtns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 528734`
-Commit: [`12f29768a75442cf654715e70a8fb90511b84489`](https://github.com/NixOS/nixpkgs/commit/12f29768a75442cf654715e70a8fb90511b84489) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12f29768a75442cf654715e70a8fb90511b84489..pull/528734/head))
-Merge: [`47b6e7c5a8ea77846e7e4e0b30d575700e76ecd4`](https://github.com/NixOS/nixpkgs/commit/47b6e7c5a8ea77846e7e4e0b30d575700e76ecd4)
+### Describe the bug
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27058697141
+The pCloud package fails to launch properly on NixOS 26.05 (upgraded from 25.11) with missing graphics library errors. The application starts but cannot render its GUI and the settings interface remains inaccessible unless launched from terminal. Additionally, pCloud Drive fails to mount as a FUSE filesystem.
 
----
-### `x86_64-linux`
+### Steps to reproduce
 
-  :white_check_mark: 26 packages built:
+1. Install pcloud package on NixOS 26.05 (or nixos-unstable as of June 2026)
+2. Launch pCloud from terminal: pcloud
+3. Observe error messages about missing libEGL.so.1
 
-- bada-bib
-- calibre-web
-- calibre-web.dist
-- papis (python313Packages.papis)
-- papis.dist (python313Packages.papis.dist)
-- pubs
-- pubs.dist
-- python313Packages.atomman
-- python313Packages.atomman.dist
-- python313Packages.bibtexparser
-- python313Packages.bibtexparser.dist
-- python313Packages.potentials
-- python313Packages.potentials.dist
-- python313Packages.pyzotero
-- python313Packages.pyzotero.dist
-- python313Packages.scholarly
-- python313Packages.scholarly.dist
-- python314Packages.bibtexparser
-- python314Packages.bibtexparser.dist
-- python314Packages.potentials
-- python314Packages.potentials.dist
-- python314Packages.pyzotero
-- python314Packages.pyzotero.dist
-- python314Packages.scholarly
-- python314Packages.scholarly.dist
-- setzer
+### Expected behaviour
 
----
-### `aarch64-linux`
+pCloud should launch successfully, display the settings interface, and mount the FUSE drive without errors.
 
-  :white_check_mark: 26 packages built:
+### Screenshots
 
-- bada-bib
-- calibre-web
-- calibre-web.dist
-- papis (python313Packages.papis)
-- papis.dist (python313Packages.papis.dist)
-- pubs
-- pubs.dist
-- python313Packages.atomman
-- python313Packages.atomman.dist
-- python313Packages.bibtexparser
-- python313Packages.bibtexparser.dist
-- python313Packages.potentials
-- python313Packages.potentials.dist
-- python313Packages.pyzotero
-- python313Packages.pyzotero.dist
-- python313Packages.scholarly
-- python313Packages.scholarly.dist
-- python314Packages.bibtexparser
-- python314Packages.bibtexparser.dist
-- python314Packages.potentials
-- python314Packages.potentials.dist
-- python314Packages.pyzotero
-- python314Packages.pyzotero.dist
-- python314Packages.scholarly
-- python314Packages.scholarly.dist
-- setzer
+_No response_
 
----
-### `x86_64-darwin` (sandbox = relaxed)
+### Relevant log output
 
-  :x: 1 package failed to build:
+```console
+pcloud
+[12675:0606/114429.379126:ERROR:ui/gl/angle_platform_impl.cc:42] Display.cpp:1093 (initialize): ANGLE Display::initialize error 12289: Could not dlopen native EGL: libEGL.so.1: cannot open shared object file: No such file or directory
+[12675:0606/114429.379191:ERROR:ui/gl/egl_util.cc:92] EGL Driver message (Critical) eglInitialize: Could not dlopen native EGL: libEGL.so.1: cannot open shared object file: No such file or directory
+[12675:0606/114429.379209:ERROR:ui/gl/gl_display.cc:639] eglInitialize OpenGL failed with error EGL_NOT_INITIALIZED, trying next display type
+[12675:0606/114429.380658:ERROR:components/viz/service/main/viz_main_impl.cc:189] Exiting GPU process due to errors during initialization
+```
 
-- bada-bib
+### Additional context
 
-  :white_check_mark: 24 packages built:
+- Worked on NixOS 25.11 (stable) — this is a regression in the 26.05 / unstable release
+- I had a similar issue previously on Fedora 43→44 — FUSE mounting failed due to missing fusermount dependency; resolved by explicitly adding fuse library to dependencies
+- Suspected root cause: The pcloud package is missing critical OpenGL/graphics dependencies in its buildInputs:
+        ** libGL (OpenGL support)
+        ** libEGL (EGL graphics interface)
+        ** libxkbcommon (keyboard input)
+        ** mesa (GPU drivers)
+        ** These should be added to buildInputs and included in the wrapper script's LD_LIBRARY_PATH
 
-- calibre-web
-- calibre-web.dist
-- papis (python313Packages.papis)
-- papis.dist (python313Packages.papis.dist)
-- pubs
-- pubs.dist
-- python313Packages.atomman
-- python313Packages.atomman.dist
-- python313Packages.bibtexparser
-- python313Packages.bibtexparser.dist
-- python313Packages.potentials
-- python313Packages.potentials.dist
-- python313Packages.pyzotero
-- python313Packages.pyzotero.dist
-- python313Packages.scholarly
-- python313Packages.scholarly.dist
-- python314Packages.bibtexparser
-- python314Packages.bibtexparser.dist
-- python314Packages.potentials
-- python314Packages.potentials.dist
-- python314Packages.pyzotero
-- python314Packages.pyzotero.dist
-- python314Packages.scholarly
-- python314Packages.scholarly.dist
+The package source shows these are not declared despite pCloud being an Electron-based application that requires graphics rendering.
+
+Not sure if relevant, but I use the following systemd service to autolaunch it, as Gnome autostart breaks when path is updated with new NixOS build: 
+
+`  systemd.user.services.pcloud = {
+    description = "Start pCloud on GNOME login";
+    wantedBy = [ "graphical-session.target" ];  # Changed from graphical>
+    after = [ "graphical-session.target" ];     # Also changed here
+    enable = true;
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "/etc/profiles/per-user/${mainUser}/bin/pcloud";
+#      ExecStart = "/etc/profiles/per-user/USERNAME/bin/pcloud";
+      Restart = "on-failure";
+      RestartSec = 5;
+      StandardOutput = "journal";
+      StandardError = "journal";
+    };
+  };`
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.0.10, NixOS, 26.11 (Zokor), 26.11.20260531.331800d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/3a2vdn5i7vd2wl654xs8nb52jf1v6cbh-source`
+
+### Notify maintainers
+
+@Patryk27 
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- bada-bib
 
-  :white_check_mark: 24 packages built:
+### I assert that this issue is relevant for Nixpkgs
 
-- calibre-web
-- calibre-web.dist
-- papis (python313Packages.papis)
-- papis.dist (python313Packages.papis.dist)
-- pubs
-- pubs.dist
-- python313Packages.atomman
-- python313Packages.atomman.dist
-- python313Packages.bibtexparser
-- python313Packages.bibtexparser.dist
-- python313Packages.potentials
-- python313Packages.potentials.dist
-- python313Packages.pyzotero
-- python313Packages.pyzotero.dist
-- python313Packages.scholarly
-- python313Packages.scholarly.dist
-- python314Packages.bibtexparser
-- python314Packages.bibtexparser.dist
-- python314Packages.potentials
-- python314Packages.potentials.dist
-- python314Packages.pyzotero
-- python314Packages.pyzotero.dist
-- python314Packages.scholarly
-- python314Packages.scholarly.dist
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/528746
