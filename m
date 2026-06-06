@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anilibria-winmaclinux: 2.2.35 -> 2.2.36
-Date: Sat, 06 Jun 2026 21:42:04 +0000
-Message-ID: <528165.c4640443576@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jun 2026 21:42:08 +0000
+Message-ID: <528165.c4640443782@nixpkgs.nixlore.dev>
 In-Reply-To: <528165@nixpkgs.nixlore.dev>
 References: <528165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528165#issuecomment-4640443576
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528165#issuecomment-4640443782
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems Exec in `share/applications/AniLibria.desktop` needs a patch
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528165`
+Commit: `c33e95b9f5d92af050182e08a692f0d35ae4adb4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- anilibria-winmaclinux
