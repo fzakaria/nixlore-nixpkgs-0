@@ -1,41 +1,28 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labelife-label-printer: 2.2.0.002 -> 2.3.1.001
-Date: Sat, 06 Jun 2026 22:36:10 +0000
-Message-ID: <528967.c4640659866@nixpkgs.nixlore.dev>
-In-Reply-To: <528967@nixpkgs.nixlore.dev>
-References: <528967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chunk: use installFonts
+Date: Sat, 06 Jun 2026 22:37:52 +0000
+Message-ID: <528959.c4640663013@nixpkgs.nixlore.dev>
+In-Reply-To: <528959@nixpkgs.nixlore.dev>
+References: <528959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528967#issuecomment-4640659866
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528959#issuecomment-4640663013
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> ```
+> --- result-local
+> +++ result-remote
+> ├── stat {}
+> │ @@ -1,7 +1,7 @@
+> │  
+> │    Size: 60        	Blocks: 8          IO Block: 4096   symbolic link
+> │  Device: 259,3	Access: (0777/lrwxrwxrwx)  Uid: ( 1000/sigmanificient)   Gid: (  100/   users)
+> │  
+> │ -Modify: 2026-06-06 22:32:49.114554628 +0000
+> │ +Modify: 2026-06-06 22:32:49.459190000 +0000
+> ```
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 528967`
-Commit: [`022f20c6bcb69186dc230bb37859d5df061d5e3b`](https://github.com/NixOS/nixpkgs/commit/022f20c6bcb69186dc230bb37859d5df061d5e3b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/022f20c6bcb69186dc230bb37859d5df061d5e3b..pull/528967/head))
-Merge: [`674dcca7c2581297b203a2cd350689b8c7e42c77`](https://github.com/NixOS/nixpkgs/commit/674dcca7c2581297b203a2cd350689b8c7e42c77)
-
-Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/27075708820
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- labelife-label-printer
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- labelife-label-printer
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+ah what's this?
