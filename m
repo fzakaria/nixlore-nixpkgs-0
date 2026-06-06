@@ -1,39 +1,61 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "0fflineuser" <0fflineuser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leanify: 0.4.3-unstable-2025-12-12 -> 0.4.3-unstable-2026-06-05
-Date: Sat, 06 Jun 2026 13:01:45 +0000
-Message-ID: <528789.patch.aa5bfc912568@nixpkgs.nixlore.dev>
-In-Reply-To: <528789@nixpkgs.nixlore.dev>
-References: <528789@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_mopidy-youtube_3.7_=E2=86=92_4.0?=
+Date: Sat, 06 Jun 2026 13:02:38 +0000
+Message-ID: <528790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528789/commits/aa5bfc912568458c8bf879ebfaf8e5e8856e700c
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528790
+X-GitHub-Login: 0fflineuser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/leanify/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/le/leanify/package.nix b/pkgs/by-name/le/leanify/package.nix
-index 9e7bed6792ec..9a8c142fe30c 100644
---- a/pkgs/by-name/le/leanify/package.nix
-+++ b/pkgs/by-name/le/leanify/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation {
-   pname = "leanify";
--  version = "0.4.3-unstable-2025-12-12";
-+  version = "0.4.3-unstable-2026-06-05";
- 
-   src = fetchFromGitHub {
-     owner = "JayXon";
-     repo = "Leanify";
--    rev = "d2ba1671056e022623e8445f5700670bc05204bf";
--    hash = "sha256-MXQnJyA6z01lodes6CINV7mzbRr6GnZaMAsjloGJzeg=";
-+    rev = "dc557c4027fc8a7479c4a71506c75c98ea8829f9";
-+    hash = "sha256-jyz0F0mY4z0lFA5a1ibJKHYKb35MvuVhFct2Him/my8=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+- Stable (26.05)
+
+### Package name
+
+mopidy-youtube
+
+### Upstream version
+
+4.0
+
+### Nixpkgs version
+
+3.7
+
+### Changelog
+
+https://github.com/natumbri/mopidy-youtube/compare/v3.7...v4.0
+
+### Additional context
+
+I use mopidy-youtube with ncmpcpp and for the search to work mopidy-youtube version 4.0 is needed.
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/528790
