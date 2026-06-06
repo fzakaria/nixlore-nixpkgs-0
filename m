@@ -1,17 +1,15 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "wra-bradshaw" <wra-bradshaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbstack: 2.1.3-20115 -> 2.2.1-20628
-Date: Sat, 06 Jun 2026 04:14:05 +0000
-Message-ID: <527982.r4441600926@nixpkgs.nixlore.dev>
-In-Reply-To: <527982@nixpkgs.nixlore.dev>
-References: <527982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: remove koffi removal (it has been removed upstream)
+Date: Sat, 06 Jun 2026 04:26:17 +0000
+Message-ID: <527836.c4637367496@nixpkgs.nixlore.dev>
+In-Reply-To: <527836@nixpkgs.nixlore.dev>
+References: <527836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527982#pullrequestreview-4441600926
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527836#issuecomment-4637367496
+X-GitHub-Login: wra-bradshaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+hey @Munksgaard you may want to have a look at this
