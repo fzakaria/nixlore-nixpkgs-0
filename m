@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] firefly-iii: 6.6.2 -> 6.6.3
-Date: Sat, 06 Jun 2026 18:51:28 +0000
-Message-ID: <525429.merged.1780771888@nixpkgs.nixlore.dev>
-In-Reply-To: <525429@nixpkgs.nixlore.dev>
-References: <525429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 5.1.1 -> 5.1.2
+Date: Sat, 06 Jun 2026 18:51:31 +0000
+Message-ID: <525266.c4640020980@nixpkgs.nixlore.dev>
+In-Reply-To: <525266@nixpkgs.nixlore.dev>
+References: <525266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525429
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525266#issuecomment-4640020980
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e26f06d255900aed0fc39b011355736ce1066200.
+Is this update problematic because it fails to build on darwin and need to be fixed, or just waiting for review?
