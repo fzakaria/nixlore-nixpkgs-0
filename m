@@ -1,79 +1,25 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qgis: crash when opening file chooser
-Date: Sat, 06 Jun 2026 19:56:52 +0000
-Message-ID: <528925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.*: ensure `passthru.vimPlugin = true`
+Date: Sat, 06 Jun 2026 19:59:18 +0000
+Message-ID: <528883.rc3368150746@nixpkgs.nixlore.dev>
+In-Reply-To: <528883.patch.3cf8ae56a23a@nixpkgs.nixlore.dev>
+References: <528883@nixpkgs.nixlore.dev> <528883.patch.3cf8ae56a23a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528925
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528883#discussion_r3368150746
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/notmuch-vim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/notmuch-vim/default.nix
+> @@ -1 +1,6 @@
+> -{ notmuch }: notmuch.vim
+> +{ notmuch }:
+> +notmuch.vim.overrideAttrs (old: {
 
-- Stable (26.05)
+For some weird reason we have `buildVimPlugin` and `toVimPlugin`, both of them should be called. I assume the former function sets `passthru.vimPlugin` and those `non-generated` packages probably don't call both
 
-### Describe the bug
+I cannot verify this right now (writing this from my phone), but if it is true, you should fix packages directly instead of changing them in the `non-generated` folder
 
-Clicking *Open Project* or *Save Project* causes QGIS to crash.
-
-### Steps to reproduce
-
-1. Run `qgis`.
-2. Click *Open Project*.
-
-### Expected behaviour
-
-1. A file chooser is displayed
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-(qgis:286416): GLib-GIO-ERROR **: 12:41:01.878: Settings schema 'org.gtk.Settings.FileChooser' is not installed
-[1]    286416 IOT instruction (core dumped)  qgis
-```
-
-### Additional context
-
-Related: #495741
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.34, NixOS, 26.05 (Yarara), 26.05.1183.6b316287bae2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - channels(root): `"nix-math, nixos-26.05, nixos-hardware, nixseparatedebuginfod, unstable"`
- - nixpkgs: `/nix/store/qxz469l4pfyg9i0ssch3jwll7k5faq6m-nixos-26.05/nixos`
-
-### Notify maintainers
-
-@imincik @autra @l0b0 @nh2 @nialov @sikmir @willcohen
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/528925
+Can you look into it please?
