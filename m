@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] octavePackages.instrument-control: 0.10.0 -> 0.10.1
-Date: Sat, 06 Jun 2026 01:16:09 +0000
-Message-ID: <528634.patch.78d63060c76d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] octavePackages.instrument-control: Bootstrap sources ourselves
+Date: Sat, 06 Jun 2026 01:16:10 +0000
+Message-ID: <528634.patch.3cab26b4d7e7@nixpkgs.nixlore.dev>
 In-Reply-To: <528634@nixpkgs.nixlore.dev>
 References: <528634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528634/commits/78d63060c76d53430b6593fe4820e6d3ba91c99b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528634/commits/3cab26b4d7e765311f1fd79e2e02e0a80bdfe3cf
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/octave-modules/instrument-control/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../instrument-control/default.nix            | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
 diff --git a/pkgs/development/octave-modules/instrument-control/default.nix b/pkgs/development/octave-modules/instrument-control/default.nix
-index 907c8e6b771a..de7a6b18ba8d 100644
+index de7a6b18ba8d..ae380f8f430d 100644
 --- a/pkgs/development/octave-modules/instrument-control/default.nix
 +++ b/pkgs/development/octave-modules/instrument-control/default.nix
-@@ -7,13 +7,13 @@
+@@ -3,6 +3,8 @@
+   lib,
+   fetchFromGitHub,
+   nix-update-script,
++  pkg-config,
++  autoreconfHook,
+ }:
  
  buildOctavePackage rec {
-   pname = "instrument-control";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "gnu-octave";
-     repo = "instrument-control";
-     tag = "release-${version}";
--    sha256 = "sha256-eXlH7BFRh4Vq/2LiBsmTvZNhXm4IbeCHK+OsKMQI0tY=";
-+    sha256 = "sha256-oasZryYK/KgrIMZWU6j8g24MJMr5R6LwPvuqojAXbm4=";
+@@ -16,6 +18,26 @@ buildOctavePackage rec {
+     sha256 = "sha256-oasZryYK/KgrIMZWU6j8g24MJMr5R6LwPvuqojAXbm4=";
    };
  
++  nativeBuildInputs = [
++    pkg-config
++    autoreconfHook
++  ];
++
++  # autoreconfHook provides an autoreconfPhase that is run as a
++  # preconfigurePhase, which means it runs AFTER the source is un-tarred, and
++  # before buildOctavePackage's buildPhase re-tars it up into a format for later
++  # consumption by Octave's "pkg build" command.
++  preAutoreconf = ''
++    pushd src
++    # Upstream's bootstrap script uses wget to fetch config.guess & config.sub
++    # and has them committed to the repository. We must remove them so autoreconf
++    # actually fires for our environment.
++    rm config.*
++  '';
++  postAutoreconf = ''
++    popd
++  '';
++
    passthru.updateScript = nix-update-script {
+     extraArgs = [
+       "--version-regex"
