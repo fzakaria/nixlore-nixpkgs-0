@@ -1,37 +1,73 @@
 From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nodejs: remove `npm` and `corepack` passthru
-Date: Sat, 06 Jun 2026 12:46:01 +0000
-Message-ID: <528786.patch.3c9cf6210c62@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pnpm-fixup-state-db: make it depend on `nodejs-slim`
+Date: Sat, 06 Jun 2026 12:46:02 +0000
+Message-ID: <528786.patch.3f318e99f1b9@nixpkgs.nixlore.dev>
 In-Reply-To: <528786@nixpkgs.nixlore.dev>
 References: <528786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528786/commits/3c9cf6210c625513e2b0f45cfe2e1b8bfd3bf1f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528786/commits/3f318e99f1b9f86173692ec18a24e13bdbab85df
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The passthru has been added to give a migration path, but those outputs
-were not present on the 25.11's `nodejs` derivation. Removing those
-is helpful to use them to discriminate between the slim and non-slim
-variants for derivations that accept one or the other.
 ---
- pkgs/development/web/nodejs/symlink.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../build-support/node/fetch-pnpm-deps/default.nix | 14 +-------------
+ pkgs/by-name/pn/pnpm-fixup-state-db/package.nix    |  7 ++++---
+ 2 files changed, 5 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/symlink.nix b/pkgs/development/web/nodejs/symlink.nix
-index 538ac2311946..defbb3f088e8 100644
---- a/pkgs/development/web/nodejs/symlink.nix
-+++ b/pkgs/development/web/nodejs/symlink.nix
-@@ -44,6 +44,10 @@
-                 "man"
-                 "out"
-                 "static"
-+
-+                # Filter out outputs that didn't exist on 25.11
-+                "npm"
-+                "corepack"
-               ])
-               && !(builtins.hasAttr name nodejs)
-             ) (builtins.attrNames nodejs-slim)
+diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+index 68b8836887c6..4669d4909b7f 100644
+--- a/pkgs/build-support/node/fetch-pnpm-deps/default.nix
++++ b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+@@ -52,19 +52,7 @@ in
+       pnpm-fixup-state-db' =
+         if pnpm.nodejs-slim or null != null then
+           pnpm-fixup-state-db.override {
+-            # FIXME: make npm-config-hook accept nodejs-slim
+-            nodejs =
+-              let
+-                inherit (pnpm) nodejs-slim;
+-              in
+-              if nodejs-slim ? paths && builtins.isList nodejs-slim.paths then
+-                # If nodejs-slim has a list `paths` attribute, it's likely a simlinkJoin
+-                nodejs-slim
+-              else
+-                # Otherwise we need to recreate one by overriding the default one
+-                pnpm-fixup-state-db.nodejs.override {
+-                  inherit nodejs-slim;
+-                };
++            inherit (pnpm) nodejs-slim;
+           }
+         else
+           pnpm-fixup-state-db;
+diff --git a/pkgs/by-name/pn/pnpm-fixup-state-db/package.nix b/pkgs/by-name/pn/pnpm-fixup-state-db/package.nix
+index 66c5da928e16..2bfc32c31d73 100644
+--- a/pkgs/by-name/pn/pnpm-fixup-state-db/package.nix
++++ b/pkgs/by-name/pn/pnpm-fixup-state-db/package.nix
+@@ -1,7 +1,7 @@
+ {
+   buildNpmPackage,
+   lib,
+-  nodejs,
++  nodejs-slim,
+   pnpm,
+   tests,
+ }:
+@@ -11,12 +11,13 @@ buildNpmPackage {
+ 
+   src = ./src;
+ 
+-  inherit nodejs;
++  nodejs = nodejs-slim;
++  nativeBuildInputs = lib.optional (builtins.hasAttr "npm" nodejs-slim) nodejs-slim.npm;
+ 
+   npmDepsHash = "sha256-um6a4pEtPtdxHBRq9g5ZW20wIQAMjWJ3qF96XuxJg8o=";
+ 
+   postInstall = ''
+-    makeWrapper ${lib.getExe nodejs} $out/bin/pnpm-fixup-state-db \
++    makeWrapper ${lib.getExe nodejs-slim} $out/bin/pnpm-fixup-state-db \
+       --add-flags "$out/lib/node_modules/pnpm-fixup-state-db"
+   '';
+ 
