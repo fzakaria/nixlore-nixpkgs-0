@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] python3Packages.mypy-boto3-compute-optimizer: 1.43.22 -> 1.43.25
-Date: Sat, 06 Jun 2026 07:49:16 +0000
-Message-ID: <528691.patch.98e5f81c197a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] python3Packages.mypy-boto3-mediapackagev2: 1.43.9 -> 1.43.25
+Date: Sat, 06 Jun 2026 07:49:17 +0000
+Message-ID: <528691.patch.88c9b10410bd@nixpkgs.nixlore.dev>
 In-Reply-To: <528691@nixpkgs.nixlore.dev>
 References: <528691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528691/commits/98e5f81c197a71dd88cff3ca858b4aff79e440ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528691/commits/88c9b10410bd313597dfe92d9135e2c25a8a5541
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index fe02d98e88ae..969df2313d47 100644
+index 969df2313d47..5234b9a3ca3c 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -327,8 +327,8 @@ in
-       "sha256-sXIPfVu+Ss+UHCZ7W1qof+rbEb266dqrSU3V6/j5PzY=";
+@@ -874,8 +874,8 @@ in
+       "sha256-5AqWiNGz9jemWb8dZkuGQXxPXIruMdDWcoRzbT+ZGro=";
  
-   mypy-boto3-compute-optimizer =
--    buildMypyBoto3Package "compute-optimizer" "1.43.22"
--      "sha256-TYrnhgzhH6+o+cTpBBpiEO6MPkz4xbLOqiOJf/IAvto=";
-+    buildMypyBoto3Package "compute-optimizer" "1.43.25"
-+      "sha256-OetbBzcvQZ3d7bW5fd6Uljqn61+AusqZgh4hH0eV8nE=";
+   mypy-boto3-mediapackagev2 =
+-    buildMypyBoto3Package "mediapackagev2" "1.43.9"
+-      "sha256-1SSjLgLoGB2C7nqpAJty+BX94cwIcwoBGk03lMOgMBg=";
++    buildMypyBoto3Package "mediapackagev2" "1.43.25"
++      "sha256-Xxe8UAxyEe0E4cQmBB4ik1o4VVtUWmBhrGqVO41gZgU=";
  
-   mypy-boto3-config =
-     buildMypyBoto3Package "config" "1.43.23"
+   mypy-boto3-mediastore =
+     buildMypyBoto3Package "mediastore" "1.43.0"
