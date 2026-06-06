@@ -1,25 +1,17 @@
-From: "dsalaza4" <dsalaza4@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.4.4 -> 1.5.4
-Date: Sat, 06 Jun 2026 23:12:18 +0000
-Message-ID: <527683.c4640743057@nixpkgs.nixlore.dev>
-In-Reply-To: <527683@nixpkgs.nixlore.dev>
-References: <527683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openthread-border-router: 0-unstable-2025-06-12 -> 2026.06.0
+Date: Sat, 06 Jun 2026 23:21:43 +0000
+Message-ID: <528019.rc3368435064@nixpkgs.nixlore.dev>
+In-Reply-To: <528019.rc3367956057@nixpkgs.nixlore.dev>
+References: <528019@nixpkgs.nixlore.dev> <528019.rc3367956057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527683#issuecomment-4640743057
-X-GitHub-Login: dsalaza4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528019#discussion_r3368435064
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll have a look at the darwin build issue today.
+> diff --git a/pkgs/by-name/op/openthread-border-router/package.nix b/pkgs/by-name/op/openthread-border-router/package.nix
 
-Hi @niklaskorz 
-
-I tested it a little and it seems like the fix is doing `RUSTFLAGS = "-C code-model=large";` instead of `NIX_CFLAGS_LINK = "-ld64";`.
-
-Validated on my `aarch64-darwin` machine with `nix-build ~/nixpkgs -A zed-editor`.
-
-This happens because the binary exceeds ARM64 128MB branch range limit. `-C code-model=large` makes LLVM use absolute 64-bit addressing instead of relative branch instructions, so there's no range limit.
-
-I can push the fix if you guys are OK with it.
+Looks like no. I've removed it in the latest push.
