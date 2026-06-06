@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frankenphp: 1.12.3 -> 1.12.4
-Date: Sat, 06 Jun 2026 07:15:58 +0000
-Message-ID: <527926.c4637793757@nixpkgs.nixlore.dev>
-In-Reply-To: <527926@nixpkgs.nixlore.dev>
-References: <527926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openthread-border-router: 0-unstable-2025-06-12 -> 2026.06.0
+Date: Sat, 06 Jun 2026 08:55:53 +0000
+Message-ID: <528019.c4638030257@nixpkgs.nixlore.dev>
+In-Reply-To: <528019@nixpkgs.nixlore.dev>
+References: <528019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527926#issuecomment-4637793757
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528019#issuecomment-4638030257
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #528681
+Tested this PR on my setup, otbr-agent fails to start.
+
+https://gist.github.com/NyCodeGHG/3c29d8a7ad8a9841d6a0c26f53446167
