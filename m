@@ -1,18 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs31: init
-Date: Sat, 06 Jun 2026 10:58:54 +0000
-Message-ID: <528448.c4638308723@nixpkgs.nixlore.dev>
-In-Reply-To: <528448@nixpkgs.nixlore.dev>
-References: <528448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.9.5 -> 0.9.6
+Date: Sat, 06 Jun 2026 10:59:12 +0000
+Message-ID: <528342.merged.1780743552@nixpkgs.nixlore.dev>
+In-Reply-To: <528342@nixpkgs.nixlore.dev>
+References: <528342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#issuecomment-4638308723
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528342
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Emacs 31 has upstream [bug#81105][1] (related [bug#80495][2]) which affects NixOS users.  I am working on a workaround (#528764).
-
-[1]: https://debbugs.gnu.org/cgi/bugreport.cgi?bug=81105
-[2]: https://debbugs.gnu.org/cgi/bugreport.cgi?bug=80495
+Merged into master as 5e93e44280e84acf820a7d8df0ff66ddf24f0898.
