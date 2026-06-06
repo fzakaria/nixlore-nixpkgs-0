@@ -1,65 +1,54 @@
-From: "nikhilmaddirala" <nikhilmaddirala@users.noreply.github.com>
+From: "nikhilmaddirala" <nikhil.maddirala@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openclaw: 2026.5.12 -> 2026.6.1
-Date: Sat, 06 Jun 2026 17:57:08 +0000
-Message-ID: <528888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openclaw: 2026.5.12 -> 2026.6.1
+Date: Sat, 06 Jun 2026 17:57:09 +0000
+Message-ID: <528888.patch.f845a4603a9a@nixpkgs.nixlore.dev>
+In-Reply-To: <528888@nixpkgs.nixlore.dev>
+References: <528888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528888/commits/f845a4603a9ad6c48a9777dd47a2afb38d29d8eb
 X-GitHub-Login: nikhilmaddirala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update OpenClaw from 2026.5.12 to 2026.6.1.
-
-OpenClaw expects parts of `src/agents` at runtime for agent workspace setup and bootstrapping. Preserve that runtime subtree in the installed output instead of installing only `dist`, `node_modules`, and selected data directories.
-
-This is the same runtime layout issue reported downstream in numtide/llm-agents.nix#5588.
-
-cc @chrisportela @mkg20001 as OpenClaw package maintainers.
-
 Assisted-by: Codex (GPT-5.5)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-Verified locally:
-
-- `./result/bin/openclaw --version`
-- `$out/lib/openclaw/src/agents` exists in the installed output
-- `$out/lib/openclaw/src/agents/templates/HEARTBEAT.md` exists in the installed output
-- `git diff --check`
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528888
-base-commit: d35646cf4a2df7236f1bcbb6270a54c25d23214e
+ pkgs/by-name/op/openclaw/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/openclaw/package.nix b/pkgs/by-name/op/openclaw/package.nix
+index 408e33820f03..3f8f5171b05e 100644
+--- a/pkgs/by-name/op/openclaw/package.nix
++++ b/pkgs/by-name/op/openclaw/package.nix
+@@ -11,7 +11,7 @@
+   versionCheckHook,
+   rolldown,
+   installShellFiles,
+-  version ? "2026.5.12",
++  version ? "2026.6.1",
+ }:
+ let
+   pnpm = pnpm_11.override { nodejs-slim = nodejs-slim_22; };
+@@ -24,10 +24,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "openclaw";
+     repo = "openclaw";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-URuoljISNcDLuWUwOpZoFjPNVOmbThC9r00uShPR4Co=";
++    hash = "sha256-FjxiI7YHkt6fTzJD7G5A3/wsbcWgpO44IHMOwymDxpg=";
+   };
+ 
+-  pnpmDepsHash = "sha256-pLQoA9eyHD84E0Rp8MMqfu95tGJtDEMbY+fh0nHjdWo=";
++  pnpmDepsHash = "sha256-7RQJAVWqhauG8JrF8AD1VU1IJRM+SH05aHAfmFaXraU=";
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+@@ -76,6 +76,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     cp --reflink=auto -r package.json dist node_modules $libdir/
+     cp --reflink=auto -r docs skills patches extensions qa $libdir/
++    mkdir -p $libdir/src
++    cp --reflink=auto -r src/agents $libdir/src/
+ 
+     rm -f $libdir/node_modules/.pnpm/node_modules/clawdbot \
+       $libdir/node_modules/.pnpm/node_modules/moltbot \
