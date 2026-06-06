@@ -1,15 +1,40 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] Merge staging-next-26.05 into staging-26.05
-Date: Sat, 06 Jun 2026 19:06:38 +0000
-Message-ID: <528906.patch.2fcb2c03d61f@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] libde265: 1.0.18 -> 1.0.19
+Date: Sat, 06 Jun 2026 19:06:39 +0000
+Message-ID: <528906.patch.a14161da713e@nixpkgs.nixlore.dev>
 In-Reply-To: <528906@nixpkgs.nixlore.dev>
 References: <528906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528906/commits/2fcb2c03d61fefc8124fed4238f9c4d2b7d4b04a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528906/commits/a14161da713e1511cdffa409d62ee71adc34c509
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2fcb2c03d61fefc8124fed4238f9c4d2b7d4b04a is a merge and has no patch of its own.]
+(cherry picked from commit 8aa7c75b47254ac38ee2470c3ad42a7d6af5bb99)
+---
+ pkgs/by-name/li/libde265/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libde265/package.nix b/pkgs/by-name/li/libde265/package.nix
+index 51e24c6ed5ac..65121864428c 100644
+--- a/pkgs/by-name/li/libde265/package.nix
++++ b/pkgs/by-name/li/libde265/package.nix
+@@ -15,14 +15,14 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.0.18";
++  version = "1.0.19";
+   pname = "libde265";
+ 
+   src = fetchFromGitHub {
+     owner = "strukturag";
+     repo = "libde265";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-N6K82ElrzrMSNKfPTDsc5onrxucIJ8niwFgbaEPPd2I=";
++    hash = "sha256-77OIclR2TwOigo/k5ps9S0TrDNvEjf290PqZyqBcydo=";
+   };
+ 
+   nativeBuildInputs = [
