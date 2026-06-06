@@ -1,60 +1,50 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.base36: modernize
-Date: Sat, 06 Jun 2026 08:02:45 +0000
-Message-ID: <528695.patch.5c3201bd2940@nixpkgs.nixlore.dev>
-In-Reply-To: <528695@nixpkgs.nixlore.dev>
-References: <528695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.base58check: migrate to pyproject
+Date: Sat, 06 Jun 2026 08:03:29 +0000
+Message-ID: <528696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528695/commits/5c3201bd2940482a29e7c90edbb3cdaf1b05dbb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528696
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/base36/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+- #515974 (Part Of)
 
-diff --git a/pkgs/development/python-modules/base36/default.nix b/pkgs/development/python-modules/base36/default.nix
-index ff9d22aa24ea..429938a554e7 100644
---- a/pkgs/development/python-modules/base36/default.nix
-+++ b/pkgs/development/python-modules/base36/default.nix
-@@ -6,24 +6,26 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "base36";
-   version = "0.1.1";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "tonyseek";
-     repo = "python-base36";
--    rev = "v${version}";
--    sha256 = "076nmk9s0zkmgs2zqzkaqij5cmzhf4mrhivbb9n6cvz52i1mppr5";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Jd9bQxTlb2ZsWmtHmCtx8FdWZMRqfvyFfnV+oNOs1hw=";
-   };
- 
-   build-system = [ setuptools ];
- 
-   postPatch = ''
-     substituteInPlace setup.cfg \
--      --replace "[pytest]" "[tool:pytest]" \
--      --replace "--pep8 --cov" ""
-+      --replace-fail "[pytest]" "[tool:pytest]" \
-+      --replace-fail "--pep8 --cov" ""
-   '';
- 
-   nativeCheckInputs = [ pytestCheckHook ];
-@@ -37,4 +39,4 @@ buildPythonPackage rec {
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528696
+base-commit: ef2a0c89a22d92f67aa8f0bcd8f0be459df03654
