@@ -1,52 +1,57 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "Saad Nadeem" <saadndm.sn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.mini-input: init at 0-unstable-2026-06-06
-Date: Sat, 06 Jun 2026 23:15:20 +0000
-Message-ID: <528973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.mini-input: init at 0-unstable-2026-06-06
+Date: Sat, 06 Jun 2026 23:15:21 +0000
+Message-ID: <528973.patch.782eeb383f3e@nixpkgs.nixlore.dev>
+In-Reply-To: <528973@nixpkgs.nixlore.dev>
+References: <528973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528973/commits/782eeb383f3e133007b6c9bb6db5aaca9a02f2a1
 X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds https://github.com/nvim-mini/mini.input
-
-Auto-generated with `nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater add "nvim-mini/mini.input"'`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/nvim-mini/mini.input
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528973
-base-commit: 5ddc7b584f63bb12242b2a71bb7a7bb324291d66
+ .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names           |  1 +
+ 2 files changed, 15 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 835b73604809..a40bfa77d9da 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -10137,6 +10137,20 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  mini-input = buildVimPlugin {
++    pname = "mini.input";
++    version = "0-unstable-2026-06-06";
++    src = fetchFromGitHub {
++      owner = "nvim-mini";
++      repo = "mini.input";
++      rev = "73a50edd8d0350feb8c018fe367121a241fd7c56";
++      hash = "sha256-6IC7krZ5pIKoR8t75h+z5yq3mKdyEaZ4iVl/dyc5Yis=";
++    };
++    meta.homepage = "https://github.com/nvim-mini/mini.input/";
++    meta.license = getLicenseFromSpdxId "MIT";
++    meta.hydraPlatforms = [ ];
++  };
++
+   mini-jump = buildVimPlugin {
+     pname = "mini.jump";
+     version = "0.17.0-unstable-2026-05-19";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 8d8cdbcf3156..eb2b1ccda800 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -722,6 +722,7 @@ https://github.com/nvim-mini/mini.hipatterns/,,
+ https://github.com/nvim-mini/mini.hues/,,
+ https://github.com/nvim-mini/mini.icons/,,
+ https://github.com/nvim-mini/mini.indentscope/,,
++https://github.com/nvim-mini/mini.input/,,
+ https://github.com/nvim-mini/mini.jump/,,
+ https://github.com/nvim-mini/mini.jump2d/,,
+ https://github.com/nvim-mini/mini.keymap/,,
