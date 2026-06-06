@@ -1,15 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] libsForQt5.qt5: remove attribute
-Date: Sat, 06 Jun 2026 17:35:39 +0000
-Message-ID: <528188.merged.1780767339@nixpkgs.nixlore.dev>
-In-Reply-To: <528188@nixpkgs.nixlore.dev>
-References: <528188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pizauth: use upstream's install targets
+Date: Sat, 06 Jun 2026 17:36:14 +0000
+Message-ID: <528059.c4639859488@nixpkgs.nixlore.dev>
+In-Reply-To: <528059@nixpkgs.nixlore.dev>
+References: <528059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528188
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528059#issuecomment-4639859488
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f5d40c2333eac61f34148217b52f3a95e5a73b3.
+Successfully created backport PR for `release-26.05`:
+- #528884
