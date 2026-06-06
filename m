@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.90.128 -> 1.91.168
-Date: Sat, 06 Jun 2026 19:33:12 +0000
-Message-ID: <528170.c4640144507@nixpkgs.nixlore.dev>
-In-Reply-To: <528170@nixpkgs.nixlore.dev>
-References: <528170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.0.24 -> 0.0.25
+Date: Sat, 06 Jun 2026 19:36:49 +0000
+Message-ID: <528484.merged.1780774609@nixpkgs.nixlore.dev>
+In-Reply-To: <528484@nixpkgs.nixlore.dev>
+References: <528484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528170#issuecomment-4640144507
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528484
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #528918
+Merged into master as fe0caddb0164fd3b9aa173b1bc480fb1a369405a.
