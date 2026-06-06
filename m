@@ -1,33 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.divyanshuagrawal.competitive-programming-helper: 2026.5.1779885478 -> 2026.6.1780508121
-Date: Sat, 06 Jun 2026 22:55:12 +0000
-Message-ID: <528970.patch.834cb1ffe950@nixpkgs.nixlore.dev>
-In-Reply-To: <528970@nixpkgs.nixlore.dev>
-References: <528970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.guntamatic: init at 1.9.0
+Date: Sat, 06 Jun 2026 22:57:10 +0000
+Message-ID: <528969.c4640701556@nixpkgs.nixlore.dev>
+In-Reply-To: <528969@nixpkgs.nixlore.dev>
+References: <528969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528970/commits/834cb1ffe950a04d2b8c2aa0ff1c6e6d0f0d672f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528969#issuecomment-4640701556
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 0c4749f7a520..8e0e3d1d3992 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1375,8 +1375,8 @@ let
-         mktplcRef = {
-           name = "competitive-programming-helper";
-           publisher = "DivyanshuAgrawal";
--          version = "2026.5.1779885478";
--          hash = "sha256-8RU6JWHeYOAxof2TXpeXlXSVD9+0e0E46X85A11l4Pk=";
-+          version = "2026.6.1780508121";
-+          hash = "sha256-4kb7Nk+gctECMQM/cko+q1Bta1EKPXPEqyCQLBMkbEo=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/DivyanshuAgrawal.competitive-programming-helper/changelog";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528969`
+Commit: [`d2355e6874920dd27972574382485446f1d1e723`](https://github.com/NixOS/nixpkgs/commit/d2355e6874920dd27972574382485446f1d1e723) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2355e6874920dd27972574382485446f1d1e723..pull/528969/head))
+Merge: [`66ee4b48d5d510ac876ce2fb5ddd62116b9d414a`](https://github.com/NixOS/nixpkgs/commit/66ee4b48d5d510ac876ce2fb5ddd62116b9d414a)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/27076121231
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.guntamatic
+- python314Packages.guntamatic
+- tests.home-assistant-components.guntamatic
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.guntamatic
+- python314Packages.guntamatic
+- tests.home-assistant-components.guntamatic
