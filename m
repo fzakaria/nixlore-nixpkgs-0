@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.DBI: 1.644 -> 1.648
-Date: Sat, 06 Jun 2026 17:18:20 +0000
-Message-ID: <528741.c4639818378@nixpkgs.nixlore.dev>
-In-Reply-To: <528741@nixpkgs.nixlore.dev>
-References: <528741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: do not pass crossOverlays redundantly
+Date: Sat, 06 Jun 2026 17:18:24 +0000
+Message-ID: <528635.c4639818533@nixpkgs.nixlore.dev>
+In-Reply-To: <528635@nixpkgs.nixlore.dev>
+References: <528635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528741#issuecomment-4639818378
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528635#issuecomment-4639818533
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-nixos-25.11`:
-- #528873
+Done. Thanks.
