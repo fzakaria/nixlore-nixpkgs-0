@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drupal: 11.3.10 -> 11.3.11
-Date: Sat, 06 Jun 2026 07:36:09 +0000
-Message-ID: <528650.merged.1780731369@nixpkgs.nixlore.dev>
-In-Reply-To: <528650@nixpkgs.nixlore.dev>
-References: <528650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nspawn-container: add `virtualisation.writableStore`
+Date: Sat, 06 Jun 2026 07:37:05 +0000
+Message-ID: <528685.r4442100074@nixpkgs.nixlore.dev>
+In-Reply-To: <528685@nixpkgs.nixlore.dev>
+References: <528685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528650
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528685#pullrequestreview-4442100074
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dae8751c745a3c4143c6630f98c2da3cb1ec8763.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
