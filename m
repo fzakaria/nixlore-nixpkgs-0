@@ -1,15 +1,15 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fugit2-nvim: add gpgme as runtimeDeps
-Date: Sat, 06 Jun 2026 06:57:01 +0000
-Message-ID: <528513.c4637740365@nixpkgs.nixlore.dev>
-In-Reply-To: <528513@nixpkgs.nixlore.dev>
-References: <528513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] libpng: 1.6.56 -> 1.6.58
+Date: Sat, 06 Jun 2026 07:02:19 +0000
+Message-ID: <528365.merged.1780729339@nixpkgs.nixlore.dev>
+In-Reply-To: <528365@nixpkgs.nixlore.dev>
+References: <528365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528513#issuecomment-4637740365
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528365
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That should do it. I'm gonna try setting up gpg signing and gonna test it.
+Merged into staging-25.11 as 1ee5d47d243eb14e93281eaf9ec45223fa27ef2a.
