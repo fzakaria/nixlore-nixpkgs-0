@@ -1,13 +1,13 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] pnpmBuildHook: init and migrate some packages
-Date: Sat, 06 Jun 2026 18:52:08 +0000
-Message-ID: <487046.rc3368045583@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jun 2026 19:00:11 +0000
+Message-ID: <487046.rc3368056289@nixpkgs.nixlore.dev>
 In-Reply-To: <487046.rc3367971063@nixpkgs.nixlore.dev>
 References: <487046@nixpkgs.nixlore.dev> <487046.rc3367971063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487046#discussion_r3368045583
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487046#discussion_r3368056289
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  pnpm = pnpm_10;
 > +in
 
-The issue is that pnpm's lockfile format changes very regularly, and each major version can only read a certain subset of lockfile formats, so packages that work with more than one version are the exception rather than the norm. It sucks, but that's the way it is with this package manager, so pinning explicitly is much better maintainance-wise, since otherwise on many releases we'd have to pin packages anyways.
+The primary issue here is breaking changes in pnpm's store format. For example pnpm 10 replaced the old json based index with an sqlite database, meaning that fetchPnpmDeps output will be different when swapping from pnpm_9 to pnpm_10.
+
+We can only do so much during our fixup phase sadly
