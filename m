@@ -1,19 +1,29 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bc-jsonpath-ng: migrate to pyproject
-Date: Sat, 06 Jun 2026 09:16:38 +0000
-Message-ID: <528712.r4442268848@nixpkgs.nixlore.dev>
-In-Reply-To: <528712@nixpkgs.nixlore.dev>
-References: <528712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opower: 0.18.2 -> 0.18.3
+Date: Sat, 06 Jun 2026 09:18:07 +0000
+Message-ID: <528710.c4638085632@nixpkgs.nixlore.dev>
+In-Reply-To: <528710@nixpkgs.nixlore.dev>
+References: <528710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528712#pullrequestreview-4442268848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528710#issuecomment-4638085632
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 528710`
+Commit: `66e9632c20a835283eb8e847b9cd69fbaf032f62`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.opower
+- python314Packages.opower
+- tests.home-assistant-components.opower
