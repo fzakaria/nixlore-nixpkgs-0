@@ -1,27 +1,17 @@
-From: "alvr" <alvr@users.noreply.github.com>
+From: "DanNixon" <DanNixon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.7.0 -> 2.8.0
-Date: Sat, 06 Jun 2026 21:36:27 +0000
-Message-ID: <528951.c4640425533@nixpkgs.nixlore.dev>
-In-Reply-To: <528951@nixpkgs.nixlore.dev>
-References: <528951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adrs: 0.7.3 -> 0.7.4
+Date: Sat, 06 Jun 2026 21:38:03 +0000
+Message-ID: <528945.r4443826431@nixpkgs.nixlore.dev>
+In-Reply-To: <528945@nixpkgs.nixlore.dev>
+References: <528945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528951#issuecomment-4640425533
-X-GitHub-Login: alvr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528945#pullrequestreview-4443826431
+X-GitHub-Login: DanNixon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 528951`
-Commit: `811397a21cd31c2f1d79cbf7dfd02d1f163ef1d8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pocket-id
+Reviewed-by: DanNixon <DanNixon@users.noreply.github.com>
