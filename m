@@ -1,34 +1,15 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lorry: init at 3.1.1
-Date: Sat, 06 Jun 2026 16:49:12 +0000
-Message-ID: <528585.rc3367866152@nixpkgs.nixlore.dev>
-In-Reply-To: <528585.patch.0a2291f1ce1f@nixpkgs.nixlore.dev>
-References: <528585@nixpkgs.nixlore.dev> <528585.patch.0a2291f1ce1f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ente-auth_4.4.17_=E2=86=92_4.4.22?=
+Date: Sat, 06 Jun 2026 16:52:17 +0000
+Message-ID: <528860.c4639747335@nixpkgs.nixlore.dev>
+In-Reply-To: <528860@nixpkgs.nixlore.dev>
+References: <528860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528585#discussion_r3367866152
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528860#issuecomment-4639747335
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/lorry/package.nix b/pkgs/by-name/lo/lorry/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +    addBinToPathHook
-> +    versionCheckHook
-> +    gitMinimal
-> +  ];
-> +
-> +  checkInputs = [
-> +    sqlx-cli
-> +  ];
-
-```suggestion
-  nativeCheckInputs = [
-    addBinToPathHook
-    versionCheckHook
-    gitMinimal
-    sqlx-cli
-  ];
-```
+Thanks for the ping, if the update bot hasn't picked it up that means the update process will be slightly more involved, I'll have a look at it. The [logs](https://nixpkgs-update-logs.nix-community.org/ente-auth/2026-06-05.log) aren't very clear on what exactly is failing.
