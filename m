@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dustracing2d: init at 2.2.0
-Date: Sat, 06 Jun 2026 06:20:44 +0000
-Message-ID: <524055.r4441928885@nixpkgs.nixlore.dev>
-In-Reply-To: <524055@nixpkgs.nixlore.dev>
-References: <524055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] R updates
+Date: Sat, 06 Jun 2026 13:21:52 +0000
+Message-ID: <523821.merged.1780752112@nixpkgs.nixlore.dev>
+In-Reply-To: <523821@nixpkgs.nixlore.dev>
+References: <523821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524055#pullrequestreview-4441928885
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523821
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as 00fa9a692bafc08a86061886f888b843bf7fbdb0.
