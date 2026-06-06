@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] example-robot-data: 4.4.0 -> 5.0.0
-Date: Sat, 06 Jun 2026 00:05:42 +0000
-Message-ID: <528628.c4636522632@nixpkgs.nixlore.dev>
-In-Reply-To: <528628@nixpkgs.nixlore.dev>
-References: <528628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: fix src hash for 30.2
+Date: Sat, 06 Jun 2026 00:05:45 +0000
+Message-ID: <528624.c4636522798@nixpkgs.nixlore.dev>
+In-Reply-To: <528624@nixpkgs.nixlore.dev>
+References: <528624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528628#issuecomment-4636522632
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528624#issuecomment-4636522798
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I succeeded in building `emacs` with this PR.  Since `emacs` is a channel blocker, I'll merge this PR now to avoid blocking channels.  People are encouraged to independently verify the hash.
