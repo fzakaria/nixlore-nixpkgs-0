@@ -1,32 +1,64 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "boris-the-cat-1" <boris-the-cat-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lorry: init at 3.1.1
-Date: Sat, 06 Jun 2026 16:29:25 +0000
-Message-ID: <528585.rc3367834272@nixpkgs.nixlore.dev>
-In-Reply-To: <528585.patch.0a2291f1ce1f@nixpkgs.nixlore.dev>
-References: <528585@nixpkgs.nixlore.dev> <528585.patch.0a2291f1ce1f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_ente-auth_4.4.17_=E2=86=92_4.4.22?=
+Date: Sat, 06 Jun 2026 16:29:45 +0000
+Message-ID: <528860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528585#discussion_r3367834272
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528860
+X-GitHub-Login: boris-the-cat-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/lorry/package.nix b/pkgs/by-name/lo/lorry/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +    openssl
-> +    sqlite
-> +  ];
-> +
-> +  buildFeatures = lib.optional withGitHub "github";
-> +
-> +  OPENSSL_NO_VENDOR = 1;
-> +  SQLX_OFFLINE = true;
+### Nixpkgs version
 
-```suggestion
-  env = {
-    OPENSSL_NO_VENDOR = 1;
-    SQLX_OFFLINE = true;
-  };
-```
+- Stable (26.05)
+
+### Package name
+
+ente-auth
+
+### Upstream version
+
+4.4.22
+
+### Nixpkgs version
+
+4.4.17
+
+### Changelog
+
+https://github.com/ente-io/ente/releases/tag/auth-v4.4.22
+
+### Additional context
+
+from release notes:
+"Fixed desktop stability issues, including Linux close behavior and macOS build fixes."
+
+please backport to 26.05 if possible. thank you!
+
+### Notify maintainers
+
+
+@niklaskorz @schnow265 @zi3m5f @gepbird
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/528860
