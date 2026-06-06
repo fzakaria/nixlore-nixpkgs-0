@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.beautifultable: migrate to pyproject
-Date: Sat, 06 Jun 2026 08:56:51 +0000
-Message-ID: <528718.c4638033157@nixpkgs.nixlore.dev>
-In-Reply-To: <528718@nixpkgs.nixlore.dev>
-References: <528718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.bech32: migrate to pyproject
+Date: Sat, 06 Jun 2026 08:59:11 +0000
+Message-ID: <528720.c4638039618@nixpkgs.nixlore.dev>
+In-Reply-To: <528720@nixpkgs.nixlore.dev>
+References: <528720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528718#issuecomment-4638033157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528720#issuecomment-4638039618
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,84 +16,124 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 528718`
-Commit: [`ddcc3c803a0ea9f5f1466ce6514e130b4cc87fcc`](https://github.com/NixOS/nixpkgs/commit/ddcc3c803a0ea9f5f1466ce6514e130b4cc87fcc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ddcc3c803a0ea9f5f1466ce6514e130b4cc87fcc..pull/528718/head))
-Merge: [`90fe5b40810d80d25a0f4586ac616e843d6dc305`](https://github.com/NixOS/nixpkgs/commit/90fe5b40810d80d25a0f4586ac616e843d6dc305)
+Command: `nixpkgs-review pr 528720`
+Commit: [`5c812b4e7078300f05b5d6a236f32e4bbc859f9f`](https://github.com/NixOS/nixpkgs/commit/5c812b4e7078300f05b5d6a236f32e4bbc859f9f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c812b4e7078300f05b5d6a236f32e4bbc859f9f..pull/528720/head))
+Merge: [`1da88d6113cc5544acb905a212920be74fb3cc1f`](https://github.com/NixOS/nixpkgs/commit/1da88d6113cc5544acb905a212920be74fb3cc1f)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27057748478
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27057794526
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 14 packages built:
+  :fast_forward: 12 packages marked as broken and skipped:
 
-- ghunt
-- ghunt.dist
-- irrd
-- irrd.dist
-- python313Packages.beautifultable
-- python313Packages.beautifultable.dist
-- python313Packages.karton-mwdb-reporter
-- python313Packages.karton-mwdb-reporter.dist
-- python313Packages.mwdblib
-- python313Packages.mwdblib.dist
-- python314Packages.beautifultable
-- python314Packages.beautifultable.dist
-- python314Packages.mwdblib
-- python314Packages.mwdblib.dist
+- onlykey-agent
+- onlykey-agent.dist
+- python313Packages.libagent
+- python313Packages.libagent.dist
+- python313Packages.trezor-agent
+- python313Packages.trezor-agent.dist
+- python314Packages.libagent
+- python314Packages.libagent.dist
+- python314Packages.trezor-agent
+- python314Packages.trezor-agent.dist
+- trezor-agent
+- trezor-agent.dist
+
+  :white_check_mark: 8 packages built:
+
+- iocsearcher (python313Packages.iocsearcher)
+- iocsearcher.dist (python313Packages.iocsearcher.dist)
+- python313Packages.bech32
+- python313Packages.bech32.dist
+- python314Packages.bech32
+- python314Packages.bech32.dist
+- python314Packages.iocsearcher
+- python314Packages.iocsearcher.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 14 packages built:
+  :fast_forward: 12 packages marked as broken and skipped:
 
-- ghunt
-- ghunt.dist
-- irrd
-- irrd.dist
-- python313Packages.beautifultable
-- python313Packages.beautifultable.dist
-- python313Packages.karton-mwdb-reporter
-- python313Packages.karton-mwdb-reporter.dist
-- python313Packages.mwdblib
-- python313Packages.mwdblib.dist
-- python314Packages.beautifultable
-- python314Packages.beautifultable.dist
-- python314Packages.mwdblib
-- python314Packages.mwdblib.dist
+- onlykey-agent
+- onlykey-agent.dist
+- python313Packages.libagent
+- python313Packages.libagent.dist
+- python313Packages.trezor-agent
+- python313Packages.trezor-agent.dist
+- python314Packages.libagent
+- python314Packages.libagent.dist
+- python314Packages.trezor-agent
+- python314Packages.trezor-agent.dist
+- trezor-agent
+- trezor-agent.dist
+
+  :white_check_mark: 8 packages built:
+
+- iocsearcher (python313Packages.iocsearcher)
+- iocsearcher.dist (python313Packages.iocsearcher.dist)
+- python313Packages.bech32
+- python313Packages.bech32.dist
+- python314Packages.bech32
+- python314Packages.bech32.dist
+- python314Packages.iocsearcher
+- python314Packages.iocsearcher.dist
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 12 packages built:
+  :fast_forward: 12 packages marked as broken and skipped:
 
-- ghunt
-- ghunt.dist
-- python313Packages.beautifultable
-- python313Packages.beautifultable.dist
-- python313Packages.karton-mwdb-reporter
-- python313Packages.karton-mwdb-reporter.dist
-- python313Packages.mwdblib
-- python313Packages.mwdblib.dist
-- python314Packages.beautifultable
-- python314Packages.beautifultable.dist
-- python314Packages.mwdblib
-- python314Packages.mwdblib.dist
+- onlykey-agent
+- onlykey-agent.dist
+- python313Packages.libagent
+- python313Packages.libagent.dist
+- python313Packages.trezor-agent
+- python313Packages.trezor-agent.dist
+- python314Packages.libagent
+- python314Packages.libagent.dist
+- python314Packages.trezor-agent
+- python314Packages.trezor-agent.dist
+- trezor-agent
+- trezor-agent.dist
+
+  :white_check_mark: 8 packages built:
+
+- iocsearcher (python313Packages.iocsearcher)
+- iocsearcher.dist (python313Packages.iocsearcher.dist)
+- python313Packages.bech32
+- python313Packages.bech32.dist
+- python314Packages.bech32
+- python314Packages.bech32.dist
+- python314Packages.iocsearcher
+- python314Packages.iocsearcher.dist
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 12 packages built:
+  :fast_forward: 12 packages marked as broken and skipped:
 
-- ghunt
-- ghunt.dist
-- python313Packages.beautifultable
-- python313Packages.beautifultable.dist
-- python313Packages.karton-mwdb-reporter
-- python313Packages.karton-mwdb-reporter.dist
-- python313Packages.mwdblib
-- python313Packages.mwdblib.dist
-- python314Packages.beautifultable
-- python314Packages.beautifultable.dist
-- python314Packages.mwdblib
-- python314Packages.mwdblib.dist
+- onlykey-agent
+- onlykey-agent.dist
+- python313Packages.libagent
+- python313Packages.libagent.dist
+- python313Packages.trezor-agent
+- python313Packages.trezor-agent.dist
+- python314Packages.libagent
+- python314Packages.libagent.dist
+- python314Packages.trezor-agent
+- python314Packages.trezor-agent.dist
+- trezor-agent
+- trezor-agent.dist
+
+  :white_check_mark: 8 packages built:
+
+- iocsearcher (python313Packages.iocsearcher)
+- iocsearcher.dist (python313Packages.iocsearcher.dist)
+- python313Packages.bech32
+- python313Packages.bech32.dist
+- python314Packages.bech32
+- python314Packages.bech32.dist
+- python314Packages.iocsearcher
+- python314Packages.iocsearcher.dist
