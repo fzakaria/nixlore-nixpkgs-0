@@ -1,13 +1,13 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] steelix: fix themes and grammars not being packaged
-Date: Sat, 06 Jun 2026 16:08:21 +0000
-Message-ID: <524953.rc3367800346@nixpkgs.nixlore.dev>
-In-Reply-To: <524953@nixpkgs.nixlore.dev>
-References: <524953@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jun 2026 19:22:59 +0000
+Message-ID: <524953.rc3368091466@nixpkgs.nixlore.dev>
+In-Reply-To: <524953.rc3367800346@nixpkgs.nixlore.dev>
+References: <524953@nixpkgs.nixlore.dev> <524953.rc3367800346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524953#discussion_r3367800346
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524953#discussion_r3368091466
+X-GitHub-Login: Ra77a3l3-jar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  cargoHash = "sha256-6bu8sIM4So3AbnHHYbh8uu+rEB4IjMQjDgh7/AkLQs0=";
 > +  steelix-unwrapped = rustPlatform.buildRustPackage (
 
-Why did you redefine this derivation with `rustBuildPackage` instead of `steelix-unwrapped = helix-unwrapped.overrideAttrs {...}`?
+`steelix-unwrapped = helix-unwrapped.overrideAttrs` doesn't work since `overrideAttrs` can't change cargoHash and the build was failing with a hash mismatch
