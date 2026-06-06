@@ -1,50 +1,24 @@
-From: "Nicholas Malcolm" <bubylou@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add bubylou
-Date: Sat, 06 Jun 2026 07:15:39 +0000
-Message-ID: <528680.patch.f4a29156bec3@nixpkgs.nixlore.dev>
-In-Reply-To: <528680@nixpkgs.nixlore.dev>
-References: <528680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] frankenphp: 1.12.3 -> 1.12.4
+Date: Sat, 06 Jun 2026 07:15:57 +0000
+Message-ID: <528681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528680/commits/f4a29156bec3a3761a8e49cc581806fce4489476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528681
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 67cb8deea1a62d5b13da4b5a90c9ea3091c5d3e3)
----
- maintainers/maintainer-list.nix          | 7 +++++++
- pkgs/by-name/vi/vintagestory/package.nix | 1 +
- 2 files changed, 8 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #527926.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 573961b9e211..0ffb3f3bd9ae 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4156,6 +4156,13 @@
-     githubId = 30717258;
-     name = "bubblepipe";
-   };
-+  bubylou = {
-+    email = "bubylou@pm.me";
-+    matrix = "@bubylou:matrix.org";
-+    github = "bubylou";
-+    githubId = 3878640;
-+    name = "Nicholas Malcolm";
-+  };
-   buckley310 = {
-     email = "sean.bck@gmail.com";
-     matrix = "@buckley310:matrix.org";
-diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
-index 6506abe69ead..c8828798bbbb 100644
---- a/pkgs/by-name/vi/vintagestory/package.nix
-+++ b/pkgs/by-name/vi/vintagestory/package.nix
-@@ -137,6 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
-       artturin
-       gigglesquid
-       dtomvan
-+      bubylou
-     ];
-     mainProgram = "vintagestory";
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528681
+base-commit: 3e0bc51c2bdb4cbf3a3e8927845a152056c56b6a
