@@ -1,47 +1,47 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "singhc7" <singhc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.oslo-metrics: 0.14.0 -> 0.16.0, fetch from github
-Date: Sat, 06 Jun 2026 20:53:35 +0000
-Message-ID: <528927.c4640329999@nixpkgs.nixlore.dev>
-In-Reply-To: <528927@nixpkgs.nixlore.dev>
-References: <528927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atmos: 1.194.1 -> 1.220.0
+Date: Sat, 06 Jun 2026 20:54:45 +0000
+Message-ID: <528939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528927#issuecomment-4640329999
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528939
+X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update to version 1.220.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 528927`
-Commit: [`36f78d2a1592613cfd7f626174a02599fe8c44b3`](https://github.com/NixOS/nixpkgs/commit/36f78d2a1592613cfd7f626174a02599fe8c44b3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/36f78d2a1592613cfd7f626174a02599fe8c44b3..pull/528927/head))
-Merge: [`88cbf04aefd214bfbacee537be709588b08d0176`](https://github.com/NixOS/nixpkgs/commit/88cbf04aefd214bfbacee537be709588b08d0176)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/27073543499
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.oslo-metrics
-- python314Packages.oslo-metrics
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.oslo-metrics
-- python314Packages.oslo-metrics
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.oslo-metrics
-- python314Packages.oslo-metrics
+GitHub: https://github.com/NixOS/nixpkgs/pull/528939
+base-commit: 8a81bb8bd112dcb86258ea813e1af097d5e433f0
