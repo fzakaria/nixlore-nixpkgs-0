@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf: only do LTO on linux
-Date: Sat, 06 Jun 2026 19:01:42 +0000
-Message-ID: <528887.c4640044514@nixpkgs.nixlore.dev>
-In-Reply-To: <528887@nixpkgs.nixlore.dev>
-References: <528887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/fwupd: allow fwupd-refresh user to refresh metadata via polkit
+Date: Sat, 06 Jun 2026 19:01:43 +0000
+Message-ID: <528894.merged.1780772503@nixpkgs.nixlore.dev>
+In-Reply-To: <528894@nixpkgs.nixlore.dev>
+References: <528894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528887#issuecomment-4640044514
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528894
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as fa709576e03955460696a68945607e5db3e492e9.
