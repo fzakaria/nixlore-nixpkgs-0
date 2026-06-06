@@ -1,55 +1,52 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.basiciw: migrate to pyproject
-Date: Sat, 06 Jun 2026 08:24:44 +0000
-Message-ID: <528702.c4637953488@nixpkgs.nixlore.dev>
-In-Reply-To: <528702@nixpkgs.nixlore.dev>
-References: <528702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cpe-search: 0.2.8 -> 0.2.9
+Date: Sat, 06 Jun 2026 08:24:48 +0000
+Message-ID: <528709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528702#issuecomment-4637953488
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528709
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/ra1nb0rn/cpe_search/compare/v0.2.8...v0.2.9
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelog: https://github.com/ra1nb0rn/cpe_search/blob/v0.2.9/CHANGELOG.md
 
-Command: `nixpkgs-review pr 528702`
-Commit: [`e1d51552ce58f327982b112846b9774aaad62d7b`](https://github.com/NixOS/nixpkgs/commit/e1d51552ce58f327982b112846b9774aaad62d7b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e1d51552ce58f327982b112846b9774aaad62d7b..pull/528702/head))
-Merge: [`9507d6bb1ab1b792ebb55498dd708db5d263e5d1`](https://github.com/NixOS/nixpkgs/commit/9507d6bb1ab1b792ebb55498dd708db5d263e5d1)
+## Things done
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27057098350
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- i3pystatus
-- i3pystatus.dist
-- python313Packages.basiciw
-- python313Packages.basiciw.dist
-- python314Packages.basiciw
-- python314Packages.basiciw.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- i3pystatus
-- i3pystatus.dist
-- python313Packages.basiciw
-- python313Packages.basiciw.dist
-- python314Packages.basiciw
-- python314Packages.basiciw.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/528709
+base-commit: 96a797e0e3a442ca9f1c198ace5db453e7095fe4
