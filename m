@@ -1,22 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minimal-bootstrap.gnumake-musl: fix build
-Date: Sat, 06 Jun 2026 14:06:20 +0000
-Message-ID: <528802.r4442838848@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jun 2026 14:06:38 +0000
+Message-ID: <528802.closed.1780754798@nixpkgs.nixlore.dev>
 In-Reply-To: <528802@nixpkgs.nixlore.dev>
 References: <528802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528802#pullrequestreview-4442838848
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528802
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but 885 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto cbb5cf358f50aa6acc9efd6113b7bcfbc352cd73 566982b70a67723ec4ff8deef85b794f4242405c
-  git push --force-with-lease
-  ```
+Closed without merging.
