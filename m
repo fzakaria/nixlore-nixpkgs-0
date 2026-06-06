@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] kavita: 0.8.8.3 -> 0.9.0.2
-Date: Sat, 06 Jun 2026 21:31:00 +0000
-Message-ID: <528952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kavita: fix update-script for by-name
+Date: Sat, 06 Jun 2026 21:31:01 +0000
+Message-ID: <528952.patch.ffff8775afff@nixpkgs.nixlore.dev>
+In-Reply-To: <528952@nixpkgs.nixlore.dev>
+References: <528952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528952/commits/ffff8775afff987b3a05938089967ee44d9dbc65
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #515309.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d1b42099abfe45b694226883fc75c10dd3f7dc5d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/528952
-base-commit: 20872773637de0b44f7ac04cde2098db1286e6d5
+ pkgs/by-name/ka/kavita/update.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ka/kavita/update.sh b/pkgs/by-name/ka/kavita/update.sh
+index c2d793dc5e3f..ea0b3ea73886 100755
+--- a/pkgs/by-name/ka/kavita/update.sh
++++ b/pkgs/by-name/ka/kavita/update.sh
+@@ -14,7 +14,7 @@ popd
+ update-source-version kavita "$latest_version"
+ 
+ pushd "$(dirname "${BASH_SOURCE[0]}")"
+-sed -E 's#\bnpmDepsHash = ".*?"#npmDepsHash = "'"$npmDepsHash"'"#' -i default.nix
++sed -E 's#\bnpmDepsHash = ".*?"#npmDepsHash = "'"$npmDepsHash"'"#' -i package.nix
+ popd
+ 
+ $(nix-build -A kavita.backend.fetch-deps --no-out-link)
