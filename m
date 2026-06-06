@@ -1,95 +1,117 @@
 From: "Joanes Grandjean" <jo@swissisland.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pandas-flavor: init at 0.8.1
-Date: Sat, 06 Jun 2026 12:38:12 +0000
-Message-ID: <528779.patch.45873f101e90@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pingouin: init at 0.6.1
+Date: Sat, 06 Jun 2026 12:38:13 +0000
+Message-ID: <528779.patch.c67d9af39c06@nixpkgs.nixlore.dev>
 In-Reply-To: <528779@nixpkgs.nixlore.dev>
 References: <528779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528779/commits/45873f101e90d34929e85b20fdcf073942acf6bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528779/commits/c67d9af39c06e47bd4fe123dc3024afac2098fb2
 X-GitHub-Login: grandjeanlab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pandas-flavor/default.nix  | 56 +++++++++++++++++++
+ .../python-modules/pingouin/default.nix       | 78 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/pandas-flavor/default.nix
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pingouin/default.nix
 
-diff --git a/pkgs/development/python-modules/pandas-flavor/default.nix b/pkgs/development/python-modules/pandas-flavor/default.nix
+diff --git a/pkgs/development/python-modules/pingouin/default.nix b/pkgs/development/python-modules/pingouin/default.nix
 new file mode 100644
-index 000000000000..348165127325
+index 000000000000..1eee74083fac
 --- /dev/null
-+++ b/pkgs/development/python-modules/pandas-flavor/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/pingouin/default.nix
+@@ -0,0 +1,78 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  # build-system
-+  setuptools-scm,
++  setuptools,
 +
 +  # test framework
 +  pytestCheckHook,
-+  pytest-cov-stub,
 +
 +  # dependencies
++  matplotlib,
++  numpy,
 +  pandas,
-+  xarray,
++  pandas-flavor,
++  scikit-learn,
++  scipy,
++  seaborn,
++  statsmodels,
++  tabulate,
++
++  # optional dependencies
++  mpmath,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pandas-flavor";
-+  version = "0.8.1";
++  pname = "pingouin";
++  version = "0.6.1";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "pyjanitor-devs";
-+    repo = "pandas_flavor";
++    owner = "raphaelvallat";
++    repo = "pingouin";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-c1pHH8vQOl1qicJJCVGuQoPbJp9uK03KDVr+rJWByhY=";
++    hash = "sha256-22nVAw6qbYwumwVJr/ZZD2HSpgD+9onnMe/hULjQHZI=";
 +  };
 +
 +  build-system = [
-+    setuptools-scm
++    setuptools
 +  ];
 +
 +  dependencies = [
++    matplotlib
++    numpy
 +    pandas
-+    xarray
++    pandas-flavor
++    scikit-learn
++    scipy
++    seaborn
++    statsmodels
++    tabulate
 +  ];
++
++  passthru.optional-dependencies = {
++    extras = [
++      mpmath
++    ];
++  };
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest-cov-stub
-+  ];
++  ]
++  ++ finalAttrs.passthru.optional-dependencies.extras;
 +
 +  pythonImportsCheck = [
-+    "pandas_flavor"
++    "pingouin"
 +  ];
 +
 +  meta = {
-+    description = "The easy way to write your own flavor of Pandas";
-+    homepage = "https://github.com/pyjanitor-devs/pandas_flavor";
-+    changelog = "https://github.com/pyjanitor-devs/pandas_flavor/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
++    description = "Statistical package in Python based on Pandas";
++    homepage = "https://github.com/raphaelvallat/pingouin";
++    changelog = "https://github.com/raphaelvallat/pingouin/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ grandjeanlab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 99e3fab63d9b..9b6cfca8e30c 100644
+index 9b6cfca8e30c..fdf2d60b4855 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12257,6 +12257,8 @@ self: super: with self; {
+@@ -12712,6 +12712,8 @@ self: super: with self; {
  
-   pandas-datareader = callPackage ../development/python-modules/pandas-datareader { };
+   ping3 = callPackage ../development/python-modules/ping3 { };
  
-+  pandas-flavor = callPackage ../development/python-modules/pandas-flavor { };
++  pingouin = callPackage ../development/python-modules/pingouin { };
 +
-   pandas-stubs = callPackage ../development/python-modules/pandas-stubs { };
+   pinocchio = callPackage ../development/python-modules/pinocchio { inherit (pkgs) pinocchio; };
  
-   pandas-ta = callPackage ../development/python-modules/pandas-ta { };
+   pins = callPackage ../development/python-modules/pins { };
