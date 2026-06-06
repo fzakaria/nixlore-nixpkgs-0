@@ -1,33 +1,54 @@
-From: "Gabriel Soldani" <gabriel@gabrielsoldani.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chatgpt: 1.2026.048 -> 1.2026.119
-Date: Sat, 06 Jun 2026 20:45:53 +0000
-Message-ID: <528937.patch.4c1ecd939bd6@nixpkgs.nixlore.dev>
-In-Reply-To: <528937@nixpkgs.nixlore.dev>
-References: <528937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.wandb: 0.27.1 -> 0.27.2
+Date: Sat, 06 Jun 2026 20:46:13 +0000
+Message-ID: <528938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528937/commits/4c1ecd939bd63b6d406cfe7d3d9d4052e8dfd1fa
-X-GitHub-Login: gabrielsoldani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528938
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chatgpt/source.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ch/chatgpt/source.nix b/pkgs/by-name/ch/chatgpt/source.nix
-index 30fe580a11f0..722c0470785d 100644
---- a/pkgs/by-name/ch/chatgpt/source.nix
-+++ b/pkgs/by-name/ch/chatgpt/source.nix
-@@ -1,7 +1,7 @@
- {
--  version = "1.2026.048";
-+  version = "1.2026.119";
-   src = {
--    url = "https://persistent.oaistatic.com/sidekick/public/ChatGPT_Desktop_public_1.2026.048_1771630681.dmg";
--    hash = "sha256-6V3H0sA9dlLa/FygZrOO9FqjSVsVgkdH1ZAYLdbET9U=";
-+    url = "https://persistent.oaistatic.com/sidekick/public/ChatGPT_Desktop_public_1.2026.119_1780053722.dmg";
-+    hash = "sha256-2RNQ7KS/Bf1boJHpC5qWNdFsWf+NoOVlXqZVEUf7Kh0=";
-   };
- }
+## Things done
+
+Diff: https://github.com/wandb/wandb/compare/v0.27.1...v0.27.2
+Changelog: https://github.com/wandb/wandb/blob/v0.27.2/CHANGELOG.md
+
+cc @samuela
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528938
+base-commit: 8d6004ab5821cb38ad2aac4eb4e7fe87ded45ffe
