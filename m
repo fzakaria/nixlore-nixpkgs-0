@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fleet-{desktop,orbit}: init at 1.55.0
-Date: Sat, 06 Jun 2026 21:08:34 +0000
-Message-ID: <525702.rc3368237404@nixpkgs.nixlore.dev>
-In-Reply-To: <525702.patch.b2a077778ebe@nixpkgs.nixlore.dev>
-References: <525702@nixpkgs.nixlore.dev> <525702.patch.b2a077778ebe@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jun 2026 21:09:21 +0000
+Message-ID: <525702.rc3368238191@nixpkgs.nixlore.dev>
+In-Reply-To: <525702.patch.7e52e1b78e19@nixpkgs.nixlore.dev>
+References: <525702@nixpkgs.nixlore.dev> <525702.patch.7e52e1b78e19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525702#discussion_r3368237404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525702#discussion_r3368238191
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/fleet-orbit/0001-orbit-nixos.patch b/pkgs/by-name/fl/fleet-orbit/0001-orbit-nixos.patch
-> @@ -0,0 +1,60 @@
-> [...]
-> ++		"#!/bin/zsh":              "#!/run/current-system/sw/bin/zsh",
-> ++		"#!/usr/bin/env bash":     "#!/run/current-system/sw/bin/bash",
-> ++		"#!/usr/bin/env sh":       "#!/run/current-system/sw/bin/sh",
-> ++		"#!/usr/bin/env zsh":      "#!/run/current-system/sw/bin/zsh",
-> ++		"#!/usr/bin/python":       "#!/run/current-system/sw/bin/python",
-> ++		"#!/usr/bin/python3":      "#!/run/current-system/sw/bin/python3",
-> ++		"#!/usr/bin/env python":   "#!/run/current-system/sw/bin/python",
-> ++		"#!/usr/bin/env python3":  "#!/run/current-system/sw/bin/python3",
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -1242,6 +1242,7 @@ in
+>    openvswitch = runTest ./openvswitch.nix;
+>    optee = runTestOn [ "aarch64-linux" ] ./optee.nix;
+>    orangefs = runTest ./orangefs.nix;
+> +  orbit = handleTestOn [ "x86_64-linux" ] ./orbit.nix { };
 
-/usr/bin/env should work the same on nixos as on other distros.
+Please use runTestOn instead
