@@ -1,60 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.smg-grpc-servicer: init at 0.5.3
-Date: Sat, 06 Jun 2026 09:55:38 +0000
-Message-ID: <528443.c4638182256@nixpkgs.nixlore.dev>
-In-Reply-To: <528443@nixpkgs.nixlore.dev>
-References: <528443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fugit2-nvim: add gpgme as runtimeDeps
+Date: Sat, 06 Jun 2026 09:58:56 +0000
+Message-ID: <528513.c4638189773@nixpkgs.nixlore.dev>
+In-Reply-To: <528513@nixpkgs.nixlore.dev>
+References: <528513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528443#issuecomment-4638182256
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528513#issuecomment-4638189773
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 528443`
-Commit: `c32084fc1df29bd058f3383df94ab8cbc44377f9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.smg-grpc-proto
-- python313Packages.smg-grpc-servicer
-- python314Packages.smg-grpc-proto
-- python314Packages.smg-grpc-servicer
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.smg-grpc-proto
-- python313Packages.smg-grpc-servicer
-- python314Packages.smg-grpc-proto
-- python314Packages.smg-grpc-servicer
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.smg-grpc-proto
-- python313Packages.smg-grpc-servicer
-- python314Packages.smg-grpc-proto
-- python314Packages.smg-grpc-servicer
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.smg-grpc-proto
-- python313Packages.smg-grpc-servicer
-- python314Packages.smg-grpc-proto
-- python314Packages.smg-grpc-servicer
+It's odd. It worked before. I don't know when it broke. I'm gonna investigate it.
