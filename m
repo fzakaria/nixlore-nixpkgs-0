@@ -1,42 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper, gcc, gnat, gnat-bootstrap: fix GCC 13 and GNAT 13/14/15 builds on darwin
-Date: Sat, 06 Jun 2026 07:22:32 +0000
-Message-ID: <522847.c4637809067@nixpkgs.nixlore.dev>
-In-Reply-To: <522847@nixpkgs.nixlore.dev>
-References: <522847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splayer: 3.0.0 -> 3.0.0-beta.9
+Date: Sat, 06 Jun 2026 17:42:25 +0000
+Message-ID: <522701.closed.1780767745@nixpkgs.nixlore.dev>
+In-Reply-To: <522701@nixpkgs.nixlore.dev>
+References: <522701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522847#issuecomment-4637809067
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522701
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zinzilulo If you have free time, would you be able to help me with something? I'm trying to get `gprbuild` running on darwin with the newly fixed gnat compiler. Specifically, the `gnatPackages.gprbuild-boot` package doesn't seem to run correctly. Sometimes it infinitely hangs, other times it crashes with errors like this:
-```
-GPRBUILD Pro 18.0w (19940713) (arm64-apple-darwin)
-Copyright (C) 2004-2016, AdaCore
- 6 lines: No errors
-TMPDIR = "/private/tmp/nix-shell.TFymLc/GPR.52924"
-/nix/store/76pn62nrgg9v4kgj5hi8v9kv73w13v85-gprbuild-boot-25.0.0/bin/gprconfig --batch -o /private/tmp/nix-shell.TFymLc/GPR.52924/GNAT-TEMP-000001.TMP --target=arm-darwin --fallback-targets --config=ada,,,,
-
-raised STORAGE_ERROR : stack overflow
-Checking configuration /private/tmp/nix-shell.TFymLc/GPR.52924/GNAT-TEMP-000001.TMP
-
-==============Messages for file: /private/tmp/nix-shell.TFymLc/GPR.52924/GNAT-TEMP-000001.TMP
-     1.
-        |
-        >>> "project" expected
-
- 6 lines: 1 error
-gprbuild: processing of configuration project "/private/tmp/nix-shell.TFymLc/GPR.52924/GNAT-TEMP-000001.TMP" failed
-```
-This error came from me patching out the `2> /dev/null` in the gnatbuild calls in the configure script of `gnat15Packages.xmlada`, and then running it. It seems that something is wrong with the compiler, but it correctly builds and runs `ghdl-llvm` on the same platform, albeit with some linker warnings at runtime:
-```
-<snip>
-ld: warning: object file (/nix/store/ig6x6w9nxldaj3rzd56mm6mfx2qw0590-ghdl-llvm-6.0.0/lib/ghdl/ieee/v93/numeric_std.o) was built for newer macOS version (15.0) than being linked (14.0)
-<snip>
-ld: warning: could not create compact unwind for _grt__avhpi__indexed_names_by_index: does not use standard frame
-<snip>
-```
-Do you have any thoughts, do you think this might be related to the requirement that we build gnat with `apple-sdk_15`, or is it maybe something else?
+Closed without merging.
