@@ -1,30 +1,29 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fugit2-nvim: add gpgme as runtimeDeps
-Date: Sat, 06 Jun 2026 08:14:01 +0000
-Message-ID: <528513.rc3366967910@nixpkgs.nixlore.dev>
-In-Reply-To: <528513.patch.36310c6d3609@nixpkgs.nixlore.dev>
-References: <528513@nixpkgs.nixlore.dev> <528513.patch.36310c6d3609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: 3.19.0 -> 3.20.0
+Date: Sat, 06 Jun 2026 08:29:59 +0000
+Message-ID: <528096.c4637964497@nixpkgs.nixlore.dev>
+In-Reply-To: <528096@nixpkgs.nixlore.dev>
+References: <528096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528513#discussion_r3366967910
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528096#issuecomment-4637964497
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -1502,11 +1504,15 @@ assertNoAdditions {
-> [...]
->      # Patch libgit2 library dependency
-> +    # Patch gpgme path
->      postPatch = ''
->        substituteInPlace lua/fugit2/core/libgit2.lua \
->          --replace-fail \
->          'M.library_path = "libgit2"' \
->          'M.library_path = "${lib.getLib libgit2}/lib/libgit2${stdenv.hostPlatform.extensions.sharedLibrary}"'
-> +        --replace-fail \
+@aaronjheng wants to merge this PR.
 
-```suggestion
-        'M.library_path = "${lib.getLib libgit2}/lib/libgit2${stdenv.hostPlatform.extensions.sharedLibrary}"' \
-        --replace-fail \
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
