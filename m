@@ -1,19 +1,24 @@
-From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] usbmuxd: 1.1.1+date=2023-05-05 -> 1.1.1+date=2025-12-06
-Date: Wed, 03 Jun 2026 16:25:42 +0000
-Message-ID: <468076.c4614549424@nixpkgs.nixlore.dev>
-In-Reply-To: <468076@nixpkgs.nixlore.dev>
-References: <468076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neocities-deploy: init at 0.1.21
+Date: Sat, 06 Jun 2026 01:37:33 +0000
+Message-ID: <468347.rc3366263089@nixpkgs.nixlore.dev>
+In-Reply-To: <468347.patch.66f668b418ec@nixpkgs.nixlore.dev>
+References: <468347@nixpkgs.nixlore.dev> <468347.patch.66f668b418ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468076#issuecomment-4614549424
-X-GitHub-Login: samueldr-at-cyberus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468347#discussion_r3366263089
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change solves CVE-2025-66004 for `usbmuxd`
+> diff --git a/pkgs/by-name/ne/neocities-deploy/package.nix b/pkgs/by-name/ne/neocities-deploy/package.nix
+> @@ -0,0 +1,25 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +}:
+> +rustPlatform.buildRustPackage rec {
 
- - https://bugzilla.opensuse.org/show_bug.cgi?id=1254302
- - https://github.com/libimobiledevice/usbmuxd/issues/272
- - https://github.com/libimobiledevice/usbmuxd/commit/3ded00c9985a5108cfc7591a309f9a23d57a8cba
+you would use finalAttrs instead
