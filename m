@@ -1,17 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lasuite-docs{,-frontend,-collaboration-server}: 5.2.0 -> 5.2.1
-Date: Sat, 06 Jun 2026 22:38:33 +0000
-Message-ID: <528871.r4443956975@nixpkgs.nixlore.dev>
-In-Reply-To: <528871@nixpkgs.nixlore.dev>
-References: <528871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sftpgo-plugin-auth: 1.0.14 -> 1.0.15
+Date: Sat, 06 Jun 2026 22:43:21 +0000
+Message-ID: <528948.r4443961874@nixpkgs.nixlore.dev>
+In-Reply-To: <528948@nixpkgs.nixlore.dev>
+References: <528948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528871#pullrequestreview-4443956975
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528948#pullrequestreview-4443961874
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Tested locally. Builds and runs.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: connor-grady <connor-grady@users.noreply.github.com>
