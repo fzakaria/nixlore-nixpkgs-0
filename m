@@ -1,19 +1,32 @@
-From: "Keruspe" <Keruspe@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpaste:_45.3_=E2=86=92_45.5?=
-Date: Sat, 06 Jun 2026 11:56:08 +0000
-Message-ID: <526489.c4638458695@nixpkgs.nixlore.dev>
-In-Reply-To: <526489@nixpkgs.nixlore.dev>
-References: <526489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] update nixos/hardware.fw-fanctrl + package fw-fanctrl
+Date: Sat, 06 Jun 2026 12:45:03 +0000
+Message-ID: <526318.c4638617536@nixpkgs.nixlore.dev>
+In-Reply-To: <526318@nixpkgs.nixlore.dev>
+References: <526318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526489#issuecomment-4638458695
-X-GitHub-Login: Keruspe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526318#issuecomment-4638617536
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar 45.6 is substantially larger indeed. 45.4 and 45.5 were classical maintenance releases while 45.6 is focused at back porting a series of mostly bugfixes from master for long overdue issues.
+## `nixpkgs-review` result
 
-Another look is always greatly appreciated, thanks! Note that I would never push unreviewed LLM things, in this context they merely got used as macro-expansion tools or linters.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-WRT the commit you linked, as a distribution packager myself, I couldn't agree more on the WTF part. I do not understand either why would Debian require this to be explicitly listed, but then... nothing surprises me anymore with Debian, and I don't think it hurts anything
+Command: `nixpkgs-review pr 526318`
+Commit: `125027993276965d8524147a5629d19df6897bc5`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- fw-fanctrl
