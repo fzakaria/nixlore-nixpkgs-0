@@ -1,46 +1,33 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.bottleneck: modernize
+Subject: [PATCH 1/1] vscode-extensions.dart-code.flutter: 3.134.0 -> 3.136.0
 Date: Sat, 06 Jun 2026 15:10:23 +0000
-Message-ID: <528833.patch.dd6067b1f2d8@nixpkgs.nixlore.dev>
-In-Reply-To: <528833@nixpkgs.nixlore.dev>
-References: <528833@nixpkgs.nixlore.dev>
+Message-ID: <528834.patch.bd9fecab9182@nixpkgs.nixlore.dev>
+In-Reply-To: <528834@nixpkgs.nixlore.dev>
+References: <528834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528833/commits/dd6067b1f2d8089f6967b8d05b995ec378480368
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528834/commits/bd9fecab918245e313e47b3a2ec6d79f1b009d37
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bottleneck/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bottleneck/default.nix b/pkgs/development/python-modules/bottleneck/default.nix
-index 3cbb5cf32d27..0fc0f176ea4e 100644
---- a/pkgs/development/python-modules/bottleneck/default.nix
-+++ b/pkgs/development/python-modules/bottleneck/default.nix
-@@ -9,13 +9,15 @@
-   python,
- }:
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 0c4749f7a520..84d0232d006c 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1215,8 +1215,8 @@ let
+         mktplcRef = {
+           name = "flutter";
+           publisher = "dart-code";
+-          version = "3.134.0";
+-          hash = "sha256-wWANxBh9Tg3VkfbcrR0NgOIC8cpeZJCNfOevT7E4zKY=";
++          version = "3.136.0";
++          hash = "sha256-RK493qHjEK/k8oy/OIzO3bvNnFo+ZftQhZMIAmBCaJk=";
+         };
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "bottleneck";
-   version = "1.6.0";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-Ao1G7ksCWtmrTXmSQROBb4JfYrF7h8nh0NjOFEpKDjE=";
-   };
- 
-@@ -41,4 +43,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd2;
-     maintainers = [ ];
-   };
--}
-+})
+         meta.license = lib.licenses.mit;
