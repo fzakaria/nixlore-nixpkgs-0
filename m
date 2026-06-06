@@ -1,21 +1,29 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.136.0 -> 0.137.0
-Date: Sat, 06 Jun 2026 05:15:15 +0000
-Message-ID: <528330.c4637493885@nixpkgs.nixlore.dev>
-In-Reply-To: <528330@nixpkgs.nixlore.dev>
-References: <528330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] prl-tools: 26.3.2-57398 -> 26.3.3-57507
+Date: Sat, 06 Jun 2026 06:19:33 +0000
+Message-ID: <528497.c4637656413@nixpkgs.nixlore.dev>
+In-Reply-To: <528497@nixpkgs.nixlore.dev>
+References: <528497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528330#issuecomment-4637493885
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528497#issuecomment-4637656413
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@delafthi Quick question regarding the Transparency section of the new automation/AI policy:
+@codgician wants to merge this PR.
 
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#transparency
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: codgician is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: codgician is a maintainer of all touched packages on the release-26.05 branch.
 
-The policy states that LLM-assisted commits should use an `Assisted-by:` trailer and that `Co-authored-by` does not satisfy that requirement.
-
-This commit only contains `Co-Authored-By: Claude Opus 4.8` — should that be replaced with `Assisted-by:`, or should both trailers be used together?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
