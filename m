@@ -1,42 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libde265: 1.1.0 -> 1.1.1
-Date: Sun, 07 Jun 2026 17:05:08 +0000
-Message-ID: <529200.patch.80edf6a63022@nixpkgs.nixlore.dev>
-In-Reply-To: <529200@nixpkgs.nixlore.dev>
-References: <529200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.05.23.02 -> 26.06.06.03
+Date: Sun, 07 Jun 2026 17:06:47 +0000
+Message-ID: <529199.r4445482517@nixpkgs.nixlore.dev>
+In-Reply-To: <529199@nixpkgs.nixlore.dev>
+References: <529199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529200/commits/80edf6a63022180fcf57ad25c4255dfefda2f65c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529199#pullrequestreview-4445482517
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/strukturag/libde265/compare/v1.1.0...v1.1.1
+Approved.
 
-Changelog: https://github.com/strukturag/libde265/releases/tag/v1.1.1
----
- pkgs/by-name/li/libde265/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libde265/package.nix b/pkgs/by-name/li/libde265/package.nix
-index 80293886a1e1..771b9e336634 100644
---- a/pkgs/by-name/li/libde265/package.nix
-+++ b/pkgs/by-name/li/libde265/package.nix
-@@ -15,14 +15,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.1.0";
-+  version = "1.1.1";
-   pname = "libde265";
- 
-   src = fetchFromGitHub {
-     owner = "strukturag";
-     repo = "libde265";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QhBi23HttVdIJCueSeKj3ZKwqX1iFcuAX7GmnMRCyN8=";
-+    hash = "sha256-ZHfPC86oylqt2bwWMJRWVjdMEEmX6UOKR7XkR0HPyok=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
