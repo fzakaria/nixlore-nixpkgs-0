@@ -1,43 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-mutants: 27.0.0 -> 27.1.0
-Date: Sun, 07 Jun 2026 16:47:21 +0000
-Message-ID: <529193.patch.cb755e62246a@nixpkgs.nixlore.dev>
-In-Reply-To: <529193@nixpkgs.nixlore.dev>
-References: <529193@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/61] nixosTests.systemd-initrd-luks-fido2: don't rely on autoFormat
+Date: Sun, 07 Jun 2026 16:47:22 +0000
+Message-ID: <529192.patch.2787b874601d@nixpkgs.nixlore.dev>
+In-Reply-To: <529192@nixpkgs.nixlore.dev>
+References: <529192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529193/commits/cb755e62246aea5d83102c8bbb49e990a06eecc8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/2787b874601d88e5b44754b7a6607f7e44cb60e7
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 158e2741f2a0a14ecf028ad0a58abd994d8a03e0)
+b5611f96b6e1 dropped the patch that originally made this work,
+fix the test in the same way as what was done in b13891782fde.
 ---
- pkgs/by-name/ca/cargo-mutants/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/systemd-initrd-luks-fido2.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ca/cargo-mutants/package.nix b/pkgs/by-name/ca/cargo-mutants/package.nix
-index 3ace6c52e066..2471dc7d9024 100644
---- a/pkgs/by-name/ca/cargo-mutants/package.nix
-+++ b/pkgs/by-name/ca/cargo-mutants/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/nixos/tests/systemd-initrd-luks-fido2.nix b/nixos/tests/systemd-initrd-luks-fido2.nix
+index 783b9d7426e7..3c191dcbf509 100644
+--- a/nixos/tests/systemd-initrd-luks-fido2.nix
++++ b/nixos/tests/systemd-initrd-luks-fido2.nix
+@@ -38,7 +38,6 @@
+           };
+         };
+         virtualisation.rootDevice = "/dev/mapper/cryptroot";
+-        virtualisation.fileSystems."/".autoFormat = true;
+       };
+     };
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-mutants";
--  version = "27.0.0";
-+  version = "27.1.0";
+@@ -52,6 +51,8 @@
+       # Create encrypted volume
+       machine.wait_for_unit("multi-user.target")
+       machine.succeed("echo -n supersecret | cryptsetup luksFormat -q --iter-time=1 /dev/vdb -")
++      machine.succeed("echo -n supersecret | cryptsetup luksOpen   -q               /dev/vdb cryptroot")
++      machine.succeed("mkfs.ext4 /dev/mapper/cryptroot")
+       machine.succeed("PASSWORD=supersecret SYSTEMD_LOG_LEVEL=debug systemd-cryptenroll --fido2-device=auto /dev/vdb |& systemd-cat")
  
-   src = fetchFromGitHub {
-     owner = "sourcefrog";
-     repo = "cargo-mutants";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ctbX5xoxmZzyvwJByDC7f71CLtpn8IkZTXTSdjXf25U=";
-+    hash = "sha256-XPcxKBHTwLqHG67d/JNrCBC19DCnLyvLqj26v5MjHvM=";
-   };
- 
--  cargoHash = "sha256-+z2QSvSxKIt2giQYVcSOEqHvsUuLnxE2HqkA13W9KhY=";
-+  cargoHash = "sha256-zKbw73lnOhgjSiCiXezo71S/9DaNfe7HII0QwUADrFA=";
- 
-   # too many tests require internet access
-   doCheck = false;
+       # Boot from the encrypted disk
