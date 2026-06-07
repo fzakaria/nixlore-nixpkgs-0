@@ -1,45 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "WiredMic" <WiredMic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mycelium: 0.7.9 -> 0.7.10
-Date: Sun, 07 Jun 2026 10:27:01 +0000
-Message-ID: <529096.patch.bd6c03e3e2ac@nixpkgs.nixlore.dev>
-In-Reply-To: <529096@nixpkgs.nixlore.dev>
-References: <529096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-poral: remove broken NIX_XDG_DESKTOP_PORTAL_DIR patch
+Date: Sun, 07 Jun 2026 10:30:28 +0000
+Message-ID: <529088.c4642219219@nixpkgs.nixlore.dev>
+In-Reply-To: <529088@nixpkgs.nixlore.dev>
+References: <529088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529096/commits/bd6c03e3e2acd0d6190c419d41609d9196bb4b08
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529088#issuecomment-4642219219
+X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 928fb033dbfe6b748cbab1bc4fb91df19540657d)
----
- pkgs/by-name/my/mycelium/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/my/mycelium/package.nix b/pkgs/by-name/my/mycelium/package.nix
-index ad20602e7c27..b3fd2608f9d1 100644
---- a/pkgs/by-name/my/mycelium/package.nix
-+++ b/pkgs/by-name/my/mycelium/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mycelium";
--  version = "0.7.9";
-+  version = "0.7.10";
- 
-   sourceRoot = "${finalAttrs.src.name}/myceliumd";
- 
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "threefoldtech";
-     repo = "mycelium";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-YQq8lW+F/c92884XqUOw1XeNK6bL1EEkSyNJzj0OKLo=";
-+    hash = "sha256-lKhq0+mymon6Xu82CSF96Kys1XSOpV/J+nwVywnUur4=";
-   };
- 
--  cargoHash = "sha256-Ctg5c88i/fn5AJNoAaEJ90HaKooAAQgflrA0mbHAaDU=";
-+  cargoHash = "sha256-heHR/iR5OUctvXh6HUpfrJtoKeziY6bqT0vkXPOEjIU=";
- 
-   nativeBuildInputs = [ versionCheckHook ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529088`
+Commit: `fc95b5a4079bd36a335fb031da0dc88d21e80508`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 20 packages built:
+
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-gsettings-overrides
+- budgie-systemmonitor-applet
+- budgie-user-indicator-redux
+- eloquent
+- field-monitor
+- fractal
+- streamcontroller
+- wemeet
+- xdg-desktop-portal
+- xdg-desktop-portal-gnome
+- xdg-desktop-portal-gtk
+- xdg-desktop-portal-luminous
+- xdg-desktop-portal-phosh
+- xdg-desktop-portal-shana
+- xdg-desktop-portal-termfilechooser
+- xdg-desktop-portal-xapp
