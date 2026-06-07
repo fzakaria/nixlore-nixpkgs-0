@@ -1,17 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysnmplib: disable on python >=3.12
-Date: Sat, 06 Jun 2026 12:03:54 +0000
-Message-ID: <492283.c4638488536@nixpkgs.nixlore.dev>
-In-Reply-To: <492283@nixpkgs.nixlore.dev>
-References: <492283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scanservjs: package the backend with the frontend
+Date: Sun, 07 Jun 2026 16:36:34 +0000
+Message-ID: <492318.rc3369711010@nixpkgs.nixlore.dev>
+In-Reply-To: <492318.patch.ce48d7f109ab@nixpkgs.nixlore.dev>
+References: <492318@nixpkgs.nixlore.dev> <492318.patch.ce48d7f109ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492283#issuecomment-4638488536
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492318#discussion_r3369711010
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be fine with yanking it. The only reverse dependency is blocksat-cli owned by @prusnak.
+> diff --git a/nixos/modules/services/hardware/scanservjs.nix b/nixos/modules/services/hardware/scanservjs.nix
+> @@ -71,15 +69,17 @@ in
+> [...]
+> +            type = lib.types.str;
+> +            description = "The IP to listen on.";
+> +            default = "127.0.0.1";
+> +          };
+> +          port = lib.mkOption {
+> +            type = lib.types.port;
+> +            description = "The port to listen on.";
+> +            default = 8080;
 
-Python 3.12 is fairly old, and we won't guarantee the package set keeps working at all cost.
+Isn't all of this just formatting changes? (Please don't mix formatting changes with functional ones.)
