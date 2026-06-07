@@ -1,113 +1,202 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] gamehub: drop
-Date: Sun, 07 Jun 2026 22:46:35 +0000
-Message-ID: <529295.patch.5d191f25c869@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] glom: drop
+Date: Sun, 07 Jun 2026 22:46:36 +0000
+Message-ID: <529295.patch.c3f3d49ff555@nixpkgs.nixlore.dev>
 In-Reply-To: <529295@nixpkgs.nixlore.dev>
 References: <529295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529295/commits/5d191f25c869b1a9aecf4637ec5234bbb28a90e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529295/commits/c3f3d49ff555948543117eee3449632665bb1a6c
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GameHub has been archived upstream since April 2025, and hadn't gotten
-commits before that since May 2022. It has been broken in Nixpkgs for
-some months due to the webkitgtk 4.0 removal. Other than its init PR, it
-has had no changes in Nixpkgs other than treewides, so this seems
-compelely fine to drop.
+glom has been archived upstream, and hasn't otherwise received code
+changes since 2020. It transitively depends on the insecure libsoup 2.4
+via libepc, so we drop it as part of that removal effort.
 ---
- pkgs/by-name/ga/gamehub/package.nix | 70 -----------------------------
- pkgs/top-level/aliases.nix          |  1 +
- 2 files changed, 1 insertion(+), 70 deletions(-)
- delete mode 100644 pkgs/by-name/ga/gamehub/package.nix
+ pkgs/by-name/gl/glom/package.nix | 161 -------------------------------
+ pkgs/top-level/aliases.nix       |   1 +
+ 2 files changed, 1 insertion(+), 161 deletions(-)
+ delete mode 100644 pkgs/by-name/gl/glom/package.nix
 
-diff --git a/pkgs/by-name/ga/gamehub/package.nix b/pkgs/by-name/ga/gamehub/package.nix
+diff --git a/pkgs/by-name/gl/glom/package.nix b/pkgs/by-name/gl/glom/package.nix
 deleted file mode 100644
-index c5f3ede58a80..000000000000
---- a/pkgs/by-name/ga/gamehub/package.nix
+index 7b734670b04d..000000000000
+--- a/pkgs/by-name/gl/glom/package.nix
 +++ /dev/null
-@@ -1,70 +0,0 @@
+@@ -1,161 +0,0 @@
 -{
--  stdenv,
 -  lib,
--  fetchFromGitHub,
--  meson,
--  ninja,
--  vala,
+-  stdenv,
+-  fetchurl,
 -  pkg-config,
--  desktop-file-utils,
--  glib,
+-  autoconf,
+-  automake,
+-  libtool,
+-  mm-common,
+-  intltool,
+-  itstool,
+-  doxygen,
+-  graphviz,
+-  makeFontsConf,
+-  freefont_ttf,
+-  boost,
+-  libxmlxx3,
+-  libxslt,
+-  libgdamm,
+-  libarchive,
+-  libepc,
+-  python311,
+-  python3,
+-  ncurses,
+-  glibmm,
 -  gtk3,
--  glib-networking,
--  libgee,
--  libsoup_2_4,
--  json-glib,
--  sqlite,
--  # webkitgtk_4_0,
--  libmanette,
--  libxtst,
+-  openssl,
+-  gtkmm3,
+-  goocanvasmm2,
+-  evince,
+-  isocodes,
+-  gtksourceview,
+-  gtksourceviewmm,
+-  postgresql,
+-  gobject-introspection,
+-  yelp-tools,
 -  wrapGAppsHook3,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "GameHub";
--  version = "0.16.3-2";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "glom";
+-  version = "1.32.0";
 -
--  src = fetchFromGitHub {
--    owner = "tkashkin";
--    repo = "GameHub";
--    rev = "${version}-master";
--    hash = "sha256-dBGzXwDO9BvnEIcdfqlGnMzUdBqaVA96Ds0fY6eukes=";
+-  outputs = [
+-    "out"
+-    "lib"
+-    "dev"
+-    "doc"
+-    "devdoc"
+-  ];
+-
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/glom/${lib.versions.majorMinor finalAttrs.version}/glom-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-U78gfryoLFY7nme86XdFmhfn/ZTjXCfBlphnNtokjfE=";
+-  };
+-
+-  gda = libgdamm.override {
+-    mysqlSupport = true;
+-    postgresSupport = true;
+-  };
+-
+-  python = python311.withPackages (
+-    pkgs: with pkgs; [
+-      pygobject3
+-      distutils
+-    ]
+-  );
+-
+-  python_boost = python311.withPackages (pkgs: with pkgs; [ pygobject3 ]);
+-
+-  sphinx-build = python311.pkgs.sphinx.overrideAttrs (super: {
+-    postFixup = super.postFixup or "" + ''
+-      # Do not propagate Python
+-      rm $out/nix-support/propagated-build-inputs
+-    '';
+-  });
+-
+-  boost_python = boost.override {
+-    enablePython = true;
+-    python = finalAttrs.python_boost;
 -  };
 -
 -  nativeBuildInputs = [
--    desktop-file-utils
--    meson
--    ninja
 -    pkg-config
--    vala
+-    autoconf
+-    automake
+-    libtool
+-    mm-common
+-    intltool
+-    (yelp-tools.override {
+-      python3 = python311;
+-    })
+-    itstool
+-    doxygen
+-    graphviz
+-    finalAttrs.sphinx-build
 -    wrapGAppsHook3
+-    gobject-introspection # for setup hook
 -  ];
 -
 -  buildInputs = [
--    glib
--    glib-networking
+-    finalAttrs.boost_python
+-    glibmm
 -    gtk3
--    json-glib
--    libgee
--    libmanette
--    libsoup_2_4
--    libxtst
--    sqlite
--    # webkitgtk_4_0
+-    openssl
+-    libxmlxx3
+-    libxslt
+-    python311.pkgs.pygobject3
+-    finalAttrs.gda
+-    libarchive
+-    libepc
+-    finalAttrs.python
+-    ncurses # for python
+-    gtkmm3
+-    goocanvasmm2
+-    evince
+-    isocodes
+-    gtksourceview
+-    gtksourceviewmm
+-    postgresql # for postgresql utils
 -  ];
 -
+-  enableParallelBuilding = true;
+-
+-  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
+-
+-  configureFlags = [
+-    "--with-boost-python=boost_python${lib.versions.major python311.version}${lib.versions.minor python311.version}"
+-    "--with-postgres-utils=${lib.getBin postgresql}/bin"
+-  ];
+-
+-  makeFlags = [
+-    "libdocdir=${placeholder "doc"}/share/doc/$(book_name)"
+-    "devhelpdir=${placeholder "devdoc"}/share/devhelp/books/$(book_name)"
+-  ];
+-
+-  # Fontconfig error: Cannot load default config file
+-  env.FONTCONFIG_FILE = makeFontsConf {
+-    fontDirectories = [ freefont_ttf ];
+-  };
+-
+-  preFixup = ''
+-    gappsWrapperArgs+=(
+-      --prefix PYTHONPATH : "${placeholder "out"}/${python311.sitePackages}"
+-      --set PYTHONHOME "${finalAttrs.python}"
+-    )
+-  '';
+-
 -  meta = {
--    # webkitgtk_4_0 was removed
--    broken = true;
--    homepage = "https://tkashkin.github.io/projects/gamehub";
--    description = "Unified library for all your games";
--    longDescription = ''
--      GameHub is a unified library for all your games. It allows you to store
--      your games from different platforms into one program to make it easier
--      for you to manage your games.
--    '';
--    maintainers = with lib.maintainers; [ pasqui23 ];
--    license = with lib.licenses; [ gpl3Only ];
+-    description = "Easy-to-use database designer and user interface";
+-    license = with lib.licenses; [
+-      lgpl2
+-      gpl2
+-    ];
+-    homepage = "https://gitlab.gnome.org/Archive/glom";
+-    maintainers = with lib.maintainers; [
+-      bot-wxt1221
+-    ];
 -    platforms = lib.platforms.linux;
 -  };
--}
+-})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1f299999bb2c..ef29cfa94f57 100644
+index ef29cfa94f57..304673153894 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -831,6 +831,7 @@ mapAliases {
-   g4music = throw "'g4music' has been renamed to/replaced by 'gapless'"; # Converted to throw 2025-10-27
-   galene-stt = throw "'galene-stt' has been removed as it is unmaintained and broken"; # Added 2026-01-27
-   gamecube-tools = throw "gamecube-tools was removed due to numerous vulnerabilities in freeimage"; # Added 2025-10-23
-+  gamehub = throw "'gamehub' has been removed as it was archived upstream and depended on webkitgtk 4.0"; # Added 2026-06-07
-   gandi-cli = throw "'gandi-cli' has been removed as it is unmaintained upstream"; # Added 2026-01-11
-   garage_0_8 = throw "'garage_0_8' has been removed as it is unmaintained upstream"; # Added 2025-06-23
-   garage_0_8_7 = throw "'garage_0_8_7' has been removed as it is unmaintained upstream"; # Added 2025-06-23
+@@ -881,6 +881,7 @@ mapAliases {
+   glfw-wayland = throw "'glfw-wayland' has been renamed to/replaced by 'glfw'"; # Converted to throw 2025-10-27
+   glfw-wayland-minecraft = throw "'glfw-wayland-minecraft' has been renamed to/replaced by 'glfw3-minecraft'"; # Converted to throw 2025-10-27
+   globalprotect-openconnect = throw "'globalprotect-openconnect' was removed because it was unmaintained in Nixpkgs and needed upgrading to the Tauri rewrite, as the old version depends on the removed Qt 5 WebEngine"; # Added 2026-04-26
++  glom = throw "'glom' has been removed as it was archived upstream and depended on libsoup 2.4"; # Added 2026-06-07
+   glxinfo = throw "'glxinfo' has been renamed to/replaced by 'mesa-demos'"; # Converted to throw 2025-10-27
+   gmnisrv = throw "'gmnisrv' has been removed due to lack of maintenance upstream"; # Added 2025-06-07
+   gmu = throw "'gmu' has been removed as it was broken and unmaintained in Nixpkgs"; # Added 2026-04-04
