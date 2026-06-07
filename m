@@ -1,17 +1,29 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wagtail-factories: 4.4.0 -> 4.5.0
-Date: Sun, 07 Jun 2026 09:14:48 +0000
-Message-ID: <529028.r4444763278@nixpkgs.nixlore.dev>
-In-Reply-To: <529028@nixpkgs.nixlore.dev>
-References: <529028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redumper: 720 -> 722
+Date: Sun, 07 Jun 2026 09:28:02 +0000
+Message-ID: <528974.c4642068865@nixpkgs.nixlore.dev>
+In-Reply-To: <528974@nixpkgs.nixlore.dev>
+References: <528974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529028#pullrequestreview-4444763278
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528974#issuecomment-4642068865
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@hughobrien wants to merge this PR.
 
-Reviewed-by: sephii <sephii@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: hughobrien is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: hughobrien is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
