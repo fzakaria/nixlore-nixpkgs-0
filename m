@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] lima-full: 2.1.1 -> 2.1.2
-Date: Sun, 07 Jun 2026 03:49:30 +0000
-Message-ID: <528501.merged.1780804170@nixpkgs.nixlore.dev>
-In-Reply-To: <528501@nixpkgs.nixlore.dev>
-References: <528501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wdfs: drop
+Date: Sun, 07 Jun 2026 05:40:35 +0000
+Message-ID: <528337.merged.1780810835@nixpkgs.nixlore.dev>
+In-Reply-To: <528337@nixpkgs.nixlore.dev>
+References: <528337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528501
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528337
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 962ba6bdc9881c731c784f8c950c4dc5b8209afa.
+Merged into master as 26f7554183bae4c4dc750fcd3478d1adae642985.
