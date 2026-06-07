@@ -1,51 +1,31 @@
-From: "VZstless" <VZstless@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.70.3 -> 2.70.5
-Date: Sun, 07 Jun 2026 10:02:35 +0000
-Message-ID: <529085.c4642147493@nixpkgs.nixlore.dev>
-In-Reply-To: <529085@nixpkgs.nixlore.dev>
-References: <529085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-format: jailbreak
+Date: Sun, 07 Jun 2026 10:02:49 +0000
+Message-ID: <529072.r4444835400@nixpkgs.nixlore.dev>
+In-Reply-To: <529072@nixpkgs.nixlore.dev>
+References: <529072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529085#issuecomment-4642147493
-X-GitHub-Login: VZstless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529072#pullrequestreview-4444835400
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 529085`
-Commit: [`1eebcae9e2e43485fab25a9216ec9bf8397e872d`](https://github.com/NixOS/nixpkgs/commit/1eebcae9e2e43485fab25a9216ec9bf8397e872d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1eebcae9e2e43485fab25a9216ec9bf8397e872d..pull/529085/head))
-Merge: [`68114fe6bafd6468a52ab63974f4bbd411920331`](https://github.com/NixOS/nixpkgs/commit/68114fe6bafd6468a52ab63974f4bbd411920331)
-
-Logs: https://github.com/atlarator/nixpkgs-review-gha/actions/runs/27089222356
+Command: `nixpkgs-review pr 529072`
+Commit: `884892c2c1df146bdc41891626319614b6477791`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- chezmoi
+- elmPackages.elm-format
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chezmoi
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- chezmoi
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- chezmoi
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
