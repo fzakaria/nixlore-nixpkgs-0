@@ -1,24 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deltachat-desktop: use pnpm_10
-Date: Sun, 07 Jun 2026 23:49:32 +0000
-Message-ID: <529291.rc3370297488@nixpkgs.nixlore.dev>
-In-Reply-To: <529291.rc3370218650@nixpkgs.nixlore.dev>
-References: <529291@nixpkgs.nixlore.dev> <529291.rc3370218650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yabai: disable parallel building
+Date: Sun, 07 Jun 2026 23:50:08 +0000
+Message-ID: <529326.c4644468493@nixpkgs.nixlore.dev>
+In-Reply-To: <529326@nixpkgs.nixlore.dev>
+References: <529326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529291#discussion_r3370297488
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529326#issuecomment-4644468493
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deltachat-desktop/package.nix b/pkgs/by-name/de/deltachat-desktop/package.nix
-> @@ -49,18 +50,20 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    pnpmDeps = fetchPnpmDeps {
->      inherit (finalAttrs) pname version src;
-> -    pnpm = pnpm_9;
-> +    pnpm = pnpm_10;
->      fetcherVersion = 3;
-
-I wasn't aware there is one. Maybe this should have been changed in a treewide PR.
+Was testing rebuilds to see if I could recreate and noticed a message about determinism, made a tweak to make it deterministic.
