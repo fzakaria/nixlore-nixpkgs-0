@@ -1,31 +1,34 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] pkgs.formats.toml: remove unused callPackage arg
-Date: Sun, 07 Jun 2026 12:52:14 +0000
-Message-ID: <529122.patch.e7ba7a958b7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] pkgs.formats.cdn: remove no-op merge
+Date: Sun, 07 Jun 2026 12:52:15 +0000
+Message-ID: <529122.patch.bffa9f19fbb5@nixpkgs.nixlore.dev>
 In-Reply-To: <529122@nixpkgs.nixlore.dev>
 References: <529122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529122/commits/e7ba7a958b7dabd3b157ae6ec69656e949329d9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529122/commits/bffa9f19fbb5f04b807049b266e66ed28a716bcc
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The json format only contains `type` and `generate` attributes, so
+merging replaces both of them.
 ---
- pkgs/pkgs-lib/formats.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/pkgs-lib/formats.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 5d9876e67ee6..1f63c44232f0 100644
+index 1f63c44232f0..3576a00e9943 100644
 --- a/pkgs/pkgs-lib/formats.nix
 +++ b/pkgs/pkgs-lib/formats.nix
-@@ -469,7 +469,7 @@ optionalAttrs allowAliases aliases
+@@ -495,8 +495,7 @@ optionalAttrs allowAliases aliases
+   */
+   cdn =
+     { }:
+-    json { }
+-    // {
++    {
+       type = serializableValueWith { typeName = "CDN"; };
+ 
        generate =
-         name: value:
-         pkgs.callPackage (
--          { runCommand, remarshal }:
-+          { runCommand }:
-           runCommand name
-             {
-               nativeBuildInputs = [ json2x ];
