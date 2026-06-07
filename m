@@ -1,35 +1,24 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roundcubePlugins.thunderbird_labels: 1.6.0 -> 1.6.2
-Date: Sun, 07 Jun 2026 14:47:51 +0000
-Message-ID: <529158.patch.5606fbfaa05e@nixpkgs.nixlore.dev>
-In-Reply-To: <529158@nixpkgs.nixlore.dev>
-References: <529158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python314Packages.oslo-metrics: 0.14.0 -> 0.16.0, fetch from github
+Date: Sun, 07 Jun 2026 14:49:30 +0000
+Message-ID: <529159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529158/commits/5606fbfaa05ee8ba455f2727171475af28a20271
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529159
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/roundcube/plugins/thunderbird_labels/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #528927.
 
-diff --git a/pkgs/servers/roundcube/plugins/thunderbird_labels/default.nix b/pkgs/servers/roundcube/plugins/thunderbird_labels/default.nix
-index f2087056488d..38afc81c36b0 100644
---- a/pkgs/servers/roundcube/plugins/thunderbird_labels/default.nix
-+++ b/pkgs/servers/roundcube/plugins/thunderbird_labels/default.nix
-@@ -2,10 +2,10 @@
- 
- roundcubePlugin rec {
-   pname = "thunderbird_labels";
--  version = "1.6.0";
-+  version = "1.6.2";
- 
-   src = fetchzip {
-     url = "https://github.com/mike-kfed/roundcube-thunderbird_labels/archive/refs/tags/v${version}.tar.gz";
--    sha256 = "09hh3d0n12b8ywkazh8kj3xgn128k35hyjhpa98c883b6b9y8kif";
-+    hash = "sha256-i06kfA9oxRX+tICTPWBobOyHedqbjBb4JLBmC9ruBmM=";
-   };
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529159
+base-commit: 8be2e938122ec770c3fb33c8b2a02f2205de1ec9
