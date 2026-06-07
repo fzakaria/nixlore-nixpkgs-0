@@ -1,32 +1,15 @@
-From: "sephi" <sephi@nibelheim.ch>
+From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dj-database-url: fix version number
-Date: Sun, 07 Jun 2026 12:16:07 +0000
-Message-ID: <529118.patch.29b55a2126d2@nixpkgs.nixlore.dev>
-In-Reply-To: <529118@nixpkgs.nixlore.dev>
-References: <529118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.croniter: 6.0.0 -> 6.2.4
+Date: Sun, 07 Jun 2026 12:17:41 +0000
+Message-ID: <529086.c4642511675@nixpkgs.nixlore.dev>
+In-Reply-To: <529086@nixpkgs.nixlore.dev>
+References: <529086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529118/commits/29b55a2126d21d3ef595d94ef0b87de03f214d7d
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529086#issuecomment-4642511675
+X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dj-database-url/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/dj-database-url/default.nix b/pkgs/development/python-modules/dj-database-url/default.nix
-index 1c4544075715..4aeefadffb1b 100644
---- a/pkgs/development/python-modules/dj-database-url/default.nix
-+++ b/pkgs/development/python-modules/dj-database-url/default.nix
-@@ -20,7 +20,8 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.9.17,<0.10.0" uv_build
-+      --replace-fail "uv_build>=0.9.17,<0.10.0" uv_build \
-+      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
-   '';
- 
-   build-system = [ uv-build ];
+What should I do about the build failures in other packages? Should I try to fix them and include them in this PR or should it be fixed in other PRs?
