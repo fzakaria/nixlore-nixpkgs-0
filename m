@@ -1,79 +1,29 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.click-command-tree: migrate to pyproject
-Date: Sun, 07 Jun 2026 06:52:09 +0000
-Message-ID: <529036.c4641704192@nixpkgs.nixlore.dev>
-In-Reply-To: <529036@nixpkgs.nixlore.dev>
-References: <529036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wavelog: 2.4.2 -> 2.5
+Date: Sun, 07 Jun 2026 06:52:37 +0000
+Message-ID: <529021.c4641705096@nixpkgs.nixlore.dev>
+In-Reply-To: <529021@nixpkgs.nixlore.dev>
+References: <529021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529036#issuecomment-4641704192
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529021#issuecomment-4641705096
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@ethancedwards8 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ethancedwards8 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 529036`
-Commit: [`315d63a6784bd541fd4df5fc48d341d4baf64c34`](https://github.com/NixOS/nixpkgs/commit/315d63a6784bd541fd4df5fc48d341d4baf64c34) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/315d63a6784bd541fd4df5fc48d341d4baf64c34..pull/529036/head))
-Merge: [`c107308123d2bfd45ca7b2010d38e2aa47d48c8b`](https://github.com/NixOS/nixpkgs/commit/c107308123d2bfd45ca7b2010d38e2aa47d48c8b)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27084919716
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.click-command-tree
-- python313Packages.click-command-tree.dist
-- python313Packages.spsdk
-- python313Packages.spsdk.dist
-- python314Packages.click-command-tree
-- python314Packages.click-command-tree.dist
-- python314Packages.spsdk
-- python314Packages.spsdk.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.click-command-tree
-- python313Packages.click-command-tree.dist
-- python313Packages.spsdk
-- python313Packages.spsdk.dist
-- python314Packages.click-command-tree
-- python314Packages.click-command-tree.dist
-- python314Packages.spsdk
-- python314Packages.spsdk.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.click-command-tree
-- python313Packages.click-command-tree.dist
-- python313Packages.spsdk
-- python313Packages.spsdk.dist
-- python314Packages.click-command-tree
-- python314Packages.click-command-tree.dist
-- python314Packages.spsdk
-- python314Packages.spsdk.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.click-command-tree
-- python313Packages.click-command-tree.dist
-- python313Packages.spsdk
-- python313Packages.spsdk.dist
-- python314Packages.click-command-tree
-- python314Packages.click-command-tree.dist
-- python314Packages.spsdk
-- python314Packages.spsdk.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
