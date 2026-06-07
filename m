@@ -1,31 +1,27 @@
-From: "Myzel394" <Myzel394@users.noreply.github.com>
+From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] navidrome: Use tinygo + wasm & zip shrinking to reduce output size
-Date: Sun, 07 Jun 2026 19:52:20 +0000
-Message-ID: <529095.rc3369983133@nixpkgs.nixlore.dev>
-In-Reply-To: <529095.rc3369972585@nixpkgs.nixlore.dev>
-References: <529095@nixpkgs.nixlore.dev> <529095.rc3369972585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.croniter: 6.0.0 -> 6.2.4
+Date: Sun, 07 Jun 2026 19:53:07 +0000
+Message-ID: <529086.rc3369984282@nixpkgs.nixlore.dev>
+In-Reply-To: <529086.rc3369961159@nixpkgs.nixlore.dev>
+References: <529086@nixpkgs.nixlore.dev> <529086.rc3369961159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529095#discussion_r3369983133
-X-GitHub-Login: Myzel394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529086#discussion_r3369984282
+X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/navidrome/plugins/build-plugin.nix b/pkgs/by-name/na/navidrome/plugins/build-plugin.nix
-> @@ -29,25 +33,58 @@ buildGoModule (
+> diff --git a/pkgs/development/python-modules/croniter/default.nix b/pkgs/development/python-modules/croniter/default.nix
+> @@ -2,42 +2,56 @@
 > [...]
-> +      jq
-> +      advancecomp
-> +    ];
+> +    pathspec
+> +    pluggy
+> +    trove-classifiers
+>    ];
+>  
+> +  dependencies = [ python-dateutil ];
 > +
-> +    buildPhase = ''
-> +      runHook preBuild
-> +
-> +      export HOME=$(mktemp -d)
+>    nativeCheckInputs = [
 
-`tinygo`, otherwise it'll try to create the following dir:
-
-```
-mkdir /homeless-shelter: permission denied
-```
+This package doesn't output anything to `bin` only `lib` so i'm not sure what to put for the command to check the version.
