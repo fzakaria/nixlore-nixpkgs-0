@@ -1,27 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hemangandhi" <hemangandhi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.brunt: migrate to pyproject
-Date: Sun, 07 Jun 2026 02:59:03 +0000
-Message-ID: <528841.rc3368653337@nixpkgs.nixlore.dev>
-In-Reply-To: <528841.rc3368618571@nixpkgs.nixlore.dev>
-References: <528841@nixpkgs.nixlore.dev> <528841.rc3368618571@nixpkgs.nixlore.dev>
+Subject: Re: nixos/services/networking/wpa_supplicant.nix: failed to mkdir
+Date: Sun, 07 Jun 2026 03:17:03 +0000
+Message-ID: <528867.c4641281364@nixpkgs.nixlore.dev>
+In-Reply-To: <528867@nixpkgs.nixlore.dev>
+References: <528867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528841#discussion_r3368653337
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528867#issuecomment-4641281364
+X-GitHub-Login: hemangandhi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/brunt/default.nix b/pkgs/development/python-modules/brunt/default.nix
-> @@ -12,14 +14,21 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> -    sha256 = "e704627dc7b9c0a50c67ae90f1d320b14f99f2b2fc9bf1ef0461b141dcf1bce9";
-> +    hash = "sha256-5wRifce5wKUMZ66Q8dMgsU+Z8rL8m/HvBGGxQdzxvOk=";
->    };
->  
-> -  propagatedBuildInputs = [
-> +  build-system = [
-> +    setuptools
-> +    setuptools-scm
+Thank you for clarifying!
 
-Never mind then.
+Perhaps only the documentation needs updates, then?
+
+I think the mention in https://nixos.org/manual/nixos/stable/release-notes#sec-release-26.05-incompatibilities is vague, and I think the examples in https://nixos.wiki/wiki/Wpa_supplicant#Using_wpa_supplicant_from_within_the_configuration_file are broken.
+
+Where should I file issues to clarify the notes or fix the wiki? I'm happy to help with writing here too.
