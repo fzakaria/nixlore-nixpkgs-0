@@ -1,31 +1,45 @@
 From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alt-tab-macos: build from source
-Date: Sun, 07 Jun 2026 17:47:45 +0000
-Message-ID: <505715.c4643448352@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2026 18:54:19 +0000
+Message-ID: <505715.c4643685574@nixpkgs.nixlore.dev>
 In-Reply-To: <505715@nixpkgs.nixlore.dev>
 References: <505715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505715#issuecomment-4643448352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505715#issuecomment-4643685574
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After the next rebase this might need some more testing, because upstream disables certain features in the official builds, and I'm not sure how they implemented it (as part of build scripts or the core code itself).
+## `nixpkgs-review` result
 
-I checked upstream, there is no build-script flag disabling Pro/features in official builds
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-The release workflow only injects version + APPCENTER_SECRET; DOMAIN/API_DOMAIN are defaults from base.xcconfig and end up in Info.plist
+Command: `nixpkgs-review pr 505715`
+Commit: [`985d9c3696a7d4c35acf3e0f560bffeafce4fcec`](https://github.com/NixOS/nixpkgs/commit/985d9c3696a7d4c35acf3e0f560bffeafce4fcec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/985d9c3696a7d4c35acf3e0f560bffeafce4fcec..pull/505715/head))
+Merge: [`dc66d58dc60c562feb173cb8ca41b271d467466d`](https://github.com/NixOS/nixpkgs/commit/dc66d58dc60c562feb173cb8ca41b271d467466d)
 
-I rebased on top of master and update the build steps, I've been testing for a bit and everything seems fine, let me know if you spot any issues
+Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/27101380369
 
-https://github.com/user-attachments/assets/f65bb615-7e9b-416e-8cfb-d6e0babdf83c
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-https://github.com/user-attachments/assets/d85c4a7c-5bac-4c66-b263-04a227feacc3
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
 
-I also tested the activation (with a dummy server) and the logic for unlocking (and locking) features works
+---
+### `x86_64-darwin` (sandbox = relaxed)
 
-https://github.com/user-attachments/assets/1d7a290a-94d5-4299-aead-8c1da38ffe4c
+  :white_check_mark: 1 package built:
 
-https://github.com/user-attachments/assets/f0470dba-50b8-4d3b-b22d-9961c6690c94
+- alt-tab-macos
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- alt-tab-macos
