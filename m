@@ -1,51 +1,52 @@
-From: "K900" <me@0upti.me>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/plasma6: install plasma-keyboard by default
-Date: Sun, 07 Jun 2026 10:07:16 +0000
-Message-ID: <529092.patch.bb38195945cf@nixpkgs.nixlore.dev>
-In-Reply-To: <529092@nixpkgs.nixlore.dev>
-References: <529092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop rardiol
+Date: Sun, 07 Jun 2026 10:10:20 +0000
+Message-ID: <529093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529092/commits/bb38195945cf64396b4997e3c84703b519be86b0
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529093
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Touch devices are real and our UX sucks out of the box on them.
-Let's at least suck a little bit less.
----
- .../cd-dvd/installation-cd-graphical-calamares-plasma6.nix   | 5 -----
- nixos/modules/services/desktop-managers/plasma6.nix          | 3 +++
- 2 files changed, 3 insertions(+), 5 deletions(-)
+No [comments](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Arardiol) since January 2025 despite 11 [review requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+created%3A%3E%3D2025-02-01+user-review-requested%3Arardiol). Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/33954594ec46166510795930ba8ebf0856249d4e/maintainers/README.md#losing-maintainer-status).
 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix
-index 74a75758dfa8..bf109a9d3cdb 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix
-@@ -21,11 +21,6 @@
-     };
-   };
- 
--  environment.systemPackages = [
--    # provide onscreen keyboard
--    pkgs.kdePackages.plasma-keyboard
--  ];
--
-   environment.plasma6.excludePackages = [
-     # Optional wallpapers that add 126 MiB to the graphical installer
-     # closure. They will still need to be downloaded when installing a
-diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
-index fd4d1e409fa3..0785f4f809d1 100644
---- a/nixos/modules/services/desktop-managers/plasma6.nix
-+++ b/nixos/modules/services/desktop-managers/plasma6.nix
-@@ -169,6 +169,9 @@ in
-           krdp
-           kconfig # required for xdg-terminal from xdg-utils
-           qtbase # for qtpaths which is required for xdg-mime from xdg-utils
-+          # touch keyboard
-+          plasma-keyboard
-+          qtvirtualkeyboard # used by plasma-keyboard KCM
-         ]
-         ++ lib.optional config.networking.networkmanager.enable qrca
-         ++ lib.optionals config.hardware.sensor.iio.enable [
+@rardiol if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529093
+base-commit: 8c1f2d438fe443e527ee9980af487742057910a8
