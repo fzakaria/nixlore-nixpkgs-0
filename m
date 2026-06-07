@@ -1,62 +1,24 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Sun, 07 Jun 2026 03:45:27 +0000
-Message-ID: <529012.patch.e08080d79339@nixpkgs.nixlore.dev>
-In-Reply-To: <529012@nixpkgs.nixlore.dev>
-References: <529012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] repath-studio: 0.4.14 -> 0.4.15
+Date: Sun, 07 Jun 2026 03:49:57 +0000
+Message-ID: <529013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529012/commits/e08080d79339b3e358b6e9bf73adcd801d505f1e
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529013
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-duco-connectivity/default.nix       | 4 ++--
- pkgs/servers/home-assistant/component-packages.nix            | 4 +++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #528865.
 
-diff --git a/pkgs/development/python-modules/python-duco-connectivity/default.nix b/pkgs/development/python-modules/python-duco-connectivity/default.nix
-index 43d89bb9f22a..987422109bdd 100644
---- a/pkgs/development/python-modules/python-duco-connectivity/default.nix
-+++ b/pkgs/development/python-modules/python-duco-connectivity/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-duco-connectivity";
--  version = "0.6.0";
-+  version = "0.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ronaldvdmeer";
-     repo = "python-duco-connectivity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4lXK5os7OddLJUW+iBOFM8h1RniDMugt3FMhwaGh0e8=";
-+    hash = "sha256-AH8EhC0v8GDNvPSUaTownV9d4upvKRiO//2sipGHz9g=";
-   };
- 
-   build-system = [ setuptools ];
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 71b1cac92d68..c2d93b967fee 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -1494,7 +1494,8 @@
-       ];
-     "duco" =
-       ps: with ps; [
--      ]; # missing inputs: python-duco-connectivity
-+        python-duco-connectivity
-+      ];
-     "dunehd" =
-       ps: with ps; [
-         pdunehd
-@@ -7923,6 +7924,7 @@
-     "dsmr"
-     "dsmr_reader"
-     "duckdns"
-+    "duco"
-     "dunehd"
-     "duotecno"
-     "dwd_weather_warnings"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529013
+base-commit: 962ba6bdc9881c731c784f8c950c4dc5b8209afa
