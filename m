@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-mutants: 27.0.0 -> 27.1.0
-Date: Sun, 07 Jun 2026 06:46:16 +0000
-Message-ID: <529041.patch.158e2741f2a0@nixpkgs.nixlore.dev>
-In-Reply-To: <529041@nixpkgs.nixlore.dev>
-References: <529041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pajgps-api: init at 0.3.1
+Date: Sun, 07 Jun 2026 06:47:06 +0000
+Message-ID: <529024.c4641694381@nixpkgs.nixlore.dev>
+In-Reply-To: <529024@nixpkgs.nixlore.dev>
+References: <529024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529041/commits/158e2741f2a0a14ecf028ad0a58abd994d8a03e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529024#issuecomment-4641694381
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-mutants/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-mutants/package.nix b/pkgs/by-name/ca/cargo-mutants/package.nix
-index 3ace6c52e066..2471dc7d9024 100644
---- a/pkgs/by-name/ca/cargo-mutants/package.nix
-+++ b/pkgs/by-name/ca/cargo-mutants/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-mutants";
--  version = "27.0.0";
-+  version = "27.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "sourcefrog";
-     repo = "cargo-mutants";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ctbX5xoxmZzyvwJByDC7f71CLtpn8IkZTXTSdjXf25U=";
-+    hash = "sha256-XPcxKBHTwLqHG67d/JNrCBC19DCnLyvLqj26v5MjHvM=";
-   };
- 
--  cargoHash = "sha256-+z2QSvSxKIt2giQYVcSOEqHvsUuLnxE2HqkA13W9KhY=";
-+  cargoHash = "sha256-zKbw73lnOhgjSiCiXezo71S/9DaNfe7HII0QwUADrFA=";
- 
-   # too many tests require internet access
-   doCheck = false;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 529024`
+Commit: [`363dd05f195933df407d0f2ccc9c7b2f788a96d2`](https://github.com/NixOS/nixpkgs/commit/363dd05f195933df407d0f2ccc9c7b2f788a96d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/363dd05f195933df407d0f2ccc9c7b2f788a96d2..pull/529024/head))
+Merge: [`98b658a0311b83414cd8ce81772e3f5010682393`](https://github.com/NixOS/nixpkgs/commit/98b658a0311b83414cd8ce81772e3f5010682393)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/27085198070
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.pajgps-api
+- python314Packages.pajgps-api
+- tests.home-assistant-components.paj_gps
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.pajgps-api
+- python314Packages.pajgps-api
+- tests.home-assistant-components.paj_gps
