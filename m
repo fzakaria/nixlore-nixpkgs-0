@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: pnpm 9 EOL
-Date: Sun, 07 Jun 2026 22:36:19 +0000
-Message-ID: <529285.c4644306708@nixpkgs.nixlore.dev>
-In-Reply-To: <529285@nixpkgs.nixlore.dev>
-References: <529285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-swagger: 0.34.0 -> 0.34.1
+Date: Sun, 07 Jun 2026 22:36:58 +0000
+Message-ID: <529251.merged.1780871818@nixpkgs.nixlore.dev>
+In-Reply-To: <529251@nixpkgs.nixlore.dev>
+References: <529251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529285#issuecomment-4644306708
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529251
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missed pings: @S0AndS0  @pacien @martinetd @PerchunPak @luftmensch-luftmensch @sarunint @GetPsyched @khaneliman @gale-username @loucass003 @pluiedev @eriedaberrie @MiniHarinn  @xiaoxiangmoe @natsukium @kilianar)
+Merged into master as fcd3fd643aeb5dcf17ba63db2a8b7d42f7d45264.
