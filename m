@@ -1,31 +1,15 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.typedmonarchmoney: relax monarchmoneycommunity constraint
-Date: Sun, 07 Jun 2026 23:14:51 +0000
-Message-ID: <529314.patch.894160737ea9@nixpkgs.nixlore.dev>
-In-Reply-To: <529314@nixpkgs.nixlore.dev>
-References: <529314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.wgebis_mailgun: 0.9.0 -> 0.10.0
+Date: Sun, 07 Jun 2026 23:15:31 +0000
+Message-ID: <529104.merged.1780874131@nixpkgs.nixlore.dev>
+In-Reply-To: <529104@nixpkgs.nixlore.dev>
+References: <529104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529314/commits/894160737ea9824e0eec10886131a6b2b299e9a9
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529104
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/typedmonarchmoney/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/typedmonarchmoney/default.nix b/pkgs/development/python-modules/typedmonarchmoney/default.nix
-index 902e3c7b957c..9f69014f4f36 100644
---- a/pkgs/development/python-modules/typedmonarchmoney/default.nix
-+++ b/pkgs/development/python-modules/typedmonarchmoney/default.nix
-@@ -22,6 +22,8 @@ buildPythonPackage (finalAttrs: {
- 
-   build-system = [ hatchling ];
- 
-+  pythonRelaxDeps = [ "monarchmoneycommunity" ];
-+
-   dependencies = [
-     monarchmoneycommunity
-     rich
+Merged into master as cb4fed1a6484c7b435cc448a7d4bb469d9746d18.
