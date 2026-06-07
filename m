@@ -1,39 +1,24 @@
-From: "dramforever" <dramforever@live.com>
+From: "FazalAAli" <FazalAAli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: Use LIST_HARDENED instead on >= 6.6
-Date: Sun, 07 Jun 2026 05:36:24 +0000
-Message-ID: <529025.patch.4df979114fc1@nixpkgs.nixlore.dev>
-In-Reply-To: <529025@nixpkgs.nixlore.dev>
-References: <529025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.pop-shell: 2025-10-01 -> 2026-03-31
+Date: Sun, 07 Jun 2026 05:37:01 +0000
+Message-ID: <529026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529025/commits/4df979114fc1d52911340b2bced583e5cbb0999d
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529026
+X-GitHub-Login: FazalAAli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the message in the patch that introduced LIST_HARDENED [1],
-DEBUG_LIST was not optimized for performance in production and presents
-a significant performance hit in hot paths in some workloads. Use the
-new LIST_HARDENED option instead on >= 6.6 for better performance.
+## Summary
 
-[1]: https://git.kernel.org/torvalds/c/aebc7b0d8d91bbc69e976909963046bc48bca4fd
+Bumps pop-shell to upstream commit [`7898b65`](https://github.com/pop-os/shell/commit/7898b65c20735057faf0797f8ed056704ca55f0d) which adds GNOME 50 support.
+
+
+## Test
+
+Verified on NixOS 26.05 with GNOME 50.1 — extension loads and tiling works correctly after this bump.
+
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index e5f06e7d481d..245db6407280 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -798,7 +798,9 @@ let
-       FORTIFY_SOURCE = option yes;
- 
-       # https://googleprojectzero.blogspot.com/2019/11/bad-binder-android-in-wild-exploit.html
--      DEBUG_LIST = yes;
-+      DEBUG_LIST = whenOlder "6.6" yes;
-+      # https://git.kernel.org/torvalds/c/aebc7b0d8d91bbc69e976909963046bc48bca4fd
-+      LIST_HARDENED = whenAtLeast "6.6" yes;
- 
-       HARDENED_USERCOPY = yes;
-       RANDOMIZE_BASE = option yes;
+GitHub: https://github.com/NixOS/nixpkgs/pull/529026
+base-commit: df6e2e3060cd5e82cc015a668470d103bd76421b
