@@ -1,147 +1,171 @@
 From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] svn2git: migrate to by-name
-Date: Sun, 07 Jun 2026 23:08:13 +0000
-Message-ID: <529310.patch.b865a68d53a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] rednotebook: migrate to by-name
+Date: Sun, 07 Jun 2026 23:08:14 +0000
+Message-ID: <529310.patch.773eba567b92@nixpkgs.nixlore.dev>
 In-Reply-To: <529310@nixpkgs.nixlore.dev>
 References: <529310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529310/commits/b865a68d53a427d013a5eb61b28642d13c079dd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529310/commits/773eba567b92ca6611135fcf7d6858e74fe91562
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/svn2git/default.nix    | 49 -------------------
- pkgs/by-name/sv/svn2git/package.nix           | 49 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 49 insertions(+), 53 deletions(-)
- delete mode 100644 pkgs/applications/version-management/svn2git/default.nix
- create mode 100644 pkgs/by-name/sv/svn2git/package.nix
+ .../editors/rednotebook/default.nix           | 62 -------------------
+ pkgs/by-name/re/rednotebook/package.nix       | 62 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 62 insertions(+), 64 deletions(-)
+ delete mode 100644 pkgs/applications/editors/rednotebook/default.nix
+ create mode 100644 pkgs/by-name/re/rednotebook/package.nix
 
-diff --git a/pkgs/applications/version-management/svn2git/default.nix b/pkgs/applications/version-management/svn2git/default.nix
+diff --git a/pkgs/applications/editors/rednotebook/default.nix b/pkgs/applications/editors/rednotebook/default.nix
 deleted file mode 100644
-index c839b01239c0..000000000000
---- a/pkgs/applications/version-management/svn2git/default.nix
+index 98a14bbca26d..000000000000
+--- a/pkgs/applications/editors/rednotebook/default.nix
 +++ /dev/null
-@@ -1,49 +0,0 @@
+@@ -1,62 +0,0 @@
 -{
 -  lib,
--  stdenv,
+-  python3Packages,
 -  fetchFromGitHub,
--  ruby,
--  makeWrapper,
--  git,
+-  gdk-pixbuf,
+-  glib,
+-  gobject-introspection,
+-  gtk3,
+-  gtksourceview,
+-  pango,
+-  webkitgtk_4_1,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "svn2git";
--  version = "2.4.0";
+-python3Packages.buildPythonApplication (finalAttrs: {
+-  pname = "rednotebook";
+-  version = "2.42";
+-  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "nirvdrum";
--    repo = "svn2git";
--    rev = "v${version}";
--    sha256 = "sha256-w649l/WO68vYYxZOBKzI8XhGFkaSwWx/O3oVOtnGg6w=";
+-    owner = "jendrikseipp";
+-    repo = "rednotebook";
+-    tag = "v${finalAttrs.version}";
+-    sha256 = "sha256-4e3LvBVrhqzNja9kOZ5xJVYvwjGkKNvIuXou4YfD6w4=";
 -  };
 -
--  nativeBuildInputs = [
--    ruby
--    makeWrapper
+-  # We have not packaged tests.
+-  doCheck = false;
+-
+-  nativeBuildInputs = [ gobject-introspection ];
+-
+-  build-system = with python3Packages; [ setuptools ];
+-
+-  propagatedBuildInputs = [
+-    gdk-pixbuf
+-    glib
+-    gtk3
+-    gtksourceview
+-    pango
+-    webkitgtk_4_1
+-  ]
+-  ++ (with python3Packages; [
+-    pygobject3
+-    pyyaml
+-  ]);
+-
+-  makeWrapperArgs = [
+-    "--set GI_TYPELIB_PATH $GI_TYPELIB_PATH"
+-    "--prefix XDG_DATA_DIRS : $out/share"
+-    "--suffix XDG_DATA_DIRS : $XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
 -  ];
 -
--  dontBuild = true;
--
--  installPhase = ''
--    mkdir -p $out
--    cp -r lib $out/
--
--    mkdir -p $out/bin
--    substituteInPlace bin/svn2git --replace '/usr/bin/env ruby' ${ruby}/bin/ruby
--    cp bin/svn2git $out/bin/
--    chmod +x $out/bin/svn2git
--
--    wrapProgram $out/bin/svn2git \
--      --set RUBYLIB $out/lib \
--      --prefix PATH : ${git}/bin
--  '';
+-  pythonImportsCheck = [ "rednotebook" ];
 -
 -  meta = {
--    homepage = "https://github.com/nirvdrum/svn2git";
--    description = "Tool for importing Subversion repositories into git";
--    license = lib.licenses.mit;
--    platforms = lib.platforms.unix;
--    mainProgram = "svn2git";
+-    homepage = "https://rednotebook.sourceforge.io/";
+-    changelog = "https://github.com/jendrikseipp/rednotebook/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+-    description = "Modern journal that includes a calendar navigation, customizable templates, export functionality and word clouds";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
+-    mainProgram = "rednotebook";
 -  };
--}
-diff --git a/pkgs/by-name/sv/svn2git/package.nix b/pkgs/by-name/sv/svn2git/package.nix
+-})
+diff --git a/pkgs/by-name/re/rednotebook/package.nix b/pkgs/by-name/re/rednotebook/package.nix
 new file mode 100644
-index 000000000000..e5aadb8e949a
+index 000000000000..98a14bbca26d
 --- /dev/null
-+++ b/pkgs/by-name/sv/svn2git/package.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/re/rednotebook/package.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
-+  stdenv,
++  python3Packages,
 +  fetchFromGitHub,
-+  ruby,
-+  makeWrapper,
-+  gitSVN,
++  gdk-pixbuf,
++  glib,
++  gobject-introspection,
++  gtk3,
++  gtksourceview,
++  pango,
++  webkitgtk_4_1,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "svn2git";
-+  version = "2.4.0";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "rednotebook";
++  version = "2.42";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "nirvdrum";
-+    repo = "svn2git";
++    owner = "jendrikseipp";
++    repo = "rednotebook";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-w649l/WO68vYYxZOBKzI8XhGFkaSwWx/O3oVOtnGg6w=";
++    sha256 = "sha256-4e3LvBVrhqzNja9kOZ5xJVYvwjGkKNvIuXou4YfD6w4=";
 +  };
 +
-+  nativeBuildInputs = [
-+    ruby
-+    makeWrapper
++  # We have not packaged tests.
++  doCheck = false;
++
++  nativeBuildInputs = [ gobject-introspection ];
++
++  build-system = with python3Packages; [ setuptools ];
++
++  propagatedBuildInputs = [
++    gdk-pixbuf
++    glib
++    gtk3
++    gtksourceview
++    pango
++    webkitgtk_4_1
++  ]
++  ++ (with python3Packages; [
++    pygobject3
++    pyyaml
++  ]);
++
++  makeWrapperArgs = [
++    "--set GI_TYPELIB_PATH $GI_TYPELIB_PATH"
++    "--prefix XDG_DATA_DIRS : $out/share"
++    "--suffix XDG_DATA_DIRS : $XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
 +  ];
 +
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    mkdir -p $out
-+    cp -r lib $out/
-+
-+    mkdir -p $out/bin
-+    substituteInPlace bin/svn2git --replace '/usr/bin/env ruby' ${ruby}/bin/ruby
-+    cp bin/svn2git $out/bin/
-+    chmod +x $out/bin/svn2git
-+
-+    wrapProgram $out/bin/svn2git \
-+      --set RUBYLIB $out/lib \
-+      --prefix PATH : ${gitSVN}/bin
-+  '';
++  pythonImportsCheck = [ "rednotebook" ];
 +
 +  meta = {
-+    homepage = "https://github.com/nirvdrum/svn2git";
-+    description = "Tool for importing Subversion repositories into git";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-+    mainProgram = "svn2git";
++    homepage = "https://rednotebook.sourceforge.io/";
++    changelog = "https://github.com/jendrikseipp/rednotebook/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "Modern journal that includes a calendar navigation, customizable templates, export functionality and word clouds";
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ ];
++    mainProgram = "rednotebook";
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 30674f248999..c5ccebe79d5e 100644
+index c5ccebe79d5e..dd8f9f157605 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1209,10 +1209,6 @@ with pkgs;
-     libsForQt5.callPackage ../applications/version-management/svn-all-fast-export
-       { };
+@@ -9656,8 +9656,6 @@ with pkgs;
+     withXineBackend = true;
+   };
  
--  svn2git = callPackage ../applications/version-management/svn2git {
--    git = gitSVN;
--  };
+-  rednotebook = callPackage ../applications/editors/rednotebook { };
 -
-   inherit (haskellPackages) git-annex;
+   ringboard-wayland = callPackage ../by-name/ri/ringboard/package.nix { displayServer = "wayland"; };
  
-   inherit (haskellPackages) git-brunch;
+   ripcord =
