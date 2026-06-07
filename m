@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Georg Haas" <hax404foogit@hax404.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] mumble, murmur: add hax404 as maintainer
-Date: Sun, 07 Jun 2026 14:55:28 +0000
-Message-ID: <529163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mumble, murmur: add hax404 as maintainer
+Date: Sun, 07 Jun 2026 14:55:29 +0000
+Message-ID: <529163.patch.7d09fe5ff051@nixpkgs.nixlore.dev>
+In-Reply-To: <529163@nixpkgs.nixlore.dev>
+References: <529163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529163/commits/7d09fe5ff0512c1a4198dd03941ff0994aba377a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526525.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit acdf6c0206258343dacf7ad9188d6ee6f86f20f8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529163
-base-commit: 67eba9d3fcce17f089472ff052b6eb58cb2b1e91
+ pkgs/applications/networking/mumble/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+index 50759da2fd1a..20e8c0786b19 100644
+--- a/pkgs/applications/networking/mumble/default.nix
++++ b/pkgs/applications/networking/mumble/default.nix
+@@ -93,6 +93,7 @@ let
+           license = lib.licenses.bsd3;
+           maintainers = with lib.maintainers; [
+             felixsinger
++            hax404
+             lilacious
+           ];
+           platforms = lib.platforms.linux ++ (overrides.platforms or [ ]);
