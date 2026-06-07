@@ -1,16 +1,15 @@
-From: "acelinkio" <acelinkio@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colima: 0.10.1 -> 0.10.3
-Date: Sun, 07 Jun 2026 16:27:59 +0000
-Message-ID: <527647.c4643254125@nixpkgs.nixlore.dev>
-In-Reply-To: <527647@nixpkgs.nixlore.dev>
-References: <527647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] style50: 2.11.0 -> 3.0.0
+Date: Sun, 07 Jun 2026 16:30:16 +0000
+Message-ID: <527796.merged.1780849816@nixpkgs.nixlore.dev>
+In-Reply-To: <527796@nixpkgs.nixlore.dev>
+References: <527796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527647#issuecomment-4643254125
-X-GitHub-Login: acelinkio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527796
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi 0.10.3 dropped not too long after
-https://github.com/abiosoft/colima/releases/tag/v0.10.3
+Merged into master as 28e16d01ffff4ad5a3e8a2e00d4174085d294e14.
