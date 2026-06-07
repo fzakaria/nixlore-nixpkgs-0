@@ -1,55 +1,15 @@
-From: "DeftDawg" <deftdawg@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oui: 0.1.8 -> 2.0.6
-Date: Sun, 07 Jun 2026 07:20:42 +0000
-Message-ID: <529045.patch.2ecefb1e84ae@nixpkgs.nixlore.dev>
-In-Reply-To: <529045@nixpkgs.nixlore.dev>
-References: <529045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trusttunnel-endpoint: 1.0.33 -> 1.0.41
+Date: Sun, 07 Jun 2026 07:34:22 +0000
+Message-ID: <528989.merged.1780817662@nixpkgs.nixlore.dev>
+In-Reply-To: <528989@nixpkgs.nixlore.dev>
+References: <528989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529045/commits/2ecefb1e84ae6e01b686fee3f4772336fe99bbdd
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528989
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ou/oui/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ou/oui/package.nix b/pkgs/by-name/ou/oui/package.nix
-index ded93ea16c97..7e7506a684c8 100644
---- a/pkgs/by-name/ou/oui/package.nix
-+++ b/pkgs/by-name/ou/oui/package.nix
-@@ -2,20 +2,29 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  nix-update-script,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "oui";
--  version = "0.1.8";
-+  version = "2.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "thatmattlove";
-     repo = "oui";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-RLm8V2fLFvOwjnnq16ZmhwVdtgXPaehan7JTX3Xz30w=";
-+    hash = "sha256-fNG20pryfs6bDjeexpf8UlevHatY6zdvGCHSFrfz8io=";
-   };
- 
--  vendorHash = "sha256-TLVw4tnfvgK2h/Xj5LNNjDG4WQ83Bw8yBhZc16Tjmws=";
-+  vendorHash = "sha256-EOu9imj0YwYhHX7ZzE9BzhkoDitC5AHjlwoWmQs0Rj4=";
-+
-+  checkFlags = [
-+    # These tests require live IEEE network access, a local PostgreSQL server,
-+    # and a writable home directory.
-+    "-skip=^Test_(CollectAll|New)$"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "MAC Address CLI Toolkit";
+Merged into master as 22a2fa678cb27a5e6635311b2aca958ba6dcdad1.
