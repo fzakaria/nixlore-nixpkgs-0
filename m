@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] cargo-mutants: 27.0.0 -> 27.1.0
-Date: Sun, 07 Jun 2026 16:47:20 +0000
-Message-ID: <529193@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/61] delineate: 0.1.1 -> 0.1.2
+Date: Sun, 07 Jun 2026 16:47:21 +0000
+Message-ID: <529192.patch.3c2f4fef323c@nixpkgs.nixlore.dev>
+In-Reply-To: <529192@nixpkgs.nixlore.dev>
+References: <529192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529193
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/3c2f4fef323c44277ed52fedab12d4243b2b7917
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529041.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529193
-base-commit: 972ef17152e732b8570ceb000578e3d01764ca79
+ pkgs/by-name/de/delineate/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/de/delineate/package.nix b/pkgs/by-name/de/delineate/package.nix
+index 25144bfc366f..7bdf8e5d48a6 100644
+--- a/pkgs/by-name/de/delineate/package.nix
++++ b/pkgs/by-name/de/delineate/package.nix
+@@ -39,18 +39,18 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "delineate";
+-  version = "0.1.1";
++  version = "0.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "SeaDve";
+     repo = "Delineate";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rYA5TKHX3QJHcUhaTFDpcXQ6tdaG3MbX8buvzV0V5iY=";
++    hash = "sha256-6SYYDxzBzs6nSrPp9TPKnIYHdoZJklTr5K0DSFx7S0s=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+-    hash = "sha256-6XBg9kbIr5k+TMQ/TE/qsAA5rKIevU9M1m+jsPrqfYw=";
++    hash = "sha256-G7K3aeSBnKcJHOlQQIHd3Kzoe/ienFVycTWOKOSRhZc=";
+   };
+ 
+   # rename $out/src -> $out/opt
