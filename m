@@ -1,47 +1,34 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dovecot: improve eval warn of removed options for using Dovecot 2.3
-Date: Sun, 07 Jun 2026 14:04:48 +0000
-Message-ID: <529144.c4642897500@nixpkgs.nixlore.dev>
-In-Reply-To: <529144@nixpkgs.nixlore.dev>
-References: <529144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lx-music-desktop: force X11 backend by default
+Date: Sun, 07 Jun 2026 14:07:00 +0000
+Message-ID: <529068.c4642902653@nixpkgs.nixlore.dev>
+In-Reply-To: <529068@nixpkgs.nixlore.dev>
+References: <529068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529144#issuecomment-4642897500
-X-GitHub-Login: n0099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529068#issuecomment-4642902653
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thank you for contributing to nixpkgs! But I don't think that it's reasonable to add such a default command line argument. 
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+In terms of implementation, since the extra arguments are applied after those flags gated by `NIXOS_OZONE_WL`, setting `--ozone-platform=x11` will unconditional make the application run under X11/XWayland, no matter whether that environment variable is set, causing breakages and surprise silently.
 
-Command: `nixpkgs-review pr 529144`
-Commit: [`691e19d2928bf533716a3b8ec984bdf4a3c4f4e4`](https://github.com/NixOS/nixpkgs/commit/691e19d2928bf533716a3b8ec984bdf4a3c4f4e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/691e19d2928bf533716a3b8ec984bdf4a3c4f4e4..pull/529144/head))
-Merge: [`dca1e745791b89bdd3a1a6954da6a947c83ca9ad`](https://github.com/NixOS/nixpkgs/commit/dca1e745791b89bdd3a1a6954da6a947c83ca9ad)
+On the other hand, this change leads to inconsistency between this lx-music-desktop and other Electron applications. `NIXOS_OZONE_WL` is already a widely used way of switching the backend between X11 and Wayland, and it's not justified to add an extra mechanism for this use case. More fine-grained approaches can be employed to forcibly use the X11 backend. For example, you can use the following nix expression to wrap the application and achieve the same goal without completely rebuilding the full package:
 
-Logs: https://github.com/n0099/nixpkgs-review-gha/actions/runs/27094650652
+```nix
+pkgs.symlinkJoin {
+  name = "lx-music-desktop-wrapped";
+  paths = [ pkgs.lx-music-desktop ];
+  buildInputs = [ pkgs.makeWrapper ];
+  postBuild = ''
+    wrapProgram $out/bin/lx-music-desktop \
+      --unset NIXOS_OZONE_WL \
+      --add-flags "--ozone-platform=x11"
+  '';
+};
+```
 
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+On issues regarding Electron's compatibility for Wayland, in my opinion, they should be resolved by upstreams. Nixpkgs is not supposed to employ such workarounds for users by default, as disabling those workarounds are harder than enabling them, and an cheap workaround was already suggested above.
