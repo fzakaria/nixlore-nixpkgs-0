@@ -1,63 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.chirpstack-api: migrate to pyproject
-Date: Sun, 07 Jun 2026 14:34:45 +0000
-Message-ID: <529149.c4642970983@nixpkgs.nixlore.dev>
-In-Reply-To: <529149@nixpkgs.nixlore.dev>
-References: <529149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/users-groups: drop the weak-hash activation warning
+Date: Sun, 07 Jun 2026 14:36:06 +0000
+Message-ID: <529154.r4445267949@nixpkgs.nixlore.dev>
+In-Reply-To: <529154@nixpkgs.nixlore.dev>
+References: <529154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529149#issuecomment-4642970983
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529154#pullrequestreview-4445267949
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 529149`
-Commit: [`3b73ba4c35be04b40edbb247c45a3c3e5259c456`](https://github.com/NixOS/nixpkgs/commit/3b73ba4c35be04b40edbb247c45a3c3e5259c456) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3b73ba4c35be04b40edbb247c45a3c3e5259c456..pull/529149/head))
-Merge: [`fb7b3cff6ccc609075ac84b79f7f8c7239bce063`](https://github.com/NixOS/nixpkgs/commit/fb7b3cff6ccc609075ac84b79f7f8c7239bce063)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27095270851
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.chirpstack-api
-- python313Packages.chirpstack-api.dist
-- python314Packages.chirpstack-api
-- python314Packages.chirpstack-api.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.chirpstack-api
-- python313Packages.chirpstack-api.dist
-- python314Packages.chirpstack-api
-- python314Packages.chirpstack-api.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.chirpstack-api
-- python313Packages.chirpstack-api.dist
-- python314Packages.chirpstack-api
-- python314Packages.chirpstack-api.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.chirpstack-api
-- python313Packages.chirpstack-api.dist
-- python314Packages.chirpstack-api
-- python314Packages.chirpstack-api.dist
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
