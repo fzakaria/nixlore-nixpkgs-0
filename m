@@ -1,34 +1,44 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] pkgs.formats.cdn: remove no-op merge
-Date: Sun, 07 Jun 2026 12:52:15 +0000
-Message-ID: <529122.patch.bffa9f19fbb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] pkgs.formats.keyValue: do more logic before generation
+Date: Sun, 07 Jun 2026 12:52:16 +0000
+Message-ID: <529122.patch.02c3f8ed7b87@nixpkgs.nixlore.dev>
 In-Reply-To: <529122@nixpkgs.nixlore.dev>
 References: <529122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529122/commits/bffa9f19fbb5f04b807049b266e66ed28a716bcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529122/commits/02c3f8ed7b878d4cdce9a90e8e4fb4acd3543613
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The json format only contains `type` and `generate` attributes, so
-merging replaces both of them.
+Allows more caching if the same generator is called multiple times.
 ---
- pkgs/pkgs-lib/formats.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/pkgs-lib/formats.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 1f63c44232f0..3576a00e9943 100644
+index 3576a00e9943..e81cec4212b0 100644
 --- a/pkgs/pkgs-lib/formats.nix
 +++ b/pkgs/pkgs-lib/formats.nix
-@@ -495,8 +495,7 @@ optionalAttrs allowAliases aliases
-   */
-   cdn =
-     { }:
--    json { }
--    // {
-+    {
-       type = serializableValueWith { typeName = "CDN"; };
+@@ -449,15 +449,15 @@ optionalAttrs allowAliases aliases
+         attrsOf atom;
  
        generate =
+-        name: value:
+         let
+-          transformedValue =
++          transformValue =
+             if listToValue != null then
+-              mapAttrs (key: val: if isList val then listToValue val else val) value
++              mapAttrs (key: val: if isList val then listToValue val else val)
+             else
+-              value;
++              id;
++          finalArgs = removeAttrs args [ "listToValue" ];
+         in
+-        pkgs.writeText name (toKeyValue (removeAttrs args [ "listToValue" ]) transformedValue);
++        name: value: pkgs.writeText name (toKeyValue finalArgs (transformValue value));
+ 
+     };
+ 
