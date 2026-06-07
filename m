@@ -1,15 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astal.source: 0-unstable-2025-11-26 -> 0-unstable-2026-06-01
-Date: Sun, 07 Jun 2026 07:06:53 +0000
-Message-ID: <486571.closed.1780816013@nixpkgs.nixlore.dev>
-In-Reply-To: <486571@nixpkgs.nixlore.dev>
-References: <486571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] morphe-cli: init at 1.9.0
+Date: Sun, 07 Jun 2026 09:37:34 +0000
+Message-ID: <486632.c4642088228@nixpkgs.nixlore.dev>
+In-Reply-To: <486632@nixpkgs.nixlore.dev>
+References: <486632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486571
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486632#issuecomment-4642088228
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3069
