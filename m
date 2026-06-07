@@ -1,63 +1,97 @@
-From: "WiredMic" <WiredMic@users.noreply.github.com>
+From: "Rasmus Enevoldsen" <rasmus@enev.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdg-desktop-poral: remove broken NIX_XDG_DESKTOP_PORTAL_DIR patch
-Date: Sun, 07 Jun 2026 10:00:45 +0000
-Message-ID: <529088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdg-desktop-portal: remove NIX_XDG_DESKTOP_PORTAL_DIR patch
+Date: Sun, 07 Jun 2026 10:00:46 +0000
+Message-ID: <529088.patch.b98f9d835278@nixpkgs.nixlore.dev>
+In-Reply-To: <529088@nixpkgs.nixlore.dev>
+References: <529088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529088/commits/b98f9d8352784c00c4a32cb4a5c06eef1a705f37
 X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+xdg-desktop-portal 1.20.1 added support for searching all
+directories in XDG_DATA_DIRS for portals:
+https://github.com/flatpak/xdg-desktop-portal/commit/bb37e260db3f91b93227cb559745468922ca29fd
 
-I have removed the patch that adds NIX_XDG_DESKTOP_PORTAL_DIR.
-I made xdg-desktop-portal only look in that specific directory.
-Because of this both NixOS and HM used it.
-HM overwrote NixOS.
-This meant that when using both Cosmic and Hyprland, Cosmic could not find its portal.
+This made the NIX_XDG_DESKTOP_PORTAL_DIR patch redundant, since
+NixOS already ensures /run/current-system/sw/share is on
+XDG_DATA_DIRS.
 
-I have tested this patch with Cosmic, Hyprland, and Plasma.
-
-It has tested with the corrosponding HM PR
-https://github.com/nix-community/home-manager/pull/9434
-
-Links:
-https://discourse.nixos.org/t/hyprland-home-manager-module-breaks-portal-discovery-for-other-desktop-environments/78042/6
-https://github.com/nix-community/home-manager/issues/7124
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The patch also does not compose well: it hardcodes a single
+portal directory, so when both NixOS and home-manager set it,
+home-manager's value overwrote NixOS's, breaking portal
+discovery for anything only registered by NixOS (e.g. Cosmic
+alongside a home-manager-configured Hyprland).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529088
-base-commit: baa4b7eb7b75fda80c2428fa83bb3ef5fc4a9ffe
+ nixos/doc/manual/release-notes/rl-2611.section.md     |  6 ++++++
+ nixos/modules/config/xdg/portal.nix                   |  1 -
+ .../xd/xdg-desktop-portal/nix-pkgdatadir-env.patch    | 11 -----------
+ pkgs/by-name/xd/xdg-desktop-portal/package.nix        |  5 -----
+ 4 files changed, 6 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/by-name/xd/xdg-desktop-portal/nix-pkgdatadir-env.patch
+
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 4dfb4530656b..2b7750602776 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -77,6 +77,12 @@
+ 
+ - A number of options for `services.llama-cpp` have been removed in favor of the structured [](#opt-services.llama-cpp.settings) option, attributes from which are used as arguments to `llama-server` executable, you can see all available options by running `llama-server --help`. Configuring model presets using Nix attribute set via `services.llama-cpp.modelsPreset` is no longer supported, please use `services.llama-cpp.settings.models-preset` with a path to an INI file containing desired options.
+ 
++- The `NIX_XDG_DESKTOP_PORTAL_DIR` environment variable is no longer used in the `xdg-desktop-portal` package and is therefore no longer set in `xdg.portal` module.
++  Instead the `XDG_DATA_DIRS` environment variable is used to find xdg-portals.
++
++  If you were relying on `NIX_XDG_DESKTOP_PORTAL_DIR` to point at custom portal
++  definitions, add the package providing them to `xdg.portal.extraPortals`.
++
+ - Python 2 has been removed from the top-level package set, as it is long past end-of-life. The `python2`, `python27`, `python2Full`, `python27Full`, `python2Packages`, and `python27Packages` attributes, along with the legacy `python`, `pythonFull`, and `pythonPackages` aliases, now throw an error directing you to `python3`. The `isPy2` and `isPy27` package flags have been removed accordingly. The only remaining Python 2 interpreter is vendored inside the `resholve` package for its `oil` dependency and is not exposed for general use.
+ 
+ - `security.polkit.enablePkexecWrapper` has been introduced, making the `pkexec` setuid wrapper opt-in.
+diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
+index 6bc6ce5e33e7..78bae2d49995 100644
+--- a/nixos/modules/config/xdg/portal.nix
++++ b/nixos/modules/config/xdg/portal.nix
+@@ -150,7 +150,6 @@ in
+ 
+         sessionVariables = {
+           NIXOS_XDG_OPEN_USE_PORTAL = mkIf cfg.xdgOpenUsePortal "1";
+-          NIX_XDG_DESKTOP_PORTAL_DIR = "/run/current-system/sw/share/xdg-desktop-portal/portals";
+         };
+ 
+         etc = lib.concatMapAttrs (
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal/nix-pkgdatadir-env.patch b/pkgs/by-name/xd/xdg-desktop-portal/nix-pkgdatadir-env.patch
+deleted file mode 100644
+index 369dd2a860f1..000000000000
+--- a/pkgs/by-name/xd/xdg-desktop-portal/nix-pkgdatadir-env.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/src/xdp-portal-impl.c
+-+++ b/src/xdp-portal-impl.c
+-@@ -277,6 +277,8 @@ load_installed_portals (gboolean opt_verbose)
+- 
+-   /* We need to override this in the tests */
+-   portal_dir = g_getenv ("XDG_DESKTOP_PORTAL_DIR");
+-+  if (portal_dir == NULL)
+-+    portal_dir = g_getenv ("NIX_XDG_DESKTOP_PORTAL_DIR");
+-   if (portal_dir != NULL)
+-     {
+- 
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal/package.nix b/pkgs/by-name/xd/xdg-desktop-portal/package.nix
+index fc618622942a..32c369a0e4a6 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal/package.nix
+@@ -76,11 +76,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # Allow installing installed tests to a separate output.
+     ./installed-tests-path.patch
+ 
+-    # Look for portal definitions under path from `NIX_XDG_DESKTOP_PORTAL_DIR` environment variable.
+-    # While upstream has `XDG_DESKTOP_PORTAL_DIR`, it is meant for tests and actually blocks
+-    # any configs from being loaded from anywhere else.
+-    ./nix-pkgdatadir-env.patch
+-
+     # test tries to read /proc/cmdline, which is not intended to be accessible in the sandbox
+     ./trash-test.patch
+   ];
