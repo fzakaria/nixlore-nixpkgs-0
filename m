@@ -1,58 +1,57 @@
-From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
+From: "Artur Sannikov" <git-sign@asannikov.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phredsort: init at 1.4.0
-Date: Sun, 07 Jun 2026 20:10:47 +0000
-Message-ID: <529242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phredsort: init at 1.4.0
+Date: Sun, 07 Jun 2026 20:10:48 +0000
+Message-ID: <529242.patch.724cd24c68ad@nixpkgs.nixlore.dev>
+In-Reply-To: <529242@nixpkgs.nixlore.dev>
+References: <529242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529242/commits/724cd24c68adf5c947b0fa1fd2baf8c303302e95
 X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`phredsort` is a cli tool for sorting sequences in a FASTQ file by their quality scores,
-
-Repo: https://github.com/vmikk/phredsort
-
-## Things done
-
-Tested basic functions with https://zenodo.org/records/3736457/files/1_control_psbA3_2019_minq7.fastq.
-
-```
-phredsort -i 1_control_psbA3_2019_minq7.fastq -o output.fastq  --metric maxee --minqual 20 --maxqual 40
-```
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529242
-base-commit: b66a6fb0aae47b295a5662b19aecd9eb08bab65e
+ pkgs/by-name/ph/phredsort/package.nix | 32 +++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ph/phredsort/package.nix
+
+diff --git a/pkgs/by-name/ph/phredsort/package.nix b/pkgs/by-name/ph/phredsort/package.nix
+new file mode 100644
+index 000000000000..b05740e44083
+--- /dev/null
++++ b/pkgs/by-name/ph/phredsort/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++}:
++buildGoModule (finalAttrs: {
++  pname = "phredsort";
++  version = "1.4.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "vmikk";
++    repo = "phredsort";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-kZzEfX+1fBZS5vLV4qfAF5mJh9/ev+I6lRTR2B1dCMc=";
++  };
++
++  vendorHash = "sha256-ntOZAr78luezOJftbveq4X4GOr+6DUe3oxE610C5ORs=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = {
++    description = "CLI tool for sorting sequences in a FASTQ file by their quality scores";
++    homepage = "https://github.com/vmikk/phredsort";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ artur-sannikov ];
++  };
++})
