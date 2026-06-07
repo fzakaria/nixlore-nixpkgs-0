@@ -1,15 +1,19 @@
-From: "sevenautumns" <sevenautumns@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgourou: 0.8.8 -> 0.8.9
-Date: Sun, 07 Jun 2026 08:37:40 +0000
-Message-ID: <528781.c4641964456@nixpkgs.nixlore.dev>
-In-Reply-To: <528781@nixpkgs.nixlore.dev>
-References: <528781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.brottsplatskartan: migrate to pyproject
+Date: Sun, 07 Jun 2026 08:39:19 +0000
+Message-ID: <528839.r4444717003@nixpkgs.nixlore.dev>
+In-Reply-To: <528839@nixpkgs.nixlore.dev>
+References: <528839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528781#issuecomment-4641964456
-X-GitHub-Login: sevenautumns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528839#pullrequestreview-4444717003
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
