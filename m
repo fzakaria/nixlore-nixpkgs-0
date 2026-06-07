@@ -1,17 +1,28 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypaper-engine: init at 3.0.0
-Date: Sun, 07 Jun 2026 17:41:57 +0000
-Message-ID: <527401.c4643435108@nixpkgs.nixlore.dev>
-In-Reply-To: <527401@nixpkgs.nixlore.dev>
-References: <527401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yacreader: 9.16.3 -> 10.0.0
+Date: Sun, 07 Jun 2026 18:23:17 +0000
+Message-ID: <527314.rc3369865332@nixpkgs.nixlore.dev>
+In-Reply-To: <527314.patch.5b52806222e1@nixpkgs.nixlore.dev>
+References: <527314@nixpkgs.nixlore.dev> <527314.patch.5b52806222e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527401#issuecomment-4643435108
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527314#discussion_r3369865332
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ZainKergaye I was nerdsniped enough with this package that I opened https://github.com/ZainKergaye/nixpkgs/pull/1 and to become a maintainer.
+> diff --git a/pkgs/by-name/ya/yacreader/package.nix b/pkgs/by-name/ya/yacreader/package.nix
+> @@ -2,50 +2,88 @@
+> [...]
+>    nativeBuildInputs = [
+> -    libsForQt5.qmake
+> -    libsForQt5.qttools # for translations
+> -    libsForQt5.wrapQtAppsHook
+> +    cmake
+>      pkg-config
+> +    qtPackages.wrapQtAppsHook
+> +    breakpointHook
 
-If you are happy with those please include those changes, otherwise as this PR currently stands I am seeing lots of internal server errors in the logs, and several other issues I've fixed the above linked PR to your branch.
+```suggestion
+```
