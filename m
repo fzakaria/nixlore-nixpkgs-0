@@ -1,21 +1,30 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "PedroManse" <PedroManse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ly: settings with typed options
-Date: Sat, 06 Jun 2026 13:59:13 +0000
-Message-ID: <469020.r4432682520@nixpkgs.nixlore.dev>
-In-Reply-To: <469020@nixpkgs.nixlore.dev>
-References: <469020@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2026 14:19:52 +0000
+Message-ID: <469020.rc3369505900@nixpkgs.nixlore.dev>
+In-Reply-To: <469020.rc3359857210@nixpkgs.nixlore.dev>
+References: <469020@nixpkgs.nixlore.dev> <469020.rc3359857210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469020#pullrequestreview-4432682520
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469020#discussion_r3369505900
+X-GitHub-Login: PedroManse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/display-managers/ly.nix b/nixos/modules/services/display-managers/ly.nix
+> @@ -169,28 +251,21 @@ in
+> [...]
+>          generic = {
+>            enable = true;
+>            execCmd = "exec /run/current-system/sw/bin/ly";
+>          };
+> -
+> -        # Set this here instead of 'defaultConfig' so users get eval
+> -        # errors when they change it.
+> -        ly.settings.tty = 1;
 
-> However I didn't set the config attribute inside the submodule because, while trying to build the nix manual, those values where being accessed and they depend on NixOS' config leading to an impure build.
+I don't understand why the user should not be able to set the tty.
+I tested it on my setup and changing it works fine.
 
-Makes sense, I missed that issue.
-
-Diff looks good, just have a few suggestions for things to change.
+Is there a problem or standard I don't know about?
