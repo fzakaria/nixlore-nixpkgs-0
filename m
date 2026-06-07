@@ -1,17 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextvi: 5.2 -> 5.3
-Date: Sun, 07 Jun 2026 21:06:10 +0000
-Message-ID: <528920.r4445819509@nixpkgs.nixlore.dev>
-In-Reply-To: <528920@nixpkgs.nixlore.dev>
-References: <528920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.27.1 -> 0.27.2
+Date: Sun, 07 Jun 2026 21:06:32 +0000
+Message-ID: <528938.c4644101098@nixpkgs.nixlore.dev>
+In-Reply-To: <528938@nixpkgs.nixlore.dev>
+References: <528938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528920#pullrequestreview-4445819509
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528938#issuecomment-4644101098
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+url in commit still doesnt work
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+this one works https://github.com/wandb/wandb/releases/tag/v0.27.2
