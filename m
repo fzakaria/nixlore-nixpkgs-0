@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wagtail-factories: 4.4.0 -> 4.5.0
-Date: Sun, 07 Jun 2026 05:44:20 +0000
-Message-ID: <529028.patch.98bed0af64dd@nixpkgs.nixlore.dev>
-In-Reply-To: <529028@nixpkgs.nixlore.dev>
-References: <529028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioptdevices: init at 2026.7.1
+Date: Sun, 07 Jun 2026 05:45:19 +0000
+Message-ID: <529027.c4641569121@nixpkgs.nixlore.dev>
+In-Reply-To: <529027@nixpkgs.nixlore.dev>
+References: <529027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529028/commits/98bed0af64ddd152b6da7b2ae4bf112f711908fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529027#issuecomment-4641569121
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wagtail-factories/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/wagtail-factories/default.nix b/pkgs/development/python-modules/wagtail-factories/default.nix
-index 1a0e33cf342a..a5bee9acae6e 100644
---- a/pkgs/development/python-modules/wagtail-factories/default.nix
-+++ b/pkgs/development/python-modules/wagtail-factories/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "wagtail-factories";
--  version = "4.4.0";
-+  version = "4.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     repo = "wagtail-factories";
-     owner = "wagtail";
-     tag = "v${version}";
--    hash = "sha256-IPUnRFsl2qzcuX2FNqQ1xBY7ou7CBWRhIfS/TmUGrpc=";
-+    hash = "sha256-mVxLnP++j116bfJMJa7GoH1Rqvj7rdj0JsNFm7fJ7h0=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 529027`
+Commit: [`dc4467b05e6d06006ce9e426d178b97079820c3c`](https://github.com/NixOS/nixpkgs/commit/dc4467b05e6d06006ce9e426d178b97079820c3c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc4467b05e6d06006ce9e426d178b97079820c3c..pull/529027/head))
+Merge: [`84b39ee8d6a8083392aaa07d0042bb50f7dd358e`](https://github.com/NixOS/nixpkgs/commit/84b39ee8d6a8083392aaa07d0042bb50f7dd358e)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/27084049256
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.aioptdevices
+- python314Packages.aioptdevices
+- tests.home-assistant-components.ptdevices
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.aioptdevices
+- python314Packages.aioptdevices
+- tests.home-assistant-components.ptdevices
