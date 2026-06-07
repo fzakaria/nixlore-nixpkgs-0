@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] brave: 1.90.128 -> 1.91.168
-Date: Sun, 07 Jun 2026 06:20:40 +0000
-Message-ID: <528918.c4641640836@nixpkgs.nixlore.dev>
-In-Reply-To: <528918@nixpkgs.nixlore.dev>
-References: <528918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tt-burnin: 0.2.4 -> 0.4.0
+Date: Sun, 07 Jun 2026 06:24:24 +0000
+Message-ID: <528723.merged.1780813464@nixpkgs.nixlore.dev>
+In-Reply-To: <528723@nixpkgs.nixlore.dev>
+References: <528723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528918#issuecomment-4641640836
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528723
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as ee38757217126ca327213e30ce3ba89dae4facc6.
