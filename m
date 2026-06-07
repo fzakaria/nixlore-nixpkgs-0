@@ -1,52 +1,76 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Random-Scientist" <Random-Scientist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-vet: 0.3.0 -> 0.3.2
-Date: Sun, 07 Jun 2026 23:21:59 +0000
-Message-ID: <529318.patch.d996450a980b@nixpkgs.nixlore.dev>
-In-Reply-To: <529318@nixpkgs.nixlore.dev>
-References: <529318@nixpkgs.nixlore.dev>
+Subject: stats: application is damaged
+Date: Sun, 07 Jun 2026 23:23:59 +0000
+Message-ID: <529319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529318/commits/d996450a980b210ed01cf0146bb2c8265406eb46
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529319
+X-GitHub-Login: Random-Scientist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/NixOS/nixpkgs-vet/blob/57a5859609fdbcdb91bd9e2e07c9532f6221a54d/CHANGELOG.md
----
- pkgs/by-name/ni/nixpkgs-vet/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ni/nixpkgs-vet/package.nix b/pkgs/by-name/ni/nixpkgs-vet/package.nix
-index a764d2e627c7..2901878e9a94 100644
---- a/pkgs/by-name/ni/nixpkgs-vet/package.nix
-+++ b/pkgs/by-name/ni/nixpkgs-vet/package.nix
-@@ -6,16 +6,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nixpkgs-vet";
--  version = "0.3.0";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "nixpkgs-vet";
--    tag = finalAttrs.version;
--    hash = "sha256-Rk1p6qAqAtl5bwg9dNZ0yc4m1yOOxybWvTwfuNcOkFQ=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GJhN77zLtV2fUEL5wxjcybtDqUa6ODg39d3UxuOrapo=";
-   };
- 
--  cargoHash = "sha256-GaQ2ldsGabsDMx1bHuZwnSvtPp1LgPkj2C07cnEBdDY=";
-+  cargoHash = "sha256-zTh18jec0trJP4q3rYheHZz01lbkhpDaotuPbvgzMpo=";
- 
-   doCheck = false;
- 
-@@ -23,6 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   meta = {
-     description = "Tool to vet (check) Nixpkgs, including its pkgs/by-name directory";
-+    changelog = "https://github.com/NixOS/nixpkgs-vet/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     homepage = "https://github.com/NixOS/nixpkgs-vet";
-     license = lib.licenses.mit;
-     mainProgram = "nixpkgs-vet";
+- Unstable (26.11)
+
+### Describe the bug
+
+the built application fails to open with "Application is damaged and can't be opened."
+
+### Steps to reproduce
+
+install stats from latest nixpkgs, open
+
+### Expected behaviour
+
+the app opens
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.5.0, macOS 26.5`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.34.7+1`
+ - nixpkgs: `/nix/store/3a2vdn5i7vd2wl654xs8nb52jf1v6cbh-source`
+
+### Notify maintainers
+
+
+@FlameFlag @emilytrau 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/529319
