@@ -1,19 +1,35 @@
-From: "RemuSalminen" <RemuSalminen@users.noreply.github.com>
+From: "RemuSalminen" <remumooses.salminen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] ultrastar-creator: 2019-04-23 -> 1.3.1
-Date: Sun, 07 Jun 2026 12:53:42 +0000
-Message-ID: <529123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mooses
+Date: Sun, 07 Jun 2026 12:53:43 +0000
+Message-ID: <529123.patch.da3639a4cf1e@nixpkgs.nixlore.dev>
+In-Reply-To: <529123@nixpkgs.nixlore.dev>
+References: <529123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529123/commits/da3639a4cf1e12b437ab1e989717b5a19e2b3075
 X-GitHub-Login: RemuSalminen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport the update as the current package does not function.
-
-Original PR to master: #513789
-
+(cherry picked from commit 88a6a433d0388aa02ed85407d5a48d992481e6e1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529123
-base-commit: 9a681e663d65ff3b0c636df6c7cfbad31e1ed311
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e074ce8eb8fe..b39a2a333371 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17652,6 +17652,11 @@
+     githubId = 3579600;
+     name = "Jacob Moody";
+   };
++  mooses = {
++    name = "Remu Salminen";
++    github = "RemuSalminen";
++    githubId = 85031022;
++  };
+   moosingin3space = {
+     email = "moosingin3space@gmail.com";
+     github = "moosingin3space";
