@@ -1,43 +1,34 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriatraces: 0.9.0 -> 0.9.2
-Date: Sun, 07 Jun 2026 00:01:51 +0000
-Message-ID: <528982.patch.56ab3ef259cd@nixpkgs.nixlore.dev>
-In-Reply-To: <528982@nixpkgs.nixlore.dev>
-References: <528982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reflex: 0.9.2 -> 0.9.4
+Date: Sun, 07 Jun 2026 00:17:10 +0000
+Message-ID: <528979.c4640875466@nixpkgs.nixlore.dev>
+In-Reply-To: <528979@nixpkgs.nixlore.dev>
+References: <528979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528982/commits/56ab3ef259cdf48a04a8354a00dba720bc199b0c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528979#issuecomment-4640875466
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLogs:
-* https://github.com/VictoriaMetrics/VictoriaTraces/releases/tag/v0.9.1
-* https://github.com/VictoriaMetrics/VictoriaTraces/releases/tag/v0.9.2
+## `nixpkgs-review` result
 
-(cherry picked from commit 6cd1976d0fb87ec3b1b158b81b83bc3544297c73)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528979 --extra-nixpkgs-config '{  }'`
+Commit: `89fb005a9c855605afcbf3e885933d45820ebc9b`
+
 ---
- pkgs/by-name/vi/victoriatraces/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/vi/victoriatraces/package.nix b/pkgs/by-name/vi/victoriatraces/package.nix
-index f87fe117c196..50185f9150de 100644
---- a/pkgs/by-name/vi/victoriatraces/package.nix
-+++ b/pkgs/by-name/vi/victoriatraces/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGo126Module (finalAttrs: {
-   pname = "VictoriaTraces";
--  version = "0.9.0";
-+  version = "0.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaTraces";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IbiQ83iWGIGVZsb3Qszjnr89/LGh7tU6jKyDMTeOZEQ=";
-+    hash = "sha256-SOPC9CqGNwJb80l9kP3jZtcdz3RS3LYNQjYC70Hg9fQ=";
-   };
- 
-   vendorHash = null;
+  :white_check_mark: 8 packages built:
+
+- python313Packages.reflex
+- python313Packages.reflex-hosting-cli
+- python313Packages.reflex-hosting-cli.dist
+- python313Packages.reflex.dist
+- python314Packages.reflex
+- python314Packages.reflex-hosting-cli
+- python314Packages.reflex-hosting-cli.dist
+- python314Packages.reflex.dist
