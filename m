@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corrscope: Add explicit passthru.updateScript
-Date: Sun, 07 Jun 2026 13:23:15 +0000
-Message-ID: <527549.merged.1780838595@nixpkgs.nixlore.dev>
-In-Reply-To: <527549@nixpkgs.nixlore.dev>
-References: <527549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeipmi: 1.6.17 -> 1.6.18
+Date: Sun, 07 Jun 2026 14:23:03 +0000
+Message-ID: <527356.merged.1780842183@nixpkgs.nixlore.dev>
+In-Reply-To: <527356@nixpkgs.nixlore.dev>
+References: <527356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527549
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527356
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9f6c65ea5495f157b65da15bfa7630328e2ccc5.
+Merged into master as 9ee242e358722e9634170b0cd666dfbfe6926cd9.
