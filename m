@@ -1,60 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/61] python314Packages.oslo-metrics: 0.14.0 -> 0.16.0, fetch from github
-Date: Sun, 07 Jun 2026 16:47:16 +0000
-Message-ID: <529192.patch.36f78d2a1592@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/61] python3Packages.starlette-admin: 0.16.0 -> 0.16.1
+Date: Sun, 07 Jun 2026 16:47:17 +0000
+Message-ID: <529192.patch.fd2e48a71064@nixpkgs.nixlore.dev>
 In-Reply-To: <529192@nixpkgs.nixlore.dev>
 References: <529192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/36f78d2a1592613cfd7f626174a02599fe8c44b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/fd2e48a710648e9f4c5d4965533e2545dad573a3
 X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also for 0.14.0 the hashes where not updated by accident.
+Changelog: https://jowilf.github.io/starlette-admin/changelog/
 ---
- .../python-modules/oslo-metrics/default.nix           | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/starlette-admin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslo-metrics/default.nix b/pkgs/development/python-modules/oslo-metrics/default.nix
-index bcae5f3b226f..a4f266cac69f 100644
---- a/pkgs/development/python-modules/oslo-metrics/default.nix
-+++ b/pkgs/development/python-modules/oslo-metrics/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitea,
-+  fetchFromGitHub,
- 
-   # build-system
-   pbr,
-@@ -19,15 +19,14 @@
+diff --git a/pkgs/development/python-modules/starlette-admin/default.nix b/pkgs/development/python-modules/starlette-admin/default.nix
+index 74ff7e1d48a0..500a940a2139 100644
+--- a/pkgs/development/python-modules/starlette-admin/default.nix
++++ b/pkgs/development/python-modules/starlette-admin/default.nix
+@@ -41,14 +41,14 @@
  
  buildPythonPackage rec {
-   pname = "oslo-metrics";
--  version = "0.14.0";
-+  version = "0.16.0";
+   pname = "starlette-admin";
+-  version = "0.16.0";
++  version = "0.16.1";
    pyproject = true;
  
--  src = fetchFromGitea {
--    domain = "opendev.org";
-+  src = fetchFromGitHub {
-     owner = "openstack";
-     repo = "oslo.metrics";
+   src = fetchFromGitHub {
+     owner = "jowilf";
+     repo = "starlette-admin";
      tag = version;
--    hash = "sha256-PiMrfVWRV3GQPJ7PnXzhAdTncXcFDPZFd+sMHVr65UU=";
-+    hash = "sha256-LV4NGHs0lBtktjzboOsPOnA56QqjnaKwtGGdy5WlW6Q=";
+-    hash = "sha256-JVvrfbyKillkx6fOx4DEbHZoHIPxF1Gn3HzkxyJc66o=";
++    hash = "sha256-K6FHC7nzOjRh7O47QHveMPwspfvPChHzB6Tpyfsx02U=";
    };
  
-   env.PBR_VERSION = version;
-@@ -58,7 +57,7 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "OpenStack library for collecting metrics from Oslo libraries";
--    homepage = "https://opendev.org/openstack/oslo.metrics";
-+    homepage = "https://github.com/openstack/oslo.metrics";
-     license = lib.licenses.asl20;
-     teams = [ lib.teams.openstack ];
-   };
+   patches = [
