@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] dawarich: 1.7.5 -> 1.7.11
-Date: Sun, 07 Jun 2026 14:48:06 +0000
-Message-ID: <528929.c4643003729@nixpkgs.nixlore.dev>
-In-Reply-To: <528929@nixpkgs.nixlore.dev>
-References: <528929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.oslo-metrics: 0.14.0 -> 0.16.0, fetch from github
+Date: Sun, 07 Jun 2026 14:48:57 +0000
+Message-ID: <528927.merged.1780843737@nixpkgs.nixlore.dev>
+In-Reply-To: <528927@nixpkgs.nixlore.dev>
+References: <528927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528929#issuecomment-4643003729
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528927
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-release notes has a couple of breaking changes warnings, should this be backported?
+Merged into master as 013af2b229cfc05bcf92396c1f74a861c9f124b8.
