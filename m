@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libslirp: 4.9.1 -> 4.9.3
-Date: Sun, 07 Jun 2026 23:08:44 +0000
-Message-ID: <529311.patch.28bc10fe1127@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libslirp: add meta.changelog
+Date: Sun, 07 Jun 2026 23:08:45 +0000
+Message-ID: <529311.patch.eb7d5c28f485@nixpkgs.nixlore.dev>
 In-Reply-To: <529311@nixpkgs.nixlore.dev>
 References: <529311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529311/commits/28bc10fe11278e26bfda49a78cfb09513c49a331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529311/commits/eb7d5c28f485147ce5bb24755777c503f7ef9387
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4f55b18b6e618ee6f2f97cb2a828caf81d3d1cd2)
+(cherry picked from commit 238e6ff7d80576087d74e817eb1793c13164acdc)
 ---
- pkgs/by-name/li/libslirp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libslirp/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/li/libslirp/package.nix b/pkgs/by-name/li/libslirp/package.nix
-index ed2e91c3e706..bb7779cff8b6 100644
+index bb7779cff8b6..a7984b9e5b66 100644
 --- a/pkgs/by-name/li/libslirp/package.nix
 +++ b/pkgs/by-name/li/libslirp/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libslirp";
--  version = "4.9.1";
-+  version = "4.9.3";
- 
-   src = fetchFromGitLab {
+@@ -16,8 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
      domain = "gitlab.freedesktop.org";
      owner = "slirp";
      repo = "libslirp";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-MKP3iBExaPQryiahI1l/4bTgVht5Vu8AxaDyMotqmMo=";
-+    sha256 = "sha256-Spr3dO5ehuUlzx3EnJi8najANWOirwQcTsWTVRVXYuY=";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-Spr3dO5ehuUlzx3EnJi8najANWOirwQcTsWTVRVXYuY=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Spr3dO5ehuUlzx3EnJi8najANWOirwQcTsWTVRVXYuY=";
    };
  
    separateDebugInfo = true;
+@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   meta = {
++    changelog = "https://gitlab.freedesktop.org/slirp/libslirp/-/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "General purpose TCP-IP emulator";
+     homepage = "https://gitlab.freedesktop.org/slirp/libslirp";
+     license = lib.licenses.bsd3;
