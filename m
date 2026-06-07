@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] {palemoon-bin,palemoon-gtk2-bin}: 34.2.2 -> 34.3.0
-Date: Sun, 07 Jun 2026 00:14:06 +0000
-Message-ID: <528813.merged.1780791246@nixpkgs.nixlore.dev>
-In-Reply-To: <528813@nixpkgs.nixlore.dev>
-References: <528813@nixpkgs.nixlore.dev>
+Subject: Re: ghostty: Failed to create EGL display
+Date: Sun, 07 Jun 2026 00:14:31 +0000
+Message-ID: <528962.c4640870412@nixpkgs.nixlore.dev>
+In-Reply-To: <528962@nixpkgs.nixlore.dev>
+References: <528962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528813
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528962#issuecomment-4640870412
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as a2530ca7b2d430e8d0418f5cbeb065b251edadad.
+Did you read the error messages, and did you read https://ghostty.org/docs/help/gtk-opengl-context?
+
+Ghostty (esp more recent versions) requires a higher level of OpenGL support and a lot of older hardware doesn't provide new enough OpenGL. It can also be affected by driver versions.
