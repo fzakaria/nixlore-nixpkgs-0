@@ -1,45 +1,93 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.monarchmoneycommunity: 1.3.0 -> 1.3.2
-Date: Sun, 07 Jun 2026 23:20:39 +0000
-Message-ID: <529314.c4644403062@nixpkgs.nixlore.dev>
-In-Reply-To: <529314@nixpkgs.nixlore.dev>
-References: <529314@nixpkgs.nixlore.dev>
+Subject: Unreproducible Package: neohtop
+Date: Sun, 07 Jun 2026 23:21:55 +0000
+Message-ID: <529317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529314#issuecomment-4644403062
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529317
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs Revision
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+5ef3df4b9203558c9aa8f9bbbb7ede3efd9fb636
 
-Command: `nixpkgs-review pr 529314`
-Commit: [`894160737ea9824e0eec10886131a6b2b299e9a9`](https://github.com/NixOS/nixpkgs/commit/894160737ea9824e0eec10886131a6b2b299e9a9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/894160737ea9824e0eec10886131a6b2b299e9a9..pull/529314/head))
-Merge: [`f501be03dddf7254d432346aed04ac8c9ad44137`](https://github.com/NixOS/nixpkgs/commit/f501be03dddf7254d432346aed04ac8c9ad44137)
+### Introduction
 
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/27107784277
+Building **neohtop** multiple times does not yield bit-by-bit identical
+results, complicating the detection of Continuous Integration (CI) breaches. For
+more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+
+Fixing bit-by-bit reproducibility also has additional advantages, such as
+avoiding hard-to-reproduce bugs, making content-addressed storage more effective
+and reducing rebuilds in such systems.
+
+### Steps to reproduce
+
+### 1. Build the package
+
+This step will build the package. Specific arguments are passed to the command
+to keep the build artifacts so we can compare them in case of differences.
+
+Execute the following command:
+```
+nix-build '<nixpkgs>' -A PACKAGENAME && nix-build '<nixpkgs>' -A PACKAGENAME --check --keep-failed
+```
+Or using the new command line style:
+```
+nix build nixpkgs#PACKAGENAME && nix build nixpkgs#PACKAGENAME --rebuild --keep-failed
+```
+### 2. Compare the build artifacts
+
+If the previous command completes successfully, no differences were found and
+there's nothing to do, builds are reproducible.
+If it terminates with the error message `error: derivation '<X>' may not be
+deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
+the discrepancies between the two build outputs. You may need to add the
+`--exclude-directory-metadata recursive` option to ignore files and directories
+metadata (*e.g. timestamp*) differences.
+```
+nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
+```
+### 3. Examine the build log
+
+To examine the build log, use:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A PACKAGENAME)
+```
+Or with the new command line style:
+```
+nix log $(nix path-info --derivation nixpkgs#PACKAGENAME)
+```
+### Diffoscope log
+```console
+Too big to post here, seems like some stuff in the binary is just arranged in different order
+```
+### Notify maintainers
+
+me, lol
+@SandaruKasa
+
+Filing this for now, will investigate later. Wonder if it's something to do with tauri.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- python313Packages.monarchmoneycommunity
-- python313Packages.typedmonarchmoney
-- python314Packages.monarchmoneycommunity
-- python314Packages.typedmonarchmoney
-- tests.home-assistant-components.monarch_money
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.monarchmoneycommunity
-- python313Packages.typedmonarchmoney
-- python314Packages.monarchmoneycommunity
-- python314Packages.typedmonarchmoney
-- tests.home-assistant-components.monarch_money
+GitHub: https://github.com/NixOS/nixpkgs/issues/529317
