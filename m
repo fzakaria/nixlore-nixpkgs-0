@@ -1,31 +1,47 @@
-From: "Georg Haas" <hax404foogit@hax404.de>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mumble, murmur: add hax404 as maintainer
-Date: Sun, 07 Jun 2026 14:55:29 +0000
-Message-ID: <529163.patch.7d09fe5ff051@nixpkgs.nixlore.dev>
-In-Reply-To: <529163@nixpkgs.nixlore.dev>
-References: <529163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python314Packages.oslo-metrics: 0.14.0 -> 0.16.0, fetch from github
+Date: Sun, 07 Jun 2026 14:56:04 +0000
+Message-ID: <529159.c4643023511@nixpkgs.nixlore.dev>
+In-Reply-To: <529159@nixpkgs.nixlore.dev>
+References: <529159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529163/commits/7d09fe5ff0512c1a4198dd03941ff0994aba377a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529159#issuecomment-4643023511
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit acdf6c0206258343dacf7ad9188d6ee6f86f20f8)
----
- pkgs/applications/networking/mumble/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-index 50759da2fd1a..20e8c0786b19 100644
---- a/pkgs/applications/networking/mumble/default.nix
-+++ b/pkgs/applications/networking/mumble/default.nix
-@@ -93,6 +93,7 @@ let
-           license = lib.licenses.bsd3;
-           maintainers = with lib.maintainers; [
-             felixsinger
-+            hax404
-             lilacious
-           ];
-           platforms = lib.platforms.linux ++ (overrides.platforms or [ ]);
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 529159`
+Commit: [`f577430c91aab51181c0ec1868736559c69112fa`](https://github.com/NixOS/nixpkgs/commit/f577430c91aab51181c0ec1868736559c69112fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f577430c91aab51181c0ec1868736559c69112fa..pull/529159/head))
+Merge: [`c635305beb42215e20117c35629e84e3f12b8d3e`](https://github.com/NixOS/nixpkgs/commit/c635305beb42215e20117c35629e84e3f12b8d3e)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/27095892530
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.oslo-metrics
+- python314Packages.oslo-metrics
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.oslo-metrics
+- python314Packages.oslo-metrics
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.oslo-metrics
+- python314Packages.oslo-metrics
