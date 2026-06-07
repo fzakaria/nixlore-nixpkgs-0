@@ -1,27 +1,61 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/update.nix: allow `true` for boolean args along w/ `"true"`
-Date: Sun, 07 Jun 2026 19:53:34 +0000
-Message-ID: <529187.rc3369984989@nixpkgs.nixlore.dev>
-In-Reply-To: <529187.rc3369860031@nixpkgs.nixlore.dev>
-References: <529187@nixpkgs.nixlore.dev> <529187.rc3369860031@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_lego_4.35.2_=E2=86=92_5.2.2?=
+Date: Sun, 07 Jun 2026 20:01:38 +0000
+Message-ID: <529238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529187#discussion_r3369984989
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529238
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update.nix b/maintainers/scripts/update.nix
-> @@ -206,18 +206,18 @@ let
-> [...]
-> +        --arg skip-prompt true
->  
-> -    to skip prompt:
-> +    You can also make the updater automatically commit on your behalf from updateScripts
-> +    that support it by adding
->  
-> -        --argstr skip-prompt true
-> +        --arg commit true
+### Nixpkgs version
 
-I'm not really sure why I did, tbh. Switched back.
+- Unstable (26.11)
+
+### Package name
+
+lego
+
+### Upstream version
+
+5.2.2
+
+### Nixpkgs version
+
+4.35.2
+
+### Changelog
+
+https://github.com/go-acme/lego/blob/main/CHANGELOG.md
+
+### Additional context
+
+This is the currently used ACME client for Let's Encrypt certificates. Good real-world testing may be required before doing major upgrades like this.
+
+### Notify maintainers
+
+
+@aanderse @arianvp @emilazy @m1cr0man
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/529238
