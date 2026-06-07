@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edmarketconnector: add dependencies for plugins and add way of adding custom dependencies via an override
-Date: Sat, 06 Jun 2026 21:20:31 +0000
-Message-ID: <506770.rc3368253624@nixpkgs.nixlore.dev>
-In-Reply-To: <506770.patch.cf68ca43b933@nixpkgs.nixlore.dev>
-References: <506770@nixpkgs.nixlore.dev> <506770.patch.cf68ca43b933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/images: use hostPlatform for picking sd-image module
+Date: Sun, 07 Jun 2026 08:35:00 +0000
+Message-ID: <507043.r4444712725@nixpkgs.nixlore.dev>
+In-Reply-To: <507043@nixpkgs.nixlore.dev>
+References: <507043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506770#discussion_r3368253624
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507043#pullrequestreview-4444712725
+X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ed/edmarketconnector/package.nix b/pkgs/by-name/ed/edmarketconnector/package.nix
-> @@ -35,6 +26,41 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      # EDMCHotkeys
-> +      python3.pkgs.xlib
-> +      python3.pkgs.six
-> +      # KeyD cant run via just the package, to use this plugin set "services.keyd.enable" to true in your NixOS config
-> +
-> +      # EDMCModernOverlay
-> +      rsync
-> +      curlFull
-
-Why not only curl?
+Perhaps a silly question, but shouldn't this use `hostPlatform` instead? Not that host and target would differ very often for this use case
