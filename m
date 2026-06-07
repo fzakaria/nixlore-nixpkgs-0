@@ -1,72 +1,59 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] comic-neue: use installFonts hook
-Date: Sun, 07 Jun 2026 18:49:43 +0000
-Message-ID: <529223.patch.c4fb05f2cac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] comic-relief: use installFonts hook
+Date: Sun, 07 Jun 2026 18:49:44 +0000
+Message-ID: <529223.patch.7d71f55a4207@nixpkgs.nixlore.dev>
 In-Reply-To: <529223@nixpkgs.nixlore.dev>
 References: <529223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529223/commits/c4fb05f2cac0d1b3213576d308df4b61db40df1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529223/commits/7d71f55a42071628fe0297dff470e474175f2e24
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/comic-neue/package.nix | 29 +++++++++++++-------------
- 1 file changed, 15 insertions(+), 14 deletions(-)
+ pkgs/by-name/co/comic-relief/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/co/comic-neue/package.nix b/pkgs/by-name/co/comic-neue/package.nix
-index 659b5197c0cc..419e268d0443 100644
---- a/pkgs/by-name/co/comic-neue/package.nix
-+++ b/pkgs/by-name/co/comic-neue/package.nix
-@@ -2,27 +2,28 @@
+diff --git a/pkgs/by-name/co/comic-relief/package.nix b/pkgs/by-name/co/comic-relief/package.nix
+index 1d36c8a80d61..7ab4866de1a9 100644
+--- a/pkgs/by-name/co/comic-relief/package.nix
++++ b/pkgs/by-name/co/comic-relief/package.nix
+@@ -2,27 +2,32 @@
    lib,
-   stdenv,
+   stdenvNoCC,
    fetchzip,
 +  installFonts,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "comic-neue";
-   version = "2.51";
+ stdenvNoCC.mkDerivation rec {
+   pname = "comic-relief";
+   version = "1.1";
  
 +  outputs = [
 +    "out"
-+    "webfont"
 +    "doc"
 +  ];
 +
    src = fetchzip {
--    url = "https://github.com/crozynski/comicneue/releases/download/${version}/comicneue-master.zip";
-+    url = "https://github.com/crozynski/comicneue/releases/download/${finalAttrs.version}/comicneue-master.zip";
-     hash = "sha256-Xkw+Yd36ffptKsS8RSEP9BPX6eQI7TZn2NgU49rdo80=";
+     url = "https://fontlibrary.org/assets/downloads/comic-relief/45c456b6db2aaf2f7f69ac66b5ac7239/comic-relief.zip";
+     stripRoot = false;
+     hash = "sha256-lvkMfaQvLMZ8F0Q5JnpmMsIAkR+XfihoHIoS4z5QEvA=";
    };
  
--  installPhase = ''
--    mkdir -pv $out/share/{doc/${pname}-${version},fonts/{opentype,truetype,WOFF,WOFF2}}
--    cp -v {FONTLOG,OFL-FAQ,OFL}.txt $out/share/doc/
--    cp -v Booklet-ComicNeue.pdf $out/share/doc/
--    cp -v Fonts/OTF/ComicNeue-Angular/*.otf $out/share/fonts/opentype
--    cp -v Fonts/OTF/ComicNeue/*.otf $out/share/fonts/opentype
--    cp -v Fonts/TTF/ComicNeue-Angular/*.ttf $out/share/fonts/truetype
--    cp -v Fonts/TTF/ComicNeue/*.ttf $out/share/fonts/truetype
--    cp -v Fonts/WebFonts/*.woff $out/share/fonts/WOFF
--    cp -v Fonts/WebFonts/*.woff2 $out/share/fonts/WOFF2
 +  nativeBuildInputs = [ installFonts ];
 +
-+  postInstall = ''
-+    install -m644 -Dt $doc/share/doc/${finalAttrs.pname}-${finalAttrs.version} {FONTLOG,OFL-FAQ,OFL}.txt Booklet-ComicNeue.pdf
-   '';
+   installPhase = ''
+     runHook preInstall
  
-   meta = {
-@@ -37,6 +38,6 @@ stdenv.mkDerivation rec {
-     '';
-     license = lib.licenses.ofl;
-     platforms = lib.platforms.all;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ pancaek ];
-   };
--}
-+})
+     mkdir -p $out/etc/fonts/conf.d
+-    mkdir -p $out/share/doc/${pname}-${version}
+-    mkdir -p $out/share/fonts/truetype
+     cp -v ${./comic-sans-ms-alias.conf}     $out/etc/fonts/conf.d/30-comic-sans-ms.conf
+-    cp *.ttf      -d $out/share/fonts/truetype
+-    cp FONTLOG.txt -d $out/share/doc/${pname}-${version}
++    install -D FONTLOG.txt -t $doc/share/doc/${pname}-${version}
+ 
+     runHook postInstall
+   '';
