@@ -1,32 +1,24 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-bisect-rustc: set `__structuredAttrs`
-Date: Sun, 07 Jun 2026 22:54:58 +0000
-Message-ID: <529302.patch.6f58c2ffa221@nixpkgs.nixlore.dev>
-In-Reply-To: <529302@nixpkgs.nixlore.dev>
-References: <529302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deltachat-desktop: use pnpm_10
+Date: Sun, 07 Jun 2026 22:55:01 +0000
+Message-ID: <529291.rc3370218650@nixpkgs.nixlore.dev>
+In-Reply-To: <529291.patch.d81ee288f6d3@nixpkgs.nixlore.dev>
+References: <529291@nixpkgs.nixlore.dev> <529291.patch.d81ee288f6d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529302/commits/6f58c2ffa2217365a9a28b4d537f6dece07296cc
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529291#discussion_r3370218650
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix store make-content-addressed` gives the same output
----
- pkgs/by-name/ca/cargo-bisect-rustc/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/de/deltachat-desktop/package.nix b/pkgs/by-name/de/deltachat-desktop/package.nix
+> @@ -49,18 +50,20 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    pnpmDeps = fetchPnpmDeps {
+>      inherit (finalAttrs) pname version src;
+> -    pnpm = pnpm_9;
+> +    pnpm = pnpm_10;
+>      fetcherVersion = 3;
 
-diff --git a/pkgs/by-name/ca/cargo-bisect-rustc/package.nix b/pkgs/by-name/ca/cargo-bisect-rustc/package.nix
-index c78bd30d6d76..b0af91dd96d8 100644
---- a/pkgs/by-name/ca/cargo-bisect-rustc/package.nix
-+++ b/pkgs/by-name/ca/cargo-bisect-rustc/package.nix
-@@ -15,6 +15,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-bisect-rustc";
-   version = "0.6.11";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "cargo-bisect-rustc";
+Lets migrate to fetcherVersion = 4 here and in deltachat-tauri too
