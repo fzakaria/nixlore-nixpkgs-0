@@ -1,51 +1,17 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli-bin: 0.42.0 -> 0.53.0 and deprecate
-Date: Sun, 07 Jun 2026 06:53:08 +0000
-Message-ID: <527065.c4641706143@nixpkgs.nixlore.dev>
-In-Reply-To: <527065@nixpkgs.nixlore.dev>
-References: <527065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: use finalAttrs in binary-file-toolkit derivation
+Date: Sun, 07 Jun 2026 07:07:37 +0000
+Message-ID: <527149.r4444584088@nixpkgs.nixlore.dev>
+In-Reply-To: <527149@nixpkgs.nixlore.dev>
+References: <527149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527065#issuecomment-4641706143
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527149#pullrequestreview-4444584088
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 527065`
-Commit: [`abc57cc73a76364438f32f0558e089d480e42a85`](https://github.com/NixOS/nixpkgs/commit/abc57cc73a76364438f32f0558e089d480e42a85) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/abc57cc73a76364438f32f0558e089d480e42a85..pull/527065/head))
-Merge: [`1b622545a5ae856c9236fe1e75aabeae2affb546`](https://github.com/NixOS/nixpkgs/commit/1b622545a5ae856c9236fe1e75aabeae2affb546)
-
-Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/27085287806
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gemini-cli-bin
+Reviewed-by: msgilligan <msgilligan@users.noreply.github.com>
