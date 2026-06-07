@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antidote: add NanamiNakano as maintainer
-Date: Sun, 07 Jun 2026 22:15:02 +0000
-Message-ID: <527969.merged.1780870502@nixpkgs.nixlore.dev>
-In-Reply-To: <527969@nixpkgs.nixlore.dev>
-References: <527969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orbstack: 2.1.3-20115 -> 2.2.1-20628
+Date: Sun, 07 Jun 2026 22:21:06 +0000
+Message-ID: <527982.merged.1780870866@nixpkgs.nixlore.dev>
+In-Reply-To: <527982@nixpkgs.nixlore.dev>
+References: <527982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527969
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527982
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6af3d728152de89b2de2e29a75dd08433a28e5e.
+Merged into master as 9c528d019064a6343c1ebeff1df1cfea7df5a241.
