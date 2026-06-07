@@ -1,23 +1,33 @@
 From: "Phantomwise" <Phantomwise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Regression in 26.05: Serious visual corruption in multiple apps (Intel Sandy Bridge integrated GPU)
-Date: Sun, 07 Jun 2026 19:31:45 +0000
-Message-ID: <528561.c4643773912@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2026 19:42:59 +0000
+Message-ID: <528561.c4643802247@nixpkgs.nixlore.dev>
 In-Reply-To: <528561@nixpkgs.nixlore.dev>
 References: <528561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528561#issuecomment-4643773912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528561#issuecomment-4643802247
 X-GitHub-Login: Phantomwise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh thanks for the info that could be it!
+Actually it looks like the new mesa is already shipped in 26.05 !
 
-For me, the regression happens somewhere between those two versions:
-- `Linux 7.0.10, NixOS, 25.11 (Xantusia), 25.11.11422.25f538306313` -> Fine when I revert to it
-- `Linux 7.0.11, NixOS, 26.05 (Yarara), 26.05.1183.6b316287bae2` -> Visual corruption
+I just did an upgrade and it seems to have fixed the problem for me:
+- kitty runs fastfetch fine
+- the GUI apps (VS Code, Delta Chat, FreeTube) are also fine now
+- `glxinfo -B` reports `Mesa 26.1.2`
 
-and the `nvd diff` between them does show that mesa went from `25.2.6` to `26.1.1`
+🥳 🥳 🥳
 
-I'll update to `26.1.2` when it's shipped and see if it fixes it
+
+**Edit**: According to `nvd diff`, the only packages that have changed between my previous broken 26.05 generation and the new fixed one are:
+- kdegraphics-mobipocket
+- libinput
+- mesa
+- nixos-system-nixos
+- xorg-server
+- zsh
+
+So it strongly suggests that the mesa update is the one that fixed the issue.
