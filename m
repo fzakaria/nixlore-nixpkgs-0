@@ -1,15 +1,17 @@
-From: "louwers" <louwers@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: epiphany: wrong font on startup page
-Date: Thu, 28 May 2026 22:16:17 +0000
-Message-ID: <475132.c4568785011@nixpkgs.nixlore.dev>
-In-Reply-To: <475132@nixpkgs.nixlore.dev>
-References: <475132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wagtail-localize: add missing assets
+Date: Sun, 07 Jun 2026 13:02:53 +0000
+Message-ID: <475355.c4642751821@nixpkgs.nixlore.dev>
+In-Reply-To: <475355@nixpkgs.nixlore.dev>
+References: <475355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475132#issuecomment-4568785011
-X-GitHub-Login: louwers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475355#issuecomment-4642751821
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue with NixOS 26.05.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7035
