@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] openspec: 1.3.1 -> 1.4.1
-Date: Sun, 07 Jun 2026 19:22:05 +0000
-Message-ID: <529220.merged.1780860125@nixpkgs.nixlore.dev>
-In-Reply-To: <529220@nixpkgs.nixlore.dev>
-References: <529220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framework-control: move env variable into env for structuredAttrs
+Date: Sun, 07 Jun 2026 19:22:53 +0000
+Message-ID: <529222.c4643753601@nixpkgs.nixlore.dev>
+In-Reply-To: <529222@nixpkgs.nixlore.dev>
+References: <529222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529220
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529222#issuecomment-4643753601
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as dd09b649b40cd4a81828527f075cc1e1d8dddbfb.
+You're welcome! This anti-pattern has been mostly eliminated in nixpkgs but I periodically run some checks to see if no new instances have snuck in :)
