@@ -1,52 +1,57 @@
-From: "hekazu" <hekazu@users.noreply.github.com>
+From: "Henri Peurasaari" <henri.peurasaari@helsinki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] archon-lite: init at 9.3.66
-Date: Sun, 07 Jun 2026 22:44:58 +0000
-Message-ID: <529294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] archon-lite: init at 9.3.66
+Date: Sun, 07 Jun 2026 22:44:59 +0000
+Message-ID: <529294.patch.478bc73437d1@nixpkgs.nixlore.dev>
+In-Reply-To: <529294@nixpkgs.nixlore.dev>
+References: <529294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529294/commits/478bc73437d1afc81037597478a82384d63fdfb2
 X-GitHub-Login: hekazu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduce the MMORPG combat log uploader tool archon-lite that replaces (at least) the FF Logs Uploader client after June 29th 2026 per a warning now present in the application. The preceding upload client is currently part of nixpkgs. FYI @keysmashes as the current maintainer of the FF Logs Uploader.
-
-Archon-lite is specifically the log uploading functionality only version of the Archon App, provided by https://www.archon.gg.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529294
-base-commit: c86447e44caa277072075436a298b987a8837a44
+ pkgs/by-name/ar/archon-lite/package.nix | 32 +++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ar/archon-lite/package.nix
+
+diff --git a/pkgs/by-name/ar/archon-lite/package.nix b/pkgs/by-name/ar/archon-lite/package.nix
+new file mode 100644
+index 000000000000..66fbcee2e7d8
+--- /dev/null
++++ b/pkgs/by-name/ar/archon-lite/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  appimageTools,
++  fetchurl,
++}:
++
++let
++  pname = "archon-lite";
++  version = "9.3.66";
++  src = fetchurl {
++    url = "https://github.com/RPGLogs/Uploaders-archon-lite/releases/download/v${version}/archon-lite-v${version}.AppImage";
++    hash = "sha256-ZIonMhnX574Ykv3/7jX7MUfHi05sdsos0AhE8Cyw0Ao=";
++  };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  strictDeps = true;
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Application for uploading MMORPG combat logs";
++    homepage = "https://www.archon.gg/download";
++    downloadPage = "https://github.com/RPGLogs/Uploaders-archon-lite/releases/latest";
++    license = lib.licenses.unfree; # no license listed
++    mainProgram = "archon-lite";
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ hekazu ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++}
