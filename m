@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.29 -> 0.3.30
-Date: Sun, 07 Jun 2026 22:05:57 +0000
-Message-ID: <529273.c4644241867@nixpkgs.nixlore.dev>
-In-Reply-To: <529273@nixpkgs.nixlore.dev>
-References: <529273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 13.21.0 -> 13.21.1
+Date: Sun, 07 Jun 2026 22:06:08 +0000
+Message-ID: <529274.c4644242265@nixpkgs.nixlore.dev>
+In-Reply-To: <529274@nixpkgs.nixlore.dev>
+References: <529274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529273#issuecomment-4644241867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529274#issuecomment-4644242265
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 529273`
-Commit: `d6e27903e79137dc75329f5faae3042d5bfd72f4`
+Command: `nixpkgs-review pr 529274`
+Commit: `8ffc84a400fc0b1e8e71bea64bec9080615b50e3`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.pyexploitdb
-- python314Packages.pyexploitdb
+- cnspec
