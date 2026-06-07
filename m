@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: fix darwin build by disabling MLX backends
-Date: Sun, 07 Jun 2026 23:05:12 +0000
-Message-ID: <529079.c4644369130@nixpkgs.nixlore.dev>
-In-Reply-To: <529079@nixpkgs.nixlore.dev>
-References: <529079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyais: 3.0.1 -> 3.1.0
+Date: Sun, 07 Jun 2026 23:05:37 +0000
+Message-ID: <529297.r4445976591@nixpkgs.nixlore.dev>
+In-Reply-To: <529297@nixpkgs.nixlore.dev>
+References: <529297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529079#issuecomment-4644369130
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529297#pullrequestreview-4445976591
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #529307
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
