@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.*: ensure `passthru.vimPlugin = true`
-Date: Sun, 07 Jun 2026 14:21:46 +0000
-Message-ID: <528883.merged.1780842106@nixpkgs.nixlore.dev>
-In-Reply-To: <528883@nixpkgs.nixlore.dev>
-References: <528883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pnpm-fixup-state-db: make it depend on nodejs-slim
+Date: Sun, 07 Jun 2026 14:26:10 +0000
+Message-ID: <528786.closed.1780842370@nixpkgs.nixlore.dev>
+In-Reply-To: <528786@nixpkgs.nixlore.dev>
+References: <528786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528883
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528786
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb5477779157333edfa46568ab16a84e24c5fbe8.
+Closed without merging.
