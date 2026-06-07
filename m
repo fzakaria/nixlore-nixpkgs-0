@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnomeExtensions.pop-shell: 2025-10-01 -> 2026-03-31
-Date: Sun, 07 Jun 2026 05:38:22 +0000
-Message-ID: <529026.closed.1780810702@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2026 05:38:23 +0000
+Message-ID: <529026.reopened.1780810703@nixpkgs.nixlore.dev>
 In-Reply-To: <529026@nixpkgs.nixlore.dev>
 References: <529026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
