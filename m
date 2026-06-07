@@ -1,45 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "twoneis" <twoneis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prow: 0-unstable-2026-05-26 -> 0-unstable-2026-06-03
-Date: Sun, 07 Jun 2026 02:02:26 +0000
-Message-ID: <528998.patch.8d9e67e79b99@nixpkgs.nixlore.dev>
-In-Reply-To: <528998@nixpkgs.nixlore.dev>
-References: <528998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iceshrimp-net: init at 2026.1.1-beta
+Date: Sun, 07 Jun 2026 02:04:39 +0000
+Message-ID: <528999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528998/commits/8d9e67e79b9956c4d6938b82be43421f73884b16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528999
+X-GitHub-Login: twoneis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prow/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Packaging for [Iceshrimp.NET](https://iceshrimp.dev), a rewrite using the .NET framework of the iceshrimp-js federated ActivityPub service. While I welcome every review of course there are some things I want to draw special attention to that I am unsure about:
+- **Package naming** I think following the naming guidelines iceshrimp-net is a sensible name but I am not entirely sure this is correct
+- **NativeAOT** The project supports native AOT, however I have been unable to package it with nix because of the required .NET workload `wasm-tools`. While it works perfectly fine without it, it would be a nice-to-have. Maybe someone from @NixOS/dotnet can help here.
 
-diff --git a/pkgs/by-name/pr/prow/package.nix b/pkgs/by-name/pr/prow/package.nix
-index e292486b3515..755c375fe641 100644
---- a/pkgs/by-name/pr/prow/package.nix
-+++ b/pkgs/by-name/pr/prow/package.nix
-@@ -8,18 +8,18 @@
- 
- buildGoModule rec {
-   pname = "prow";
--  version = "0-unstable-2026-05-26";
--  rev = "71428b9c282ee8c9e7e9512068fccce86e7915da";
-+  version = "0-unstable-2026-06-03";
-+  rev = "539ecaca1ce9f8aeeefbfd016be10d5c02876f6c";
- 
-   src = fetchFromGitHub {
-     inherit rev;
- 
-     owner = "kubernetes-sigs";
-     repo = "prow";
--    hash = "sha256-hoIq0zXxT/FhCTTs9Z8MS3TcDbCvug6RuFZqMnG/dPU=";
-+    hash = "sha256-6ySI5Nyv+Twd37w4S7Vxl2To9jjpEyxIH/giQmAY4oo=";
-   };
- 
--  vendorHash = "sha256-06LMDhtRN6fX1e6iIFGRkmtFk6NXZYYb4xJ15/oiMzg=";
-+  vendorHash = "sha256-PmvEW80vYTHfcgMOf1AwF9Xb3U9Uj85IJzBpRDxJzhM=";
- 
-   # doCheck = false;
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528999
+base-commit: 0891b9473f1404ae0ff8b78c52cda046a1a6925e
