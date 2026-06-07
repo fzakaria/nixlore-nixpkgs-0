@@ -1,202 +1,160 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] glom: drop
-Date: Sun, 07 Jun 2026 22:46:36 +0000
-Message-ID: <529295.patch.c3f3d49ff555@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] libepc: drop
+Date: Sun, 07 Jun 2026 22:46:37 +0000
+Message-ID: <529295.patch.84b59fafeda7@nixpkgs.nixlore.dev>
 In-Reply-To: <529295@nixpkgs.nixlore.dev>
 References: <529295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529295/commits/c3f3d49ff555948543117eee3449632665bb1a6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529295/commits/84b59fafeda7ce60f7ef06bf6e907c733e8deb3d
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-glom has been archived upstream, and hasn't otherwise received code
-changes since 2020. It transitively depends on the insecure libsoup 2.4
-via libepc, so we drop it as part of that removal effort.
+libepc has been archived upstream, and hasn't otherwise received code
+changes since before 2018. It also depends on the insecure libsoup 2.4,
+so we drop it as part of that removal effort.
 ---
- pkgs/by-name/gl/glom/package.nix | 161 -------------------------------
- pkgs/top-level/aliases.nix       |   1 +
- 2 files changed, 1 insertion(+), 161 deletions(-)
- delete mode 100644 pkgs/by-name/gl/glom/package.nix
+ pkgs/by-name/li/libepc/no-avahi-ui.patch | 36 ------------
+ pkgs/by-name/li/libepc/package.nix       | 75 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ 3 files changed, 1 insertion(+), 111 deletions(-)
+ delete mode 100644 pkgs/by-name/li/libepc/no-avahi-ui.patch
+ delete mode 100644 pkgs/by-name/li/libepc/package.nix
 
-diff --git a/pkgs/by-name/gl/glom/package.nix b/pkgs/by-name/gl/glom/package.nix
+diff --git a/pkgs/by-name/li/libepc/no-avahi-ui.patch b/pkgs/by-name/li/libepc/no-avahi-ui.patch
 deleted file mode 100644
-index 7b734670b04d..000000000000
---- a/pkgs/by-name/gl/glom/package.nix
+index 4649ecbe27ce..000000000000
+--- a/pkgs/by-name/li/libepc/no-avahi-ui.patch
 +++ /dev/null
-@@ -1,161 +0,0 @@
+@@ -1,36 +0,0 @@
+-diff --git a/Makefile.am b/Makefile.am
+-index acf0d25..13022d1 100644
+---- a/Makefile.am
+-+++ b/Makefile.am
+-@@ -32,8 +32,6 @@ noinst_PROGRAMS = \
+- 	examples/lookup-resource \
+- 	examples/service-browser \
+- 	examples/simple-publisher \
+--	examples/consumer-ui \
+--	examples/publisher-ui \
+- 	examples/server-credentials \
+- 	$(TESTS)
+- TESTS = \
+-@@ -155,10 +153,6 @@ examples_service_browser_LDADD			= $(example_epc_libs)
+- examples_simple_publisher_CFLAGS		= $(example_epc_cflags)
+- examples_simple_publisher_LDADD			= $(example_epc_libs)
+- 
+--examples_consumer_ui_CFLAGS			= $(example_epc_ui_cflags) $(AVAHI_UI_CFLAGS)
+--examples_consumer_ui_LDADD			= $(example_epc_ui_libs) $(AVAHI_UI_LIBS)
+--examples_publisher_ui_CFLAGS			= $(example_epc_ui_cflags) $(AVAHI_UI_CFLAGS) -rdynamic
+--examples_publisher_ui_LDADD			= $(example_epc_ui_libs) $(AVAHI_UI_LIBS)
+- examples_server_credentials_CFLAGS		= $(example_epc_ui_cflags)
+- examples_server_credentials_LDADD		= $(example_epc_ui_libs)
+- 
+-diff --git a/configure.ac b/configure.ac
+-index d68bf94..89bd471 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -53,7 +53,6 @@ PKG_CHECK_EXISTS([$GIO_REQUIREMENT],
+-                   GIO=$GIO_REQUIREMENT],
+-                  [AC_MSG_RESULT([no])])
+- 
+--PKG_CHECK_MODULES(AVAHI_UI,  [avahi-ui-gtk3     >= 0.6])
+- PKG_CHECK_MODULES(LIBEPC,    [avahi-client >= 0.6
+-                               avahi-glib   >= 0.6
+-                               glib-2.0     >= 2.36
+diff --git a/pkgs/by-name/li/libepc/package.nix b/pkgs/by-name/li/libepc/package.nix
+deleted file mode 100644
+index e9d642d2a7d1..000000000000
+--- a/pkgs/by-name/li/libepc/package.nix
++++ /dev/null
+@@ -1,75 +0,0 @@
 -{
--  lib,
 -  stdenv,
+-  lib,
 -  fetchurl,
+-  autoreconfHook,
+-  gnome-common,
 -  pkg-config,
--  autoconf,
--  automake,
--  libtool,
--  mm-common,
 -  intltool,
--  itstool,
--  doxygen,
--  graphviz,
--  makeFontsConf,
--  freefont_ttf,
--  boost,
--  libxmlxx3,
--  libxslt,
--  libgdamm,
--  libarchive,
--  libepc,
--  python311,
--  python3,
--  ncurses,
--  glibmm,
+-  gtk-doc,
+-  glib,
+-  avahi,
+-  gnutls,
+-  libuuid,
+-  libsoup_2_4,
 -  gtk3,
--  openssl,
--  gtkmm3,
--  goocanvasmm2,
--  evince,
--  isocodes,
--  gtksourceview,
--  gtksourceviewmm,
--  postgresql,
--  gobject-introspection,
--  yelp-tools,
--  wrapGAppsHook3,
+-  gnome,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "glom";
--  version = "1.32.0";
+-  pname = "libepc";
+-  version = "0.4.6";
 -
 -  outputs = [
 -    "out"
--    "lib"
 -    "dev"
--    "doc"
 -    "devdoc"
 -  ];
 -
 -  src = fetchurl {
--    url = "mirror://gnome/sources/glom/${lib.versions.majorMinor finalAttrs.version}/glom-${finalAttrs.version}.tar.xz";
--    hash = "sha256-U78gfryoLFY7nme86XdFmhfn/ZTjXCfBlphnNtokjfE=";
+-    url = "mirror://gnome/sources/libepc/${lib.versions.majorMinor finalAttrs.version}/libepc-${finalAttrs.version}.tar.xz";
+-    sha256 = "1s3svb2slqjsrqfv50c2ymnqcijcxb5gnx6bfibwh9l5ga290n91";
 -  };
 -
--  gda = libgdamm.override {
--    mysqlSupport = true;
--    postgresSupport = true;
--  };
--
--  python = python311.withPackages (
--    pkgs: with pkgs; [
--      pygobject3
--      distutils
--    ]
--  );
--
--  python_boost = python311.withPackages (pkgs: with pkgs; [ pygobject3 ]);
--
--  sphinx-build = python311.pkgs.sphinx.overrideAttrs (super: {
--    postFixup = super.postFixup or "" + ''
--      # Do not propagate Python
--      rm $out/nix-support/propagated-build-inputs
--    '';
--  });
--
--  boost_python = boost.override {
--    enablePython = true;
--    python = finalAttrs.python_boost;
--  };
+-  patches = [
+-    # Remove dependency that is only needed by uninstalled examples.
+-    ./no-avahi-ui.patch
+-  ];
 -
 -  nativeBuildInputs = [
+-    autoreconfHook
+-    gnome-common
 -    pkg-config
--    autoconf
--    automake
--    libtool
--    mm-common
 -    intltool
--    (yelp-tools.override {
--      python3 = python311;
--    })
--    itstool
--    doxygen
--    graphviz
--    finalAttrs.sphinx-build
--    wrapGAppsHook3
--    gobject-introspection # for setup hook
+-    gtk-doc
 -  ];
 -
 -  buildInputs = [
--    finalAttrs.boost_python
--    glibmm
+-    glib
+-    libuuid
 -    gtk3
--    openssl
--    libxmlxx3
--    libxslt
--    python311.pkgs.pygobject3
--    finalAttrs.gda
--    libarchive
--    libepc
--    finalAttrs.python
--    ncurses # for python
--    gtkmm3
--    goocanvasmm2
--    evince
--    isocodes
--    gtksourceview
--    gtksourceviewmm
--    postgresql # for postgresql utils
+-  ];
+-
+-  propagatedBuildInputs = [
+-    avahi
+-    gnutls
+-    libsoup_2_4
 -  ];
 -
 -  enableParallelBuilding = true;
 -
--  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
--
--  configureFlags = [
--    "--with-boost-python=boost_python${lib.versions.major python311.version}${lib.versions.minor python311.version}"
--    "--with-postgres-utils=${lib.getBin postgresql}/bin"
--  ];
--
--  makeFlags = [
--    "libdocdir=${placeholder "doc"}/share/doc/$(book_name)"
--    "devhelpdir=${placeholder "devdoc"}/share/devhelp/books/$(book_name)"
--  ];
--
--  # Fontconfig error: Cannot load default config file
--  env.FONTCONFIG_FILE = makeFontsConf {
--    fontDirectories = [ freefont_ttf ];
+-  passthru = {
+-    updateScript = gnome.updateScript {
+-      packageName = "libepc";
+-      versionPolicy = "odd-unstable";
+-    };
 -  };
 -
--  preFixup = ''
--    gappsWrapperArgs+=(
--      --prefix PYTHONPATH : "${placeholder "out"}/${python311.sitePackages}"
--      --set PYTHONHOME "${finalAttrs.python}"
--    )
--  '';
--
 -  meta = {
--    description = "Easy-to-use database designer and user interface";
--    license = with lib.licenses; [
--      lgpl2
--      gpl2
--    ];
--    homepage = "https://gitlab.gnome.org/Archive/glom";
--    maintainers = with lib.maintainers; [
--      bot-wxt1221
--    ];
+-    description = "Easy Publish and Consume Library";
+-    homepage = "https://gitlab.gnome.org/Archive/libepc";
+-    license = lib.licenses.lgpl21Plus;
+-    maintainers = [ lib.maintainers.bot-wxt1221 ];
 -    platforms = lib.platforms.linux;
 -  };
 -})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ef29cfa94f57..304673153894 100644
+index 304673153894..72f8e29ebc7b 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -881,6 +881,7 @@ mapAliases {
-   glfw-wayland = throw "'glfw-wayland' has been renamed to/replaced by 'glfw'"; # Converted to throw 2025-10-27
-   glfw-wayland-minecraft = throw "'glfw-wayland-minecraft' has been renamed to/replaced by 'glfw3-minecraft'"; # Converted to throw 2025-10-27
-   globalprotect-openconnect = throw "'globalprotect-openconnect' was removed because it was unmaintained in Nixpkgs and needed upgrading to the Tauri rewrite, as the old version depends on the removed Qt 5 WebEngine"; # Added 2026-04-26
-+  glom = throw "'glom' has been removed as it was archived upstream and depended on libsoup 2.4"; # Added 2026-06-07
-   glxinfo = throw "'glxinfo' has been renamed to/replaced by 'mesa-demos'"; # Converted to throw 2025-10-27
-   gmnisrv = throw "'gmnisrv' has been removed due to lack of maintenance upstream"; # Added 2025-06-07
-   gmu = throw "'gmu' has been removed as it was broken and unmaintained in Nixpkgs"; # Added 2026-04-04
+@@ -1138,6 +1138,7 @@ mapAliases {
+   libdevil-nox = throw "libdevil has been removed, as it was unmaintained in Nixpkgs and upstream since 2017"; # Added 2025-09-16
+   libdwarf-lite = throw "`libdwarf-lite` has been replaced by `libdwarf` as it's mostly a mirror"; # Added 2025-06-16
+   libdynd = throw "'libdynd' has been removed due to lack of maintenance"; # Added 2026-03-24
++  libepc = throw "'libepc' has been removed as it was archived upstream and depended on libsoup 2.4"; # Added 2026-06-07
+   libertine-g = warnAlias "'libertine-g' has been renamed to 'linux-libertine-g'" linux-libertine-g; # Added 2026-02-20
+   libevdevplus = throw "'libevdevplus' has been removed, as it was unmaintained upstream since 2021, no longer builds, and is no longer used by anything"; # Added 2025-11-02
+   libfakeXinerama = warnAlias "'libfakeXinerama' has been renamed to 'libfakexinerama'" libfakexinerama; # Added 2026-02-08
