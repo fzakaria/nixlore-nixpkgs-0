@@ -1,32 +1,76 @@
-From: "FazalAAli" <fazal.ali.contact@gmail.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.lilypad: add GNOME 50 support
-Date: Sun, 07 Jun 2026 05:53:21 +0000
-Message-ID: <529029.patch.eba5252ad6cb@nixpkgs.nixlore.dev>
-In-Reply-To: <529029@nixpkgs.nixlore.dev>
-References: <529029@nixpkgs.nixlore.dev>
+Subject: flatpak: flatpak-portal doesn't read NIX_XDG_DESKTOP_PORTAL_DIR
+Date: Sun, 07 Jun 2026 05:53:30 +0000
+Message-ID: <529030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529029/commits/eba5252ad6cb4a6d77a05b066ee629da17f208a4
-X-GitHub-Login: FazalAAli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529030
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/extensions/extensions.json | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-index 930be5fd2fdb..aab0877f92b9 100644
---- a/pkgs/desktops/gnome/extensions/extensions.json
-+++ b/pkgs/desktops/gnome/extensions/extensions.json
-@@ -9340,7 +9340,8 @@
-     "46": {"version": "15", "sha256": "1vhk7mxq60146p9dbillv9l8xqyvk59k3c7by5f031y4j8hgcgxx", "metadata": "ewogICJfZ2VuZXJhdGVkIjogIkdlbmVyYXRlZCBieSBTd2VldFRvb3RoLCBkbyBub3QgZWRpdCIsCiAgImRlc2NyaXB0aW9uIjogIk9yZ2FuaXplLCBoaWRlLCBhbmQgcmVvcmRlciB0b3AgYmFyIGluZGljYXRvcnMiLAogICJuYW1lIjogIkxpbHlwYWQiLAogICJzZXR0aW5ncy1zY2hlbWEiOiAib3JnLmdub21lLnNoZWxsLmV4dGVuc2lvbnMubGlseXBhZCIsCiAgInNoZWxsLXZlcnNpb24iOiBbCiAgICAiNDYiLAogICAgIjQ3IiwKICAgICI0OCIsCiAgICAiNDkiCiAgXSwKICAidXJsIjogImh0dHBzOi8vZ2l0aHViLmNvbS9zaGVuZHJldy9MaWx5cGFkIiwKICAidXVpZCI6ICJsaWx5cGFkQHNoZW5kcmV3LmdpdGh1Yi5pbyIsCiAgInZlcnNpb24iOiAxNSwKICAidmVyc2lvbi1uYW1lIjogIjEuMi4yIgp9"},
-     "47": {"version": "15", "sha256": "1vhk7mxq60146p9dbillv9l8xqyvk59k3c7by5f031y4j8hgcgxx", "metadata": "ewogICJfZ2VuZXJhdGVkIjogIkdlbmVyYXRlZCBieSBTd2VldFRvb3RoLCBkbyBub3QgZWRpdCIsCiAgImRlc2NyaXB0aW9uIjogIk9yZ2FuaXplLCBoaWRlLCBhbmQgcmVvcmRlciB0b3AgYmFyIGluZGljYXRvcnMiLAogICJuYW1lIjogIkxpbHlwYWQiLAogICJzZXR0aW5ncy1zY2hlbWEiOiAib3JnLmdub21lLnNoZWxsLmV4dGVuc2lvbnMubGlseXBhZCIsCiAgInNoZWxsLXZlcnNpb24iOiBbCiAgICAiNDYiLAogICAgIjQ3IiwKICAgICI0OCIsCiAgICAiNDkiCiAgXSwKICAidXJsIjogImh0dHBzOi8vZ2l0aHViLmNvbS9zaGVuZHJldy9MaWx5cGFkIiwKICAidXVpZCI6ICJsaWx5cGFkQHNoZW5kcmV3LmdpdGh1Yi5pbyIsCiAgInZlcnNpb24iOiAxNSwKICAidmVyc2lvbi1uYW1lIjogIjEuMi4yIgp9"},
-     "48": {"version": "15", "sha256": "1vhk7mxq60146p9dbillv9l8xqyvk59k3c7by5f031y4j8hgcgxx", "metadata": "ewogICJfZ2VuZXJhdGVkIjogIkdlbmVyYXRlZCBieSBTd2VldFRvb3RoLCBkbyBub3QgZWRpdCIsCiAgImRlc2NyaXB0aW9uIjogIk9yZ2FuaXplLCBoaWRlLCBhbmQgcmVvcmRlciB0b3AgYmFyIGluZGljYXRvcnMiLAogICJuYW1lIjogIkxpbHlwYWQiLAogICJzZXR0aW5ncy1zY2hlbWEiOiAib3JnLmdub21lLnNoZWxsLmV4dGVuc2lvbnMubGlseXBhZCIsCiAgInNoZWxsLXZlcnNpb24iOiBbCiAgICAiNDYiLAogICAgIjQ3IiwKICAgICI0OCIsCiAgICAiNDkiCiAgXSwKICAidXJsIjogImh0dHBzOi8vZ2l0aHViLmNvbS9zaGVuZHJldy9MaWx5cGFkIiwKICAidXVpZCI6ICJsaWx5cGFkQHNoZW5kcmV3LmdpdGh1Yi5pbyIsCiAgInZlcnNpb24iOiAxNSwKICAidmVyc2lvbi1uYW1lIjogIjEuMi4yIgp9"},
--    "49": {"version": "15", "sha256": "1vhk7mxq60146p9dbillv9l8xqyvk59k3c7by5f031y4j8hgcgxx", "metadata": "ewogICJfZ2VuZXJhdGVkIjogIkdlbmVyYXRlZCBieSBTd2VldFRvb3RoLCBkbyBub3QgZWRpdCIsCiAgImRlc2NyaXB0aW9uIjogIk9yZ2FuaXplLCBoaWRlLCBhbmQgcmVvcmRlciB0b3AgYmFyIGluZGljYXRvcnMiLAogICJuYW1lIjogIkxpbHlwYWQiLAogICJzZXR0aW5ncy1zY2hlbWEiOiAib3JnLmdub21lLnNoZWxsLmV4dGVuc2lvbnMubGlseXBhZCIsCiAgInNoZWxsLXZlcnNpb24iOiBbCiAgICAiNDYiLAogICAgIjQ3IiwKICAgICI0OCIsCiAgICAiNDkiCiAgXSwKICAidXJsIjogImh0dHBzOi8vZ2l0aHViLmNvbS9zaGVuZHJldy9MaWx5cGFkIiwKICAidXVpZCI6ICJsaWx5cGFkQHNoZW5kcmV3LmdpdGh1Yi5pbyIsCiAgInZlcnNpb24iOiAxNSwKICAidmVyc2lvbi1uYW1lIjogIjEuMi4yIgp9"}
-+    "49": {"version": "15", "sha256": "1vhk7mxq60146p9dbillv9l8xqyvk59k3c7by5f031y4j8hgcgxx", "metadata": "ewogICJfZ2VuZXJhdGVkIjogIkdlbmVyYXRlZCBieSBTd2VldFRvb3RoLCBkbyBub3QgZWRpdCIsCiAgImRlc2NyaXB0aW9uIjogIk9yZ2FuaXplLCBoaWRlLCBhbmQgcmVvcmRlciB0b3AgYmFyIGluZGljYXRvcnMiLAogICJuYW1lIjogIkxpbHlwYWQiLAogICJzZXR0aW5ncy1zY2hlbWEiOiAib3JnLmdub21lLnNoZWxsLmV4dGVuc2lvbnMubGlseXBhZCIsCiAgInNoZWxsLXZlcnNpb24iOiBbCiAgICAiNDYiLAogICAgIjQ3IiwKICAgICI0OCIsCiAgICAiNDkiCiAgXSwKICAidXJsIjogImh0dHBzOi8vZ2l0aHViLmNvbS9zaGVuZHJldy9MaWx5cGFkIiwKICAidXVpZCI6ICJsaWx5cGFkQHNoZW5kcmV3LmdpdGh1Yi5pbyIsCiAgInZlcnNpb24iOiAxNSwKICAidmVyc2lvbi1uYW1lIjogIjEuMi4yIgp9"},
-+    "50": {"version": "15", "sha256": "1vhk7mxq60146p9dbillv9l8xqyvk59k3c7by5f031y4j8hgcgxx", "metadata": "ewogICJfZ2VuZXJhdGVkIjogIkdlbmVyYXRlZCBieSBTd2VldFRvb3RoLCBkbyBub3QgZWRpdCIsCiAgImRlc2NyaXB0aW9uIjogIk9yZ2FuaXplLCBoaWRlLCBhbmQgcmVvcmRlciB0b3AgYmFyIGluZGljYXRvcnMiLAogICJuYW1lIjogIkxpbHlwYWQiLAogICJzZXR0aW5ncy1zY2hlbWEiOiAib3JnLmdub21lLnNoZWxsLmV4dGVuc2lvbnMubGlseXBhZCIsCiAgInNoZWxsLXZlcnNpb24iOiBbCiAgICAiNDYiLAogICAgIjQ3IiwKICAgICI0OCIsCiAgICAiNDkiLAogICAgIjUwIgogIF0sCiAgInVybCI6ICJodHRwczovL2dpdGh1Yi5jb20vc2hlbmRyZXcvTGlseXBhZCIsCiAgInV1aWQiOiAibGlseXBhZEBzaGVuZHJldy5naXRodWIuaW8iLAogICJ2ZXJzaW9uIjogMTUsCiAgInZlcnNpb24tbmFtZSI6ICIxLjIuMiIKfQ=="}
-   }}
- , {"uuid": "bilingual-app-search@pwa.lu", "name": "Bilingual App Search", "pname": "bilingual-app-search", "description": "Make GNOME Search look up applications in both English and your system's locale.", "link": "https://extensions.gnome.org/extension/7269/bilingual-app-search/", "shell_version_map": {
-     "46": {"version": "6", "sha256": "0m4cjgjg1xc062p0k4hd41qawhdbpqlspzcvi2bq58d83n469r1l", "metadata": "ewogICJfZ2VuZXJhdGVkIjogIkdlbmVyYXRlZCBieSBTd2VldFRvb3RoLCBkbyBub3QgZWRpdCIsCiAgImRlc2NyaXB0aW9uIjogIk1ha2UgR05PTUUgU2VhcmNoIGxvb2sgdXAgYXBwbGljYXRpb25zIGluIGJvdGggRW5nbGlzaCBhbmQgeW91ciBzeXN0ZW0ncyBsb2NhbGUuIiwKICAibmFtZSI6ICJCaWxpbmd1YWwgQXBwIFNlYXJjaCIsCiAgInNoZWxsLXZlcnNpb24iOiBbCiAgICAiNDYiLAogICAgIjQ3IiwKICAgICI0OCIsCiAgICAiNDkiLAogICAgIjUwIgogIF0sCiAgInVybCI6ICJodHRwczovL2dpdGh1Yi5jb20vY3Jhenlnb2xlbS9iaWxpbmd1YWwtYXBwLXNlYXJjaCIsCiAgInV1aWQiOiAiYmlsaW5ndWFsLWFwcC1zZWFyY2hAcHdhLmx1IiwKICAidmVyc2lvbiI6IDYKfQ=="},
+- Unstable (26.11)
+
+### Describe the bug
+
+I noticed applications are unable to update themselves and flatpak-portal printing `No Access portal implementation found` in the log. Setting `XDG_DESKTOP_PORTAL_DIR=$NIX_XDG_DESKTOP_PORTAL_DIR` and launching it manually in terminal after that makes it open a dialog requesting the update permission and everything works after accepting.
+
+### Steps to reproduce
+
+1. Use an application calling org.freedesktop.portal.Flatpak.UpdateMonitor.Update
+
+### Expected behaviour
+
+The permission request dialog appears
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.0.7-xanmod1, NixOS, 26.05 (Yarara), 26.05.19700101.dirty`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - nixpkgs: `/nix/store/2nnr0183fpwzf2ix30yzgc6cwqb9qjhs-nixpkgs`
+
+### Notify maintainers
+
+@getchoo
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/529030
