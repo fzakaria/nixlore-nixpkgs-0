@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble, murmur: add hax404 as maintainer
-Date: Sun, 07 Jun 2026 14:55:30 +0000
-Message-ID: <526525.c4643022131@nixpkgs.nixlore.dev>
-In-Reply-To: <526525@nixpkgs.nixlore.dev>
-References: <526525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octavePackages.netcdf: Fix build & test, 1.0.19 -> 1.0.20
+Date: Sun, 07 Jun 2026 15:11:00 +0000
+Message-ID: <526460.merged.1780845060@nixpkgs.nixlore.dev>
+In-Reply-To: <526460@nixpkgs.nixlore.dev>
+References: <526460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526525#issuecomment-4643022131
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526460
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #529163
+Merged into master as bc46123843c6ddda7c59a913b6889dd1fec24d29.
