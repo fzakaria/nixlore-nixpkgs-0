@@ -1,154 +1,81 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/19] gupnp: drop
-Date: Sun, 07 Jun 2026 22:46:38 +0000
-Message-ID: <529295.patch.1e7e61c6c3f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] gssdp: drop
+Date: Sun, 07 Jun 2026 22:46:39 +0000
+Message-ID: <529295.patch.aa960730ff8d@nixpkgs.nixlore.dev>
 In-Reply-To: <529295@nixpkgs.nixlore.dev>
 References: <529295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529295/commits/1e7e61c6c3f84360dc0459be0d15d059fbf2de3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529295/commits/aa960730ff8d95b3baaedef9ca2014be324ab13c
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GUPnP 1.4, which the `gupnp` name refers to, is unmaintained upstream
+GSSDP 1.4, which the `gssdp` name refers to, is unmaintained upstream
 and depends on the insecure libsoup 2.4. In the process of its removal,
-we drop this as well. `gupnp` has a single in-tree dependent,
-`hqplayerd`, which has been marked broken. All other consumers have
-already migrated to `gupnp_1_6`.
+we drop this as well. `gssdp` has two in-tree dependents: `hqplayerd`
+and `gupnp`. The former has been already been marked broken and the
+latter has been dropped. All other consumers have already migrated to
+`gssdp_1_6`.
 ---
- ...eclare-header-dependencies-as-public.patch |  55 ---------
- pkgs/by-name/gu/gupnp/package.nix             | 107 ------------------
- pkgs/top-level/aliases.nix                    |   1 +
- 3 files changed, 1 insertion(+), 162 deletions(-)
- delete mode 100644 pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
- delete mode 100644 pkgs/by-name/gu/gupnp/package.nix
+ pkgs/by-name/gs/gssdp/package.nix | 109 ------------------------------
+ pkgs/top-level/aliases.nix        |   1 +
+ 2 files changed, 1 insertion(+), 109 deletions(-)
+ delete mode 100644 pkgs/by-name/gs/gssdp/package.nix
 
-diff --git a/pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch b/pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
+diff --git a/pkgs/by-name/gs/gssdp/package.nix b/pkgs/by-name/gs/gssdp/package.nix
 deleted file mode 100644
-index 46a2dae382d2..000000000000
---- a/pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
+index 41ef85ad7d16..000000000000
+--- a/pkgs/by-name/gs/gssdp/package.nix
 +++ /dev/null
-@@ -1,55 +0,0 @@
--From a3461f69222ef23b2edd411c5fc8daefea556a2c Mon Sep 17 00:00:00 2001
--From: Jan Tojnar <jtojnar@gmail.com>
--Date: Wed, 20 Oct 2021 20:55:29 +0200
--Subject: [PATCH] pkg-config: Declare header dependencies as public
--MIME-Version: 1.0
--Content-Type: text/plain; charset=UTF-8
--Content-Transfer-Encoding: 8bit
--
--The headers include libsoup and libxml2 headers but those libraries are only
--listed in Requires.private. This does not matter for upstream pkg-config
--because it uses Cflags from libraries in Requires.private as well but as our
--pkg-config is patched to only use Requires.private for static linking.
--
--Let’s add libsoup-2.4 and libxml-2.0 to Requires rather than Requires.private
--to make the reverse dependencies correctly find their headers.
-----
-- libgupnp/meson.build | 2 +-
-- meson.build          | 3 ++-
-- 2 files changed, 3 insertions(+), 2 deletions(-)
--
--diff --git a/libgupnp/meson.build b/libgupnp/meson.build
--index cb8a102..5fda9d8 100644
----- a/libgupnp/meson.build
--+++ b/libgupnp/meson.build
--@@ -129,7 +129,7 @@ pkg.generate(
--     libgupnp,
--     subdirs: 'gupnp-1.2',
--     name : 'gupnp-1.2',
---    requires : ['glib-2.0', 'gio-2.0', 'gssdp-1.2'],
--+    requires : ['glib-2.0', 'gio-2.0', 'gssdp-1.2', 'libsoup-2.4 >= ' + libsoup_version, 'libxml-2.0'],
--     description : 'GObject-based UPnP library',
--     version : meson.project_version(),
--     filebase : 'gupnp-1.2'
--diff --git a/meson.build b/meson.build
--index 3790bcf..c96a983 100644
----- a/meson.build
--+++ b/meson.build
--@@ -25,12 +25,13 @@ gssdp_dep = dependency('gssdp-1.2', version : '>= 1.3.0', default_options: ['sni
-- 
-- gio_unix = dependency('gio-unix-2.0', version: '>= 2.44', required: host_machine.system() != 'windows')
-- 
--+libsoup_version = '2.48.0'
-- dependencies = [
--     dependency('glib-2.0', version : '>= ' + glib_version),
--     dependency('gio-2.0', version : '>= ' + glib_version),
--     dependency('gmodule-2.0', version : '>= ' + glib_version),
--     dependency('gobject-2.0', version : '>= ' + glib_version),
---    dependency('libsoup-2.4', version : '>= 2.48.0'),
--+    dependency('libsoup-2.4', version : '>= ' + libsoup_version),
--     gssdp_dep,
--     dependency('libxml-2.0'),
-- ]
---- 
--2.33.0
--
-diff --git a/pkgs/by-name/gu/gupnp/package.nix b/pkgs/by-name/gu/gupnp/package.nix
-deleted file mode 100644
-index 74d70e05e5f8..000000000000
---- a/pkgs/by-name/gu/gupnp/package.nix
-+++ /dev/null
-@@ -1,107 +0,0 @@
+@@ -1,109 +0,0 @@
 -{
 -  stdenv,
 -  lib,
--  fetchurl,
 -  fetchpatch2,
+-  fetchurl,
 -  meson,
 -  ninja,
 -  pkg-config,
 -  gobject-introspection,
 -  vala,
--  gtk-doc,
--  docbook_xsl,
--  docbook_xml_dtd_412,
--  docbook_xml_dtd_45,
--  glib,
--  gssdp,
+-  gi-docgen,
+-  python3,
 -  libsoup_2_4,
--  libxml2,
--  libuuid,
+-  glib,
 -  gnome,
+-  gssdp-tools,
+-  buildPackages,
+-  withIntrospection ?
+-    lib.meta.availableOn stdenv.hostPlatform gobject-introspection
+-    && stdenv.hostPlatform.emulatorAvailable buildPackages,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "gupnp";
--  version = "1.4.4";
+-  pname = "gssdp";
+-  version = "1.4.1";
 -
 -  outputs = [
 -    "out"
 -    "dev"
 -  ]
--  ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
+-  ++ lib.optionals withIntrospection [ "devdoc" ];
 -
 -  src = fetchurl {
--    url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-N2GxXLBjYh+Efz7/t9djfwMXUA/Ka9oeGQT3OSF1Ch8=";
+-    url = "mirror://gnome/sources/gssdp/${lib.versions.majorMinor version}/gssdp-${version}.tar.xz";
+-    sha256 = "VySWVDV9PVGxQDFRaaJMBnHeeqUsb3XIxcmr1Ao1JSk=";
 -  };
 -
 -  patches = [
--    # Bring .pc file in line with our patched pkg-config.
--    ./0001-pkg-config-Declare-header-dependencies-as-public.patch
--
--    # Unbreak build with Meson 1.2.0
--    # https://gitlab.gnome.org/GNOME/gupnp/-/merge_requests/33
 -    (fetchpatch2 {
--      name = "meson-1.2-fix.patch";
--      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/85c0244cfbf933d3e90d50ab68394c68d86f9ed5.patch";
--      hash = "sha256-poDhkEgDTpgGnTbbZLPwx8Alf0h81vmzJyx3izWmDGw=";
--    })
--
--    # Fix build against libxml2 2.11
--    # https://gitlab.gnome.org/GNOME/gupnp/-/merge_requests/34
--    (fetchpatch2 {
--      name = "libxml2-2.11-fix.patch";
--      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/bc56f02b0f89e96f2bd74af811903d9931965f58.patch";
--      hash = "sha256-KCHlq7Es+WLIWKgIgGVTaHarVQIiZPEi5r6nMAhXTgY=";
+-      # https://gitlab.gnome.org/GNOME/gssdp/-/merge_requests/11
+-      url = "https://gitlab.gnome.org/GNOME/gssdp/-/commit/db9d02c22005be7e5e81b43a3ab777250bd7b27b.diff";
+-      hash = "sha256-DJQrg6MhzpX8R0QaNnqdwA1+v8xncDU8jcX+I3scW1M=";
 -    })
 -  ];
+-
+-  strictDeps = true;
 -
 -  depsBuildBuild = [
 -    pkg-config
@@ -158,56 +85,69 @@ index 74d70e05e5f8..000000000000
 -    meson
 -    ninja
 -    pkg-config
+-    glib
+-    python3
+-  ]
+-  ++ lib.optionals withIntrospection [
 -    gobject-introspection
 -    vala
--    gtk-doc
--    docbook_xsl
--    docbook_xml_dtd_412
--    docbook_xml_dtd_45
+-    gi-docgen
 -  ];
 -
 -  buildInputs = [
--    libuuid
+-    libsoup_2_4
 -  ];
 -
 -  propagatedBuildInputs = [
 -    glib
--    gssdp
--    libsoup_2_4
--    libxml2
 -  ];
 -
 -  mesonFlags = [
--    "-Dgtk_doc=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
+-    "-Dsniffer=false"
+-    (lib.mesonBool "gtk_doc" withIntrospection)
+-    (lib.mesonBool "introspection" withIntrospection)
+-    (lib.mesonBool "vapi" withIntrospection)
 -  ];
 -
--  # Bail out! ERROR:../tests/test-bugs.c:168:test_on_timeout: code should not be reached
+-  # Bail out! GLib-GIO-FATAL-CRITICAL: g_inet_address_to_string: assertion 'G_IS_INET_ADDRESS (address)' failed
 -  doCheck = !stdenv.hostPlatform.isDarwin;
+-
+-  postFixup = lib.optionalString withIntrospection ''
+-    # Move developer documentation to devdoc output.
+-    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+-    find -L "$out/share/doc" -type f -regex '.*\.devhelp2?' -print0 \
+-      | while IFS= read -r -d ''' file; do
+-        moveToOutput "$(dirname "''${file/"$out/"/}")" "$devdoc"
+-    done
+-  '';
 -
 -  passthru = {
 -    updateScript = gnome.updateScript {
--      packageName = "gupnp";
+-      packageName = "gssdp";
 -      freeze = true;
+-    };
+-
+-    tests = {
+-      inherit gssdp-tools;
 -    };
 -  };
 -
 -  meta = {
+-    description = "GObject-based API for handling resource discovery and announcement over SSDP";
 -    homepage = "http://www.gupnp.org/";
--    description = "Implementation of the UPnP specification";
--    mainProgram = "gupnp-binding-tool-1.2";
 -    license = lib.licenses.lgpl2Plus;
--    platforms = lib.platforms.unix;
+-    platforms = lib.platforms.all;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 72f8e29ebc7b..4a62527df9f5 100644
+index 4a62527df9f5..dde0ea124056 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -957,6 +957,7 @@ mapAliases {
-   gui-for-clash = throw "'gui-for-clash' has been removed, as it is unmaintained"; # Added 2026-05-28
-   guile-disarchive = throw "'guile-disarchive' has been renamed to/replaced by 'disarchive'"; # Converted to throw 2025-10-27
-   guile-sdl = throw "guile-sdl has been removed, as it was broken"; # Added 2025-08-25
-+  gupnp = throw "'gupnp' (version 1.4) has been removed as it was unmaintained upstream and depended on libsoup 2.4. Consider using 'gupnp_1_6' instead"; # Added 2026-06-07
-   gutenprintBin = gutenprint-bin; # Added 2025-08-21
-   gwrap = warnAlias "The 'gwrap' alias has been removed. The correct name of the package is 'g-wrap'" g-wrap; # Added 2026-01-25
-   gxneur = throw "'gxneur' has been removed due to lack of maintenance and reliance on gnome2 and 2to3."; # Added 2025-08-17
+@@ -950,6 +950,7 @@ mapAliases {
+   grub4dos = throw "'grub4dos' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
+   gscrabble = throw "'gscrabble' has been removed, as it is unmaintained upstream, and broken in nixpkgs"; # Added 2026-01-03
+   gsettings-qt = lomiri.gsettings-qt; # Added 2025-12-06
++  gssdp = throw "'gssdp' (version 1.4) has been removed as it was unmaintained upstream and depended on libsoup 2.4. Consider using `gssdp_1_6` instead"; # Added 2026-06-07
+   gtkcord4 = throw "'gtkcord4' has been renamed to/replaced by 'dissent'"; # Converted to throw 2025-10-27
+   gtkextra = throw "'gtkextra' has been removed due to lack of maintenance upstream."; # Added 2025-06-10
+   gtkgnutella = gtk-gnutella; # Added 2026-05-21
