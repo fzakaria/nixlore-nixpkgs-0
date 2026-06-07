@@ -1,15 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcmis: 0.6.2 -> 0.6.3
-Date: Sun, 07 Jun 2026 16:24:34 +0000
-Message-ID: <526972.merged.1780849474@nixpkgs.nixlore.dev>
-In-Reply-To: <526972@nixpkgs.nixlore.dev>
-References: <526972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libde265: 1.0.19 -> 1.1.0
+Date: Sun, 07 Jun 2026 17:05:33 +0000
+Message-ID: <526984.c4643347876@nixpkgs.nixlore.dev>
+In-Reply-To: <526984@nixpkgs.nixlore.dev>
+References: <526984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526984#issuecomment-4643347876
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8627e28cb9d6a02a6cf97c6769631fa81ba6578f.
+> FYI, there's another release mentioning security: https://github.com/strukturag/libde265/releases/tag/v1.1.1
+
+https://github.com/NixOS/nixpkgs/pull/529200
