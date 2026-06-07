@@ -1,27 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.junit2html: 30.1.3 -> 31.1.3
-Date: Sun, 07 Jun 2026 09:40:39 +0000
-Message-ID: <520694.rc3369099713@nixpkgs.nixlore.dev>
-In-Reply-To: <520694.patch.b8b3c3ad1830@nixpkgs.nixlore.dev>
-References: <520694@nixpkgs.nixlore.dev> <520694.patch.b8b3c3ad1830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmeters: unstable-2025-12-15 -> 1.4.1
+Date: Sun, 07 Jun 2026 19:03:03 +0000
+Message-ID: <521029.c4643706145@nixpkgs.nixlore.dev>
+In-Reply-To: <521029@nixpkgs.nixlore.dev>
+References: <521029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520694#discussion_r3369099713
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521029#issuecomment-4643706145
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/junit2html/default.nix b/pkgs/development/python-modules/junit2html/default.nix
-> @@ -1,33 +1,33 @@
-> [...]
->  
-> -  nativeBuildInputs = [ setuptools ];
-> +  build-system = [ setuptools ];
->  
-> -  propagatedBuildInputs = [ jinja2 ];
-> -
-> -  # Tests are not shipped with PyPi and source is not tagged
-> -  doCheck = false;
+## `nixpkgs-review` result
 
-Could you add `pytestCheckHook` please?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521029`
+Commit: `41845b3c0d81f593a91031a68613d3ee1c50552e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openmeters
