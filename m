@@ -1,29 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terranix: 2.8.0 -> 2.9.0
-Date: Sun, 07 Jun 2026 19:43:42 +0000
-Message-ID: <528941.c4643803932@nixpkgs.nixlore.dev>
-In-Reply-To: <528941@nixpkgs.nixlore.dev>
-References: <528941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vsketch: init at 1.2.0, vpype: init at 1.15.0, pnoise: init at 0.2.0
+Date: Sun, 07 Jun 2026 19:44:19 +0000
+Message-ID: <528799.rc3369972484@nixpkgs.nixlore.dev>
+In-Reply-To: <528799.patch.9860fd036eaa@nixpkgs.nixlore.dev>
+References: <528799@nixpkgs.nixlore.dev> <528799.patch.9860fd036eaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528941#issuecomment-4643803932
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528799#discussion_r3369972484
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sshine wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/vpype/default.nix b/pkgs/development/python-modules/vpype/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    inherit (finalAttrs) pname version;
+> +    hash = "sha256-CQofiMiII43wdE3gF5udnzgpzYi6xguISQ4+OXqErtM=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail "pyphen>=0.14,<0.16" "pyphen==${pyphen.version}"
+> +  '';
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :x: sshine is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: sshine is a maintainer of all touched packages on the master branch.
+```suggestion
+    pythonRelaxDeps = [ "pyphen" ];
 
-:x: Pull Request could not be merged (#305350)
+```
