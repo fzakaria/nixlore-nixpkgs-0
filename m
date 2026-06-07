@@ -1,76 +1,95 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] repath-studio: 0.4.14 -> 0.4.15
-Date: Sun, 07 Jun 2026 03:49:58 +0000
-Message-ID: <529013.patch.3be819cb2244@nixpkgs.nixlore.dev>
-In-Reply-To: <529013@nixpkgs.nixlore.dev>
-References: <529013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-duco-connectivity: init at 0.5.0
+Date: Sun, 07 Jun 2026 03:51:06 +0000
+Message-ID: <529012.c4641344688@nixpkgs.nixlore.dev>
+In-Reply-To: <529012@nixpkgs.nixlore.dev>
+References: <529012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529013/commits/3be819cb2244ed39b4db446b386ea79a3c29a07c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529012#issuecomment-4641344688
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 16fbaedc1bb2fe457b981d7ea4cc0347fe4870c2)
----
- pkgs/by-name/re/repath-studio/package.nix       | 8 ++++----
- pkgs/by-name/re/repath-studio/pin-clojure.patch | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/repath-studio/package.nix b/pkgs/by-name/re/repath-studio/package.nix
-index 6b4c09217ba5..202b6f94480f 100644
---- a/pkgs/by-name/re/repath-studio/package.nix
-+++ b/pkgs/by-name/re/repath-studio/package.nix
-@@ -21,13 +21,13 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "repath-studio";
--  version = "0.4.14";
-+  version = "0.4.15";
- 
-   src = fetchFromGitHub {
-     owner = "repath-studio";
-     repo = "repath-studio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-El3gXpfNofHev84tpa0v16y2Sjdo6kmlm44hgHcinCk=";
-+    hash = "sha256-Fnu7tZ8chvnDMuMw4QD1NuQgaFOBzHfzl2ePQ5iwnao=";
-   };
- 
-   patches = [
-@@ -38,7 +38,7 @@ buildNpmPackage (finalAttrs: {
- 
-   makeCacheWritable = true;
- 
--  npmDepsHash = "sha256-gOk/hHWGLwAxPIBqasoUzfszPv911afb/VLn7w7g5KE=";
-+  npmDepsHash = "sha256-0dSFEZ02D83yplqT3GV9TyUwJ3lDjxM47pGYwUXzatw=";
- 
-   nativeBuildInputs = [
-     finalAttrs.passthru.clojureWithHome
-@@ -188,7 +188,7 @@ buildNpmPackage (finalAttrs: {
- 
-       dontFixup = true;
- 
--      outputHash = "sha256-wpE6MAWXxrDq3Y8a+rr9PhBz9Qnj23HB+a+eselUf4Y=";
-+      outputHash = "sha256-2ijBbKXKiXStWAyeLoRv8OSMoCfB2xA1TVw6xtlBPes=";
-       outputHashMode = "recursive";
-       outputHashAlgo = "sha256";
-     };
-diff --git a/pkgs/by-name/re/repath-studio/pin-clojure.patch b/pkgs/by-name/re/repath-studio/pin-clojure.patch
-index a49fccbf0bf9..38e3f57a074b 100644
---- a/pkgs/by-name/re/repath-studio/pin-clojure.patch
-+++ b/pkgs/by-name/re/repath-studio/pin-clojure.patch
-@@ -1,11 +1,11 @@
- diff --git a/deps.edn b/deps.edn
--index 158801e..91ea375 100644
-+index 027cf5e..648c635 100644
- --- a/deps.edn
- +++ b/deps.edn
- @@ -1,5 +1,6 @@
-  {:paths ["src"]
- - :deps {binaryage/devtools {:mvn/version "1.0.7"}
--+ :deps {org.clojure/clojure {:mvn/version "1.12.4"}
-++ :deps {org.clojure/clojure {:mvn/version "1.12.5"}
- +        binaryage/devtools {:mvn/version "1.0.7"}
-          camel-snake-kebab/camel-snake-kebab {:mvn/version "0.4.3"}
-          clj-kdtree/clj-kdtree {:git/url "https://github.com/abscondment/clj-kdtree.git"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 529012`
+Commit: [`359f0b90ad9bf4d1dbd2dd7293fb207563a4108d`](https://github.com/NixOS/nixpkgs/commit/359f0b90ad9bf4d1dbd2dd7293fb207563a4108d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/359f0b90ad9bf4d1dbd2dd7293fb207563a4108d..pull/529012/head))
+Merge: [`e86d7c456e76f6e70197a953f992d489a6bc5d73`](https://github.com/NixOS/nixpkgs/commit/e86d7c456e76f6e70197a953f992d489a6bc5d73)
+
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/27081853832
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.home-assistant-components.duco
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.python-duco-connectivity
+- python314Packages.python-duco-connectivity
+
+---
+
+tests.home-assistant-components.duco
+<pre>Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+pytest flags: -m pytest tests/components/duco --dist=loadfile --showlocals
+ImportError while loading conftest &#x27;/build/source/tests/components/duco/conftest.py&#x27;.
+tests/components/duco/conftest.py:7: in &lt;module&gt;
+    from duco_connectivity import (
+E   ImportError: cannot import name &#x27;DiagStatus&#x27; from &#x27;duco_connectivity&#x27; (/nix/store/pjp5klbpxq8nhiflf37ygaxx17pjw7cq-python3.14-python-duco-connectivity-0.6.0/lib/python3.14/site-packages/duco_connectivity/__init__.py)</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.home-assistant-components.duco
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.python-duco-connectivity
+- python314Packages.python-duco-connectivity
+
+---
+
+tests.home-assistant-components.duco
+<pre>Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Running phase: pytestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
+Executing pytestCheckPhase
+pytest flags: -m pytest tests/components/duco --dist=loadfile --showlocals
+ImportError while loading conftest &#x27;/build/source/tests/components/duco/conftest.py&#x27;.
+tests/components/duco/conftest.py:7: in &lt;module&gt;
+    from duco_connectivity import (
+E   ImportError: cannot import name &#x27;DiagStatus&#x27; from &#x27;duco_connectivity&#x27; (/nix/store/k8yrqpmi4mr6kmi5ymicdiz56j0frv1x-python3.14-python-duco-connectivity-0.6.0/lib/python3.14/site-packages/duco_connectivity/__init__.py)</pre>
