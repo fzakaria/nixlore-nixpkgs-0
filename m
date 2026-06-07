@@ -1,15 +1,15 @@
-From: "kmicklas" <kmicklas@users.noreply.github.com>
+From: "Skullman-G" <Skullman-G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] display-managers: add niri to list of systemd-aware display managers
-Date: Sun, 07 Jun 2026 17:58:19 +0000
-Message-ID: <518183.closed.1780855099@nixpkgs.nixlore.dev>
-In-Reply-To: <518183@nixpkgs.nixlore.dev>
-References: <518183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubal: init at 0.7.2
+Date: Sun, 07 Jun 2026 21:22:01 +0000
+Message-ID: <518335.c4644137573@nixpkgs.nixlore.dev>
+In-Reply-To: <518335@nixpkgs.nixlore.dev>
+References: <518335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518183
-X-GitHub-Login: kmicklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518335#issuecomment-4644137573
+X-GitHub-Login: Skullman-G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm gonna close this as this program got updated multiple times and I'm going to add the newest version of the package in a new PR.
