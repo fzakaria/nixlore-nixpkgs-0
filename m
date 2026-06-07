@@ -1,41 +1,15 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] scanservjs: link nixosTests
-Date: Sun, 07 Jun 2026 18:47:04 +0000
-Message-ID: <529221.patch.fc05dfe64b4b@nixpkgs.nixlore.dev>
-In-Reply-To: <529221@nixpkgs.nixlore.dev>
-References: <529221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-hass-agent: 14.11.0 -> 14.12.0
+Date: Sun, 07 Jun 2026 18:47:31 +0000
+Message-ID: <529217.c4643669977@nixpkgs.nixlore.dev>
+In-Reply-To: <529217@nixpkgs.nixlore.dev>
+References: <529217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529221/commits/fc05dfe64b4b0a8496280577ebda5a6322478c15
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529217#issuecomment-4643669977
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scanservjs/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/sc/scanservjs/package.nix b/pkgs/by-name/sc/scanservjs/package.nix
-index c386bf6b3dca..311e7aa302d5 100644
---- a/pkgs/by-name/sc/scanservjs/package.nix
-+++ b/pkgs/by-name/sc/scanservjs/package.nix
-@@ -3,6 +3,7 @@
-   fetchFromGitHub,
-   buildNpmPackage,
-   nodejs,
-+  nixosTests,
- }:
- 
- buildNpmPackage (finalAttrs: {
-@@ -25,6 +26,10 @@ buildNpmPackage (finalAttrs: {
-       --add-flags "'$out/lib/node_modules/scanservjs/app-server/src/server.js'"
-   '';
- 
-+  passthru = {
-+    tests.smoke-test = nixosTests.scanservjs;
-+  };
-+
-   meta = {
-     description = "SANE scanner nodejs web ui";
-     longDescription = "scanservjs is a simple web-based UI for SANE which allows you to share a scanner on a network without the need for drivers or complicated installation.";
+@NixOS/nixpkgs-merge-bot merge
