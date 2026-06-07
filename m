@@ -1,217 +1,307 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "wq9578" <wq9578@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.croniter: 6.0.0 -> 6.2.4
-Date: Sun, 07 Jun 2026 12:14:33 +0000
-Message-ID: <529086.c4642490017@nixpkgs.nixlore.dev>
-In-Reply-To: <529086@nixpkgs.nixlore.dev>
-References: <529086@nixpkgs.nixlore.dev>
+Subject: openssh: unable to use opensc-pkcs11.so
+Date: Sun, 07 Jun 2026 12:15:07 +0000
+Message-ID: <529117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529086#issuecomment-4642490017
-X-GitHub-Login: flyingpeakock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529117
+X-GitHub-Login: wq9578
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Stable (26.05)
 
-Command: `nixpkgs-review pr 529086`
-Commit: `44ad4c1b71b1eb68586b7ac8a3571071d223a6c1`
+### Describe the bug
+
+Logging in to a remote server with SSH with a smart card fails with `pin required` (but no actual prompt for entering the PIN).
+
+Using the SSH shipped with macOS (`/usr/bin/ssh`) works.
+Reading the card directly with `pkcs11-tool` works.
+Using an agent (`ssh-agent -s -P "$PKCS11_SO"`) as suggested [here](https://github.com/NixOS/nixpkgs/issues/526515#issuecomment-4600533792) fails.
+
+For some reason on another machine (host 2) it works, but from a different Nix store path.
+Version failing (on both machines): `/nix/store/agnj8gz5q5rzj56qs6xck1sss1qg4k1s-openssh-10.2p1/bin/ssh`
+Version succeeding (path exists only on host 2): `/nix/store/adrvddmbdqmpaf2z662s8gsawcfhjzaz-openssh-10.2p1/bin/ssh`
+
+The failing version starts a helper, initializes pkcs11 with `interactive = 0` and prints `pin required` as debug output (debug level 1):
+```
+debug1: OpenSSH_10.2p1, OpenSSL 3.6.0 1 Oct 2025
+...
+debug1: Connection established.
+debug3: pkcs11_start_helper: start helper for /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so
+...
+debug3: pkcs11_init: called, interactive = 0
+...
+pin required
+...
+user@1.2.3.4: Permission denied (publickey).
+```
+The succeeding version has no `pkcs11_start_helper` and initializes pkcs11 with `interactive = 1`:
+```
+debug1: OpenSSH_10.2p1, OpenSSL 3.6.0 1 Oct 2025
+...
+debug1: Connection established.
+debug3: pkcs11_init: called, interactive = 1
+debug1: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so: manufacturerID <OpenSC Project> cryptokiVersion 2.20 libraryDescription <OpenSC smartcard framework> libraryVersion 0.26
+...
+Deferring PIN entry to reader keypad.
+...
+Last login: Sun Jun  7 12:40:07 2026 from 4.3.2.1
+```
+### Steps to reproduce
+
+Commands as below (section "Relevant log output").
+
+Setup:
+
+`flake.nix`:
+```
+...
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/26.05";
+    darwin.url = "github:LnL7/nix-darwin";
+  };
+...
+        modules = [
+          ...
+          ./packages.nix
+          ...
+        ];
+...
+```
+`packages.nix`:
+```
+...
+  environment.systemPackages = with pkgs; [
+    ...
+    openssh
+    opensc
+    ...
+  ];
+
+  environment.etc."ssh/ssh_config".text = ''
+    # Smart card support
+    PKCS11Provider ${pkgs.opensc}/lib/opensc-pkcs11.so
+  '';
+...
+```
+### Expected behaviour
+
+Successful login after PIN entry (with PIN entry deferred to reader keypad, not at the keyboard).
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+[Using SSH shipped with nixpkgs:]
+
+ssh -vvv server
+debug1: OpenSSH_10.2p1, OpenSSL 3.6.0 1 Oct 2025
+...
+debug1: Connection established.
+debug3: pkcs11_start_helper: start helper for /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so
+debug3: pkcs11_start_helper: helper 0 for "/nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so" on fd 4 pid 6118
+debug3: pkcs11_add_provider: add /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so
+debug1: pkcs11_start_helper: starting /nix/store/agnj8gz5q5rzj56qs6xck1sss1qg4k1s-openssh-10.2p1/libexec/ssh-pkcs11-helper -vvv
+debug3: pkcs11_init: called, interactive = 0
+debug1: process_add
+debug3: process_add: add /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so
+debug1: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so: manufacturerID <OpenSC Project> cryptokiVersion 2.20 libraryDescription <OpenSC smartcard framework> libraryVersion 0.26
+debug1: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 0: label <... (PIN3)> manufacturerID <...> model <PKCS#15> serial <...> flags 0x50d
+pin required
+debug1: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 1: label <... (PIN2)> manufacturerID <...> model <PKCS#15> serial <...> flags 0x50d
+pin required
+debug1: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 2: label <... (PIN1)> manufacturerID <...> model <PKCS#15> serial <...> flags 0x50d
+pin required
+...
+debug1: pkcs11_provider_finalize: provider "/nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so" refcount 1 valid 1
+debug1: pkcs11_provider_unref: provider "/nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so" refcount 1
+debug1: pkcs11_add_provider: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so returned no keys
+debug3: pkcs11_add_provider: response 5
+debug1: pkcs11_add_provider: no keys; terminate helper
+debug3: helper_terminate: terminating helper for /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so; remaining 0 keys
+debug1: read eof
+...
+debug1: No more authentication methods to try.
+user@1.2.3.4: Permission denied (publickey).
+
+realpath $(which ssh)
+/nix/store/agnj8gz5q5rzj56qs6xck1sss1qg4k1s-openssh-10.2p1/bin/ssh
+
+ssh -V
+OpenSSH_10.2p1, OpenSSL 3.6.0 1 Oct 2025
+
+sw_vers
+ProductName:		macOS
+ProductVersion:		26.5.1
+BuildVersion:		25F80
+
+
+OPENSC_DIR=$(dirname $(dirname $(realpath $(which pkcs11-tool))))
+PKCS11_SO="$OPENSC_DIR/lib/pkcs11/opensc-pkcs11.so"
+pkcs11-tool --module "$PKCS11_SO" --login -O
+Using slot 0 with a present token (0x0)
+[Reader: "ENTER PIN"]
+Private Key Object; ...
+...
+(smartcard data)
+...
+
+
+OPENSC_DIR=$(dirname $(dirname $(realpath $(which pkcs11-tool))))
+PKCS11_SO="$OPENSC_DIR/lib/pkcs11/opensc-pkcs11.so"
+eval "$(ssh-agent -s -P "$PKCS11_SO")"
+ssh-add -s "$PKCS11_SO"
+Enter passphrase for PKCS#11:
+Could not add card "/nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/pkcs11/opensc-pkcs11.so": agent refused operation
+
+
+
+[Using SSH shipped with macOS (/usr/bin/ssh):]
+
+/usr/bin/ssh -vvv server
+debug1: OpenSSH_10.2p1, LibreSSL 3.3.6
+...
+debug1: Connection established.
+debug3: pkcs11_init: called, interactive = 1
+debug1: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so: manufacturerID <OpenSC Project> cryptokiVersion 2.20 libraryDescription <OpenSC smartcard framework> libraryVersion 0.26
+debug1: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 0: label <... (PIN3)> manufacturerID <...> model <PKCS#15> serial <...> flags 0x50d
+debug1: pkcs11_record_key: ... key: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 0 ...
+debug2: pkcs11_fetch_keys: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 0: ...
+debug1: have 1 keys
+debug1: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 1: label <... (PIN2)> manufacturerID <...> model <PKCS#15> serial <...> flags 0x50d
+debug1: pkcs11_record_key: ... key: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 1 ...
+debug2: pkcs11_fetch_keys: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 1: ...
+debug1: have 2 keys
+debug1: pkcs11_record_key: ... key: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 1 ...
+debug2: pkcs11_fetch_keys: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 1: ...
+debug1: have 3 keys
+debug1: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 2: label <... (PIN1)> manufacturerID <...> model <PKCS#15> serial <...> flags 0x50d
+debug1: pkcs11_record_key: ... key: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 2 ...
+debug2: pkcs11_fetch_keys: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 2: ...
+debug1: have 4 keys
+...
+Deferring PIN entry to reader keypad.
+...
+Last login: Sun Jun  7 11:58:37 2026 from 4.3.2.1
+
+/usr/bin/ssh -V
+OpenSSH_10.2p1, LibreSSL 3.3.6
+
+
+
+[Using another Mac (host 2) with nix-darwin, with also homebrew still installed:]
+
+ssh -vvv server
+debug1: OpenSSH_10.2p1, OpenSSL 3.6.0 1 Oct 2025
+...
+debug1: Connection established.
+debug3: pkcs11_init: called, interactive = 1
+debug1: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so: manufacturerID <OpenSC Project> cryptokiVersion 2.20 libraryDescription <OpenSC smartcard framework> libraryVersion 0.26
+debug1: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 0: label <... (PIN3)> manufacturerID <...> model <PKCS#15> serial <...> flags 0x50d
+debug1: pkcs11_record_key: ... key: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 0 ...
+debug2: pkcs11_fetch_keys: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 0: ...
+debug1: have 1 keys
+debug1: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 1: label <... (PIN2)> manufacturerID <...> model <PKCS#15> serial <...> flags 0x50d
+debug1: pkcs11_record_key: ... key: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 1 ...
+debug2: pkcs11_fetch_keys: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 1: ...
+debug1: have 2 keys
+debug1: pkcs11_record_key: ... key: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 1 ...
+debug2: pkcs11_fetch_keys: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 1: ...
+debug1: have 3 keys
+debug1: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 2: label <... (PIN1)> manufacturerID <...> model <PKCS#15> serial <...> flags 0x50d
+debug1: pkcs11_record_key: ... key: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 2 ...
+debug2: pkcs11_fetch_keys: provider /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so slot 2: ...
+debug1: have 4 keys
+...
+Deferring PIN entry to reader keypad.
+...
+Last login: Sun Jun  7 12:40:07 2026 from 4.3.2.1
+
+[Alternatively:]
+/nix/store/adrvddmbdqmpaf2z662s8gsawcfhjzaz-openssh-10.2p1/bin/ssh -vvv server
+...
+
+realpath $(which ssh)
+/nix/store/adrvddmbdqmpaf2z662s8gsawcfhjzaz-openssh-10.2p1/bin/ssh
+
+ssh -V
+OpenSSH_10.2p1, OpenSSL 3.6.0 1 Oct 2025
+
+sw_vers
+ProductName:		macOS
+ProductVersion:		26.4.1
+BuildVersion:		25E253
+
+
+
+[Using exactly the same SSH (/nix/store/agnj8gz5q5rzj56qs6xck1sss1qg4k1s-openssh-10.2p1) on host 2 produces the same error:]
+
+/nix/store/agnj8gz5q5rzj56qs6xck1sss1qg4k1s-openssh-10.2p1/bin/ssh -vvv server
+debug1: OpenSSH_10.2p1, OpenSSL 3.6.0 1 Oct 2025
+...
+debug3: Started with: /nix/store/agnj8gz5q5rzj56qs6xck1sss1qg4k1s-openssh-10.2p1/bin/ssh -vvv server
+...
+debug1: Connection established.
+debug3: pkcs11_start_helper: start helper for /nix/store/phgajadpq6vjj76q07ldy1ysm48p66gf-opensc-0.26.1/lib/opensc-pkcs11.so
+...
+pin required
+...
+debug1: No more authentication methods to try.
+user@1.2.3.4: Permission denied (publickey).
+```
+### Additional context
+
+_No response_
+
+### System metadata
+```
+nix-shell --extra-experimental-features "nix-command flakes" -p nix-info --run "nix-info -m"
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.5.0, macOS 26.5.1`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `not found`
+```
+host 2:
+```
+nix-shell --extra-experimental-features "nix-command flakes" -p nix-info --run "nix-info -m"
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.4.0, macOS 26.4.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/qjz3g2pygchvpx3mrbvvmnwkg8az8ixa-nixpkgs-25.11/nixpkgs`
+```
+### Notify maintainers
+
+openssh: @dasJ @helsinki-Jo @numinit @philiptaron @balsoft @infinisil @andir @pyrox0
+opensc: @michaeladler
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- netbox_4_4
-
-  :x: 4 packages failed to build:
-
-- azure-cli-extensions.acrcssc
-- azure-cli-extensions.acrcssc.dist
-- python314Packages.django-q2
-- python314Packages.django-q2.dist
-
-  :white_check_mark: 132 packages built:
-
-- apache-airflow
-- apache-airflow.dist
-- buildbot (buildbotPackages.buildbot)
-- buildbot-full (buildbotPackages.buildbot-full)
-- buildbot-ui (buildbotPackages.buildbot-ui)
-- buildbot.dist (buildbotPackages.buildbot.dist)
-- devtoolbox
-- glitchtip
-- home-assistant-custom-components.xiaomi_miot
-- inventree
-- inventree.dist
-- langgraph-cli (python313Packages.langgraph-cli)
-- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
-- litellm
-- litellm.dist
-- mailman-web (mailmanPackages.web)
-- mailman-web.dist (mailmanPackages.web.dist)
-- mailmanPackages.hyperkitty
-- mailmanPackages.hyperkitty.dist
-- netbox (netbox_4_5)
-- netboxPlugins.netbox-attachments (python313Packages.netbox-attachments)
-- netboxPlugins.netbox-attachments.dist (python313Packages.netbox-attachments.dist)
-- netboxPlugins.netbox-bgp (python313Packages.netbox-bgp)
-- netboxPlugins.netbox-bgp.dist (python313Packages.netbox-bgp.dist)
-- netboxPlugins.netbox-config-backup
-- netboxPlugins.netbox-config-backup.dist
-- netboxPlugins.netbox-contract (python313Packages.netbox-contract)
-- netboxPlugins.netbox-contract.dist (python313Packages.netbox-contract.dist)
-- netboxPlugins.netbox-custom-objects
-- netboxPlugins.netbox-custom-objects.dist
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-data-flows.dist
-- netboxPlugins.netbox-documents (python313Packages.netbox-documents)
-- netboxPlugins.netbox-documents.dist (python313Packages.netbox-documents.dist)
-- netboxPlugins.netbox-floorplan-plugin (python313Packages.netbox-floorplan-plugin)
-- netboxPlugins.netbox-floorplan-plugin.dist (python313Packages.netbox-floorplan-plugin.dist)
-- netboxPlugins.netbox-interface-synchronization (python313Packages.netbox-interface-synchronization)
-- netboxPlugins.netbox-interface-synchronization.dist (python313Packages.netbox-interface-synchronization.dist)
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-inventory.dist
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lifecycle.dist
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-lists.dist
-- netboxPlugins.netbox-napalm-plugin (python313Packages.netbox-napalm-plugin)
-- netboxPlugins.netbox-napalm-plugin.dist (python313Packages.netbox-napalm-plugin.dist)
-- netboxPlugins.netbox-plugin-prometheus-sd (python313Packages.netbox-plugin-prometheus-sd)
-- netboxPlugins.netbox-plugin-prometheus-sd.dist (python313Packages.netbox-plugin-prometheus-sd.dist)
-- netboxPlugins.netbox-qrcode (python313Packages.netbox-qrcode)
-- netboxPlugins.netbox-qrcode.dist (python313Packages.netbox-qrcode.dist)
-- netboxPlugins.netbox-reorder-rack (python313Packages.netbox-reorder-rack)
-- netboxPlugins.netbox-reorder-rack.dist (python313Packages.netbox-reorder-rack.dist)
-- netboxPlugins.netbox-routing (python313Packages.netbox-routing)
-- netboxPlugins.netbox-routing.dist (python313Packages.netbox-routing.dist)
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-secrets.dist
-- netboxPlugins.netbox-security
-- netboxPlugins.netbox-security.dist
-- netboxPlugins.netbox-topology-views (python313Packages.netbox-topology-views)
-- netboxPlugins.netbox-topology-views.dist (python313Packages.netbox-topology-views.dist)
-- peering-manager
-- python313Packages.croniter
-- python313Packages.croniter.dist
-- python313Packages.django-q2
-- python313Packages.django-q2.dist
-- python313Packages.django-rq
-- python313Packages.django-rq.dist
-- python313Packages.django-tasks
-- python313Packages.django-tasks.dist
-- python313Packages.hikari-crescent
-- python313Packages.hikari-crescent.dist
-- python313Packages.langgraph-runtime-inmem
-- python313Packages.langgraph-runtime-inmem.dist
-- python313Packages.modelsearch
-- python313Packages.modelsearch.dist
-- python313Packages.python-miio
-- python313Packages.python-miio.dist
-- python313Packages.rq
-- python313Packages.rq.dist
-- python313Packages.wagtail
-- python313Packages.wagtail-factories
-- python313Packages.wagtail-factories.dist
-- python313Packages.wagtail-localize
-- python313Packages.wagtail-localize.dist
-- python313Packages.wagtail-modeladmin
-- python313Packages.wagtail-modeladmin.dist
-- python313Packages.wagtail.dist
-- python314Packages.croniter
-- python314Packages.croniter.dist
-- python314Packages.django-rq
-- python314Packages.django-rq.dist
-- python314Packages.django-tasks
-- python314Packages.django-tasks.dist
-- python314Packages.hikari-crescent
-- python314Packages.hikari-crescent.dist
-- python314Packages.langgraph-cli
-- python314Packages.langgraph-cli.dist
-- python314Packages.langgraph-runtime-inmem
-- python314Packages.langgraph-runtime-inmem.dist
-- python314Packages.modelsearch
-- python314Packages.modelsearch.dist
-- python314Packages.netbox-bgp
-- python314Packages.netbox-bgp.dist
-- python314Packages.netbox-documents
-- python314Packages.netbox-documents.dist
-- python314Packages.netbox-interface-synchronization
-- python314Packages.netbox-interface-synchronization.dist
-- python314Packages.netbox-plugin-prometheus-sd
-- python314Packages.netbox-plugin-prometheus-sd.dist
-- python314Packages.netbox-qrcode
-- python314Packages.netbox-qrcode.dist
-- python314Packages.netbox-reorder-rack
-- python314Packages.netbox-reorder-rack.dist
-- python314Packages.netbox-routing
-- python314Packages.netbox-routing.dist
-- python314Packages.python-miio
-- python314Packages.python-miio.dist
-- python314Packages.rq
-- python314Packages.rq.dist
-- python314Packages.wagtail
-- python314Packages.wagtail-factories
-- python314Packages.wagtail-factories.dist
-- python314Packages.wagtail-localize
-- python314Packages.wagtail-localize.dist
-- python314Packages.wagtail-modeladmin
-- python314Packages.wagtail-modeladmin.dist
-- python314Packages.wagtail.dist
-- qbit-manage
-- qbit-manage.dist
-- recon-ng
-- recon-ng.dist
-- tests.home-assistant-components.xiaomi_miio
-
----
-
-Error logs: `x86_64-linux`
-
-azure-cli-extensions.acrcssc
-<pre>Executing wheelUnpackPhase
-Finished executing wheelUnpackPhase
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for acrcssc-1.0.0b5-py3-none-any.whl
-  - oras==0.2.25 not satisfied by version 0.2.42
-  - croniter~=3.0.0 not satisfied by version 6.2.2
-  - oras==0.2.25 not satisfied by version 0.2.42
-  - croniter~=3.0.0 not satisfied by version 6.2.2</pre>
-
-python314Packages.django-q2
-<pre>django_q/tests/test_scheduler.py::test_scheduler_daylight_saving_time_daily
-  /nix/store/i5i1hf2ls1hc3krk2cd11dmzb3gmy5sq-python3.14-django-5.2.14/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1671: RuntimeWarning: DateTimeField Schedule.next_run received a naive datetime (2021-03-27 01:00:00) while time zone support is active.
-    warnings.warn(
-
-django_q/tests/test_scheduler.py::test_scheduler_daylight_saving_time_daily
-  /nix/store/i5i1hf2ls1hc3krk2cd11dmzb3gmy5sq-python3.14-django-5.2.14/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1671: RuntimeWarning: DateTimeField Schedule.next_run received a naive datetime (2021-10-29 01:00:00) while time zone support is active.
-    warnings.warn(
-
-django_q/tests/test_scheduler.py::test_scheduler_atomic_must_specify_the_write_db
-django_q/tests/test_scheduler.py::test_scheduler_atomic_must_specify_the_database_based_on_router_redirection
-  /nix/store/i5i1hf2ls1hc3krk2cd11dmzb3gmy5sq-python3.14-django-5.2.14/lib/python3.14/site-packages/django/test/utils.py:453: UserWarning: Overriding setting DATABASES can lead to unexpected behavior.
-    with self as context:
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED django_q/tests/test_cluster.py::test_recycle - assert 0 == 1
- +  where 0 = &lt;django_q.cluster.Sentinel object at 0x7ffff36d7150&gt;.reincarnations
-FAILED django_q/tests/test_cluster.py::test_max_rss - assert 0 == 1
- +  where 0 = &lt;django_q.cluster.Sentinel object at 0x7ffff373a120&gt;.reincarnations
-= 2 failed, 45 passed, 2 skipped, 1 deselected, 5 warnings in 79.03s (0:01:19) =</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/529117
