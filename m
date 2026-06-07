@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-vpn (darwin): 6.4.0 -> 6.5.0
-Date: Sun, 07 Jun 2026 22:34:50 +0000
-Message-ID: <528944.r4445925897@nixpkgs.nixlore.dev>
-In-Reply-To: <528944@nixpkgs.nixlore.dev>
-References: <528944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crc64fast-nvme: drop due to upstream deprecation
+Date: Sun, 07 Jun 2026 22:36:12 +0000
+Message-ID: <528673.r4445927107@nixpkgs.nixlore.dev>
+In-Reply-To: <528673@nixpkgs.nixlore.dev>
+References: <528673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528944#pullrequestreview-4445925897
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528673#pullrequestreview-4445927107
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+missing alias
