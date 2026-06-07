@@ -1,44 +1,52 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.hiredis: 3.3.1 -> 3.4.0
-Date: Sun, 07 Jun 2026 14:56:49 +0000
-Message-ID: <529164.patch.f50a2054800e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.hiredis: modernize
+Date: Sun, 07 Jun 2026 14:56:50 +0000
+Message-ID: <529164.patch.d63076bfdcaa@nixpkgs.nixlore.dev>
 In-Reply-To: <529164@nixpkgs.nixlore.dev>
 References: <529164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529164/commits/f50a2054800e381c3bd2d8335d7fcbe7bb91feba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529164/commits/d63076bfdcaa1cb9d44584b412e6293f3a8f7e9a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/redis/hiredis-py/releases/tag/v3.4.0
-
-diff: https://github.com/redis/hiredis-py/compare/v3.3.1...v3.4.0
-(cherry picked from commit d4b9693e0fe7e4f5cf9b6a0c9dd98eddc390b04f)
+(cherry picked from commit c8fe7b0ad9e30f4a3b9bcaf8ec57f19a204712be)
 ---
- pkgs/development/python-modules/hiredis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hiredis/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/hiredis/default.nix b/pkgs/development/python-modules/hiredis/default.nix
-index 9ce30aaeb48c..32f16418edd8 100644
+index 32f16418edd8..55c2725e9edb 100644
 --- a/pkgs/development/python-modules/hiredis/default.nix
 +++ b/pkgs/development/python-modules/hiredis/default.nix
-@@ -12,7 +12,7 @@
+@@ -10,7 +10,7 @@
+   pytestCheckHook,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "hiredis";
--  version = "3.3.1";
-+  version = "3.4.0";
+   version = "3.4.0";
    pyproject = true;
- 
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "redis";
      repo = "hiredis-py";
-     tag = "v${version}";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
      fetchSubmodules = true;
--    hash = "sha256-HqQICYjHpUX7/OsaWXJRFeeZDxKKuGJ1x5JiJ9eLmdw=";
-+    hash = "sha256-TXhl9ny6hdd4n/hHfTAL0ewGcnjZ1vvNwovklSgzkKk=";
+     hash = "sha256-TXhl9ny6hdd4n/hHfTAL0ewGcnjZ1vvNwovklSgzkKk=";
    };
- 
-   build-system = [ setuptools ];
+@@ -36,8 +36,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Wraps protocol parsing code in hiredis, speeds up parsing of multi bulk replies";
+     homepage = "https://github.com/redis/hiredis-py";
+-    changelog = "https://github.com/redis/hiredis-py/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/redis/hiredis-py/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = [ ];
+   };
+-}
++})
