@@ -1,51 +1,30 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/61] python3Packages.hiredis: modernize
-Date: Sun, 07 Jun 2026 16:47:06 +0000
-Message-ID: <529192.patch.c8fe7b0ad9e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/61] python3Packages.hiredis: add hythera as maintainer
+Date: Sun, 07 Jun 2026 16:47:07 +0000
+Message-ID: <529192.patch.7b8e4fa0b10b@nixpkgs.nixlore.dev>
 In-Reply-To: <529192@nixpkgs.nixlore.dev>
 References: <529192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/c8fe7b0ad9e30f4a3b9bcaf8ec57f19a204712be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/7b8e4fa0b10b95f8e0adcbf5b1bba1d55e6b97b9
 X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hiredis/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/hiredis/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/hiredis/default.nix b/pkgs/development/python-modules/hiredis/default.nix
-index 32f16418edd8..55c2725e9edb 100644
+index 55c2725e9edb..b83ac28068a4 100644
 --- a/pkgs/development/python-modules/hiredis/default.nix
 +++ b/pkgs/development/python-modules/hiredis/default.nix
-@@ -10,7 +10,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "hiredis";
-   version = "3.4.0";
-   pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "redis";
-     repo = "hiredis-py";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
-     hash = "sha256-TXhl9ny6hdd4n/hHfTAL0ewGcnjZ1vvNwovklSgzkKk=";
-   };
-@@ -36,8 +36,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Wraps protocol parsing code in hiredis, speeds up parsing of multi bulk replies";
+@@ -38,6 +38,6 @@ buildPythonPackage (finalAttrs: {
      homepage = "https://github.com/redis/hiredis-py";
--    changelog = "https://github.com/redis/hiredis-py/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/redis/hiredis-py/releases/tag/${finalAttrs.src.tag}";
+     changelog = "https://github.com/redis/hiredis-py/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.bsd3;
-     maintainers = [ ];
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ hythera ];
    };
--}
-+})
+ })
