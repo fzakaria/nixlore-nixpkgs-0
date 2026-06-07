@@ -1,27 +1,51 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypaper-engine: init at 3.0.0
-Date: Sun, 07 Jun 2026 05:35:18 +0000
-Message-ID: <527401.rc3368811577@nixpkgs.nixlore.dev>
-In-Reply-To: <527401.patch.98ada3a54202@nixpkgs.nixlore.dev>
-References: <527401@nixpkgs.nixlore.dev> <527401.patch.98ada3a54202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli-bin: 0.42.0 -> 0.53.0 and deprecate
+Date: Sun, 07 Jun 2026 06:53:08 +0000
+Message-ID: <527065.c4641706143@nixpkgs.nixlore.dev>
+In-Reply-To: <527065@nixpkgs.nixlore.dev>
+References: <527065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527401#discussion_r3368811577
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527065#issuecomment-4641706143
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waypaper-engine/package.nix b/pkgs/by-name/wa/waypaper-engine/package.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +
-> +    mkdir -p $out/share/icons/hicolor/{16x16,32x32,64x64,128x128,256x256,512x512}/apps
-> +    cp build/icons/16x16.png $out/share/icons/hicolor/16x16/apps/waypaper-engine.png
-> +    cp build/icons/32x32.png $out/share/icons/hicolor/32x32/apps/waypaper-engine.png
-> +    cp build/icons/64x64.png $out/share/icons/hicolor/64x64/apps/waypaper-engine.png
-> +    cp build/icons/128x128.png $out/share/icons/hicolor/128x128/apps/waypaper-engine.png
-> +    cp build/icons/256x256.png $out/share/icons/hicolor/256x256/apps/waypaper-engine.png
-> +    cp build/icons/512x512.png $out/share/icons/hicolor/512x512/apps/waypaper-engine.png
+## `nixpkgs-review` result
 
-Use a loop for all these
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 527065`
+Commit: [`abc57cc73a76364438f32f0558e089d480e42a85`](https://github.com/NixOS/nixpkgs/commit/abc57cc73a76364438f32f0558e089d480e42a85) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/abc57cc73a76364438f32f0558e089d480e42a85..pull/527065/head))
+Merge: [`1b622545a5ae856c9236fe1e75aabeae2affb546`](https://github.com/NixOS/nixpkgs/commit/1b622545a5ae856c9236fe1e75aabeae2affb546)
+
+Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/27085287806
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
