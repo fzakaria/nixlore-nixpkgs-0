@@ -1,117 +1,110 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] alexandria: drop
-Date: Sun, 07 Jun 2026 22:46:43 +0000
-Message-ID: <529295.patch.478173a5ed92@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] cargo-tauri_1: drop
+Date: Sun, 07 Jun 2026 22:46:44 +0000
+Message-ID: <529295.patch.5eea0aaba059@nixpkgs.nixlore.dev>
 In-Reply-To: <529295@nixpkgs.nixlore.dev>
 References: <529295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529295/commits/478173a5ed92a45840010b6e8c41c66c4952cb14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529295/commits/5eea0aaba059e410cbbcb72d95cb102bd5d6b748
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is dependent on webkitgtk 4.0 and libsoup 2.4 via Tauri v1,
-and has been marked broken since October 2025. It has been unmaintained
-upstream since July 2025, so this is unlikely to change.
+Tauri v1 requires webkitgtk 4.0 and libsoup 2.4 to be inputs of all of
+its users. The former was dropped in August 2025 and the latter is now
+being dropped. Given that it is unusable in-tree, and has no in-tree
+dependents besides alexandria (which is now dropped) we remove it here.
 ---
- pkgs/by-name/al/alexandria/package.nix | 76 --------------------------
- pkgs/top-level/aliases.nix             |  1 +
- 2 files changed, 1 insertion(+), 76 deletions(-)
- delete mode 100644 pkgs/by-name/al/alexandria/package.nix
+ pkgs/by-name/ca/cargo-tauri_1/package.nix | 68 -----------------------
+ pkgs/top-level/aliases.nix                |  1 +
+ 2 files changed, 1 insertion(+), 68 deletions(-)
+ delete mode 100644 pkgs/by-name/ca/cargo-tauri_1/package.nix
 
-diff --git a/pkgs/by-name/al/alexandria/package.nix b/pkgs/by-name/al/alexandria/package.nix
+diff --git a/pkgs/by-name/ca/cargo-tauri_1/package.nix b/pkgs/by-name/ca/cargo-tauri_1/package.nix
 deleted file mode 100644
-index 7ada5f42977e..000000000000
---- a/pkgs/by-name/al/alexandria/package.nix
+index 167596c9f2fc..000000000000
+--- a/pkgs/by-name/ca/cargo-tauri_1/package.nix
 +++ /dev/null
-@@ -1,76 +0,0 @@
+@@ -1,68 +0,0 @@
 -{
--  rustPlatform,
 -  lib,
--  fetchFromGitHub,
+-  stdenv,
+-  bzip2,
 -  pkg-config,
--  # webkitgtk_4_0,
--  openssl,
--  nodejs,
--  npmHooks,
--  fetchNpmDeps,
--  gtk3,
--  wrapGAppsHook3,
--  cargo-tauri_1,
--  librsvg,
--  libappindicator-gtk3,
+-  rustPlatform,
+-  xz,
+-  zstd,
+-  cargo-tauri,
 -}:
 -
--rustPlatform.buildRustPackage rec {
--  pname = "alexandria";
--  version = "0.13.1";
+-cargo-tauri.overrideAttrs (
+-  finalAttrs: oldAttrs: {
+-    version = "1.6.6";
 -
--  src = fetchFromGitHub {
--    owner = "btpf";
--    repo = "Alexandria";
--    tag = "v${version}";
--    hash = "sha256-18i3/HLTfhBSa9/c55dCOfFal+V40wcHcLoYt1dU+d0=";
--    fetchSubmodules = true;
--  };
+-    src = oldAttrs.src.override {
+-      hash = "sha256-UE/mJ0WdbVT4E1YuUCtu80UB+1WR+KRWs+4Emy3Nclc=";
+-    };
 -
--  npmDeps = fetchNpmDeps {
--    inherit src;
--    hash = "sha256-6r9bEY7e1Eef/0/CJ26ITpFJcCVUEKLrFx+TNEomLPE=";
--  };
+-    patches = [ ];
 -
--  cargoRoot = "src-tauri";
--  buildAndTestSubdir = "src-tauri";
+-    postPatch = "";
 -
--  cargoHash = "sha256-VX/G4dF9DhlGfifp4xf9xkXli7BHFtKY2+HaMHqqPiA=";
+-    # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
+-    # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
+-    sourceRoot = "${finalAttrs.src.name}/tooling/cli";
 -
--  env = {
--    OPENSSL_NO_VENDOR = 1;
--  };
+-    cargoDeps = rustPlatform.fetchCargoVendor {
+-      inherit (finalAttrs)
+-        pname
+-        version
+-        src
+-        sourceRoot
+-        ;
+-      hash = "sha256-kAaq6Kam3e5n8569Y4zdFEiClI8q97XFX1hBD7NkUqw=";
+-    };
 -
--  nativeBuildInputs = [
--    cargo-tauri_1.hook
--    nodejs
--    npmHooks.npmConfigHook
--    pkg-config
--    rustPlatform.bindgenHook
--    wrapGAppsHook3
--  ];
+-    nativeBuildInputs = oldAttrs.nativeBuildInputs or [ ] ++ [ pkg-config ];
 -
--  buildInputs = [
--    openssl
--    # webkitgtk_4_0
--    gtk3
--    librsvg
--    libappindicator-gtk3
--  ];
+-    buildInputs = [
+-      # Required by `zip` in `tauri-bundler`
+-      bzip2
+-      zstd
+-    ]
+-    # Required by `rpm` in `tauri-bundler`
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [ xz ];
 -
--  meta = {
--    # webkitgtk_4_0 was removed
--    broken = true;
--    homepage = "https://github.com/btpf/Alexandria";
--    changelog = "https://github.com/btpf/Alexandria/releases/tag/v${version}";
--    description = "Minimalistic cross-platform eBook reader";
--    maintainers = with lib.maintainers; [ bot-wxt1221 ];
--    mainProgram = "alexandria";
--    platforms = [
--      "x86_64-linux"
--      "aarch64-darwin"
--      "x86_64-darwin"
--    ];
--    license = lib.licenses.gpl3Plus;
--  };
--}
+-    env = {
+-      ZSTD_SYS_USE_PKG_CONFIG = true;
+-    };
+-
+-    passthru = {
+-      inherit (oldAttrs.passthru) hook gst-plugin;
+-      tests = { inherit (oldAttrs.passthru.tests) version; };
+-    };
+-
+-    meta = {
+-      inherit (oldAttrs.meta)
+-        description
+-        homepage
+-        changelog
+-        license
+-        maintainers
+-        mainProgram
+-        ;
+-    };
+-  }
+-)
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 91fe4a01669c..635a519c1362 100644
+index 635a519c1362..88297921e6ee 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -283,6 +283,7 @@ mapAliases {
-   akkoma-emoji = throw "'akkoma-emoji' has been renamed to/replaced by 'blobs_gg'"; # Converted to throw 2025-10-27
-   akkoma-frontends.admin-fe = throw "'akkoma-frontends.admin-fe' has been renamed to/replaced by 'akkoma-admin-fe'"; # Converted to throw 2025-10-27
-   akkoma-frontends.akkoma-fe = throw "'akkoma-frontends.akkoma-fe' has been renamed to/replaced by 'akkoma-fe'"; # Converted to throw 2025-10-27
-+  alexandria = throw "'alexandria' has been removed as it was unmaintained upstream and depended on webkitgtk 4.0 and libsoup 2.4 via Tauri v1"; # Added 2026-06-07
-   amazon-ecs-cli = throw "'amazon-ecs-cli' has been removed due to being unmaintained upstream"; # Added 2026-01-19
-   amazon-qldb-shell = throw "'amazon-qldb-shell' has been removed due to being unmaintained upstream"; # Added 2025-07-30
-   AMB-plugins = amb-plugins; # Added 2026-02-08
+@@ -435,6 +435,7 @@ mapAliases {
+   cargo-espflash = throw "'cargo-espflash' has been renamed to/replaced by 'espflash'"; # Converted to throw 2025-10-27
+   cargo-raze = throw "'cargo-raze' has been removed, as it is unmaintained"; # Added 2026-05-04
+   cargo-sync-readme = throw "'cargo-sync-readme' has been removed because upstream 404s"; # Converted to throw 2025-12-18
++  cargo-tauri_1 = throw "'cargo-tauri_1' has been removed as it required webkitgtk 4.0 and libsoup 2.4"; # Added 2026-06-07
+   cargonode = throw "'cargonode' has been removed due to lack of upstream maintenance"; # Added 2025-06-18
+   carp = throw "'carp' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
+   cask = throw "'cask' has been renamed to/replaced by 'emacs.pkgs.cask'"; # Converted to throw 2025-10-27
