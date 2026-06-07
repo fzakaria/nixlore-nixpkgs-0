@@ -1,79 +1,24 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cachier: 4.1.0 -> 4.2.0
-Date: Sun, 07 Jun 2026 00:00:23 +0000
-Message-ID: <528981.patch.432ff0c84d45@nixpkgs.nixlore.dev>
-In-Reply-To: <528981@nixpkgs.nixlore.dev>
-References: <528981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] victoriatraces: 0.9.0 -> 0.9.2
+Date: Sun, 07 Jun 2026 00:01:50 +0000
+Message-ID: <528982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528981/commits/432ff0c84d4529074a91c12a035aba6f82fe43fb
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528982
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/python-cachier/cachier/releases/tag/v4.2.0
----
- pkgs/development/python-modules/cachier/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #528403.
 
-diff --git a/pkgs/development/python-modules/cachier/default.nix b/pkgs/development/python-modules/cachier/default.nix
-index 1db5698775c6..cf13e7cf360f 100644
---- a/pkgs/development/python-modules/cachier/default.nix
-+++ b/pkgs/development/python-modules/cachier/default.nix
-@@ -6,9 +6,12 @@
-   setuptools,
-   click,
-   watchdog,
-+  pympler,
-   portalocker,
-   pytestCheckHook,
-   pytest-cov-stub,
-+  pytest-asyncio,
-+  aiosqlite,
-   sqlalchemy,
-   pymongo,
-   dnspython,
-@@ -19,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "cachier";
--  version = "4.1.0";
-+  version = "4.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-cachier";
-     repo = "cachier";
-     tag = "v${version}";
--    hash = "sha256-FmrwH5Ksmgt0HA5eUN5LU36P5sY4PymRKsUWVkQlvBo=";
-+    hash = "sha256-hiyevLMtKV8M8znB2mznHLRM+pVN6uCxZZVf3H0gjTI=";
-   };
- 
-   pythonRemoveDeps = [ "setuptools" ];
-@@ -37,6 +40,7 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     watchdog
-+    pympler
-     portalocker
-     # not listed as dep, but needed to run main script entrypoint
-     click
-@@ -45,6 +49,8 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-cov-stub
-+    pytest-asyncio
-+    aiosqlite
-     sqlalchemy
-     pymongo
-     dnspython
-@@ -83,7 +89,7 @@ buildPythonPackage rec {
- 
-   disabledTestPaths = [
-     # Keeps breaking due to concurrent access or failing to close the db between tests.
--    "tests/test_sql_core.py"
-+    "tests/sql_tests/test_sql_core.py"
-   ];
- 
-   preBuild = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/528982
+base-commit: 74918ad52794d5ba5955f0b285d522c0a18dfadd
