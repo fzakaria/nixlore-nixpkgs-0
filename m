@@ -1,42 +1,38 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] pkgs.formats.nixConf: host let variables outside of function scope
-Date: Sun, 07 Jun 2026 12:52:19 +0000
-Message-ID: <529122.patch.01d76243e0c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] pkgs.formats.hcl1: host let variables to outside function scope
+Date: Sun, 07 Jun 2026 12:52:20 +0000
+Message-ID: <529122.patch.6bd71d7e085e@nixpkgs.nixlore.dev>
 In-Reply-To: <529122@nixpkgs.nixlore.dev>
 References: <529122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529122/commits/01d76243e0c0a5f86576766476cde3ca87d68c3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529122/commits/6bd71d7e085ec519009adc1110082210061a5fa3
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/pkgs-lib/formats.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/pkgs-lib/formats.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index d419f8ffe3d8..06d235fa1884 100644
+index 06d235fa1884..a7f92f51dab4 100644
 --- a/pkgs/pkgs-lib/formats.nix
 +++ b/pkgs/pkgs-lib/formats.nix
-@@ -841,9 +841,7 @@ optionalAttrs allowAliases aliases
-         in
-         attrsOf atomType;
-       generate =
--        name: value:
-         let
--
-           # note that list type has been omitted here as the separator varies, see `nix.settings.*`
-           mkValueString =
-             v:
-@@ -871,8 +869,8 @@ optionalAttrs allowAliases aliases
-           mkKeyValuePairs = attrs: concatStringsSep "\n" (mapAttrsToList mkKeyValue attrs);
+@@ -1063,7 +1063,6 @@ optionalAttrs allowAliases aliases
+     };
  
-           isExtra = key: hasPrefix "extra-" key;
--
-         in
-+        name: value:
-         pkgs.writeTextFile {
-           inherit name;
-           # workaround for https://github.com/NixOS/nix/issues/9487
+   hcl1 =
+-    args:
+     let
+       # Helper function to recursively transform values for HCL1 canonicalization
+       # Rule: If an attribute value is an attribute set, wrap it in a list
+@@ -1079,6 +1078,7 @@ optionalAttrs allowAliases aliases
+           value;
+       jsonFormat = json { };
+     in
++    args:
+     jsonFormat
+     // {
+       generate = name: value: jsonFormat.generate name (mapAttrs (_: transform) value);
