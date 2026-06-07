@@ -1,70 +1,108 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kikit: 1.8.0 -> 1.8.1
-Date: Sun, 07 Jun 2026 08:08:07 +0000
-Message-ID: <529058.patch.4efbf94490c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pcbnewtransition: drop
+Date: Sun, 07 Jun 2026 08:08:08 +0000
+Message-ID: <529058.patch.85f6b890aa23@nixpkgs.nixlore.dev>
 In-Reply-To: <529058@nixpkgs.nixlore.dev>
 References: <529058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529058/commits/4efbf94490c1f9f31aa042cee985a5eb561cabc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529058/commits/85f6b890aa234de2938135f904395608e368fe34
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/yaqwsx/KiKit/releases/tag/v1.8.1
-Diff: https://github.com/yaqwsx/KiKit/compare/v1.8.0...v1.8.1
 ---
- pkgs/by-name/ki/kikit/default.nix | 19 ++-----------------
- 1 file changed, 2 insertions(+), 17 deletions(-)
+ pkgs/by-name/ki/kikit/default.nix             |  2 --
+ .../pcbnewtransition/default.nix              | 35 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 4 files changed, 1 insertion(+), 39 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pcbnewtransition/default.nix
 
 diff --git a/pkgs/by-name/ki/kikit/default.nix b/pkgs/by-name/ki/kikit/default.nix
-index 6c6bb4709dac..91e020fb0df0 100644
+index 91e020fb0df0..a6eef668a309 100644
 --- a/pkgs/by-name/ki/kikit/default.nix
 +++ b/pkgs/by-name/ki/kikit/default.nix
-@@ -4,7 +4,6 @@
-   lib,
-   bats,
-   fetchFromGitHub,
--  fetchpatch2,
-   buildPythonApplication,
-   callPackage,
-   kicad,
-@@ -28,14 +27,14 @@ let
- in
- buildPythonApplication (finalAttrs: {
-   pname = "kikit";
--  version = "1.8.0";
-+  version = "1.8.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "yaqwsx";
-     repo = "KiKit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QhtdQgMgHaB0xj2hQ4MCptr5DDgCOfRClUSyYzrFQis=";
-+    hash = "sha256-kwZ+lhC0rdmz6kCdjHvnz+lhYtN9y7xNtmHPMhOwwVI=";
-     # Upstream uses versioneer, which relies on gitattributes substitution.
-     # This leads to non-reproducible archives on GitHub.
-     # See
-@@ -47,20 +46,6 @@ buildPythonApplication (finalAttrs: {
-     '';
+@@ -14,7 +14,6 @@
+   pytestCheckHook,
+   commentjson,
+   wxpython,
+-  pcbnewtransition,
+   pybars3,
+   versioneer,
+   shapely,
+@@ -61,7 +60,6 @@ buildPythonApplication (finalAttrs: {
+     commentjson
+     # https://github.com/yaqwsx/KiKit/issues/575
+     wxpython
+-    pcbnewtransition
+     pybars3
+     shapely
+     # https://github.com/yaqwsx/KiKit/issues/576
+diff --git a/pkgs/development/python-modules/pcbnewtransition/default.nix b/pkgs/development/python-modules/pcbnewtransition/default.nix
+deleted file mode 100644
+index 2a44d6903c94..000000000000
+--- a/pkgs/development/python-modules/pcbnewtransition/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{
+-  buildPythonPackage,
+-  fetchPypi,
+-  lib,
+-  kicad,
+-  versioneer,
+-}:
+-buildPythonPackage rec {
+-  pname = "pcbnewtransition";
+-  version = "0.5.2";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname;
+-    inherit version;
+-    hash = "sha256-zLnvbu0G2mJKCHLCjbIKHBqSfdEyhR+1afkOFU++TfI=";
+-  };
+-
+-  propagatedBuildInputs = [ kicad ];
+-
+-  nativeBuildInputs = [ versioneer ];
+-
+-  pythonImportsCheck = [ "pcbnewTransition" ];
+-
+-  meta = {
+-    description = "Library that allows you to support both, KiCad 5, 6 and 7 in your plugins";
+-    homepage = "https://github.com/yaqwsx/pcbnewTransition";
+-    changelog = "https://github.com/yaqwsx/pcbnewTransition/releases/tag/v${version}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [
+-      jfly
+-      matusf
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index eabba51a9764..e5ae84b3efe2 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -476,6 +476,7 @@ mapAliases {
+   patator = throw "'patator' has been removed as it was dependant on removed packages and broken"; # Added 2025-12-30
+   pathpy = throw "'pathpy' has been renamed to/replaced by 'path'"; # Converted to throw 2025-10-29
+   pcbnew-transition = throw "'pcbnew-transition' has been renamed to/replaced by 'pcbnewtransition'"; # Converted to throw 2025-10-29
++  pcbnewtransition = throw "'pcbnewtransition' has been removed as it is unmaintained and incompatible with KiCad 10+"; # Added 2026-08-30
+   pdfminer = throw "'pdfminer' has been renamed to/replaced by 'pdfminer-six'"; # Converted to throw 2025-10-29
+   peakrdl = throw "'peakrdl' has been renamed to/replaced by 'peakrdl-cli'"; # added 2026-07-14
+   pep257 = throw "'pep257' has been renamed to/replaced by 'pydocstyle'"; # Converted to throw 2025-10-29
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d812fe4e5e9a..34134a1000ac 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13227,8 +13227,6 @@ self: super: with self; {
+     inherit (pkgs) libpcap; # Avoid confusion with python package of the same name
    };
  
--  patches = [
--    # Remove when new release is tagged
--    # NOTE: not bumping the above with a `rev = latest git commit`
--    # because versioneer doesn't handle non-semver versions
--    # packaging.version.InvalidVersion: Invalid version: '1.8.0-unstable-2026-07-23'
--    # https://github.com/yaqwsx/KiKit/issues/925
--    # NOTE: .patch doesn't apply so using diff
--    (fetchpatch2 {
--      name = "fix-zone-duplication-on-kicad-10.0.5-and-numpy2-stencil-arc.diff";
--      url = "https://github.com/yaqwsx/KiKit/compare/6eb4e7aed72165c0179af485a1a1de2d98abfe95..054ac1a5be281e8d74052d3195ad5fb0a701a2ec.diff";
--      hash = "sha256-uN6FjhqCLgfZnyGLGg7j1FxHo/nUWYQ6rYVx7kUXh7g=";
--    })
--  ];
+-  pcbnewtransition = callPackage ../development/python-modules/pcbnewtransition { };
 -
-   build-system = [
-     setuptools
-   ];
+   pcffont = callPackage ../development/python-modules/pcffont { };
+ 
+   pcodec = callPackage ../development/python-modules/pcodec { };
