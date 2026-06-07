@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ponyc: 0.60.6 -> 0.64.0
-Date: Sun, 07 Jun 2026 02:11:42 +0000
-Message-ID: <523264.c4641130016@nixpkgs.nixlore.dev>
-In-Reply-To: <523264@nixpkgs.nixlore.dev>
-References: <523264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-test-driver: drop unneeded qemu dep
+Date: Sun, 07 Jun 2026 03:55:52 +0000
+Message-ID: <523313.c4641352378@nixpkgs.nixlore.dev>
+In-Reply-To: <523313@nixpkgs.nixlore.dev>
+References: <523313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523264#issuecomment-4641130016
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523313#issuecomment-4641352378
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #529000
+Is there a reason you're using `pkgs.qemu` instead of `nodes.machine.virtualisation.qemu.package` for a couple of these tests?
