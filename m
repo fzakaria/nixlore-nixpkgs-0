@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librime: 1.16.1 -> 1.17.0
-Date: Sun, 07 Jun 2026 02:21:00 +0000
-Message-ID: <528699.c4641156541@nixpkgs.nixlore.dev>
-In-Reply-To: <528699@nixpkgs.nixlore.dev>
-References: <528699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.brunt: migrate to pyproject
+Date: Sun, 07 Jun 2026 02:22:47 +0000
+Message-ID: <528841.rc3368618571@nixpkgs.nixlore.dev>
+In-Reply-To: <528841.patch.98b2e390fc8b@nixpkgs.nixlore.dev>
+References: <528841@nixpkgs.nixlore.dev> <528841.patch.98b2e390fc8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528699#issuecomment-4641156541
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528841#discussion_r3368618571
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Vonfry wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/brunt/default.nix b/pkgs/development/python-modules/brunt/default.nix
+> @@ -12,14 +14,21 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> -    sha256 = "e704627dc7b9c0a50c67ae90f1d320b14f99f2b2fc9bf1ef0461b141dcf1bce9";
+> +    hash = "sha256-5wRifce5wKUMZ66Q8dMgsU+Z8rL8m/HvBGGxQdzxvOk=";
+>    };
+>  
+> -  propagatedBuildInputs = [
+> +  build-system = [
+> +    setuptools
+> +    setuptools-scm
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Vonfry is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Vonfry is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Please patch out setuptools-scm because the fact that we previously built it without shows that it isn't needed.
