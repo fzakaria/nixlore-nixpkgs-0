@@ -1,26 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apktool: 2.2.1 -> 3.0.2
-Date: Sun, 07 Jun 2026 09:46:53 +0000
-Message-ID: <525249.rc3369106330@nixpkgs.nixlore.dev>
-In-Reply-To: <525249.rc3321248201@nixpkgs.nixlore.dev>
-References: <525249@nixpkgs.nixlore.dev> <525249.rc3321248201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.prometheus-client: 0.24.1 -> 0.25.0; add nix-update-script, modernize
+Date: Sun, 07 Jun 2026 09:57:05 +0000
+Message-ID: <525109.rc3369117868@nixpkgs.nixlore.dev>
+In-Reply-To: <525109.rc3367926625@nixpkgs.nixlore.dev>
+References: <525109@nixpkgs.nixlore.dev> <525109.rc3367926625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525249#discussion_r3369106330
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525109#discussion_r3369117868
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apktool/package.nix b/pkgs/by-name/ap/apktool/package.nix
-> @@ -39,18 +38,22 @@ stdenv.mkDerivation (finalAttrs: {
->      install -D ${finalAttrs.src} "$out/libexec/apktool/apktool.jar"
->      mkdir -p "$out/bin"
->      makeWrapper "${jre}/bin/java" "$out/bin/apktool" \
-> -        --add-flags "-jar $out/libexec/apktool/apktool.jar" \
-> -        --prefix PATH : ${lib.getBin aapt}
-> +      --add-flags "-Xmx1024M" \
-> +      --add-flags "-Dfile.encoding=utf-8" \
-> +      --add-flags "-Djdk.util.zip.disableZip64ExtraFieldValidation=true" \
+> diff --git a/pkgs/development/python-modules/prometheus-client/default.nix b/pkgs/development/python-modules/prometheus-client/default.nix
+> @@ -45,11 +46,13 @@ buildPythonPackage rec {
+>      "test_instance_ip_grouping_key"
+>    ];
+>  
+> +  passthru.updateScript = nix-update-script { };
 
-Yeah, LGTM.
+Thanks for clearing this up, @Stebalien. I'll leave the commit adding the update-script in then, as it will make manual updates easier in the future.
