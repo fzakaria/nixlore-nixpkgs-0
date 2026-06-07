@@ -1,18 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser: terminated by signal SIGSEGV
-Date: Sun, 07 Jun 2026 19:58:50 +0000
-Message-ID: <528958.c4643897555@nixpkgs.nixlore.dev>
-In-Reply-To: <528958@nixpkgs.nixlore.dev>
-References: <528958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vsketch: init at 1.2.0, vpype: init at 1.15.0, pnoise: init at 0.2.0
+Date: Sun, 07 Jun 2026 20:08:51 +0000
+Message-ID: <528799.r4445694672@nixpkgs.nixlore.dev>
+In-Reply-To: <528799@nixpkgs.nixlore.dev>
+References: <528799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528958#issuecomment-4643897555
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528799#pullrequestreview-4445694672
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please check if
- 
-1. it still crashes when running with `qutebrowser -T`
-3. another QtWebEngine browser has the same issue, for example falkon
+Had a first look. Mostly LGTM. Please keep in mind that new packages should have at least one maintainer. Also could you split those commits into multiple for easier reviewing?
