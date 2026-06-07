@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jwt-hack: 2.5.0 -> 2.6.0
-Date: Sun, 07 Jun 2026 23:11:39 +0000
-Message-ID: <529303.c4644383925@nixpkgs.nixlore.dev>
-In-Reply-To: <529303@nixpkgs.nixlore.dev>
-References: <529303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] libslirp: 4.9.1 -> 4.9.3
+Date: Sun, 07 Jun 2026 23:13:21 +0000
+Message-ID: <529311.r4445992078@nixpkgs.nixlore.dev>
+In-Reply-To: <529311@nixpkgs.nixlore.dev>
+References: <529311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529303#issuecomment-4644383925
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529311#pullrequestreview-4445992078
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The PR's base branch is set to `release-26.05`, but this PR rebuilds all NixOS tests.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 529303`
-Commit: `5c411d8a1c85ec54d393bf56c8dcf31c31eb557c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jwt-hack
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos-26.05`).
