@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ollama: fix darwin build by disabling MLX backends
-Date: Sun, 07 Jun 2026 23:05:10 +0000
-Message-ID: <529307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ollama: fix darwin build by disabling MLX backends
+Date: Sun, 07 Jun 2026 23:05:11 +0000
+Message-ID: <529307.patch.078137aa2078@nixpkgs.nixlore.dev>
+In-Reply-To: <529307@nixpkgs.nixlore.dev>
+References: <529307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529307/commits/078137aa207804fdeaf0f5794442d5a7f4e53438
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529079.
+MLX backends require xcrun metal/metalib which are unavailable in the
+Nix sandbox. Pass -DOLLAMA_MLX_BACKENDS="" to cmake to skip the
+Metal toolchain check. Core Metal/llama.cpp backend is unaffected.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b195b40fb0e32e7bb1574b144f7222d939ede3df)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529307
-base-commit: 782cd932c3b7f77854f5392696123aa26dcdce3f
+ pkgs/by-name/ol/ollama/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index 00a6b0d06fd2..86699d35e31d 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -301,6 +301,7 @@ goBuild (finalAttrs: {
+         -DCMAKE_SKIP_BUILD_RPATH=ON \
+         -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
+         -DFETCHCONTENT_SOURCE_DIR_LLAMA_CPP="$TMPDIR/llama-cpp-src" \
++        -DOLLAMA_MLX_BACKENDS="" \
+         ${cmakeFlagsCudaArchitectures} \
+         ${cmakeFlagsRocmTargets} \
+         ${cmakeFlagsBackend}
