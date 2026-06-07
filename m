@@ -1,17 +1,27 @@
 From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dovecot: add mysql-config dependency
-Date: Sun, 07 Jun 2026 19:22:14 +0000
-Message-ID: <498421.c4643752106@nixpkgs.nixlore.dev>
-In-Reply-To: <498421@nixpkgs.nixlore.dev>
-References: <498421@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2026 19:24:42 +0000
+Message-ID: <498421.rc3369944495@nixpkgs.nixlore.dev>
+In-Reply-To: <498421.rc3002765157@nixpkgs.nixlore.dev>
+References: <498421@nixpkgs.nixlore.dev> <498421.rc3002765157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498421#issuecomment-4643752106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498421#discussion_r3369944495
 X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> to not use `mysql_config` - see [dovecot/core@863af40](https://github.com/dovecot/core/commit/863af406a550f71783dd40935bc5ccaf9a65cc5e).
+> diff --git a/pkgs/by-name/do/dovecot/generic.nix b/pkgs/by-name/do/dovecot/generic.nix
+> @@ -106,6 +107,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> +  # When `MySQL` is used, the configure script uses `mysql_config` to obtain
+> +  # the location of the headers and libraries. As `mysql_config` is ran during
+> +  # the build it is part of `nativeBuildInputs`. However, in a cross environment
+> +  # the `pkgsBuild` version of `mysql_config` outputs the build platform version
+> +  # of the library and headers, which is wrong. Therefore, when doing a cross
+> +  # build we directly insert the correct paths.
+> +  preConfigure = lib.optionalString (withMySQL && stdenv.hostPlatform != stdenv.buildPlatform) ''
 
-Should be https://github.com/dovecot/core/commit/2bd324762c7d72ea0e99939b71a5a5be532bf2cc
+#374611
