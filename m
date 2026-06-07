@@ -1,42 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libslirp: add meta.changelog
-Date: Sun, 07 Jun 2026 23:08:45 +0000
-Message-ID: <529311.patch.eb7d5c28f485@nixpkgs.nixlore.dev>
-In-Reply-To: <529311@nixpkgs.nixlore.dev>
-References: <529311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cuda-bindings: 12.9.6 -> 12.9.7
+Date: Sun, 07 Jun 2026 23:09:04 +0000
+Message-ID: <529312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529311/commits/eb7d5c28f485147ce5bb24755777c503f7ef9387
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529312
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 238e6ff7d80576087d74e817eb1793c13164acdc)
----
- pkgs/by-name/li/libslirp/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/li/libslirp/package.nix b/pkgs/by-name/li/libslirp/package.nix
-index bb7779cff8b6..a7984b9e5b66 100644
---- a/pkgs/by-name/li/libslirp/package.nix
-+++ b/pkgs/by-name/li/libslirp/package.nix
-@@ -16,8 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
-     domain = "gitlab.freedesktop.org";
-     owner = "slirp";
-     repo = "libslirp";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-Spr3dO5ehuUlzx3EnJi8najANWOirwQcTsWTVRVXYuY=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Spr3dO5ehuUlzx3EnJi8najANWOirwQcTsWTVRVXYuY=";
-   };
- 
-   separateDebugInfo = true;
-@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   meta = {
-+    changelog = "https://gitlab.freedesktop.org/slirp/libslirp/-/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "General purpose TCP-IP emulator";
-     homepage = "https://gitlab.freedesktop.org/slirp/libslirp";
-     license = lib.licenses.bsd3;
+Diff: https://github.com/NVIDIA/cuda-python/compare/v12.9.6...v12.9.7
+Changelog: https://github.com/NVIDIA/cuda-python/releases/tag/v12.9.7
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529312
+base-commit: 171e4900314a1e59e6fcc155c3508ef9d54d39e1
