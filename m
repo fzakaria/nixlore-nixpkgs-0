@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] ollama: 0.30.4 -> 0.30.5
-Date: Sun, 07 Jun 2026 23:09:42 +0000
-Message-ID: <528272.c4644379765@nixpkgs.nixlore.dev>
-In-Reply-To: <528272@nixpkgs.nixlore.dev>
-References: <528272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs31: init
+Date: Sun, 07 Jun 2026 23:38:23 +0000
+Message-ID: <528448.c4644443479@nixpkgs.nixlore.dev>
+In-Reply-To: <528448@nixpkgs.nixlore.dev>
+References: <528448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528272#issuecomment-4644379765
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#issuecomment-4644443479
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/why-is-nixos-unstable-behind-26-05/78115/1
+Emacs 30 on dawrin (except emacs-nox) are broken due to this PR.  #529324 is the fix.
