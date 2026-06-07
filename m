@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zabbix70: 7.0.26 -> 7.0.27 + zabbix74: 7.4.10 -> 7.4.11
-Date: Sun, 07 Jun 2026 18:30:34 +0000
-Message-ID: <527492.c4643631283@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2026 18:31:06 +0000
+Message-ID: <527492.c4643632437@nixpkgs.nixlore.dev>
 In-Reply-To: <527492@nixpkgs.nixlore.dev>
 References: <527492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527492#issuecomment-4643631283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527492#issuecomment-4643632437
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-527492-to-release-25.11 origin/release-25.11
-cd .worktree/backport-527492-to-release-25.11
-git switch --create backport-527492-to-release-25.11
-git cherry-pick -x 9232e2a9e64a74be89c017e3b7d252fa40c87951 92771ca00b91702376320907254418b1c2843354
-```
+Successfully created backport PR for `release-26.05`:
+- #529218
