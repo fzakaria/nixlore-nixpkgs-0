@@ -1,39 +1,31 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixosTests.systemd-initrd-luks-unl0kr: fix testScript indentation
-Date: Sun, 07 Jun 2026 11:53:44 +0000
-Message-ID: <529111.patch.def1405cd3a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] systemd: re-enable systemd-initrd-luks-fido2 in passthru.tests
+Date: Sun, 07 Jun 2026 11:53:45 +0000
+Message-ID: <529111.patch.1e9305e34606@nixpkgs.nixlore.dev>
 In-Reply-To: <529111@nixpkgs.nixlore.dev>
 References: <529111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529111/commits/def1405cd3a395c682694a1113d310e9b750f2a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529111/commits/1e9305e34606fb75f5808d05d886bae6523f6752
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/systemd-initrd-luks-unl0kr.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/os-specific/linux/systemd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/systemd-initrd-luks-unl0kr.nix b/nixos/tests/systemd-initrd-luks-unl0kr.nix
-index b48bd2d1588f..4686fa0c5b02 100644
---- a/nixos/tests/systemd-initrd-luks-unl0kr.nix
-+++ b/nixos/tests/systemd-initrd-luks-unl0kr.nix
-@@ -73,7 +73,6 @@ in
-           cryptroot2.device = "/dev/vdc";
-         };
-         virtualisation.rootDevice = "/dev/mapper/cryptroot";
--        virtualisation.fileSystems."/".autoFormat = true;
-         # test mounting device unlocked in initrd after switching root
-         virtualisation.fileSystems."/cryptroot2" = {
-           device = "/dev/mapper/cryptroot2";
-@@ -100,7 +99,7 @@ in
-       machine.succeed("mkfs.ext4 /dev/mapper/cryptroot2")
- 
-       # Boot from the encrypted disk
--        machine.succeed("${boot-luks}/bin/switch-to-configuration boot")
-+      machine.succeed("${boot-luks}/bin/switch-to-configuration boot")
-       machine.succeed("sync")
-       machine.crash()
- 
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 7451a098ae33..6af44a1f2b30 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -791,7 +791,7 @@ stdenv.mkDerivation (finalAttrs: {
+           systemd-credentials-tpm2
+           systemd-escaping
+           systemd-initrd-btrfs-raid
+-          # systemd-initrd-luks-fido2 # broken on master
++          systemd-initrd-luks-fido2
+           systemd-initrd-luks-keyfile
+           systemd-initrd-luks-empty-passphrase
+           systemd-initrd-luks-password
