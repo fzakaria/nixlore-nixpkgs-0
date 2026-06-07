@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-vpn (darwin): 6.4.0 -> 6.5.0
-Date: Sun, 07 Jun 2026 08:55:15 +0000
-Message-ID: <528944.r4444734487@nixpkgs.nixlore.dev>
-In-Reply-To: <528944@nixpkgs.nixlore.dev>
-References: <528944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202606051 -> 0.1.202606061
+Date: Sun, 07 Jun 2026 08:55:17 +0000
+Message-ID: <528690.merged.1780822517@nixpkgs.nixlore.dev>
+In-Reply-To: <528690@nixpkgs.nixlore.dev>
+References: <528690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528944#pullrequestreview-4444734487
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528690
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 19e66ac1e282115f71582683b6305556011fc9cf.
