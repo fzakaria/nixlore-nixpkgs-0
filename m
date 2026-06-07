@@ -1,30 +1,37 @@
-From: "Georg Haas" <hax404foogit@hax404.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/61] mumble, murmur: add hax404 as maintainer
-Date: Sun, 07 Jun 2026 16:47:02 +0000
-Message-ID: <529192.patch.acdf6c020625@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/61] freeipmi: 1.6.17 -> 1.6.18
+Date: Sun, 07 Jun 2026 16:47:03 +0000
+Message-ID: <529192.patch.e4cf177fa460@nixpkgs.nixlore.dev>
 In-Reply-To: <529192@nixpkgs.nixlore.dev>
 References: <529192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/acdf6c0206258343dacf7ad9188d6ee6f86f20f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/e4cf177fa4607a36db5165f81ef70168d88a5bf5
 X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mumble/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/fr/freeipmi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-index 50759da2fd1a..20e8c0786b19 100644
---- a/pkgs/applications/networking/mumble/default.nix
-+++ b/pkgs/applications/networking/mumble/default.nix
-@@ -93,6 +93,7 @@ let
-           license = lib.licenses.bsd3;
-           maintainers = with lib.maintainers; [
-             felixsinger
-+            hax404
-             lilacious
-           ];
-           platforms = lib.platforms.linux ++ (overrides.platforms or [ ]);
+diff --git a/pkgs/by-name/fr/freeipmi/package.nix b/pkgs/by-name/fr/freeipmi/package.nix
+index f8dccc9f2844..90131d86d1ca 100644
+--- a/pkgs/by-name/fr/freeipmi/package.nix
++++ b/pkgs/by-name/fr/freeipmi/package.nix
+@@ -10,12 +10,12 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.6.17";
++  version = "1.6.18";
+   pname = "freeipmi";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/freeipmi/freeipmi-${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-Fng9EPqiiEenlczgv4be6qcrj75x0fDcEQHROmtQHsE=";
++    sha256 = "sha256-gJiyOCADitCqOavw+aAS4kaD04TZ+R52CssqaLRl4P4=";
+   };
+ 
+   postPatch = lib.optionalString stdenv.cc.isClang ''
