@@ -1,37 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/61] freeipmi: 1.6.17 -> 1.6.18
-Date: Sun, 07 Jun 2026 16:47:03 +0000
-Message-ID: <529192.patch.e4cf177fa460@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/61] corrscope: Add explicit passthru.updateScript
+Date: Sun, 07 Jun 2026 16:47:04 +0000
+Message-ID: <529192.patch.9005a984223e@nixpkgs.nixlore.dev>
 In-Reply-To: <529192@nixpkgs.nixlore.dev>
 References: <529192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/e4cf177fa4607a36db5165f81ef70168d88a5bf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/9005a984223e73b9a0ba6924d5c8fa5fed682af2
 X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Whatever updateScript this was inheriting from being a Python package produced changes that were nonsense.
+(attempts to bump from 0.11.0 (2025) to python5-macos (2023))
 ---
- pkgs/by-name/fr/freeipmi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/corrscope/package.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/fr/freeipmi/package.nix b/pkgs/by-name/fr/freeipmi/package.nix
-index f8dccc9f2844..90131d86d1ca 100644
---- a/pkgs/by-name/fr/freeipmi/package.nix
-+++ b/pkgs/by-name/fr/freeipmi/package.nix
-@@ -10,12 +10,12 @@
- }:
+diff --git a/pkgs/by-name/co/corrscope/package.nix b/pkgs/by-name/co/corrscope/package.nix
+index 4dd648b3fecf..70cfdedd6482 100644
+--- a/pkgs/by-name/co/corrscope/package.nix
++++ b/pkgs/by-name/co/corrscope/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  gitUpdater,
+   ffmpeg,
+   python3Packages,
+   qt6Packages,
+@@ -74,12 +75,18 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     )
+   '';
  
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.6.17";
-+  version = "1.6.18";
-   pname = "freeipmi";
- 
-   src = fetchurl {
-     url = "mirror://gnu/freeipmi/freeipmi-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-Fng9EPqiiEenlczgv4be6qcrj75x0fDcEQHROmtQHsE=";
-+    sha256 = "sha256-gJiyOCADitCqOavw+aAS4kaD04TZ+R52CssqaLRl4P4=";
+-  passthru.tests.version = testers.testVersion {
+-    package = corrscope;
+-    # Tries writing to
+-    # - $HOME/.local/share/corrscope on Linux
+-    # - $HOME/Library/Application Support/corrscope on Darwin
+-    command = "env HOME=$TMPDIR ${lib.getExe corrscope} --version";
++  passthru = {
++    tests.version = testers.testVersion {
++      package = corrscope;
++      # Tries writing to
++      # - $HOME/.local/share/corrscope on Linux
++      # - $HOME/Library/Application Support/corrscope on Darwin
++      command = "env HOME=$TMPDIR ${lib.getExe corrscope} --version";
++    };
++
++    updateScript = gitUpdater {
++      allowedVersions = "^[0-9.]+$";
++    };
    };
  
-   postPatch = lib.optionalString stdenv.cc.isClang ''
+   meta = {
