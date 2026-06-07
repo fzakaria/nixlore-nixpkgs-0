@@ -1,50 +1,54 @@
-From: "Timo Gottszky" <timogottszky+git@gmail.com>
+From: "HarryPeach" <HarryPeach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.geopy: migrate to pyproject
-Date: Sun, 07 Jun 2026 12:22:48 +0000
-Message-ID: <529119.patch.2b9c91709ba1@nixpkgs.nixlore.dev>
-In-Reply-To: <529119@nixpkgs.nixlore.dev>
-References: <529119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-editor: 1.4.4 -> 1.5.4
+Date: Sun, 07 Jun 2026 12:35:14 +0000
+Message-ID: <529120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529119/commits/2b9c91709ba11cfc4aef78c3bfb24fbc847ccc91
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529120
+X-GitHub-Login: HarryPeach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/geopy/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Diff: https://github.com/zed-industries/zed/compare/v1.4.4...v1.5.4
 
-diff --git a/pkgs/development/python-modules/geopy/default.nix b/pkgs/development/python-modules/geopy/default.nix
-index 44475e0ddbfc..74537988a2d7 100644
---- a/pkgs/development/python-modules/geopy/default.nix
-+++ b/pkgs/development/python-modules/geopy/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   docutils,
-   fetchFromGitHub,
-+  setuptools,
-   geographiclib,
-   pytest7CheckHook,
-   pythonAtLeast,
-@@ -12,7 +13,7 @@
- buildPythonPackage (finalAttrs: {
-   pname = "geopy";
-   version = "2.4.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   __structuredAttrs = true;
- 
-@@ -23,7 +24,9 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-mlOXDEtYry1IUAZWrP2FuY/CGliUnCPYLULnLNN0n4Y=";
-   };
- 
--  propagatedBuildInputs = [ geographiclib ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ geographiclib ];
- 
-   nativeCheckInputs = [
-     docutils
+Changelog: https://github.com/zed-industries/zed/releases/tag/v1.5.4
+
+Updated zed-editor to latest version
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529120
+base-commit: ca14f513f38c08235d72944890596a4ddbbe76f0
