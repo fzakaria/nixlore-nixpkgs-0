@@ -1,86 +1,50 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "Michael Reilly" <OmnipotentEntity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/61] ci/eval/compare: show performance comparison even when package sets differ
-Date: Sun, 07 Jun 2026 16:46:56 +0000
-Message-ID: <529192.patch.25f9394b8a6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/61] katago: 1.15.3 -> 1.16.4
+Date: Sun, 07 Jun 2026 16:46:57 +0000
+Message-ID: <529192.patch.abc18cbdcbe9@nixpkgs.nixlore.dev>
 In-Reply-To: <529192@nixpkgs.nixlore.dev>
 References: <529192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/25f9394b8a6cb5273d8650bfea949e8f690dc12d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/abc18cbdcbe9102a86c4c4a84e4baaf1fb9e1d3b
 X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously the eval comparison was skipped entirely when packages were
-added or removed between revisions, leaving only a "stats were skipped"
-message. cmp-stats already joins on the stats chunks present in both
-revisions, so a comparison can still be produced. Always run it and add
-a GitHub note caveating that the figures are approximate when the
-package sets differ.
-
-Assisted-by: claude-code with claude-opus-4-7[1m]-xhigh
 ---
- ci/eval/compare/default.nix | 43 ++++++++++++++++++-------------------
- 1 file changed, 21 insertions(+), 22 deletions(-)
+ pkgs/by-name/ka/katago/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-index e596b6d1994f..856969ee8695 100644
---- a/ci/eval/compare/default.nix
-+++ b/ci/eval/compare/default.nix
-@@ -238,34 +238,33 @@ runCommand "compare"
-       jq -r -f ${./generate-step-summary.jq} < ${changed-paths}
-     } >> $out/step-summary.md
+diff --git a/pkgs/by-name/ka/katago/package.nix b/pkgs/by-name/ka/katago/package.nix
+index b2536ee3e8a1..30b113517c8d 100644
+--- a/pkgs/by-name/ka/katago/package.nix
++++ b/pkgs/by-name/ka/katago/package.nix
+@@ -29,10 +29,8 @@ assert lib.assertOneOf "backend" backend [
+   "eigen"
+ ];
  
--    if jq -e '(.attrdiff.added | length == 0) and (.attrdiff.removed | length == 0)' "${changed-paths}" > /dev/null; then
--      # Chunks have changed between revisions
--      # We cannot generate a performance comparison
--      {
--        echo
--        echo "# Performance comparison"
--        echo
--        echo "This compares the performance of this branch against its pull request base branch (e.g., 'master')"
--        echo
--        echo "For further help please refer to: [ci/README.md](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md)"
--        echo
--      } >> $out/step-summary.md
--
--      cmp-stats --explain ${combined}/before/stats ${combined}/after/stats >> $out/step-summary.md
-+    {
-+      echo
-+      echo "# Performance comparison"
-+      echo
-+      echo "This compares the performance of this branch against its pull request base branch (e.g., 'master')"
-+      echo
-+    } >> $out/step-summary.md
+-# N.b. older versions of cuda toolkit (e.g. 10) do not support newer versions
+-# of gcc.  If you need to use cuda10, please override stdenv with gcc8Stdenv
+ let
+-  githash = "cd0ed6c0712088ddb901be68189ba7fa1439a9e7";
++  githash = "ba938676d7f42d70950b3a535af2466fb642008c";
+   fakegit = writeShellScriptBin "git" "echo ${githash}";
+   stdenv' =
+     if
+@@ -47,13 +45,13 @@ let
+ in
+ stdenv'.mkDerivation rec {
+   pname = "katago";
+-  version = "1.15.3";
++  version = "1.16.5";
  
--    else
--      # Package chunks are the same in both revisions
--      # We can use the to generate a performance comparison
-+    # cmp-stats only compares the stats chunks present in both revisions, so the
-+    # comparison is still produced when packages were added/removed. The paired
-+    # chunks may cover different attrs in that case, so caveat the figures.
-+    if ! jq -e '(.attrdiff.added | length == 0) and (.attrdiff.removed | length == 0)' "${changed-paths}" > /dev/null; then
-       {
-+        echo "> [!NOTE]"
-+        echo "> The package sets differ between the two revisions. This comparison only"
-+        echo "> covers packages evaluated in both, so treat the figures as approximate."
-         echo
--        echo "# Performance Comparison"
--        echo
--        echo "Performance stats were skipped because the package sets differ between the two revisions."
--        echo
--        echo "For further help please refer to: [ci/README.md](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md)"
-       } >> $out/step-summary.md
-     fi
+   src = fetchFromGitHub {
+     owner = "lightvector";
+     repo = "katago";
+     rev = "v${version}";
+-    sha256 = "sha256-hZc8LlOxnVqJqyqOSIWKv3550QOaGr79xgqsAQ8B8SM=";
++    sha256 = "sha256-+s4JO6+UMyeSHUqyRFEhJD2kmsdhcydanFWjTqxC1Tc=";
+   };
  
-+    {
-+      echo "For further help please refer to: [ci/README.md](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md)"
-+      echo
-+    } >> $out/step-summary.md
-+
-+    cmp-stats --explain ${combined}/before/stats ${combined}/after/stats >> $out/step-summary.md
-+
-     jq -r '.[]' "${touchedFilesJson}" > ./touched-files
-     readarray -t touchedFiles < ./touched-files
-     echo "This PR touches ''${#touchedFiles[@]} files"
+   nativeBuildInputs = [
