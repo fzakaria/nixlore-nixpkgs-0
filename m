@@ -1,19 +1,27 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "Skullman-G" <Skullman-G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dovecot: improve eval warn of removed options for using Dovecot 2.3
-Date: Sun, 07 Jun 2026 21:55:11 +0000
-Message-ID: <529144.c4644217764@nixpkgs.nixlore.dev>
-In-Reply-To: <529144@nixpkgs.nixlore.dev>
-References: <529144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubal: init at 0.9.0
+Date: Sun, 07 Jun 2026 21:55:29 +0000
+Message-ID: <529261.c4644218407@nixpkgs.nixlore.dev>
+In-Reply-To: <529261@nixpkgs.nixlore.dev>
+References: <529261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529144#issuecomment-4644217764
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529261#issuecomment-4644218407
+X-GitHub-Login: Skullman-G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please leave the '...' quotes as they were, or change them to ‘...’.
+## `nixpkgs-review` result
 
-> should the `protocols.imap` also defaults to `true`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I think I didn’t do that on purpose, to leave the default configuration as much as possible. Arguably we already don’t do that with auth_mechanisms for example but whatever. This is something I would leave up to user configuration.
+Command: `nixpkgs-review pr 529261`
+Commit: `72e8732519d758303f0e590e7696ef949b276c9e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yubal
