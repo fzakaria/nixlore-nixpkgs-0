@@ -1,66 +1,29 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.keystone-engine: migrate to pyproject, enable __structuredAttrs, use finalAttrs
-Date: Sun, 07 Jun 2026 21:51:41 +0000
-Message-ID: <529264.c4644210135@nixpkgs.nixlore.dev>
-In-Reply-To: <529264@nixpkgs.nixlore.dev>
-References: <529264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] arti: 2.3.0 -> 2.4.0, add patch for TROVE-2026-024
+Date: Sun, 07 Jun 2026 21:51:50 +0000
+Message-ID: <529206.c4644210465@nixpkgs.nixlore.dev>
+In-Reply-To: <529206@nixpkgs.nixlore.dev>
+References: <529206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529264#issuecomment-4644210135
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529206#issuecomment-4644210465
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@whispersofthedawn wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: whispersofthedawn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: whispersofthedawn is a maintainer of all touched packages on the release-26.05 branch.
 
-Command: `nixpkgs-review pr 529264`
-Commit: [`8ed9825578f27bf02b33a5e98556b9b5d87b2715`](https://github.com/NixOS/nixpkgs/commit/8ed9825578f27bf02b33a5e98556b9b5d87b2715) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8ed9825578f27bf02b33a5e98556b9b5d87b2715..pull/529264/head))
-Merge: [`391ee21efb8040dcbd371ccde1706512949355c2`](https://github.com/NixOS/nixpkgs/commit/391ee21efb8040dcbd371ccde1706512949355c2)
-
-Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/27105392047
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- edl
-- gef
-- ghost
-- pince
-- python313Packages.hatasm
-- python313Packages.keystone-engine
-- python313Packages.pex-entysec
-- python314Packages.hatasm
-- python314Packages.keystone-engine
-- python314Packages.pex-entysec
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- edl
-- gef
-- ghost
-- pince
-- python313Packages.hatasm
-- python313Packages.keystone-engine
-- python313Packages.pex-entysec
-- python314Packages.hatasm
-- python314Packages.keystone-engine
-- python314Packages.pex-entysec
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 5 packages built:
-
-- gef
-- python313Packages.hatasm
-- python313Packages.keystone-engine
-- python314Packages.hatasm
-- python314Packages.keystone-engine
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
