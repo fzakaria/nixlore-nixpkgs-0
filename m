@@ -1,21 +1,29 @@
-From: "gabrielsoldani" <gabrielsoldani@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-vpn (darwin): 6.4.0 -> 6.5.0
-Date: Sun, 07 Jun 2026 02:11:35 +0000
-Message-ID: <528944.c4641129725@nixpkgs.nixlore.dev>
-In-Reply-To: <528944@nixpkgs.nixlore.dev>
-References: <528944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librime: 1.16.1 -> 1.17.0
+Date: Sun, 07 Jun 2026 02:21:00 +0000
+Message-ID: <528699.c4641156541@nixpkgs.nixlore.dev>
+In-Reply-To: <528699@nixpkgs.nixlore.dev>
+References: <528699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528944#issuecomment-4641129725
-X-GitHub-Login: gabrielsoldani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528699#issuecomment-4641156541
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@IogaMaster Thanks for the review. I fixed the commit message and added `__structuredAttrs = true;` in 635db11.
+@Vonfry wants to merge this PR.
 
-Looking at __structuredAttrs' documentation, I see it has something to do with how attrs are passed to the builder, and that it should be enabled for all new packages.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Vonfry is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Vonfry is a maintainer of all touched packages on the master branch.
 
-Does adding it here do anything to affect the build, or is it just to bring it up to the same standards as new packages?
-
-Just trying to understand as this is one of my first contributions. Thanks :)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
