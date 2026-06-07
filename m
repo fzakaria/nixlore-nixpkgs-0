@@ -1,108 +1,83 @@
 From: "Myzel394" <github.7a2op@simplelogin.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] navidrome: Use tinygo + wasm & zip shrinking to reduce output size
-Date: Sun, 07 Jun 2026 10:22:44 +0000
-Message-ID: <529095.patch.1cc213c3cda4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] navidrome: Rename buildNavidromePlugin to buildNavidromeGoPlugin
+Date: Sun, 07 Jun 2026 10:22:45 +0000
+Message-ID: <529095.patch.bd3fdf03c222@nixpkgs.nixlore.dev>
 In-Reply-To: <529095@nixpkgs.nixlore.dev>
 References: <529095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529095/commits/1cc213c3cda4fb27cda7c5aa1c331a120edbbce9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529095/commits/bd3fdf03c222973ff915c585c5b0f04e2684edfe
 X-GitHub-Login: Myzel394
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../na/navidrome/plugins/build-plugin.nix     | 69 ++++++++++++++-----
- 1 file changed, 53 insertions(+), 16 deletions(-)
+ pkgs/by-name/na/navidrome/plugins/apple-music/package.nix     | 4 ++--
+ .../na/navidrome/plugins/discord-rich-presence/package.nix    | 4 ++--
+ .../navidrome/plugins/listenbrainz-daily-playlist/package.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                               | 2 +-
+ 4 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/na/navidrome/plugins/build-plugin.nix b/pkgs/by-name/na/navidrome/plugins/build-plugin.nix
-index ae91384401c5..e40212524471 100644
---- a/pkgs/by-name/na/navidrome/plugins/build-plugin.nix
-+++ b/pkgs/by-name/na/navidrome/plugins/build-plugin.nix
-@@ -3,6 +3,10 @@
+diff --git a/pkgs/by-name/na/navidrome/plugins/apple-music/package.nix b/pkgs/by-name/na/navidrome/plugins/apple-music/package.nix
+index 0796270459da..bff55025f870 100644
+--- a/pkgs/by-name/na/navidrome/plugins/apple-music/package.nix
++++ b/pkgs/by-name/na/navidrome/plugins/apple-music/package.nix
+@@ -1,10 +1,10 @@
+ {
    lib,
-   navidrome,
-   zip,
-+  tinygo,
-+  binaryen,
-+  jq,
-+  advancecomp,
+   pkgs,
+-  buildNavidromePlugin,
++  buildNavidromeGoPlugin,
  }:
  
+-buildNavidromePlugin rec {
++buildNavidromeGoPlugin rec {
+   pname = "apple-music-plugin";
+   version = "0.2.0";
+ 
+diff --git a/pkgs/by-name/na/navidrome/plugins/discord-rich-presence/package.nix b/pkgs/by-name/na/navidrome/plugins/discord-rich-presence/package.nix
+index 07ebe9440af5..5aa2d3d5745b 100644
+--- a/pkgs/by-name/na/navidrome/plugins/discord-rich-presence/package.nix
++++ b/pkgs/by-name/na/navidrome/plugins/discord-rich-presence/package.nix
+@@ -1,9 +1,9 @@
  {
-@@ -29,25 +33,58 @@ buildGoModule (
-     }
-     // (args.env or { });
+   lib,
+   pkgs,
+-  buildNavidromePlugin,
++  buildNavidromeGoPlugin,
+ }:
+-buildNavidromePlugin rec {
++buildNavidromeGoPlugin rec {
+   pname = "discord-rich-presence-plugin";
+   version = "1.0.0";
  
--    postBuild = ''
--      GOOS=wasip1 \
--      GOARCH=wasm \
--      go build \
-+    nativeBuildInputs = [
-+      tinygo
-+      zip
-+      binaryen
-+      jq
-+      advancecomp
-+    ];
-+
-+    buildPhase = ''
-+      runHook preBuild
-+
-+      export HOME=$(mktemp -d)
-+
-+      tinygo build \
-+        -target=wasip1 \
-         -buildmode=c-shared \
--        -o $GOPATH/bin/plugin.wasm .
-+        -opt=z \
-+        -no-debug \
-+        -panic=trap \
-+        -gc=leaking \
-+        -o plugin.wasm .
-+
-+      # Optimize the output
-+      wasm-opt -Oz \
-+        --strip-debug \
-+        --strip-producers \
-+        --strip-target-features \
-+        --vacuum \
-+        --dce \
-+        --remove-unused-module-elements \
-+        --converge \
-+        plugin.wasm -o plugin.wasm
-+
-+      # JSON can be safely minified to save some bytes
-+      jq -c . manifest.json > manifest.json
-+
-+      runHook postBuild
-     '';
+diff --git a/pkgs/by-name/na/navidrome/plugins/listenbrainz-daily-playlist/package.nix b/pkgs/by-name/na/navidrome/plugins/listenbrainz-daily-playlist/package.nix
+index ae2fc72d2e33..43c8b0bf6c26 100644
+--- a/pkgs/by-name/na/navidrome/plugins/listenbrainz-daily-playlist/package.nix
++++ b/pkgs/by-name/na/navidrome/plugins/listenbrainz-daily-playlist/package.nix
+@@ -1,9 +1,9 @@
+ {
+   lib,
+   pkgs,
+-  buildNavidromePlugin,
++  buildNavidromeGoPlugin,
+ }:
+-buildNavidromePlugin rec {
++buildNavidromeGoPlugin rec {
+   pname = "listenbrainz-daily-playlist";
+   version = "5.0.2";
  
--    postInstall = ''
--      mkdir $out/share
--      pushd $(mktemp -d)
--      cp $GOPATH/bin/plugin.wasm .
--      cp ${finalAttrs.src}/manifest.json .
--      ${lib.getExe zip} \
--        $out/share/${finalAttrs.pname}.ndp \
--        plugin.wasm \
--        manifest.json
--      popd
--      rm -r $out/bin
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out/share
-+      # timestamps not required
-+      touch -t 202001010000.00 manifest.json plugin.wasm
-+      TZ=UTC zip -X -D out.zip manifest.json plugin.wasm
-+      # shrink to absolute smallest possible zip file
-+      advzip -z -4 out.zip
-+
-+      cp out.zip $out/share/${finalAttrs.pname}.ndp
-+
-+      runHook postInstall
-     '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8f918116c6fa..a2ba53fd378b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2547,7 +2547,7 @@ with pkgs;
  
-     passthru = {
+   nanoemoji = with python3Packages; toPythonApplication nanoemoji;
+ 
+-  buildNavidromePlugin = callPackage ../by-name/na/navidrome/plugins/build-plugin.nix { };
++  buildNavidromeGoPlugin = callPackage ../by-name/na/navidrome/plugins/build-plugin.nix { };
+   navidromePlugins = recurseIntoAttrs (
+     lib.makeExtensible (
+       self:
