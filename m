@@ -1,17 +1,17 @@
-From: "Crazzygamerr" <Crazzygamerr@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitwarden-desktop: Refusing to evaluate with Electron version 39.8.10 is EOL
-Date: Sun, 07 Jun 2026 13:12:34 +0000
-Message-ID: <529107.c4642774100@nixpkgs.nixlore.dev>
-In-Reply-To: <529107@nixpkgs.nixlore.dev>
-References: <529107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-firewall-tool: set pname and version
+Date: Sun, 07 Jun 2026 13:14:05 +0000
+Message-ID: <529127.r4445146666@nixpkgs.nixlore.dev>
+In-Reply-To: <529127@nixpkgs.nixlore.dev>
+References: <529127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529107#issuecomment-4642774100
-X-GitHub-Login: Crazzygamerr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529127#pullrequestreview-4445146666
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @Himura2la, the override method is correct. Looks like it doesn't work out of the box, maybe try with different versions.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-I should have posted an update that mine only worked for logseq, have commented it out in my config for now
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
