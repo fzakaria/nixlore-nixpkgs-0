@@ -1,30 +1,15 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-firewall-tool: set pname and version
-Date: Sun, 07 Jun 2026 13:17:01 +0000
-Message-ID: <529127.rc3369408508@nixpkgs.nixlore.dev>
-In-Reply-To: <529127.patch.45da54d89d2b@nixpkgs.nixlore.dev>
-References: <529127@nixpkgs.nixlore.dev> <529127.patch.45da54d89d2b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gunicorn: add module and test
+Date: Sun, 07 Jun 2026 13:19:23 +0000
+Message-ID: <529128.c4642791894@nixpkgs.nixlore.dev>
+In-Reply-To: <529128@nixpkgs.nixlore.dev>
+References: <529128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529127#discussion_r3369408508
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529128#issuecomment-4642791894
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-firewall-tool/package.nix b/pkgs/by-name/ni/nixos-firewall-tool/package.nix
-> @@ -7,8 +7,8 @@
->  }:
->  
->  stdenvNoCC.mkDerivation {
-> -  name = "nixos-firewall-tool";
-> -
-> +  pname = "nixos-firewall-tool";
-> +  version = "1.0.0";
-
-How about
-
-```suggestion
-  version = lib.trivial.release;
-```
-?
+@h7x4: I recall that you had a few patchs you wanted to propose on top of this (from https://github.com/NixOS/nixpkgs/pull/440513#discussion_r2418593682). Do you still have those?
