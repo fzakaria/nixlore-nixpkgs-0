@@ -1,63 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnfs: 5.0.2 -> 5.0.3
-Date: Sun, 07 Jun 2026 21:12:41 +0000
-Message-ID: <529258.patch.60188695d3fb@nixpkgs.nixlore.dev>
-In-Reply-To: <529258@nixpkgs.nixlore.dev>
-References: <529258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] python3Packages.update-copyright: migrate to pyproject, enable __structuredAttrs, use finalAttrs
+Date: Sun, 07 Jun 2026 21:12:50 +0000
+Message-ID: <529259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529258/commits/60188695d3fba9cf329ceb0bd7782d7ed3876d4b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529259
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sahlberg/libnfs/compare/libnfs-5.0.2...libnfs-5.0.3
----
- pkgs/by-name/li/libnfs/package.nix | 20 +++-----------------
- 1 file changed, 3 insertions(+), 17 deletions(-)
+- https://github.com/NixOS/nixpkgs/issues/515974
+- use finalAttrs
+- enable structuredAttrs
 
-diff --git a/pkgs/by-name/li/libnfs/package.nix b/pkgs/by-name/li/libnfs/package.nix
-index 305b95a852f1..ef8e36e810a9 100644
---- a/pkgs/by-name/li/libnfs/package.nix
-+++ b/pkgs/by-name/li/libnfs/package.nix
-@@ -2,36 +2,22 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   autoreconfHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libnfs";
--  version = "5.0.2";
-+  version = "5.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "sahlberg";
-     repo = "libnfs";
--    rev = "libnfs-${finalAttrs.version}";
--    sha256 = "sha256-rdxi5bPXHTICZQIj/CmHgZ/V70svnITJj/OSF4mmC3o=";
-+    tag = "libnfs-${finalAttrs.version}";
-+    hash = "sha256-OFzoDCDBo+O7PtUKcyKnUJJ9TrALrkvk5Yo0zn08Q6w=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
- 
--  patches = [
--    # Fixes 100% CPU usage in multi-threaded mode
--    (fetchpatch {
--      url = "https://github.com/sahlberg/libnfs/commit/34d6fe37e986da5b0ced86cd028a88e482537d5a.patch";
--      sha256 = "sha256-i7mi+TVdkLb4MztT5Ic/Q8XBIWk9lo8v5bNjHOr6LaI=";
--    })
--    # Fixes deprecation warnings on macOS
--    (fetchpatch {
--      url = "https://github.com/sahlberg/libnfs/commit/f6631c54a7b0385988f11357bf96728a6d7345b9.patch";
--      sha256 = "sha256-xLRZ9J1vr04n//gNv9ljUBt5LHUGBRRVIXJCMlFbHFI=";
--    })
--  ];
--
-   configureFlags = [
-     "--enable-pthread"
-   ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529259
+base-commit: 976c5a8a01fd1469ffcd67bf97d0035448c20fa9
