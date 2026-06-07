@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wordpress: add new release, drop unmaintained version, upgrade packages
-Date: Sun, 07 Jun 2026 19:03:10 +0000
-Message-ID: <523127.merged.1780858990@nixpkgs.nixlore.dev>
-In-Reply-To: <523127@nixpkgs.nixlore.dev>
-References: <523127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mypy: fix cross compilation
+Date: Sun, 07 Jun 2026 21:43:25 +0000
+Message-ID: <523354.c4644188136@nixpkgs.nixlore.dev>
+In-Reply-To: <523354@nixpkgs.nixlore.dev>
+References: <523354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523127
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523354#issuecomment-4644188136
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5aaa28023746a070a654d08b83f808764d49699a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7038
