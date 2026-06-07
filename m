@@ -1,69 +1,52 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coredns: Fix on Darwin
-Date: Sun, 07 Jun 2026 02:52:13 +0000
-Message-ID: <528984.c4641232696@nixpkgs.nixlore.dev>
-In-Reply-To: <528984@nixpkgs.nixlore.dev>
-References: <528984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.python-aidot: init at 0.3.53
+Date: Sun, 07 Jun 2026 02:52:39 +0000
+Message-ID: <529004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528984#issuecomment-4641232696
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529004
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- https://www.home-assistant.io/integrations/aidot
+- https://pypi.org/project/python-aidot/
+- https://github.com/Aidot-Development-Team/python-aidot
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 528984`
-Commit: [`5c4108db616f7ad5d701fe1513628a2ffda8fa66`](https://github.com/NixOS/nixpkgs/commit/5c4108db616f7ad5d701fe1513628a2ffda8fa66) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c4108db616f7ad5d701fe1513628a2ffda8fa66..pull/528984/head))
-Merge: [`02764a330cf1397819212f464ea071e377140f3e`](https://github.com/NixOS/nixpkgs/commit/02764a330cf1397819212f464ea071e377140f3e)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27080018042
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-528984-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/2lw8fak04x7ibiqm7y7hp63h4kynyhvy-coredns-1.14.3 \
-  /nix/store/cxqgybhzipicmdl9354yfd0n48q5g5d8-coredns-1.14.3-man \
-  /nix/store/7hcjrymkb2qgy22lflp6f3fjlvfw2hlc-kuma-experimental-2.12.3 \
-  /nix/store/nsak0ij883cpdyswgx3z9c5q9kyzp0xn-kuma-2.12.3
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-528984-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/5y58s9nn2a4irmdfmzp5dqqa6qzr9hhq-coredns-1.14.3 \
-  /nix/store/k0wdgw08yygn6vvishz46nhqsff4cy6f-coredns-1.14.3-man \
-  /nix/store/i5c0xc3hn99izx2dpkd7kn433pgi6hx5-kuma-2.12.3 \
-  /nix/store/4lsnrxv6y09a50qs7cihm47ssha0xrzw-kuma-experimental-2.12.3
-```
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 3 packages built:
-
-- coredns
-- kuma
-- kuma-experimental
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 3 packages built:
-
-- coredns
-- kuma
-- kuma-experimental
+GitHub: https://github.com/NixOS/nixpkgs/pull/529004
+base-commit: 92840095e65b9970125843175f4be974b71a92ad
