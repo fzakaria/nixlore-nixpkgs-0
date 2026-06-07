@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbz: Add missing wrap enabling TLS support in the built-in browser
-Date: Sun, 07 Jun 2026 01:15:26 +0000
-Message-ID: <528942.c4640997481@nixpkgs.nixlore.dev>
-In-Reply-To: <528942@nixpkgs.nixlore.dev>
-References: <528942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labelife-label-printer: 2.2.0.002 -> 2.3.1.001
+Date: Sun, 07 Jun 2026 01:37:52 +0000
+Message-ID: <528967.c4641044396@nixpkgs.nixlore.dev>
+In-Reply-To: <528967@nixpkgs.nixlore.dev>
+References: <528967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528942#issuecomment-4640997481
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528967#issuecomment-4641044396
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #528992
+I sign the tarball with Sigstore against the CI run itself in https://github.com/daniel-fahey/labelife-linux-driver-archive/blob/master/.github/workflows/update.yml but I agree it's much simpler to just use web.archive.org!
+
+See my latest commit.
