@@ -1,17 +1,29 @@
 From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update shelvacu
-Date: Sun, 07 Jun 2026 14:26:03 +0000
-Message-ID: <529033.r4445250583@nixpkgs.nixlore.dev>
-In-Reply-To: <529033@nixpkgs.nixlore.dev>
-References: <529033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] traceway-cli: init at 1.8.14
+Date: Sun, 07 Jun 2026 14:27:48 +0000
+Message-ID: <528966.rc3369516532@nixpkgs.nixlore.dev>
+In-Reply-To: <528966.r4445252349@nixpkgs.nixlore.dev>
+References: <528966@nixpkgs.nixlore.dev> <528966.r4445252349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529033#pullrequestreview-4445250583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528966#discussion_r3369516532
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/tr/traceway/package.nix b/pkgs/by-name/tr/traceway/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +      --bash <($out/bin/traceway completion bash) \
+> +      --zsh <($out/bin/traceway completion zsh) \
+> +      --fish <($out/bin/traceway completion fish)
+> +  '';
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = [ "--version" ];
 
-Reviewed-by: tomasriveral <tomasriveral@users.noreply.github.com>
+```suggestion
+```
+versionCheckHook default is already --version
