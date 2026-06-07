@@ -1,44 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jdelStrother" <jdelStrother@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] delineate: 0.1.1 -> 0.1.2
-Date: Sun, 07 Jun 2026 11:36:27 +0000
-Message-ID: <529109.patch.3c2f4fef323c@nixpkgs.nixlore.dev>
-In-Reply-To: <529109@nixpkgs.nixlore.dev>
-References: <529109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redo-apenwarr: fix tests in sandboxed darwin
+Date: Sun, 07 Jun 2026 11:40:30 +0000
+Message-ID: <529110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529109/commits/3c2f4fef323c44277ed52fedab12d4243b2b7917
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529110
+X-GitHub-Login: jdelStrother
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/delineate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+From https://github.com/apenwarr/redo/blob/7f00abc36be15f398fa3ecf9f4e5283509c34a00/t/105-sympath/all.do#L16-L17 - redo's testsuite uses /etc/passwd as a sample absolute-path dependency that won't change. Under darwin, this gets caught by sandboxing:
+```
+> do      t/105-sympath/all
+> do        ../../../../../../private/etc/passwd
+> do: ../../../../../../private/etc/passwd: no .do file (/nix/var/nix/builds/nix-15278-2435295101/source)
+```
+Fix tests by replacing /etc/passwd with another arbitrarily-chosen absolute path which we know we can read
 
-diff --git a/pkgs/by-name/de/delineate/package.nix b/pkgs/by-name/de/delineate/package.nix
-index 25144bfc366f..7bdf8e5d48a6 100644
---- a/pkgs/by-name/de/delineate/package.nix
-+++ b/pkgs/by-name/de/delineate/package.nix
-@@ -39,18 +39,18 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "delineate";
--  version = "0.1.1";
-+  version = "0.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "SeaDve";
-     repo = "Delineate";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rYA5TKHX3QJHcUhaTFDpcXQ6tdaG3MbX8buvzV0V5iY=";
-+    hash = "sha256-6SYYDxzBzs6nSrPp9TPKnIYHdoZJklTr5K0DSFx7S0s=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-6XBg9kbIr5k+TMQ/TE/qsAA5rKIevU9M1m+jsPrqfYw=";
-+    hash = "sha256-G7K3aeSBnKcJHOlQQIHd3Kzoe/ienFVycTWOKOSRhZc=";
-   };
- 
-   # rename $out/src -> $out/opt
+Hopefully this'll fix hydra builds which have been broken for a while - https://hydra.nixos.org/job/nixpkgs/unstable/redo-apenwarr.aarch64-darwin/all. I'm not entirely sure why they worked before, maybe a change in sandboxing behaviour?
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529110
+base-commit: f1de726c65460757ab6d48da6ed626df1810b703
