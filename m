@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-hass-agent: 14.11.0 -> 14.12.0
-Date: Sun, 07 Jun 2026 18:17:37 +0000
-Message-ID: <529217.patch.87f9dba3355b@nixpkgs.nixlore.dev>
-In-Reply-To: <529217@nixpkgs.nixlore.dev>
-References: <529217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libmemcached: 1.0.18 -> 1.1.4
+Date: Sun, 07 Jun 2026 18:19:17 +0000
+Message-ID: <529215.r4445592405@nixpkgs.nixlore.dev>
+In-Reply-To: <529215@nixpkgs.nixlore.dev>
+References: <529215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529217/commits/87f9dba3355bced651537feb37a7c650d7781a42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529215#pullrequestreview-4445592405
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-hass-agent/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/go/go-hass-agent/package.nix b/pkgs/by-name/go/go-hass-agent/package.nix
-index e5e31ddf3951..bb708356dbcd 100644
---- a/pkgs/by-name/go/go-hass-agent/package.nix
-+++ b/pkgs/by-name/go/go-hass-agent/package.nix
-@@ -9,20 +9,20 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "go-hass-agent";
--  version = "14.11.0";
-+  version = "14.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "joshuar";
-     repo = "go-hass-agent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mC/Y1z2kudBZOEQU5S17ROx3iHPpDGGSkUJe7MMb/iE=";
-+    hash = "sha256-KQRM6b6BtCkY+raJoshOYOoKwOzRwzFTLFnHTY6hCSY=";
-   };
- 
--  vendorHash = "sha256-Xz7u8SSlxlDB5HbKMbm1xVYrtp1/zy2yBgoWS3NcTew=";
-+  vendorHash = "sha256-WsxxT1hCpGt7YAcbp2NDVLPl4lFLHlZraiKUePoQwNU=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-LwOVVVGWufQ+Q3jiv0H9lf7zg3R9fXvvAlLiUWqtmZs=";
-+    hash = "sha256-K/VrxDlE3MVDBItsx4ADkAgn3W06onfVwpBYoU3kejs=";
-   };
- 
-   overrideModAttrs = oldAttrs: {
+The PR's base branch is set to `master`, but this PR causes 3374 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
