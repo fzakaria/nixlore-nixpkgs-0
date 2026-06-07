@@ -1,29 +1,27 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] source-han-*: use installFonts, modernize
-Date: Sun, 07 Jun 2026 04:20:59 +0000
-Message-ID: <528954.r4444386179@nixpkgs.nixlore.dev>
-In-Reply-To: <528954@nixpkgs.nixlore.dev>
-References: <528954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tt-burnin: 0.2.4 -> 0.4.0
+Date: Sun, 07 Jun 2026 04:29:55 +0000
+Message-ID: <528723.c4641416134@nixpkgs.nixlore.dev>
+In-Reply-To: <528723@nixpkgs.nixlore.dev>
+References: <528723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528954#pullrequestreview-4444386179
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528723#issuecomment-4641416134
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-It builds successfully. The diffs of results are negligible.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Checked the following packages:
+Command: `nixpkgs-review pr 528723`
+Commit: `2dc8368de4bc2ba5b7e5274c116e867636e7e565`
 
-- `source-han-sans`
-- `source-han-serif`
-- `source-han-mono`
-- `source-han-sans-vf-otf`
-- `source-han-sans-vf-ttf`
-- `source-han-serif-vf-otf`
-- `source-han-serif-vf-ttf`
+---
+### `aarch64-linux`
 
-Reviewed-by: taku0 <taku0@users.noreply.github.com>
+  :white_check_mark: 1 package built:
+
+- tt-burnin
