@@ -1,36 +1,38 @@
-From: =?utf-8?q?=E5=B1=B1=E4=B8=8B?= <git@yamashit.ax>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/61] tableplus: 538 -> 662
-Date: Sun, 07 Jun 2026 16:46:54 +0000
-Message-ID: <529192.patch.5bfa313fb72d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/61] konbucase: 4.4.0 -> 4.5.1
+Date: Sun, 07 Jun 2026 16:46:55 +0000
+Message-ID: <529192.patch.d0d9909d8b69@nixpkgs.nixlore.dev>
 In-Reply-To: <529192@nixpkgs.nixlore.dev>
 References: <529192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/5bfa313fb72d132501807b1330bbd035fc63a8ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/d0d9909d8b691bec16f3e38b1bc03872109e1902
 X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tableplus/darwin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ko/konbucase/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tableplus/darwin.nix b/pkgs/by-name/ta/tableplus/darwin.nix
-index 3326898505e0..ac8d30926499 100644
---- a/pkgs/by-name/ta/tableplus/darwin.nix
-+++ b/pkgs/by-name/ta/tableplus/darwin.nix
-@@ -7,10 +7,10 @@
+diff --git a/pkgs/by-name/ko/konbucase/package.nix b/pkgs/by-name/ko/konbucase/package.nix
+index 128c00ba78bf..9097e6a19543 100644
+--- a/pkgs/by-name/ko/konbucase/package.nix
++++ b/pkgs/by-name/ko/konbucase/package.nix
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "tableplus";
--  version = "538";
-+  version = "662";
-   src = fetchurl {
--    url = "https://download.tableplus.com/macos/${finalAttrs.version}/TablePlus.dmg";
--    hash = "sha256-db3dvjEzkqWrEO+lXyImk0cVBkh8MnCwHOYKIg+kRC4=";
-+    url = "https://files.tableplus.com/macos/${finalAttrs.version}/TablePlus.dmg";
-+    hash = "sha256-VR0sSTZfRjjv+p4DcYciKBJG5DHIwj4KLhTHPGRsSX0=";
+   pname = "konbucase";
+-  version = "4.4.0";
++  version = "4.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ryonakano";
+     repo = "konbucase";
+     tag = finalAttrs.version;
+-    hash = "sha256-56P2RueZSsuQth8IB73r3WYXCQ+rEyfQpGXhLAAeFlY=";
++    hash = "sha256-MD+hWZ2+gDuaXdqPUMwbROEzvUgq/YcxGjbz+1fkI9M=";
+     fetchSubmodules = true;
    };
  
-   sourceRoot = "TablePlus.app";
