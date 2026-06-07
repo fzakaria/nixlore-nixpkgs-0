@@ -1,15 +1,17 @@
-From: "DavSanchez" <DavSanchez@users.noreply.github.com>
+From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qemu: v11.0.0 breaks linux-builder under darwin
-Date: Sun, 07 Jun 2026 01:17:41 +0000
-Message-ID: <528299.c4641001844@nixpkgs.nixlore.dev>
-In-Reply-To: <528299@nixpkgs.nixlore.dev>
-References: <528299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] lima-full: 2.1.1 -> 2.1.2
+Date: Sun, 07 Jun 2026 02:35:40 +0000
+Message-ID: <528501.r4444267944@nixpkgs.nixlore.dev>
+In-Reply-To: <528501@nixpkgs.nixlore.dev>
+References: <528501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528299#issuecomment-4641001844
-X-GitHub-Login: DavSanchez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528501#pullrequestreview-4444267944
+X-GitHub-Login: voanhduy1512
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More or less reproduced with upstream so reported there for investigation: [qemu-project/qemu#3533](https://gitlab.com/qemu-project/qemu/-/work_items/3533)
+Approved.
+
+Reviewed-by: voanhduy1512 <voanhduy1512@users.noreply.github.com>
