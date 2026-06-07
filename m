@@ -1,44 +1,42 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] pkgs.formats.keyValue: do more logic before generation
-Date: Sun, 07 Jun 2026 12:52:16 +0000
-Message-ID: <529122.patch.02c3f8ed7b87@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] pkgs.formats.elixirConf: hoist let variables above args
+Date: Sun, 07 Jun 2026 12:52:17 +0000
+Message-ID: <529122.patch.a13dd134c113@nixpkgs.nixlore.dev>
 In-Reply-To: <529122@nixpkgs.nixlore.dev>
 References: <529122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529122/commits/02c3f8ed7b878d4cdce9a90e8e4fb4acd3543613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529122/commits/a13dd134c113e2c15a7864bc5dac260dc2c27c7a
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows more caching if the same generator is called multiple times.
 ---
- pkgs/pkgs-lib/formats.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/pkgs-lib/formats.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 3576a00e9943..e81cec4212b0 100644
+index e81cec4212b0..999efaac12da 100644
 --- a/pkgs/pkgs-lib/formats.nix
 +++ b/pkgs/pkgs-lib/formats.nix
-@@ -449,15 +449,15 @@ optionalAttrs allowAliases aliases
-         attrsOf atom;
- 
-       generate =
--        name: value:
+@@ -551,9 +551,6 @@ optionalAttrs allowAliases aliases
+     [Tuple]: <https://hexdocs.pm/elixir/Tuple.html>
+   */
+   elixirConf =
+-    {
+-      elixir ? pkgs.elixir,
+-    }:
+     let
+       toElixir =
+         value:
+@@ -634,6 +631,9 @@ optionalAttrs allowAliases aliases
+           ${concatStringsSep "\n" rootConfigs}
+         '';
+     in
++    {
++      elixir ? pkgs.elixir,
++    }:
+     {
+       type =
          let
--          transformedValue =
-+          transformValue =
-             if listToValue != null then
--              mapAttrs (key: val: if isList val then listToValue val else val) value
-+              mapAttrs (key: val: if isList val then listToValue val else val)
-             else
--              value;
-+              id;
-+          finalArgs = removeAttrs args [ "listToValue" ];
-         in
--        pkgs.writeText name (toKeyValue (removeAttrs args [ "listToValue" ]) transformedValue);
-+        name: value: pkgs.writeText name (toKeyValue finalArgs (transformValue value));
- 
-     };
- 
