@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] brave: 1.90.128 -> 1.91.168
-Date: Sun, 07 Jun 2026 06:52:35 +0000
-Message-ID: <528917.c4641705026@nixpkgs.nixlore.dev>
-In-Reply-To: <528917@nixpkgs.nixlore.dev>
-References: <528917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] brave: 1.90.128 -> 1.91.168
+Date: Sun, 07 Jun 2026 06:52:36 +0000
+Message-ID: <528918.c4641705068@nixpkgs.nixlore.dev>
+In-Reply-To: <528918@nixpkgs.nixlore.dev>
+References: <528918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528917#issuecomment-4641705026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528918#issuecomment-4641705068
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: buckley310 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: buckley310 is a maintainer of all touched packages on the release-25.11 branch.
+- :white_check_mark: buckley310 is a maintainer of all touched packages on the release-26.05 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
