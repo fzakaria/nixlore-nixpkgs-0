@@ -1,160 +1,213 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] libepc: drop
-Date: Sun, 07 Jun 2026 22:46:37 +0000
-Message-ID: <529295.patch.84b59fafeda7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] gupnp: drop
+Date: Sun, 07 Jun 2026 22:46:38 +0000
+Message-ID: <529295.patch.1e7e61c6c3f8@nixpkgs.nixlore.dev>
 In-Reply-To: <529295@nixpkgs.nixlore.dev>
 References: <529295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529295/commits/84b59fafeda7ce60f7ef06bf6e907c733e8deb3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529295/commits/1e7e61c6c3f84360dc0459be0d15d059fbf2de3b
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libepc has been archived upstream, and hasn't otherwise received code
-changes since before 2018. It also depends on the insecure libsoup 2.4,
-so we drop it as part of that removal effort.
+GUPnP 1.4, which the `gupnp` name refers to, is unmaintained upstream
+and depends on the insecure libsoup 2.4. In the process of its removal,
+we drop this as well. `gupnp` has a single in-tree dependent,
+`hqplayerd`, which has been marked broken. All other consumers have
+already migrated to `gupnp_1_6`.
 ---
- pkgs/by-name/li/libepc/no-avahi-ui.patch | 36 ------------
- pkgs/by-name/li/libepc/package.nix       | 75 ------------------------
- pkgs/top-level/aliases.nix               |  1 +
- 3 files changed, 1 insertion(+), 111 deletions(-)
- delete mode 100644 pkgs/by-name/li/libepc/no-avahi-ui.patch
- delete mode 100644 pkgs/by-name/li/libepc/package.nix
+ ...eclare-header-dependencies-as-public.patch |  55 ---------
+ pkgs/by-name/gu/gupnp/package.nix             | 107 ------------------
+ pkgs/top-level/aliases.nix                    |   1 +
+ 3 files changed, 1 insertion(+), 162 deletions(-)
+ delete mode 100644 pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
+ delete mode 100644 pkgs/by-name/gu/gupnp/package.nix
 
-diff --git a/pkgs/by-name/li/libepc/no-avahi-ui.patch b/pkgs/by-name/li/libepc/no-avahi-ui.patch
+diff --git a/pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch b/pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
 deleted file mode 100644
-index 4649ecbe27ce..000000000000
---- a/pkgs/by-name/li/libepc/no-avahi-ui.patch
+index 46a2dae382d2..000000000000
+--- a/pkgs/by-name/gu/gupnp/0001-pkg-config-Declare-header-dependencies-as-public.patch
 +++ /dev/null
-@@ -1,36 +0,0 @@
--diff --git a/Makefile.am b/Makefile.am
--index acf0d25..13022d1 100644
----- a/Makefile.am
--+++ b/Makefile.am
--@@ -32,8 +32,6 @@ noinst_PROGRAMS = \
-- 	examples/lookup-resource \
-- 	examples/service-browser \
-- 	examples/simple-publisher \
---	examples/consumer-ui \
---	examples/publisher-ui \
-- 	examples/server-credentials \
-- 	$(TESTS)
-- TESTS = \
--@@ -155,10 +153,6 @@ examples_service_browser_LDADD			= $(example_epc_libs)
-- examples_simple_publisher_CFLAGS		= $(example_epc_cflags)
-- examples_simple_publisher_LDADD			= $(example_epc_libs)
+@@ -1,55 +0,0 @@
+-From a3461f69222ef23b2edd411c5fc8daefea556a2c Mon Sep 17 00:00:00 2001
+-From: Jan Tojnar <jtojnar@gmail.com>
+-Date: Wed, 20 Oct 2021 20:55:29 +0200
+-Subject: [PATCH] pkg-config: Declare header dependencies as public
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-The headers include libsoup and libxml2 headers but those libraries are only
+-listed in Requires.private. This does not matter for upstream pkg-config
+-because it uses Cflags from libraries in Requires.private as well but as our
+-pkg-config is patched to only use Requires.private for static linking.
+-
+-Let’s add libsoup-2.4 and libxml-2.0 to Requires rather than Requires.private
+-to make the reverse dependencies correctly find their headers.
+----
+- libgupnp/meson.build | 2 +-
+- meson.build          | 3 ++-
+- 2 files changed, 3 insertions(+), 2 deletions(-)
+-
+-diff --git a/libgupnp/meson.build b/libgupnp/meson.build
+-index cb8a102..5fda9d8 100644
+---- a/libgupnp/meson.build
+-+++ b/libgupnp/meson.build
+-@@ -129,7 +129,7 @@ pkg.generate(
+-     libgupnp,
+-     subdirs: 'gupnp-1.2',
+-     name : 'gupnp-1.2',
+--    requires : ['glib-2.0', 'gio-2.0', 'gssdp-1.2'],
+-+    requires : ['glib-2.0', 'gio-2.0', 'gssdp-1.2', 'libsoup-2.4 >= ' + libsoup_version, 'libxml-2.0'],
+-     description : 'GObject-based UPnP library',
+-     version : meson.project_version(),
+-     filebase : 'gupnp-1.2'
+-diff --git a/meson.build b/meson.build
+-index 3790bcf..c96a983 100644
+---- a/meson.build
+-+++ b/meson.build
+-@@ -25,12 +25,13 @@ gssdp_dep = dependency('gssdp-1.2', version : '>= 1.3.0', default_options: ['sni
 - 
---examples_consumer_ui_CFLAGS			= $(example_epc_ui_cflags) $(AVAHI_UI_CFLAGS)
---examples_consumer_ui_LDADD			= $(example_epc_ui_libs) $(AVAHI_UI_LIBS)
---examples_publisher_ui_CFLAGS			= $(example_epc_ui_cflags) $(AVAHI_UI_CFLAGS) -rdynamic
---examples_publisher_ui_LDADD			= $(example_epc_ui_libs) $(AVAHI_UI_LIBS)
-- examples_server_credentials_CFLAGS		= $(example_epc_ui_cflags)
-- examples_server_credentials_LDADD		= $(example_epc_ui_libs)
+- gio_unix = dependency('gio-unix-2.0', version: '>= 2.44', required: host_machine.system() != 'windows')
 - 
--diff --git a/configure.ac b/configure.ac
--index d68bf94..89bd471 100644
----- a/configure.ac
--+++ b/configure.ac
--@@ -53,7 +53,6 @@ PKG_CHECK_EXISTS([$GIO_REQUIREMENT],
--                   GIO=$GIO_REQUIREMENT],
--                  [AC_MSG_RESULT([no])])
-- 
---PKG_CHECK_MODULES(AVAHI_UI,  [avahi-ui-gtk3     >= 0.6])
-- PKG_CHECK_MODULES(LIBEPC,    [avahi-client >= 0.6
--                               avahi-glib   >= 0.6
--                               glib-2.0     >= 2.36
-diff --git a/pkgs/by-name/li/libepc/package.nix b/pkgs/by-name/li/libepc/package.nix
+-+libsoup_version = '2.48.0'
+- dependencies = [
+-     dependency('glib-2.0', version : '>= ' + glib_version),
+-     dependency('gio-2.0', version : '>= ' + glib_version),
+-     dependency('gmodule-2.0', version : '>= ' + glib_version),
+-     dependency('gobject-2.0', version : '>= ' + glib_version),
+--    dependency('libsoup-2.4', version : '>= 2.48.0'),
+-+    dependency('libsoup-2.4', version : '>= ' + libsoup_version),
+-     gssdp_dep,
+-     dependency('libxml-2.0'),
+- ]
+--- 
+-2.33.0
+-
+diff --git a/pkgs/by-name/gu/gupnp/package.nix b/pkgs/by-name/gu/gupnp/package.nix
 deleted file mode 100644
-index e9d642d2a7d1..000000000000
---- a/pkgs/by-name/li/libepc/package.nix
+index 74d70e05e5f8..000000000000
+--- a/pkgs/by-name/gu/gupnp/package.nix
 +++ /dev/null
-@@ -1,75 +0,0 @@
+@@ -1,107 +0,0 @@
 -{
 -  stdenv,
 -  lib,
 -  fetchurl,
--  autoreconfHook,
--  gnome-common,
+-  fetchpatch2,
+-  meson,
+-  ninja,
 -  pkg-config,
--  intltool,
+-  gobject-introspection,
+-  vala,
 -  gtk-doc,
+-  docbook_xsl,
+-  docbook_xml_dtd_412,
+-  docbook_xml_dtd_45,
 -  glib,
--  avahi,
--  gnutls,
--  libuuid,
+-  gssdp,
 -  libsoup_2_4,
--  gtk3,
+-  libxml2,
+-  libuuid,
 -  gnome,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "libepc";
--  version = "0.4.6";
+-stdenv.mkDerivation rec {
+-  pname = "gupnp";
+-  version = "1.4.4";
 -
 -  outputs = [
 -    "out"
 -    "dev"
--    "devdoc"
--  ];
+-  ]
+-  ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
 -
 -  src = fetchurl {
--    url = "mirror://gnome/sources/libepc/${lib.versions.majorMinor finalAttrs.version}/libepc-${finalAttrs.version}.tar.xz";
--    sha256 = "1s3svb2slqjsrqfv50c2ymnqcijcxb5gnx6bfibwh9l5ga290n91";
+-    url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-N2GxXLBjYh+Efz7/t9djfwMXUA/Ka9oeGQT3OSF1Ch8=";
 -  };
 -
 -  patches = [
--    # Remove dependency that is only needed by uninstalled examples.
--    ./no-avahi-ui.patch
+-    # Bring .pc file in line with our patched pkg-config.
+-    ./0001-pkg-config-Declare-header-dependencies-as-public.patch
+-
+-    # Unbreak build with Meson 1.2.0
+-    # https://gitlab.gnome.org/GNOME/gupnp/-/merge_requests/33
+-    (fetchpatch2 {
+-      name = "meson-1.2-fix.patch";
+-      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/85c0244cfbf933d3e90d50ab68394c68d86f9ed5.patch";
+-      hash = "sha256-poDhkEgDTpgGnTbbZLPwx8Alf0h81vmzJyx3izWmDGw=";
+-    })
+-
+-    # Fix build against libxml2 2.11
+-    # https://gitlab.gnome.org/GNOME/gupnp/-/merge_requests/34
+-    (fetchpatch2 {
+-      name = "libxml2-2.11-fix.patch";
+-      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/bc56f02b0f89e96f2bd74af811903d9931965f58.patch";
+-      hash = "sha256-KCHlq7Es+WLIWKgIgGVTaHarVQIiZPEi5r6nMAhXTgY=";
+-    })
+-  ];
+-
+-  depsBuildBuild = [
+-    pkg-config
 -  ];
 -
 -  nativeBuildInputs = [
--    autoreconfHook
--    gnome-common
+-    meson
+-    ninja
 -    pkg-config
--    intltool
+-    gobject-introspection
+-    vala
 -    gtk-doc
+-    docbook_xsl
+-    docbook_xml_dtd_412
+-    docbook_xml_dtd_45
 -  ];
 -
 -  buildInputs = [
--    glib
 -    libuuid
--    gtk3
 -  ];
 -
 -  propagatedBuildInputs = [
--    avahi
--    gnutls
+-    glib
+-    gssdp
 -    libsoup_2_4
+-    libxml2
 -  ];
 -
--  enableParallelBuilding = true;
+-  mesonFlags = [
+-    "-Dgtk_doc=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
+-  ];
+-
+-  # Bail out! ERROR:../tests/test-bugs.c:168:test_on_timeout: code should not be reached
+-  doCheck = !stdenv.hostPlatform.isDarwin;
 -
 -  passthru = {
 -    updateScript = gnome.updateScript {
--      packageName = "libepc";
--      versionPolicy = "odd-unstable";
+-      packageName = "gupnp";
+-      freeze = true;
 -    };
 -  };
 -
 -  meta = {
--    description = "Easy Publish and Consume Library";
--    homepage = "https://gitlab.gnome.org/Archive/libepc";
--    license = lib.licenses.lgpl21Plus;
--    maintainers = [ lib.maintainers.bot-wxt1221 ];
--    platforms = lib.platforms.linux;
+-    homepage = "http://www.gupnp.org/";
+-    description = "Implementation of the UPnP specification";
+-    mainProgram = "gupnp-binding-tool-1.2";
+-    license = lib.licenses.lgpl2Plus;
+-    platforms = lib.platforms.unix;
 -  };
--})
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 304673153894..72f8e29ebc7b 100644
+index 72f8e29ebc7b..4a62527df9f5 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1138,6 +1138,7 @@ mapAliases {
-   libdevil-nox = throw "libdevil has been removed, as it was unmaintained in Nixpkgs and upstream since 2017"; # Added 2025-09-16
-   libdwarf-lite = throw "`libdwarf-lite` has been replaced by `libdwarf` as it's mostly a mirror"; # Added 2025-06-16
-   libdynd = throw "'libdynd' has been removed due to lack of maintenance"; # Added 2026-03-24
-+  libepc = throw "'libepc' has been removed as it was archived upstream and depended on libsoup 2.4"; # Added 2026-06-07
-   libertine-g = warnAlias "'libertine-g' has been renamed to 'linux-libertine-g'" linux-libertine-g; # Added 2026-02-20
-   libevdevplus = throw "'libevdevplus' has been removed, as it was unmaintained upstream since 2021, no longer builds, and is no longer used by anything"; # Added 2025-11-02
-   libfakeXinerama = warnAlias "'libfakeXinerama' has been renamed to 'libfakexinerama'" libfakexinerama; # Added 2026-02-08
+@@ -957,6 +957,7 @@ mapAliases {
+   gui-for-clash = throw "'gui-for-clash' has been removed, as it is unmaintained"; # Added 2026-05-28
+   guile-disarchive = throw "'guile-disarchive' has been renamed to/replaced by 'disarchive'"; # Converted to throw 2025-10-27
+   guile-sdl = throw "guile-sdl has been removed, as it was broken"; # Added 2025-08-25
++  gupnp = throw "'gupnp' (version 1.4) has been removed as it was unmaintained upstream and depended on libsoup 2.4. Consider using 'gupnp_1_6' instead"; # Added 2026-06-07
+   gutenprintBin = gutenprint-bin; # Added 2025-08-21
+   gwrap = warnAlias "The 'gwrap' alias has been removed. The correct name of the package is 'g-wrap'" g-wrap; # Added 2026-01-25
+   gxneur = throw "'gxneur' has been removed due to lack of maintenance and reliance on gnome2 and 2to3."; # Added 2025-08-17
