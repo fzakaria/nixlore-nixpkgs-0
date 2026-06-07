@@ -1,13 +1,13 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.brunt: migrate to pyproject
-Date: Sun, 07 Jun 2026 02:41:01 +0000
-Message-ID: <528841.rc3368636608@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2026 02:59:03 +0000
+Message-ID: <528841.rc3368653337@nixpkgs.nixlore.dev>
 In-Reply-To: <528841.rc3368618571@nixpkgs.nixlore.dev>
 References: <528841@nixpkgs.nixlore.dev> <528841.rc3368618571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528841#discussion_r3368636608
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528841#discussion_r3368653337
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    setuptools
 > +    setuptools-scm
 
-it is somewhat needed otherwise this will results in `brunt-0.0.0` unless we also inject our `finalAttrs.version` as `setup()`'s kwarg or something similar. Do you want me to do that as a follow-up PR?
+Never mind then.
