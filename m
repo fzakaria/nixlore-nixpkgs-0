@@ -1,285 +1,127 @@
 From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] ding: migrate to by-name
-Date: Sun, 07 Jun 2026 23:08:18 +0000
-Message-ID: <529310.patch.8daea9d60e16@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] mwic: migrate to by-name
+Date: Sun, 07 Jun 2026 23:08:19 +0000
+Message-ID: <529310.patch.1200bc87a63f@nixpkgs.nixlore.dev>
 In-Reply-To: <529310@nixpkgs.nixlore.dev>
 References: <529310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529310/commits/8daea9d60e160ed20afce545c60b0961b627a065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529310/commits/1200bc87a63f8738f1efbcb150164b230db2acc2
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/ding/default.nix | 84 -------------------------
- pkgs/applications/misc/ding/dict.patch  | 26 --------
- pkgs/by-name/di/ding/dict.patch         | 26 ++++++++
- pkgs/by-name/di/ding/package.nix        | 83 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  5 --
- 5 files changed, 109 insertions(+), 115 deletions(-)
- delete mode 100644 pkgs/applications/misc/ding/default.nix
- delete mode 100644 pkgs/applications/misc/ding/dict.patch
- create mode 100644 pkgs/by-name/di/ding/dict.patch
- create mode 100644 pkgs/by-name/di/ding/package.nix
+ pkgs/applications/misc/mwic/default.nix | 39 -------------------------
+ pkgs/by-name/mw/mwic/package.nix        | 39 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  4 ---
+ 3 files changed, 39 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/applications/misc/mwic/default.nix
+ create mode 100644 pkgs/by-name/mw/mwic/package.nix
 
-diff --git a/pkgs/applications/misc/ding/default.nix b/pkgs/applications/misc/ding/default.nix
+diff --git a/pkgs/applications/misc/mwic/default.nix b/pkgs/applications/misc/mwic/default.nix
 deleted file mode 100644
-index 5be85e033846..000000000000
---- a/pkgs/applications/misc/ding/default.nix
+index 9aa8902f416d..000000000000
+--- a/pkgs/applications/misc/mwic/default.nix
 +++ /dev/null
-@@ -1,84 +0,0 @@
+@@ -1,39 +0,0 @@
 -{
--  aspell,
--  aspellDicts_de,
--  aspellDicts_en,
--  buildEnv,
--  fetchurl,
--  fortune,
--  gnugrep,
--  makeWrapper,
 -  lib,
 -  stdenv,
--  tk,
--  tre,
+-  fetchurl,
+-  pythonPackages,
 -}:
--let
--  aspellEnv = buildEnv {
--    name = "env-ding-aspell";
--    paths = [
--      aspell
--      aspellDicts_de
--      aspellDicts_en
--    ];
--  };
--in
+-
 -stdenv.mkDerivation rec {
--  pname = "ding";
--  version = "1.9";
+-  version = "0.7.10";
+-  pname = "mwic";
 -
 -  src = fetchurl {
--    url = "https://ftp.tu-chemnitz.de/pub/Local/urz/ding/ding-${version}.tar.gz";
--    sha256 = "sha256-aabIH894WihsBTo1LzIBzIZxxyhRYVxLcHpDQwmwmOU=";
+-    url = "https://github.com/jwilk/mwic/releases/download/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-dmIHPehkxpSb78ymVpcPCu4L41coskrHQOg067dprOo=";
 -  };
 -
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [
--    aspellEnv
--    fortune
--    gnugrep
--    tk
--    tre
+-  makeFlags = [ "PREFIX=\${out}" ];
+-
+-  nativeBuildInputs = [
+-    pythonPackages.wrapPython
 -  ];
 -
--  patches = [ ./dict.patch ];
+-  propagatedBuildInputs = with pythonPackages; [
+-    pyenchant
+-    regex
+-  ];
 -
--  installPhase = ''
--    mkdir -p $out/bin
--    mkdir -p $out/share/dict
--    mkdir -p $out/share/man/man1
--    mkdir -p $out/share/applications
--    mkdir -p $out/share/icons/hicolor/32x32/apps
--
--    for f in ding ding.1; do
--      sed -i "s@/usr/share@$out/share@g" "$f"
--    done
--
--    sed -i "s@/usr/bin/fortune@fortune@g" ding
--
--    sed -i "s@/usr/bin/ding@$out/bin/ding@g" ding.desktop
--
--    cp -v ding $out/bin/
--    cp -v de-en.txt $out/share/dict/
--    cp -v ding.1 $out/share/man/man1/
--    cp -v ding.png $out/share/icons/hicolor/32x32/apps
--    cp -v ding.desktop $out/share/applications/
--
--    wrapProgram $out/bin/ding --prefix PATH : ${
--      lib.makeBinPath [
--        gnugrep
--        aspellEnv
--        tk
--        fortune
--      ]
--    } --prefix ASPELL_CONF : "\"prefix ${aspellEnv};\""
+-  postFixup = ''
+-    wrapPythonPrograms
 -  '';
 -
 -  meta = {
--    description = "Simple and fast dictionary lookup tool";
--    mainProgram = "ding";
--    homepage = "https://www-user.tu-chemnitz.de/~fri/ding/";
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.linux; # homepage says: unix-like except darwin
--    maintainers = [ lib.maintainers.exi ];
+-    homepage = "http://jwilk.net/software/mwic";
+-    description = "Spell-checker that groups possible misspellings and shows them in their contexts";
+-    mainProgram = "mwic";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ matthiasbeyer ];
 -  };
 -}
-diff --git a/pkgs/applications/misc/ding/dict.patch b/pkgs/applications/misc/ding/dict.patch
-deleted file mode 100644
-index 70ecea10550e..000000000000
---- a/pkgs/applications/misc/ding/dict.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--Ding persists its settings to $HOME/.dingrc on startup, this sadly includes the path to the dictionary.
--On all other distributions, that would be /usr/share/dict/de-en.txt and would hardly ever change.
--On nixos, this will indeed change on ever update and would break it for all users.
--This just comments out the dictionary path in the .dingrc so the user can still set it if she wants to, but it will not affect normal operations.
----- a/ding
--+++ b/ding
--@@ -899,7 +899,9 @@ if { ! [info exists ding_version]} {
--         }
-- 
--         # Change path of default ger-eng.txt when upgrading from version 1.1
---        if {$searchmeth($i,dictfile) == {/usr/dict/ger-eng.txt} &&
--+        if {! [info exists searchmeth($i,dictfile)]} {
--+            set searchmeth($i,dictfile) $default_searchmeth(0,dictfile)
--+        } elseif {$searchmeth($i,dictfile) == {/usr/dict/ger-eng.txt} &&
--             $ding_version == {1.1}} {
--             set searchmeth($i,dictfile) $default_searchmeth(0,dictfile)
--             debug 2 "New path and name of ger-eng.txt configured: $default_searchmeth(0,dictfile)"
--@@ -5065,7 +5067,7 @@ proc saveOptions {} {
--     foreach i $searchmpos {
--         puts $fd "set searchmeth($n,name) {$searchmeth($i,name)}"
--         puts $fd "set searchmeth($n,type) {$searchmeth($i,type)}"
---        puts $fd "set searchmeth($n,dictfile) {$searchmeth($i,dictfile)}"
--+        puts $fd "#set searchmeth($n,dictfile) {$searchmeth($i,dictfile)}"
--         puts $fd "set searchmeth($n,separator) {$searchmeth($i,separator)}"
--         puts $fd "set searchmeth($n,language1) {$searchmeth($i,language1)}"
--         puts $fd "set searchmeth($n,language2) {$searchmeth($i,language2)}"
-diff --git a/pkgs/by-name/di/ding/dict.patch b/pkgs/by-name/di/ding/dict.patch
+diff --git a/pkgs/by-name/mw/mwic/package.nix b/pkgs/by-name/mw/mwic/package.nix
 new file mode 100644
-index 000000000000..70ecea10550e
+index 000000000000..46a1cfe0efeb
 --- /dev/null
-+++ b/pkgs/by-name/di/ding/dict.patch
-@@ -0,0 +1,26 @@
-+Ding persists its settings to $HOME/.dingrc on startup, this sadly includes the path to the dictionary.
-+On all other distributions, that would be /usr/share/dict/de-en.txt and would hardly ever change.
-+On nixos, this will indeed change on ever update and would break it for all users.
-+This just comments out the dictionary path in the .dingrc so the user can still set it if she wants to, but it will not affect normal operations.
-+--- a/ding
-++++ b/ding
-+@@ -899,7 +899,9 @@ if { ! [info exists ding_version]} {
-+         }
-+ 
-+         # Change path of default ger-eng.txt when upgrading from version 1.1
-+-        if {$searchmeth($i,dictfile) == {/usr/dict/ger-eng.txt} &&
-++        if {! [info exists searchmeth($i,dictfile)]} {
-++            set searchmeth($i,dictfile) $default_searchmeth(0,dictfile)
-++        } elseif {$searchmeth($i,dictfile) == {/usr/dict/ger-eng.txt} &&
-+             $ding_version == {1.1}} {
-+             set searchmeth($i,dictfile) $default_searchmeth(0,dictfile)
-+             debug 2 "New path and name of ger-eng.txt configured: $default_searchmeth(0,dictfile)"
-+@@ -5065,7 +5067,7 @@ proc saveOptions {} {
-+     foreach i $searchmpos {
-+         puts $fd "set searchmeth($n,name) {$searchmeth($i,name)}"
-+         puts $fd "set searchmeth($n,type) {$searchmeth($i,type)}"
-+-        puts $fd "set searchmeth($n,dictfile) {$searchmeth($i,dictfile)}"
-++        puts $fd "#set searchmeth($n,dictfile) {$searchmeth($i,dictfile)}"
-+         puts $fd "set searchmeth($n,separator) {$searchmeth($i,separator)}"
-+         puts $fd "set searchmeth($n,language1) {$searchmeth($i,language1)}"
-+         puts $fd "set searchmeth($n,language2) {$searchmeth($i,language2)}"
-diff --git a/pkgs/by-name/di/ding/package.nix b/pkgs/by-name/di/ding/package.nix
-new file mode 100644
-index 000000000000..fb870dce115a
---- /dev/null
-+++ b/pkgs/by-name/di/ding/package.nix
-@@ -0,0 +1,83 @@
++++ b/pkgs/by-name/mw/mwic/package.nix
+@@ -0,0 +1,39 @@
 +{
-+  aspell,
-+  aspellDicts,
-+  buildEnv,
-+  fetchurl,
-+  fortune,
-+  gnugrep,
-+  makeWrapper,
 +  lib,
 +  stdenv,
-+  tk,
-+  tre,
++  fetchurl,
++  python3Packages,
 +}:
-+let
-+  aspellEnv = buildEnv {
-+    name = "env-ding-aspell";
-+    paths = [
-+      aspell
-+      aspellDicts.de
-+      aspellDicts.en
-+    ];
-+  };
-+in
++
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "ding";
-+  version = "1.9";
++  version = "0.7.10";
++  pname = "mwic";
 +
 +  src = fetchurl {
-+    url = "https://ftp.tu-chemnitz.de/pub/Local/urz/ding/ding-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-aabIH894WihsBTo1LzIBzIZxxyhRYVxLcHpDQwmwmOU=";
++    url = "https://github.com/jwilk/mwic/releases/download/${finalAttrs.version}/mwic-${finalAttrs.version}.tar.gz";
++    sha256 = "sha256-dmIHPehkxpSb78ymVpcPCu4L41coskrHQOg067dprOo=";
 +  };
 +
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [
-+    aspellEnv
-+    fortune
-+    gnugrep
-+    tk
-+    tre
++  makeFlags = [ "PREFIX=\${out}" ];
++
++  nativeBuildInputs = [
++    python3Packages.wrapPython
 +  ];
 +
-+  patches = [ ./dict.patch ];
++  propagatedBuildInputs = with python3Packages; [
++    pyenchant
++    regex
++  ];
 +
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    mkdir -p $out/share/dict
-+    mkdir -p $out/share/man/man1
-+    mkdir -p $out/share/applications
-+    mkdir -p $out/share/icons/hicolor/32x32/apps
-+
-+    for f in ding ding.1; do
-+      sed -i "s@/usr/share@$out/share@g" "$f"
-+    done
-+
-+    sed -i "s@/usr/bin/fortune@fortune@g" ding
-+
-+    sed -i "s@/usr/bin/ding@$out/bin/ding@g" ding.desktop
-+
-+    cp -v ding $out/bin/
-+    cp -v de-en.txt $out/share/dict/
-+    cp -v ding.1 $out/share/man/man1/
-+    cp -v ding.png $out/share/icons/hicolor/32x32/apps
-+    cp -v ding.desktop $out/share/applications/
-+
-+    wrapProgram $out/bin/ding --prefix PATH : ${
-+      lib.makeBinPath [
-+        gnugrep
-+        aspellEnv
-+        tk
-+        fortune
-+      ]
-+    } --prefix ASPELL_CONF : "\"prefix ${aspellEnv};\""
++  postFixup = ''
++    wrapPythonPrograms
 +  '';
 +
 +  meta = {
-+    description = "Simple and fast dictionary lookup tool";
-+    mainProgram = "ding";
-+    homepage = "https://www-user.tu-chemnitz.de/~fri/ding/";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux; # homepage says: unix-like except darwin
-+    maintainers = [ lib.maintainers.exi ];
++    homepage = "http://jwilk.net/software/mwic";
++    description = "Spell-checker that groups possible misspellings and shows them in their contexts";
++    mainProgram = "mwic";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ matthiasbeyer ];
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e5b183bf0ad0..4757e55b295c 100644
+index 4757e55b295c..7a470a17d01d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1630,11 +1630,6 @@ with pkgs;
-     inherit (haskellPackages) ghcWithPackages diagrams-builder;
-   };
+@@ -9441,10 +9441,6 @@ with pkgs;
  
--  ding = callPackage ../applications/misc/ding {
--    aspellDicts_de = aspellDicts.de;
--    aspellDicts_en = aspellDicts.en;
+   mumble_overlay = (callPackages ../applications/networking/mumble { }).overlay;
+ 
+-  mwic = callPackage ../applications/misc/mwic {
+-    pythonPackages = python3Packages;
 -  };
 -
-   discourse = callPackage ../servers/web-apps/discourse { };
+   netmaker = callPackage ../applications/networking/netmaker { subPackages = [ "." ]; };
+   netmaker-full = callPackage ../applications/networking/netmaker { };
  
-   discourseAllPlugins = discourse.override {
