@@ -1,50 +1,147 @@
-From: "Michael Reilly" <OmnipotentEntity@gmail.com>
+From: "nikolaizombie1" <fabio.matos999@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/61] katago: 1.15.3 -> 1.16.4
-Date: Sun, 07 Jun 2026 16:46:57 +0000
-Message-ID: <529192.patch.abc18cbdcbe9@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/61] waytrogen: 0.9.5 -> 0.9.8
+Date: Sun, 07 Jun 2026 16:46:58 +0000
+Message-ID: <529192.patch.2e66047cf731@nixpkgs.nixlore.dev>
 In-Reply-To: <529192@nixpkgs.nixlore.dev>
 References: <529192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/abc18cbdcbe9102a86c4c4a84e4baaf1fb9e1d3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/2e66047cf731ea46cb62c16d567f6c868eff760d
 X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ka/katago/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/by-name/wa/waytrogen/package.nix | 67 +++++++++++++++++++++++----
+ 1 file changed, 57 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/ka/katago/package.nix b/pkgs/by-name/ka/katago/package.nix
-index b2536ee3e8a1..30b113517c8d 100644
---- a/pkgs/by-name/ka/katago/package.nix
-+++ b/pkgs/by-name/ka/katago/package.nix
-@@ -29,10 +29,8 @@ assert lib.assertOneOf "backend" backend [
-   "eigen"
- ];
+diff --git a/pkgs/by-name/wa/waytrogen/package.nix b/pkgs/by-name/wa/waytrogen/package.nix
+index d6962c45425c..6fe2a8531346 100644
+--- a/pkgs/by-name/wa/waytrogen/package.nix
++++ b/pkgs/by-name/wa/waytrogen/package.nix
+@@ -4,7 +4,6 @@
+   rustPlatform,
+   pkg-config,
+   wrapGAppsHook4,
+-  glib,
+   nix-update-script,
+   stdenv,
+   meson,
+@@ -14,22 +13,37 @@
+   sqlite,
+   openssl,
+   desktop-file-utils,
++  bash,
++  dbus,
++  gtk4,
++  ffmpeg,
++  libx11,
++  libxcursor,
++  libxrandr,
++  libxi,
++  libxcb,
++  libxkbcommon,
++  vulkan-loader,
++  wayland,
++  xdg-utils,
++  xdg-desktop-portal,
++  libGL,
+ }:
  
--# N.b. older versions of cuda toolkit (e.g. 10) do not support newer versions
--# of gcc.  If you need to use cuda10, please override stdenv with gcc8Stdenv
- let
--  githash = "cd0ed6c0712088ddb901be68189ba7fa1439a9e7";
-+  githash = "ba938676d7f42d70950b3a535af2466fb642008c";
-   fakegit = writeShellScriptBin "git" "echo ${githash}";
-   stdenv' =
-     if
-@@ -47,13 +45,13 @@ let
- in
- stdenv'.mkDerivation rec {
-   pname = "katago";
--  version = "1.15.3";
-+  version = "1.16.5";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "waytrogen";
+-  version = "0.9.5";
++  version = "0.9.8";
  
    src = fetchFromGitHub {
-     owner = "lightvector";
-     repo = "katago";
-     rev = "v${version}";
--    sha256 = "sha256-hZc8LlOxnVqJqyqOSIWKv3550QOaGr79xgqsAQ8B8SM=";
-+    sha256 = "sha256-+s4JO6+UMyeSHUqyRFEhJD2kmsdhcydanFWjTqxC1Tc=";
+     owner = "nikolaizombie1";
+     repo = "waytrogen";
+     tag = finalAttrs.version;
+-    hash = "sha256-+1HiTmJAkhd+zbLAyRRk9tHDbR7qcslkfJ2HyGipZCo=";
++    hash = "sha256-Nf1qPIFlhQl5T3RYVK4GMinO2vOJDNoYBrrVY93VF0Q=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-UKd/h/O9EE7gZ8B+QtFVGJEit0BIQ0OC0CG/GLYzMEo=";
++    hash = "sha256-EXP6Mt04Z+2ag2BhihzAtjwPGE82Ig6GoD1Vgor7oHc=";
    };
  
    nativeBuildInputs = [
+@@ -41,30 +55,62 @@ stdenv.mkDerivation (finalAttrs: {
+     cargo
+     rustc
+     desktop-file-utils
++    bash
++    dbus
++    sqlite
++    gtk4
++    dbus
++    xdg-utils
++    xdg-desktop-portal
+   ];
+ 
+   buildInputs = [
+-    glib
+     sqlite
+     openssl
++    gtk4
++    ffmpeg
++    libx11
++    libxcursor
++    libxrandr
++    libxi
++    libxcb
++    libxkbcommon
++    vulkan-loader
++    wayland
++    dbus
++    xdg-utils
++    xdg-desktop-portal
+   ];
+ 
+-  preBuild = "export OUT_PATH=$out";
+-
+   env = {
+     OPENSSL_NO_VENDOR = 1;
+   };
+ 
+-  mesonFlags = [ "-Dcargo_features=nixos" ];
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = { };
++  };
+ 
+-  passthru.updateScript = nix-update-script { };
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --suffix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          wayland
++          libxkbcommon
++          vulkan-loader
++          libGL
++          dbus
++        ]
++      }
++    )
++  '';
+ 
+   meta = {
+     description = "Lightning fast wallpaper setter for Wayland";
+     longDescription = ''
+       A GUI wallpaper setter for Wayland that is a spiritual successor
+       for the minimalistic wallpaper changer for X11 nitrogen. Written purely
+-      in the Rust 🦀 programming language. Supports hyprpaper, swaybg, mpvpaper and swww wallpaper changers.
++      in the Rust 🦀 programming language. Supports hyprpaper, swaybg, mpvpaper, swww  and gSlapper wallpaper changers.
+     '';
+     homepage = "https://github.com/nikolaizombie1/waytrogen";
+     changelog = "https://github.com/nikolaizombie1/waytrogen/releases/tag/${finalAttrs.version}";
+@@ -75,5 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     mainProgram = "waytrogen";
+     platforms = lib.platforms.linux;
++    badPlatforms = lib.platforms.darwin;
+   };
+ })
