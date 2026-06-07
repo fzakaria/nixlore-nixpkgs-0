@@ -1,66 +1,77 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsigcxx30: 3.6.0 -> 3.8.1
-Date: Sun, 07 Jun 2026 22:25:35 +0000
-Message-ID: <529284.patch.ee03cfe88587@nixpkgs.nixlore.dev>
-In-Reply-To: <529284@nixpkgs.nixlore.dev>
-References: <529284@nixpkgs.nixlore.dev>
+Subject: Tracking: pnpm 9 EOL
+Date: Sun, 07 Jun 2026 22:25:52 +0000
+Message-ID: <529285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529284/commits/ee03cfe88587502c64bbcb4d0935c4f681e18a4a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529285
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libsigcplusplus/libsigcplusplus/compare/3.6.0...3.8.1
+pnpm 9.x reached upstream end-of-life on 2026-04-30 ([support schedule](https://endoflife.date/pnpm)). It tracks Node.js' release cadence and no longer receives updates, so we want to remove the `pnpm_9` package soon. The following packages still reference it and should migrate to newer pnpm version used upstream:
 
-Changelog: https://github.com/libsigcplusplus/libsigcplusplus/blob/3.8.1/NEWS
+Its highly recommended to migrate to fetchPnpmDeps fetcherVersion=4 too along the way as those packages will require rebuilds anyway, see #494184
+
+- [x] aonsoku (@autrimpo @genga898) https://github.com/NixOS/nixpkgs/pull/543259
+- [x] artalk (@Moraxyc) https://github.com/NixOS/nixpkgs/pull/544878
+- [x] autoprefixer (unmaintained) https://github.com/NixOS/nixpkgs/pull/531039
+- [x] backrest (@iedame) https://github.com/NixOS/nixpkgs/pull/491229
+- [x] bluesky-pds (@t4ccer @isabelroses) https://github.com/NixOS/nixpkgs/pull/539873
+- [x] cargo-tauri.tests.hook — test-app (@getchoo @happysalada) https://github.com/NixOS/nixpkgs/pull/529642
+- [x] clash-verge-rev (@HHR2020) https://github.com/NixOS/nixpkgs/pull/536515
+- [x] daed (@oluceps) https://github.com/NixOS/nixpkgs/pull/540930
+- [x] deltachat-desktop (@dotlambda) https://github.com/NixOS/nixpkgs/pull/529291
+- [x] deltachat-tauri (@dotlambda) https://github.com/NixOS/nixpkgs/pull/529291
+- [x] deadlock-mod-manager (@Mistyttm @schromp) https://github.com/NixOS/nixpkgs/pull/527745
+- [x] dorion (@nyabinary @Aleksanaa @griffi-gh @getchoo) https://github.com/NixOS/nixpkgs/pull/537778
+- [x] shelter (@bandithedoge) https://github.com/NixOS/nixpkgs/pull/538074
+- [x] emmet-language-server (@gepbird) https://github.com/NixOS/nixpkgs/pull/530542
+- [x] etherpad-lite (@erdnaxe @f2k1de) https://github.com/NixOS/nixpkgs/pull/544878
+- [x] firezone-server (@oddlama @PatrickDaG) https://github.com/NixOS/nixpkgs/pull/544878
+- [x] firezone-gui-client (@oddlama @PatrickDaG) https://github.com/NixOS/nixpkgs/pull/538653
+- [x] flood (@azahi @thiagokokada @winterqt @ners) https://github.com/NixOS/nixpkgs/pull/529922
+- [x] garage-webui (@griffi-gh) https://github.com/NixOS/nixpkgs/pull/534446
+- [x] immich-kiosk (@tlvince) https://github.com/NixOS/nixpkgs/pull/537843
+- [x] karakeep (@three) https://github.com/NixOS/nixpkgs/pull/548307
+- [x] lemmy-ui (@happysalada @billewanick @georgyo) https://github.com/NixOS/nixpkgs/pull/535914
+- [x] lessc (@lelgenio) https://github.com/NixOS/nixpkgs/pull/530129
+- [x] meshtastic-web (@drupol) https://github.com/NixOS/nixpkgs/pull/529416
+- [x] misskey (@feathecutie @eljamm @ethancedwards8 @phanirithvij @Prince213 @wegank) https://github.com/NixOS/nixpkgs/pull/527568
+- [x] moonfire-nvr (unmaintained) https://github.com/NixOS/nixpkgs/pull/529701
+- [x] n8n-nodes-evolution-api (@vitorpavani) https://github.com/NixOS/nixpkgs/pull/544878
+- [ ] ocis (@xinyangli) https://github.com/NixOS/nixpkgs/pull/548482
+- [x] opencloud (@christoph-heiss @K900) https://github.com/NixOS/nixpkgs/pull/529410
+- [x] openspec (@kalbasit @superherointj) #529292 
+- [x] overlayed (@Bot-wxt1221) https://github.com/NixOS/nixpkgs/pull/544878
+- [x] parca (@brancz @metalmatze) https://github.com/NixOS/nixpkgs/pull/544878
+- [x] pgrok (@nycodeghg) https://github.com/NixOS/nixpkgs/pull/535933
+- [x] piped (@lucasew) https://github.com/NixOS/nixpkgs/pull/529330
+- [x] porn-vault (@LuNeder) https://github.com/NixOS/nixpkgs/pull/529336
+- [x] prettier (@l0b0 @S0AndS0) https://github.com/NixOS/nixpkgs/pull/529344
+- [x] remark42 https://github.com/NixOS/nixpkgs/pull/540515
+- [x] rmfakecloud (@pacien @martinetd) https://github.com/NixOS/nixpkgs/pull/524309
+- [x] rquickshare (@PerchunPak @luftmensch-luftmensch @sarunint) https://github.com/NixOS/nixpkgs/pull/529495
+- [x] serve (@Prince213) https://github.com/NixOS/nixpkgs/pull/530316
+- [x] shadcn (@GetPsyched) https://github.com/NixOS/nixpkgs/pull/531201
+- [x] sketchybar-app-font (@khaneliman) https://github.com/NixOS/nixpkgs/pull/529622
+- [x] slimevr (@gale-username @loucass003) https://github.com/NixOS/nixpkgs/pull/529567
+- [x] stylelint-lsp (@gepbird) https://github.com/NixOS/nixpkgs/pull/530554
+- [x] synchrony (@pluiedev) https://github.com/NixOS/nixpkgs/pull/539518
+- [x] syncyomi (@eriedaberrie @MiniHarinn) https://github.com/NixOS/nixpkgs/pull/529525
+- [x] tabby-agent (unmaintained) https://github.com/NixOS/nixpkgs/pull/531047
+- [x] tailwindcss-language-server (@happysalada) https://github.com/NixOS/nixpkgs/pull/531212
+- [x] taler-wallet-core (@eljamm @ethancedwards8 @phanirithvij @Prince213 @wegank) https://github.com/NixOS/nixpkgs/pull/529956
+- [x] taze (@xiaoxiangmoe) https://github.com/NixOS/nixpkgs/pull/529578
+- [x] textlint (@natsukium) https://github.com/NixOS/nixpkgs/pull/535930
+- [x] wealthfolio (@kilianar) https://github.com/NixOS/nixpkgs/pull/529411
+- [x] wox (unmaintained) https://github.com/NixOS/nixpkgs/pull/533204
+- [x] your_spotify (@PatrickDaG) https://github.com/NixOS/nixpkgs/pull/535633
+- [x] zigbee2mqtt (@mweinelt) https://github.com/NixOS/nixpkgs/pull/529699
+- [x] atomic-calendar-revive — home-assistant lovelace module (@mweinelt) https://github.com/NixOS/nixpkgs/pull/527384
+
+Related: pnpm 8 EOL #529286, Node.js 20 EOL #515284
+
 ---
- pkgs/development/libraries/libsigcxx/3.0.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/libraries/libsigcxx/3.0.nix b/pkgs/development/libraries/libsigcxx/3.0.nix
-index f5c76431d1ea..8162e731e3da 100644
---- a/pkgs/development/libraries/libsigcxx/3.0.nix
-+++ b/pkgs/development/libraries/libsigcxx/3.0.nix
-@@ -1,20 +1,22 @@
- {
-   stdenv,
-   lib,
--  fetchurl,
-+  fetchFromGitHub,
-   pkg-config,
-   meson,
-   ninja,
-   gnome,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libsigc++";
--  version = "3.6.0";
-+  version = "3.8.1";
- 
--  src = fetchurl {
--    url = "mirror://gnome/sources/libsigc++/${lib.versions.majorMinor version}/libsigc++-${version}.tar.xz";
--    sha256 = "w9I7N9/W458uCfCRt3sVQfv6F8Twtr9cibrvcikIDhc=";
-+  src = fetchFromGitHub {
-+    owner = "libsigcplusplus";
-+    repo = "libsigcplusplus";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ZV1gcq/efFaf4MkkDZP9Z1isNqwnvUWWouVwtTnpyhc=";
-   };
- 
-   outputs = [
-@@ -40,9 +42,10 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     homepage = "https://libsigcplusplus.github.io/libsigcplusplus/";
-+    changelog = "https://github.com/libsigcplusplus/libsigcplusplus/blob/${finalAttrs.src.tag}/NEWS";
-     description = "Typesafe callback system for standard C++";
-     license = lib.licenses.lgpl21Plus;
-     teams = [ lib.teams.gnome ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/issues/529285
