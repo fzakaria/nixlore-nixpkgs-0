@@ -1,64 +1,65 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] fondo: drop
-Date: Sun, 07 Jun 2026 22:46:34 +0000
-Message-ID: <529295.patch.f64a00248956@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] gamehub: drop
+Date: Sun, 07 Jun 2026 22:46:35 +0000
+Message-ID: <529295.patch.5d191f25c869@nixpkgs.nixlore.dev>
 In-Reply-To: <529295@nixpkgs.nixlore.dev>
 References: <529295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529295/commits/f64a00248956c38fc3c57f13c175bfb39f2a5ec6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529295/commits/5d191f25c869b1a9aecf4637ec5234bbb28a90e5
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fondo has not been updated upstream since September 2021. It has a hard
-dependency on libsoup 2.4, so as we remove libsoup_2_4, we drop this as
-well.
+GameHub has been archived upstream since April 2025, and hadn't gotten
+commits before that since May 2022. It has been broken in Nixpkgs for
+some months due to the webkitgtk 4.0 removal. Other than its init PR, it
+has had no changes in Nixpkgs other than treewides, so this seems
+compelely fine to drop.
 ---
- pkgs/by-name/fo/fondo/package.nix | 72 -------------------------------
- pkgs/top-level/aliases.nix        |  1 +
- 2 files changed, 1 insertion(+), 72 deletions(-)
- delete mode 100644 pkgs/by-name/fo/fondo/package.nix
+ pkgs/by-name/ga/gamehub/package.nix | 70 -----------------------------
+ pkgs/top-level/aliases.nix          |  1 +
+ 2 files changed, 1 insertion(+), 70 deletions(-)
+ delete mode 100644 pkgs/by-name/ga/gamehub/package.nix
 
-diff --git a/pkgs/by-name/fo/fondo/package.nix b/pkgs/by-name/fo/fondo/package.nix
+diff --git a/pkgs/by-name/ga/gamehub/package.nix b/pkgs/by-name/ga/gamehub/package.nix
 deleted file mode 100644
-index 3a917d067515..000000000000
---- a/pkgs/by-name/fo/fondo/package.nix
+index c5f3ede58a80..000000000000
+--- a/pkgs/by-name/ga/gamehub/package.nix
 +++ /dev/null
-@@ -1,72 +0,0 @@
+@@ -1,70 +0,0 @@
 -{
--  lib,
 -  stdenv,
+-  lib,
 -  fetchFromGitHub,
--  nix-update-script,
--  pantheon,
--  vala,
--  pkg-config,
 -  meson,
 -  ninja,
--  python3,
+-  vala,
+-  pkg-config,
+-  desktop-file-utils,
 -  glib,
--  gsettings-desktop-schemas,
 -  gtk3,
+-  glib-networking,
 -  libgee,
--  libhandy,
 -  libsoup_2_4,
 -  json-glib,
--  glib-networking,
--  desktop-file-utils,
+-  sqlite,
+-  # webkitgtk_4_0,
+-  libmanette,
+-  libxtst,
 -  wrapGAppsHook3,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "fondo";
--  version = "1.6.1";
+-  pname = "GameHub";
+-  version = "0.16.3-2";
 -
 -  src = fetchFromGitHub {
--    owner = "calo001";
--    repo = "fondo";
--    rev = version;
--    sha256 = "sha256-JiDbkVs+EZRWRohSiuh8xFFgEhbnMYZfnZtz5Z4Wdb0=";
+-    owner = "tkashkin";
+-    repo = "GameHub";
+-    rev = "${version}-master";
+-    hash = "sha256-dBGzXwDO9BvnEIcdfqlGnMzUdBqaVA96Ds0fY6eukes=";
 -  };
 -
 -  nativeBuildInputs = [
@@ -66,7 +67,6 @@ index 3a917d067515..000000000000
 -    meson
 -    ninja
 -    pkg-config
--    python3
 -    vala
 -    wrapGAppsHook3
 -  ];
@@ -74,40 +74,40 @@ index 3a917d067515..000000000000
 -  buildInputs = [
 -    glib
 -    glib-networking
--    gsettings-desktop-schemas
 -    gtk3
 -    json-glib
 -    libgee
--    libhandy
+-    libmanette
 -    libsoup_2_4
--    pantheon.granite
+-    libxtst
+-    sqlite
+-    # webkitgtk_4_0
 -  ];
 -
--  postPatch = ''
--    chmod +x meson/post_install.py
--    patchShebangs meson/post_install.py
--  '';
--
--  passthru.updateScript = nix-update-script { };
--
 -  meta = {
--    homepage = "https://github.com/calo001/fondo";
--    description = "Find the most beautiful wallpapers for your desktop";
--    license = lib.licenses.agpl3Plus;
--    teams = [ lib.teams.pantheon ];
+-    # webkitgtk_4_0 was removed
+-    broken = true;
+-    homepage = "https://tkashkin.github.io/projects/gamehub";
+-    description = "Unified library for all your games";
+-    longDescription = ''
+-      GameHub is a unified library for all your games. It allows you to store
+-      your games from different platforms into one program to make it easier
+-      for you to manage your games.
+-    '';
+-    maintainers = with lib.maintainers; [ pasqui23 ];
+-    license = with lib.licenses; [ gpl3Only ];
 -    platforms = lib.platforms.linux;
--    mainProgram = "com.github.calo001.fondo";
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 9fddc9782561..1f299999bb2c 100644
+index 1f299999bb2c..ef29cfa94f57 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -764,6 +764,7 @@ mapAliases {
-   flutter327 = throw "flutter327 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2025-10-28
-   fmsynth = throw "'fmsynth' has been removed as it was broken and unmaintained both upstream and in nixpkgs."; # Added 2025-09-01
-   follow = warnAlias "follow has been renamed to folo" folo; # Added 2025-05-18
-+  fondo = throw "'fondo' has been removed as it was unmaintained upstream and depended on libsoup 2.4"; # Added 2026-06-07
-   fontadobe75dpi = font-adobe-75dpi; # Added 2026-01-19
-   fontadobe100dpi = font-adobe-100dpi; # Added 2026-02-04
-   fontadobeutopia75dpi = font-adobe-utopia-75dpi; # Added 2026-01-19
+@@ -831,6 +831,7 @@ mapAliases {
+   g4music = throw "'g4music' has been renamed to/replaced by 'gapless'"; # Converted to throw 2025-10-27
+   galene-stt = throw "'galene-stt' has been removed as it is unmaintained and broken"; # Added 2026-01-27
+   gamecube-tools = throw "gamecube-tools was removed due to numerous vulnerabilities in freeimage"; # Added 2025-10-23
++  gamehub = throw "'gamehub' has been removed as it was archived upstream and depended on webkitgtk 4.0"; # Added 2026-06-07
+   gandi-cli = throw "'gandi-cli' has been removed as it is unmaintained upstream"; # Added 2026-01-11
+   garage_0_8 = throw "'garage_0_8' has been removed as it is unmaintained upstream"; # Added 2025-06-23
+   garage_0_8_7 = throw "'garage_0_8_7' has been removed as it is unmaintained upstream"; # Added 2025-06-23
