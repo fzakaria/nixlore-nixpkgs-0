@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memtailor: 1.3 -> 1.4
-Date: Sun, 07 Jun 2026 18:33:56 +0000
-Message-ID: <529140.c4643639158@nixpkgs.nixlore.dev>
-In-Reply-To: <529140@nixpkgs.nixlore.dev>
-References: <529140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathic: 1.3 -> 1.4
+Date: Sun, 07 Jun 2026 18:33:59 +0000
+Message-ID: <529142.c4643639262@nixpkgs.nixlore.dev>
+In-Reply-To: <529142@nixpkgs.nixlore.dev>
+References: <529142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529140#issuecomment-4643639158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529142#issuecomment-4643639262
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,4 +26,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: coolcuber is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: coolcuber is a maintainer of all touched packages on the master branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
