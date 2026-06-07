@@ -1,33 +1,214 @@
-From: "msdone-lwt" <msdone-lwt@users.noreply.github.com>
+From: "msdone" <lwt6077@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] any-listen: init at 0.7.1
-Date: Sun, 07 Jun 2026 04:15:22 +0000
-Message-ID: <529016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] any-listen: init at 0.7.0-beta.28
+Date: Sun, 07 Jun 2026 04:15:23 +0000
+Message-ID: <529016.patch.6286fc3e92ae@nixpkgs.nixlore.dev>
+In-Reply-To: <529016@nixpkgs.nixlore.dev>
+References: <529016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529016/commits/6286fc3e92aec592c8bd61d226875c9d5589374a
 X-GitHub-Login: msdone-lwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds `any-listen` 0.7.0-beta.28, a cross-platform private music playback service.
-
-Packaging notes:
-
-- builds the desktop app with nixpkgs Electron 40
-- disables the upstream automatic updater, since updates are handled by Nixpkgs
-- carries a small Linux startup patch so the initial main window is shown reliably
-
-## Things done
-
-- [x] Added a package under `pkgs/by-name`
-- [x] Added myself as maintainer
-- [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Built on platform(s)
-  - [x] x86_64-linux
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529016
-base-commit: af06401d08a8ff6dca520ddf4c06cf4f85016ce2
+ pkgs/by-name/ay/any-listen/package.nix        | 158 ++++++++++++++++++
+ .../any-listen/show-window-after-load.patch   |  23 +++
+ 2 files changed, 181 insertions(+)
+ create mode 100644 pkgs/by-name/ay/any-listen/package.nix
+ create mode 100644 pkgs/by-name/ay/any-listen/show-window-after-load.patch
+
+diff --git a/pkgs/by-name/ay/any-listen/package.nix b/pkgs/by-name/ay/any-listen/package.nix
+new file mode 100644
+index 000000000000..af0d71cb064f
+--- /dev/null
++++ b/pkgs/by-name/ay/any-listen/package.nix
+@@ -0,0 +1,158 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchPnpmDeps,
++
++  copyDesktopItems,
++  makeWrapper,
++  makeDesktopItem,
++
++  electron_40,
++  nix-update-script,
++  nodejs-slim,
++  pnpm_10_29_2,
++  pnpmConfigHook,
++  commandLineArgs ? "",
++}:
++
++let
++  electron = electron_40;
++  pnpm = pnpm_10_29_2;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "any-listen";
++  version = "0.7.0-beta.28";
++
++  src = fetchFromGitHub {
++    owner = "any-listen";
++    repo = "any-listen-desktop";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-IGb96chZ9tOMkUOIPbTMoyCDeEsV299paHRmNeW6I8w=";
++    fetchSubmodules = true;
++  };
++
++  sourceRoot = "source/any-listen";
++
++  patches = [
++    # Show the main window explicitly on initial Linux launch. Otherwise it can
++    # remain hidden until a second instance calls showWindow().
++    ./show-window-after-load.patch
++  ];
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    inherit pnpm;
++    fetcherVersion = 3;
++    sourceRoot = "source/any-listen";
++    hash = "sha256-vvkrTNM4sUJ5W9Mrcomkci7U0OZ116RMLju5zYvyBrQ=";
++  };
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    makeWrapper
++    nodejs-slim
++    pnpm
++    pnpmConfigHook
++  ];
++
++  strictDeps = true;
++
++  env = {
++    ELECTRON_OVERRIDE_DIST_PATH = "${electron}/libexec/electron";
++    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++  };
++
++  postPatch = ''
++    # fetchFromGitHub sources do not include a .git directory.
++    substituteInPlace packages/desktop/build-config/vite.config.ts \
++      --replace-fail "let isClean = !execSync('git status --porcelain').toString().trim()" \
++                     "let isClean = false"
++
++    # Disable the built-in automatic updater; updates are handled by Nix.
++    substituteInPlace packages/shared/common/defaultSetting.ts \
++      --replace-fail "'common.tryAutoUpdate': true" "'common.tryAutoUpdate': false"
++
++    substituteInPlace packages/desktop/src/app/index.ts \
++      --replace-fail "if (process.env.NODE_ENV === 'production') void startCheckUpdateTimeout()" \
++                     "if (false) void startCheckUpdateTimeout()"
++
++    substituteInPlace packages/desktop/build-config/build-pack.cjs \
++      --replace-fail "const options = {" "const options = {
++      electronDist: '${electron}/libexec/electron',
++      electronVersion: '${electron.version}',"
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    export ELECTRON_BUILDER_CACHE="$TMPDIR/electron-builder-cache"
++    for electronPackage in node_modules/electron packages/desktop/node_modules/electron; do
++      if [ -d "$electronPackage" ]; then
++        echo "electron" > "$electronPackage/path.txt"
++      fi
++    done
++
++    pnpm --offline -F @shared/scripts build:desktop:dir
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/bin" "$out/opt/${finalAttrs.pname}"
++    cp -r build/linux-unpacked/resources "$out/opt/${finalAttrs.pname}/"
++    rm -f "$out/opt/${finalAttrs.pname}/resources/app-update.yml"
++
++    makeWrapper ${lib.getExe electron} "$out/bin/any-listen" \
++      --inherit-argv0 \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
++      --add-flags "$out/opt/${finalAttrs.pname}/resources/app.asar" \
++      --add-flags "-dt" \
++      --add-flags ${lib.escapeShellArg commandLineArgs}
++
++    for icon in packages/desktop/resources/icons/*x*.png; do
++      size="''${icon##*/}"
++      size="''${size%.png}"
++      install -Dm444 "$icon" "$out/share/icons/hicolor/$size/apps/any-listen.png"
++    done
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      categories = [
++        "AudioVideo"
++        "Audio"
++        "Player"
++        "Music"
++      ];
++      comment = "Cross-platform private music playback service";
++      desktopName = "Any Listen";
++      exec = "any-listen %u";
++      genericName = "Music Player";
++      icon = "any-listen";
++      mimeTypes = [ "x-scheme-handler/anylisten" ];
++      name = "any-listen";
++      startupNotify = false;
++      startupWMClass = "any-listen";
++      terminal = false;
++      type = "Application";
++    })
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Cross-platform private music playback service";
++    homepage = "https://github.com/any-listen/any-listen-desktop";
++    changelog = "https://github.com/any-listen/any-listen-desktop/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.unfreeRedistributable;
++    maintainers = with lib.maintainers; [ msdone ];
++    mainProgram = "any-listen";
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++})
+diff --git a/pkgs/by-name/ay/any-listen/show-window-after-load.patch b/pkgs/by-name/ay/any-listen/show-window-after-load.patch
+new file mode 100644
+index 000000000000..888f79e8988d
+--- /dev/null
++++ b/pkgs/by-name/ay/any-listen/show-window-after-load.patch
+@@ -0,0 +1,23 @@
++diff --git a/packages/desktop/src/renderer/winMain/main.ts b/packages/desktop/src/renderer/winMain/main.ts
++index c6e7a7e..ad8c721 100644
++--- a/packages/desktop/src/renderer/winMain/main.ts
+++++ b/packages/desktop/src/renderer/winMain/main.ts
++@@ -126,6 +126,8 @@ export const createWindow = () => {
++   }
++   browserWindow = new BrowserWindow(options)
++ 
+++  winEvent()
+++
++   const winURL = import.meta.env.DEV
++     ? `http://localhost:${DEV_SERVER_PORTS['view-main']}`
++     : `file://${path.join(encodePath(__dirname), '../view-main/index.html')}`
++@@ -138,8 +140,8 @@ export const createWindow = () => {
++     )
++   }
++ 
++-  winEvent()
+++  showWindow()
++ 
++   if (appState.envParams.cmdParams.odt) handleOpenDevTools(browserWindow.webContents)
++ 
++   // browserWindow.webContents.openDevTools()
