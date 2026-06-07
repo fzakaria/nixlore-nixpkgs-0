@@ -1,29 +1,34 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.triton-bin: revisit cuda & rocm patching
-Date: Sat, 06 Jun 2026 23:04:00 +0000
-Message-ID: <504354.rc3368414769@nixpkgs.nixlore.dev>
-In-Reply-To: <504354.rc3012181527@nixpkgs.nixlore.dev>
-References: <504354@nixpkgs.nixlore.dev> <504354.rc3012181527@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2026 11:52:30 +0000
+Message-ID: <504354.c4642429637@nixpkgs.nixlore.dev>
+In-Reply-To: <504354@nixpkgs.nixlore.dev>
+References: <504354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504354#discussion_r3368414769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504354#issuecomment-4642429637
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/triton/bin.nix b/pkgs/development/python-modules/triton/bin.nix
-> @@ -37,11 +32,20 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> +    ''
-> +    # FileNotFoundError: [Errno 2] No such file or directory: '/sbin/ldconfig'
-> +    + ''
-> +      BACKENDS_DIR="$out/${python.sitePackages}/triton/backends"
-> +      substituteInPlace \
-> +        $BACKENDS_DIR/amd/driver.py \
-> +        $BACKENDS_DIR/nvidia/driver.py \
-> +        --replace-fail "/sbin/ldconfig" "${lib.getExe' glibc "ldconfig"}"
+## `nixpkgs-review` result
 
-Indeed, I refactored the patching.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I introduced a "breaking" change by gating the existing `ptxas` symlink creation under `config.cudaSupport`, which is more correct I think.
+Command: `nixpkgs-review pr 504354 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `f012a712b4576d41bccf8b4a791f581f7fd4c347`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.torch-bin
+- python313Packages.torchaudio-bin
+- python313Packages.torchvision-bin
+- python313Packages.triton-bin
+- python314Packages.torch-bin
+- python314Packages.torchaudio-bin
+- python314Packages.torchvision-bin
+- python314Packages.triton-bin
