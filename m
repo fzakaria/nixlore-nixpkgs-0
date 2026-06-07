@@ -1,47 +1,50 @@
-From: "Morgan Jones" <me@numin.it>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pony-corral: fix compile with 0.63+
-Date: Sun, 07 Jun 2026 02:11:42 +0000
-Message-ID: <529000.patch.3d14db37d5cf@nixpkgs.nixlore.dev>
-In-Reply-To: <529000@nixpkgs.nixlore.dev>
-References: <529000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.cccolutils: migrate to pyproject
+Date: Sun, 07 Jun 2026 02:20:51 +0000
+Message-ID: <529001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529000/commits/3d14db37d5cfc5a5f1bd6d2521beee1417bd1a07
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529001
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2de3b61a68eeb9ada9398420c389d6c1b842eb44)
----
- pkgs/by-name/po/pony-corral/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+- #515974 (Part Of)
 
-diff --git a/pkgs/by-name/po/pony-corral/package.nix b/pkgs/by-name/po/pony-corral/package.nix
-index 20693eae01a2..fa452718a743 100644
---- a/pkgs/by-name/po/pony-corral/package.nix
-+++ b/pkgs/by-name/po/pony-corral/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   ponyc,
-   nix-update-script,
- }:
-@@ -17,6 +18,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-WblwyUm7mTdh3GvuSvO9bW6txbJeSS4qrvP4TeYk1uw=";
-   };
- 
-+  patches = [
-+    # Should be in the next release, fixes compile on newer versions
-+    (fetchpatch {
-+      url = "https://github.com/ponylang/corral/commit/10b85e36e5c7ec4503ecb80ff51aa2342e459805.patch";
-+      hash = "sha256-wDvoW1t/F3ieNlwS+HtxVzhlFX4TDTbAnxJnJnsCvtc=";
-+      includes = [ "corral/semver/version/compare_versions.pony" ];
-+    })
-+  ];
-+
-   env.arch =
-     if stdenv.hostPlatform.isx86_64 then
-       "x86-64"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529001
+base-commit: ab66dd3a5115fec434f306c0ae0eb138e866b5af
