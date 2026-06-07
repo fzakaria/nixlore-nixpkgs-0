@@ -1,13 +1,13 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paratest: 7.22.4 -> 7.23.0
-Date: Sun, 07 Jun 2026 04:40:56 +0000
-Message-ID: <529011.c4641437374@nixpkgs.nixlore.dev>
-In-Reply-To: <529011@nixpkgs.nixlore.dev>
-References: <529011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] repath-studio: 0.4.14 -> 0.4.15
+Date: Sun, 07 Jun 2026 04:56:28 +0000
+Message-ID: <529013.c4641468975@nixpkgs.nixlore.dev>
+In-Reply-To: <529013@nixpkgs.nixlore.dev>
+References: <529013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529011#issuecomment-4641437374
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529013#issuecomment-4641468975
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
