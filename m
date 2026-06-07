@@ -1,50 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exploitdb: 2026-06-02 -> 2026-06-06
-Date: Sun, 07 Jun 2026 21:54:31 +0000
-Message-ID: <529271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exploitdb: 2026-06-02 -> 2026-06-06
+Date: Sun, 07 Jun 2026 21:54:32 +0000
+Message-ID: <529271.patch.541d80ec7735@nixpkgs.nixlore.dev>
+In-Reply-To: <529271@nixpkgs.nixlore.dev>
+References: <529271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529271/commits/541d80ec7735bebd97960a939bebb543c2bfc144
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/2026-06-02...2026-06-06
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529271
-base-commit: 59ffefb36937b524d716ee9b0cadde1b8885532b
+ pkgs/by-name/ex/exploitdb/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
+index ba8278723719..ff1dae6d81ec 100644
+--- a/pkgs/by-name/ex/exploitdb/package.nix
++++ b/pkgs/by-name/ex/exploitdb/package.nix
+@@ -6,13 +6,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "exploitdb";
+-  version = "2026-06-02";
++  version = "2026-06-06";
+ 
+   src = fetchFromGitLab {
+     owner = "exploit-database";
+     repo = "exploitdb";
+     tag = finalAttrs.version;
+-    hash = "sha256-vqdK4/AuBpanZooM/PHQLZzOfR0z44BGq1vmyiFwV/I=";
++    hash = "sha256-UoRwDDesvmiVefGXD7aFQSo49IweT7LRPFcDLNkKmvk=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
