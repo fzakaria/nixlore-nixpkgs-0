@@ -1,33 +1,29 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.visualjj.visualjj: set `__structuredAttrs` & `strictDeps`
-Date: Sun, 07 Jun 2026 22:53:18 +0000
-Message-ID: <529301.patch.26ff07f48630@nixpkgs.nixlore.dev>
-In-Reply-To: <529301@nixpkgs.nixlore.dev>
-References: <529301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atheme: 7.2.12-unstable-2026-05-12 -> 7.2.12-unstable-2026-06-06
+Date: Sun, 07 Jun 2026 22:54:26 +0000
+Message-ID: <529298.c4644344756@nixpkgs.nixlore.dev>
+In-Reply-To: <529298@nixpkgs.nixlore.dev>
+References: <529298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529301/commits/26ff07f486309180318c70d48064842a35bba358
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529298#issuecomment-4644344756
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix store make-content-addressed` gives the same output
----
- .../editors/vscode/extensions/visualjj.visualjj/default.nix    | 3 +++
- 1 file changed, 3 insertions(+)
+@leo60228 wants to merge this PR.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-index 1951f191bd20..00aaa8b46c06 100644
---- a/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/visualjj.visualjj/default.nix
-@@ -37,6 +37,9 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     // sources.${stdenvNoCC.hostPlatform.system}
-       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     autoPatchelfHook
-   ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: leo60228 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: leo60228 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
