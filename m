@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mprocs: 0.9.2 -> 0.9.6
-Date: Sun, 07 Jun 2026 11:27:37 +0000
-Message-ID: <529060.merged.1780831657@nixpkgs.nixlore.dev>
-In-Reply-To: <529060@nixpkgs.nixlore.dev>
-References: <529060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] ultrastar-creator: 2019-04-23 -> 1.3.1
+Date: Sun, 07 Jun 2026 11:31:30 +0000
+Message-ID: <529108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529060
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529108
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 467a10697c3290a1d735fe697d9f06da8a6db8bc.
+Bot-based backport to `release-26.05`, triggered by a label in #513789.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529108
+base-commit: 945d16d1d061e9ec9ce5f646844eff14163d1882
