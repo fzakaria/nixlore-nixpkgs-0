@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests/caddy: drop `withPlugins` test path
-Date: Sun, 07 Jun 2026 20:22:40 +0000
-Message-ID: <524860.c4643995903@nixpkgs.nixlore.dev>
-In-Reply-To: <524860@nixpkgs.nixlore.dev>
-References: <524860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqxp: 0.0.2 -> 0.0.3
+Date: Sun, 07 Jun 2026 22:25:26 +0000
+Message-ID: <524669.merged.1780871126@nixpkgs.nixlore.dev>
+In-Reply-To: <524669@nixpkgs.nixlore.dev>
+References: <524669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524860#issuecomment-4643995903
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524669
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, you'll need to rebase.
+Merged into master as ee1fa8f120e772a6a01593474ef204141c752f1b.
