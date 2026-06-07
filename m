@@ -1,17 +1,19 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipx: 1.8.0 -> 1.14.0, fix, clean
-Date: Sun, 07 Jun 2026 22:06:27 +0000
-Message-ID: <526458.rc3370162539@nixpkgs.nixlore.dev>
-In-Reply-To: <526458.rc3370092665@nixpkgs.nixlore.dev>
-References: <526458@nixpkgs.nixlore.dev> <526458.rc3370092665@nixpkgs.nixlore.dev>
+Subject: Re: nixos/programs/ssh: unable to use libykcs11.so or opensc-pkcs11.so since NixOS 26.05
+Date: Sun, 07 Jun 2026 22:18:05 +0000
+Message-ID: <526515.c4644269063@nixpkgs.nixlore.dev>
+In-Reply-To: <526515@nixpkgs.nixlore.dev>
+References: <526515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526458#discussion_r3370162539
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526515#issuecomment-4644269063
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pipx/default.nix b/pkgs/development/python-modules/pipx/default.nix
+One possibility is that we need to actually add a patch to OpenSSH that we dropped for 10.3. Can you get around this by tweaking this line to unconditionally apply these patches, or do those fail to apply?
 
-done, thanks
+https://github.com/NixOS/nixpkgs/blob/nixos-26.05/pkgs%2Ftools%2Fnetworking%2Fopenssh%2Fcommon.nix#L75
+
+I think some of them will fail to apply because they got picked upstream, but it's possible some may have not ended up in tree for 10.3, considering that happened with 10.2.
