@@ -1,122 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] postsrsd: 2.0.11 -> 2.2.7
-Date: Sun, 07 Jun 2026 19:19:03 +0000
-Message-ID: <529230.patch.9986a19f6c4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] postrsd: adopt
+Date: Sun, 07 Jun 2026 19:19:04 +0000
+Message-ID: <529230.patch.5fd7b6365b82@nixpkgs.nixlore.dev>
 In-Reply-To: <529230@nixpkgs.nixlore.dev>
 References: <529230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529230/commits/9986a19f6c4ba8eaa7aa54782b99e374350122da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529230/commits/5fd7b6365b82b2a44676d519386bf6e7172cf25c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/roehling/postsrsd/blob/2.2.7/CHANGELOG.rst
 ---
- nixos/modules/services/mail/postsrsd.nix | 12 +++++++++---
- pkgs/by-name/po/postsrsd/package.nix     | 24 +++++++++---------------
- 2 files changed, 18 insertions(+), 18 deletions(-)
+ pkgs/by-name/po/postsrsd/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/mail/postsrsd.nix b/nixos/modules/services/mail/postsrsd.nix
-index dac11fdea236..9cf435e4893a 100644
---- a/nixos/modules/services/mail/postsrsd.nix
-+++ b/nixos/modules/services/mail/postsrsd.nix
-@@ -281,7 +281,7 @@ in
-       environment.etc."postsrsd.conf".source = configFile;
- 
-       systemd.services.postsrsd = {
--        description = "PostSRSd SRS rewriting server";
-+        description = "Sender Rewriting Scheme daemon for Postfix";
-         after = [
-           "network.target"
-           "postsrsd-generate-secrets.service"
-@@ -289,14 +289,20 @@ in
-         before = [ "postfix.service" ];
-         wantedBy = [ "multi-user.target" ];
-         requires = [ "postsrsd-generate-secrets.service" ];
--        restartTriggers = [ configFile ];
-+        reloadTriggers = [ configFile ];
- 
-         serviceConfig = {
-+          Type = "notify-reload";
-           ExecStart = utils.escapeSystemdExecArgs [
-             (lib.getExe cfg.package)
-             "-C"
-             "/etc/postsrsd.conf"
-           ];
-+          ExecReload = toString [
-+            (lib.getExe' pkgs.coreutils "kill")
-+            "-SIGHUP"
-+            "$MAINPID"
-+          ];
-           User = cfg.user;
-           Group = cfg.group;
-           RuntimeDirectory = "postsrsd";
-@@ -319,7 +325,7 @@ in
-           ProtectKernelModules = true;
-           ProtectKernelTunables = true;
-           ProtectSystem = "strict";
--          ProtectProc = "invisible";
-+          ProtectProc = "noaccess";
-           ProcSubset = "pid";
-           RemoveIPC = true;
-           RestrictAddressFamilies =
 diff --git a/pkgs/by-name/po/postsrsd/package.nix b/pkgs/by-name/po/postsrsd/package.nix
-index 1721a5018c10..bca74e3c5139 100644
+index bca74e3c5139..2cfdf214d631 100644
 --- a/pkgs/by-name/po/postsrsd/package.nix
 +++ b/pkgs/by-name/po/postsrsd/package.nix
-@@ -1,37 +1,30 @@
- {
-+  cmake,
-+  fetchFromGitHub,
-   lib,
-   libconfuse,
-   stdenv,
--  fetchFromGitHub,
--  cmake,
--  help2man,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "postsrsd";
--  version = "2.0.11";
-+  version = "2.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "roehling";
-     repo = "postsrsd";
--    rev = finalAttrs.version;
--    sha256 = "sha256-Q7tXCd2Mz3WIGnIrbb8mfgT7fcmtVS4EtF0ztYmEsmM=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-xBVkhhnLBzCaMFrYze+MdHDJQPJefQdr6jJDTVmN1dU=";
-   };
- 
-   cmakeFlags = [
--    "-DGENERATE_SRS_SECRET=OFF"
--    "-DINIT_FLAVOR=systemd"
--    "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS"
--    "-DINSTALL_SYSTEMD_SERVICE=OFF"
-+    (lib.cmakeBool "GENERATE_SRS_SECRET" false)
-+    (lib.cmakeBool "INSTALL_SYSTEMD_SERVICE" false)
-+    (lib.cmakeFeature "FETCHCONTENT_TRY_FIND_PACKAGE_MODE" "ALWAYS")
-   ];
- 
--  preConfigure = ''
--    sed -i "s,\"/etc\",\"$out/etc\",g" CMakeLists.txt
--  '';
--
-   nativeBuildInputs = [
-     cmake
--    help2man
-   ];
- 
-   buildInputs = [
-@@ -39,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   meta = {
-+    changelog = "https://github.com/roehling/postsrsd/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-     homepage = "https://github.com/roehling/postsrsd";
-     description = "Postfix Sender Rewriting Scheme daemon";
+@@ -38,6 +38,6 @@ stdenv.mkDerivation (finalAttrs: {
      mainProgram = "postsrsd";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.all;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.hexa ];
+   };
+ })
