@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] antidote: 1.10.3 -> 2.1.0
-Date: Sun, 07 Jun 2026 23:56:35 +0000
-Message-ID: <529329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] antidote: 1.10.3 -> 2.1.0
+Date: Sun, 07 Jun 2026 23:56:36 +0000
+Message-ID: <529329.patch.bae791be8144@nixpkgs.nixlore.dev>
+In-Reply-To: <529329@nixpkgs.nixlore.dev>
+References: <529329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529329/commits/bae791be81441ee5b16ea193abd41a9ff51aff09
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #502945.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit dec9f2e927be57c6b9468795731de07e50ee282f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529329
-base-commit: 46f8fec8e1f4c6a8c422cb4ba85da10a4574e5ee
+ pkgs/by-name/an/antidote/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/an/antidote/package.nix b/pkgs/by-name/an/antidote/package.nix
+index f18d2d82749a..1783a488dfee 100644
+--- a/pkgs/by-name/an/antidote/package.nix
++++ b/pkgs/by-name/an/antidote/package.nix
+@@ -5,14 +5,14 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.10.3";
++  version = "2.1.0";
+   pname = "antidote";
+ 
+   src = fetchFromGitHub {
+     owner = "mattmc3";
+     repo = "antidote";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ur/6uXjXGUhf98DlWn63RvaeQOjColttZ4Wcj+4JJkE=";
++    hash = "sha256-cLgfRprMuMl+yH5GtgOxP51pKReGebxKynzbvR8XlI0=";
+   };
+ 
+   dontPatch = true;
