@@ -1,29 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-tube: 1.7.1 -> 1.7.2
-Date: Sun, 07 Jun 2026 13:30:07 +0000
-Message-ID: <529116.c4642814633@nixpkgs.nixlore.dev>
-In-Reply-To: <529116@nixpkgs.nixlore.dev>
-References: <529116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delineate: 0.1.1 -> 0.1.2
+Date: Sun, 07 Jun 2026 13:32:16 +0000
+Message-ID: <529109.r4445167341@nixpkgs.nixlore.dev>
+In-Reply-To: <529109@nixpkgs.nixlore.dev>
+References: <529109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529116#issuecomment-4642814633
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529109#pullrequestreview-4445167341
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@theCapypara wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: theCapypara is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: theCapypara is a maintainer of all touched packages on the master branch.
+@NixOS/nixpkgs-merge-bot merge
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529109`
+Commit: `3c2f4fef323c44277ed52fedab12d4243b2b7917`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- delineate
+
+Reviewed-by: nekowinston <nekowinston@users.noreply.github.com>
