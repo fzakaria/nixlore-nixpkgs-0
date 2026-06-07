@@ -1,24 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deltachat-desktop: use pnpm_10
-Date: Sun, 07 Jun 2026 23:52:14 +0000
-Message-ID: <529291.rc3370300691@nixpkgs.nixlore.dev>
-In-Reply-To: <529291.rc3370218650@nixpkgs.nixlore.dev>
-References: <529291@nixpkgs.nixlore.dev> <529291.rc3370218650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yabai: disable parallel building
+Date: Sun, 07 Jun 2026 23:54:23 +0000
+Message-ID: <529326.c4644479604@nixpkgs.nixlore.dev>
+In-Reply-To: <529326@nixpkgs.nixlore.dev>
+References: <529326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529291#discussion_r3370300691
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529326#issuecomment-4644479604
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deltachat-desktop/package.nix b/pkgs/by-name/de/deltachat-desktop/package.nix
-> @@ -49,18 +50,20 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    pnpmDeps = fetchPnpmDeps {
->      inherit (finalAttrs) pname version src;
-> -    pnpm = pnpm_9;
-> +    pnpm = pnpm_10;
->      fetcherVersion = 3;
+## `nixpkgs-review` result
 
-So how are people supposed to know a new version exists? Afaik not even a warning is printed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529326`
+Commit: `3e76a1b13ed20dba86e306c3b8d20a82559bc0ff`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yabai
