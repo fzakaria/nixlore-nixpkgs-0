@@ -1,35 +1,448 @@
 From: "Mihir Patankar" <mpatankar06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add mpatankar6
-Date: Sun, 07 Jun 2026 16:02:00 +0000
-Message-ID: <529177.patch.466e6b1e3d3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bob-shell: init at 1.0.4
+Date: Sun, 07 Jun 2026 16:02:01 +0000
+Message-ID: <529177.patch.8039f9b04be4@nixpkgs.nixlore.dev>
 In-Reply-To: <529177@nixpkgs.nixlore.dev>
 References: <529177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529177/commits/466e6b1e3d3a9db6a4ed05a4d328377151cb226a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529177/commits/8039f9b04be473aaf3b1dfde96e393d3755b9615
 X-GitHub-Login: mpatankar6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/bo/bob-shell/package-lock.json | 372 ++++++++++++++++++++
+ pkgs/by-name/bo/bob-shell/package.nix       |  43 +++
+ 2 files changed, 415 insertions(+)
+ create mode 100644 pkgs/by-name/bo/bob-shell/package-lock.json
+ create mode 100644 pkgs/by-name/bo/bob-shell/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 59fe70cb9843..cd130f7a2138 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18559,6 +18559,12 @@
-     matrix = "@motiejus:jakstys.lt";
-     name = "Motiejus Jakštys";
-   };
-+  mpatankar6 = {
-+    email = "mihir@mihirpatankar.com";
-+    github = "mpatankar6";
-+    githubId = 31748962;
-+    name = "Mihir Patankar";
+diff --git a/pkgs/by-name/bo/bob-shell/package-lock.json b/pkgs/by-name/bo/bob-shell/package-lock.json
+new file mode 100644
+index 000000000000..e4ebe489e683
+--- /dev/null
++++ b/pkgs/by-name/bo/bob-shell/package-lock.json
+@@ -0,0 +1,372 @@
++{
++  "name": "bobshell",
++  "version": "1.0.4",
++  "lockfileVersion": 3,
++  "requires": true,
++  "packages": {
++    "": {
++      "name": "bobshell",
++      "version": "1.0.4",
++      "dependencies": {
++        "pdf-parse": "2.4.5"
++      },
++      "bin": {
++        "bob": "bundle/bob.js"
++      },
++      "engines": {
++        "node": ">=20.0.0"
++      },
++      "optionalDependencies": {
++        "@lydell/node-pty": "1.1.0",
++        "@lydell/node-pty-darwin-arm64": "1.1.0",
++        "@lydell/node-pty-darwin-x64": "1.1.0",
++        "@lydell/node-pty-linux-x64": "1.1.0",
++        "@lydell/node-pty-win32-arm64": "1.1.0",
++        "@lydell/node-pty-win32-x64": "1.1.0",
++        "node-pty": "1.0.0"
++      }
++    },
++    "node_modules/@lydell/node-pty": {
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@lydell/node-pty/-/node-pty-1.1.0.tgz",
++      "integrity": "sha512-VDD8LtlMTOrPKWMXUAcB9+LTktzuunqrMwkYR1DMRBkS6LQrCt+0/Ws1o2rMml/n3guePpS7cxhHF7Nm5K4iMw==",
++      "license": "MIT",
++      "optional": true,
++      "optionalDependencies": {
++        "@lydell/node-pty-darwin-arm64": "1.1.0",
++        "@lydell/node-pty-darwin-x64": "1.1.0",
++        "@lydell/node-pty-linux-arm64": "1.1.0",
++        "@lydell/node-pty-linux-x64": "1.1.0",
++        "@lydell/node-pty-win32-arm64": "1.1.0",
++        "@lydell/node-pty-win32-x64": "1.1.0"
++      }
++    },
++    "node_modules/@lydell/node-pty-darwin-arm64": {
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@lydell/node-pty-darwin-arm64/-/node-pty-darwin-arm64-1.1.0.tgz",
++      "integrity": "sha512-7kFD+owAA61qmhJCtoMbqj3Uvff3YHDiU+4on5F2vQdcMI3MuwGi7dM6MkFG/yuzpw8LF2xULpL71tOPUfxs0w==",
++      "cpu": [
++        "arm64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "darwin"
++      ]
++    },
++    "node_modules/@lydell/node-pty-darwin-x64": {
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@lydell/node-pty-darwin-x64/-/node-pty-darwin-x64-1.1.0.tgz",
++      "integrity": "sha512-XZdvqj5FjAMjH8bdp0YfaZjur5DrCIDD1VYiE9EkkYVMDQqRUPHYV3U8BVEQVT9hYfjmpr7dNaELF2KyISWSNA==",
++      "cpu": [
++        "x64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "darwin"
++      ]
++    },
++    "node_modules/@lydell/node-pty-linux-arm64": {
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@lydell/node-pty-linux-arm64/-/node-pty-linux-arm64-1.1.0.tgz",
++      "integrity": "sha512-yyDBmalCfHpLiQMT2zyLcqL2Fay4Xy7rIs8GH4dqKLnEviMvPGOK7LADVkKAsbsyXBSISL3Lt1m1MtxhPH6ckg==",
++      "cpu": [
++        "arm64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ]
++    },
++    "node_modules/@lydell/node-pty-linux-x64": {
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@lydell/node-pty-linux-x64/-/node-pty-linux-x64-1.1.0.tgz",
++      "integrity": "sha512-NcNqRTD14QT+vXcEuqSSvmWY+0+WUBn2uRE8EN0zKtDpIEr9d+YiFj16Uqds6QfcLCHfZmC+Ls7YzwTaqDnanA==",
++      "cpu": [
++        "x64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ]
++    },
++    "node_modules/@lydell/node-pty-win32-arm64": {
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@lydell/node-pty-win32-arm64/-/node-pty-win32-arm64-1.1.0.tgz",
++      "integrity": "sha512-JOMbCou+0fA7d/m97faIIfIU0jOv8sn2OR7tI45u3AmldKoKoLP8zHY6SAvDDnI3fccO1R2HeR1doVjpS7HM0w==",
++      "cpu": [
++        "arm64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "win32"
++      ]
++    },
++    "node_modules/@lydell/node-pty-win32-x64": {
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@lydell/node-pty-win32-x64/-/node-pty-win32-x64-1.1.0.tgz",
++      "integrity": "sha512-3N56BZ+WDFnUMYRtsrr7Ky2mhWGl9xXcyqR6cexfuCqcz9RNWL+KoXRv/nZylY5dYaXkft4JaR1uVu+roiZDAw==",
++      "cpu": [
++        "x64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "win32"
++      ]
++    },
++    "node_modules/@napi-rs/canvas": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas/-/canvas-0.1.80.tgz",
++      "integrity": "sha512-DxuT1ClnIPts1kQx8FBmkk4BQDTfI5kIzywAaMjQSXfNnra5UFU9PwurXrl+Je3bJ6BGsp/zmshVVFbCmyI+ww==",
++      "license": "MIT",
++      "workspaces": [
++        "e2e/*"
++      ],
++      "engines": {
++        "node": ">= 10"
++      },
++      "optionalDependencies": {
++        "@napi-rs/canvas-android-arm64": "0.1.80",
++        "@napi-rs/canvas-darwin-arm64": "0.1.80",
++        "@napi-rs/canvas-darwin-x64": "0.1.80",
++        "@napi-rs/canvas-linux-arm-gnueabihf": "0.1.80",
++        "@napi-rs/canvas-linux-arm64-gnu": "0.1.80",
++        "@napi-rs/canvas-linux-arm64-musl": "0.1.80",
++        "@napi-rs/canvas-linux-riscv64-gnu": "0.1.80",
++        "@napi-rs/canvas-linux-x64-gnu": "0.1.80",
++        "@napi-rs/canvas-linux-x64-musl": "0.1.80",
++        "@napi-rs/canvas-win32-x64-msvc": "0.1.80"
++      }
++    },
++    "node_modules/@napi-rs/canvas-android-arm64": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-android-arm64/-/canvas-android-arm64-0.1.80.tgz",
++      "integrity": "sha512-sk7xhN/MoXeuExlggf91pNziBxLPVUqF2CAVnB57KLG/pz7+U5TKG8eXdc3pm0d7Od0WreB6ZKLj37sX9muGOQ==",
++      "cpu": [
++        "arm64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "android"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/@napi-rs/canvas-darwin-arm64": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-darwin-arm64/-/canvas-darwin-arm64-0.1.80.tgz",
++      "integrity": "sha512-O64APRTXRUiAz0P8gErkfEr3lipLJgM6pjATwavZ22ebhjYl/SUbpgM0xcWPQBNMP1n29afAC/Us5PX1vg+JNQ==",
++      "cpu": [
++        "arm64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "darwin"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/@napi-rs/canvas-darwin-x64": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-darwin-x64/-/canvas-darwin-x64-0.1.80.tgz",
++      "integrity": "sha512-FqqSU7qFce0Cp3pwnTjVkKjjOtxMqRe6lmINxpIZYaZNnVI0H5FtsaraZJ36SiTHNjZlUB69/HhxNDT1Aaa9vA==",
++      "cpu": [
++        "x64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "darwin"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-arm-gnueabihf": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm-gnueabihf/-/canvas-linux-arm-gnueabihf-0.1.80.tgz",
++      "integrity": "sha512-eyWz0ddBDQc7/JbAtY4OtZ5SpK8tR4JsCYEZjCE3dI8pqoWUC8oMwYSBGCYfsx2w47cQgQCgMVRVTFiiO38hHQ==",
++      "cpu": [
++        "arm"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-arm64-gnu": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-gnu/-/canvas-linux-arm64-gnu-0.1.80.tgz",
++      "integrity": "sha512-qwA63t8A86bnxhuA/GwOkK3jvb+XTQaTiVML0vAWoHyoZYTjNs7BzoOONDgTnNtr8/yHrq64XXzUoLqDzU+Uuw==",
++      "cpu": [
++        "arm64"
++      ],
++      "libc": [
++        "glibc"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-arm64-musl": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-musl/-/canvas-linux-arm64-musl-0.1.80.tgz",
++      "integrity": "sha512-1XbCOz/ymhj24lFaIXtWnwv/6eFHXDrjP0jYkc6iHQ9q8oXKzUX1Lc6bu+wuGiLhGh2GS/2JlfORC5ZcXimRcg==",
++      "cpu": [
++        "arm64"
++      ],
++      "libc": [
++        "musl"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-riscv64-gnu": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-riscv64-gnu/-/canvas-linux-riscv64-gnu-0.1.80.tgz",
++      "integrity": "sha512-XTzR125w5ZMs0lJcxRlS1K3P5RaZ9RmUsPtd1uGt+EfDyYMu4c6SEROYsxyatbbu/2+lPe7MPHOO/0a0x7L/gw==",
++      "cpu": [
++        "riscv64"
++      ],
++      "libc": [
++        "glibc"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-x64-gnu": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-x64-gnu/-/canvas-linux-x64-gnu-0.1.80.tgz",
++      "integrity": "sha512-BeXAmhKg1kX3UCrJsYbdQd3hIMDH/K6HnP/pG2LuITaXhXBiNdh//TVVVVCBbJzVQaV5gK/4ZOCMrQW9mvuTqA==",
++      "cpu": [
++        "x64"
++      ],
++      "libc": [
++        "glibc"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-x64-musl": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-x64-musl/-/canvas-linux-x64-musl-0.1.80.tgz",
++      "integrity": "sha512-x0XvZWdHbkgdgucJsRxprX/4o4sEed7qo9rCQA9ugiS9qE2QvP0RIiEugtZhfLH3cyI+jIRFJHV4Fuz+1BHHMg==",
++      "cpu": [
++        "x64"
++      ],
++      "libc": [
++        "musl"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/@napi-rs/canvas-win32-x64-msvc": {
++      "version": "0.1.80",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-0.1.80.tgz",
++      "integrity": "sha512-Z8jPsM6df5V8B1HrCHB05+bDiCxjE9QA//3YrkKIdVDEwn5RKaqOxCJDRJkl48cJbylcrJbW4HxZbTte8juuPg==",
++      "cpu": [
++        "x64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "win32"
++      ],
++      "engines": {
++        "node": ">= 10"
++      }
++    },
++    "node_modules/nan": {
++      "version": "2.27.0",
++      "resolved": "https://registry.npmjs.org/nan/-/nan-2.27.0.tgz",
++      "integrity": "sha512-hC+0LidcL3XE4rp1C4H54KujgXKzbfyTngZTwBByQxsOxCEKZT0MPQ4hOKUH2jU1OYstqdDH4onyHPDzcV0XdQ==",
++      "license": "MIT",
++      "optional": true
++    },
++    "node_modules/node-pty": {
++      "version": "1.0.0",
++      "resolved": "https://registry.npmjs.org/node-pty/-/node-pty-1.0.0.tgz",
++      "integrity": "sha512-wtBMWWS7dFZm/VgqElrTvtfMq4GzJ6+edFI0Y0zyzygUSZMgZdraDUMUhCIvkjhJjme15qWmbyJbtAx4ot4uZA==",
++      "hasInstallScript": true,
++      "license": "MIT",
++      "optional": true,
++      "dependencies": {
++        "nan": "^2.17.0"
++      }
++    },
++    "node_modules/pdf-parse": {
++      "version": "2.4.5",
++      "resolved": "https://registry.npmjs.org/pdf-parse/-/pdf-parse-2.4.5.tgz",
++      "integrity": "sha512-mHU89HGh7v+4u2ubfnevJ03lmPgQ5WU4CxAVmTSh/sxVTEDYd1er/dKS/A6vg77NX47KTEoihq8jZBLr8Cxuwg==",
++      "license": "Apache-2.0",
++      "dependencies": {
++        "@napi-rs/canvas": "0.1.80",
++        "pdfjs-dist": "5.4.296"
++      },
++      "bin": {
++        "pdf-parse": "bin/cli.mjs"
++      },
++      "engines": {
++        "node": ">=20.16.0 <21 || >=22.3.0"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/mehmet-kozan"
++      }
++    },
++    "node_modules/pdfjs-dist": {
++      "version": "5.4.296",
++      "resolved": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-5.4.296.tgz",
++      "integrity": "sha512-DlOzet0HO7OEnmUmB6wWGJrrdvbyJKftI1bhMitK7O2N8W2gc757yyYBbINy9IDafXAV9wmKr9t7xsTaNKRG5Q==",
++      "license": "Apache-2.0",
++      "engines": {
++        "node": ">=20.16.0 || >=22.3.0"
++      },
++      "optionalDependencies": {
++        "@napi-rs/canvas": "^0.1.80"
++      }
++    }
++  }
++}
+diff --git a/pkgs/by-name/bo/bob-shell/package.nix b/pkgs/by-name/bo/bob-shell/package.nix
+new file mode 100644
+index 000000000000..61dc795ee2ee
+--- /dev/null
++++ b/pkgs/by-name/bo/bob-shell/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  fetchzip,
++  buildNpmPackage,
++  versionCheckHook,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "bob-shell";
++  version = "1.0.4";
++  __structuredAttrs = true;
++
++  src = fetchzip {
++    url = "https://s3.us-south.cloud-object-storage.appdomain.cloud/bob-shell/bobshell-1.0.4.tgz";
++    hash = "sha256-7oWbx7MJbnm4ieb/oems18XiYg0hfAf1G9VReLKpnNs=";
 +  };
-   mpcsh = {
-     email = "m@mpc.sh";
-     github = "mpcsh";
++
++  postPatch = ''
++    cp ${./package-lock.json} package-lock.json
++  '';
++  npmDepsHash = "sha256-iHo7rhMn0R7yvgh2LXUF5o7rslds7CZLQH8xPgpV/Q8=";
++
++  dontNpmBuild = true;
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  meta = {
++    description = "Agentic coding tool for terminal-driven development workflows";
++    longDescription = ''
++      IBM Bob is an AI SDLC (Software Development Lifecycle) partner that augments
++      your existing workflows and helps you work confidently with real codebases.
++    '';
++    homepage = "https://bob.ibm.com/docs/shell";
++    downloadPage = "https://bob.ibm.com/download?bob=shell";
++    changelog = "https://bob.ibm.com/docs/shell/changelog";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [
++      mpatankar6
++    ];
++    mainProgram = "bob";
++  };
++})
