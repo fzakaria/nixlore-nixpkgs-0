@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] librepods: 0.2.0 -> 0.2.5
-Date: Sun, 07 Jun 2026 20:36:34 +0000
-Message-ID: <529248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librepods: 0.2.0 -> 0.2.5
+Date: Sun, 07 Jun 2026 20:36:35 +0000
+Message-ID: <529248.patch.aa1625de35e6@nixpkgs.nixlore.dev>
+In-Reply-To: <529248@nixpkgs.nixlore.dev>
+References: <529248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529248/commits/aa1625de35e6d72cc1e6eae8545d474d7b8878d4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #528229.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 868ea216987db170a5acc8138636d9ee054f78a5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529248
-base-commit: dd09b649b40cd4a81828527f075cc1e1d8dddbfb
+ pkgs/by-name/li/librepods/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
+index 4ac898aff051..180d130f621a 100644
+--- a/pkgs/by-name/li/librepods/package.nix
++++ b/pkgs/by-name/li/librepods/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "librepods";
+-  version = "0.2.0";
++  version = "0.2.5";
+ 
+   src = fetchFromGitHub {
+     owner = "kavishdevar";
+     repo = "librepods";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nLRbVnm+4jr7yH6e/BsygkC4kOx1PJNy6jU5ioe2c54=";
++    hash = "sha256-6l1WjwjDbv5e3tDaWo9+XSEjr9ge/hKysIkeUqyiO4U=";
+   };
+ 
+   sourceRoot = "source/linux";
