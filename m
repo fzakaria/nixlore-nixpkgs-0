@@ -1,200 +1,52 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.daphne: 4.2.1 -> 4.2.2
-Date: Sun, 07 Jun 2026 11:48:10 +0000
-Message-ID: <529098.c4642417108@nixpkgs.nixlore.dev>
-In-Reply-To: <529098@nixpkgs.nixlore.dev>
-References: <529098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixosTests.systemd-initrd-luks-{fido2,unl0kr}: fix failing LUKS tests
+Date: Sun, 07 Jun 2026 11:53:42 +0000
+Message-ID: <529111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529098#issuecomment-4642417108
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529111
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The fido2 test was missed in b13891782fdec1b72e1e9ab4f86fce1638f20203 (it was disabled at the time because canokey-qemu was broken) and started hanging once b5611f96b6e1be1bf94165b3acd3bf49970a4c56 dropped the systemd patch that made `autoFormat` work on empty LUKS volumes.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+The unl0kr test had a stray indent from b7e08105608ebfff482d85c99226b0620429150c that broke the test driver type check.
 
-Command: `nixpkgs-review pr 529098`
-Commit: [`96e401b2b780e6a8304b2bb4f0bdf6792b5d045c`](https://github.com/NixOS/nixpkgs/commit/96e401b2b780e6a8304b2bb4f0bdf6792b5d045c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96e401b2b780e6a8304b2bb4f0bdf6792b5d045c..pull/529098/head))
-Merge: [`4d4c1aec556c10c1e1518bdd5a6a3b3f756dc18a`](https://github.com/NixOS/nixpkgs/commit/4d4c1aec556c10c1e1518bdd5a6a3b3f756dc18a)
+## Things done
 
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27091394255
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :fast_forward: 1 package marked as broken and skipped:
-
-- netbox_4_4
-
-  :x: 41 packages failed to build:
-
-- authentik
-- froide
-- froide-govplan
-- netbox (netbox_4_5)
-- netboxPlugins.netbox-attachments (python313Packages.netbox-attachments)
-- netboxPlugins.netbox-bgp (python313Packages.netbox-bgp)
-- netboxPlugins.netbox-config-backup
-- netboxPlugins.netbox-contract (python313Packages.netbox-contract)
-- netboxPlugins.netbox-custom-objects
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-documents (python313Packages.netbox-documents)
-- netboxPlugins.netbox-floorplan-plugin (python313Packages.netbox-floorplan-plugin)
-- netboxPlugins.netbox-interface-synchronization (python313Packages.netbox-interface-synchronization)
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-napalm-plugin (python313Packages.netbox-napalm-plugin)
-- netboxPlugins.netbox-plugin-prometheus-sd (python313Packages.netbox-plugin-prometheus-sd)
-- netboxPlugins.netbox-qrcode (python313Packages.netbox-qrcode)
-- netboxPlugins.netbox-reorder-rack (python313Packages.netbox-reorder-rack)
-- netboxPlugins.netbox-routing (python313Packages.netbox-routing)
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-security
-- netboxPlugins.netbox-topology-views (python313Packages.netbox-topology-views)
-- paperless-ngx
-- python313Packages.channels
-- python313Packages.channels-redis
-- python313Packages.daphne
-- python313Packages.strawberry-django
-- python313Packages.strawberry-graphql
-- python314Packages.channels
-- python314Packages.channels-redis
-- python314Packages.daphne
-- python314Packages.netbox-bgp
-- python314Packages.netbox-documents
-- python314Packages.netbox-interface-synchronization
-- python314Packages.netbox-plugin-prometheus-sd
-- python314Packages.netbox-qrcode
-- python314Packages.netbox-reorder-rack
-- python314Packages.netbox-routing
-- umap
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- netbox_4_4
-
-  :x: 41 packages failed to build:
-
-- authentik
-- froide
-- froide-govplan
-- netbox (netbox_4_5)
-- netboxPlugins.netbox-attachments (python313Packages.netbox-attachments)
-- netboxPlugins.netbox-bgp (python313Packages.netbox-bgp)
-- netboxPlugins.netbox-config-backup
-- netboxPlugins.netbox-contract (python313Packages.netbox-contract)
-- netboxPlugins.netbox-custom-objects
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-documents (python313Packages.netbox-documents)
-- netboxPlugins.netbox-floorplan-plugin (python313Packages.netbox-floorplan-plugin)
-- netboxPlugins.netbox-interface-synchronization (python313Packages.netbox-interface-synchronization)
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-napalm-plugin (python313Packages.netbox-napalm-plugin)
-- netboxPlugins.netbox-plugin-prometheus-sd (python313Packages.netbox-plugin-prometheus-sd)
-- netboxPlugins.netbox-qrcode (python313Packages.netbox-qrcode)
-- netboxPlugins.netbox-reorder-rack (python313Packages.netbox-reorder-rack)
-- netboxPlugins.netbox-routing (python313Packages.netbox-routing)
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-security
-- netboxPlugins.netbox-topology-views (python313Packages.netbox-topology-views)
-- paperless-ngx
-- python313Packages.channels
-- python313Packages.channels-redis
-- python313Packages.daphne
-- python313Packages.strawberry-django
-- python313Packages.strawberry-graphql
-- python314Packages.channels
-- python314Packages.channels-redis
-- python314Packages.daphne
-- python314Packages.netbox-bgp
-- python314Packages.netbox-documents
-- python314Packages.netbox-interface-synchronization
-- python314Packages.netbox-plugin-prometheus-sd
-- python314Packages.netbox-qrcode
-- python314Packages.netbox-reorder-rack
-- python314Packages.netbox-routing
-- umap
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- netbox_4_4
-
-  :x: 26 packages failed to build:
-
-- netbox (netbox_4_5)
-- netboxPlugins.netbox-bgp (python313Packages.netbox-bgp)
-- netboxPlugins.netbox-custom-objects
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-floorplan-plugin (python313Packages.netbox-floorplan-plugin)
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-plugin-prometheus-sd (python313Packages.netbox-plugin-prometheus-sd)
-- netboxPlugins.netbox-reorder-rack (python313Packages.netbox-reorder-rack)
-- netboxPlugins.netbox-routing (python313Packages.netbox-routing)
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-security
-- paperless-ngx
-- python313Packages.channels
-- python313Packages.channels-redis
-- python313Packages.daphne
-- python313Packages.strawberry-django
-- python313Packages.strawberry-graphql
-- python314Packages.channels
-- python314Packages.channels-redis
-- python314Packages.daphne
-- python314Packages.netbox-bgp
-- python314Packages.netbox-plugin-prometheus-sd
-- python314Packages.netbox-reorder-rack
-- python314Packages.netbox-routing
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- netbox_4_4
-
-  :x: 29 packages failed to build:
-
-- froide-govplan
-- netbox (netbox_4_5)
-- netboxPlugins.netbox-bgp (python313Packages.netbox-bgp)
-- netboxPlugins.netbox-custom-objects
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-documents (python313Packages.netbox-documents)
-- netboxPlugins.netbox-floorplan-plugin (python313Packages.netbox-floorplan-plugin)
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-plugin-prometheus-sd (python313Packages.netbox-plugin-prometheus-sd)
-- netboxPlugins.netbox-reorder-rack (python313Packages.netbox-reorder-rack)
-- netboxPlugins.netbox-routing (python313Packages.netbox-routing)
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-security
-- paperless-ngx
-- python313Packages.channels
-- python313Packages.channels-redis
-- python313Packages.daphne
-- python313Packages.strawberry-django
-- python313Packages.strawberry-graphql
-- python314Packages.channels
-- python314Packages.channels-redis
-- python314Packages.daphne
-- python314Packages.netbox-bgp
-- python314Packages.netbox-documents
-- python314Packages.netbox-plugin-prometheus-sd
-- python314Packages.netbox-reorder-rack
-- python314Packages.netbox-routing
+GitHub: https://github.com/NixOS/nixpkgs/pull/529111
+base-commit: efbfd9e47e6461c86e60052d165235256c9e1b05
