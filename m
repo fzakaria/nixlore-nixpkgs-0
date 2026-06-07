@@ -1,153 +1,148 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/19] gssdp: drop
-Date: Sun, 07 Jun 2026 22:46:39 +0000
-Message-ID: <529295.patch.aa960730ff8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/19] mouse-actions-gui: drop
+Date: Sun, 07 Jun 2026 22:46:40 +0000
+Message-ID: <529295.patch.14d99f9d242a@nixpkgs.nixlore.dev>
 In-Reply-To: <529295@nixpkgs.nixlore.dev>
 References: <529295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529295/commits/aa960730ff8d95b3baaedef9ca2014be324ab13c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529295/commits/14d99f9d242a7539291c11f5209cf983f9e5659d
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GSSDP 1.4, which the `gssdp` name refers to, is unmaintained upstream
-and depends on the insecure libsoup 2.4. In the process of its removal,
-we drop this as well. `gssdp` has two in-tree dependents: `hqplayerd`
-and `gupnp`. The former has been already been marked broken and the
-latter has been dropped. All other consumers have already migrated to
-`gssdp_1_6`.
+mouse-actions-gui is reliant on Tauri v1, which pulls in webkitgtk 4.0
+and libsoup 2.4. The former has already been dropped, and the latter's
+is imminent. It has been marked broken in Nixpkgs since October 2025.
 ---
- pkgs/by-name/gs/gssdp/package.nix | 109 ------------------------------
- pkgs/top-level/aliases.nix        |   1 +
- 2 files changed, 1 insertion(+), 109 deletions(-)
- delete mode 100644 pkgs/by-name/gs/gssdp/package.nix
+ nixos/modules/programs/mouse-actions.nix      |  4 +-
+ .../mouse-actions-gui/80-mouse-actions.rules  |  2 -
+ pkgs/by-name/mo/mouse-actions-gui/package.nix | 81 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ 4 files changed, 2 insertions(+), 86 deletions(-)
+ delete mode 100644 pkgs/by-name/mo/mouse-actions-gui/80-mouse-actions.rules
+ delete mode 100644 pkgs/by-name/mo/mouse-actions-gui/package.nix
 
-diff --git a/pkgs/by-name/gs/gssdp/package.nix b/pkgs/by-name/gs/gssdp/package.nix
+diff --git a/nixos/modules/programs/mouse-actions.nix b/nixos/modules/programs/mouse-actions.nix
+index 3022a1059b1f..625c30308c37 100644
+--- a/nixos/modules/programs/mouse-actions.nix
++++ b/nixos/modules/programs/mouse-actions.nix
+@@ -17,9 +17,7 @@ in
+         Note that only users in the "uinput" group will be able to use the package
+       '';
+     };
+-    package = lib.mkPackageOption pkgs "mouse-actions" {
+-      example = "mouse-actions-gui";
+-    };
++    package = lib.mkPackageOption pkgs "mouse-actions" { };
+     autorun = lib.mkOption {
+       type = lib.types.bool;
+       default = false;
+diff --git a/pkgs/by-name/mo/mouse-actions-gui/80-mouse-actions.rules b/pkgs/by-name/mo/mouse-actions-gui/80-mouse-actions.rules
 deleted file mode 100644
-index 41ef85ad7d16..000000000000
---- a/pkgs/by-name/gs/gssdp/package.nix
+index 7d07d034c0fb..000000000000
+--- a/pkgs/by-name/mo/mouse-actions-gui/80-mouse-actions.rules
 +++ /dev/null
-@@ -1,109 +0,0 @@
+@@ -1,2 +0,0 @@
+-KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
+-KERNEL=="/dev/input/event*", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
+diff --git a/pkgs/by-name/mo/mouse-actions-gui/package.nix b/pkgs/by-name/mo/mouse-actions-gui/package.nix
+deleted file mode 100644
+index 0c284d120cce..000000000000
+--- a/pkgs/by-name/mo/mouse-actions-gui/package.nix
++++ /dev/null
+@@ -1,81 +0,0 @@
 -{
--  stdenv,
 -  lib,
--  fetchpatch2,
--  fetchurl,
--  meson,
--  ninja,
+-  fetchFromGitHub,
+-
+-  npmHooks,
+-  fetchNpmDeps,
+-  nodejs,
+-
+-  rustPlatform,
+-  cargo-tauri_1,
+-
 -  pkg-config,
--  gobject-introspection,
--  vala,
--  gi-docgen,
--  python3,
+-  wrapGAppsHook3,
+-  libxtst,
+-  libevdev,
+-  udevCheckHook,
+-  gtk3,
 -  libsoup_2_4,
--  glib,
--  gnome,
--  gssdp-tools,
--  buildPackages,
--  withIntrospection ?
--    lib.meta.availableOn stdenv.hostPlatform gobject-introspection
--    && stdenv.hostPlatform.emulatorAvailable buildPackages,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "gssdp";
--  version = "1.4.1";
+-rustPlatform.buildRustPackage rec {
+-  pname = "mouse-actions-gui";
+-  version = "0.4.5";
 -
--  outputs = [
--    "out"
--    "dev"
--  ]
--  ++ lib.optionals withIntrospection [ "devdoc" ];
--
--  src = fetchurl {
--    url = "mirror://gnome/sources/gssdp/${lib.versions.majorMinor version}/gssdp-${version}.tar.xz";
--    sha256 = "VySWVDV9PVGxQDFRaaJMBnHeeqUsb3XIxcmr1Ao1JSk=";
+-  src = fetchFromGitHub {
+-    owner = "jersou";
+-    repo = "mouse-actions";
+-    tag = "v${version}";
+-    hash = "sha256-44F4CdsDHuN2FuijnpfmoFy4a/eAbYOoBYijl9mOctg=";
 -  };
 -
--  patches = [
--    (fetchpatch2 {
--      # https://gitlab.gnome.org/GNOME/gssdp/-/merge_requests/11
--      url = "https://gitlab.gnome.org/GNOME/gssdp/-/commit/db9d02c22005be7e5e81b43a3ab777250bd7b27b.diff";
--      hash = "sha256-DJQrg6MhzpX8R0QaNnqdwA1+v8xncDU8jcX+I3scW1M=";
--    })
--  ];
--
--  strictDeps = true;
--
--  depsBuildBuild = [
--    pkg-config
--  ];
+-  sourceRoot = "${src.name}/config-editor";
 -
 -  nativeBuildInputs = [
--    meson
--    ninja
+-    npmHooks.npmConfigHook
+-    nodejs
+-    cargo-tauri_1.hook
 -    pkg-config
--    glib
--    python3
--  ]
--  ++ lib.optionals withIntrospection [
--    gobject-introspection
--    vala
--    gi-docgen
+-    wrapGAppsHook3
+-    udevCheckHook
 -  ];
 -
 -  buildInputs = [
+-    # Base deps
+-    libxtst
+-    libevdev
+-
+-    # Tauri deps
+-    gtk3
 -    libsoup_2_4
+-    # webkitgtk_4_0
 -  ];
 -
--  propagatedBuildInputs = [
--    glib
--  ];
--
--  mesonFlags = [
--    "-Dsniffer=false"
--    (lib.mesonBool "gtk_doc" withIntrospection)
--    (lib.mesonBool "introspection" withIntrospection)
--    (lib.mesonBool "vapi" withIntrospection)
--  ];
--
--  # Bail out! GLib-GIO-FATAL-CRITICAL: g_inet_address_to_string: assertion 'G_IS_INET_ADDRESS (address)' failed
--  doCheck = !stdenv.hostPlatform.isDarwin;
--
--  postFixup = lib.optionalString withIntrospection ''
--    # Move developer documentation to devdoc output.
--    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
--    find -L "$out/share/doc" -type f -regex '.*\.devhelp2?' -print0 \
--      | while IFS= read -r -d ''' file; do
--        moveToOutput "$(dirname "''${file/"$out/"/}")" "$devdoc"
--    done
--  '';
--
--  passthru = {
--    updateScript = gnome.updateScript {
--      packageName = "gssdp";
--      freeze = true;
--    };
--
--    tests = {
--      inherit gssdp-tools;
--    };
+-  npmDeps = fetchNpmDeps {
+-    inherit src sourceRoot;
+-    hash = "sha256-amDTYAvEoDHb7+dg39+lUne0dv0M9vVe1vHoXk2agZA=";
 -  };
 -
+-  cargoRoot = "src-tauri";
+-  buildAndTestSubdir = cargoRoot;
+-
+-  cargoHash = "sha256-G5PQWPcPOVhq11BQIplbB3mLAGFCVm+vQ4eM4/5MFwI=";
+-
+-  doInstallCheck = true;
+-
+-  postInstall = ''
+-    install -Dm644 ${./80-mouse-actions.rules} $out/etc/udev/rules.d/80-mouse-actions.rules
+-  '';
+-
 -  meta = {
--    description = "GObject-based API for handling resource discovery and announcement over SSDP";
--    homepage = "http://www.gupnp.org/";
--    license = lib.licenses.lgpl2Plus;
--    platforms = lib.platforms.all;
+-    # webkitgtk_4_0 was removed
+-    broken = true;
+-    changelog = "https://github.com/jersou/mouse-actions/blob/${src.rev}/CHANGELOG.md";
+-    description = "Mouse event based command executor, a mix between Easystroke and Comiz edge commands";
+-    homepage = "https://github.com/jersou/mouse-actions";
+-    license = lib.licenses.mit;
+-    mainProgram = "mouse-actions-gui";
+-    maintainers = with lib.maintainers; [ tomasajt ];
+-    platforms = lib.platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4a62527df9f5..dde0ea124056 100644
+index dde0ea124056..5306fd25f574 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -950,6 +950,7 @@ mapAliases {
-   grub4dos = throw "'grub4dos' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
-   gscrabble = throw "'gscrabble' has been removed, as it is unmaintained upstream, and broken in nixpkgs"; # Added 2026-01-03
-   gsettings-qt = lomiri.gsettings-qt; # Added 2025-12-06
-+  gssdp = throw "'gssdp' (version 1.4) has been removed as it was unmaintained upstream and depended on libsoup 2.4. Consider using `gssdp_1_6` instead"; # Added 2026-06-07
-   gtkcord4 = throw "'gtkcord4' has been renamed to/replaced by 'dissent'"; # Converted to throw 2025-10-27
-   gtkextra = throw "'gtkextra' has been removed due to lack of maintenance upstream."; # Added 2025-06-10
-   gtkgnutella = gtk-gnutella; # Added 2026-05-21
+@@ -1493,6 +1493,7 @@ mapAliases {
+   moralerspace-hwnf = throw "moralerspace-hwnf has been removed, use moralerspace-hw instead."; # Added 2025-08-30
+   moralerspace-nf = throw "moralerspace-nf has been removed, use moralerspace instead."; # Added 2025-08-30
+   morty = throw "morty has been removed, as searxng removed support for it and it was unmaintained."; # Added 2025-09-26
++  mouse-actions-gui = throw "'mouse-actions-gui' has been removed as it depended on webkitgtk 4.0 and libsoup 2.4"; # Added 2026-06-07
+   move-mount-beneath = throw "move-mount-beneath has been removed, it is now superseded by util-linux's mount"; # Added 2026-05-19
+   moz-phab = throw "'moz-phab' has been renamed to/replaced by 'mozphab'"; # Converted to throw 2025-10-27
+   mp3splt = throw "'mp3splt' has been removed due to lack of maintenance upstream."; # Added 2025-05-17
