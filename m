@@ -1,15 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mycelium: 0.7.9 -> 0.7.10
-Date: Sun, 07 Jun 2026 10:26:22 +0000
-Message-ID: <529067.merged.1780827982@nixpkgs.nixlore.dev>
-In-Reply-To: <529067@nixpkgs.nixlore.dev>
-References: <529067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mycelium: 0.7.9 -> 0.7.10
+Date: Sun, 07 Jun 2026 10:27:00 +0000
+Message-ID: <529096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529067
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529096
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c143253c72508b2ed57226ee3e6137a58c64e0d.
+Bot-based backport to `release-26.05`, triggered by a label in #529067.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529096
+base-commit: 0b7eb9d1bfe4ecbc407349ced9e07ac33415db69
