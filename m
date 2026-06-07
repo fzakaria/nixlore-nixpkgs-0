@@ -1,54 +1,65 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scanservjs: add NixOS test
-Date: Sun, 07 Jun 2026 18:47:02 +0000
-Message-ID: <529221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.scanservjs: init
+Date: Sun, 07 Jun 2026 18:47:03 +0000
+Message-ID: <529221.patch.920f3ca259d5@nixpkgs.nixlore.dev>
+In-Reply-To: <529221@nixpkgs.nixlore.dev>
+References: <529221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529221/commits/920f3ca259d5f323d6872a494f0dd806171d1364
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Test that the service starts and that it uses our configured (TCP) port.
 
-- **nixosTests.scanservjs: init**
-- **scanservjs: link nixosTests**
-
-The test currently fails, due to the regression noted here:
-https://github.com/NixOS/nixpkgs/issues/475043
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+It currently fails due to a regression that happened after NixOS 25.11,
+see https://github.com/NixOS/nixpkgs/issues/475043
+("nixos/scanservjs: settings (host/port) ignored in v3.0.4").
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529221
-base-commit: 0cc9fca1109fd0fa6817d79f57dd36718c2eefa4
+ nixos/tests/all-tests.nix  |  1 +
+ nixos/tests/scanservjs.nix | 22 ++++++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 nixos/tests/scanservjs.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 9d01b75516f7..2d85c5f06001 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1489,6 +1489,7 @@ in
+   sane = runTest ./sane.nix;
+   sanoid = runTest ./sanoid.nix;
+   saunafs = runTest ./saunafs.nix;
++  scanservjs = runTest ./scanservjs.nix;
+   scaphandre = runTest ./scaphandre.nix;
+   schleuder = runTest ./schleuder.nix;
+   scion-freestanding-deployment = runTest ./scion/freestanding-deployment;
+diff --git a/nixos/tests/scanservjs.nix b/nixos/tests/scanservjs.nix
+new file mode 100644
+index 000000000000..b003654a64d8
+--- /dev/null
++++ b/nixos/tests/scanservjs.nix
+@@ -0,0 +1,22 @@
++let
++  port = 1234;
++in
++{
++  name = "scanservjs";
++
++  nodes.machine =
++    { ... }:
++    {
++      services.scanservjs = {
++        enable = true;
++        settings.port = port;
++      };
++    };
++
++  testScript = ''
++    machine.wait_for_unit("scanservjs.service")
++    machine.wait_until_succeeds(
++        "curl --silent --fail --show-error --location http://localhost:${toString port}"
++    )
++  '';
++}
