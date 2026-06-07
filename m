@@ -1,27 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] navidrome: Use tinygo + wasm & zip shrinking to reduce output size
-Date: Sun, 07 Jun 2026 19:44:25 +0000
-Message-ID: <529095.rc3369972585@nixpkgs.nixlore.dev>
-In-Reply-To: <529095.patch.1cc213c3cda4@nixpkgs.nixlore.dev>
-References: <529095@nixpkgs.nixlore.dev> <529095.patch.1cc213c3cda4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rucola: 0.5.0 -> 0.9.0
+Date: Sun, 07 Jun 2026 19:47:55 +0000
+Message-ID: <529216.merged.1780861675@nixpkgs.nixlore.dev>
+In-Reply-To: <529216@nixpkgs.nixlore.dev>
+References: <529216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529095#discussion_r3369972585
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529216
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/navidrome/plugins/build-plugin.nix b/pkgs/by-name/na/navidrome/plugins/build-plugin.nix
-> @@ -29,25 +33,58 @@ buildGoModule (
-> [...]
-> +      jq
-> +      advancecomp
-> +    ];
-> +
-> +    buildPhase = ''
-> +      runHook preBuild
-> +
-> +      export HOME=$(mktemp -d)
-
-what requires `$HOME` to be set?
+Merged into master as ba50ee473cc315a68e95152ea70084815de1b07d.
