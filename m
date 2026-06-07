@@ -1,23 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pipx: 1.8.0 -> 1.14.0, fix, clean
-Date: Sun, 07 Jun 2026 18:14:51 +0000
-Message-ID: <526458.rc3369853696@nixpkgs.nixlore.dev>
-In-Reply-To: <526458.patch.fe1a020dcce9@nixpkgs.nixlore.dev>
-References: <526458@nixpkgs.nixlore.dev> <526458.patch.fe1a020dcce9@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2026 18:15:08 +0000
+Message-ID: <526458.c4643568108@nixpkgs.nixlore.dev>
+In-Reply-To: <526458@nixpkgs.nixlore.dev>
+References: <526458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526458#discussion_r3369853696
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526458#issuecomment-4643568108
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pipx/default.nix b/pkgs/development/python-modules/pipx/default.nix
-> @@ -93,6 +103,17 @@ buildPythonPackage rec {
->      "test_skip_maintenance"
->      "test_unpin"
->      "test_unpin_warning"
-> +    "test_shared_libs_excludes_setuptools"
-> +    # fixture 'mocker' not found
+## `nixpkgs-review` result
 
-is this perhaps due to a missing dependency?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526458`
+Commit: `983e9c4cfd97e824505676144633170fa3aafc68`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pipx (python313Packages.pipx)
+- python314Packages.pipx
