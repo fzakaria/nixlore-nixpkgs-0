@@ -1,33 +1,29 @@
-From: "Phantomwise" <Phantomwise@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Regression in 26.05: Serious visual corruption in multiple apps (Intel Sandy Bridge integrated GPU)
-Date: Sun, 07 Jun 2026 19:42:59 +0000
-Message-ID: <528561.c4643802247@nixpkgs.nixlore.dev>
-In-Reply-To: <528561@nixpkgs.nixlore.dev>
-References: <528561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terranix: 2.8.0 -> 2.9.0
+Date: Sun, 07 Jun 2026 19:43:42 +0000
+Message-ID: <528941.c4643803932@nixpkgs.nixlore.dev>
+In-Reply-To: <528941@nixpkgs.nixlore.dev>
+References: <528941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528561#issuecomment-4643802247
-X-GitHub-Login: Phantomwise
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528941#issuecomment-4643803932
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually it looks like the new mesa is already shipped in 26.05 !
+@sshine wants to merge this PR.
 
-I just did an upgrade and it seems to have fixed the problem for me:
-- kitty runs fastfetch fine
-- the GUI apps (VS Code, Delta Chat, FreeTube) are also fine now
-- `glxinfo -B` reports `Mesa 26.1.2`
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: sshine is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sshine is a maintainer of all touched packages on the master branch.
 
-🥳 🥳 🥳
-
-
-**Edit**: According to `nvd diff`, the only packages that have changed between my previous broken 26.05 generation and the new fixed one are:
-- kdegraphics-mobipocket
-- libinput
-- mesa
-- nixos-system-nixos
-- xorg-server
-- zsh
-
-So it strongly suggests that the mesa update is the one that fixed the issue.
+:x: Pull Request could not be merged (#305350)
