@@ -1,53 +1,15 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.chirpstack-api: modernize
-Date: Sun, 07 Jun 2026 14:26:01 +0000
-Message-ID: <529149.patch.3b73ba4c35be@nixpkgs.nixlore.dev>
-In-Reply-To: <529149@nixpkgs.nixlore.dev>
-References: <529149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/dovecot: improve eval warn of removed options for using Dovecot 2.3
+Date: Sun, 07 Jun 2026 14:26:19 +0000
+Message-ID: <529144.c4642951097@nixpkgs.nixlore.dev>
+In-Reply-To: <529144@nixpkgs.nixlore.dev>
+References: <529144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529149/commits/3b73ba4c35be04b40edbb247c45a3c3e5259c456
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529144#issuecomment-4642951097
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/chirpstack-api/default.nix          | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/chirpstack-api/default.nix b/pkgs/development/python-modules/chirpstack-api/default.nix
-index bea81c68af52..bb3582141f3b 100644
---- a/pkgs/development/python-modules/chirpstack-api/default.nix
-+++ b/pkgs/development/python-modules/chirpstack-api/default.nix
-@@ -7,19 +7,21 @@
-   grpcio,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "chirpstack-api";
-   version = "3.12.5";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "brocaar";
-     repo = "chirpstack-api";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-TDwvUNnGAbt10lLg6U7q+JMg7uu8TLySYqNyt/uk8UY=";
-   };
- 
--  sourceRoot = "${src.name}/python/src";
-+  sourceRoot = "${finalAttrs.src.name}/python/src";
- 
-   build-system = [ setuptools ];
- 
-@@ -39,4 +41,4 @@ buildPythonPackage rec {
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Option `enableImap` in `25.11` defaults to `true`: https://github.com/NixOS/nixpkgs/blob/nixos-25.11/nixos/modules/services/mail/dovecot.nix#L293, should the `protocols.imap` also defaults to `true`?
