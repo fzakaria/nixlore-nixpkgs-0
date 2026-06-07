@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission_4-gtk: make system tray icon work
-Date: Sat, 06 Jun 2026 23:58:31 +0000
-Message-ID: <522944.merged.1780790311@nixpkgs.nixlore.dev>
-In-Reply-To: <522944@nixpkgs.nixlore.dev>
-References: <522944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: fix tmpfiles errors when mount is noatime
+Date: Sun, 07 Jun 2026 13:56:36 +0000
+Message-ID: <523026.c4642878264@nixpkgs.nixlore.dev>
+In-Reply-To: <523026@nixpkgs.nixlore.dev>
+References: <523026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522944
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523026#issuecomment-4642878264
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81e0c752111ebfaf10fb714c27a3a3f91c6e0f31.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/26-05-systemd-tmpfiles-clean-protocol-driver-not-attached/78101/2
