@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 1.0.138 -> 1.0.141
-Date: Sat, 06 Jun 2026 19:33:51 +0000
-Message-ID: <523515.merged.1780774431@nixpkgs.nixlore.dev>
-In-Reply-To: <523515@nixpkgs.nixlore.dev>
-References: <523515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fpc: add Darwin support
+Date: Sun, 07 Jun 2026 14:20:25 +0000
+Message-ID: <523511.c4642934573@nixpkgs.nixlore.dev>
+In-Reply-To: <523511@nixpkgs.nixlore.dev>
+References: <523511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523515
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523511#issuecomment-4642934573
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dc6e968cfeb1ec4c88493957d3f056d85db7074.
+@ofborg build fpc lazarus
