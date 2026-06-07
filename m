@@ -1,17 +1,27 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootdev-cli: 1.29.5 -> 1.29.6
-Date: Sun, 07 Jun 2026 23:44:05 +0000
-Message-ID: <529132.r4446030761@nixpkgs.nixlore.dev>
-In-Reply-To: <529132@nixpkgs.nixlore.dev>
-References: <529132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yabai: disable parallel building
+Date: Sun, 07 Jun 2026 23:44:27 +0000
+Message-ID: <529326.c4644456538@nixpkgs.nixlore.dev>
+In-Reply-To: <529326@nixpkgs.nixlore.dev>
+References: <529326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529132#pullrequestreview-4446030761
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529326#issuecomment-4644456538
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529326`
+Commit: `450e4f91169a0c588106b53d89eee988e194c8fe`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yabai
