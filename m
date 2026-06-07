@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-swagger: 0.34.0 -> 0.34.1
+Subject: Re: [PATCH 0/2] python3Packages.pymitsubishi: 0.5.1 -> 0.5.2
 Date: Sun, 07 Jun 2026 22:36:58 +0000
-Message-ID: <529251.merged.1780871818@nixpkgs.nixlore.dev>
-In-Reply-To: <529251@nixpkgs.nixlore.dev>
-References: <529251@nixpkgs.nixlore.dev>
+Message-ID: <529272.merged.1780871818@nixpkgs.nixlore.dev>
+In-Reply-To: <529272@nixpkgs.nixlore.dev>
+References: <529272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529251
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529272
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcd3fd643aeb5dcf17ba63db2a8b7d42f7d45264.
+Merged into master as 09dc9159e3e7e5cbddfba2b9418ee9d8b38965bd.
