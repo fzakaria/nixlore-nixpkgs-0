@@ -1,44 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "msdone-lwt" <msdone-lwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mycelium: 0.7.9 -> 0.7.10
-Date: Sun, 07 Jun 2026 08:43:04 +0000
-Message-ID: <529067.patch.928fb033dbfe@nixpkgs.nixlore.dev>
-In-Reply-To: <529067@nixpkgs.nixlore.dev>
-References: <529067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lx-music-desktop: force X11 backend by default
+Date: Sun, 07 Jun 2026 08:44:04 +0000
+Message-ID: <529068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529067/commits/928fb033dbfe6b748cbab1bc4fb91df19540657d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529068
+X-GitHub-Login: msdone-lwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/mycelium/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/my/mycelium/package.nix b/pkgs/by-name/my/mycelium/package.nix
-index ad20602e7c27..b3fd2608f9d1 100644
---- a/pkgs/by-name/my/mycelium/package.nix
-+++ b/pkgs/by-name/my/mycelium/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mycelium";
--  version = "0.7.9";
-+  version = "0.7.10";
- 
-   sourceRoot = "${finalAttrs.src.name}/myceliumd";
- 
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "threefoldtech";
-     repo = "mycelium";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-YQq8lW+F/c92884XqUOw1XeNK6bL1EEkSyNJzj0OKLo=";
-+    hash = "sha256-lKhq0+mymon6Xu82CSF96Kys1XSOpV/J+nwVywnUur4=";
-   };
- 
--  cargoHash = "sha256-Ctg5c88i/fn5AJNoAaEJ90HaKooAAQgflrA0mbHAaDU=";
-+  cargoHash = "sha256-heHR/iR5OUctvXh6HUpfrJtoKeziY6bqT0vkXPOEjIU=";
- 
-   nativeBuildInputs = [ versionCheckHook ];
- 
+Recent Electron versions render incorrectly under Wayland for lx-music-desktop: the main window stays hidden, and dragging, window positioning, the tray icon and the desktop lyrics window all break. Upstream recommends launching with `--ozone-platform=x11` to work around this.
+
+This defaults `commandLineArgs` to `--ozone-platform=x11` so the app works out of the box. Users who want to try Wayland can still override `commandLineArgs` (e.g. to `""`) and set `NIXOS_OZONE_WL=1`.
+
+Upstream reference: https://github.com/lyswhut/lx-music-desktop/pull/2846#issuecomment-4641318543
+
+## Things done
+
+- Built on x86_64-linux; verified the resulting wrapper passes `--ozone-platform=x11`
+- Formatted with `nixfmt-rfc-style`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529068
+base-commit: 7f12ce469faf84aedb598ef686dbbcdf680648fe
