@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-dynamic-cursors: 0-unstable-2026-05-29 -> 0-unstable-2026-06-03
-Date: Sun, 07 Jun 2026 22:49:44 +0000
-Message-ID: <529260.merged.1780872584@nixpkgs.nixlore.dev>
-In-Reply-To: <529260@nixpkgs.nixlore.dev>
-References: <529260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.vba-next: 0-unstable-2026-05-14 -> 0-unstable-2026-06-06
+Date: Sun, 07 Jun 2026 22:50:36 +0000
+Message-ID: <529190.r4445946050@nixpkgs.nixlore.dev>
+In-Reply-To: <529190@nixpkgs.nixlore.dev>
+References: <529190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529260
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529190#pullrequestreview-4445946050
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6761b6de1b827ae1b3b8e7cf63f7b700e04807fa.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
