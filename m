@@ -1,50 +1,109 @@
-From: "yaoshiu" <yaoshiu@users.noreply.github.com>
+From: "Fay Ash" <yaoshiu@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] astro-language-server: 2.16.7 -> 2.16.10
-Date: Sun, 07 Jun 2026 14:41:18 +0000
-Message-ID: <529157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] astro-language-server: 2.16.7 -> 2.16.10
+Date: Sun, 07 Jun 2026 14:41:19 +0000
+Message-ID: <529157.patch.2dd0dce26793@nixpkgs.nixlore.dev>
+In-Reply-To: <529157@nixpkgs.nixlore.dev>
+References: <529157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529157/commits/2dd0dce26793aa430a183abcc9200f5b49dc7e6c
 X-GitHub-Login: yaoshiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to #526796, the original PR breaks on macOS due to a libuv/kqueue bug, this one adds a workaround fix on it. Also bumped `fetcherVersion` from 3 to 4 which is recommended for pnpm 11.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529157
-base-commit: 06535a2913bdce3a0547e011341ca54c6f0192c1
+ .../as/astro-language-server/package.nix      | 41 +++++++++++++------
+ 1 file changed, 29 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/as/astro-language-server/package.nix b/pkgs/by-name/as/astro-language-server/package.nix
+index 270c56e614e6..9f494ff0f702 100644
+--- a/pkgs/by-name/as/astro-language-server/package.nix
++++ b/pkgs/by-name/as/astro-language-server/package.nix
+@@ -2,32 +2,45 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  pnpm_10,
++  pnpm_11,
++  nodejs-slim_22,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   nodejs,
+   nix-update-script,
++  fetchpatch2,
+ }:
++let
++  # pnpm 11's bundled Node.js 24 has a libuv/kqueue bug on macOS, workaround copied from openclaw package
++  pnpm = pnpm_11.override { nodejs-slim = nodejs-slim_22; };
++
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "astro-language-server";
+-  version = "2.16.7";
++  version = "2.16.10";
+ 
+   src = fetchFromGitHub {
+     owner = "withastro";
+     repo = "astro";
+     tag = "@astrojs/language-server@${finalAttrs.version}";
+-    hash = "sha256-0UkbHGOvMJxY4RXVLx9T8oh2cnuwziEuwUfFrls4Wc0=";
++    hash = "sha256-ZzLLGfbY6Rtjzqw+MMCHthvalo3B8lf/qxFJNJ/2LdQ=";
+   };
+ 
++  patches = [
++    # remove on next release
++    (fetchpatch2 {
++      name = "fix-supply-chain-verification-fail.patch";
++      url = "https://github.com/withastro/astro/commit/272ca6173b40cfa37299c27b513f495f386d4009.patch?full_index=1";
++      includes = [ "pnpm-workspace.yaml" ];
++      hash = "sha256-jPYFiyBlIoqpbIcT/hPa+VlF1IX+QCP8CVFQGarzlEs=";
++    })
++  ];
++
+   # https://pnpm.io/filtering#--filter-package_name-1
+   pnpmWorkspaces = [
+     "@astrojs/language-server..."
+     "@astrojs/ts-plugin"
+   ];
+-  prePnpmInstall = ''
+-    pnpm config set dedupe-peer-dependents false
+-    pnpm approve-builds @emmetio/css-parser
+-  '';
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs)
+@@ -35,17 +48,18 @@ stdenv.mkDerivation (finalAttrs: {
+       version
+       src
+       pnpmWorkspaces
+-      prePnpmInstall
++      patches
+       ;
+-    pnpm = pnpm_10;
+-    fetcherVersion = 3;
+-    hash = "sha256-1kdXt0Wc/ON//hwBYozRSMAyKQqEfSMfOI7XJyd9MBc=";
++    inherit pnpm;
++    # pnpm 11 stores state in a SQLite binary, fetcherVersion = 4 dumps it to a deterministic SQL text file
++    fetcherVersion = 4;
++    hash = "sha256-dqqvN8FMLjEbTtgQRkkURD7clMJ/OL9Mbk6icc4KU60=";
+   };
+ 
+   nativeBuildInputs = [
+     nodejs
+     pnpmConfigHook
+-    pnpm_10
++    pnpm
+   ];
+ 
+   buildInputs = [ nodejs ];
+@@ -70,6 +84,9 @@ stdenv.mkDerivation (finalAttrs: {
+     pushd $out/lib/node_modules/astro-language-server/node_modules
+     rm -rf {./,.pnpm/node_modules/}astro-{scripts,benchmark} .pnpm/node_modules/@astrojs/ts-plugin
+     popd
++    # pnpm creates symlinks for optional platform-specific packages (e.g. @biomejs/cli-darwin-arm64)
++    # that are not installed by the --prod --filter install, leaving dangling symlinks
++    find $out -xtype l -delete
+     ln -s $out/lib/node_modules/astro-language-server/packages/language-tools/language-server/bin/nodeServer.js $out/bin/astro-ls
+ 
+     runHook postInstall
