@@ -1,12 +1,12 @@
 From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {hister,nixos/hister,nixosTests.hister}: init at 0.17.0
-Date: Sat, 06 Jun 2026 13:01:11 +0000
-Message-ID: <512162.c4638683679@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2026 18:50:14 +0000
+Message-ID: <512162.c4643676262@nixpkgs.nixlore.dev>
 In-Reply-To: <512162@nixpkgs.nixlore.dev>
 References: <512162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512162#issuecomment-4638683679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512162#issuecomment-4643676262
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,10 +17,10 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
 Command: `nixpkgs-review pr 512162`
-Commit: [`8c0e49e942f8f817c8b6913e45a0b1fc66ab0261`](https://github.com/NixOS/nixpkgs/commit/8c0e49e942f8f817c8b6913e45a0b1fc66ab0261) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c0e49e942f8f817c8b6913e45a0b1fc66ab0261..pull/512162/head))
-Merge: [`ef14f319ff84024a5e644cc640c0698b2b1d58cb`](https://github.com/NixOS/nixpkgs/commit/ef14f319ff84024a5e644cc640c0698b2b1d58cb)
+Commit: [`b20c6121f8f831eb81c4b33838ad24911872ed78`](https://github.com/NixOS/nixpkgs/commit/b20c6121f8f831eb81c4b33838ad24911872ed78) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b20c6121f8f831eb81c4b33838ad24911872ed78..pull/512162/head))
+Merge: [`3de1fd3f81301466105b1440651f6f73650f2959`](https://github.com/NixOS/nixpkgs/commit/3de1fd3f81301466105b1440651f6f73650f2959)
 
-Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/27062816486
+Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/27101388365
 
 ---
 ### `x86_64-linux`
@@ -47,15 +47,12 @@ Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/27062816486
 - hister
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- hister
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - hister
