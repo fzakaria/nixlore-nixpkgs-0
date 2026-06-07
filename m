@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arti: 2.3.0 -> 2.4.0, add patch for TROVE-2026-024
-Date: Sun, 07 Jun 2026 17:26:55 +0000
-Message-ID: <527653.c4643398687@nixpkgs.nixlore.dev>
-In-Reply-To: <527653@nixpkgs.nixlore.dev>
-References: <527653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.asyncio-rlock: migrate to pyproject
+Date: Sun, 07 Jun 2026 17:29:08 +0000
+Message-ID: <527600.merged.1780853348@nixpkgs.nixlore.dev>
+In-Reply-To: <527600@nixpkgs.nixlore.dev>
+References: <527600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527653#issuecomment-4643398687
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527600
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #529206
+Merged into master as 3913a375c18af4c5a6ae686bd35de09a1421f418.
