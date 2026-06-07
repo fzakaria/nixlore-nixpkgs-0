@@ -1,29 +1,24 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 4.9.1 -> 4.9.2
-Date: Sun, 07 Jun 2026 16:40:22 +0000
-Message-ID: <529183.c4643288139@nixpkgs.nixlore.dev>
-In-Reply-To: <529183@nixpkgs.nixlore.dev>
-References: <529183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rapidraw: 1.5.5 -> 1.5.6
+Date: Sun, 07 Jun 2026 16:41:56 +0000
+Message-ID: <529191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529183#issuecomment-4643288139
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #527854.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 529183`
-Commit: `cd86250382d9bf261fc16b312a9c064b9200397a`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- weechat
-- weechat-matrix-rs
-- weechat-unwrapped
+GitHub: https://github.com/NixOS/nixpkgs/pull/529191
+base-commit: 972ef17152e732b8570ceb000578e3d01764ca79
