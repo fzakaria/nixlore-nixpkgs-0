@@ -1,58 +1,54 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "Nicothekiller" <Nicothekiller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sddm-astronaut: install fonts
+Subject: [PATCH 0/1] flatpak: fix fontconfig path remap
 Date: Sun, 07 Jun 2026 22:03:59 +0000
-Message-ID: <529276.patch.16f9ee4079d2@nixpkgs.nixlore.dev>
-In-Reply-To: <529276@nixpkgs.nixlore.dev>
-References: <529276@nixpkgs.nixlore.dev>
+Message-ID: <529277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529276/commits/16f9ee4079d2f70ec437b9367ec9f36aebb9a88a
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529277
+X-GitHub-Login: Nicothekiller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sddm-astronaut/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+This PR aims to fix fonts in flatpaks. The previous path in the patch (/run/current-system/sw/share/X11/fonts) is wrong because flatpak never looks at that dir. Fixed by updating the dir in the remap to /usr/share/fonts. This way, flatpaks should look at /run/host/fonts where fonts are bind mounted inside the flatpak container. More details in the issue #528859.
 
-diff --git a/pkgs/by-name/sd/sddm-astronaut/package.nix b/pkgs/by-name/sd/sddm-astronaut/package.nix
-index a16a3063289d..546d4bace4b1 100644
---- a/pkgs/by-name/sd/sddm-astronaut/package.nix
-+++ b/pkgs/by-name/sd/sddm-astronaut/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  installFonts,
-   kdePackages,
-   formats,
-   nix-update-script,
-@@ -26,6 +27,8 @@ stdenvNoCC.mkDerivation {
- 
-   dontWrapQtApps = true;
- 
-+  nativeBuildInputs = [ installFonts ];
-+
-   propagatedBuildInputs = with kdePackages; [
-     # avoid .dev outputs propagation
-     qtsvg.out
-@@ -34,6 +37,8 @@ stdenvNoCC.mkDerivation {
-   ];
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p ${basePath}
-     cp -r $src/* ${basePath}
-   ''
-@@ -46,6 +51,9 @@ stdenvNoCC.mkDerivation {
-   + lib.optionalString (themeConfig != null) ''
-     chmod u+w ${basePath}/Themes/
-     ln -sf ${configFile} ${basePath}/Themes/${embeddedTheme}.conf.user
-+  ''
-+  + ''
-+    runHook postInstall
-   '';
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+fixes #345517. fixes #528859.
+
+AI was used for investigation and to review the changes. The actual changes where made by hand.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529277
+base-commit: 16afabc744125777bc0656b8a117f86ca6b89ffc
