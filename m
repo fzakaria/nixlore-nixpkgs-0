@@ -1,15 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: python3Packages.certifi 2025.07.14 -> 2025.11.12
-Date: Mon, 18 May 2026 19:06:47 +0000
-Message-ID: <465593.closed.1779131207@nixpkgs.nixlore.dev>
-In-Reply-To: <465593@nixpkgs.nixlore.dev>
-References: <465593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libnice: 0.1.22 -> 0.1.23
+Date: Sun, 07 Jun 2026 21:26:06 +0000
+Message-ID: <465582.merged.1780867566@nixpkgs.nixlore.dev>
+In-Reply-To: <465582@nixpkgs.nixlore.dev>
+References: <465582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465593
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465582
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 1bcf121a6674a08ddea54eb97d7da878ded23926.
