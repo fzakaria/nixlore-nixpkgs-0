@@ -1,29 +1,29 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] air: add miniharinn as maintainer
-Date: Sun, 07 Jun 2026 13:25:01 +0000
-Message-ID: <529131.patch.cdcdaafe9a13@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] dolt: add miniharinn as maintainer
+Date: Sun, 07 Jun 2026 13:25:02 +0000
+Message-ID: <529131.patch.49e2e59a2d42@nixpkgs.nixlore.dev>
 In-Reply-To: <529131@nixpkgs.nixlore.dev>
 References: <529131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529131/commits/cdcdaafe9a139205c6df8083a7d29d07139ba9ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529131/commits/49e2e59a2d426efc2cd2531bb418e68a2f67c42e
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ai/air/package.nix | 2 +-
+ pkgs/by-name/do/dolt/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ai/air/package.nix b/pkgs/by-name/ai/air/package.nix
-index b5aa88e65c77..70569d3b0fb5 100644
---- a/pkgs/by-name/ai/air/package.nix
-+++ b/pkgs/by-name/ai/air/package.nix
-@@ -30,6 +30,6 @@ buildGoModule (finalAttrs: {
-     mainProgram = "air";
-     homepage = "https://github.com/air-verse/air";
-     license = lib.licenses.gpl3Only;
+diff --git a/pkgs/by-name/do/dolt/package.nix b/pkgs/by-name/do/dolt/package.nix
+index 0601eaa2e9c2..7d2b6b468a95 100644
+--- a/pkgs/by-name/do/dolt/package.nix
++++ b/pkgs/by-name/do/dolt/package.nix
+@@ -29,6 +29,6 @@ buildGoModule (finalAttrs: {
+     mainProgram = "dolt";
+     homepage = "https://github.com/dolthub/dolt";
+     license = lib.licenses.asl20;
 -    maintainers = [ ];
 +    maintainers = with lib.maintainers; [ miniharinn ];
    };
