@@ -1,12 +1,12 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/61] apache-jena: migrate to finalAttrs
-Date: Sun, 07 Jun 2026 16:47:11 +0000
-Message-ID: <529192.patch.118c019290d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/61] apache-jena-fuseki: migrate to finalAttrs
+Date: Sun, 07 Jun 2026 16:47:12 +0000
+Message-ID: <529192.patch.ee8fb5d26bf0@nixpkgs.nixlore.dev>
 In-Reply-To: <529192@nixpkgs.nixlore.dev>
 References: <529192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/118c019290d819932879a4254ccd395175f9ae41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/ee8fb5d26bf0016e648da7701e71ca424934df44
 X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Cursor Composer 2.5
 ---
- pkgs/by-name/ap/apache-jena/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/ap/apache-jena-fuseki/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apache-jena/package.nix b/pkgs/by-name/ap/apache-jena/package.nix
-index 9a2160db1c54..08e41eee5a6e 100644
---- a/pkgs/by-name/ap/apache-jena/package.nix
-+++ b/pkgs/by-name/ap/apache-jena/package.nix
-@@ -6,22 +6,26 @@
-   makeWrapper,
+diff --git a/pkgs/by-name/ap/apache-jena-fuseki/package.nix b/pkgs/by-name/ap/apache-jena-fuseki/package.nix
+index 75d70a830dfc..7546db4358b7 100644
+--- a/pkgs/by-name/ap/apache-jena-fuseki/package.nix
++++ b/pkgs/by-name/ap/apache-jena-fuseki/package.nix
+@@ -10,16 +10,19 @@
+   pkgs,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "apache-jena";
-   version = "6.1.0";
+   pname = "apache-jena-fuseki";
+   version = "5.1.0";
 +
    src = fetchurl {
--    url = "mirror://apache/jena/binaries/apache-jena-${version}.tar.gz";
-+    url = "mirror://apache/jena/binaries/apache-jena-${finalAttrs.version}.tar.gz";
-     hash = "sha256-ZTEIqR/Zswmom8dWJYuuC8oBWHzvR1lC0RhS4766KuM=";
+-    url = "mirror://apache/jena/binaries/apache-jena-fuseki-${version}.tar.gz";
++    url = "mirror://apache/jena/binaries/apache-jena-fuseki-${finalAttrs.version}.tar.gz";
+     hash = "sha256-GcwXcLVM2txPC+kkHjEIpqK9dTkQEN9Jkka0EaJRO7Q=";
    };
 +
    nativeBuildInputs = [
@@ -42,17 +42,24 @@ index 9a2160db1c54..08e41eee5a6e 100644
 +
    installPhase = ''
      cp -r . "$out"
-     for i in "$out"/bin/*; do
-       wrapProgram "$i" --prefix "PATH" : "${jre}/bin/"
+     chmod +x $out/fuseki
+@@ -34,11 +37,13 @@ stdenv.mkDerivation rec {
+         ;
      done
    '';
 +
+   passthru = {
+     tests = {
+       basic-test = pkgs.callPackage ./basic-test.nix { };
+     };
+   };
++
    meta = {
-     description = "RDF database";
+     description = "SPARQL server";
      license = lib.licenses.asl20;
-@@ -30,4 +34,4 @@ stdenv.mkDerivation rec {
-     homepage = "https://jena.apache.org";
+@@ -52,4 +57,4 @@ stdenv.mkDerivation rec {
      downloadPage = "https://archive.apache.org/dist/jena/binaries/";
+     mainProgram = "fuseki";
    };
 -}
 +})
