@@ -1,27 +1,24 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wooting-bg-service: init at 0.4.8
-Date: Sun, 07 Jun 2026 15:32:43 +0000
-Message-ID: <529138.rc3369608304@nixpkgs.nixlore.dev>
-In-Reply-To: <529138.patch.72f663e926e1@nixpkgs.nixlore.dev>
-References: <529138@nixpkgs.nixlore.dev> <529138.patch.72f663e926e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] delineate: 0.1.1 -> 0.1.2
+Date: Sun, 07 Jun 2026 15:34:43 +0000
+Message-ID: <529170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529138#discussion_r3369608304
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529170
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wo/wootility/package.nix b/pkgs/by-name/wo/wootility/package.nix
-> @@ -3,14 +3,30 @@
-> [...]
-> +
-> +  platform = if (builtins.elemAt sys 0) == "aarch64" then "arm64" else "x64";
-> +  os = if (builtins.elemAt sys 1) == "darwin" then "mac" else "linux";
-> +
->    src = fetchurl {
-> -    url = "https://wootility-updates.ams3.cdn.digitaloceanspaces.com/wootility-linux/Wootility-${version}.AppImage";
-> -    sha256 = "sha256-KRqXjguylH5FjV6j+ckZwXbg6Wm2y0CE9HQaoNgfyc0=";
-> +    url = "https://api.wooting.io/public/wootility/download?os=${os}&version=5.3.1&platform=${platform}";
+Bot-based backport to `release-26.05`, triggered by a label in #529109.
 
-Probably should use ${version}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529170
+base-commit: 500263cf966e4835ae73a9d3c01d9673b1c3a9cc
