@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tests.overriding: attach fetchgit tests
-Date: Sun, 07 Jun 2026 16:43:31 +0000
-Message-ID: <528679.c4643295550@nixpkgs.nixlore.dev>
-In-Reply-To: <528679@nixpkgs.nixlore.dev>
-References: <528679@nixpkgs.nixlore.dev>
+Subject: Re: Internationalized Domain Names in Applications (IDNA): Specially crafted inputs to idna.encode() can bypass CVE-2024-3651 fix
+Date: Sun, 07 Jun 2026 16:46:59 +0000
+Message-ID: <528705.c4643303652@nixpkgs.nixlore.dev>
+In-Reply-To: <528705@nixpkgs.nixlore.dev>
+References: <528705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528679#issuecomment-4643295550
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528705#issuecomment-4643303652
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just found that the fakeHash issues also apply to `tests-url`. I'll take this opportunity and fix them there, too.
-
-Update: Applied.
+fixed by 4f399b1dae36318a2ba050f91fa5c9b0c301f187 on staging
