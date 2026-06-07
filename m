@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotnet-outdated: 4.7.1 -> 4.8.1
-Date: Sun, 07 Jun 2026 12:02:22 +0000
-Message-ID: <529115.patch.b4013660d506@nixpkgs.nixlore.dev>
-In-Reply-To: <529115@nixpkgs.nixlore.dev>
-References: <529115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seqhasher: init at 1.2.0
+Date: Sun, 07 Jun 2026 12:03:38 +0000
+Message-ID: <529114.c4642459876@nixpkgs.nixlore.dev>
+In-Reply-To: <529114@nixpkgs.nixlore.dev>
+References: <529114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529115/commits/b4013660d5068597076afe6082757b49a0f27ce8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529114#issuecomment-4642459876
+X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dotnet-outdated/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/do/dotnet-outdated/package.nix b/pkgs/by-name/do/dotnet-outdated/package.nix
-index c3b5f6035d8a..a12bbc267279 100644
---- a/pkgs/by-name/do/dotnet-outdated/package.nix
-+++ b/pkgs/by-name/do/dotnet-outdated/package.nix
-@@ -6,11 +6,11 @@
- buildDotnetGlobalTool rec {
-   pname = "dotnet-outdated";
-   nugetName = "dotnet-outdated-tool";
--  version = "4.7.1";
-+  version = "4.8.1";
- 
-   dotnet-sdk = dotnetCorePackages.sdk_10_0;
- 
--  nugetHash = "sha256-EoH9TFAtnex+9uYaKUZMqQDSofQaZJDe0Va37PiO4OU=";
-+  nugetHash = "sha256-f5su1er+1wP35rrU3S+qvwfPp/C55tR7xZ4bv4z7zL0=";
- 
-   meta = {
-     description = ".NET Core global tool to display and update outdated NuGet packages in a project";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529114`
+Commit: `745f65a76caa9eec52947feb51e81dd388f351d0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- seqhasher
