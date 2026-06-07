@@ -1,80 +1,26 @@
-From: "Ra77a3l3-jar" <Ra77a3l3-jar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] steelix: fix themes and grammars not being packaged
-Date: Sun, 07 Jun 2026 10:31:25 +0000
-Message-ID: <524953.c4642221017@nixpkgs.nixlore.dev>
-In-Reply-To: <524953@nixpkgs.nixlore.dev>
-References: <524953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kazumi: 2.1.1 -> 2.1.3
+Date: Sun, 07 Jun 2026 15:03:30 +0000
+Message-ID: <524672.rc3369569963@nixpkgs.nixlore.dev>
+In-Reply-To: <524672.patch.fac5eb98a503@nixpkgs.nixlore.dev>
+References: <524672@nixpkgs.nixlore.dev> <524672.patch.fac5eb98a503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524953#issuecomment-4642221017
-X-GitHub-Login: Ra77a3l3-jar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524672#discussion_r3369569963
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tried refactoring the package like this and seems to work, fell free to use this (if you like it obviously) or if you prefer I can open a new PR.
-> 
-> ```nix
-> {
->   rustPlatform,
->   fetchFromGitHub,
->   lib,
->   helix,
->   helix-unwrapped,
-> }:
-> let
->   steelix-unwrapped = helix-unwrapped.overrideAttrs (
->     finalAttrs: _: {
->       pname = "steelix-unwrapped";
->       version = "0-unstable-2026-05-21";
-> 
->       src = fetchFromGitHub {
->         owner = "mattwparas";
->         repo = "helix";
->         rev = "4d86612df48447088ef4190bf503fd54a7562aa9";
->         hash = "sha256-qAUODNxHM9K6CrRCFgfBcbqzRd+YHiWn9fEfmIzrohA=";
->       };
-> 
->       cargoDeps = rustPlatform.fetchCargoVendor {
->         inherit (finalAttrs) src pname version;
->         hash = "sha256-6bu8sIM4So3AbnHHYbh8uu+rEB4IjMQjDgh7/AkLQs0=";
->       };
-> 
->       cargoBuildFlags = [
->         "--package"
->         "helix-term"
->         "--features"
->         "steel,git"
->       ];
-> 
->       patches = [ ];
->       doInstallCheck = false;
->     }
->   );
-> in
-> (helix.override {
->   helix-unwrapped = steelix-unwrapped;
-> }).overrideAttrs
->   (
->     _: previousAttrs: {
->       pname = "steelix";
-> 
->       meta = previousAttrs.meta // {
->         description = "Helix editor with Steel (Scheme) scripting support";
->         longDescription = ''
->           Steelix is a fork of the Helix editor with Steel (Scheme) scripting support.
->         '';
->         homepage = "https://github.com/mattwparas/helix";
->         changelog = "https://github.com/mattwparas/helix/blob/${steelix-unwrapped.src.rev}/CHANGELOG.md";
->         maintainers = with lib.maintainers; [
->           Ra77a3l3-jar
->         ];
->       };
-> 
->       passthru = previousAttrs.passthru // {
->         updateScript = ./update.sh;
->       };
->     }
->   )
-> ```
-Thanks for the refactor.  If you want we can close this PR and merge the changes into #527139 together with the dylib fix, so we keep everything in a single PR and simplify review. Let me know if you prefer to keep them separate
+> diff --git a/pkgs/by-name/ka/kazumi/package.nix b/pkgs/by-name/ka/kazumi/package.nix
+> @@ -98,6 +98,12 @@ flutter338.buildFlutterApplication {
+>      webkitgtk_4_1
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace \
+> +      lib/pages/plugin_editor/plugin_view_page.dart \
+> +      --replace-fail "onReorderItem:" "onReorder:"
+> +  '';
+
+please document what this fixes/why it is needed. are there any relevant upstream issues/prs?
