@@ -1,13 +1,13 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pajgps-api: init at 0.3.1
-Date: Sun, 07 Jun 2026 06:47:06 +0000
-Message-ID: <529024.c4641694381@nixpkgs.nixlore.dev>
-In-Reply-To: <529024@nixpkgs.nixlore.dev>
-References: <529024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.click-command-tree: migrate to pyproject
+Date: Sun, 07 Jun 2026 06:52:09 +0000
+Message-ID: <529036.c4641704192@nixpkgs.nixlore.dev>
+In-Reply-To: <529036@nixpkgs.nixlore.dev>
+References: <529036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529024#issuecomment-4641694381
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529036#issuecomment-4641704192
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,26 +16,64 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 529024`
-Commit: [`363dd05f195933df407d0f2ccc9c7b2f788a96d2`](https://github.com/NixOS/nixpkgs/commit/363dd05f195933df407d0f2ccc9c7b2f788a96d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/363dd05f195933df407d0f2ccc9c7b2f788a96d2..pull/529024/head))
-Merge: [`98b658a0311b83414cd8ce81772e3f5010682393`](https://github.com/NixOS/nixpkgs/commit/98b658a0311b83414cd8ce81772e3f5010682393)
+Command: `nixpkgs-review pr 529036`
+Commit: [`315d63a6784bd541fd4df5fc48d341d4baf64c34`](https://github.com/NixOS/nixpkgs/commit/315d63a6784bd541fd4df5fc48d341d4baf64c34) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/315d63a6784bd541fd4df5fc48d341d4baf64c34..pull/529036/head))
+Merge: [`c107308123d2bfd45ca7b2010d38e2aa47d48c8b`](https://github.com/NixOS/nixpkgs/commit/c107308123d2bfd45ca7b2010d38e2aa47d48c8b)
 
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/27085198070
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27084919716
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 8 packages built:
 
-- python313Packages.pajgps-api
-- python314Packages.pajgps-api
-- tests.home-assistant-components.paj_gps
+- python313Packages.click-command-tree
+- python313Packages.click-command-tree.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist
+- python314Packages.click-command-tree
+- python314Packages.click-command-tree.dist
+- python314Packages.spsdk
+- python314Packages.spsdk.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 8 packages built:
 
-- python313Packages.pajgps-api
-- python314Packages.pajgps-api
-- tests.home-assistant-components.paj_gps
+- python313Packages.click-command-tree
+- python313Packages.click-command-tree.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist
+- python314Packages.click-command-tree
+- python314Packages.click-command-tree.dist
+- python314Packages.spsdk
+- python314Packages.spsdk.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.click-command-tree
+- python313Packages.click-command-tree.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist
+- python314Packages.click-command-tree
+- python314Packages.click-command-tree.dist
+- python314Packages.spsdk
+- python314Packages.spsdk.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.click-command-tree
+- python313Packages.click-command-tree.dist
+- python313Packages.spsdk
+- python313Packages.spsdk.dist
+- python314Packages.click-command-tree
+- python314Packages.click-command-tree.dist
+- python314Packages.spsdk
+- python314Packages.spsdk.dist
