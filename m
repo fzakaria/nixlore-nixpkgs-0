@@ -1,15 +1,18 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] {palemoon-bin,palemoon-gtk2-bin}: 34.2.2 -> 34.3.0
-Date: Sun, 07 Jun 2026 00:32:58 +0000
-Message-ID: <528814.merged.1780792378@nixpkgs.nixlore.dev>
-In-Reply-To: <528814@nixpkgs.nixlore.dev>
-References: <528814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sail: 0.6.3 -> 0.6.4
+Date: Sun, 07 Jun 2026 00:36:17 +0000
+Message-ID: <528864.r4444102442@nixpkgs.nixlore.dev>
+In-Reply-To: <528864@nixpkgs.nixlore.dev>
+References: <528864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528814
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528864#pullrequestreview-4444102442
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8e18b2259db99b2ce4b61b0c140a07d7d581a2ce.
+Changes requested.
+
+It looks like you removed the checkbox for the AI policy?
+As it is not optional, please make sure you adhere to it.
