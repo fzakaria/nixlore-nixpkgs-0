@@ -1,17 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbz: Add missing wrap enabling TLS support in the built-in browser
-Date: Sat, 06 Jun 2026 23:54:06 +0000
-Message-ID: <528942.c4640829765@nixpkgs.nixlore.dev>
-In-Reply-To: <528942@nixpkgs.nixlore.dev>
-References: <528942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.bech32: migrate to pyproject
+Date: Sun, 07 Jun 2026 00:00:55 +0000
+Message-ID: <528720.merged.1780790455@nixpkgs.nixlore.dev>
+In-Reply-To: <528720@nixpkgs.nixlore.dev>
+References: <528720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528942#issuecomment-4640829765
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528720
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can confirm that the fix is working as expected. PR approved.
-
-Please use the "Submit review" function from here https://github.com/NixOS/nixpkgs/pull/528942/changes
+Merged into master as 81f5c5af63a85b7c594b865dcd225c3c554e5ffe.
