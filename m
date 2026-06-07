@@ -1,21 +1,46 @@
-From: "wra-bradshaw" <wra-bradshaw@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: fix typo in dependency webrtc-sys
-Date: Sun, 07 Jun 2026 01:54:28 +0000
-Message-ID: <527819.c4641086009@nixpkgs.nixlore.dev>
-In-Reply-To: <527819@nixpkgs.nixlore.dev>
-References: <527819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.4.4 -> 1.5.4
+Date: Sun, 07 Jun 2026 02:06:52 +0000
+Message-ID: <527683.c4641116418@nixpkgs.nixlore.dev>
+In-Reply-To: <527683@nixpkgs.nixlore.dev>
+References: <527683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527819#issuecomment-4641086009
-X-GitHub-Login: wra-bradshaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527683#issuecomment-4641116418
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey thanks so much for this reply!
-it caused me to dig a bit deeper. is your nix store case insensitive per chance?
-that would explain why i'm having trouble.
+## `nixpkgs-review` result
 
-i would imagine the upstream fix is just incidental then, or someone at openai also has a case sensitive fs.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-happy for you to classify this as a me problem and close, but this would be nice for all us case sensitive darwin nix store users (which is *maybe* 10 people).
+Command: `nixpkgs-review pr 527683`
+Commit: [`879f327ebef44979275007f32618e9d5ff18c9c0`](https://github.com/NixOS/nixpkgs/commit/879f327ebef44979275007f32618e9d5ff18c9c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/879f327ebef44979275007f32618e9d5ff18c9c0..pull/527683/head))
+Merge: [`1986592af438af7de31899bd2fb9889042ec4ff1`](https://github.com/NixOS/nixpkgs/commit/1986592af438af7de31899bd2fb9889042ec4ff1)
+
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/27076624196
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor-fhs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor-fhs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zed-editor
