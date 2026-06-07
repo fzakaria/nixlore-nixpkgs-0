@@ -1,15 +1,24 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ollama: use tag rev for llama.cpp pin + drop redundant version comment
-Date: Sun, 07 Jun 2026 23:04:53 +0000
-Message-ID: <529300.merged.1780873493@nixpkgs.nixlore.dev>
-In-Reply-To: <529300@nixpkgs.nixlore.dev>
-References: <529300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ollama: fix darwin build by disabling MLX backends
+Date: Sun, 07 Jun 2026 23:05:10 +0000
+Message-ID: <529307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529300
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529307
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 782cd932c3b7f77854f5392696123aa26dcdce3f.
+Bot-based backport to `release-26.05`, triggered by a label in #529079.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529307
+base-commit: 782cd932c3b7f77854f5392696123aa26dcdce3f
