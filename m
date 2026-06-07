@@ -1,81 +1,54 @@
-From: "Brian McGillion" <bmg.avoin@gmail.com>
+From: "vollate" <vollate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] greatfet_firmware: include fw from official pypi
-Date: Sun, 07 Jun 2026 15:13:45 +0000
-Message-ID: <529167.patch.f0164823619d@nixpkgs.nixlore.dev>
-In-Reply-To: <529167@nixpkgs.nixlore.dev>
-References: <529167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gui-for-singbox: 1.23.2 -> 1.25.4
+Date: Sun, 07 Jun 2026 15:15:45 +0000
+Message-ID: <529168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529167/commits/f0164823619de0acf55dc4bbfbcfe37f9df8c390
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529168
+X-GitHub-Login: vollate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Include the latest cross-compiled firmware to match the host SW version.
-This allows to use the standard `greatfet_firmware --autoflash` command
-to perform the update. In addition it adds the DFU package for recovery
-of a corrupt system.
+Upstream changelog: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/tag/v1.25.4
 
-Signed-off-by: Brian McGillion <bmg.avoin@gmail.com>
+Changes:
+- Update gui-for-singbox 1.23.2 -> 1.25.4
+- Refresh runtime/XDG path patches for the new upstream version
+- Patch OpenURI path handling so plugin/ruleset files are opened from the config path
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/greatfet/default.nix       | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
-
-diff --git a/pkgs/development/python-modules/greatfet/default.nix b/pkgs/development/python-modules/greatfet/default.nix
-index 112b72a64a3e..226e9d40d756 100644
---- a/pkgs/development/python-modules/greatfet/default.nix
-+++ b/pkgs/development/python-modules/greatfet/default.nix
-@@ -2,6 +2,7 @@
-   buildPythonPackage,
-   cmsis-svd,
-   fetchFromGitHub,
-+  fetchPypi,
-   ipython,
-   lib,
-   prompt-toolkit,
-@@ -11,6 +12,7 @@
-   setuptools,
-   tabulate,
-   tqdm,
-+  unzip,
- }:
- 
- buildPythonPackage rec {
-@@ -25,12 +27,36 @@ buildPythonPackage rec {
-     hash = "sha256-qXPNatakMVtvl26FG1bx+ngCeqRpg1So6qFamKK8WWk=";
-   };
- 
-+  # The prebuilt LPC firmware image (greatfet_usb.bin) and the DFU recovery
-+  # stub (flash_stub.bin) are release artifacts cross-compiled from firmware/.
-+  # They are absent from the git checkout (their build inputs are now-empty
-+  # submodules) but are shipped in the upstream wheel. Without them
-+  # `greatfet_firmware --autoflash` and DFU-mode firmware recovery are
-+  # unavailable, so vendor them from the wheel to match `pip install greatfet`.
-+  firmwareAssets = fetchPypi {
-+    inherit pname version;
-+    format = "wheel";
-+    dist = "py3";
-+    python = "py3";
-+    hash = "sha256-sH1FAkfdC0HxRLZjfx7b2AYWMh4rtSijFgsU/YnVKq0=";
-+  };
-+
-   sourceRoot = "${src.name}/host";
- 
-+  nativeBuildInputs = [ unzip ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail ', "setuptools-git-versioning<2"' "" \
-       --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
-+
-+    # Restore the prebuilt firmware images shipped in the upstream wheel; the
-+    # existing MANIFEST.in (recursive-include greatfet/assets *) then packages
-+    # them into greatfet/assets/ where find_greatfet_asset() looks at runtime.
-+    unzip -j -o ${firmwareAssets} \
-+      'greatfet/assets/greatfet_usb.bin' \
-+      'greatfet/assets/flash_stub.bin' \
-+      -d greatfet/assets/
-   '';
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/529168
+base-commit: 2df19ad6887ef4a406f7f914e01cb82a6482c862
