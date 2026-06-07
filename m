@@ -1,47 +1,24 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python314Packages.oslo-metrics: 0.14.0 -> 0.16.0, fetch from github
-Date: Sun, 07 Jun 2026 14:56:04 +0000
-Message-ID: <529159.c4643023511@nixpkgs.nixlore.dev>
-In-Reply-To: <529159@nixpkgs.nixlore.dev>
-References: <529159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] python3Packages.hiredis: 3.3.1 -> 3.4.0, adopt
+Date: Sun, 07 Jun 2026 14:56:48 +0000
+Message-ID: <529164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529159#issuecomment-4643023511
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529164
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #527620.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 529159`
-Commit: [`f577430c91aab51181c0ec1868736559c69112fa`](https://github.com/NixOS/nixpkgs/commit/f577430c91aab51181c0ec1868736559c69112fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f577430c91aab51181c0ec1868736559c69112fa..pull/529159/head))
-Merge: [`c635305beb42215e20117c35629e84e3f12b8d3e`](https://github.com/NixOS/nixpkgs/commit/c635305beb42215e20117c35629e84e3f12b8d3e)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/27095892530
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.oslo-metrics
-- python314Packages.oslo-metrics
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.oslo-metrics
-- python314Packages.oslo-metrics
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.oslo-metrics
-- python314Packages.oslo-metrics
+GitHub: https://github.com/NixOS/nixpkgs/pull/529164
+base-commit: 67eba9d3fcce17f089472ff052b6eb58cb2b1e91
