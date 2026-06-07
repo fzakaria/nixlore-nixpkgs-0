@@ -1,17 +1,15 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qbittorrent: clarify profileDir option documentation
-Date: Sun, 07 Jun 2026 07:54:17 +0000
-Message-ID: <514837.r4444659250@nixpkgs.nixlore.dev>
-In-Reply-To: <514837@nixpkgs.nixlore.dev>
-References: <514837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] various: fix `meta.changelog` in orphaned packages, batch 1
+Date: Sun, 07 Jun 2026 23:44:03 +0000
+Message-ID: <514815.merged.1780875843@nixpkgs.nixlore.dev>
+In-Reply-To: <514815@nixpkgs.nixlore.dev>
+References: <514815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514837#pullrequestreview-4444659250
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514815
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: undefined-landmark <undefined-landmark@users.noreply.github.com>
+Merged into master as f887de43d8b9d7b6ed1ff91cd469d63a8d36daa8.
