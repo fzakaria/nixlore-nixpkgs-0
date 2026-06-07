@@ -1,17 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "brokenglasszero" <brokenglasszero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2_sound: 2.0.4 -> 2.0.6
-Date: Sun, 07 Jun 2026 22:54:53 +0000
-Message-ID: <529293.r4445955502@nixpkgs.nixlore.dev>
-In-Reply-To: <529293@nixpkgs.nixlore.dev>
-References: <529293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] potator: init at 0-unstable-2026-06-04
+Date: Sun, 07 Jun 2026 22:54:56 +0000
+Message-ID: <529141.closed.1780872896@nixpkgs.nixlore.dev>
+In-Reply-To: <529141@nixpkgs.nixlore.dev>
+References: <529141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529293#pullrequestreview-4445955502
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529141
+X-GitHub-Login: brokenglasszero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Closed without merging.
