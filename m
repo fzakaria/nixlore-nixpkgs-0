@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libde265: 1.1.0 -> 1.1.1
-Date: Sun, 07 Jun 2026 19:00:39 +0000
-Message-ID: <529227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libde265: 1.1.0 -> 1.1.1
+Date: Sun, 07 Jun 2026 19:00:40 +0000
+Message-ID: <529227.patch.1706cb9fb147@nixpkgs.nixlore.dev>
+In-Reply-To: <529227@nixpkgs.nixlore.dev>
+References: <529227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529227/commits/1706cb9fb147f760580d6cb50bd77da6e5abef63
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #529200.
+Diff: https://github.com/strukturag/libde265/compare/v1.1.0...v1.1.1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/strukturag/libde265/releases/tag/v1.1.1
+(cherry picked from commit 80edf6a63022180fcf57ad25c4255dfefda2f65c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529227
-base-commit: b26b6b593ec855bd5a7b6978f984701ad0cc16ef
+ pkgs/by-name/li/libde265/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libde265/package.nix b/pkgs/by-name/li/libde265/package.nix
+index 80293886a1e1..771b9e336634 100644
+--- a/pkgs/by-name/li/libde265/package.nix
++++ b/pkgs/by-name/li/libde265/package.nix
+@@ -15,14 +15,14 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.1.0";
++  version = "1.1.1";
+   pname = "libde265";
+ 
+   src = fetchFromGitHub {
+     owner = "strukturag";
+     repo = "libde265";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QhBi23HttVdIJCueSeKj3ZKwqX1iFcuAX7GmnMRCyN8=";
++    hash = "sha256-ZHfPC86oylqt2bwWMJRWVjdMEEmX6UOKR7XkR0HPyok=";
+   };
+ 
+   nativeBuildInputs = [
