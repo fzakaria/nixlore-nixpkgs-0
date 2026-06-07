@@ -1,49 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ctx7: 0.4.4 -> 0.5.2
-Date: Sun, 07 Jun 2026 14:52:19 +0000
-Message-ID: <529162.patch.e3cae8abb333@nixpkgs.nixlore.dev>
-In-Reply-To: <529162@nixpkgs.nixlore.dev>
-References: <529162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mumble, murmur: add hax404 as maintainer
+Date: Sun, 07 Jun 2026 14:55:28 +0000
+Message-ID: <529163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529162/commits/e3cae8abb333d6024619d7ae6de57f6f41100491
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529163
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ct/ctx7/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #526525.
 
-diff --git a/pkgs/by-name/ct/ctx7/package.nix b/pkgs/by-name/ct/ctx7/package.nix
-index 2d1ae96149eb..aaa477fc26d0 100644
---- a/pkgs/by-name/ct/ctx7/package.nix
-+++ b/pkgs/by-name/ct/ctx7/package.nix
-@@ -16,7 +16,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ctx7";
--  version = "0.4.4";
-+  version = "0.5.2";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "upstash";
-     repo = "context7";
-     tag = "${finalAttrs.pname}@${finalAttrs.version}";
--    hash = "sha256-3Hk3YEXIR6SAEtCeDeaU1fU/CyvxuObZSNbgqrzeJ/o=";
-+    hash = "sha256-CAOFt/oKjeFOIesJCTQsAq0miXssEJKNMLcd6Eb9HZs=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-ugUN1U0OR8dPTq4PADJaq6ElngSlw6PlmYDUFoW+2F4=";
-+    hash = "sha256-C+4QgpSJa5sDZr/0ltxHeaPX7IJTgG957dK/iA5sFXs=";
-   };
- 
-   buildPhase = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529163
+base-commit: 67eba9d3fcce17f089472ff052b6eb58cb2b1e91
