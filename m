@@ -1,39 +1,42 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/61] nixosTests.systemd-initrd-luks-unl0kr: fix testScript indentation
-Date: Sun, 07 Jun 2026 16:47:23 +0000
-Message-ID: <529192.patch.def1405cd3a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/61] vacuum-tube: 1.7.1 -> 1.7.2
+Date: Sun, 07 Jun 2026 16:47:24 +0000
+Message-ID: <529192.patch.359d0249e4cb@nixpkgs.nixlore.dev>
 In-Reply-To: <529192@nixpkgs.nixlore.dev>
 References: <529192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/def1405cd3a395c682694a1113d310e9b750f2a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529192/commits/359d0249e4cb77c7feea77bb6d6d270a830db724
 X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/systemd-initrd-luks-unl0kr.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/va/vacuum-tube/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/systemd-initrd-luks-unl0kr.nix b/nixos/tests/systemd-initrd-luks-unl0kr.nix
-index b48bd2d1588f..4686fa0c5b02 100644
---- a/nixos/tests/systemd-initrd-luks-unl0kr.nix
-+++ b/nixos/tests/systemd-initrd-luks-unl0kr.nix
-@@ -73,7 +73,6 @@ in
-           cryptroot2.device = "/dev/vdc";
-         };
-         virtualisation.rootDevice = "/dev/mapper/cryptroot";
--        virtualisation.fileSystems."/".autoFormat = true;
-         # test mounting device unlocked in initrd after switching root
-         virtualisation.fileSystems."/cryptroot2" = {
-           device = "/dev/mapper/cryptroot2";
-@@ -100,7 +99,7 @@ in
-       machine.succeed("mkfs.ext4 /dev/mapper/cryptroot2")
+diff --git a/pkgs/by-name/va/vacuum-tube/package.nix b/pkgs/by-name/va/vacuum-tube/package.nix
+index c9ade8f615be..e158a71c9de2 100644
+--- a/pkgs/by-name/va/vacuum-tube/package.nix
++++ b/pkgs/by-name/va/vacuum-tube/package.nix
+@@ -10,16 +10,16 @@
  
-       # Boot from the encrypted disk
--        machine.succeed("${boot-luks}/bin/switch-to-configuration boot")
-+      machine.succeed("${boot-luks}/bin/switch-to-configuration boot")
-       machine.succeed("sync")
-       machine.crash()
+ buildNpmPackage rec {
+   pname = "vacuum-tube";
+-  version = "1.7.1";
++  version = "1.7.2";
  
+   src = fetchFromGitHub {
+     owner = "shy1132";
+     repo = "VacuumTube";
+     tag = "v${version}";
+-    hash = "sha256-ccxJ2ALWnU9D6OTKbP9IfV0uYGR2DnIEAckoIOWVt6Q=";
++    hash = "sha256-WSK0SKgT7CZ+7ibTCpMw6LUVvis7/Iqfyzi8sWclYDM=";
+   };
+ 
+-  npmDepsHash = "sha256-V0XlTsFX/TM7KwplYHCEdkj/KJDEUOleeM6KpL2vWHk=";
++  npmDepsHash = "sha256-jnWsxMxMTA+tsPSRJIQa/iJWWrLTWlWsVfAz8okRDhk=";
+   makeCacheWritable = true;
+ 
+   env = {
