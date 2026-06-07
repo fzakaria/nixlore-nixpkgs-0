@@ -1,29 +1,17 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pq-parquet: init at 1.0.8
-Date: Sat, 06 Jun 2026 11:19:18 +0000
-Message-ID: <520394.rc3367194397@nixpkgs.nixlore.dev>
-In-Reply-To: <520394.rc3367144908@nixpkgs.nixlore.dev>
-References: <520394@nixpkgs.nixlore.dev> <520394.rc3367144908@nixpkgs.nixlore.dev>
+Subject: Re: systemd: systemd-tmpfiles-clean.service always fails because filesystem is mounted with noatime
+Date: Sun, 07 Jun 2026 13:56:35 +0000
+Message-ID: <520485.c4642878234@nixpkgs.nixlore.dev>
+In-Reply-To: <520485@nixpkgs.nixlore.dev>
+References: <520485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520394#discussion_r3367194397
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520485#issuecomment-4642878234
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pq/pq-parquet/package.nix b/pkgs/by-name/pq/pq-parquet/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  __structuredAttrs = true;
-> +  strictDeps = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "OrlovEvgeny";
-> +    repo = "pq";
-> +    # tag = "v${finalAttrs.version}";
-> +    rev = "8703bc83def866bb3fe7d66f73b2713627a0fef4";
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-the tag 1.0.8 is not rev 8703bc83def866bb3fe7d66f73b2713627a0fef4.
-
-tag 1.0.8 has 1.0.7 in cargo.toml which can't pass versionCheckHook
+https://discourse.nixos.org/t/26-05-systemd-tmpfiles-clean-protocol-driver-not-attached/78101/2
