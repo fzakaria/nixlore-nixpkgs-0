@@ -1,17 +1,27 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: netdata: no local dashboard
-Date: Mon, 08 Jun 2026 13:49:34 +0000
-Message-ID: <527521.c4649645203@nixpkgs.nixlore.dev>
-In-Reply-To: <527521@nixpkgs.nixlore.dev>
-References: <527521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yacreader: 9.16.3 -> 10.0.0
+Date: Mon, 08 Jun 2026 14:58:34 +0000
+Message-ID: <527314.rc3374218761@nixpkgs.nixlore.dev>
+In-Reply-To: <527314.rc3369865332@nixpkgs.nixlore.dev>
+References: <527314@nixpkgs.nixlore.dev> <527314.rc3369865332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527521#issuecomment-4649645203
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527314#discussion_r3374218761
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks feasible based on the CMake files: https://github.com/search?q=repo%3Anetdata%2Fnetdata%20ENABLE_DASHBOARD&type=code.
+> diff --git a/pkgs/by-name/ya/yacreader/package.nix b/pkgs/by-name/ya/yacreader/package.nix
+> @@ -2,50 +2,88 @@
+> [...]
+>    nativeBuildInputs = [
+> -    libsForQt5.qmake
+> -    libsForQt5.qttools # for translations
+> -    libsForQt5.wrapQtAppsHook
+> +    cmake
+>      pkg-config
+> +    qtPackages.wrapQtAppsHook
+> +    breakpointHook
 
-Feel free to submit a PR that manually copies the dependency, following the approach used by the make target: https://github.com/netdata/netdata/blob/ecf85b536835edb20ab6a1c00449ab1f51872f6e/CMakeLists.txt#L4282-L4290.
+oops, good catch
