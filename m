@@ -1,15 +1,29 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: move USB_XHCI_TEGRA from lib/systems aarch64-multiplatform
-Date: Mon, 08 Jun 2026 09:13:53 +0000
-Message-ID: <529436.c4647146483@nixpkgs.nixlore.dev>
-In-Reply-To: <529436@nixpkgs.nixlore.dev>
-References: <529436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyworktree: 1.46.0 -> 1.46.1
+Date: Mon, 08 Jun 2026 09:14:46 +0000
+Message-ID: <529374.c4647155776@nixpkgs.nixlore.dev>
+In-Reply-To: <529374@nixpkgs.nixlore.dev>
+References: <529374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529436#issuecomment-4647146483
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529374#issuecomment-4647155776
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd prefer if we could just move it out of lib/systems in this PR and if it does need to be removed do it in a follow up. If the removal needed to be reverted it will conflict as the next PR will remove all of the kernel config from lib/systems.
+@vdemeester wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vdemeester is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
