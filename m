@@ -1,32 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapzap: 6.5.0.0.1 -> 6.5.1
-Date: Mon, 08 Jun 2026 15:33:45 +0000
-Message-ID: <529400.c4650634600@nixpkgs.nixlore.dev>
-In-Reply-To: <529400@nixpkgs.nixlore.dev>
-References: <529400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] libsoup_2_4: drop
+Date: Mon, 08 Jun 2026 15:33:59 +0000
+Message-ID: <529295.rc3374464959@nixpkgs.nixlore.dev>
+In-Reply-To: <529295.rc3371447195@nixpkgs.nixlore.dev>
+References: <529295@nixpkgs.nixlore.dev> <529295.rc3371447195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529400#issuecomment-4650634600
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529295#discussion_r3374464959
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hatch01 wants to merge this PR.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -3001,6 +3001,10 @@ with haskellLib;
+>      revision = null;
+>      editedCabalFile = null;
+>    } (warnAfterVersion "0.3.0.0" super.botan-bindings);
+> +
+> +  # 2026-05-31: Require libsoup 2.4, which has been dropped from Nixpkgs.
+> +  gi-soup2 = markBroken super.gi-soup2;
+> +  spike = markBroken super.spike;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: hatch01 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: hatch01 is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+done. it seems to have done a lot more (seemingly correct) changes this time around too. sorry for all the back and forth, this is a little opaque to us
