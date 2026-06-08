@@ -1,55 +1,24 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport_17: 17.7.23 -> 17.7.24; teleport_18: 18.7.6 -> 18.8.3
-Date: Mon, 08 Jun 2026 23:59:12 +0000
-Message-ID: <529694.c4654633833@nixpkgs.nixlore.dev>
-In-Reply-To: <529694@nixpkgs.nixlore.dev>
-References: <529694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.smpclient: set `__darwinAllowLocalNetworking` to true
+Date: Mon, 08 Jun 2026 23:59:48 +0000
+Message-ID: <529706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529694#issuecomment-4654633833
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529706
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #529437.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 529694`
-Commit: [`f8c0f72db5385adc5af614d367e16511174248d2`](https://github.com/NixOS/nixpkgs/commit/f8c0f72db5385adc5af614d367e16511174248d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f8c0f72db5385adc5af614d367e16511174248d2..pull/529694/head))
-Merge: [`917d98bcd40e97bcf2731ecd416fe84ff187c753`](https://github.com/NixOS/nixpkgs/commit/917d98bcd40e97bcf2731ecd416fe84ff187c753)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/27171342510
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- teleport (teleport_18)
-- teleport_17
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- teleport (teleport_18)
-- teleport_17
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- teleport (teleport_18)
-- teleport_17
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- teleport (teleport_18)
-- teleport_17
+GitHub: https://github.com/NixOS/nixpkgs/pull/529706
+base-commit: 9c92db6010fb025455c6835a660b1fa8f24eed92
