@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 16.7 -> 16.8
-Date: Mon, 08 Jun 2026 15:16:37 +0000
-Message-ID: <529549.r4450853877@nixpkgs.nixlore.dev>
-In-Reply-To: <529549@nixpkgs.nixlore.dev>
-References: <529549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] treewide: update pnpm_9 to pnpm_10
+Date: Mon, 08 Jun 2026 15:18:06 +0000
+Message-ID: <529548.c4650476235@nixpkgs.nixlore.dev>
+In-Reply-To: <529548@nixpkgs.nixlore.dev>
+References: <529548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529549#pullrequestreview-4450853877
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529548#issuecomment-4650476235
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Broken on darwin
+Nixpkgs review: https://github.com/lucasew/nixcfg/actions/runs/27147702318
