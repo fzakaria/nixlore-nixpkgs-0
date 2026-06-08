@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jwt-hack: 2.5.0 -> 2.6.0
-Date: Mon, 08 Jun 2026 11:57:41 +0000
-Message-ID: <529303.merged.1780919861@nixpkgs.nixlore.dev>
-In-Reply-To: <529303@nixpkgs.nixlore.dev>
-References: <529303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauge, gaugePlugins.*: remove myself from maintainers
+Date: Mon, 08 Jun 2026 11:57:44 +0000
+Message-ID: <529462.r4449225620@nixpkgs.nixlore.dev>
+In-Reply-To: <529462@nixpkgs.nixlore.dev>
+References: <529462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529303
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529462#pullrequestreview-4449225620
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27808ab78f0f20bef0036d9e64632b2836baa684.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
