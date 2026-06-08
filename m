@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spaceship-prompt: 4.22.1 -> 4.22.3
-Date: Mon, 08 Jun 2026 14:20:26 +0000
-Message-ID: <519791.c4649940790@nixpkgs.nixlore.dev>
-In-Reply-To: <519791@nixpkgs.nixlore.dev>
-References: <519791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-remotecontrollers: init at 0-unstable-2026-06-06
+Date: Mon, 08 Jun 2026 14:25:29 +0000
+Message-ID: <520003.rc3373970556@nixpkgs.nixlore.dev>
+In-Reply-To: <520003.rc3371215356@nixpkgs.nixlore.dev>
+References: <520003@nixpkgs.nixlore.dev> <520003.rc3371215356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519791#issuecomment-4649940790
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520003#discussion_r3373970556
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #529544
+> diff --git a/pkgs/kde/plasma/plasma-remotecontrollers/default.nix b/pkgs/kde/plasma/plasma-remotecontrollers/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  plasma-workspace,
+> +  sdl3,
+> +  xwiimote,
+> +}:
+> +
+> +mkKdeDerivation {
+> +  pname = "plasma-remotecontrollers";
+> +  version = "unstable-2026-06-06";
+
+Handled :)
