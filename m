@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ollama 0.30.5 (Darwin)
-Date: Mon, 08 Jun 2026 16:30:56 +0000
-Message-ID: <529280.closed.1780936256@nixpkgs.nixlore.dev>
-In-Reply-To: <529280@nixpkgs.nixlore.dev>
-References: <529280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] etcd*: bump
+Date: Mon, 08 Jun 2026 16:41:41 +0000
+Message-ID: <529497.c4651233743@nixpkgs.nixlore.dev>
+In-Reply-To: <529497@nixpkgs.nixlore.dev>
+References: <529497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529280
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529497#issuecomment-4651233743
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
