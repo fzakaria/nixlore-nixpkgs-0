@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nwjsmith" <nwjsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] click: modernize
-Date: Mon, 08 Jun 2026 20:36:38 +0000
-Message-ID: <528930.merged.1780950998@nixpkgs.nixlore.dev>
-In-Reply-To: <528930@nixpkgs.nixlore.dev>
-References: <528930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.17.4 -> 0.17.5
+Date: Mon, 08 Jun 2026 20:40:38 +0000
+Message-ID: <528588.r4453255481@nixpkgs.nixlore.dev>
+In-Reply-To: <528588@nixpkgs.nixlore.dev>
+References: <528588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528930
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528588#pullrequestreview-4453255481
+X-GitHub-Login: nwjsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7ce84ff1e45b74e89fff3ea42806dda5ad6089d.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: nwjsmith <nwjsmith@users.noreply.github.com>
