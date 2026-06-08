@@ -1,19 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.coop-nvim: init at 0-unstable-2026-04-20
-Date: Mon, 08 Jun 2026 06:05:06 +0000
-Message-ID: <529266.r4446939030@nixpkgs.nixlore.dev>
-In-Reply-To: <529266@nixpkgs.nixlore.dev>
-References: <529266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.greatfet: 2025.0.0 -> 2026.0.0
+Date: Mon, 08 Jun 2026 06:07:12 +0000
+Message-ID: <529167.r4446946772@nixpkgs.nixlore.dev>
+In-Reply-To: <529167@nixpkgs.nixlore.dev>
+References: <529167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529266#pullrequestreview-4446939030
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529167#pullrequestreview-4446946772
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-issue: this is a library (meant to be used by other plugins as a dependency) that [exists on luarocks](https://luarocks.org/modules/gregorias/coop.nvim). It should be packaged via the `luaPackages`.
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/7b858fd0651ce367a4d4aa49836451d1698607aa/doc/languages-frameworks/neovim.section.md?plain=1#L137-L152
-
-Because it's a library and not a plugin, it doesn't really need to be added to `vimPlugins`.
+Reviewed-by: msanft <msanft@users.noreply.github.com>
