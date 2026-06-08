@@ -1,15 +1,15 @@
-From: "Nadim147c" <Nadim147c@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] morphe-cli: init at 1.9.0
-Date: Sun, 07 Jun 2026 13:39:45 +0000
-Message-ID: <486632.c4642839393@nixpkgs.nixlore.dev>
-In-Reply-To: <486632@nixpkgs.nixlore.dev>
-References: <486632@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ngrok:_Update_download_refs_for_ngrok,_no_longe?= =?utf-8?q?r_use_equinox.io_and_i=E2=80=A6?=
+Date: Mon, 08 Jun 2026 04:11:25 +0000
+Message-ID: <486782.c4645378841@nixpkgs.nixlore.dev>
+In-Reply-To: <486782@nixpkgs.nixlore.dev>
+References: <486782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486632#issuecomment-4642839393
-X-GitHub-Login: Nadim147c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486782#issuecomment-4645378841
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why are we not building the jar from source?
+https://github.com/NixOS/nixpkgs/pull/526501 was merged which includes the changes from this PR. I think this PR may be closed.
