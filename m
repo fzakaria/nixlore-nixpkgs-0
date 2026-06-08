@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emacs31: init
-Date: Sun, 07 Jun 2026 23:38:23 +0000
-Message-ID: <528448.c4644443479@nixpkgs.nixlore.dev>
-In-Reply-To: <528448@nixpkgs.nixlore.dev>
-References: <528448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rspamd: 4.0.1 -> 4.1.0
+Date: Mon, 08 Jun 2026 00:19:35 +0000
+Message-ID: <528420.c4644552568@nixpkgs.nixlore.dev>
+In-Reply-To: <528420@nixpkgs.nixlore.dev>
+References: <528420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528448#issuecomment-4644443479
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528420#issuecomment-4644552568
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Emacs 30 on dawrin (except emacs-nox) are broken due to this PR.  #529324 is the fix.
+Tests pass on aarch64-linux and x86_64-linux and nixos-mailserver is also happy.
