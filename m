@@ -1,48 +1,98 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moltengamepad: unstable-2016-05-04 -> 1.2.1
-Date: Mon, 08 Jun 2026 14:39:30 +0000
-Message-ID: <529555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moltengamepad: unstable-2016-05-04 -> 1.2.1
+Date: Mon, 08 Jun 2026 14:39:31 +0000
+Message-ID: <529555.patch.217c4577228a@nixpkgs.nixlore.dev>
+In-Reply-To: <529555@nixpkgs.nixlore.dev>
+References: <529555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529555/commits/217c4577228a41fe9b958c337961213e5c5a2ed8
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529555
-base-commit: 8c8caf0bad77cb3fac3812d7680e7995e4c509b0
+ pkgs/by-name/mo/moltengamepad/package.nix | 46 ++++++++++++++++-------
+ 1 file changed, 32 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/mo/moltengamepad/package.nix b/pkgs/by-name/mo/moltengamepad/package.nix
+index 591845a5f111..e8cd256e0d52 100644
+--- a/pkgs/by-name/mo/moltengamepad/package.nix
++++ b/pkgs/by-name/mo/moltengamepad/package.nix
+@@ -3,36 +3,55 @@
+   stdenv,
+   fetchFromGitHub,
+   udev,
++  go-md2man,
++  linuxHeaders,
++  installShellFiles,
++  versionCheckHook,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "moltengamepad";
+-  version = "unstable-2016-05-04";
++  version = "1.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jgeumlek";
+     repo = "MoltenGamepad";
+-    rev = "6656357964c22be97227fc5353b53c6ab1e69929";
+-    sha256 = "05cpxfzxgm86kxx0a9f76bshjwpz9w1g8bn30ib1i5a3fv7bmirl";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-pfUx5wUkXcshHvBoD47ZRHfJPGHPSzz72H3WBIauFw0=";
+   };
+ 
+-  hardeningDisable = [ "format" ];
++  postPatch = ''
++    # https://github.com/jgeumlek/MoltenGamepad/pull/99
++    sed -e '16i#include <memory>' -i source/core/uinput.h
++    sed -e '8i#include <string>' -i source/core/udev.h
++  '';
++
++  strictDeps = true;
++  __structuredAttrs = true;
++  enableParallelBuilding = true;
+ 
++  nativeBuildInputs = [
++    go-md2man
++    installShellFiles
++  ];
+   buildInputs = [ udev ];
+ 
+-  buildPhase = ''
+-    make
++  preBuild = ''
++    make eventlists INPUT_HEADER=${linuxHeaders}/include/linux/input-event-codes.h
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp moltengamepad $out/bin
+-  '';
++    runHook preInstall
+ 
+-  patchPhase = ''
+-    sed -i -e '159d;161d;472d;473d;474d;475d' source/eventlists/key_list.cpp
++    installBin moltengamepad
++    installManPage documentation/moltengamepad.1
++
++    runHook postInstall
+   '';
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   meta = {
+     homepage = "https://github.com/jgeumlek/MoltenGamepad";
+     description = "Flexible Linux input device translator, geared for gamepads";
+@@ -40,5 +59,4 @@ stdenv.mkDerivation {
+     license = lib.licenses.mit;
+     platforms = lib.platforms.linux;
+   };
+-
+-}
++})
