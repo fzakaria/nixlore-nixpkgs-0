@@ -1,15 +1,17 @@
-From: "ArisoN-ext" <ArisoN-ext@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/scx: extraArgs are incorrectly quoted when passed to the scheduler via systemd Environment
-Date: Sun, 07 Jun 2026 01:37:48 +0000
-Message-ID: <500842.closed.1780796268@nixpkgs.nixlore.dev>
-In-Reply-To: <500842@nixpkgs.nixlore.dev>
-References: <500842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.xone: 0.5.7 -> 0.5.8
+Date: Mon, 08 Jun 2026 12:33:55 +0000
+Message-ID: <500726.r4449490009@nixpkgs.nixlore.dev>
+In-Reply-To: <500726@nixpkgs.nixlore.dev>
+References: <500726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/500842
-X-GitHub-Login: ArisoN-ext
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500726#pullrequestreview-4449490009
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>
