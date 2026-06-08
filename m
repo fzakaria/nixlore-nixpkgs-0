@@ -1,40 +1,109 @@
 From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] teleport_17: 17.7.23 -> 17.7.24
-Date: Mon, 08 Jun 2026 22:33:58 +0000
-Message-ID: <529694.patch.15157039dfa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] teleport_18: 18.7.6 -> 18.8.3
+Date: Mon, 08 Jun 2026 22:33:59 +0000
+Message-ID: <529694.patch.34e34f9bf71c@nixpkgs.nixlore.dev>
 In-Reply-To: <529694@nixpkgs.nixlore.dev>
 References: <529694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529694/commits/15157039dfa2d6d767ee94c1ec95b4b7a42027c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529694/commits/34e34f9bf71ce0c68ad3e5d9a72baa1f1fda756e
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gravitational/teleport/releases/tag/v17.7.24
-Diff: https://github.com/gravitational/teleport/compare/v17.7.23...v17.7.24
----
- pkgs/by-name/te/teleport_17/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Upstream moved the declaration of default paths into a module, which
+breaks applying a patch.
+Adapting the patch and applying it conditionally based on the version
+mitigates this problem.
 
-diff --git a/pkgs/by-name/te/teleport_17/package.nix b/pkgs/by-name/te/teleport_17/package.nix
-index 6c166deafdc4..e70b5709bfeb 100644
---- a/pkgs/by-name/te/teleport_17/package.nix
-+++ b/pkgs/by-name/te/teleport_17/package.nix
+Changelogs: https://github.com/gravitational/teleport/releases/tag/v18.8.0 https://github.com/gravitational/teleport/releases/tag/v18.8.1 https://github.com/gravitational/teleport/releases/tag/v18.8.2 https://github.com/gravitational/teleport/releases/tag/v18.8.3
+Diff: https://github.com/gravitational/teleport/compare/v18.7.6...v18.8.3
+---
+ ...-fix-add-nix-path-to-exec-env-reexec.patch | 28 +++++++++++++++++++
+ pkgs/build-support/teleport/default.nix       | 15 +++++++---
+ pkgs/by-name/te/teleport_18/package.nix       | 10 +++----
+ 3 files changed, 44 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/build-support/teleport/0001-fix-add-nix-path-to-exec-env-reexec.patch
+
+diff --git a/pkgs/build-support/teleport/0001-fix-add-nix-path-to-exec-env-reexec.patch b/pkgs/build-support/teleport/0001-fix-add-nix-path-to-exec-env-reexec.patch
+new file mode 100644
+index 000000000000..2ab25db3784a
+--- /dev/null
++++ b/pkgs/build-support/teleport/0001-fix-add-nix-path-to-exec-env-reexec.patch
+@@ -0,0 +1,28 @@
++From e3651ca79c0edb66c04e0d3381f3b0b6f76d37d2 Mon Sep 17 00:00:00 2001
++From: 5aaee9 <jiduye@gmail.com>
++Date: Thu, 24 Mar 2022 17:34:38 +0800
++Subject: [PATCH] fix: add nix path to exec env
++# Adapted to new path starting from 18.8
++
++---
++ session/reexec/exec.go | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/session/reexec/exec.go b/session/reexec/exec.go
++index 253fbafef..815a2e1e0 100644
++--- a/session/reexec/exec.go
+++++ b/session/reexec/exec.go
++@@ -30,8 +30,8 @@ import (
++ )
++ 
++ const (
++-	defaultPath          = "/bin:/usr/bin:/usr/local/bin:/sbin"
+++	defaultPath          = "/run/wrappers/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:/bin:/usr/bin:/usr/local/bin:/sbin"
++ 	defaultEnvPath       = "PATH=" + defaultPath
++-	defaultRootPath      = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+++	defaultRootPath      = "/run/wrappers/bin:/etc/profiles/per-user/root/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
++ 	defaultEnvRootPath   = "PATH=" + defaultRootPath
++ 	defaultLoginDefsPath = "/etc/login.defs"
++-- 
++2.32.0 (Apple Git-132)
++
+diff --git a/pkgs/build-support/teleport/default.nix b/pkgs/build-support/teleport/default.nix
+index 025c4a149bdd..d696a6243627 100644
+--- a/pkgs/build-support/teleport/default.nix
++++ b/pkgs/build-support/teleport/default.nix
+@@ -157,10 +157,17 @@ buildGoModule (finalAttrs: {
+     pkg-config
+   ];
+ 
+-  patches = extPatches ++ [
+-    ./0001-fix-add-nix-path-to-exec-env.patch
+-    ./rdpclient.patch
+-  ];
++  patches =
++    extPatches
++    ++ [
++      ./rdpclient.patch
++    ]
++    ++ lib.optional (lib.versionOlder version "18.8.0") [
++      ./0001-fix-add-nix-path-to-exec-env.patch
++    ]
++    ++ lib.optional (lib.versionAtLeast version "18.8.0") [
++      ./0001-fix-add-nix-path-to-exec-env-reexec.patch
++    ];
+ 
+   # Reduce closure size for client machines
+   outputs = [
+diff --git a/pkgs/by-name/te/teleport_18/package.nix b/pkgs/by-name/te/teleport_18/package.nix
+index d93d3874fe32..71fb509ee77e 100644
+--- a/pkgs/by-name/te/teleport_18/package.nix
++++ b/pkgs/by-name/te/teleport_18/package.nix
 @@ -7,11 +7,11 @@
  }:
  
  buildTeleport {
--  version = "17.7.23";
--  hash = "sha256-o1aYmNN4yytgJFQ7V1sPjq6r2pDzf4mG/juyYK5IF3A=";
--  vendorHash = "sha256-cL2U1GOV6PtxSl8N8gjKOHCpj5jhun5D+DbeWBixnxI=";
-+  version = "17.7.24";
-+  hash = "sha256-45vaxznxRfa4X/V7hZsQKVIWvbVG8F2cEQN19xp4WQg=";
-+  vendorHash = "sha256-ERwCdWdp230wkqsRUCnd1hbO4PqXo+gDPsoGbxQqt04=";
-   cargoHash = "sha256-cDcDfptq8z0pwjImuAovv/5XwoaPb/ostyxkyNEbkRM=";
--  pnpmHash = "sha256-NTH5YnqeZg/jEkjguSXGS3/MI/r8us11By/fZ1m1caQ=";
-+  pnpmHash = "sha256-hk9DI3GSBm2XttCYCi5kjhEhUMm5ToRQcbT+RYI+S2Q=";
+-  version = "18.7.6";
+-  hash = "sha256-p7qwsUr6n6OAl/b20SgropAubfPfwBiVTvbReb2HpO8=";
+-  vendorHash = "sha256-/ZY0J0yB/8qMG6vEIta7Nf2Uv3xTZ/WPoMz+Dj5hwZA=";
+-  pnpmHash = "sha256-uRsS5m0Q4fAFvJ3Qp6xcEAB8QFriLXbeGtD0o0n46RE=";
+-  cargoHash = "sha256-KkFwMSBXsRmDuaPU1n6FPq2P5UQiQnb7+HEDOhhmjd0=";
++  version = "18.8.3";
++  hash = "sha256-DHPOWIvzBCOT3GU0YHBtG46ctB0Nh8XwSmpl9vgCET8=";
++  vendorHash = "sha256-0+fIoprAQyoom9xBpXGiEgmE4dWktcqlZQOzkRXYlKo=";
++  pnpmHash = "sha256-8FlC9Sm12A5kfS9X0qYDNJOePZjeJU7LDTRlWUIEneA=";
++  cargoHash = "sha256-IX0HCeCosXCe/oTYa8PImemf9op2AeagSnl44uBnSbM=";
  
-   wasm-bindgen-cli = wasm-bindgen-cli_0_2_95;
-   inherit buildGoModule withRdpClient extPatches;
+   wasm-bindgen-cli = wasm-bindgen-cli_0_2_99;
+   buildGoModule = buildGo125Module;
