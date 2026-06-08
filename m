@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libunibreak: 6.1 -> 7.0
-Date: Mon, 08 Jun 2026 15:08:51 +0000
-Message-ID: <529566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libunibreak: 6.1 -> 7.0
+Date: Mon, 08 Jun 2026 15:08:52 +0000
+Message-ID: <529566.patch.5376b6f7cefe@nixpkgs.nixlore.dev>
+In-Reply-To: <529566@nixpkgs.nixlore.dev>
+References: <529566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529566/commits/5376b6f7cefea3d306ac49d2480000f5e1a30fd5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,42 +15,47 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/adah1972/libunibreak/compare/libunibreak_6_1...libunibreak_7_0
 
 Changelog: https://github.com/adah1972/libunibreak/blob/libunibreak_7_0/NEWS
-
-closes https://github.com/NixOS/nixpkgs/pull/508627
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529566
-base-commit: 8c3cede7ddc26bd659d2d383b5610efbd2c7a16e
+ pkgs/by-name/li/libunibreak/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/li/libunibreak/package.nix b/pkgs/by-name/li/libunibreak/package.nix
+index 12c8795e30af..5ad9b09d6aaf 100644
+--- a/pkgs/by-name/li/libunibreak/package.nix
++++ b/pkgs/by-name/li/libunibreak/package.nix
+@@ -5,28 +5,29 @@
+   autoreconfHook,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libunibreak";
+-  version = "6.1";
++  version = "7.0";
+ 
+   src =
+     let
+-      rev_version = lib.replaceStrings [ "." ] [ "_" ] version;
++      rev_version = lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version;
+     in
+     fetchFromGitHub {
+       owner = "adah1972";
+       repo = "libunibreak";
+-      rev = "libunibreak_${rev_version}";
+-      sha256 = "sha256-8yheb+XSvc1AqITjSutF+/4OWb4+7hweedKzhKJcE1Y=";
++      tag = "libunibreak_${rev_version}";
++      hash = "sha256-J+/L5pFudppf0l0Gk/6/Rwz5I59p9Aw11cUEPRPGP/8=";
+     };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+   meta = {
+     homepage = "https://github.com/adah1972/libunibreak";
++    changelog = "https://github.com/adah1972/libunibreak/blob/${finalAttrs.src.tag}/NEWS";
+     description = "Implementation of line breaking and word breaking algorithms as in the Unicode standard";
+     license = lib.licenses.zlib;
+     platforms = lib.platforms.unix;
+     maintainers = [ ];
+   };
+-}
++})
