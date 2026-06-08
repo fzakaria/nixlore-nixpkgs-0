@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nvidia-ml-py: 13.595.45 -> 13.610.43
-Date: Mon, 08 Jun 2026 06:57:40 +0000
-Message-ID: <529412.patch.9eef9d73d057@nixpkgs.nixlore.dev>
-In-Reply-To: <529412@nixpkgs.nixlore.dev>
-References: <529412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.coop-nvim: init at 0-unstable-2026-04-20
+Date: Mon, 08 Jun 2026 06:57:43 +0000
+Message-ID: <529266.c4646180577@nixpkgs.nixlore.dev>
+In-Reply-To: <529266@nixpkgs.nixlore.dev>
+References: <529266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529412/commits/9eef9d73d057afa78b3db75e9c2b1f5cade9133b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529266#issuecomment-4646180577
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nvidia-ml-py/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No need to revert this. I'd suggest to do the revert and addition of the Lua package in a separate PR:
 
-diff --git a/pkgs/development/python-modules/nvidia-ml-py/default.nix b/pkgs/development/python-modules/nvidia-ml-py/default.nix
-index faff24b826e5..abe4a675a1ca 100644
---- a/pkgs/development/python-modules/nvidia-ml-py/default.nix
-+++ b/pkgs/development/python-modules/nvidia-ml-py/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "nvidia-ml-py";
--  version = "13.595.45";
--
-+  version = "13.610.43";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchPypi {
-     pname = "nvidia_ml_py";
-     inherit (finalAttrs) version;
--    hash = "sha256-yfNIl/4EQf81vI81uvgPgwogsPTmznHgoyW8Dmas8Hk=";
-+    hash = "sha256-ZUN+tz1o0MYskxyk1FA4Ry+v8DvQuHKau6S4mfcNYPI=";
-   };
- 
-   patches = [
+There is some documentation: 
+
+https://github.com/NixOS/nixpkgs/blob/3a859ae533dc6da36489fdfbf032d6c0bf48a822/doc/languages-frameworks/lua.section.md?plain=1#L156-L163
+
+(We should probably link to it in the neovim section...)
+
+Afaik, the lua packages updater can't be used to add a single package (is this still the case @teto @khaneliman?)
+So if I want to add a single plugin, I either do it manually or run the updater, yank the lines it generated for the new package, reset and then add the yanked lines back.
