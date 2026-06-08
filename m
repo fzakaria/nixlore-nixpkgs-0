@@ -1,17 +1,15 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.smpclient: set `__darwinAllowLocalNetworking` to true
-Date: Mon, 08 Jun 2026 18:58:09 +0000
-Message-ID: <529437.r4452540098@nixpkgs.nixlore.dev>
-In-Reply-To: <529437@nixpkgs.nixlore.dev>
-References: <529437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rapidraw: 1.5.5 -> 1.5.6
+Date: Mon, 08 Jun 2026 19:05:25 +0000
+Message-ID: <529191.c4652468536@nixpkgs.nixlore.dev>
+In-Reply-To: <529191@nixpkgs.nixlore.dev>
+References: <529191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529437#pullrequestreview-4452540098
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529191#issuecomment-4652468536
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: znaniye <znaniye@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
