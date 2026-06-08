@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "singhc7" <singhc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strongswan: 6.0.6 -> 6.0.7
+Subject: [PATCH 026/100] glm: 1.0.2 -> 1.0.3 (#526523)
 Date: Mon, 08 Jun 2026 20:06:36 +0000
-Message-ID: <529639.r4453039855@nixpkgs.nixlore.dev>
-In-Reply-To: <529639@nixpkgs.nixlore.dev>
-References: <529639@nixpkgs.nixlore.dev>
+Message-ID: <529644.patch.718458d9e9dc@nixpkgs.nixlore.dev>
+In-Reply-To: <529644@nixpkgs.nixlore.dev>
+References: <529644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529639#pullrequestreview-4453039855
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529644/commits/718458d9e9dca988788a8a67e295b39f0c7925cc
+X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+[nixlore: commit 718458d9e9dca988788a8a67e295b39f0c7925cc is a merge and has no patch of its own.]
