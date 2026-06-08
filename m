@@ -1,39 +1,19 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] anytype: 0.54.11 -> 0.55.5
-Date: Mon, 08 Jun 2026 17:08:30 +0000
-Message-ID: <520906.c4651457623@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2026 17:13:58 +0000
+Message-ID: <520906.c4651504449@nixpkgs.nixlore.dev>
 In-Reply-To: <520906@nixpkgs.nixlore.dev>
 References: <520906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520906#issuecomment-4651457623
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520906#issuecomment-4651504449
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for the update.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> Also FYI about the auto-merge - during the update rn, I noticed the node_modules hash isn't handled by the update script. I added a TODO note as to not block this PR, but we should fix that if we want to have it auto-update.
 
-Command: `nixpkgs-review pr 520906`
-Commit: [`9ad50485f7d7f62a2ba3890312b5c3c2fb136e20`](https://github.com/NixOS/nixpkgs/commit/9ad50485f7d7f62a2ba3890312b5c3c2fb136e20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ad50485f7d7f62a2ba3890312b5c3c2fb136e20..pull/520906/head))
-Merge: [`6116fa1574f0cce921ddf920c63473b0ebf772b0`](https://github.com/NixOS/nixpkgs/commit/6116fa1574f0cce921ddf920c63473b0ebf772b0)
-
-Logs: https://github.com/autrimpo/nixpkgs-review-gha/actions/runs/27153439976
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- anytype
-- anytype-heart
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- anytype
-- anytype-heart
+Good catch. And I agree. Merge this, resolve the auto-update afterwards.
