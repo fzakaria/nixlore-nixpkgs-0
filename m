@@ -1,15 +1,19 @@
-From: "hbakardzhiev" <hbakardzhiev@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/services/web-apps/websurfx.nix: error converting Lua nil to u8 (expected number or string coercible to number)
-Date: Mon, 08 Jun 2026 19:36:37 +0000
-Message-ID: <529636.c4652733773@nixpkgs.nixlore.dev>
-In-Reply-To: <529636@nixpkgs.nixlore.dev>
-References: <529636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tuya-device-sharing-sdk: 0.2.9 -> 0.2.10
+Date: Mon, 08 Jun 2026 19:43:22 +0000
+Message-ID: <529612.r4452884675@nixpkgs.nixlore.dev>
+In-Reply-To: <529612@nixpkgs.nixlore.dev>
+References: <529612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529636#issuecomment-4652733773
-X-GitHub-Login: hbakardzhiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529612#pullrequestreview-4452884675
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: This is my first bug if I did something incorrectly, please let me know!
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
