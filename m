@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.mathcomp-experimental-reals: update dependencies
-Date: Mon, 08 Jun 2026 11:14:35 +0000
-Message-ID: <529413.c4648370314@nixpkgs.nixlore.dev>
-In-Reply-To: <529413@nixpkgs.nixlore.dev>
-References: <529413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cmp-latex-symbols: fix override source
+Date: Mon, 08 Jun 2026 11:18:14 +0000
+Message-ID: <529451.r4448964766@nixpkgs.nixlore.dev>
+In-Reply-To: <529451@nixpkgs.nixlore.dev>
+References: <529451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529413#issuecomment-4648370314
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529451#pullrequestreview-4448964766
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #529482
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
