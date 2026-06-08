@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioaudiobookshelf: 0.1.20 -> 0.1.21
-Date: Mon, 08 Jun 2026 20:49:54 +0000
-Message-ID: <529534.merged.1780951794@nixpkgs.nixlore.dev>
-In-Reply-To: <529534@nixpkgs.nixlore.dev>
-References: <529534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-cli: 1.0.6 -> 1.0.7
+Date: Mon, 08 Jun 2026 21:33:13 +0000
+Message-ID: <529550.closed.1780954393@nixpkgs.nixlore.dev>
+In-Reply-To: <529550@nixpkgs.nixlore.dev>
+References: <529550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529534
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529550
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3632cb587a9bf49c942b2da4720f4095a90a0c03.
+Closed without merging.
