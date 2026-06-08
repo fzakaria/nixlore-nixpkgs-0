@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zarf: 0.76.0 -> 0.77.0
-Date: Mon, 08 Jun 2026 19:55:39 +0000
-Message-ID: <527889.merged.1780948539@nixpkgs.nixlore.dev>
-In-Reply-To: <527889@nixpkgs.nixlore.dev>
-References: <527889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fontmake: 3.11.1 -> 3.12.1
+Date: Mon, 08 Jun 2026 19:58:51 +0000
+Message-ID: <527871.merged.1780948731@nixpkgs.nixlore.dev>
+In-Reply-To: <527871@nixpkgs.nixlore.dev>
+References: <527871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527871
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f28902442a10941f37249ac6fc5bfba458b07b02.
+Merged into master as 93ca136cab14de8a8ff8d9565d8b223d8f8a573a.
