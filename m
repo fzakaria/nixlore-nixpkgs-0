@@ -1,52 +1,59 @@
-From: "Seudonym" <Seudonym@users.noreply.github.com>
+From: "Seudonym" <wk170179@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/syncthing: fix defaults config and use PATCH for settings
-Date: Mon, 08 Jun 2026 09:28:35 +0000
-Message-ID: <529449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/syncthing: fix defaults config
+Date: Mon, 08 Jun 2026 09:28:36 +0000
+Message-ID: <529449.patch.34e9e9e4067e@nixpkgs.nixlore.dev>
+In-Reply-To: <529449@nixpkgs.nixlore.dev>
+References: <529449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529449/commits/34e9e9e4067ef616555ad6247eb3539fa168bc3b
 X-GitHub-Login: Seudonym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #528889
-Resolves #428808
-Tested manually with a custom test case that checks `config.xml`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529449
-base-commit: 31476b8a661a0b65aac345b926034cf6ef06fd75
+ nixos/modules/services/networking/syncthing.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index dc338f783858..6925950a048f 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -301,7 +301,7 @@ let
+     +
+       /*
+         Now we update the other settings defined in cleanedConfig which are not
+-        "folders", "devices", or "guiPasswordFile".
++        "folders", "devices", "guiPasswordFile", or "defaults".
+       */
+       (lib.pipe cleanedConfig [
+         builtins.attrNames
+@@ -309,6 +309,7 @@ let
+           "folders"
+           "devices"
+           "guiPasswordFile"
++          "defaults"
+         ])
+         (map (subOption: ''
+           curl -X PUT -d ${
+@@ -317,6 +318,19 @@ let
+         ''))
+         (lib.concatStringsSep "\n")
+       ])
++    +
++      # Handle the "defaults" option separately, as it has multiple sub-endpoints.
++      (lib.optionalString (cleanedConfig ? defaults) (
++        lib.pipe cleanedConfig.defaults [
++          builtins.attrNames
++          (map (subOption: ''
++            curl -X PUT -d ${
++              lib.escapeShellArg (builtins.toJSON cleanedConfig.defaults.${subOption})
++            } ${curlAddressArgs "/rest/config/defaults/${subOption}"}
++          ''))
++          (lib.concatStringsSep "\n")
++        ]
++      ))
+     +
+       # Now we hash the contents of guiPasswordFile and use the result to update the gui password
+       (lib.optionalString (cfg.guiPasswordFile != null) ''
