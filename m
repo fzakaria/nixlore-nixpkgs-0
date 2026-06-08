@@ -1,24 +1,31 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umap: switch to finalAttrs, add strictDeps and structuredAttrs, add umapDeps to fix eval
+Subject: [PATCH 1/1] devin-cli: fix homepage to skip redirect to devin IDE online
 Date: Mon, 08 Jun 2026 22:30:17 +0000
-Message-ID: <529600.rc3376725167@nixpkgs.nixlore.dev>
-In-Reply-To: <529600.rc3376193907@nixpkgs.nixlore.dev>
-References: <529600@nixpkgs.nixlore.dev> <529600.rc3376193907@nixpkgs.nixlore.dev>
+Message-ID: <529693.patch.68ae43d2ecd6@nixpkgs.nixlore.dev>
+In-Reply-To: <529693@nixpkgs.nixlore.dev>
+References: <529693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529600#discussion_r3376725167
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529693/commits/68ae43d2ecd65926011686ee492d38906c93d3c1
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/um/umap/package.nix b/pkgs/by-name/um/umap/package.nix
-> @@ -57,6 +41,29 @@ python.pkgs.buildPythonApplication rec {
->      ]
->      ++ django-storages.optional-dependencies.s3;
+---
+ pkgs/by-name/de/devin-cli/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-It's a workaround for a quirk in how buildPythonApplication handles the dependencies attribute.
-
-Because the Python builder intercepts dependencies and translates it into propagatedBuildInputs, the attribute is stripped out and never actually makes it to the underlying stdenv.mkDerivation.
-
-Since we need to reference this exact same list of packages in three places (dependencies, passthru.pythonPath, and postInstall), trying to use finalAttrs.dependencies causes an attribute 'dependencies' missing evaluation error. Moving it to a let binding outside the finalAttrs block is the cleanest way to share the list across those phases without evaluation failing.
+diff --git a/pkgs/by-name/de/devin-cli/package.nix b/pkgs/by-name/de/devin-cli/package.nix
+index bfa58bd3a255..0fca67927e68 100644
+--- a/pkgs/by-name/de/devin-cli/package.nix
++++ b/pkgs/by-name/de/devin-cli/package.nix
+@@ -81,7 +81,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Cognition's Devin Agent CLI";
+-    homepage = "https://devin.ai/";
++    homepage = "https://devin.ai/cli";
+     license = lib.licenses.unfree;
+     sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
+     maintainers = with lib.maintainers; [
