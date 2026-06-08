@@ -1,15 +1,15 @@
-From: "oskolist" <oskolist@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: 1.10.2 -> 1.11.1
-Date: Mon, 08 Jun 2026 01:33:38 +0000
-Message-ID: <528639.closed.1780882418@nixpkgs.nixlore.dev>
-In-Reply-To: <528639@nixpkgs.nixlore.dev>
-References: <528639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.viser: 1.0.29 -> 1.0.30
+Date: Mon, 08 Jun 2026 02:16:30 +0000
+Message-ID: <528656.merged.1780884990@nixpkgs.nixlore.dev>
+In-Reply-To: <528656@nixpkgs.nixlore.dev>
+References: <528656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528639
-X-GitHub-Login: oskolist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528656
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0e401dd6e1950af92f97058fedb7463772a7ac64.
