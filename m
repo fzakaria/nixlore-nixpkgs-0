@@ -1,53 +1,59 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/36] slimevr: update pnpm to 10
-Date: Mon, 08 Jun 2026 14:31:08 +0000
-Message-ID: <529548.patch.b291c3a20875@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/36] etherpad-lite: update pnpm to 10
+Date: Mon, 08 Jun 2026 14:31:09 +0000
+Message-ID: <529548.patch.d12ce746d23f@nixpkgs.nixlore.dev>
 In-Reply-To: <529548@nixpkgs.nixlore.dev>
 References: <529548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529548/commits/b291c3a2087597014a4289c45b4b670fbabb7cf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529548/commits/d12ce746d23f48c1de1dce1bcf6cfb63d162b9b2
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sl/slimevr/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/et/etherpad-lite/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/sl/slimevr/package.nix b/pkgs/by-name/sl/slimevr/package.nix
-index c6777363588b..8a19904fad5b 100644
---- a/pkgs/by-name/sl/slimevr/package.nix
-+++ b/pkgs/by-name/sl/slimevr/package.nix
-@@ -6,7 +6,7 @@
-   replaceVars,
-   nodejs,
-   pnpmConfigHook,
+diff --git a/pkgs/by-name/et/etherpad-lite/package.nix b/pkgs/by-name/et/etherpad-lite/package.nix
+index b6736566c593..6d43bf79c6e1 100644
+--- a/pkgs/by-name/et/etherpad-lite/package.nix
++++ b/pkgs/by-name/et/etherpad-lite/package.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   nix-update-script,
 -  pnpm_9,
 +  pnpm_10,
-   electron,
+   fetchPnpmDeps,
+   pnpmConfigHook,
    makeWrapper,
-   slimevr-server,
-@@ -30,9 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -30,14 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    pnpmDeps = fetchPnpmDeps {
-     pname = "${finalAttrs.pname}-pnpm-deps";
-     inherit (finalAttrs) version src;
+     inherit (finalAttrs) pname version src;
 -    pnpm = pnpm_9;
 -    fetcherVersion = 3;
--    hash = "sha256-gGBwE6QxJsbVmQc1e390SSXAjs/T992ju8y9wz1H1QQ=";
+-    hash = "sha256-2nKpmGxC+KVg0oF0BsswS9L84QxzpRF7NvKyqyQ7WJM=";
 +    pnpm = pnpm_10;
 +    fetcherVersion = 4;
-+    hash = "sha256-Y8TSsoXqRxexar9uFKHiIuogAuLSTMqK9blFbMVTwOE=";
++    hash = "sha256-scJhcZDyqUVdKv/EQvB5+EJN/SvMw220+QOcTUxTFJQ=";
    };
  
-   patches = [
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
    nativeBuildInputs = [
-     nodejs
      pnpmConfigHook
 -    pnpm_9
 +    pnpm_10
      makeWrapper
-     copyDesktopItems
-     udevCheckHook
+   ];
+ 
+@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper ${lib.getExe nodejs} $out/bin/etherpad-lite \
+       --inherit-argv0 \
+       --add-flags "--require tsx/cjs $out/lib/etherpad-lite/node_modules/ep_etherpad-lite/node/server.ts" \
+-      --suffix PATH : "${lib.makeBinPath [ pnpm_9 ]}" \
++      --suffix PATH : "${lib.makeBinPath [ pnpm_10 ]}" \
+       --set NODE_PATH "$out/lib/node_modules:$out/lib/etherpad-lite/node_modules/ep_etherpad-lite/node_modules" \
+       --set-default NODE_ENV production
+     find $out/lib -xtype l -delete
