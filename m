@@ -1,36 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stefanboca" <stefanboca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: 11.0.0 -> 11.0.1
-Date: Mon, 08 Jun 2026 20:58:48 +0000
-Message-ID: <529657.patch.790e489027d0@nixpkgs.nixlore.dev>
-In-Reply-To: <529657@nixpkgs.nixlore.dev>
-References: <529657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-require-check-hook: remove `$out` from `rtp`
+Date: Mon, 08 Jun 2026 20:59:55 +0000
+Message-ID: <529637.c4653497332@nixpkgs.nixlore.dev>
+In-Reply-To: <529637@nixpkgs.nixlore.dev>
+References: <529637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529657/commits/790e489027d0305f9d89b79cae9d846c045a661d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529637#issuecomment-4653497332
+X-GitHub-Login: stefanboca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qe/qemu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
-index dea71a96bd84..34d22a285da4 100644
---- a/pkgs/by-name/qe/qemu/package.nix
-+++ b/pkgs/by-name/qe/qemu/package.nix
-@@ -140,11 +140,11 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString nixosTestRunner "-for-vm-tests"
-     + lib.optionalString toolsOnly "-utils"
-     + lib.optionalString userOnly "-user";
--  version = "11.0.0";
-+  version = "11.0.1";
- 
-   src = fetchurl {
-     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
--    hash = "sha256-wEyjYBJlPzLRHGdNNwz1KnEOfT8Ywti2PkkyBSpIVNY=";
-+    hash = "sha256-DSNfWCAnjZFKMVXsJ6+OQljWl+qJKJVXCAfWnAy4zWQ=";
-   };
- 
-   depsBuildBuild = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529637 --pkgs=neovim.tests`
+Commit: `bb1e73bf6f4e59616522159d3485d0502b94b884`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- neovim.tests.autoconfigure
+- neovim.tests.autowrap_runtime_deps
+- neovim.tests.can_load_lua_config
+- neovim.tests.checkForTags
+- neovim.tests.corePlugins
+- neovim.tests.nvim_autowrap
+- neovim.tests.nvim_require_check_ignores_test_modules
+- neovim.tests.nvim_require_check_lua_module
+- neovim.tests.nvim_require_check_neovim_plugin
+- neovim.tests.nvim_require_check_passthru_lua_module
+- neovim.tests.nvim_require_check_rtp_no_duplicate
+- neovim.tests.nvim_singlelines
+- neovim.tests.nvim_via_override
+- neovim.tests.nvim_via_override-test
+- neovim.tests.nvim_with_autoconfigure
+- neovim.tests.nvim_with_no_pname_plugin
+- neovim.tests.nvim_with_opt_plugin
+- neovim.tests.nvim_with_plug
+- neovim.tests.nvim_with_plugins
+- neovim.tests.nvim_with_rocks_nvim
+- neovim.tests.nvim_with_runtimeDeps
+- neovim.tests.passthruInitRc
+- neovim.tests.rocks_install_plenary
+- neovim.tests.run_nvim_with_no_pname_plugin
+- neovim.tests.run_nvim_with_opt_plugin
+- neovim.tests.run_nvim_with_plug
+- neovim.tests.singlelinesconfig
+- neovim.tests.test_nvim_with_remote_plugin
