@@ -1,28 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: remove usage of CSC_IDENTITY_AUTO_DISCOVERY
-Date: Mon, 08 Jun 2026 21:08:31 +0000
-Message-ID: <523621.rc3376378921@nixpkgs.nixlore.dev>
-In-Reply-To: <523621.rc3376290211@nixpkgs.nixlore.dev>
-References: <523621@nixpkgs.nixlore.dev> <523621.rc3376290211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate-panel-with-applets: re-enable man output
+Date: Mon, 08 Jun 2026 21:32:43 +0000
+Message-ID: <523612.merged.1780954363@nixpkgs.nixlore.dev>
+In-Reply-To: <523612@nixpkgs.nixlore.dev>
+References: <523612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523621#discussion_r3376378921
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523612
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/drawio/package.nix b/pkgs/by-name/dr/drawio/package.nix
-> @@ -64,19 +64,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    sed -i "/afterSign/d" electron-builder-linux-mac.json
-> -  ''
-> -  + ''
-> +    electron_dist="$(mktemp -d)"
-> +    cp -r ${electron.dist}/. "$electron_dist"
-> +    chmod -R u+w "$electron_dist"
-> +
->      npm exec electron-builder -- \
-
-Alright, thanks.
-Should be fixed.
+Merged into staging as 5b40b62125f71f9a8c36c064239a183fffdae493.
