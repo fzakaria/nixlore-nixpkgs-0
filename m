@@ -1,15 +1,18 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/system/etc/etc: Specified symlinks not put in /etc bindmount
-Date: Mon, 08 Jun 2026 14:51:55 +0000
-Message-ID: <505475.c4650240277@nixpkgs.nixlore.dev>
-In-Reply-To: <505475@nixpkgs.nixlore.dev>
-References: <505475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gs1200-exporter: init at 2.11.12
+Date: Mon, 08 Jun 2026 16:14:23 +0000
+Message-ID: <505127.r4451323337@nixpkgs.nixlore.dev>
+In-Reply-To: <505127@nixpkgs.nixlore.dev>
+References: <505127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505475#issuecomment-4650240277
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505127#pullrequestreview-4451323337
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I'll definitely test it. Thanks for working on this. And yeah the APIs are much nicer in Rust so I think that's a great idea to put the logic there.
+Changes requested.
+
+Please squash fixup commits and fix the author/committer email mismatch.
+Also please use the correct [commit notation](https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions) for NixOS module changes
