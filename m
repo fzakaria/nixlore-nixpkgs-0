@@ -1,53 +1,87 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] dtrx: cleanup
-Date: Mon, 08 Jun 2026 01:58:14 +0000
-Message-ID: <529351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] dtrx: sort inputs
+Date: Mon, 08 Jun 2026 01:58:15 +0000
+Message-ID: <529351.patch.ff951ec23a30@nixpkgs.nixlore.dev>
+In-Reply-To: <529351@nixpkgs.nixlore.dev>
+References: <529351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529351/commits/ff951ec23a3019f369a3d9d9949f083b3765806b
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- formatting/style improvements
-- enable checkPhase
-- enable arj, brotli, lrzip, zstd extractors
-- switch binutils -> binutils-unwrapped (dtrx is primarily interested in tools like 'ar' -- it doesn't need any of the nix wrappers that adjust flags/etc).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529351
-base-commit: a4bb1c91fb42d2a32e09bac530ebc145308497ec
+ pkgs/by-name/dt/dtrx/package.nix | 36 ++++++++++++++++----------------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/dt/dtrx/package.nix b/pkgs/by-name/dt/dtrx/package.nix
+index 711fc0c01282..a5417141e99a 100644
+--- a/pkgs/by-name/dt/dtrx/package.nix
++++ b/pkgs/by-name/dt/dtrx/package.nix
+@@ -1,24 +1,24 @@
+ {
+-  lib,
++  binutils,
++  bzip2,
++  cabextract,
++  cpio,
+   fetchFromGitHub,
+   gitUpdater,
+-  python3Packages,
+   gnutar,
+-  unzip,
+-  lhasa,
+-  rpm,
+-  binutils,
+-  cpio,
+   gzip,
++  lhasa,
++  lib,
++  lzip,
+   p7zip,
+-  cabextract,
++  python3Packages,
++  rpm,
+   unrar,
+   unshield,
+-  bzip2,
++  unzip,
+   xz,
+-  lzip,
+-  unzipSupport ? false,
+   unrarSupport ? false,
++  unzipSupport ? false,
+ }:
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -37,21 +37,21 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     let
+       archivers = lib.makeBinPath (
+         [
+-          gnutar
+-          lhasa
+-          rpm
+           binutils
++          bzip2
++          cabextract
+           cpio
++          gnutar
+           gzip
++          lhasa
++          lzip
+           p7zip
+-          cabextract
++          rpm
+           unshield
+-          bzip2
+           xz
+-          lzip
+         ]
+-        ++ lib.optional unzipSupport unzip
+         ++ lib.optional unrarSupport unrar
++        ++ lib.optional unzipSupport unzip
+       );
+     in
+     [
