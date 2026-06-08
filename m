@@ -1,13 +1,13 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dovecot: add mysql-config dependency
-Date: Mon, 08 Jun 2026 05:55:44 +0000
-Message-ID: <498421.rc3371074864@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2026 14:24:53 +0000
+Message-ID: <498421.rc3373965510@nixpkgs.nixlore.dev>
 In-Reply-To: <498421.rc3370258214@nixpkgs.nixlore.dev>
 References: <498421@nixpkgs.nixlore.dev> <498421.rc3370258214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498421#discussion_r3371074864
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498421#discussion_r3373965510
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    fi
 > +  '';
 
-I do not think so.
+> 1. would require patching the `configure` file
 
-The reason that this `fake-mysql-config` is needed is two-fold:
-1. 'dovecot' 2.3 explicitly requires `mysql_config`; replacing it with manually specified flags would require patching the `configure` file[^1].
-2. The way that `libmysqlclient` is built/packaged means that when building in a cross environment, `mysql_config` emits build instead of host library paths.
+https://github.com/NixOS/nixpkgs/compare/43470394e836f60013dc717b267153f2f2fd8bba..be15f7a1fe8bb85cc8d43a3f210046d0565e9ff4#diff-965a8898b28641ddfafef77910d8afce5221fb4d48ea11e194e3dab9b4faf46aL110
 
-[^1]: This was my first approach, but a prior reviewer suggested using the fake script instead.
+> 2\. when building in a cross environment, `mysql_config` emits build instead of host library paths
 
-For the packages listed in the search results, such as `cppdb`, `mysql_config` is not used, so explicitly setting the linker flag is sufficient. Because `libmysqlclient` is in `buildInputs`, the correct architecture-specific paths are provided during cross-compilation.
-
-The only package in the list that I am uncertain of is `rPackages.RMySQL`.
+Is it possible to patch `libmysqlclient` for fixing this?
