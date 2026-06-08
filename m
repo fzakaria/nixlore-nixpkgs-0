@@ -1,12 +1,12 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] python3Packages.licomp-osadl: init at 0.5.1
-Date: Mon, 08 Jun 2026 08:22:23 +0000
-Message-ID: <529429.patch.65bb792228d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] python3Pakcages.licomp-oslc-handbook: init at 0.1.2
+Date: Mon, 08 Jun 2026 08:22:24 +0000
+Message-ID: <529429.patch.eb5ad54d3f41@nixpkgs.nixlore.dev>
 In-Reply-To: <529429@nixpkgs.nixlore.dev>
 References: <529429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429/commits/65bb792228d08a29207f24b8f027fc0ba70b122d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429/commits/eb5ad54d3f413d069b18ded1de8105c7cb71baab
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-By: nix-init
 ---
- .../python-modules/licomp-osadl/default.nix   | 58 +++++++++++++++++++
+ .../licomp-oslc-handbook/default.nix          | 67 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/licomp-osadl/default.nix
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/python-modules/licomp-oslc-handbook/default.nix
 
-diff --git a/pkgs/development/python-modules/licomp-osadl/default.nix b/pkgs/development/python-modules/licomp-osadl/default.nix
+diff --git a/pkgs/development/python-modules/licomp-oslc-handbook/default.nix b/pkgs/development/python-modules/licomp-oslc-handbook/default.nix
 new file mode 100644
-index 000000000000..7796128e0463
+index 000000000000..ddc265f9bf1a
 --- /dev/null
-+++ b/pkgs/development/python-modules/licomp-osadl/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/licomp-oslc-handbook/default.nix
+@@ -0,0 +1,67 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -42,16 +42,21 @@ index 000000000000..7796128e0463
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "licomp-osadl";
-+  version = "0.5.1";
++  pname = "licomp-oslc-handbook";
++  version = "0.1.2";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "hesa";
-+    repo = "licomp-osadl";
++    repo = "licomp-oslc-handbook";
 +    tag = finalAttrs.version;
-+    hash = "sha256-aWJG7HxYs/8/Km3EpY8/XewCILlgePoKsdJyL8CM6LI=";
++    hash = "sha256-cE3X7oT5Xg1W9lAMLJCYE6qRqrrXpVGLfBp18ynUYLE=";
++    postFetch = ''
++      # conflicts with `licenses` on Darwin, thus producing a different source
++      # hash.
++      mv $out/LICENSES $out/LICENSES_
++    '';
 +  };
 +
 +  build-system = [
@@ -68,30 +73,34 @@ index 000000000000..7796128e0463
 +  ];
 +
 +  pythonImportsCheck = [
-+    "licomp_osadl"
++    "licomp_oslc_handbook"
 +  ];
 +
 +  meta = {
-+    description = "Implementation of Licomp using OSADL's matrix";
-+    homepage = "https://github.com/hesa/licomp-osadl";
-+    changelog = "https://github.com/hesa/licomp-osadl/releases/tag/${finalAttrs.src.tag}";
++    description = "Licomp implementaiton of OSLC-handbook";
++    homepage = "https://github.com/hesa/licomp-oslc-handbook";
++    changelog = "https://github.com/hesa/licomp-oslc-handbook/releases/tag/${finalAttrs.src.tag}";
 +    license = with lib.licenses; [
 +      cc-by-40
++      cc-by-sa-40
 +      gpl3Plus
 +    ];
 +    maintainers = with lib.maintainers; [ eljamm ];
 +    teams = with lib.teams; [ ngi ];
++    # TODO: remove when this is resolved:
++    # https://github.com/hesa/licomp-oslc-handbook/issues/4
++    badPlatforms = lib.platforms.darwin;
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 86b8884d53be..c5ec38a8248d 100644
+index c5ec38a8248d..a51e226ce31f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9069,6 +9069,8 @@ self: super: with self; {
+@@ -9071,6 +9071,8 @@ self: super: with self; {
  
-   licomp-hermione = callPackage ../development/python-modules/licomp-hermione { };
+   licomp-osadl = callPackage ../development/python-modules/licomp-osadl { };
  
-+  licomp-osadl = callPackage ../development/python-modules/licomp-osadl { };
++  licomp-oslc-handbook = callPackage ../development/python-modules/licomp-oslc-handbook { };
 +
    lida = callPackage ../development/python-modules/lida { };
  
