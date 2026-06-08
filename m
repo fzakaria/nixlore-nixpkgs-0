@@ -1,27 +1,27 @@
-From: "inomish" <inomish@users.noreply.github.com>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] concord-tui: init at 2.2.2
-Date: Mon, 08 Jun 2026 13:23:14 +0000
-Message-ID: <525608.rc3373520594@nixpkgs.nixlore.dev>
-In-Reply-To: <525608.rc3336039620@nixpkgs.nixlore.dev>
-References: <525608@nixpkgs.nixlore.dev> <525608.rc3336039620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prototools: init at 0.2.0
+Date: Mon, 08 Jun 2026 13:35:40 +0000
+Message-ID: <525997.rc3373602703@nixpkgs.nixlore.dev>
+In-Reply-To: <525997.rc3373014064@nixpkgs.nixlore.dev>
+References: <525997@nixpkgs.nixlore.dev> <525997.rc3373014064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525608#discussion_r3373520594
-X-GitHub-Login: inomish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3373602703
+X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/concord-tui/package.nix b/pkgs/by-name/co/concord-tui/package.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/by-name/pr/prototools/package.nix b/pkgs/by-name/pr/prototools/package.nix
+> @@ -0,0 +1,118 @@
 > [...]
-> +  };
 > +
-> +  cargoHash = "sha256-iwUzRHtOmFK8HSaOKPYGiN1dtk4oMXhoGnqTCrYURpc=";
-> +
-> +  cargoBuildFlags = [ "--features=voice-playback" ];
-> +
-> +  buildInputs = [
-> +    alsa-lib
+> +    patchPhase = ''
+> +      runHook prePatch
+> +      mkdir -p prototext/fixtures/prebuilt
+> +      # google/protobuf/descriptor.proto is part of protobuf's include tree.
+> +      protoc \
+> +        --descriptor_set_out=prototext/fixtures/prebuilt/descriptor.pb \
+> +        google/protobuf/descriptor.proto
 
-Wouldn't this imply we also support macos? Otherwise I don't really think it makes a lot of sense to add optionals for the only supported platform?
+The goal is explicitly to retrieve protoc's built-in proto, not one from some include path. I made this explicit.
