@@ -1,12 +1,12 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] python3Packages.spdx-license-list: init at 3.28.0
-Date: Mon, 08 Jun 2026 08:22:16 +0000
-Message-ID: <529429.patch.43bf06d2a1fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] {python3Packages.,}foss-flame: init at 0.21.8
+Date: Mon, 08 Jun 2026 08:22:17 +0000
+Message-ID: <529429.patch.e65518d7b343@nixpkgs.nixlore.dev>
 In-Reply-To: <529429@nixpkgs.nixlore.dev>
 References: <529429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429/commits/43bf06d2a1fdf0769b2d090ebd538623133904cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429/commits/e65518d7b343e2071d41972089b41e7e4ad3318f
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,67 +14,124 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-By: nix-init
 ---
- .../spdx-license-list/default.nix             | 40 +++++++++++++++++++
+ pkgs/by-name/fo/foss-flame/package.nix        |  3 +
+ .../python-modules/foss-flame/default.nix     | 86 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/spdx-license-list/default.nix
+ 3 files changed, 91 insertions(+)
+ create mode 100644 pkgs/by-name/fo/foss-flame/package.nix
+ create mode 100644 pkgs/development/python-modules/foss-flame/default.nix
 
-diff --git a/pkgs/development/python-modules/spdx-license-list/default.nix b/pkgs/development/python-modules/spdx-license-list/default.nix
+diff --git a/pkgs/by-name/fo/foss-flame/package.nix b/pkgs/by-name/fo/foss-flame/package.nix
 new file mode 100644
-index 000000000000..6a7b914c3a70
+index 000000000000..9948ec41f3e6
 --- /dev/null
-+++ b/pkgs/development/python-modules/spdx-license-list/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/fo/foss-flame/package.nix
+@@ -0,0 +1,3 @@
++{ python3Packages }:
++
++python3Packages.toPythonApplication python3Packages.foss-flame
+diff --git a/pkgs/development/python-modules/foss-flame/default.nix b/pkgs/development/python-modules/foss-flame/default.nix
+new file mode 100644
+index 000000000000..e5d125716872
+--- /dev/null
++++ b/pkgs/development/python-modules/foss-flame/default.nix
+@@ -0,0 +1,86 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  poetry-core,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  jsonschema,
++  license-expression,
++  osadl-matrix,
++  pyyaml,
++  spdx-license-list,
++
++  # tests
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "spdx-license-list";
-+  version = "3.28.0";
-+  pyproject = true;
++  pname = "foss-flame";
++  version = "0.21.8";
 +  __structuredAttrs = true;
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "JJMC89";
-+    repo = "spdx-license-list";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-qzEWa2SY4XfW+DgAl6UNUItYWGJ/dJM6jZ/ZekoVgNc=";
++    owner = "hesa";
++    repo = "foss-licenses";
++    tag = finalAttrs.version;
++    hash = "sha256-vtiwY5l9zlNKQdoO3NSOG+9U1chqD5tvzBE20xSnGPA=";
++    postFetch = ''
++      # We have `CONSIDERATIONS.md` and `considerations.md` with almost the
++      # same contents, but because Darwin is case-insensitive, having both
++      # files results in a conflict, and therefore different source hashes than
++      # other platforms.
++      find $out -iname "considerations.md" -delete
++    '';
 +  };
 +
++  sourceRoot = "${finalAttrs.src.name}/python";
++
 +  build-system = [
-+    poetry-core
++    setuptools
 +  ];
 +
-+  # upstream has no tests
-+  doCheck = false;
++  dependencies = [
++    jsonschema
++    license-expression
++    osadl-matrix
++    pyyaml
++    spdx-license-list
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  # Upstream setup.cfg has addopts, requiring pytest-{cov,forked,random-order}.
++  # Clearing it is simpler than replicating those plugins, especially since
++  # they only affect how tests run.
++  pytestFlags = [
++    "--override-ini=addopts="
++  ];
++
++  preCheck = ''
++    ln -s ../tests .
++  '';
 +
 +  pythonImportsCheck = [
-+    "spdx_license_list"
++    "flame"
 +  ];
 +
 +  meta = {
-+    description = "SPDX License List as a Python dictionary";
-+    homepage = "https://github.com/JJMC89/spdx-license-list";
-+    changelog = "https://github.com/JJMC89/spdx-license-list/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "License meta data: data and python module/cli";
++    homepage = "https://github.com/hesa/foss-licenses";
++    changelog = "https://github.com/hesa/foss-licenses/releases/tag/${finalAttrs.src.tag}";
++    mainProgram = "flame";
++    license = with lib.licenses; [
++      bsd2
++      cc-by-40
++      gpl3Plus
++    ];
 +    maintainers = with lib.maintainers; [ eljamm ];
 +    teams = with lib.teams; [ ngi ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b6b53dfe39c8..4323712b78d8 100644
+index 4323712b78d8..8ee5bf59d131 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18417,6 +18417,8 @@ self: super: with self; {
+@@ -5964,6 +5964,8 @@ self: super: with self; {
  
-   spdx = callPackage ../development/python-modules/spdx { };
+   fortune = callPackage ../development/python-modules/fortune { };
  
-+  spdx-license-list = callPackage ../development/python-modules/spdx-license-list { };
++  foss-flame = callPackage ../development/python-modules/foss-flame { };
 +
-   spdx-tools = callPackage ../development/python-modules/spdx-tools { };
- 
-   speak2mary = callPackage ../development/python-modules/speak2mary { };
+   foundationdb = callPackage ../development/python-modules/foundationdb {
+     inherit (pkgs) foundationdb;
+   };
