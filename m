@@ -1,27 +1,17 @@
-From: "joaquingatica" <joaquingatica@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gulp-cli: init at 3.1.0
-Date: Mon, 08 Jun 2026 16:12:19 +0000
-Message-ID: <528117.c4650978320@nixpkgs.nixlore.dev>
-In-Reply-To: <528117@nixpkgs.nixlore.dev>
-References: <528117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] budget-tracker.tui: init at 1.4.0
+Date: Mon, 08 Jun 2026 16:48:04 +0000
+Message-ID: <528531.c4651289324@nixpkgs.nixlore.dev>
+In-Reply-To: <528531@nixpkgs.nixlore.dev>
+References: <528531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528117#issuecomment-4650978320
-X-GitHub-Login: joaquingatica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528531#issuecomment-4651289324
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 528117`
-Commit: `d898343652ac882dbcc0210a08ce04677c74a42a`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gulp-cli
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7042
