@@ -1,19 +1,21 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/system/etc/etc: Specified symlinks not put in /etc bindmount
-Date: Mon, 08 Jun 2026 21:52:27 +0000
-Message-ID: <505475.c4653868534@nixpkgs.nixlore.dev>
-In-Reply-To: <505475@nixpkgs.nixlore.dev>
-References: <505475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gimp: 3.0.8 -> 3.2.4
+Date: Mon, 08 Jun 2026 22:32:31 +0000
+Message-ID: <505244.c4654121988@nixpkgs.nixlore.dev>
+In-Reply-To: <505244@nixpkgs.nixlore.dev>
+References: <505244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505475#issuecomment-4653868534
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505244#issuecomment-4654121988
+X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I think that we should extend the current reconciliation function to not only clear opaque markers, but also remove from the upperdir any files that shadow things in the nixos-managed metadata. This would ensure that declaratively managed files always take over user modifications in the upperdir.
-> 
-> I'm actually not convinced by this. If you want a mutable /etc, you will need to take care of it and shouldn't expect NixOS to magically fix these things. What the Perl script did was a very weird mix of allowing mutable files and not allowing them. I would not want to introduce this complexity into the overlay etc mechanism. If you want an immutable etc you should just use the immutable variant (and we should invest our energy into making an immutable etc easy to use).
+Hi!
 
-If we do that, then the mutable etc becomes pretty much unusable. What we do now is basically unsound, we take an existing upperdir and put it on top of a new, incompatible lowerdir. This is not really how overlayfs is supposed to be used and there is no practical way to fix the issues it causes.
+What's your take regarding the [security issues](https://gitlab.gnome.org/GNOME/gimp/-/work_items?sort=created_date&state=all&search=CVE&first_page_size=100) for gimp and the stable branch?
+
+It looks like *some* of the fixes are or were backported to the `3.0` branch. For example the previously mentioned CVE-2026-2271 [was already fixed in 3.0.8](https://gitlab.gnome.org/GNOME/gimp/-/commit/0e63f096fa5f7dc3fae0a8e865fd5a05ebe45da8). There are [other relevant changes in the 3.0 branch](https://gitlab.gnome.org/GNOME/gimp/-/commits/gimp-3-0?ref_type=heads), like for example the commit handling CVE-2026-2239.
+
+For the record, I'm not being alarmist here. I don't think anyone's threat model should have gimp in a load-bearing position :sweat_smile:. I'm just curious to hear your thoughts.
