@@ -1,17 +1,27 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: use previous (25.11) UIDs for gdm-greeter-N users
-Date: Mon, 08 Jun 2026 18:55:59 +0000
-Message-ID: <525968.c4652387107@nixpkgs.nixlore.dev>
-In-Reply-To: <525968@nixpkgs.nixlore.dev>
-References: <525968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prototools: init at 0.2.0
+Date: Mon, 08 Jun 2026 19:36:14 +0000
+Message-ID: <525997.rc3375865091@nixpkgs.nixlore.dev>
+In-Reply-To: <525997.rc3373903707@nixpkgs.nixlore.dev>
+References: <525997@nixpkgs.nixlore.dev> <525997.rc3373903707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525968#issuecomment-4652387107
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3375865091
+X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the impact of this for an existing nixos install (not installed during beta)? just a warning for now?
+> diff --git a/pkgs/development/python-modules/fdp-scan/default.nix b/pkgs/development/python-modules/fdp-scan/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +      --frozen
+> +    runHook postBuild
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    site="$out/lib/${python.libPrefix}/site-packages"
+> +    mkdir -p "$site/fdp_scan_lib"
 
-I've been waiting to upgrade from 25.11 because of this but I don't exactly understand what it all means so maybe I don't have to do that.
+No action needed. buildPythonPackage unconditionally sets doCheck = false and doInstallCheck = true, and moves nativeCheckInputs into nativeInstallCheckInputs. So pytestCheckHook runs as part of installCheckPhase, after installPhase — fdp_scan_lib is already installed in site-packages when the tests execute. Confirmed by all 7 tests passing in our build.
