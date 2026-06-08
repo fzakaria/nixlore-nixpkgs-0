@@ -1,92 +1,84 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Lubsch" <Lubsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] various: don't depend on cargoDeps internal directory naming
-Date: Mon, 08 Jun 2026 08:04:26 +0000
-Message-ID: <529334.c4646599291@nixpkgs.nixlore.dev>
-In-Reply-To: <529334@nixpkgs.nixlore.dev>
-References: <529334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/etc-overlay: reimplement `build-composefs-dump.py` in Rust
+Date: Mon, 08 Jun 2026 08:06:20 +0000
+Message-ID: <529425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529334#issuecomment-4646599291
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529425
+X-GitHub-Login: Lubsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+## Description of changes
+
+While profiling NixOS rebuilds, I noticed that `build-composefs-dump.py` takes a measurable amount of time (around 100ms). If a user has etc as overlayfs enabled, the script is executed every time they modify anything in `/etc`. I think this makes it significant enough to want to avoid this delay, so I rewrote the script in Rust. The new implementation closely mirrors the previous one and it has exactly the same output. On my machine with 180 entries in `/etc`, it takes less than 10ms.
+
+I took inspiration from `switch-to-configuration-ng` and includes the source directly in nixpkgs next to its `package.nix`. The package includes NixOS tests for etc as overlayfs which the old python script didn't.
+
+Possible disadvantages:
+- The package must be present to rebuild a system (556KB vs. 7KB for the old script assuming python is present)
+- This script may not be appropriate to be included as a package
+- May be harder to read or modify
+
+I've been daily driving this successfully for a few months and got the idea to upstream it. I'd really appreciate feedback.
+
+@nikstur (original author of `build-composefs-dump.py`)
+
+- - -
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 529334`
-Commit: `763584c28b635944c8a83c63f4afdba3223fecc0`
+Command: `nixpkgs-review`
+Commit: `cd654afe019f5665fb694a4531eb06356ef3f931`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :fast_forward: 2 packages blacklisted:
 
-- deltachat-tauri
-- gossip
-- handy
-- murmure
-- oculante
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
----
-### `aarch64-linux`
+  :white_check_mark: 1 package built:
 
-  :white_check_mark: 5 packages built:
-
-- deltachat-tauri
-- gossip
-- handy
-- murmure
-- oculante
+- build-composefs-dump
 
 ---
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- gossip
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- gossip
-
----
-
-gossip
-<pre>      make[1]: Leaving directory &#x27;/nix/var/nix/builds/nix-63043-4183028817/source/target/x86_64-apple-darwin/release/build/sdl2-sys-a17e45f8b38991b7/out/build/CMakeFiles/CMakeScratch/TryCompile-3wZ3o0&#x27;
-      make: *** [Makefile:134: cmTC_1320a/fast] Error 2
-
-    CMake will not be able to correctly generate this project.
-  Call Stack (most recent call first):
-    CMakeLists.txt:6 (project)
-
-  thread &#x27;main&#x27; (8190158) panicked at /nix/var/nix/builds/nix-63043-4183028817/gossip-0.14.0-vendor/source-registry-0/cmake-0.1.54/src/lib.rs:1119:5:
-
-  command did not execute successfully, got: exit status: 1
-
-  build script failed, must exit now
-  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-warning: build failed, waiting for other jobs to finish...</pre>
-
----
-
-gossip
-<pre>      make[1]: Leaving directory &#x27;/nix/var/nix/builds/nix-91262-1167669081/source/target/aarch64-apple-darwin/release/build/sdl2-sys-54791e20f58a1f15/out/build/CMakeFiles/CMakeScratch/TryCompile-5zGVyz&#x27;
-      make: *** [Makefile:134: cmTC_07793/fast] Error 2
-
-    CMake will not be able to correctly generate this project.
-  Call Stack (most recent call first):
-    CMakeLists.txt:6 (project)
-
-  thread &#x27;main&#x27; (52877941) panicked at /nix/var/nix/builds/nix-91262-1167669081/gossip-0.14.0-vendor/source-registry-0/cmake-0.1.54/src/lib.rs:1119:5:
-
-  command did not execute successfully, got: exit status: 1
-
-  build script failed, must exit now
-  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-warning: build failed, waiting for other jobs to finish...</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/529425
+base-commit: dab201c0a2168068f3092cc723cc45f0f36adbe8
