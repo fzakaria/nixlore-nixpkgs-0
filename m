@@ -1,104 +1,41 @@
 From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] dtrx: enable tests + more archivers
-Date: Mon, 08 Jun 2026 01:58:17 +0000
-Message-ID: <529351.patch.2a41b5985f0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] dtrx: use unwrapped binutils
+Date: Mon, 08 Jun 2026 01:58:18 +0000
+Message-ID: <529351.patch.592d5a1f3cdf@nixpkgs.nixlore.dev>
 In-Reply-To: <529351@nixpkgs.nixlore.dev>
 References: <529351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529351/commits/2a41b5985f0ac0fede492d5f9eca8d6856737f78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529351/commits/592d5a1f3cdf9fdf6b4e0ac0e1fca937bc7e43c4
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-defaulting `arjSupport` to false simply because it's not supported
-on so many platforms right now (e.g.
-`pkgsCross.aarch64-multiplatform.arj` fails).
+this is for runtime use -- we don't need the stdenv/cc integration
+which wrapped `binutils` provides.
 ---
- pkgs/by-name/dt/dtrx/package.nix | 31 +++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ pkgs/by-name/dt/dtrx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/dt/dtrx/package.nix b/pkgs/by-name/dt/dtrx/package.nix
-index d0e2c1e10f1d..49949f116e0b 100644
+index 49949f116e0b..afa0e11fa035 100644
 --- a/pkgs/by-name/dt/dtrx/package.nix
 +++ b/pkgs/by-name/dt/dtrx/package.nix
-@@ -1,14 +1,18 @@
+@@ -1,6 +1,6 @@
  {
-+  arj,
-   binutils,
-+  brotli,
+   arj,
+-  binutils,
++  binutils-unwrapped,
+   brotli,
    bzip2,
    cabextract,
-   cpio,
-+  dtrx,
-   fetchFromGitHub,
-   gitUpdater,
-   gnutar,
-   gzip,
-   lhasa,
-   lib,
-+  lrzip,
-   lzip,
-   p7zip,
-   python3Packages,
-@@ -17,24 +21,30 @@
-   unshield,
-   unzip,
-   xz,
-+  zstd,
-+  arjSupport ? false,
-   unrarSupport ? false,
-   unzipSupport ? false,
+@@ -28,7 +28,7 @@
  }:
  let
    archivers = [
-     binutils
-+    brotli
+-    binutils
++    binutils-unwrapped
+     brotli
      bzip2
      cabextract
-     cpio
-     gnutar
-     gzip
-     lhasa
-+    lrzip
-     lzip
-     p7zip
-     rpm
-     unshield
-     xz
-+    zstd
-   ]
-+  ++ lib.optional arjSupport arj
-   ++ lib.optional unrarSupport unrar
-   ++ lib.optional unzipSupport unzip;
- in
-@@ -58,7 +68,28 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     setuptools
-   ];
- 
-+  nativeCheckInputs = archivers ++ [
-+    python3Packages.pyaml
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs --build tests/compare.py
-+  '';
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    tests/compare.py '^(?!download and extract$)(?!password zip noninteractive$).*'
-+    runHook postCheck
-+  '';
-+
-+  doCheck = arjSupport && unrarSupport && unzipSupport;
-+
-   passthru.updateScript = gitUpdater { };
-+  passthru.tests.dtrx-full = dtrx.override {
-+    arjSupport = true;
-+    unrarSupport = true;
-+    unzipSupport = true;
-+  };
- 
-   meta = {
-     description = "Do The Right Extraction: A tool for taking the hassle out of extracting archives";
