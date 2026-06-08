@@ -1,15 +1,24 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skills: 1.5.9 -> 1.5.10
-Date: Mon, 08 Jun 2026 00:17:31 +0000
-Message-ID: <529074.c4644546274@nixpkgs.nixlore.dev>
-In-Reply-To: <529074@nixpkgs.nixlore.dev>
-References: <529074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deltachat-desktop: use pnpm_10
+Date: Mon, 08 Jun 2026 00:18:01 +0000
+Message-ID: <529291.rc3370334208@nixpkgs.nixlore.dev>
+In-Reply-To: <529291.rc3370218650@nixpkgs.nixlore.dev>
+References: <529291@nixpkgs.nixlore.dev> <529291.rc3370218650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529074#issuecomment-4644546274
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529291#discussion_r3370334208
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/de/deltachat-desktop/package.nix b/pkgs/by-name/de/deltachat-desktop/package.nix
+> @@ -49,18 +50,20 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    pnpmDeps = fetchPnpmDeps {
+>      inherit (finalAttrs) pname version src;
+> -    pnpm = pnpm_9;
+> +    pnpm = pnpm_10;
+>      fetcherVersion = 3;
+
+Good point, we should do this
