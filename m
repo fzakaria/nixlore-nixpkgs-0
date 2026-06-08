@@ -1,134 +1,524 @@
 From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] statverif: migrae to by-name
-Date: Mon, 08 Jun 2026 00:19:36 +0000
-Message-ID: <529333.patch.092b433c333b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] tamarin-prover: migrate to by-name
+Date: Mon, 08 Jun 2026 00:19:37 +0000
+Message-ID: <529333.patch.c88ffd2d5f6b@nixpkgs.nixlore.dev>
 In-Reply-To: <529333@nixpkgs.nixlore.dev>
 References: <529333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529333/commits/092b433c333ba418d4bde633f4630bd2e1a02a05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529333/commits/c88ffd2d5f6bf91a4d0525d10d93871edb604101
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/statverif/default.nix       | 41 -----------------
- pkgs/by-name/st/statverif/package.nix         | 44 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 44 insertions(+), 45 deletions(-)
- delete mode 100644 pkgs/applications/science/logic/statverif/default.nix
- create mode 100644 pkgs/by-name/st/statverif/package.nix
+ .../science/logic/tamarin-prover/default.nix  | 233 -----------------
+ pkgs/by-name/ta/tamarin-prover/package.nix    | 237 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   9 -
+ 3 files changed, 237 insertions(+), 242 deletions(-)
+ delete mode 100644 pkgs/applications/science/logic/tamarin-prover/default.nix
+ create mode 100644 pkgs/by-name/ta/tamarin-prover/package.nix
 
-diff --git a/pkgs/applications/science/logic/statverif/default.nix b/pkgs/applications/science/logic/statverif/default.nix
+diff --git a/pkgs/applications/science/logic/tamarin-prover/default.nix b/pkgs/applications/science/logic/tamarin-prover/default.nix
 deleted file mode 100644
-index 6e6090ffaa14..000000000000
---- a/pkgs/applications/science/logic/statverif/default.nix
+index d26ca2578397..000000000000
+--- a/pkgs/applications/science/logic/tamarin-prover/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,233 +0,0 @@
 -{
+-  haskellPackages,
+-  fetchFromGitHub,
 -  lib,
 -  stdenv,
--  fetchurl,
--  ocaml,
+-  # the following are non-haskell dependencies
+-  makeWrapper,
+-  which,
+-  buildNpmPackage,
+-  maude,
+-  graphviz,
+-  glibcLocales,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "statverif";
--  version = "1.86pl4";
+-let
+-  inherit (haskellPackages) mkDerivation;
 -
--  src = fetchurl {
--    url = "http://prosecco.gforge.inria.fr/personal/bblanche/proverif/proverif${version}.tar.gz";
--    sha256 = "163vdcixs764jj8xa08w80qm4kcijf7xj911yp8jvz6pi1q5g13i";
+-  version = "1.12.0";
+-  src = fetchFromGitHub {
+-    owner = "tamarin-prover";
+-    repo = "tamarin-prover";
+-    tag = version;
+-    hash = "sha256-yXJIJENygr/lmkrVap4ohb8Pua4kri+yaD/Dy0Hpwn4=";
 -  };
 -
--  pf-patch = fetchurl {
--    url = "http://markryan.eu/research/statverif/files/proverif-${version}-statverif-2657ab4.patch";
--    sha256 = "113jjhi1qkcggbsmbw8fa9ln8vs7vy2r288szks7rn0jjn0wxmbw";
+-  # tamarin has its own dependencies, but they're kept inside the repo,
+-  # no submodules. this factors out the common metadata among all derivations
+-  common = pname: src: {
+-    inherit pname version src;
+-
+-    license = lib.licenses.gpl3;
+-    homepage = "https://tamarin-prover.github.io";
+-    description = "Security protocol verification in the symbolic model";
+-    maintainers = [ lib.maintainers.thoughtpolice ];
+-    hydraPlatforms = lib.platforms.linux; # maude is broken on darwin
 -  };
 -
--  strictDeps = true;
--
--  nativeBuildInputs = [ ocaml ];
--
--  patchPhase = "patch -p1 < ${pf-patch}";
--  buildPhase = "./build";
--  installPhase = ''
--    mkdir -p $out/bin
--    cp ./proverif      $out/bin/statverif
--    cp ./proveriftotex $out/bin/statveriftotex
+-  # tamarin use symlinks to the LICENSE and Setup.hs files, so for these sublibraries
+-  # we set the patchPhase to fix that. otherwise, cabal cries a lot.
+-  replaceSymlinks = ''
+-    cp --remove-destination ${src}/LICENSE .;
+-    cp --remove-destination ${src}/Setup.hs .;
 -  '';
 -
--  meta = {
--    description = "Verification of stateful processes (via Proverif)";
--    homepage = "https://markryan.eu/research/statverif/";
--    license = lib.licenses.gpl2;
--    platforms = lib.platforms.unix;
--    maintainers = [ lib.maintainers.thoughtpolice ];
+-  tamarin-prover-utils = mkDerivation (
+-    common "tamarin-prover-utils" (src + "/lib/utils")
+-    // {
+-      postPatch = replaceSymlinks;
+-      libraryHaskellDepends = with haskellPackages; [
+-        base64-bytestring
+-        blaze-builder
+-        list-t
+-        dlist
+-        exceptions
+-        fclabels
+-        haskellPackages.graphviz
+-        safe
+-        SHA
+-        split
+-        syb
+-      ];
+-    }
+-  );
+-
+-  tamarin-prover-term = mkDerivation (
+-    common "tamarin-prover-term" (src + "/lib/term")
+-    // {
+-      postPatch = replaceSymlinks;
+-      libraryHaskellDepends =
+-        (with haskellPackages; [
+-          attoparsec
+-          HUnit
+-        ])
+-        ++ [ tamarin-prover-utils ];
+-    }
+-  );
+-
+-  tamarin-prover-theory = mkDerivation (
+-    common "tamarin-prover-theory" (src + "/lib/theory")
+-    // {
+-      postPatch = replaceSymlinks;
+-      doHaddock = false; # broken
+-      libraryHaskellDepends =
+-        (with haskellPackages; [
+-          aeson
+-          aeson-pretty
+-          parallel
+-          uniplate
+-          regex-pcre-builtin
+-          regex-posix
+-          split
+-        ])
+-        ++ [
+-          tamarin-prover-utils
+-          tamarin-prover-term
+-        ];
+-    }
+-  );
+-
+-  tamarin-prover-sapic = mkDerivation (
+-    common "tamarin-prover-sapic" (src + "/lib/sapic")
+-    // {
+-      postPatch = "cp --remove-destination ${src}/LICENSE .";
+-      doHaddock = false; # broken
+-      libraryHaskellDepends =
+-        (with haskellPackages; [
+-          raw-strings-qq
+-        ])
+-        ++ [ tamarin-prover-theory ];
+-    }
+-  );
+-
+-  tamarin-prover-accountability = mkDerivation (
+-    common "tamarin-prover-accountability" (src + "/lib/accountability")
+-    // {
+-      postPatch = "cp --remove-destination ${src}/LICENSE .";
+-      doHaddock = false; # broken
+-      libraryHaskellDepends =
+-        (with haskellPackages; [
+-          raw-strings-qq
+-        ])
+-        ++ [
+-          tamarin-prover-utils
+-          tamarin-prover-term
+-          tamarin-prover-theory
+-        ];
+-    }
+-  );
+-
+-  tamarin-prover-export = mkDerivation (
+-    common "tamarin-prover-export" (src + "/lib/export")
+-    // {
+-      postPatch = "cp --remove-destination ${src}/LICENSE .";
+-      doHaddock = false; # broken
+-      libraryHaskellDepends = [
+-        tamarin-prover-utils
+-        tamarin-prover-term
+-        tamarin-prover-theory
+-        tamarin-prover-sapic
+-      ];
+-    }
+-  );
+-
+-  tamarin-frontend = buildNpmPackage {
+-    pname = "tamarin-frontend";
+-    inherit version src;
+-
+-    sourceRoot = "source/frontend";
+-
+-    npmDepsHash = "sha256-GJiOCyTUfseZXd5WU018MKjxvrc+UOr7l7ZZSpzCS54=";
+-
+-    installPhase = ''
+-      mkdir -p $out
+-      cp dist/* $out/
+-    '';
 -  };
--}
-diff --git a/pkgs/by-name/st/statverif/package.nix b/pkgs/by-name/st/statverif/package.nix
+-
+-in
+-mkDerivation (
+-  common "tamarin-prover" src
+-  // {
+-    isLibrary = false;
+-    isExecutable = true;
+-
+-    # strip out unneeded deps manually
+-    doHaddock = false;
+-    enableSharedExecutables = false;
+-    postFixup = "rm -rf $out/lib $out/nix-support $out/share/doc";
+-
+-    preBuild = ''
+-      cp ${tamarin-frontend}/*.js data/js/
+-      cp ${tamarin-frontend}/*.css data/css/
+-    '';
+-
+-    # wrap the prover to be sure it can find maude, sapic, etc
+-    executableToolDepends = [
+-      makeWrapper
+-      which
+-      maude
+-      graphviz
+-    ];
+-    postInstall = ''
+-      wrapProgram $out/bin/tamarin-prover \
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isLinux ''
+-      --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive" \
+-    ''
+-    + ''
+-        --prefix PATH : ${
+-          lib.makeBinPath [
+-            which
+-            maude
+-            graphviz
+-          ]
+-        }
+-      # so that the package can be used as a vim plugin to install syntax coloration
+-      install -Dt $out/share/vim-plugins/tamarin-prover/syntax/ etc/syntax/spthy.vim
+-      install etc/filetype.vim -D $out/share/vim-plugins/tamarin-prover/ftdetect/tamarin.vim
+-      mkdir -p $out/share/nvim
+-      ln -s $out/share/vim-plugins/tamarin-prover $out/share/nvim/site
+-      # Emacs SPTHY major mode
+-      install -Dt $out/share/emacs/site-lisp etc/spthy-mode.el
+-    '';
+-
+-    checkPhase = "./dist/build/tamarin-prover/tamarin-prover test";
+-
+-    executableHaskellDepends =
+-      (with haskellPackages; [
+-        binary-instances
+-        binary-orphans
+-        blaze-html
+-        conduit
+-        file-embed
+-        gitrev
+-        http-types
+-        resourcet
+-        shakespeare
+-        threads
+-        wai
+-        warp
+-        yesod-core
+-        yesod-static
+-      ])
+-      ++ [
+-        tamarin-prover-utils
+-        tamarin-prover-sapic
+-        tamarin-prover-accountability
+-        tamarin-prover-export
+-        tamarin-prover-term
+-        tamarin-prover-theory
+-      ];
+-  }
+-)
+diff --git a/pkgs/by-name/ta/tamarin-prover/package.nix b/pkgs/by-name/ta/tamarin-prover/package.nix
 new file mode 100644
-index 000000000000..8aabfaba4798
+index 000000000000..f9fc7fbbb31d
 --- /dev/null
-+++ b/pkgs/by-name/st/statverif/package.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/ta/tamarin-prover/package.nix
+@@ -0,0 +1,237 @@
 +{
++  haskell,
++  fetchFromGitHub,
 +  lib,
 +  stdenv,
-+  fetchurl,
-+  ocaml-ng,
++  # the following are non-haskell dependencies
++  makeWrapper,
++  which,
++  buildNpmPackage,
++  maude,
++  graphviz-nox,
++  glibcLocales,
 +}:
 +
 +let
-+  ocaml = ocaml-ng.ocamlPackages_4_14_unsafe_string.ocaml;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "statverif";
-+  version = "1.86pl4";
++  # 2025-03-07: dependency fclabels doesn't compile with GHC >= 9.8
++  # https://github.com/sebastiaanvisser/fclabels/issues/46
++  haskellPackages = haskell.packages.ghc96;
 +
-+  src = fetchurl {
-+    url = "http://prosecco.gforge.inria.fr/personal/bblanche/proverif/proverif${finalAttrs.version}.tar.gz";
-+    sha256 = "163vdcixs764jj8xa08w80qm4kcijf7xj911yp8jvz6pi1q5g13i";
++  inherit (haskellPackages) mkDerivation;
++
++  version = "1.12.0";
++  src = fetchFromGitHub {
++    owner = "tamarin-prover";
++    repo = "tamarin-prover";
++    tag = version;
++    hash = "sha256-yXJIJENygr/lmkrVap4ohb8Pua4kri+yaD/Dy0Hpwn4=";
 +  };
 +
-+  pf-patch = fetchurl {
-+    url = "http://markryan.eu/research/statverif/files/proverif-${finalAttrs.version}-statverif-2657ab4.patch";
-+    sha256 = "113jjhi1qkcggbsmbw8fa9ln8vs7vy2r288szks7rn0jjn0wxmbw";
++  # tamarin has its own dependencies, but they're kept inside the repo,
++  # no submodules. this factors out the common metadata among all derivations
++  common = pname: src: {
++    inherit pname version src;
++
++    license = lib.licenses.gpl3;
++    homepage = "https://tamarin-prover.github.io";
++    description = "Security protocol verification in the symbolic model";
++    maintainers = [ lib.maintainers.thoughtpolice ];
++    hydraPlatforms = lib.platforms.linux; # maude is broken on darwin
 +  };
 +
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ ocaml ];
-+
-+  patchPhase = "patch -p1 < ${finalAttrs.pf-patch}";
-+  buildPhase = "./build";
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp ./proverif      $out/bin/statverif
-+    cp ./proveriftotex $out/bin/statveriftotex
++  # tamarin use symlinks to the LICENSE and Setup.hs files, so for these sublibraries
++  # we set the patchPhase to fix that. otherwise, cabal cries a lot.
++  replaceSymlinks = ''
++    cp --remove-destination ${src}/LICENSE .;
++    cp --remove-destination ${src}/Setup.hs .;
 +  '';
 +
-+  meta = {
-+    description = "Verification of stateful processes (via Proverif)";
-+    homepage = "https://markryan.eu/research/statverif/";
-+    license = lib.licenses.gpl2;
-+    platforms = lib.platforms.unix;
-+    maintainers = [ lib.maintainers.thoughtpolice ];
++  tamarin-prover-utils = mkDerivation (
++    common "tamarin-prover-utils" (src + "/lib/utils")
++    // {
++      postPatch = replaceSymlinks;
++      libraryHaskellDepends = with haskellPackages; [
++        base64-bytestring
++        blaze-builder
++        list-t
++        dlist
++        exceptions
++        fclabels
++        haskellPackages.graphviz
++        safe
++        SHA
++        split
++        syb
++      ];
++    }
++  );
++
++  tamarin-prover-term = mkDerivation (
++    common "tamarin-prover-term" (src + "/lib/term")
++    // {
++      postPatch = replaceSymlinks;
++      libraryHaskellDepends =
++        (with haskellPackages; [
++          attoparsec
++          HUnit
++        ])
++        ++ [ tamarin-prover-utils ];
++    }
++  );
++
++  tamarin-prover-theory = mkDerivation (
++    common "tamarin-prover-theory" (src + "/lib/theory")
++    // {
++      postPatch = replaceSymlinks;
++      doHaddock = false; # broken
++      libraryHaskellDepends =
++        (with haskellPackages; [
++          aeson
++          aeson-pretty
++          parallel
++          uniplate
++          regex-pcre-builtin
++          regex-posix
++          split
++        ])
++        ++ [
++          tamarin-prover-utils
++          tamarin-prover-term
++        ];
++    }
++  );
++
++  tamarin-prover-sapic = mkDerivation (
++    common "tamarin-prover-sapic" (src + "/lib/sapic")
++    // {
++      postPatch = "cp --remove-destination ${src}/LICENSE .";
++      doHaddock = false; # broken
++      libraryHaskellDepends =
++        (with haskellPackages; [
++          raw-strings-qq
++        ])
++        ++ [ tamarin-prover-theory ];
++    }
++  );
++
++  tamarin-prover-accountability = mkDerivation (
++    common "tamarin-prover-accountability" (src + "/lib/accountability")
++    // {
++      postPatch = "cp --remove-destination ${src}/LICENSE .";
++      doHaddock = false; # broken
++      libraryHaskellDepends =
++        (with haskellPackages; [
++          raw-strings-qq
++        ])
++        ++ [
++          tamarin-prover-utils
++          tamarin-prover-term
++          tamarin-prover-theory
++        ];
++    }
++  );
++
++  tamarin-prover-export = mkDerivation (
++    common "tamarin-prover-export" (src + "/lib/export")
++    // {
++      postPatch = "cp --remove-destination ${src}/LICENSE .";
++      doHaddock = false; # broken
++      libraryHaskellDepends = [
++        tamarin-prover-utils
++        tamarin-prover-term
++        tamarin-prover-theory
++        tamarin-prover-sapic
++      ];
++    }
++  );
++
++  tamarin-frontend = buildNpmPackage {
++    pname = "tamarin-frontend";
++    inherit version src;
++
++    sourceRoot = "source/frontend";
++
++    npmDepsHash = "sha256-GJiOCyTUfseZXd5WU018MKjxvrc+UOr7l7ZZSpzCS54=";
++
++    installPhase = ''
++      mkdir -p $out
++      cp dist/* $out/
++    '';
 +  };
-+})
++
++in
++mkDerivation (
++  common "tamarin-prover" src
++  // {
++    isLibrary = false;
++    isExecutable = true;
++
++    # strip out unneeded deps manually
++    doHaddock = false;
++    enableSharedExecutables = false;
++    postFixup = "rm -rf $out/lib $out/nix-support $out/share/doc";
++
++    preBuild = ''
++      cp ${tamarin-frontend}/*.js data/js/
++      cp ${tamarin-frontend}/*.css data/css/
++    '';
++
++    # wrap the prover to be sure it can find maude, sapic, etc
++    executableToolDepends = [
++      makeWrapper
++      which
++      maude
++      graphviz-nox
++    ];
++    postInstall = ''
++      wrapProgram $out/bin/tamarin-prover \
++    ''
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
++      --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive" \
++    ''
++    + ''
++        --prefix PATH : ${
++          lib.makeBinPath [
++            which
++            maude
++            graphviz-nox
++          ]
++        }
++      # so that the package can be used as a vim plugin to install syntax coloration
++      install -Dt $out/share/vim-plugins/tamarin-prover/syntax/ etc/syntax/spthy.vim
++      install etc/filetype.vim -D $out/share/vim-plugins/tamarin-prover/ftdetect/tamarin.vim
++      mkdir -p $out/share/nvim
++      ln -s $out/share/vim-plugins/tamarin-prover $out/share/nvim/site
++      # Emacs SPTHY major mode
++      install -Dt $out/share/emacs/site-lisp etc/spthy-mode.el
++    '';
++
++    checkPhase = "./dist/build/tamarin-prover/tamarin-prover test";
++
++    executableHaskellDepends =
++      (with haskellPackages; [
++        binary-instances
++        binary-orphans
++        blaze-html
++        conduit
++        file-embed
++        gitrev
++        http-types
++        resourcet
++        shakespeare
++        threads
++        wai
++        warp
++        yesod-core
++        yesod-static
++      ])
++      ++ [
++        tamarin-prover-utils
++        tamarin-prover-sapic
++        tamarin-prover-accountability
++        tamarin-prover-export
++        tamarin-prover-term
++        tamarin-prover-theory
++      ];
++  }
++)
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ea82fe155297..72f3e478cbb3 100644
+index 72f3e478cbb3..8aea356cda63 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10747,10 +10747,6 @@ with pkgs;
-     inherit (ocaml-ng.ocamlPackages_4_14) ocaml;
-   };
+@@ -3873,15 +3873,6 @@ with pkgs;
+     callPackage ../development/tools/misc/coreboot-toolchain { }
+   );
  
--  statverif = callPackage ../applications/science/logic/statverif {
--    ocaml = ocaml-ng.ocamlPackages_4_14_unsafe_string.ocaml;
--  };
+-  tamarin-prover = (
+-    callPackage ../applications/science/logic/tamarin-prover {
+-      # 2025-03-07: dependency fclabels doesn't compile with GHC >= 9.8
+-      # https://github.com/sebastiaanvisser/fclabels/issues/46
+-      haskellPackages = haskell.packages.ghc96;
+-      graphviz = graphviz-nox;
+-    }
+-  );
 -
-   why3 = callPackage ../applications/science/logic/why3 { coqPackages = coqPackages_8_20; };
- 
-   tlaps = callPackage ../applications/science/logic/tlaplus/tlaps.nix {
+   inherit
+     (callPackage ../development/compilers/haxe {
+     })
