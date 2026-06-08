@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xemu: 0.8.135 -> 0.8.136
-Date: Mon, 08 Jun 2026 12:32:59 +0000
-Message-ID: <529509.patch.6428a39d221c@nixpkgs.nixlore.dev>
-In-Reply-To: <529509@nixpkgs.nixlore.dev>
-References: <529509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove rb2k
+Date: Mon, 08 Jun 2026 12:33:04 +0000
+Message-ID: <529510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529509/commits/6428a39d221cc690fe91d91435577a4802b8847c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529510
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xe/xemu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Reasons
 
-diff --git a/pkgs/by-name/xe/xemu/package.nix b/pkgs/by-name/xe/xemu/package.nix
-index 290e5c5ebdd9..b69437e9c3de 100644
---- a/pkgs/by-name/xe/xemu/package.nix
-+++ b/pkgs/by-name/xe/xemu/package.nix
-@@ -36,13 +36,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xemu";
--  version = "0.8.135";
-+  version = "0.8.136";
- 
-   src = fetchFromGitHub {
-     owner = "xemu-project";
-     repo = "xemu";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IyOv+OdPHrQxOkYSFDGcf4b051+dTzvAgIm1W9DGhOs=";
-+    hash = "sha256-eZRv3GImEkT/zM0m8gnLF8hhPSbbUA5yPR7lr+fzHOI=";
- 
-     nativeBuildInputs = [
-       git
+- Last commented in [August 2024](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Arb2k)
+- Hasn't created any PRs / Issues since [September 2022](https://github.com/NixOS/nixpkgs/issues?q=author%3Arb2k)
+- About 21 [unanswered](https://github.com/NixOS/nixpkgs/issues?q=involves%3Arb2k%20-commenter%3Arb2k%20-author%3Arb2k%20-reviewed-by%3Arb2k) PRs / Issues
+
+See [losing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You have one week to respond to this if you don't want to be removed from the maintainer list.
+
+## Packages
+
+Those packages only have them as their maintainer and would need at least one new maintainer.
+
+- [ ] microdnf
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529510
+base-commit: b298ad4409596d040bc9ecf13696d3cab2ad347f
