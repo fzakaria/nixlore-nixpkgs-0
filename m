@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.rebar3: patch to fix OTP 29 support
-Date: Mon, 08 Jun 2026 03:12:40 +0000
-Message-ID: <526726.c4645123972@nixpkgs.nixlore.dev>
-In-Reply-To: <526726@nixpkgs.nixlore.dev>
-References: <526726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] antigravity-cli: clean up derivation and updateScript
+Date: Mon, 08 Jun 2026 03:27:34 +0000
+Message-ID: <527053.c4645174156@nixpkgs.nixlore.dev>
+In-Reply-To: <527053@nixpkgs.nixlore.dev>
+References: <527053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526726#issuecomment-4645123972
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527053#issuecomment-4645174156
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #529371
+I don't think the other 3 changes are worth the hit to readability/the time cost of the extra nix eval. So I'll respectfully decline :) thank you for the review tho.
