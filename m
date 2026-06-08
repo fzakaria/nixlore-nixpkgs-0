@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqxp: 0.0.2 -> 0.0.3
-Date: Sun, 07 Jun 2026 22:25:26 +0000
-Message-ID: <524669.merged.1780871126@nixpkgs.nixlore.dev>
-In-Reply-To: <524669@nixpkgs.nixlore.dev>
-References: <524669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gguf: 9222 -> 9538
+Date: Mon, 08 Jun 2026 01:53:37 +0000
+Message-ID: <524978.r4446236724@nixpkgs.nixlore.dev>
+In-Reply-To: <524978@nixpkgs.nixlore.dev>
+References: <524978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524669
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524978#pullrequestreview-4446236724
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee1fa8f120e772a6a01593474ef204141c752f1b.
+Approved.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
