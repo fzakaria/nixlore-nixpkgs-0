@@ -1,15 +1,35 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libminc: 2.4.07 -> 2.5.0
-Date: Sun, 07 Jun 2026 17:25:02 +0000
-Message-ID: <518727.merged.1780853102@nixpkgs.nixlore.dev>
-In-Reply-To: <518727@nixpkgs.nixlore.dev>
-References: <518727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] templ: 0.3.1001 -> 0.3.1020
+Date: Mon, 08 Jun 2026 14:07:50 +0000
+Message-ID: <518724.c4649819602@nixpkgs.nixlore.dev>
+In-Reply-To: <518724@nixpkgs.nixlore.dev>
+References: <518724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518727
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518724#issuecomment-4649819602
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f58c109216da34d37f885364127b98a5b4174f1.
+Breaks ldap-manager
+
+```
+Running phase: buildPhase
+(!) templ version check: generator v0.3.1020 is newer than templ version v0.3.1001 found in go.mod file, consider running `go get -u github.com/a-h/templ` to upgrade
+(✓) Post-generation event received, processing... [ updates=19 needsRestart=true needsBrowserReload=true ]
+(✓) Complete [ updates=19 duration=159.50567ms ]
+Building subPackage ./cmd/ldap-manager
+# github.com/netresearch/ldap-manager/internal/web/templates
+internal/web/templates/base_v2_templ.go:76:51: undefined: templ.ResolveAttributeValue
+internal/web/templates/computers_v2_templ.go:123:53: undefined: templ.ResolveAttributeValue
+internal/web/templates/computers_v2_templ.go:163:52: undefined: templ.ResolveAttributeValue
+internal/web/templates/computers_v2_templ.go:244:52: undefined: templ.ResolveAttributeValue
+internal/web/templates/computers_v2_templ.go:257:52: undefined: templ.ResolveAttributeValue
+internal/web/templates/computers_v2_templ.go:270:52: undefined: templ.ResolveAttributeValue
+internal/web/templates/computers_v2_templ.go:283:52: undefined: templ.ResolveAttributeValue
+internal/web/templates/computers_v2_templ.go:309:52: undefined: templ.ResolveAttributeValue
+internal/web/templates/computers_v2_templ.go:322:52: undefined: templ.ResolveAttributeValue
+internal/web/templates/computers_v2_templ.go:335:52: undefined: templ.ResolveAttributeValue
+internal/web/templates/computers_v2_templ.go:335:52: too many errors
+```
