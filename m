@@ -1,32 +1,41 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] texlive.withPackages: fix typo
-Date: Mon, 08 Jun 2026 18:28:49 +0000
-Message-ID: <529618.patch.7b1eafc41ec7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] texlive.withPackages: treat texsource containers as regular outputs
+Date: Mon, 08 Jun 2026 18:28:50 +0000
+Message-ID: <529618.patch.64057fb07e6f@nixpkgs.nixlore.dev>
 In-Reply-To: <529618@nixpkgs.nixlore.dev>
 References: <529618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529618/commits/7b1eafc41ec72f2d7c73b01619cd9b75b4876b12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529618/commits/64057fb07e6f8f49a62701c4ad741ddd71a2fbec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 09046bfef2490927eb2baa2a396f3f0124c5ee26)
----
- pkgs/tools/typesetting/tex/texlive/build-tex-env.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Since Hydra no longer builds the texlivePackages subtree, texsource containers
+can now be treated as regular outputs in buildTeXLivePackage.
+This also enables the withSources argument of buildTeXEnv to work as intended.
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-index 01ae7e52c427..dc98b0a64297 100644
---- a/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/build-tex-env.nix
-@@ -509,7 +509,7 @@ lib.fix (
- 
-         postactionScripts = builtins.catAttrs "postactionScript" pkgList.tlpkg;
- 
--        # whethe to include doc, source containers
-+        # whether to include doc, source containers
-         withDocs = false;
-         withSources = false;
- 
+(cherry picked from commit 895c726b94685f4dde71e1fe7403d0ea516ee45c)
+---
+ .../typesetting/tex/texlive/build-texlive-package.nix      | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
+index 841fc76479d8..80f2051d0ba7 100644
+--- a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
++++ b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
+@@ -106,11 +106,8 @@ let
+     lib.optional hasBinfiles "out"
+     ++ lib.optional hasRunfiles "tex"
+     ++ lib.optional hasDocfiles "texdoc"
+-    ++
+-      # omit building sources, since as far as we know, installing them is not common
+-      # the sources will still be available under drv.texsource
+-      # lib.optional hasSource "texsource" ++
+-      lib.optional hasTlpkg "tlpkg"
++    ++ lib.optional hasSource "texsource"
++    ++ lib.optional hasTlpkg "tlpkg"
+     ++ lib.optional hasManpages "man"
+     ++ lib.optional hasInfo "info";
+   outputDrvs = lib.getAttrs outputs containers;
