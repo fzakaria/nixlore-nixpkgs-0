@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.colorspacious: migrate to pyproject
-Date: Mon, 08 Jun 2026 20:31:52 +0000
-Message-ID: <529516.r4453190195@nixpkgs.nixlore.dev>
-In-Reply-To: <529516@nixpkgs.nixlore.dev>
-References: <529516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agate: 3.3.22 -> 3.3.23
+Date: Mon, 08 Jun 2026 20:34:10 +0000
+Message-ID: <529477.r4453210340@nixpkgs.nixlore.dev>
+In-Reply-To: <529477@nixpkgs.nixlore.dev>
+References: <529477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529516#pullrequestreview-4453190195
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529477#pullrequestreview-4453210340
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
