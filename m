@@ -1,8 +1,8 @@
 From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] music-assistant-desktop: 0.3.7 -> 0.3.9
-Date: Mon, 08 Jun 2026 07:14:50 +0000
-Message-ID: <529407.closed.1780902890@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2026 07:14:53 +0000
+Message-ID: <529407.reopened.1780902893@nixpkgs.nixlore.dev>
 In-Reply-To: <529407@nixpkgs.nixlore.dev>
 References: <529407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
