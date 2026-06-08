@@ -1,44 +1,17 @@
-From: "Emilia Bopp" <contact@ebopp.de>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.schwifty: fix version mismatch
-Date: Mon, 08 Jun 2026 08:09:15 +0000
-Message-ID: <529426.patch.c42507918165@nixpkgs.nixlore.dev>
-In-Reply-To: <529426@nixpkgs.nixlore.dev>
-References: <529426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] various: don't depend on cargoDeps internal directory naming
+Date: Mon, 08 Jun 2026 08:14:09 +0000
+Message-ID: <529334.r4447623870@nixpkgs.nixlore.dev>
+In-Reply-To: <529334@nixpkgs.nixlore.dev>
+References: <529334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529426/commits/c425079181651009be86e2f9986f2ad2c2a521e6
-X-GitHub-Login: milibopp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529334#pullrequestreview-4447623870
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Versions on PyPI and GitHub are inconsistent as PyPI cannot faithfully
-represent schwifty's CalVer scheme, in particular leading zeros in the
-month. Therefore we treat them as separate, independent version numbers.
+Approved.
 
-fixes #514132
----
- pkgs/development/python-modules/schwifty/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/schwifty/default.nix b/pkgs/development/python-modules/schwifty/default.nix
-index ba5cb0e4ee65..e33dddaca7d3 100644
---- a/pkgs/development/python-modules/schwifty/default.nix
-+++ b/pkgs/development/python-modules/schwifty/default.nix
-@@ -23,11 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "schwifty";
--  version = "2026.1.0";
-+  version = "2026.01.0";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit pname;
-+    # The version is different missing leading zeros in the CalVer month.
-+    # This is due to PyPI's normalization of integers
-+    version = "2026.1.0";
-     hash = "sha256-VhZBQDAewy23iyMfli9Xsf1zIAKO6Q38OWNEOW9pdJg=";
-   };
- 
+Reviewed-by: msanft <msanft@users.noreply.github.com>
