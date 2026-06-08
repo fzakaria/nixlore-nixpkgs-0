@@ -1,50 +1,116 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyscf: 2.13.0 -> 2.13.1
-Date: Mon, 08 Jun 2026 16:05:17 +0000
-Message-ID: <529581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyscf: 2.13.0 -> 2.13.1
+Date: Mon, 08 Jun 2026 16:05:18 +0000
+Message-ID: <529581.patch.814ea7c58568@nixpkgs.nixlore.dev>
+In-Reply-To: <529581@nixpkgs.nixlore.dev>
+References: <529581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529581/commits/814ea7c585680e81d39f6ee3b3a59591f058af7d
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 cppe is no longer available by default you should use optional-dependencies.cppe
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529581
-base-commit: 5a4ae4aa927c3f5a71cdf245d63df774e24f547c
+ .../python-modules/pyscf/default.nix          | 40 ++++++++++++++-----
+ 1 file changed, 30 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
+index 9028317762b5..a248a1bb0d49 100644
+--- a/pkgs/development/python-modules/pyscf/default.nix
++++ b/pkgs/development/python-modules/pyscf/default.nix
+@@ -5,6 +5,8 @@
+ 
+   # build-sysetm
+   cmake,
++  setuptools,
++  wheel,
+ 
+   # build inputs
+   blas,
+@@ -13,29 +15,40 @@
+   xcfun,
+ 
+   # dependencies
+-  cppe,
+   h5py,
+   numpy,
+   scipy,
+ 
++  # optional-dependencies
++  cppe,
++
+   # tests
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage {
++buildPythonPackage (finalAttrs: {
+   pname = "pyscf";
+-  version = "2.13.0";
+-  format = "setuptools";
++  version = "2.13.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pyscf";
+     repo = "pyscf";
+-    rev = "e8642fb7220248bd750c34ef6adf88a9744977ee";
+-    hash = "sha256-RVv5vTmTtHDAbgOXHW1DUzYVsf+NvrYh9++WfNGJ07k=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-IEgbm7sZqxKxI+VPE9IoH+BAHkNgasGmRsdDykUFCeM=";
+   };
+ 
+   # setup.py calls Cmake and passes the arguments in CMAKE_CONFIGURE_ARGS to cmake.
+-  build-system = [ cmake ];
++  build-system = [
++    setuptools
++    wheel
++    cmake
++  ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "cmake<4.0" "cmake"
++  '';
+   dontUseCmakeConfigure = true;
+   preConfigure = ''
+     export CMAKE_CONFIGURE_ARGS="-DBUILD_LIBCINT=0 -DBUILD_LIBXC=0 -DBUILD_XCFUN=0"
+@@ -50,13 +63,19 @@ buildPythonPackage {
+   ];
+ 
+   dependencies = [
+-    cppe
+     h5py
+     numpy
+     scipy
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  optional-dependencies = {
++    cppe = [ cppe ];
++  };
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ]
++  ++ finalAttrs.passthru.optional-dependencies.cppe;
+   pythonImportsCheck = [ "pyscf" ];
+   preCheck = ''
+     # Set config used by tests to ensure reproducibility
+@@ -89,6 +108,7 @@ buildPythonPackage {
+     "test_finite_diff_roks_grad"
+     "test_finite_diff_df_roks_grad"
+     "test_frac_particles"
++    "test_gwac_pade_frozen"
+     "test_nosymm_sa4_newton"
+     "test_pipek"
+     "test_n3_cis_ewald"
+@@ -117,4 +137,4 @@ buildPythonPackage {
+     ];
+     maintainers = [ lib.maintainers.sheepforce ];
+   };
+-}
++})
