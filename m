@@ -1,48 +1,52 @@
 From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vscode-extensions.gruntfuggly.todo-tree: modernize
-Date: Mon, 08 Jun 2026 22:55:15 +0000
-Message-ID: <529696.patch.4cd58283471a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vscode-extensions.gruntfuggly.todo-tree: bundle ripgrep
+Date: Mon, 08 Jun 2026 22:55:16 +0000
+Message-ID: <529696.patch.4f1d484e4ee9@nixpkgs.nixlore.dev>
 In-Reply-To: <529696@nixpkgs.nixlore.dev>
 References: <529696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529696/commits/4cd58283471a7604545ea53be92af40e267fe9a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529696/commits/4f1d484e4ee91eb5dd5043fafd8d60b4dbec892b
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../extensions/gruntfuggly.todo-tree/default.nix      | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../gruntfuggly.todo-tree/default.nix           | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/gruntfuggly.todo-tree/default.nix b/pkgs/applications/editors/vscode/extensions/gruntfuggly.todo-tree/default.nix
-index de4af97c8dd5..a44e0a948242 100644
+index a44e0a948242..5a169aee2a20 100644
 --- a/pkgs/applications/editors/vscode/extensions/gruntfuggly.todo-tree/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/gruntfuggly.todo-tree/default.nix
-@@ -1,6 +1,7 @@
+@@ -1,5 +1,8 @@
  {
++  jq,
    lib,
++  moreutils,
++  ripgrep,
    vscode-utils,
-+  vscode-extension-update-script,
+   vscode-extension-update-script,
  }:
+@@ -15,6 +18,20 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   __structuredAttrs = true;
+   strictDeps = true;
  
- vscode-utils.buildVscodeMarketplaceExtension {
-@@ -10,7 +11,17 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     version = "0.0.226";
-     hash = "sha256-Fj9cw+VJ2jkTGUclB1TLvURhzQsaryFQs/+f2RZOLHs=";
-   };
++  nativeBuildInputs = [
++    jq
++    moreutils
++  ];
 +
-+  __structuredAttrs = true;
-+  strictDeps = true;
++  buildInputs = [ ripgrep ];
 +
-+  passthru.updateScript = vscode-extension-update-script { };
++  postInstall = ''
++    cd "$out/$installPrefix"
++    jq '(.contributes.configuration[] | select(.title == "%todo-tree.configuration.regex%") | .properties."todo-tree.ripgrep.ripgrep".default) = $s' \
++      --arg s "${lib.getExe ripgrep}" \
++      package.json | sponge package.json
++  '';
 +
+   passthru.updateScript = vscode-extension-update-script { };
+ 
    meta = {
-+    changelog = "https://marketplace.visualstudio.com/items/Gruntfuggly.todo-tree/changelog";
-+    description = "Show TODO, FIXME, etc. comment tags in a tree view";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=Gruntfuggly.todo-tree";
-+    homepage = "https://github.com/Gruntfuggly/todo-tree";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       sandarukasa
