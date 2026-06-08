@@ -1,24 +1,17 @@
 From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] slack-cli-official: init at 4.2.0
-Date: Mon, 08 Jun 2026 19:37:25 +0000
-Message-ID: <529438.rc3375871721@nixpkgs.nixlore.dev>
-In-Reply-To: <529438.patch.06e2d18dd9ff@nixpkgs.nixlore.dev>
-References: <529438@nixpkgs.nixlore.dev> <529438.patch.06e2d18dd9ff@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2026 19:37:42 +0000
+Message-ID: <529438.r4452786318@nixpkgs.nixlore.dev>
+In-Reply-To: <529438@nixpkgs.nixlore.dev>
+References: <529438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529438#discussion_r3375871721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529438#pullrequestreview-4452786318
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slack-cli-official/package.nix b/pkgs/by-name/sl/slack-cli-official/package.nix
-> @@ -0,0 +1,55 @@
-> +{
-> +  lib,
-> +  buildGo126Module,
-> +  fetchFromGitHub,
-> +  testers,
-> +  slack-cli-official,
+Changes requested.
 
-Why adding it as an input, if it's the package derivation ?
+Fix linting + few nitpicks or questions
