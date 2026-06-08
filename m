@@ -1,15 +1,19 @@
-From: "djmaxus" <djmaxus@users.noreply.github.com>
+From: "igorcafe" <igorcafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ollama 0.30.5 (Darwin)
-Date: Mon, 08 Jun 2026 16:06:30 +0000
-Message-ID: <529280.c4650926625@nixpkgs.nixlore.dev>
-In-Reply-To: <529280@nixpkgs.nixlore.dev>
-References: <529280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libretro.dolphin: removed unnecessary dependencies, add glslang as extraBuildInputs
+Date: Mon, 08 Jun 2026 16:11:31 +0000
+Message-ID: <529454.r4451298182@nixpkgs.nixlore.dev>
+In-Reply-To: <529454@nixpkgs.nixlore.dev>
+References: <529454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529280#issuecomment-4650926625
-X-GitHub-Login: djmaxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529454#pullrequestreview-4451298182
+X-GitHub-Login: igorcafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix packages definitely need more testing; ideally, breaks like this should not be happening.
+Approved.
+
+Tested on a GameCube and a Wii rom. Both seems to be working normally.
+
+Reviewed-by: igorcafe <igorcafe@users.noreply.github.com>
