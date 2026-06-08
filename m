@@ -1,48 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpxsee: 16.7 -> 16.8
-Date: Mon, 08 Jun 2026 14:32:19 +0000
-Message-ID: <529549.patch.c2c5e3839d57@nixpkgs.nixlore.dev>
-In-Reply-To: <529549@nixpkgs.nixlore.dev>
-References: <529549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadowsocks-libev: 3.3.5 -> 3.3.6
+Date: Mon, 08 Jun 2026 14:32:41 +0000
+Message-ID: <529546.c4650062082@nixpkgs.nixlore.dev>
+In-Reply-To: <529546@nixpkgs.nixlore.dev>
+References: <529546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529549/commits/c2c5e3839d57c6b364634f4e7f3152cb56a3b561
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529546#issuecomment-4650062082
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpxsee/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gp/gpxsee/package.nix b/pkgs/by-name/gp/gpxsee/package.nix
-index 2926b7851266..cf93f011dfb4 100644
---- a/pkgs/by-name/gp/gpxsee/package.nix
-+++ b/pkgs/by-name/gp/gpxsee/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpxsee";
--  version = "16.7";
-+  version = "16.8";
- 
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
-     tag = finalAttrs.version;
--    hash = "sha256-MO7x/IvKv2L6GFKjdVPJg1/Fj6uC6rSj9n5YxGfk+3o=";
-+    hash = "sha256-8G1PN4sN/OawEetbud+va8tTSzY2sb27e3sLNWOwSfk=";
-   };
- 
-   buildInputs = [
-@@ -24,6 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6.qtpositioning
-     qt6.qtserialport
-     qt6.qtsvg
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    qt6.qt5compat
-   ];
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 529546`
+Commit: [`dcb916de009671e1080f1ad0b6efb23ee01e4f8b`](https://github.com/NixOS/nixpkgs/commit/dcb916de009671e1080f1ad0b6efb23ee01e4f8b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dcb916de009671e1080f1ad0b6efb23ee01e4f8b..pull/529546/head))
+Merge: [`aa5c8be69a15047b1edd633e4d90868092afc8e0`](https://github.com/NixOS/nixpkgs/commit/aa5c8be69a15047b1edd633e4d90868092afc8e0)
+
+Logs: https://github.com/hmenke/nixpkgs-review-gha/actions/runs/27144453069
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shadowsocks-libev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shadowsocks-libev
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- shadowsocks-libev
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- shadowsocks-libev
