@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] criu: enable strictDeps, add patch for new glibc, modernize
-Date: Mon, 08 Jun 2026 13:15:34 +0000
-Message-ID: <526097.c4649354415@nixpkgs.nixlore.dev>
-In-Reply-To: <526097@nixpkgs.nixlore.dev>
-References: <526097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp: enable strictDeps and structuredAttrs
+Date: Mon, 08 Jun 2026 13:15:35 +0000
+Message-ID: <526359.c4649354575@nixpkgs.nixlore.dev>
+In-Reply-To: <526359@nixpkgs.nixlore.dev>
+References: <526359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526097#issuecomment-4649354415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526359#issuecomment-4649354575
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
