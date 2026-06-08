@@ -1,19 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vsketch: init at 1.2.0, vpype: init at 1.15.0, pnoise: init at 0.2.0
-Date: Mon, 08 Jun 2026 20:26:07 +0000
-Message-ID: <528799.r4453151940@nixpkgs.nixlore.dev>
-In-Reply-To: <528799@nixpkgs.nixlore.dev>
-References: <528799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] isl{,_0_2{0,3,7}}, libffi{,Real,_3_3}, darwin.libffi: using `nixpkgs.hostPlatform.gcc.arch` as the value of config `--with-gcc-arch`
+Date: Mon, 08 Jun 2026 20:28:58 +0000
+Message-ID: <528642.c4653237651@nixpkgs.nixlore.dev>
+In-Reply-To: <528642@nixpkgs.nixlore.dev>
+References: <528642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528799#pullrequestreview-4453151940
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528642#issuecomment-4653237651
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM now.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+I don't think `-march` should be present in `$NIX_CFLAGS_COMPILE` either. What if you do `echo ${stdenv.cc}/nix-support/cc-cflags-before`?
