@@ -1,17 +1,24 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nwg-displays: 0.4.1 -> 0.4.3
-Date: Mon, 08 Jun 2026 04:53:58 +0000
-Message-ID: <529385.r4446702293@nixpkgs.nixlore.dev>
-In-Reply-To: <529385@nixpkgs.nixlore.dev>
-References: <529385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] qq: 2026-04-01 -> 2026-05-28
+Date: Mon, 08 Jun 2026 04:57:49 +0000
+Message-ID: <529386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529385#pullrequestreview-4446702293
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529386
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #527397.
 
-Reviewed-by: MakiseKurisu <MakiseKurisu@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529386
+base-commit: c3deb40a7f4febf184129b675684aee7ebf65391
