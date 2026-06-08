@@ -1,24 +1,28 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inventree: 1.3.0 -> 1.3.3
-Date: Mon, 08 Jun 2026 09:00:28 +0000
-Message-ID: <528994.c4647002780@nixpkgs.nixlore.dev>
-In-Reply-To: <528994@nixpkgs.nixlore.dev>
-References: <528994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 29.5.2 -> 29.5.3
+Date: Mon, 08 Jun 2026 09:14:16 +0000
+Message-ID: <528980.c4647150921@nixpkgs.nixlore.dev>
+In-Reply-To: <528980@nixpkgs.nixlore.dev>
+References: <528980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528994#issuecomment-4647002780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528980#issuecomment-4647150921
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+@vdemeester wants to merge this PR.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-528994-to-release-26.05 origin/release-26.05
-cd .worktree/backport-528994-to-release-26.05
-git switch --create backport-528994-to-release-26.05
-git cherry-pick -x 1bde1ef100af9c5586ad3292b6328cb4be7e2a3b
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
