@@ -1,51 +1,59 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] various: don't depend on cargoDeps internal directory naming
-Date: Mon, 08 Jun 2026 09:33:31 +0000
-Message-ID: <529452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] oculante: don't depend on cargoDeps internal directory naming
+Date: Mon, 08 Jun 2026 09:33:32 +0000
+Message-ID: <529452.patch.323bbf9b321a@nixpkgs.nixlore.dev>
+In-Reply-To: <529452@nixpkgs.nixlore.dev>
+References: <529452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529452/commits/323bbf9b321ad9f20b329e9c1623a935bfee065f
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/529334
-Only two packages out of the 5 exist on stable.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 8749dbcdaa2c408080229bc1cac92cce7a0743df)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529452
-base-commit: b88a7f0151a38293105445537c0026a2a1c28ac0
+ ...sys-0.17.2+libaom.3.11.0-cmake-nasm-fix.patch |  4 ++--
+ pkgs/by-name/oc/oculante/package.nix             | 16 +++++-----------
+ 2 files changed, 7 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/oc/oculante/libaom-sys-0.17.2+libaom.3.11.0-cmake-nasm-fix.patch b/pkgs/by-name/oc/oculante/libaom-sys-0.17.2+libaom.3.11.0-cmake-nasm-fix.patch
+index 744d0a05da55..01d78bed306f 100644
+--- a/pkgs/by-name/oc/oculante/libaom-sys-0.17.2+libaom.3.11.0-cmake-nasm-fix.patch
++++ b/pkgs/by-name/oc/oculante/libaom-sys-0.17.2+libaom.3.11.0-cmake-nasm-fix.patch
+@@ -1,5 +1,5 @@
+---- a/libaom-sys-0.17.2+libaom.3.11.0/vendor/build/cmake/aom_optimization.cmake
+-+++ b/libaom-sys-0.17.2+libaom.3.11.0/vendor/build/cmake/aom_optimization.cmake
++--- a/vendor/build/cmake/aom_optimization.cmake
+++++ b/vendor/build/cmake/aom_optimization.cmake
+ @@ -212,7 +212,7 @@ endfunction()
+  # Currently checks only for presence of required object formats and support for
+  # the -Ox argument (multipass optimization).
+diff --git a/pkgs/by-name/oc/oculante/package.nix b/pkgs/by-name/oc/oculante/package.nix
+index c834df0ca4bd..f1c0f2df5c3f 100644
+--- a/pkgs/by-name/oc/oculante/package.nix
++++ b/pkgs/by-name/oc/oculante/package.nix
+@@ -67,17 +67,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=thumbnails::test_thumbs" # broken as of v0.9.2
+   ];
+ 
+-  patches = [
+-    # The below patch is needed to fix this build, until the upstream dependency (libavif-rs) fixes the problem.
+-    # The explicit `patchFlags` can also be removed when this patch becomes obsolete.
+-    # <https://github.com/njaard/libavif-rs/issues/122>
+-    ./libaom-sys-0.17.2+libaom.3.11.0-cmake-nasm-fix.patch
+-  ];
+-
+-  patchFlags = [
+-    "-p1"
+-    "--directory=../${finalAttrs.pname}-${finalAttrs.version}-vendor/source-registry-0"
+-  ];
++  # The below patch is needed to fix this build, until the upstream dependency (libavif-rs) fixes the problem.
++  # <https://github.com/njaard/libavif-rs/issues/122>
++  postPatch = ''
++    patch -p1 -d "$cargoDepsCopy"/*/libaom-sys-0.17.2+libaom.3.11.0 -i ${./libaom-sys-0.17.2+libaom.3.11.0-cmake-nasm-fix.patch}
++  '';
+ 
+   postInstall = ''
+     install -Dm444 $src/res/icons/icon.png $out/share/icons/hicolor/128x128/apps/oculante.png
