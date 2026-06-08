@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidromePlugins.audiomuseai: init at 8
-Date: Mon, 08 Jun 2026 11:18:33 +0000
-Message-ID: <522214.merged.1780917513@nixpkgs.nixlore.dev>
-In-Reply-To: <522214@nixpkgs.nixlore.dev>
-References: <522214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pure-prompt: 1.27.0 -> 1.28.0
+Date: Mon, 08 Jun 2026 14:10:35 +0000
+Message-ID: <522255.merged.1780927835@nixpkgs.nixlore.dev>
+In-Reply-To: <522255@nixpkgs.nixlore.dev>
+References: <522255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522214
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522255
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d47015d2d28f27ae1917f0302a9b1510fe42412.
+Merged into master as dfe7241c92a1a2302ff7e9703526e5416009f975.
