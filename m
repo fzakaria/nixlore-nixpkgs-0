@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kuglimon" <kuglimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asymptote: 3.11 -> 3.12
-Date: Mon, 08 Jun 2026 17:42:25 +0000
-Message-ID: <529249.reopened.1780940545@nixpkgs.nixlore.dev>
-In-Reply-To: <529249@nixpkgs.nixlore.dev>
-References: <529249@nixpkgs.nixlore.dev>
+Subject: Re: pnpm 8 EOL
+Date: Mon, 08 Jun 2026 17:56:11 +0000
+Message-ID: <529286.c4651857222@nixpkgs.nixlore.dev>
+In-Reply-To: <529286@nixpkgs.nixlore.dev>
+References: <529286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529249
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529286#issuecomment-4651857222
+X-GitHub-Login: kuglimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Updated the existing PR (used pnpm 10, now 11): https://github.com/NixOS/nixpkgs/pull/485067
