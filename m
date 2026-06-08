@@ -1,13 +1,13 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nu-lint: 1.1.2 -> 1.2.1
-Date: Mon, 08 Jun 2026 06:44:00 +0000
-Message-ID: <529367.c4646090153@nixpkgs.nixlore.dev>
-In-Reply-To: <529367@nixpkgs.nixlore.dev>
-References: <529367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.helium: 7.0.1 -> 7.0.2
+Date: Mon, 08 Jun 2026 06:45:30 +0000
+Message-ID: <529381.c4646101730@nixpkgs.nixlore.dev>
+In-Reply-To: <529381@nixpkgs.nixlore.dev>
+References: <529381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529367#issuecomment-4646090153
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529381#issuecomment-4646101730
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
