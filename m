@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meld3: drop
-Date: Mon, 08 Jun 2026 11:13:09 +0000
-Message-ID: <529253.c4648351422@nixpkgs.nixlore.dev>
-In-Reply-To: <529253@nixpkgs.nixlore.dev>
-References: <529253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.mathcomp-experimental-reals: update dependencies
+Date: Mon, 08 Jun 2026 11:13:48 +0000
+Message-ID: <529413.merged.1780917228@nixpkgs.nixlore.dev>
+In-Reply-To: <529413@nixpkgs.nixlore.dev>
+References: <529413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529253#issuecomment-4648351422
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529413
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO an unmaintained templating engine sounds quite bad 😅
+Merged into master as ba004653648a791e8ba6fa63cba10b33d9ecc8cc.
