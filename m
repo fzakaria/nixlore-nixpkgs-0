@@ -1,17 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: emacs
-Date: Mon, 08 Jun 2026 17:47:02 +0000
-Message-ID: <529554.c4651784999@nixpkgs.nixlore.dev>
-In-Reply-To: <529554@nixpkgs.nixlore.dev>
-References: <529554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.ruby-mine: 2026.1.2 -> 2026.1.3
+Date: Mon, 08 Jun 2026 17:49:05 +0000
+Message-ID: <529527.r4452038386@nixpkgs.nixlore.dev>
+In-Reply-To: <529527@nixpkgs.nixlore.dev>
+References: <529527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529554#issuecomment-4651784999
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529527#pullrequestreview-4452038386
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can start by taking part in [Emacs-related PRs][1], such as doing code review, building and testing Emacs on your system, running `nixpkgs-review` and independently verifying hash changes. 
+Approved.
 
-[1]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%226.topic%3A+emacs%22
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
