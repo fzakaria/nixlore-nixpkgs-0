@@ -1,19 +1,15 @@
-From: "elisaado" <elisaado@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-call: 0.18.0 -> 0.20.1
-Date: Mon, 08 Jun 2026 15:19:48 +0000
-Message-ID: <525940.r4450879227@nixpkgs.nixlore.dev>
-In-Reply-To: <525940@nixpkgs.nixlore.dev>
-References: <525940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive.withPackages: treat texsource containers as regular outputs
+Date: Mon, 08 Jun 2026 18:28:11 +0000
+Message-ID: <525956.merged.1780943291@nixpkgs.nixlore.dev>
+In-Reply-To: <525956@nixpkgs.nixlore.dev>
+References: <525956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525940#pullrequestreview-4450879227
-X-GitHub-Login: elisaado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525956
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: elisaado <elisaado@users.noreply.github.com>
+Merged into master as 4bd9de076f4d90f6e44db6a3be684657bb3da61b.
