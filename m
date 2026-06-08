@@ -1,40 +1,40 @@
 From: "Tom Oostveen" <tomoostveen.06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] etcd_3_5: 3.5.30 -> 3.5.31
-Date: Mon, 08 Jun 2026 18:43:47 +0000
-Message-ID: <529624.patch.bb81b0e57f94@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] etcd_3_6: 3.6.11 -> 3.6.12
+Date: Mon, 08 Jun 2026 18:43:48 +0000
+Message-ID: <529624.patch.fbf9cd9417ee@nixpkgs.nixlore.dev>
 In-Reply-To: <529624@nixpkgs.nixlore.dev>
 References: <529624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529624/commits/bb81b0e57f943c78d0c48a5a184a53cb7fb8c2c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529624/commits/fbf9cd9417ee91bf2e57f2c56fbd2c36e4f11fdb
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 891682df55356e05e0ffbd9222ee8f8355a141fd)
+(cherry picked from commit f25166ddca8fed8b65d3b549c831f62b4cd96845)
 ---
- pkgs/by-name/et/etcd_3_5/package.nix | 10 +++++-----
+ pkgs/by-name/et/etcd_3_6/package.nix | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/et/etcd_3_5/package.nix b/pkgs/by-name/et/etcd_3_5/package.nix
-index a8b46cde25d9..8548597781d8 100644
---- a/pkgs/by-name/et/etcd_3_5/package.nix
-+++ b/pkgs/by-name/et/etcd_3_5/package.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/by-name/et/etcd_3_6/package.nix b/pkgs/by-name/et/etcd_3_6/package.nix
+index 3bde775d86d4..f72646d6a6c4 100644
+--- a/pkgs/by-name/et/etcd_3_6/package.nix
++++ b/pkgs/by-name/et/etcd_3_6/package.nix
+@@ -9,11 +9,11 @@
  }:
  
  let
--  version = "3.5.30";
--  etcdSrcHash = "sha256-1FJOB9O1AP5zhQO+UtXeZ1zUUSLlNyrG8BKDNHn49aE=";
--  etcdServerVendorHash = "sha256-a8qk0KajYeAhqSHx87qjU1mWqd2z8JJmvL8VQiqD/eM=";
--  etcdUtlVendorHash = "sha256-zem39kXZivNYWhgGu7oC1/UuLcMfDLhd1Jgdi0EwKNM=";
--  etcdCtlVendorHash = "sha256-E6V6L6+eikcgCqE9+wJIdXnBCIuY+nq832TshYEvCL8=";
-+  version = "3.5.31";
-+  etcdSrcHash = "sha256-X3b1TBimNYo03fW0c5NeiD4uALMqtOQbJwPot11FCk8=";
-+  etcdServerVendorHash = "sha256-1/XJGpyYuTsb+1hReksX5VyD+6xbKaiLA8520cDKc/4=";
-+  etcdUtlVendorHash = "sha256-dUXAoIcOSlEbiSmy1M+oPaHt089gOttQwrB9ZhYc7v0=";
-+  etcdCtlVendorHash = "sha256-l1j00Mzv1z021rfBbFZrIce2pifQyRkST0bkZhVoST0=";
+-  version = "3.6.11";
+-  etcdSrcHash = "sha256-xn6PJin0xZXR/xoWhCxdEq7uVXSBqv+BapwbP1Pdv84=";
+-  etcdCtlVendorHash = "sha256-+W8spn3T1vej4QD52ZxGXqTplwQBVG6Nuxf2P/u7nkQ=";
+-  etcdUtlVendorHash = "sha256-s9/QFtbtRx7Jgd/S9pRx8/JMQWmi92Jz/H8YcRS9huk=";
+-  etcdServerVendorHash = "sha256-nUangVgI4/62O7jhq2vNqrcJB/PtpZp+40X1W91+HOY=";
++  version = "3.6.12";
++  etcdSrcHash = "sha256-oUq/yRwSgJ2xZ6yoiEBYSSRH5NvHITXjMFuR7QZc4HU=";
++  etcdCtlVendorHash = "sha256-0ZlJiXFS7QxJ+dfstJf+ogLPL0kxrE/4ZTsKb0OOCqA=";
++  etcdUtlVendorHash = "sha256-o7TWg7RgeWZa92beumSGCpxvLcFMzqC1vgcKfi5K4dI=";
++  etcdServerVendorHash = "sha256-UzToh6FaAVyxzZdDoukrHez1W9+tifFGEM16UCcmm5U=";
  
    src = fetchFromGitHub {
      owner = "etcd-io";
