@@ -1,27 +1,44 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] antigravity-cli: clean up derivation and updateScript
-Date: Mon, 08 Jun 2026 02:35:42 +0000
-Message-ID: <527053.rc3370572628@nixpkgs.nixlore.dev>
-In-Reply-To: <527053.rc3369614811@nixpkgs.nixlore.dev>
-References: <527053@nixpkgs.nixlore.dev> <527053.rc3369614811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamPackages.rebar3: patch to fix OTP 29 support
+Date: Mon, 08 Jun 2026 03:06:03 +0000
+Message-ID: <526726.c4645097717@nixpkgs.nixlore.dev>
+In-Reply-To: <526726@nixpkgs.nixlore.dev>
+References: <526726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527053#discussion_r3370572628
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526726#issuecomment-4645097717
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/antigravity-cli/update.sh b/pkgs/by-name/an/antigravity-cli/update.sh
-> @@ -1,60 +1,28 @@
-> [...]
-> -nixpkgs_root="$(realpath "$script_dir/../../../..")"
-> -package_file="$script_dir/package.nix"
-> -tmpdir="$(mktemp -d)"
-> -trap 'rm -rf "$tmpdir"' EXIT
-> +baseUrl=https://storage.googleapis.com/antigravity-public/antigravity-cli
->  
-> -cd -- "$nixpkgs_root"
-> +currentVersion=$(nix-instantiate --eval -E "with import ./. {}; antigravity-cli.version or (lib.getVersion antigravity-cli)" | tr -d '"')
+## `nixpkgs-review` result
 
-Ah nice. TIL.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526726`
+Commit: `09d3443b49c777157dd564612c8fd0b200b2af98`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- beam29Packages.elvis-erlang
+- beam29Packages.erlfmt
+- beam29Packages.ex_doc
+- beam29Packages.expert
+- beam29Packages.livebook
+- beam29Packages.pc
+- beam29Packages.rebar3
+- beam29Packages.rebar3-nix
+- beam29Packages.rebar3-proper
+- beamMinimal29Packages.elvis-erlang
+- beamMinimal29Packages.erlfmt
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.expert
+- beamMinimal29Packages.livebook
+- beamMinimal29Packages.pc
+- beamMinimal29Packages.rebar3
+- beamMinimal29Packages.rebar3-nix
+- beamMinimal29Packages.rebar3-proper
