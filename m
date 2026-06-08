@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tuya-device-sharing-sdk: 0.2.9 -> 0.2.10
-Date: Mon, 08 Jun 2026 18:08:33 +0000
-Message-ID: <529612.patch.955eadbe8638@nixpkgs.nixlore.dev>
-In-Reply-To: <529612@nixpkgs.nixlore.dev>
-References: <529612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] jetbrains.datagrip: 2026.1.2 -> 2026.1.3
+Date: Mon, 08 Jun 2026 18:13:29 +0000
+Message-ID: <529613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529612/commits/955eadbe8638b265fffa0ee49f9124201568d925
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529613
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tuya-device-sharing-sdk/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #519826.
 
-diff --git a/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix b/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
-index 8f53a89075d6..17e3a854f91a 100644
---- a/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
-+++ b/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tuya-device-sharing-sdk";
--  version = "0.2.9";
-+  version = "0.2.10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tuya";
-     repo = "tuya-device-sharing-sdk";
-     tag = finalAttrs.version;
--    hash = "sha256-kNWg+AXISThwK14ByObUr+/4GMntrZgtEEMNpw/HjLw=";
-+    hash = "sha256-FaybnhXYxxc3OwLPsi16U4UOLvKYqG5eaO+IM9ZASDc=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529613
+base-commit: 9a8780b2deb9aeb48bda932a3ff8d9a923df6cff
