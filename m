@@ -1,44 +1,50 @@
 From: "Jason Yundt" <jason@jasonyundt.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.libvirt: Disable default update script
-Date: Mon, 08 Jun 2026 17:46:49 +0000
-Message-ID: <529606.patch.43b143ae31a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.libvirt: Disable automatic updates from @r-ryantm
+Date: Mon, 08 Jun 2026 17:46:50 +0000
+Message-ID: <529606.patch.3aed8f71817f@nixpkgs.nixlore.dev>
 In-Reply-To: <529606@nixpkgs.nixlore.dev>
 References: <529606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529606/commits/43b143ae31a840d390ea445ea4bcc100a7e24a4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529606/commits/3aed8f71817f7a1818f528b3d63efe129ed21f71
 X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The goal of this change is to make things a little bit less confusing so
-that mistakes are less likely to happen in the future. Before this
-change, the python3Packages.libvirt package had an update script, but
-that update script should never have been used. Instead, the libvirt
-package’s update script should have been used. Getting rid of the
-python3Packages.libvirt package’s update script means that people will
-no longer be able to run it by accident.
+Recently, @r-ryantm opened a pull request that updates the
+python3Packages.libvirt package, but not the libvirt package or the
+perlPackages.SysVirt package [1]. This is not ideal. It would be better
+if @r-ryantm would avoid updating the python3Packages.libvirt package
+directly, and instead updated the libvirt package by running its update
+script.
+
+Unfortunately, the fact that that pull request [1] was open was
+preventing @r-ryantm from opening a pull request which would update all
+three of the libvirt-related packages correctly [2].
+
+This change prevents those two problems from happening again in the
+future.
+
+[1]: <https://github.com/NixOS/nixpkgs/pull/517865>
+[2]: <https://web.archive.org/web/20260608153716/https://nixpkgs-update-logs.nix-community.org/libvirt/2026-06-03.log>
 ---
- pkgs/development/python-modules/libvirt/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/python-modules/libvirt/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/python-modules/libvirt/default.nix b/pkgs/development/python-modules/libvirt/default.nix
-index 80db6a1845e2..1b3768cc2449 100644
+index 1b3768cc2449..2fe88b625886 100644
 --- a/pkgs/development/python-modules/libvirt/default.nix
 +++ b/pkgs/development/python-modules/libvirt/default.nix
-@@ -39,6 +39,14 @@ buildPythonPackage rec {
+@@ -15,6 +15,11 @@ buildPythonPackage rec {
+   version = "12.4.0";
+   pyproject = true;
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  # This next line prevents the python3Packages.libvirt package from
-+  # automatically having an update script. If you would like to update the
-+  # python3Packages.libvirt package, then please run the libvirt package’s
-+  # update script. The libvirt package’s update script will update the libvirt
-+  # package, the python3Packages.libvirt package and the perlPackages.SysVirt
-+  # package.
-+  enableDefaultUpdateScript = false;
-+
-   meta = {
-     homepage = "https://libvirt.org/python.html";
-     description = "Libvirt Python bindings";
++  # @r-ryantm should not try to automatically update this package. Instead,
++  # @r-ryantm should run the update script for the libvirt package. (See the
++  # below comment that’s about enableDefaultUpdateScript).
++  #
++  # nixpkgs-update: no auto update
+   src = fetchFromGitLab {
+     owner = "libvirt";
+     repo = "libvirt-python";
