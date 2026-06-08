@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove hedning
-Date: Mon, 08 Jun 2026 15:44:52 +0000
-Message-ID: <518768.c4650731105@nixpkgs.nixlore.dev>
-In-Reply-To: <518768@nixpkgs.nixlore.dev>
-References: <518768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmp: 4.2.0 -> 4.3.0
+Date: Mon, 08 Jun 2026 17:12:14 +0000
+Message-ID: <518687.merged.1780938734@nixpkgs.nixlore.dev>
+In-Reply-To: <518687@nixpkgs.nixlore.dev>
+References: <518687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518768#issuecomment-4650731105
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518687
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we need to wait for the weekly team sync until we can merge this as otherwise the entry will point to an invalid maintainer name.
+Merged into master as 9f1a5b6c2270ba6d5e5c3c9d20d69b16a04cb6a7.
