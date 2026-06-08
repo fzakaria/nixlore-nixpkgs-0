@@ -1,49 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.proton-vpn-local-agent: 1.6.2 -> 1.6.3
-Date: Mon, 08 Jun 2026 23:45:07 +0000
-Message-ID: <529702.patch.d8180710e023@nixpkgs.nixlore.dev>
-In-Reply-To: <529702@nixpkgs.nixlore.dev>
-References: <529702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.19.1 -> 1.20.0
+Date: Mon, 08 Jun 2026 23:48:27 +0000
+Message-ID: <529681.c4654575363@nixpkgs.nixlore.dev>
+In-Reply-To: <529681@nixpkgs.nixlore.dev>
+References: <529681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529702/commits/d8180710e0238983ce41da697b01711de72e14a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529681#issuecomment-4654575363
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/proton-vpn-local-agent/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/proton-vpn-local-agent/default.nix b/pkgs/development/python-modules/proton-vpn-local-agent/default.nix
-index f1204b9f6e51..754b72b7a848 100644
---- a/pkgs/development/python-modules/proton-vpn-local-agent/default.nix
-+++ b/pkgs/development/python-modules/proton-vpn-local-agent/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "proton-vpn-local-agent";
--  version = "1.6.2";
-+  version = "1.6.3";
-   pyproject = false;
-   withDistOutput = false;
- 
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "ProtonVPN";
-     repo = "local-agent-rs";
-     rev = version;
--    hash = "sha256-VmZ8nsKqP8jyNe7Rl+PHsXhsjgchq3rKmTtAqFEe7yM=";
-+    hash = "sha256-y2FEfICwWa/GgaKkq8CR+lVDYIsk0HsuKuGUsUQZAFo=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-       src
-       sourceRoot
-       ;
--    hash = "sha256-MOCLMQ8mqv8Q3I3bIS0ynfpPmrULMA+80RHZBeu7r5s=";
-+    hash = "sha256-y8I806dbC7n3eMFyrzGJokfVDwEGFdC7NgzSA0G8hkQ=";
-   };
- 
-   sourceRoot = "${src.name}/python-proton-vpn-local-agent";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529681`
+Commit: `79d4a5a31cab433a0a87c8b30cf9a53c24d80169`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-binstall
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-binstall
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cargo-binstall
