@@ -1,51 +1,29 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: move USB_XHCI_TEGRA from lib/systems aarch64-multiplatform
-Date: Mon, 08 Jun 2026 08:46:32 +0000
-Message-ID: <529436.patch.9497b712f670@nixpkgs.nixlore.dev>
-In-Reply-To: <529436@nixpkgs.nixlore.dev>
-References: <529436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-ffmpeg: 7.1.4-1 -> 7.1.4-3
+Date: Mon, 08 Jun 2026 08:46:33 +0000
+Message-ID: <529434.c4646897922@nixpkgs.nixlore.dev>
+In-Reply-To: <529434@nixpkgs.nixlore.dev>
+References: <529434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529436/commits/9497b712f6704c2ac3857df38464e81a328a5df1
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529434#issuecomment-4646897922
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Emily <vcs@emily.moe>
----
- lib/systems/platforms.nix                       | 5 -----
- pkgs/os-specific/linux/kernel/common-config.nix | 4 ++++
- 2 files changed, 4 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index b10c787728a0..7c49b40e53d4 100644
---- a/lib/systems/platforms.nix
-+++ b/lib/systems/platforms.nix
-@@ -152,11 +152,6 @@ rec {
-       DTB = true;
-       autoModules = true;
-       preferBuiltin = true;
--      extraConfig = ''
--        # The default (=y) forces us to have the XHCI firmware available in initrd,
--        # which our initrd builder can't currently do easily.
--        USB_XHCI_TEGRA m
--      '';
-       target = "Image";
-     };
-     gcc = {
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index e5f06e7d481d..0eca336e62be 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -672,6 +672,10 @@ let
-       USB_DWC3_DUAL_ROLE = yes;
- 
-       USB_XHCI_SIDEBAND = whenAtLeast "6.16" yes; # needed for audio offload
-+
-+      # The default (=y) forces us to have the XHCI firmware available in initrd,
-+      # which our initrd builder can't currently do easily.
-+      USB_XHCI_TEGRA = lib.mkIf stdenv.hostPlatform.isAarch64 module;
-     };
- 
-     usb-serial = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529434`
+Commit: `dd8a591b2d7230b14fb46621305cb1f527805dc5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- immich
+- jellyfin
+- jellyfin-ffmpeg
