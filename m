@@ -1,15 +1,17 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firezone: remove provisioning
-Date: Mon, 08 Jun 2026 18:57:03 +0000
-Message-ID: <529428.merged.1780945023@nixpkgs.nixlore.dev>
-In-Reply-To: <529428@nixpkgs.nixlore.dev>
-References: <529428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.smpclient: set `__darwinAllowLocalNetworking` to true
+Date: Mon, 08 Jun 2026 18:58:09 +0000
+Message-ID: <529437.r4452540098@nixpkgs.nixlore.dev>
+In-Reply-To: <529437@nixpkgs.nixlore.dev>
+References: <529437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529428
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529437#pullrequestreview-4452540098
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a70fadc8ed4d6caf7495b2ddc7bf473a49433c0f.
+Approved.
+
+Reviewed-by: znaniye <znaniye@users.noreply.github.com>
