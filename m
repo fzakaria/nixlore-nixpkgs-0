@@ -1,29 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "BeLeap" <BeLeap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devin-cli: 2026.5.26-2 -> 2026.5.26-6
-Date: Mon, 08 Jun 2026 05:43:32 +0000
-Message-ID: <529394.c4645780073@nixpkgs.nixlore.dev>
-In-Reply-To: <529394@nixpkgs.nixlore.dev>
-References: <529394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kmp-lsp: init at 0.20.0
+Date: Mon, 08 Jun 2026 05:48:06 +0000
+Message-ID: <529396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529394#issuecomment-4645780073
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529396
+X-GitHub-Login: BeLeap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 wants to merge this PR.
+## Things done
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ethancedwards8 is a maintainer of all touched packages on the master branch.
+- Built on platform(s)
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] sandbox = relaxed
+  - [ ] sandbox = true
+- [x] Tested, as applicable:
+  - `nix-build -A kmp-lsp --no-out-link`
+  - `nix-build lib/tests/maintainers.nix --no-out-link`
+  - `nix-instantiate -A kmp-lsp`
+- [x] Package builds and executes basic test suite
+- [x] Maintainer information is valid
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+## Notes
+
+Adds kmp-lsp, a fast low-memory LSP server for Kotlin, Java, and Swift.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529396
+base-commit: 42d9acd643f67941acc78d3462e98ad55cd4da70
