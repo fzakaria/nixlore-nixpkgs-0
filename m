@@ -1,15 +1,15 @@
-From: "humor-qeo" <humor-qeo@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ugee-s640-tablet-driver: init at 4.3.4
-Date: Mon, 08 Jun 2026 12:38:03 +0000
-Message-ID: <529487.reopened.1780922283@nixpkgs.nixlore.dev>
-In-Reply-To: <529487@nixpkgs.nixlore.dev>
-References: <529487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: enable strictDeps
+Date: Mon, 08 Jun 2026 12:40:29 +0000
+Message-ID: <529355.merged.1780922429@nixpkgs.nixlore.dev>
+In-Reply-To: <529355@nixpkgs.nixlore.dev>
+References: <529355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529487
-X-GitHub-Login: humor-qeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529355
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 95e9e11e1ccfa01bd43c64072f63accfe4a49372.
