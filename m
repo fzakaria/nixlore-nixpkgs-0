@@ -1,51 +1,51 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/36] sketchybar-app-font: update pnpm to 10
-Date: Mon, 08 Jun 2026 14:30:52 +0000
-Message-ID: <529548.patch.8e7c31eea23a@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/36] syncyomi: update pnpm to 10
+Date: Mon, 08 Jun 2026 14:30:53 +0000
+Message-ID: <529548.patch.389f495b906a@nixpkgs.nixlore.dev>
 In-Reply-To: <529548@nixpkgs.nixlore.dev>
 References: <529548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529548/commits/8e7c31eea23a2ffb53450bd898da8d9b23f5fd3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529548/commits/389f495b906aa5d75e0d6473eb95ca9e3616df0b
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sk/sketchybar-app-font/package.nix | 10 +++++-----
+ pkgs/by-name/sy/syncyomi/package.nix | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/sk/sketchybar-app-font/package.nix b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-index b51e5117680f..66299d931a10 100644
---- a/pkgs/by-name/sk/sketchybar-app-font/package.nix
-+++ b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-@@ -1,7 +1,7 @@
- {
-   fetchFromGitHub,
-   lib,
+diff --git a/pkgs/by-name/sy/syncyomi/package.nix b/pkgs/by-name/sy/syncyomi/package.nix
+index 656edd499d13..d496a193a4fc 100644
+--- a/pkgs/by-name/sy/syncyomi/package.nix
++++ b/pkgs/by-name/sy/syncyomi/package.nix
+@@ -6,7 +6,7 @@
+   libredirect,
+   buildGoModule,
+   nodejs,
 -  pnpm_9,
 +  pnpm_10,
    fetchPnpmDeps,
    pnpmConfigHook,
-   stdenvNoCC,
-@@ -21,15 +21,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   esbuild,
+@@ -51,15 +51,15 @@ buildGoModule (finalAttrs: {
+         src
+         sourceRoot
+         ;
+-      pnpm = pnpm_9;
+-      fetcherVersion = 3;
+-      hash = "sha256-paCYfh7tjDuPm8JCpzhCNjL1ZsyQTNxofW8UNIKjqmE=";
++      pnpm = pnpm_10;
++      fetcherVersion = 4;
++      hash = "sha256-i4ji/NjK6/hpqrma+DJ2x5kKq/YEN3Cy8mKQLy1M+dU=";
+     };
  
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
--    pnpm = pnpm_9;
--    fetcherVersion = 3;
--    hash = "sha256-/nYH3ZgfNv9krvH/ZjCJ2F3aanLZzlkNwOizgTRtqXE=";
-+    pnpm = pnpm_10;
-+    fetcherVersion = 4;
-+    hash = "sha256-C8kPbREUf2jAVLBvKtdCsVxDcY7r8Yrq8uAWY9r/8QI=";
-   };
+     nativeBuildInputs = [
+       nodejs
+       pnpmConfigHook
+-      pnpm_9
++      pnpm_10
+     ];
  
-   nativeBuildInputs = [
-     nodejs
-     pnpmConfigHook
--    pnpm_9
-+    pnpm_10
-   ];
- 
-   buildPhase = ''
+     env.ESBUILD_BINARY_PATH = lib.getExe lockedEsbuild;
