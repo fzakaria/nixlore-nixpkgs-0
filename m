@@ -1,15 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sylkserver: 6.5.0 -> 6.6.0
-Date: Mon, 08 Jun 2026 07:36:14 +0000
-Message-ID: <517960.c4646416045@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2026 08:26:51 +0000
+Message-ID: <517960.r4447695580@nixpkgs.nixlore.dev>
 In-Reply-To: <517960@nixpkgs.nixlore.dev>
 References: <517960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517960#issuecomment-4646416045
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517960#pullrequestreview-4447695580
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the changelog, seems like an acceptable candidate for backport to stable.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
