@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] leanify: 0.4.3-unstable-2025-12-12 -> 0.4.3-unstable-2026-06-05
-Date: Mon, 08 Jun 2026 21:35:07 +0000
-Message-ID: <529677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] leanify: 0.4.3-unstable-2025-12-12 -> 0.4.3-unstable-2026-06-05
+Date: Mon, 08 Jun 2026 21:35:08 +0000
+Message-ID: <529677.patch.00e5cee4a58a@nixpkgs.nixlore.dev>
+In-Reply-To: <529677@nixpkgs.nixlore.dev>
+References: <529677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529677/commits/00e5cee4a58a31c63a26a12542d644263e6def0f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #528789.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit aa5bfc912568458c8bf879ebfaf8e5e8856e700c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529677
-base-commit: bf5bfec7149ca6d44aae9c371e116942fe1cd9fc
+ pkgs/by-name/le/leanify/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/le/leanify/package.nix b/pkgs/by-name/le/leanify/package.nix
+index 9e7bed6792ec..9a8c142fe30c 100644
+--- a/pkgs/by-name/le/leanify/package.nix
++++ b/pkgs/by-name/le/leanify/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "leanify";
+-  version = "0.4.3-unstable-2025-12-12";
++  version = "0.4.3-unstable-2026-06-05";
+ 
+   src = fetchFromGitHub {
+     owner = "JayXon";
+     repo = "Leanify";
+-    rev = "d2ba1671056e022623e8445f5700670bc05204bf";
+-    hash = "sha256-MXQnJyA6z01lodes6CINV7mzbRr6GnZaMAsjloGJzeg=";
++    rev = "dc557c4027fc8a7479c4a71506c75c98ea8829f9";
++    hash = "sha256-jyz0F0mY4z0lFA5a1ibJKHYKb35MvuVhFct2Him/my8=";
+   };
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
