@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] spaceship-prompt: 4.22.1 -> 4.22.3
-Date: Mon, 08 Jun 2026 14:20:25 +0000
-Message-ID: <529544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spaceship-prompt: 4.22.1 -> 4.22.3
+Date: Mon, 08 Jun 2026 14:20:26 +0000
+Message-ID: <529544.patch.22a493cc306b@nixpkgs.nixlore.dev>
+In-Reply-To: <529544@nixpkgs.nixlore.dev>
+References: <529544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529544/commits/22a493cc306b8da1db06b1580852883d3ccefc07
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #519791.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 836596790cae2c21fef9b1e6723fb2da7e836d32)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529544
-base-commit: a3f7376414426c7f149020f7b9b9f515c97f9ba4
+ pkgs/by-name/sp/spaceship-prompt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sp/spaceship-prompt/package.nix b/pkgs/by-name/sp/spaceship-prompt/package.nix
+index e212a8bdcf61..e411a473be3c 100644
+--- a/pkgs/by-name/sp/spaceship-prompt/package.nix
++++ b/pkgs/by-name/sp/spaceship-prompt/package.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "spaceship-prompt";
+-  version = "4.22.1";
++  version = "4.22.3";
+ 
+   src = fetchFromGitHub {
+     owner = "denysdovhan";
+     repo = "spaceship-prompt";
+     rev = "v${version}";
+-    sha256 = "sha256-shZf1IfSkHnaHnQ4idiDrmaJYXtViwGntpfEOBUDyBk=";
++    sha256 = "sha256-v2D8+EwOV5gzzawjgn99WJnYjI9N6bxqbHtTTfNWBNo=";
+   };
+ 
+   strictDeps = true;
