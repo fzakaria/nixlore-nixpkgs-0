@@ -1,62 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypdf: 6.12.2 -> 6.13.2
-Date: Mon, 08 Jun 2026 15:42:11 +0000
-Message-ID: <529571.patch.3d067b05b900@nixpkgs.nixlore.dev>
-In-Reply-To: <529571@nixpkgs.nixlore.dev>
-References: <529571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python314Packages.pywebview: set sourceProvenance
+Date: Mon, 08 Jun 2026 15:45:16 +0000
+Message-ID: <529572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529571/commits/3d067b05b900eaebc9b4bcfda423938e0c435783
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529572
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/pypdf/compare/6.12.2...6.13.2
+see https://github.com/r0x0r/pywebview/tree/master/webview/lib
 
-Changelog: https://github.com/py-pdf/pypdf/blob/6.13.2/CHANGELOG.md
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/pypdf/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index c31050919373..a6be695a03a8 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -13,6 +13,7 @@
- 
-   # optionals
-   cryptography,
-+  fonttools,
-   pillow,
- 
-   # tests
-@@ -23,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "pypdf";
--  version = "6.12.2";
-+  version = "6.13.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -32,7 +33,7 @@ buildPythonPackage rec {
-     tag = version;
-     # fetch sample files used in tests
-     fetchSubmodules = true;
--    hash = "sha256-rRvRAasPgE5nCChYJYB9olSE3RWmztYSJoAbmh+a3Q0=";
-+    hash = "sha256-P/tm4roaVVnEq/bUsyk3S2ts7UWBWbDuZ1RqNKGxUS0=";
-   };
- 
-   outputs = [
-@@ -54,8 +55,9 @@ buildPythonPackage rec {
-   ];
- 
-   optional-dependencies = rec {
--    full = crypto ++ image;
-+    full = crypto ++ fonts ++ image;
-     crypto = [ cryptography ];
-+    fonts = [ fonttools ];
-     image = [ pillow ];
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/529572
+base-commit: 8c8caf0bad77cb3fac3812d7680e7995e4c509b0
