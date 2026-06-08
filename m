@@ -1,38 +1,33 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] woeusb-ng: add ntfs3g dependency
-Date: Mon, 08 Jun 2026 16:48:35 +0000
-Message-ID: <529597.patch.8240fc2f01a2@nixpkgs.nixlore.dev>
-In-Reply-To: <529597@nixpkgs.nixlore.dev>
-References: <529597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libunibreak: 6.1 -> 7.0
+Date: Mon, 08 Jun 2026 16:48:45 +0000
+Message-ID: <529566.c4651295614@nixpkgs.nixlore.dev>
+In-Reply-To: <529566@nixpkgs.nixlore.dev>
+References: <529566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529597/commits/8240fc2f01a27ec6454f416745dd216a5c366858
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529566#issuecomment-4651295614
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/woeusb-ng/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wo/woeusb-ng/package.nix b/pkgs/by-name/wo/woeusb-ng/package.nix
-index a68853dd6e4f..e6fef0592ad1 100644
---- a/pkgs/by-name/wo/woeusb-ng/package.nix
-+++ b/pkgs/by-name/wo/woeusb-ng/package.nix
-@@ -6,6 +6,7 @@
-   p7zip,
-   parted,
-   grub2,
-+  ntfs3g,
- }:
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-@@ -35,6 +36,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-           p7zip
-           parted
-           grub2
-+          ntfs3g
-         ]
-       }"
-     )
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529566`
+Commit: `5376b6f7cefea3d306ac49d2480000f5e1a30fd5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- coolreader
+- crengine-ng
+- krita
+- krita-plugin-gmic
+- krita-unwrapped
+- libunibreak
+- naev
