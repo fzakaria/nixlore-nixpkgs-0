@@ -1,45 +1,27 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etlegacy-unwrapped,etlegacy: fix `mainProgram` typo
-Date: Mon, 08 Jun 2026 06:37:39 +0000
-Message-ID: <529405.patch.783c5229a1a4@nixpkgs.nixlore.dev>
-In-Reply-To: <529405@nixpkgs.nixlore.dev>
-References: <529405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma6: allow excluding more packages
+Date: Mon, 08 Jun 2026 06:38:15 +0000
+Message-ID: <529094.rc3371229534@nixpkgs.nixlore.dev>
+In-Reply-To: <529094.patch.6bf70454f975@nixpkgs.nixlore.dev>
+References: <529094@nixpkgs.nixlore.dev> <529094.patch.6bf70454f975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529405/commits/783c5229a1a4ec57f3f6cb75293d05f6554653f3
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529094#discussion_r3371229534
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/et/etlegacy-unwrapped/package.nix | 2 +-
- pkgs/by-name/et/etlegacy/package.nix           | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
+> @@ -179,7 +179,25 @@ in
+> [...]
+> +          bluez-qt
+> +          pkgs.openobex
+> +          pkgs.obexftp
+> +        ]
+> +        ++ lib.optional config.networking.networkmanager.enable plasma-nm
+> +        ++ lib.optional config.services.pulseaudio.enable plasma-pa
+> +        ++ lib.optional config.services.pipewire.pulse.enable plasma-pa
+> +        ++ lib.optional config.powerManagement.enable powerdevil
 
-diff --git a/pkgs/by-name/et/etlegacy-unwrapped/package.nix b/pkgs/by-name/et/etlegacy-unwrapped/package.nix
-index eacd38703062..73b9e82e8e6e 100644
---- a/pkgs/by-name/et/etlegacy-unwrapped/package.nix
-+++ b/pkgs/by-name/et/etlegacy-unwrapped/package.nix
-@@ -34,7 +34,7 @@ let
-     else if stdenv.hostPlatform.isAarch64 then
-       "aarch64"
-     else if stdenv.hostPlatform.isi686 then
--      "386"
-+      "i386"
-     else
-       throw "Unsupported architecture: ${stdenv.hostPlatform.system}";
- in
-diff --git a/pkgs/by-name/et/etlegacy/package.nix b/pkgs/by-name/et/etlegacy/package.nix
-index b420c87e66a7..28d3f0aff364 100644
---- a/pkgs/by-name/et/etlegacy/package.nix
-+++ b/pkgs/by-name/et/etlegacy/package.nix
-@@ -14,7 +14,7 @@ let
-     else if stdenv.hostPlatform.isAarch64 then
-       "aarch64"
-     else if stdenv.hostPlatform.isi686 then
--      "386"
-+      "i386"
-     else
-       throw "Unsupported architecture: ${stdenv.hostPlatform.system}";
- in
+I am a little worried about powerdevil here, it might honestly be time to make it unconditional, given how many other things interact with it...
