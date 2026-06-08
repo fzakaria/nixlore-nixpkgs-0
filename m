@@ -1,12 +1,12 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] python3Packages.licomp-dwheeler: init at 0.5.1
-Date: Mon, 08 Jun 2026 08:22:20 +0000
-Message-ID: <529429.patch.88eebbf39407@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] python3Packages.licomp-gnuguide: init at 0.5.2
+Date: Mon, 08 Jun 2026 08:22:21 +0000
+Message-ID: <529429.patch.163895d92b36@nixpkgs.nixlore.dev>
 In-Reply-To: <529429@nixpkgs.nixlore.dev>
 References: <529429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429/commits/88eebbf39407ca700627ac5dd67c562fc1b10ce8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429/commits/163895d92b36065a11e3fc51e863876e45a2d56e
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-By: nix-init
 ---
- .../licomp-dwheeler/default.nix               | 58 +++++++++++++++++++
+ .../licomp-gnuguide/default.nix               | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/licomp-dwheeler/default.nix
+ create mode 100644 pkgs/development/python-modules/licomp-gnuguide/default.nix
 
-diff --git a/pkgs/development/python-modules/licomp-dwheeler/default.nix b/pkgs/development/python-modules/licomp-dwheeler/default.nix
+diff --git a/pkgs/development/python-modules/licomp-gnuguide/default.nix b/pkgs/development/python-modules/licomp-gnuguide/default.nix
 new file mode 100644
-index 000000000000..39fb76e1905d
+index 000000000000..8d90a79f53a2
 --- /dev/null
-+++ b/pkgs/development/python-modules/licomp-dwheeler/default.nix
++++ b/pkgs/development/python-modules/licomp-gnuguide/default.nix
 @@ -0,0 +1,58 @@
 +{
 +  lib,
@@ -42,16 +42,16 @@ index 000000000000..39fb76e1905d
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "licomp-dwheeler";
-+  version = "0.5.1";
++  pname = "licomp-gnuguide";
++  version = "0.5.2";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "hesa";
-+    repo = "licomp-dwheeler";
++    repo = "licomp-gnuguide";
 +    tag = finalAttrs.version;
-+    hash = "sha256-p6BSedKqauJCVpkr18UN6oNLwI2NknfJx8FHBIbi3I4=";
++    hash = "sha256-DfjrmEktlTFvKqHIlmM/XeWZ4s24cRtWqs65OLDYZNQ=";
 +  };
 +
 +  build-system = [
@@ -68,15 +68,15 @@ index 000000000000..39fb76e1905d
 +  ];
 +
 +  pythonImportsCheck = [
-+    "licomp_dwheeler"
++    "licomp_gnuguide"
 +  ];
 +
 +  meta = {
-+    description = "Implementation of Licomp using David Wheeler's graph";
-+    homepage = "https://github.com/hesa/licomp-dwheeler";
-+    changelog = "https://github.com/hesa/licomp-dwheeler/releases/tag/${finalAttrs.src.tag}";
++    description = "Implementation of Licomp using GNU resources";
++    homepage = "https://github.com/hesa/licomp-gnuguide";
++    changelog = "https://github.com/hesa/licomp-gnuguide/releases/tag/${finalAttrs.src.tag}";
 +    license = with lib.licenses; [
-+      cc-by-sa-30
++      cc-by-nd-40 # licomp-gnuguide.png & licomp_gnuguide/data/gnu-quick-guide-licenses.json
 +      gpl3Plus
 +    ];
 +    maintainers = with lib.maintainers; [ eljamm ];
@@ -84,14 +84,14 @@ index 000000000000..39fb76e1905d
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b009b907e064..6ff3f38c1d16 100644
+index 6ff3f38c1d16..5f77b3f8349f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9063,6 +9063,8 @@ self: super: with self; {
+@@ -9065,6 +9065,8 @@ self: super: with self; {
  
-   licomp-doubleopen = callPackage ../development/python-modules/licomp-doubleopen { };
+   licomp-dwheeler = callPackage ../development/python-modules/licomp-dwheeler { };
  
-+  licomp-dwheeler = callPackage ../development/python-modules/licomp-dwheeler { };
++  licomp-gnuguide = callPackage ../development/python-modules/licomp-gnuguide { };
 +
    lida = callPackage ../development/python-modules/lida { };
  
