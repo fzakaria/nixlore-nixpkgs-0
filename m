@@ -1,51 +1,178 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extism-js-core: mark as broken on darwin
-Date: Mon, 08 Jun 2026 11:48:38 +0000
-Message-ID: <529484.r4449170402@nixpkgs.nixlore.dev>
-In-Reply-To: <529484@nixpkgs.nixlore.dev>
-References: <529484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: enable strictDeps
+Date: Mon, 08 Jun 2026 11:50:59 +0000
+Message-ID: <529355.c4648685972@nixpkgs.nixlore.dev>
+In-Reply-To: <529355@nixpkgs.nixlore.dev>
+References: <529355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529484#pullrequestreview-4449170402
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529355#issuecomment-4648685972
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#529484](https://github.com/NixOS/nixpkgs/pull/529484)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 529484 -p extism-js`
-Commit: [`9524d71bd77c4022ed7d1329344e6870f1155851`](https://github.com/NixOS/nixpkgs/commit/9524d71bd77c4022ed7d1329344e6870f1155851) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9524d71bd77c4022ed7d1329344e6870f1155851..pull/529484/head))
-Merge: [`ad8b7e90a6eb4de5b5a85828f6a07d739d131fff`](https://github.com/NixOS/nixpkgs/commit/ad8b7e90a6eb4de5b5a85828f6a07d739d131fff)
-
-Logs: https://github.com/diogotcorreia/nixpkgs-review-gha/actions/runs/27135311652
+Command: `nixpkgs-review pr 529355`
+Commit: `0a8b91bf6acf966191f80d1ea339a8fbfd6894ff`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 28 packages marked as broken and skipped:
 
-- extism-js
+- agdaPackages.iowa-stdlib
+- gcl
+- haskellPackages.Agda-executable
+- haskellPackages.Agda-executable.doc
+- haskellPackages.PandocAgda
+- haskellPackages.PandocAgda.data
+- haskellPackages.PandocAgda.doc
+- haskellPackages.agda-language-server
+- haskellPackages.agda-language-server.doc
+- haskellPackages.agda-server
+- haskellPackages.agda-server.data
+- haskellPackages.agda-server.doc
+- haskellPackages.agda-snippets
+- haskellPackages.agda-snippets-hakyll
+- haskellPackages.agda-snippets-hakyll.doc
+- haskellPackages.agda-snippets.doc
+- haskellPackages.agda-unused
+- haskellPackages.agda-unused.data
+- haskellPackages.agda-unused.doc
+- haskellPackages.agda2train
+- haskellPackages.blagda
+- haskellPackages.blagda.doc
+- haskellPackages.hakyll-agda
+- haskellPackages.hakyll-agda.doc
+- haskellPackages.notmuch-haskell
+- haskellPackages.notmuch-haskell.doc
+- haskellPackages.proof-assistant-bot
+- haskellPackages.proof-assistant-bot.doc
 
----
-### `aarch64-linux`
+  :white_check_mark: 121 packages built:
 
-  :white_check_mark: 1 package built:
-
-- extism-js
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- extism-js
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- extism-js
+- aerc
+- afew
+- afew.dist
+- afew.doc
+- afew.man
+- agda
+- agdaPackages._1lab
+- agdaPackages.agda-categories
+- agdaPackages.agda-prelude
+- agdaPackages.agda2hs-base
+- agdaPackages.agdarsec
+- agdaPackages.cubical
+- agdaPackages.cubical-mini
+- agdaPackages.functional-linear-algebra
+- agdaPackages.generics
+- agdaPackages.standard-library
+- alot
+- alot.dist
+- astroid
+- auctex
+- auctex.tex
+- cflow
+- cp2k
+- cp2k.dev
+- cscope
+- dnsdist
+- easycrypt
+- emacs
+- emacs-gtk
+- emacs-lsp-booster
+- emacs-nox
+- emacs-pgtk
+- emacs31
+- emacs31-gtk3
+- emacs31-nox
+- emacs31-pgtk
+- emacspeak
+- frama-c
+- haskellPackages.Agda
+- haskellPackages.Agda.bin
+- haskellPackages.Agda.data
+- haskellPackages.Agda.doc
+- haskellPackages.agda2hs
+- haskellPackages.agda2hs.data
+- haskellPackages.agda2hs.doc
+- haskellPackages.notmuch
+- haskellPackages.notmuch.doc
+- haskellPackages.trexio-hs
+- idutils
+- ivette
+- knot-dns
+- knot-dns.bin
+- knot-dns.dev
+- knot-resolver-manager_6
+- knot-resolver-manager_6.dist
+- knot-resolver_5
+- knot-resolver_5.dev
+- knot-resolver_6
+- knot-resolver_6.config_py
+- knot-resolver_6.dev
+- lbdb
+- lieer
+- lieer.dist
+- macaulay2
+- meli
+- mozart2
+- mozart2-binary
+- mu
+- mu.mu4e
+- muchsync
+- mujmap
+- neomutt
+- notifymuch
+- notifymuch.dist
+- notmuch
+- notmuch-addrlookup
+- notmuch-mailmover
+- notmuch.bindingconfig
+- notmuch.emacs
+- notmuch.info
+- notmuch.man
+- notmuch.vim
+- ocamlPackages.frama-c
+- ocamlPackages.frama-c-lannotate
+- ocamlPackages.frama-c-luncov
+- ocamlPackages.lambdapi
+- ovn
+- ovn.dev
+- ovn.lib
+- ovn.man
+- ovn.tools
+- prometheus-knot-exporter
+- prometheus-knot-exporter.dist
+- pycflow2dot (python313Packages.pycflow2dot)
+- pycflow2dot.dist (python313Packages.pycflow2dot.dist)
+- python313Packages.libknot
+- python313Packages.libknot.dist
+- python313Packages.notmuch
+- python313Packages.notmuch.dist
+- python313Packages.notmuch2
+- python313Packages.notmuch2.dist
+- python314Packages.libknot
+- python314Packages.libknot.dist
+- python314Packages.notmuch
+- python314Packages.notmuch.dist
+- python314Packages.notmuch2
+- python314Packages.notmuch2.dist
+- python314Packages.pycflow2dot
+- python314Packages.pycflow2dot.dist
+- rtags
+- supercollider_scel
+- trexio
+- trexio.dev
+- vimPlugins.notmuch-vim
+- vimPlugins.vim-agda
+- vpp
+- why3
+- why3.dev
+- why3find
+- xdp-tools
+- xdp-tools.lib
