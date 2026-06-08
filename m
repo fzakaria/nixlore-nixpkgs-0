@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] olivetin-3k: 3000.13.0 -> 3000.14.0
-Date: Mon, 08 Jun 2026 13:16:40 +0000
-Message-ID: <529523.c4649364546@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2026 13:17:43 +0000
+Message-ID: <529523.c4649374065@nixpkgs.nixlore.dev>
 In-Reply-To: <529523@nixpkgs.nixlore.dev>
 References: <529523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529523#issuecomment-4649364546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529523#issuecomment-4649374065
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Commit: [`106326f2e5b30cf5642084ef5afe4b60622a1f19`](https://github.com/NixOS/ni
 Merge: [`b761e79fbcd307dc5ab7e4855d38c95debe544de`](https://github.com/NixOS/nixpkgs/commit/b761e79fbcd307dc5ab7e4855d38c95debe544de)
 
 Triggered by @Defelo (41747605)
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/27140024951
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/27140032179
 
 Download packages from cache:
 
