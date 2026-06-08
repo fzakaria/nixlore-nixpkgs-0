@@ -1,52 +1,74 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libretro.dolphin: removed unnecessary dependencies, add glslang as extraBuildInputs
-Date: Mon, 08 Jun 2026 09:37:48 +0000
-Message-ID: <529454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libretro.dolphin: removed unnecessary dependencies
+Date: Mon, 08 Jun 2026 09:37:49 +0000
+Message-ID: <529454.patch.0b842d528e34@nixpkgs.nixlore.dev>
+In-Reply-To: <529454@nixpkgs.nixlore.dev>
+References: <529454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529454/commits/0b842d528e34ebc265b05bda423dd2ddfb752725
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove unnecessary dependencies that are not even detected by `pkg-config`/`cmake` step. Probably they got copied from `dolphin-emu` package, or some other reason lost in time.
-
-In special this removes `pcre`, part of https://github.com/NixOS/nixpkgs/issues/356387.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Including pcre, part of #356387.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529454
-base-commit: db43fdcd9e52735ffe065bef5e28c6778a86e905
+ .../emulators/libretro/cores/dolphin.nix          | 15 +--------------
+ 1 file changed, 1 insertion(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/emulators/libretro/cores/dolphin.nix b/pkgs/applications/emulators/libretro/cores/dolphin.nix
+index cd32ce5399ef..eb3ca8de39b7 100644
+--- a/pkgs/applications/emulators/libretro/cores/dolphin.nix
++++ b/pkgs/applications/emulators/libretro/cores/dolphin.nix
+@@ -3,25 +3,18 @@
+   fetchFromGitHub,
+   cmake,
+   curl,
+-  gettext,
+-  hidapi,
+   libGL,
+   libGLU,
+   libevdev,
+   mkLibretroCore,
+-  pcre,
+   pkg-config,
+-  sfml,
+   udev,
+   libxcb-util,
+-  libxxf86vm,
+   libxrandr,
+   libxi,
+   libxinerama,
+   libxext,
+   libx11,
+-  libsm,
+-  libpthread-stubs,
+   libxcb,
+ }:
+ mkLibretroCore {
+@@ -41,23 +34,17 @@ mkLibretroCore {
+     curl
+     pkg-config
+   ];
++
+   extraBuildInputs = [
+-    gettext
+-    hidapi
+     libGL
+     libGLU
+     libevdev
+-    pcre
+-    sfml
+     udev
+-    libsm
+     libx11
+     libxext
+     libxi
+     libxinerama
+     libxrandr
+-    libxxf86vm
+-    libpthread-stubs
+     libxcb
+     libxcb-util
+   ];
