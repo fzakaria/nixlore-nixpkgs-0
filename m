@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencloud{,-web}: 7.0.0 -> 7.1.0
-Date: Mon, 08 Jun 2026 07:09:20 +0000
-Message-ID: <529410.merged.1780902560@nixpkgs.nixlore.dev>
-In-Reply-To: <529410@nixpkgs.nixlore.dev>
-References: <529410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] haveged: 1.9.20 -> 1.9.21
+Date: Mon, 08 Jun 2026 07:09:25 +0000
+Message-ID: <529308.merged.1780902565@nixpkgs.nixlore.dev>
+In-Reply-To: <529308@nixpkgs.nixlore.dev>
+References: <529308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529410
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529308
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ffb3ab7e0a3f8a277557b607af4ee6d72b31a4c.
+Merged into release-26.05 as bd0ff2d3eac24699c3664d5966b9ef36f388e2ca.
