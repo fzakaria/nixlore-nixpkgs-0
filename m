@@ -1,36 +1,37 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teams/gnome-circle: migrate to github based team
-Date: Mon, 08 Jun 2026 16:13:15 +0000
-Message-ID: <529587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams/gnome-circle: migrate to github based team
+Date: Mon, 08 Jun 2026 16:13:16 +0000
+Message-ID: <529587.patch.f41789c9e804@nixpkgs.nixlore.dev>
+In-Reply-To: <529587@nixpkgs.nixlore.dev>
+References: <529587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529587/commits/f41789c9e804a29a518be9539cd1f9b8769207a2
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~I'd be interested to help out more with maintaining GNOME Circle applications.~~
-
-This PR was initial just adding myself to the `gnome-circle` team but since I've been made aware of #456365 it's probably also a good time to migrate the team to a GitHub based one.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529587
-base-commit: 1c15d24512498e1d75821f93168d9d4af65aa5d3
+ maintainers/team-list.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index dfd531e78a99..8072a3907eeb 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -321,13 +321,7 @@ with lib.maintainers;
+   };
+ 
+   gnome-circle = {
+-    members = [
+-      aleksana
+-      getchoo
+-      michaelgrahamevans
+-    ];
+-    scope = "Maintain GNOME Circle applications.";
+-    shortName = "GNOME Circle";
++    github = "gnome-circle";
+   };
+ 
+   golang = {
