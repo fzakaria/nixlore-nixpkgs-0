@@ -1,15 +1,17 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Regression in 26.05: Serious visual corruption in multiple apps (Intel Sandy Bridge integrated GPU)
-Date: Mon, 08 Jun 2026 05:58:31 +0000
-Message-ID: <528561.c4645846077@nixpkgs.nixlore.dev>
-In-Reply-To: <528561@nixpkgs.nixlore.dev>
-References: <528561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.basemap-data: migrate to pyproject
+Date: Mon, 08 Jun 2026 06:17:05 +0000
+Message-ID: <528700.r4446988520@nixpkgs.nixlore.dev>
+In-Reply-To: <528700@nixpkgs.nixlore.dev>
+References: <528700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528561#issuecomment-4645846077
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528700#pullrequestreview-4446988520
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirming. After updating nixpkgs the problem is gone. 🎉
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
