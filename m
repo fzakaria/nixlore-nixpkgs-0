@@ -1,50 +1,43 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] 4th: fix build for structuredAttrs
-Date: Mon, 08 Jun 2026 06:36:30 +0000
-Message-ID: <529404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _4th: fix build with structuredAttrs
+Date: Mon, 08 Jun 2026 06:36:31 +0000
+Message-ID: <529404.patch.f33eed8b4778@nixpkgs.nixlore.dev>
+In-Reply-To: <529404@nixpkgs.nixlore.dev>
+References: <529404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529404/commits/f33eed8b47780cdcec9be4f11dbb6a0ce3a640ea
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked from #483445 as many of these are still useful. Included enabling the switches for the changes because they're still necessary, unlike in the original.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 97d56b5aabd10ca41aa5c6060bcb852a62b6a3a5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529404
-base-commit: 61f608a5d8ff5aa4ff55bf8828b62fb1a17bf933
+ pkgs/by-name/_4/_4th/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/_4/_4th/package.nix b/pkgs/by-name/_4/_4th/package.nix
+index 325b497f082d..7252f203a693 100644
+--- a/pkgs/by-name/_4/_4th/package.nix
++++ b/pkgs/by-name/_4/_4th/package.nix
+@@ -8,6 +8,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "4th";
+   version = "3.64.2";
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchurl {
+     url = "https://sourceforge.net/projects/forth-4th/files/4th-${finalAttrs.version}/4th-${finalAttrs.version}-unix.tar.gz";
+     hash = "sha256-ufQiuRDPmcYzFSQf16cuZSrOEbH3itq7yZYo87zPs1g=";
+@@ -26,7 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   makeFlags = [
+-    "-C sources"
++    "-C"
++    "sources"
+     "CC:=$(CC)"
+     "AR:=$(AR)"
+   ];
