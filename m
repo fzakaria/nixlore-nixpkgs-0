@@ -1,15 +1,17 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goldendict-ng: 26.5.6 -> 26.5.7
-Date: Mon, 08 Jun 2026 07:55:38 +0000
-Message-ID: <529390.c4646544091@nixpkgs.nixlore.dev>
-In-Reply-To: <529390@nixpkgs.nixlore.dev>
-References: <529390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame2010: 0-unstable-2026-05-23 -> 0-unstable-2026-06-08
+Date: Mon, 08 Jun 2026 07:57:19 +0000
+Message-ID: <529418.r4447517786@nixpkgs.nixlore.dev>
+In-Reply-To: <529418@nixpkgs.nixlore.dev>
+References: <529418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529390#issuecomment-4646544091
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529418#pullrequestreview-4447517786
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
