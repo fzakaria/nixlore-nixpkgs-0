@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cielo-connect-api: init at 1.0.6
-Date: Mon, 08 Jun 2026 22:17:58 +0000
-Message-ID: <529009.merged.1780957078@nixpkgs.nixlore.dev>
-In-Reply-To: <529009@nixpkgs.nixlore.dev>
-References: <529009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.data-grand-lyon-ha: init at 0.8.0
+Date: Mon, 08 Jun 2026 22:18:48 +0000
+Message-ID: <529010.merged.1780957128@nixpkgs.nixlore.dev>
+In-Reply-To: <529010@nixpkgs.nixlore.dev>
+References: <529010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529010
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 907fba89d69f8709b578c74f268ce16cda5a8698.
+Merged into master as 7480c3e227a59da24c9a9b2d2b0747f8deb44ba7.
