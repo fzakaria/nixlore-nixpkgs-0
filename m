@@ -1,15 +1,17 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gs1200-exporter: init at 2.11.12
-Date: Mon, 08 Jun 2026 19:09:49 +0000
-Message-ID: <505127.merged.1780945789@nixpkgs.nixlore.dev>
-In-Reply-To: <505127@nixpkgs.nixlore.dev>
-References: <505127@nixpkgs.nixlore.dev>
+Subject: Re: nixos/system/etc/etc: Specified symlinks not put in /etc bindmount
+Date: Mon, 08 Jun 2026 21:20:12 +0000
+Message-ID: <505475.c4653651427@nixpkgs.nixlore.dev>
+In-Reply-To: <505475@nixpkgs.nixlore.dev>
+References: <505475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505127
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505475#issuecomment-4653651427
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e42104b5baea8c6a5f95a27dd9aa659cf6323000.
+> I think that we should extend the current reconciliation function to not only clear opaque markers, but also remove from the upperdir any files that shadow things in the nixos-managed metadata. This would ensure that declaratively managed files always take over user modifications in the upperdir.
+
+I'm actually not convinced by this. If you want a mutable /etc, you will need to take care of it and shouldn't expect NixOS to magically fix these things. What the Perl script did was a very weird mix of allowing mutable files and not allowing them. I would not want to introduce this complexity into the overlay etc mechanism. If you want an immutable etc you should just use the immutable variant (and we should invest our energy into making an immutable etc easy to use).
