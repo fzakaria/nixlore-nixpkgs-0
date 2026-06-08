@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "joaquingatica" <joaquingatica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "libical: 3.0.20 -> 4.0.2"
-Date: Mon, 08 Jun 2026 15:33:21 +0000
-Message-ID: <528555.merged.1780932801@nixpkgs.nixlore.dev>
-In-Reply-To: <528555@nixpkgs.nixlore.dev>
-References: <528555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gulp-cli: init at 3.1.0
+Date: Mon, 08 Jun 2026 15:35:52 +0000
+Message-ID: <528117.rc3374477575@nixpkgs.nixlore.dev>
+In-Reply-To: <528117.rc3374359876@nixpkgs.nixlore.dev>
+References: <528117@nixpkgs.nixlore.dev> <528117.rc3374359876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528555
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528117#discussion_r3374477575
+X-GitHub-Login: joaquingatica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8ae78e394462b0a69c4d9495476b5dae3d530324.
+> diff --git a/pkgs/by-name/gu/gulp-cli/package.nix b/pkgs/by-name/gu/gulp-cli/package.nix
+> @@ -0,0 +1,51 @@
+> +{
+> +  lib,
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +  jq,
+> +  nodejs_22,
+
+Unused import removed. Thank you for your time!
