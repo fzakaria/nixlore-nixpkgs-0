@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bitmagnet: Use up to date configuration values, add restart trigger
-Date: Thu, 04 Jun 2026 17:52:39 +0000
-Message-ID: <483029.merged.1780595559@nixpkgs.nixlore.dev>
-In-Reply-To: <483029@nixpkgs.nixlore.dev>
-References: <483029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchio: 1.0.1 -> 1.2.0
+Date: Mon, 08 Jun 2026 02:26:07 +0000
+Message-ID: <482843.merged.1780885567@nixpkgs.nixlore.dev>
+In-Reply-To: <482843@nixpkgs.nixlore.dev>
+References: <482843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483029
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482843
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec1fc73c9dbbc298263b6ce676ed12f54af74931.
+Merged into master as d48d679cb4c0a56f5f411ba33f5bc88f4c3f3a11.
