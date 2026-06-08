@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wappalyzergo: 0.2.82 -> 0.2.84
-Date: Mon, 08 Jun 2026 05:25:13 +0000
-Message-ID: <529393.patch.a2f191fdee27@nixpkgs.nixlore.dev>
-In-Reply-To: <529393@nixpkgs.nixlore.dev>
-References: <529393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbit-manage: 4.8.0 -> 4.8.1
+Date: Mon, 08 Jun 2026 05:25:20 +0000
+Message-ID: <529392.c4645706627@nixpkgs.nixlore.dev>
+In-Reply-To: <529392@nixpkgs.nixlore.dev>
+References: <529392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529393/commits/a2f191fdee27ac0bc6244db0bf5f258b7b666101
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529392#issuecomment-4645706627
+X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wappalyzergo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/wappalyzergo/package.nix b/pkgs/by-name/wa/wappalyzergo/package.nix
-index aca1cf3ff4e4..58d56978e612 100644
---- a/pkgs/by-name/wa/wappalyzergo/package.nix
-+++ b/pkgs/by-name/wa/wappalyzergo/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "wappalyzergo";
--  version = "0.2.82";
-+  version = "0.2.84";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "wappalyzergo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2gnlyYQup9CneyTZTbt7gCO/XXiQfDVcMgFyY1yW7fk=";
-+    hash = "sha256-1EePIeOyP9pj8ttESCp/Srx7K3uG+cK2l3017h05CUs=";
-   };
- 
-   vendorHash = "sha256-9MUhivdlbxAhcdbLALdt6vhxvMLzm+WincF3iG9pR1A=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529392`
+Commit: `fd45d8736a80146f31d14fda645055477b001eb0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qbit-manage
+- qbit-manage.dist
