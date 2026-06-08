@@ -1,56 +1,17 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.colanderalchemy: modernize
-Date: Mon, 08 Jun 2026 12:55:30 +0000
-Message-ID: <529518.patch.c603f557b9ae@nixpkgs.nixlore.dev>
-In-Reply-To: <529518@nixpkgs.nixlore.dev>
-References: <529518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: build with zopfli support
+Date: Mon, 08 Jun 2026 12:57:08 +0000
+Message-ID: <529515.r4449648607@nixpkgs.nixlore.dev>
+In-Reply-To: <529515@nixpkgs.nixlore.dev>
+References: <529515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529518/commits/c603f557b9aecd93e49d198da5b757e3b233861b
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529515#pullrequestreview-4449648607
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/colanderalchemy/default.nix       | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/colanderalchemy/default.nix b/pkgs/development/python-modules/colanderalchemy/default.nix
-index 8db61b9026db..daa9a5371ed2 100644
---- a/pkgs/development/python-modules/colanderalchemy/default.nix
-+++ b/pkgs/development/python-modules/colanderalchemy/default.nix
-@@ -7,15 +7,17 @@
-   sqlalchemy,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "colanderalchemy";
-   version = "0.3.4";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit version;
-+    inherit (finalAttrs) version;
-     pname = "ColanderAlchemy";
--    sha256 = "006wcfch2skwvma9bq3l06dyjnz309pa75h1rviq7i4pd9g463bl";
-+    hash = "sha256-dA1DXmqXxIPjzgGWo24C41vpmwF04JVU3XxqAZlj3AA=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -28,9 +30,11 @@ buildPythonPackage rec {
-   # Tests are not included in Pypi
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "colanderalchemy" ];
-+
-   meta = {
-     description = "Autogenerate Colander schemas based on SQLAlchemy models";
-     homepage = "https://github.com/stefanofontanelli/ColanderAlchemy";
-     license = lib.licenses.mit;
-   };
--}
-+})
+The PR's base branch is set to `master`, but this PR causes 2459 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
