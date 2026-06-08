@@ -1,15 +1,26 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.8.4 -> 0.9.3
-Date: Mon, 08 Jun 2026 13:42:42 +0000
-Message-ID: <529507.merged.1780926162@nixpkgs.nixlore.dev>
-In-Reply-To: <529507@nixpkgs.nixlore.dev>
-References: <529507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mealie: 3.16.0 -> 3.19.3
+Date: Mon, 08 Jun 2026 13:42:59 +0000
+Message-ID: <529500.rc3373652705@nixpkgs.nixlore.dev>
+In-Reply-To: <529500.patch.6c1076f48007@nixpkgs.nixlore.dev>
+References: <529500@nixpkgs.nixlore.dev> <529500.patch.6c1076f48007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529507
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529500#discussion_r3373652705
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffe438e12d4a6643dcde460affbe82af0daa69c6.
+> diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+> @@ -208,7 +208,10 @@ pythonpkgs.buildPythonApplication rec {
+>    passthru = {
+>      inherit frontend;
+>      updateScript = nix-update-script {
+> -      extraArgs = [ "-s" "frontend" ];
+> +      extraArgs = [
+> +        "-s"
+> +        "frontend"
+> +      ];
+
+Please squash into the previous commit.
