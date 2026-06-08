@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit: 362 -> 363.1
-Date: Mon, 08 Jun 2026 07:35:32 +0000
-Message-ID: <529055.merged.1780904132@nixpkgs.nixlore.dev>
-In-Reply-To: <529055@nixpkgs.nixlore.dev>
-References: <529055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 29.5.2 -> 29.5.3
+Date: Mon, 08 Jun 2026 08:45:31 +0000
+Message-ID: <528980.r4447812431@nixpkgs.nixlore.dev>
+In-Reply-To: <528980@nixpkgs.nixlore.dev>
+References: <528980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529055
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528980#pullrequestreview-4447812431
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff19162a93358305a7cae9e696ef63eeb55cdc8c.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
