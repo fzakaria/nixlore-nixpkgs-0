@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmapi: 0.0.32 -> 0.0.34
-Date: Mon, 08 Jun 2026 10:46:49 +0000
-Message-ID: <515009.c4648076879@nixpkgs.nixlore.dev>
-In-Reply-To: <515009@nixpkgs.nixlore.dev>
-References: <515009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vscode-utils.buildVscode{,Marketplace}Extension: add drv arg `defaultConfig` for setting the default value of a extension config to a package's `meta.mainProgram` or arbitary value
+Date: Mon, 08 Jun 2026 15:14:09 +0000
+Message-ID: <514753.c4650440881@nixpkgs.nixlore.dev>
+In-Reply-To: <514753@nixpkgs.nixlore.dev>
+References: <514753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515009#issuecomment-4648076879
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514753#issuecomment-4650440881
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #529474
+Done in https://github.com/NixOS/nixpkgs/compare/b71dcd29c6d03acaf0010c54c3c5925566097524..f92ad33f19dbd831c9a29327eb1c62719551d29e
