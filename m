@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghidra-extensions.findcrypt: 3.1.8 -> 3.1.9
-Date: Mon, 08 Jun 2026 10:21:44 +0000
-Message-ID: <529468.patch.8d4e7807ab3e@nixpkgs.nixlore.dev>
-In-Reply-To: <529468@nixpkgs.nixlore.dev>
-References: <529468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.update-copyright: migrate to pyproject, enable __structuredAttrs, use finalAttrs
+Date: Mon, 08 Jun 2026 10:23:09 +0000
+Message-ID: <529259.rc3372430716@nixpkgs.nixlore.dev>
+In-Reply-To: <529259.rc3370163998@nixpkgs.nixlore.dev>
+References: <529259@nixpkgs.nixlore.dev> <529259.rc3370163998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529468/commits/8d4e7807ab3e657015000a2bb5c87165503a6ff7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529259#discussion_r3372430716
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ghidra/extensions/findcrypt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/update-copyright/default.nix b/pkgs/development/python-modules/update-copyright/default.nix
+> @@ -3,27 +3,34 @@
+> [...]
+> -  # Has no tests
+> -  doCheck = false;
+> +  disabled = !isPy3k;
+>  
+>    src = fetchPypi {
+> -    inherit pname version;
+> +    inherit (finalAttrs) pname version;
+>      sha256 = "17ybdgbdc62yqhda4kfy1vcs1yzp78d91qfhj5zbvz1afvmvdk7z";
 
-diff --git a/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix b/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix
-index 94ce72957f02..e92972f9b99f 100644
---- a/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix
-+++ b/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix
-@@ -5,13 +5,13 @@
- }:
- buildGhidraExtension (finalAttrs: {
-   pname = "findcrypt";
--  version = "3.1.8";
-+  version = "3.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "antoniovazquezblanco";
-     repo = "GhidraFindcrypt";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-2EXJ7tHDjM9LH+SGaRBx4zlK6OdGs+5ipQjsnafgwTQ=";
-+    hash = "sha256-NpJx9F21wYvrgELwKjE4bqRAE3lvLwqXbvuCB0HmPgk=";
-   };
- 
-   meta = {
+Is there an actual advantage gained by converting old hashes to SRI?
