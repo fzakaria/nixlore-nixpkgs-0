@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] adguardhome: 0.107.76 -> 0.107.77
-Date: Mon, 08 Jun 2026 11:10:38 +0000
-Message-ID: <527885.merged.1780917038@nixpkgs.nixlore.dev>
-In-Reply-To: <527885@nixpkgs.nixlore.dev>
-References: <527885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mail-tlsa-check-exporter: init at 0-unstable-2025-06-12, nixos/prometheus-exporters/mail-tlsa-check: init
+Date: Mon, 08 Jun 2026 11:46:37 +0000
+Message-ID: <527698.rc3372926592@nixpkgs.nixlore.dev>
+In-Reply-To: <527698.patch.cd65877bf57c@nixpkgs.nixlore.dev>
+References: <527698@nixpkgs.nixlore.dev> <527698.patch.cd65877bf57c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527885
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527698#discussion_r3372926592
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 05e08a3320419f5e5bbc6c072ce6716df7727b42.
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/mail-tlsa-check.nix b/nixos/modules/services/monitoring/prometheus/exporters/mail-tlsa-check.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +  serviceOpts = {
+> +    requires =
+> +      optional (cfg.local && cfg.settings.smtp.hostname != null) "postfix.service"
+> +      ++ optional (cfg.local && cfg.settings.imap.hostname != null) "dovecot.service";
+> +
+> +    environment = environment // {
+> +      MTCE_SERVER_PORT = cfg.port;
+> +    };
+
+Create a read-only option on settings instead. Because this is better introspectable.
+
+The defaultText should clarify that it is read from the listenPort option.
