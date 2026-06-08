@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Golbinex" <Golbinex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryzen-smu: 0.1.7-unstable-2025-10-22 -> 0.1.7-unstable-2026-04-25
-Date: Mon, 08 Jun 2026 10:31:55 +0000
-Message-ID: <527822.merged.1780914715@nixpkgs.nixlore.dev>
-In-Reply-To: <527822@nixpkgs.nixlore.dev>
-References: <527822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] adguardhome: 0.107.76 -> 0.107.77
+Date: Mon, 08 Jun 2026 10:38:09 +0000
+Message-ID: <527885.c4648012696@nixpkgs.nixlore.dev>
+In-Reply-To: <527885@nixpkgs.nixlore.dev>
+References: <527885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527822
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527885#issuecomment-4648012696
+X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a0804d1ef5f9f9df9580e8c9c1ad3860a10c2e6.
+@NixOS/nixpkgs-merge-bot merge
