@@ -1,19 +1,17 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dovecot: improve eval warn of removed options for using Dovecot 2.3
-Date: Sun, 07 Jun 2026 23:56:45 +0000
-Message-ID: <529144.c4644484437@nixpkgs.nixlore.dev>
-In-Reply-To: <529144@nixpkgs.nixlore.dev>
-References: <529144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] various: MiniHarinn adopting orphan packages he cares about
+Date: Mon, 08 Jun 2026 00:05:12 +0000
+Message-ID: <529131.rc3370317996@nixpkgs.nixlore.dev>
+In-Reply-To: <529131.rc3369751678@nixpkgs.nixlore.dev>
+References: <529131@nixpkgs.nixlore.dev> <529131.rc3369751678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529144#issuecomment-4644484437
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529131#discussion_r3370317996
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> remove the default settings in the module
->
-> Is changing the default value of option being considered as a breaking change?
+> diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
 
-Strictly, yes. However, at least removing the maildir_copy_with_hardlinks option definition I think is unlikely to break something in practice. auth_mechanisms is more critical.
+Thanks for the warning ahaha, but I think I'm ready and have enough time. It would be a good opportunity to get familiar with the staging workflow too.
