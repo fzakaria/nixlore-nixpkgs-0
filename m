@@ -1,15 +1,15 @@
 From: "singhc7" <singhc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.avro-python3: migrate to pyproject (#527629)
-Date: Mon, 08 Jun 2026 20:07:16 +0000
-Message-ID: <529644.patch.b1f7817de366@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_067/100]_python3Packages.azure-applicationinsights:_migr?= =?utf-8?q?ate_to_pyproject_(#527=E2=80=A6?=
+Date: Mon, 08 Jun 2026 20:07:17 +0000
+Message-ID: <529644.patch.f9eb023cc80a@nixpkgs.nixlore.dev>
 In-Reply-To: <529644@nixpkgs.nixlore.dev>
 References: <529644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529644/commits/b1f7817de3663b6ab5c695529f4103baa43297a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529644/commits/f9eb023cc80aac18cfb2dd62a3237c5003120e10
 X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b1f7817de3663b6ab5c695529f4103baa43297a5 is a merge and has no patch of its own.]
+[nixlore: commit f9eb023cc80aac18cfb2dd62a3237c5003120e10 is a merge and has no patch of its own.]
