@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-05-29 -> 0-unstable-2026-06-07
-Date: Mon, 08 Jun 2026 02:33:30 +0000
-Message-ID: <529357.merged.1780886010@nixpkgs.nixlore.dev>
-In-Reply-To: <529357@nixpkgs.nixlore.dev>
-References: <529357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: fix build for Emacs 30 withNS on darwin
+Date: Mon, 08 Jun 2026 02:35:34 +0000
+Message-ID: <529324.c4644997448@nixpkgs.nixlore.dev>
+In-Reply-To: <529324@nixpkgs.nixlore.dev>
+References: <529324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529357
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529324#issuecomment-4644997448
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5544a79511f659e4a5eb100dab877ff7bb225caf.
+Minor typo in the description, which is really detailed, by the way :heart: 
+autoconf 1.73 -> 2.73.
