@@ -1,59 +1,80 @@
 From: "Seudonym" <wk170179@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/syncthing: fix defaults config
-Date: Mon, 08 Jun 2026 09:28:36 +0000
-Message-ID: <529449.patch.34e9e9e4067e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/tests/syncthing: add defaults test
+Date: Mon, 08 Jun 2026 09:28:37 +0000
+Message-ID: <529449.patch.511068bba9b4@nixpkgs.nixlore.dev>
 In-Reply-To: <529449@nixpkgs.nixlore.dev>
 References: <529449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529449/commits/34e9e9e4067ef616555ad6247eb3539fa168bc3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529449/commits/511068bba9b41efecf67fa3557119e99ebf0bb1e
 X-GitHub-Login: Seudonym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/syncthing.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ nixos/tests/all-tests.nix          |  1 +
+ nixos/tests/syncthing/defaults.nix | 42 ++++++++++++++++++++++++++++++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 nixos/tests/syncthing/defaults.nix
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index dc338f783858..6925950a048f 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -301,7 +301,7 @@ let
-     +
-       /*
-         Now we update the other settings defined in cleanedConfig which are not
--        "folders", "devices", or "guiPasswordFile".
-+        "folders", "devices", "guiPasswordFile", or "defaults".
-       */
-       (lib.pipe cleanedConfig [
-         builtins.attrNames
-@@ -309,6 +309,7 @@ let
-           "folders"
-           "devices"
-           "guiPasswordFile"
-+          "defaults"
-         ])
-         (map (subOption: ''
-           curl -X PUT -d ${
-@@ -317,6 +318,19 @@ let
-         ''))
-         (lib.concatStringsSep "\n")
-       ])
-+    +
-+      # Handle the "defaults" option separately, as it has multiple sub-endpoints.
-+      (lib.optionalString (cleanedConfig ? defaults) (
-+        lib.pipe cleanedConfig.defaults [
-+          builtins.attrNames
-+          (map (subOption: ''
-+            curl -X PUT -d ${
-+              lib.escapeShellArg (builtins.toJSON cleanedConfig.defaults.${subOption})
-+            } ${curlAddressArgs "/rest/config/defaults/${subOption}"}
-+          ''))
-+          (lib.concatStringsSep "\n")
-+        ]
-+      ))
-     +
-       # Now we hash the contents of guiPasswordFile and use the result to update the gui password
-       (lib.optionalString (cfg.guiPasswordFile != null) ''
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 5b17b838e343..96b117c3f9e5 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1585,6 +1585,7 @@ in
+   sx = runTest ./sx.nix;
+   sympa = runTest ./sympa.nix;
+   syncthing = runTest ./syncthing/main.nix;
++  syncthing-defaults = runTest ./syncthing/defaults.nix;
+   syncthing-folders = runTest ./syncthing/folders.nix;
+   syncthing-guiPassword = runTest ./syncthing/guiPassword.nix;
+   syncthing-guiPasswordFile = runTest ./syncthing/guiPasswordFile.nix;
+diff --git a/nixos/tests/syncthing/defaults.nix b/nixos/tests/syncthing/defaults.nix
+new file mode 100644
+index 000000000000..cd90d40770e5
+--- /dev/null
++++ b/nixos/tests/syncthing/defaults.nix
+@@ -0,0 +1,42 @@
++{ lib, pkgs, ... }:
++let
++  expectedPath = "/tmp/syncthing-default";
++in
++{
++  name = "syncthing-defaults";
++  meta.maintainers = with pkgs.lib.maintainers; [ seudonym ];
++
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      environment.systemPackages = [
++        pkgs.libxml2
++        pkgs.curl
++      ];
++      services.syncthing = {
++        enable = true;
++        settings.defaults.folder.path = expectedPath;
++      };
++    };
++
++  testScript = ''
++    import json
++
++    machine.wait_for_unit("syncthing.service")
++    machine.wait_for_unit("syncthing-init.service")
++
++    # Get the API key by parsing the config.xml
++    api_key = machine.succeed(
++        "xmllint --xpath 'string(configuration/gui/apikey)' /var/lib/syncthing/.config/syncthing/config.xml"
++    ).strip()
++
++    # Query the defaults/folder endpoint via Syncthing's REST API
++    config = json.loads(machine.succeed(
++        f"curl -Ssf -H 'X-API-Key: {api_key}' http://127.0.0.1:8384/rest/config/defaults/folder"
++    ))
++
++    actual_path = config.get('path')
++    assert actual_path == "${expectedPath}", f"Default folder path is '{actual_path}', but expected '${expectedPath}'"
++    machine.log(f"Success: Default folder path is correctly set to '{actual_path}'")
++  '';
++}
