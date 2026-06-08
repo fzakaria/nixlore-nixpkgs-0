@@ -1,30 +1,22 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "nixpkgs-manual-edit-check" <nixpkgs-manual-edit-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: dasj19 leaves gnome team
-Date: Mon, 08 Jun 2026 15:05:58 +0000
-Message-ID: <529565.patch.5e9e8cd96bd5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: dasj19 leaves gnome team
+Date: Mon, 08 Jun 2026 15:06:54 +0000
+Message-ID: <529565.r4450769040@nixpkgs.nixlore.dev>
 In-Reply-To: <529565@nixpkgs.nixlore.dev>
 References: <529565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529565/commits/5e9e8cd96bd52843dcab18b9a48f3a4549be99c8
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529565#pullrequestreview-4450769040
+X-GitHub-Login: nixpkgs-manual-edit-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/github-teams.json | 1 -
- 1 file changed, 1 deletion(-)
+Changes requested.
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index baa4550e5f8a..44c113a1ea99 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -411,7 +411,6 @@
-     },
-     "members": {
-       "bobby285271": 20080233,
--      "dasj19": 7589338,
-       "hedning": 71978
-     },
-     "name": "GNOME"
+maintainers/github-teams.json is supposed to accurately reflect the state of the teams in GitHub.
+Therefore, it should not be edited manually.
+All changes to teams listed in maintainers/github-teams.json should be performed in GitHub by a team maintainer.
+Team maintainers are listed in the github-teams.json file and in GitHub's UI.
+If there is no team maintainer available, an org owner can make the needed change, please contact one by following the instructions at https://github.com/NixOS/org/blob/main/doc/github-org-owners.md#how-to-contact-the-team.
+Thank you!
