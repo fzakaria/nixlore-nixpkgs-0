@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] unityhub: add p7zip as dependency to allow Unity Hub to extract Windows Build Support
-Date: Mon, 08 Jun 2026 17:00:19 +0000
-Message-ID: <528946.merged.1780938019@nixpkgs.nixlore.dev>
-In-Reply-To: <528946@nixpkgs.nixlore.dev>
-References: <528946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireless: add support for setting wireless regdom
+Date: Mon, 08 Jun 2026 17:14:50 +0000
+Message-ID: <528908.c4651511448@nixpkgs.nixlore.dev>
+In-Reply-To: <528908@nixpkgs.nixlore.dev>
+References: <528908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528946
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528908#issuecomment-4651511448
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 176760a13110a2c69aae1c52f6e956a410a110a6.
+> NO-IR stands for "no initiate radiation", you can't transmit on that channel, but of course you can receive the beacon frames! It would be nonsense otherwise.
+
+yes, that is what i said? you need at least NO-IR to receive anything. if a channel isn't enabled at all, you'd be receiving nothing at all.
