@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.praw: 7.8.1 -> 7.8.2
-Date: Mon, 08 Jun 2026 13:53:53 +0000
-Message-ID: <529380.r4450122546@nixpkgs.nixlore.dev>
-In-Reply-To: <529380@nixpkgs.nixlore.dev>
-References: <529380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmapshack: 1.20.2 -> 1.20.3
+Date: Mon, 08 Jun 2026 13:54:10 +0000
+Message-ID: <529491.r4450125503@nixpkgs.nixlore.dev>
+In-Reply-To: <529491@nixpkgs.nixlore.dev>
+References: <529491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529380#pullrequestreview-4450122546
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529491#pullrequestreview-4450125503
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
