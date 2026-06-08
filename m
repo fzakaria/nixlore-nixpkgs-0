@@ -1,17 +1,33 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.4.4 -> 1.5.4
-Date: Mon, 08 Jun 2026 09:30:19 +0000
-Message-ID: <527683.c4647324589@nixpkgs.nixlore.dev>
-In-Reply-To: <527683@nixpkgs.nixlore.dev>
-References: <527683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] supercollider: 3.13.1 -> 3.14.1
+Date: Mon, 08 Jun 2026 10:19:58 +0000
+Message-ID: <527684.c4647878137@nixpkgs.nixlore.dev>
+In-Reply-To: <527684@nixpkgs.nixlore.dev>
+References: <527684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527683#issuecomment-4647324589
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527684#issuecomment-4647878137
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream uses lld to work around the same issue. We are currently not setting a specific linker on darwin, so we default to ld64.
+passed nixpkgs-review for me. I've had this on startup
 
-https://github.com/zed-industries/zed/blob/88e5c6d2faad2a556deb3250357df6f720b7fb3c/nix/build.nix#L253-L257
+```
+compile done
+localhost : setting clientID to 0.
+internal : setting clientID to 0.
+Class tree inited in 0.03 seconds
+ERROR: Class not defined.
+  in interpreted text
+  line 18 char 25:
+
+          ~dirt = SuperDirt(2, s); // two output channels, increase if you want to pan across more channels
+                           
+          ~dirt.loadSoundFiles;   // load samples (path containing a wildcard can be passed in)
+-----------------------------------
+```
+
+I've done a `rm -rf /home/teto/.local/share/SuperCollider/Extensions` previous to that command. I also dont have any sound.
+I am not knowledgeable enough to know if it's due to cached files on my machine ? I've had all sorts of issues using that software though I was able to make it work in the end. I just booted it for this PR. If it works on your machine I am ok with merging
