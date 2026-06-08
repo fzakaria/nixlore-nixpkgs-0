@@ -1,30 +1,44 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] immudb: add hythera as maintainer
-Date: Mon, 08 Jun 2026 15:36:02 +0000
-Message-ID: <529570.patch.3982b13c0d01@nixpkgs.nixlore.dev>
-In-Reply-To: <529570@nixpkgs.nixlore.dev>
-References: <529570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mldonkey: migrate to by-name, switch to finalAttrs, use structuredAttrs
+Date: Mon, 08 Jun 2026 15:39:35 +0000
+Message-ID: <529568.c4650684789@nixpkgs.nixlore.dev>
+In-Reply-To: <529568@nixpkgs.nixlore.dev>
+References: <529568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529570/commits/3982b13c0d01eb589ee2661fffed60753a697f32
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529568#issuecomment-4650684789
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/immudb/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/im/immudb/package.nix b/pkgs/by-name/im/immudb/package.nix
-index 2c94ce05f754..b09aab42e53d 100644
---- a/pkgs/by-name/im/immudb/package.nix
-+++ b/pkgs/by-name/im/immudb/package.nix
-@@ -71,6 +71,6 @@ buildGoModule (finalAttrs: {
-       asl20
-       bsl11
-     ];
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ hythera ];
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 529568`
+Commit: [`2eaf7e14b5cf542483e64cc038662b07c5ba4cba`](https://github.com/NixOS/nixpkgs/commit/2eaf7e14b5cf542483e64cc038662b07c5ba4cba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2eaf7e14b5cf542483e64cc038662b07c5ba4cba..pull/529568/head))
+Merge: [`14a0805958e5280bc7d4851c8319ce5d03862d73`](https://github.com/NixOS/nixpkgs/commit/14a0805958e5280bc7d4851c8319ce5d03862d73)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/27148625427
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mldonkey
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mldonkey
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mldonkey
