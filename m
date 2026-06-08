@@ -1,17 +1,15 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "brokenglasszero" <brokenglasszero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] qq: 2026-04-01 -> 2026-05-28
-Date: Mon, 08 Jun 2026 04:58:04 +0000
-Message-ID: <529386.r4446713213@nixpkgs.nixlore.dev>
-In-Reply-To: <529386@nixpkgs.nixlore.dev>
-References: <529386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] potator: init at 0-unstable-2026-06-04
+Date: Mon, 08 Jun 2026 04:58:07 +0000
+Message-ID: <529141.c4645595792@nixpkgs.nixlore.dev>
+In-Reply-To: <529141@nixpkgs.nixlore.dev>
+References: <529141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529386#pullrequestreview-4446713213
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529141#issuecomment-4645595792
+X-GitHub-Login: brokenglasszero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MakiseKurisu <MakiseKurisu@users.noreply.github.com>
+Redid this here: https://github.com/NixOS/nixpkgs/pull/529315
