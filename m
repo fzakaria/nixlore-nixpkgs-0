@@ -2,26 +2,26 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prototools: init at 0.2.0
 Date: Mon, 08 Jun 2026 14:17:39 +0000
-Message-ID: <525997.rc3373903836@nixpkgs.nixlore.dev>
+Message-ID: <525997.rc3373903880@nixpkgs.nixlore.dev>
 In-Reply-To: <525997.patch.d5a18920720a@nixpkgs.nixlore.dev>
 References: <525997@nixpkgs.nixlore.dev> <525997.patch.d5a18920720a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3373903836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3373903880
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fdp-scan/default.nix b/pkgs/development/python-modules/fdp-scan/default.nix
-> @@ -0,0 +1,85 @@
+> diff --git a/pkgs/development/python-modules/prototext-codec/default.nix b/pkgs/development/python-modules/prototext-codec/default.nix
+> @@ -0,0 +1,106 @@
 > [...]
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    protobuf
 > +  ];
 > +
-> +  enabledTestPaths = [ "fdp-scan-pyo3/tests/" ];
+> +  buildInputs = [ python ];
 > +
-> +  pythonImportsCheck = [ "fdp_scan_lib" ];
+> +  env.PYO3_PYTHON = python.interpreter;
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
 
-`pytestCheckHook` runs in `checkPhase` (before `installPhase`), but the extension module is only copied into `site-packages` during `installPhase`. This likely makes tests under `fdp-scan-pyo3/tests/` unable to import `fdp_scan_lib`. Consider switching to an install-time test hook (e.g., run tests in `installCheckPhase` via an install-check pytest hook), or stage the built `.so` into the importable package location before running tests.
+`pytestCheckHook` executes tests during `checkPhase` (pre-install), but the compiled extension is only placed into `site-packages` during `installPhase`. Tests in `prototext-pyo3/tests/` that import `prototext_codec_lib` will likely fail. Prefer running pytest as an install check (move to `installCheckPhase` with an install-check pytest hook), or copy/symlink the built `.so` into the Python package directory before tests run.
