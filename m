@@ -1,28 +1,29 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.helium: 7.0.1 -> 7.0.2
-Date: Mon, 08 Jun 2026 07:30:50 +0000
-Message-ID: <529381.c4646382590@nixpkgs.nixlore.dev>
-In-Reply-To: <529381@nixpkgs.nixlore.dev>
-References: <529381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret2: 0.9.5.2 -> 1.0
+Date: Mon, 08 Jun 2026 07:30:51 +0000
+Message-ID: <529083.c4646382699@nixpkgs.nixlore.dev>
+In-Reply-To: <529083@nixpkgs.nixlore.dev>
+References: <529083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529381#issuecomment-4646382590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529083#issuecomment-4646382699
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij wants to merge this PR.
+@andre4ik3 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
 - :white_check_mark: PR is at least one of:
   - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: andre4ik3 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: andre4ik3 is a maintainer of all touched packages on the master branch.
 
-:x: Pull Request could not be merged (#305350)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
