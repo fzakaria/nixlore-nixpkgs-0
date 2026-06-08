@@ -1,55 +1,15 @@
-From: "n3tcat" <webmaster@scd31.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty: 0.47.1 -> 0.47.2
-Date: Mon, 08 Jun 2026 02:35:41 +0000
-Message-ID: <529359.patch.b317380e6169@nixpkgs.nixlore.dev>
-In-Reply-To: <529359@nixpkgs.nixlore.dev>
-References: <529359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bootdev-cli: 1.29.5 -> 1.29.6
+Date: Mon, 08 Jun 2026 02:36:35 +0000
+Message-ID: <529132.merged.1780886195@nixpkgs.nixlore.dev>
+In-Reply-To: <529132@nixpkgs.nixlore.dev>
+References: <529132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529359/commits/b317380e6169e9ae332cbacb3d835bf182b3ba7a
-X-GitHub-Login: scd31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529132
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kitty/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
-index 32d439b36e2a..cd4083b3194d 100644
---- a/pkgs/by-name/ki/kitty/package.nix
-+++ b/pkgs/by-name/ki/kitty/package.nix
-@@ -50,21 +50,21 @@
- with python3Packages;
- buildPythonApplication rec {
-   pname = "kitty";
--  version = "0.47.1";
-+  version = "0.47.2";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     tag = "v${version}";
--    hash = "sha256-/FOeJiC9SNE/k7SzXl5nmwdfKiFlKa0C0IuIph4cRxQ=";
-+    hash = "sha256-hRQ/1EMBt04Er1OfLg1W9fIma3NZBHZklW1N4DmFBpM=";
-   };
- 
-   goModules =
-     (buildGo126Module {
-       pname = "kitty-go-modules";
-       inherit src version;
--      vendorHash = "sha256-SuLcY8M+F9HijinaNr6jmsGlJ00o5LJN+Y04cfjyQ/c=";
-+      vendorHash = "sha256-zZZDrWzl2q/o4f52diE0YDV/MdYfsdKWWjQ0ej2bBTM=";
-     }).goModules;
- 
-   buildInputs = [
-@@ -152,6 +152,7 @@ buildPythonApplication rec {
-   env = {
-     CGO_ENABLED = 0;
-     GOFLAGS = "-trimpath";
-+    GOTOOLCHAIN = "local";
-   };
- 
-   configurePhase = ''
+Merged into master as b90d17a6b9c5d7b25f2c868cb6f6a11343b63d1b.
