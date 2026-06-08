@@ -1,15 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ashell: 0.8.0 -> 0.9.0, added nix-update-script
-Date: Mon, 08 Jun 2026 15:55:36 +0000
-Message-ID: <529541.r4451164280@nixpkgs.nixlore.dev>
-In-Reply-To: <529541@nixpkgs.nixlore.dev>
-References: <529541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: fix linux build by skipping network test
+Date: Mon, 08 Jun 2026 16:03:32 +0000
+Message-ID: <529551.c4650899928@nixpkgs.nixlore.dev>
+In-Reply-To: <529551@nixpkgs.nixlore.dev>
+References: <529551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529541#pullrequestreview-4451164280
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529551#issuecomment-4650899928
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I'm going to go ahead and merge to get this queued for fixing. Happy to adjust the comment if still not good enough.
