@@ -1,40 +1,27 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "SapphoSys" <SapphoSys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] offlineimap: 8.0.2 -> 8.0.3
-Date: Mon, 08 Jun 2026 17:15:59 +0000
-Message-ID: <529601.patch.938ee4c22d55@nixpkgs.nixlore.dev>
-In-Reply-To: <529601@nixpkgs.nixlore.dev>
-References: <529601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chiri: 0.9.0 -> 0.9.1
+Date: Mon, 08 Jun 2026 17:19:18 +0000
+Message-ID: <529598.c4651551130@nixpkgs.nixlore.dev>
+In-Reply-To: <529598@nixpkgs.nixlore.dev>
+References: <529598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529601/commits/938ee4c22d5569f8f710a07b090a4eeafc99e68a
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529598#issuecomment-4651551130
+X-GitHub-Login: SapphoSys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/OfflineIMAP/offlineimap3/blob/v8.0.3/Changelog.md#offlineimap-v803-2026-06-08
----
- pkgs/by-name/of/offlineimap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/of/offlineimap/package.nix b/pkgs/by-name/of/offlineimap/package.nix
-index 313391fd1a14..8b4cb8634bf3 100644
---- a/pkgs/by-name/of/offlineimap/package.nix
-+++ b/pkgs/by-name/of/offlineimap/package.nix
-@@ -14,14 +14,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "offlineimap";
--  version = "8.0.2";
-+  version = "8.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "OfflineIMAP";
-     repo = "offlineimap3";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-mysvqltO4x2dD8V+FAGOnDw5lQ8bgDwXFK9n15fbUdI=";
-+    hash = "sha256-JWWv3zpiKzQmG8FRFb9h+TnCyR+f7LY3SBgYlcZA+1A=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529598`
+Commit: `fb86fecd8cb861977496c8db6db8be50ffed7951`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chiri
