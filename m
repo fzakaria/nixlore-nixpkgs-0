@@ -1,50 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mmengine: skip failing test
-Date: Mon, 08 Jun 2026 16:06:28 +0000
-Message-ID: <529561.c4650926456@nixpkgs.nixlore.dev>
-In-Reply-To: <529561@nixpkgs.nixlore.dev>
-References: <529561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gleam: fix linux build by skipping network test
+Date: Mon, 08 Jun 2026 16:09:32 +0000
+Message-ID: <529582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529561#issuecomment-4650926456
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529582
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #529551.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 529561`
-Commit: `a9076c26ad03ee4387020f21811370dc2c91a4ab`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.mmcv
-- python313Packages.mmengine
-- python314Packages.mmcv
-- python314Packages.mmengine
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.mmcv
-- python313Packages.mmengine
-- python314Packages.mmcv
-- python314Packages.mmengine
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.mmcv
-- python313Packages.mmengine
-- python314Packages.mmcv
-- python314Packages.mmengine
+GitHub: https://github.com/NixOS/nixpkgs/pull/529582
+base-commit: 1791ae917812248a6089b6b2f4d3fb2c6afe4bd3
