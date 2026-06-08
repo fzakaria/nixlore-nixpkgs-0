@@ -1,58 +1,31 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] oculante: don't depend on cargoDeps internal directory naming
-Date: Mon, 08 Jun 2026 00:19:50 +0000
-Message-ID: <529334.patch.8749dbcdaa2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] deltachat-tauri: don't depend on cargoDeps internal directory naming
+Date: Mon, 08 Jun 2026 00:19:51 +0000
+Message-ID: <529334.patch.7389ed765b52@nixpkgs.nixlore.dev>
 In-Reply-To: <529334@nixpkgs.nixlore.dev>
 References: <529334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529334/commits/8749dbcdaa2c408080229bc1cac92cce7a0743df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529334/commits/7389ed765b520058c5468fef824c51d4e35f0b2a
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...sys-0.17.2+libaom.3.11.0-cmake-nasm-fix.patch |  4 ++--
- pkgs/by-name/oc/oculante/package.nix             | 16 +++++-----------
- 2 files changed, 7 insertions(+), 13 deletions(-)
+ pkgs/by-name/de/deltachat-tauri/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/oc/oculante/libaom-sys-0.17.2+libaom.3.11.0-cmake-nasm-fix.patch b/pkgs/by-name/oc/oculante/libaom-sys-0.17.2+libaom.3.11.0-cmake-nasm-fix.patch
-index 744d0a05da55..01d78bed306f 100644
---- a/pkgs/by-name/oc/oculante/libaom-sys-0.17.2+libaom.3.11.0-cmake-nasm-fix.patch
-+++ b/pkgs/by-name/oc/oculante/libaom-sys-0.17.2+libaom.3.11.0-cmake-nasm-fix.patch
-@@ -1,5 +1,5 @@
----- a/libaom-sys-0.17.2+libaom.3.11.0/vendor/build/cmake/aom_optimization.cmake
--+++ b/libaom-sys-0.17.2+libaom.3.11.0/vendor/build/cmake/aom_optimization.cmake
-+--- a/vendor/build/cmake/aom_optimization.cmake
-++++ b/vendor/build/cmake/aom_optimization.cmake
- @@ -212,7 +212,7 @@ endfunction()
-  # Currently checks only for presence of required object formats and support for
-  # the -Ox argument (multipass optimization).
-diff --git a/pkgs/by-name/oc/oculante/package.nix b/pkgs/by-name/oc/oculante/package.nix
-index c834df0ca4bd..f1c0f2df5c3f 100644
---- a/pkgs/by-name/oc/oculante/package.nix
-+++ b/pkgs/by-name/oc/oculante/package.nix
-@@ -67,17 +67,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=thumbnails::test_thumbs" # broken as of v0.9.2
-   ];
+diff --git a/pkgs/by-name/de/deltachat-tauri/package.nix b/pkgs/by-name/de/deltachat-tauri/package.nix
+index 039750226993..1b16a2a003ba 100644
+--- a/pkgs/by-name/de/deltachat-tauri/package.nix
++++ b/pkgs/by-name/de/deltachat-tauri/package.nix
+@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoHash = "sha256-JhsoIQZrU4GVcs/TCIug6y/84gODyEWl0Bl2jRNxL5Y=";
  
--  patches = [
--    # The below patch is needed to fix this build, until the upstream dependency (libavif-rs) fixes the problem.
--    # The explicit `patchFlags` can also be removed when this patch becomes obsolete.
--    # <https://github.com/njaard/libavif-rs/issues/122>
--    ./libaom-sys-0.17.2+libaom.3.11.0-cmake-nasm-fix.patch
--  ];
--
--  patchFlags = [
--    "-p1"
--    "--directory=../${finalAttrs.pname}-${finalAttrs.version}-vendor/source-registry-0"
--  ];
-+  # The below patch is needed to fix this build, until the upstream dependency (libavif-rs) fixes the problem.
-+  # <https://github.com/njaard/libavif-rs/issues/122>
-+  postPatch = ''
-+    patch -p1 -d "$cargoDepsCopy"/*/libaom-sys-0.17.2+libaom.3.11.0 -i ${./libaom-sys-0.17.2+libaom.3.11.0-cmake-nasm-fix.patch}
-+  '';
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    substituteInPlace $cargoDepsCopy/source-registry-0/libappindicator-sys-*/src/lib.rs \
++    substituteInPlace $cargoDepsCopy/*/libappindicator-sys-*/src/lib.rs \
+       --replace-fail libayatana-appindicator3.so.1 '${libayatana-appindicator}/lib/libayatana-appindicator3.so.1'
+   '';
  
-   postInstall = ''
-     install -Dm444 $src/res/icons/icon.png $out/share/icons/hicolor/128x128/apps/oculante.png
