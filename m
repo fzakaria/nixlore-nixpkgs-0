@@ -1,50 +1,58 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "FlameFlag" <git@ps1.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] stats: fix app bundle signing; 2.12.7 -> 3.0.3
-Date: Mon, 08 Jun 2026 10:58:52 +0000
-Message-ID: <529479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] stats: fix app bundle signing
+Date: Mon, 08 Jun 2026 10:58:53 +0000
+Message-ID: <529479.patch.8dd574b98ee3@nixpkgs.nixlore.dev>
+In-Reply-To: <529479@nixpkgs.nixlore.dev>
+References: <529479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529479/commits/8dd574b98ee3b15a80c9a22f84bfd31db93dc22f
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: #529319
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529479
-base-commit: 31506063cc1ca19773fdab0d969c3f1be4eebb95
+ pkgs/by-name/st/stats/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
+index ab288d597aed..0da129d80fcb 100644
+--- a/pkgs/by-name/st/stats/package.nix
++++ b/pkgs/by-name/st/stats/package.nix
+@@ -2,11 +2,11 @@
+   lib,
+   swiftPackages,
+   fetchFromGitHub,
+-  darwin,
+   leveldb,
+   perl,
+   actool,
+   makeWrapper,
++  rcodesign,
+   nix-update-script,
+ }:
+ 
+@@ -80,8 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
+     swift
+     perl
+     actool
+-    darwin.autoSignDarwinBinariesHook
+     makeWrapper
++    rcodesign
+   ];
+ 
+   buildInputs = [ leveldb ];
+@@ -333,6 +333,12 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  postFixup = ''
++    # Stats is an app bundle with nested frameworks, so sign the bundle to
++    # generate sealed resources instead of signing only the Mach-O files
++    ${lib.getExe rcodesign} sign "$out/Applications/Stats.app"
++  '';
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
