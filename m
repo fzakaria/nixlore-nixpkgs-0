@@ -1,50 +1,111 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] monotone: migrate to by-name, use finalAttrs
-Date: Mon, 08 Jun 2026 16:15:12 +0000
-Message-ID: <529588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] monotone: switch to finalAttrs, use SRI hash, add strictDeps and structuredAttrs, hardcode pname
+Date: Mon, 08 Jun 2026 16:15:13 +0000
+Message-ID: <529588.patch.485b1d73f6d1@nixpkgs.nixlore.dev>
+In-Reply-To: <529588@nixpkgs.nixlore.dev>
+References: <529588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529588/commits/485b1d73f6d187eeff5a793636ef060cbd0709a2
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-switch to finalAttrs, migrate to by-name
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Cursor Composer 2.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529588
-base-commit: 34ce4d9ac25a35276fdf2186af56a8c1968f17b1
+ .../version-management/monotone/default.nix   | 24 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  4 +---
+ 2 files changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/version-management/monotone/default.nix b/pkgs/applications/version-management/monotone/default.nix
+index 0bc7b6a2044e..6d745a221080 100644
+--- a/pkgs/applications/version-management/monotone/default.nix
++++ b/pkgs/applications/version-management/monotone/default.nix
+@@ -22,7 +22,6 @@
+ }:
+ 
+ let
+-  version = "1.1-unstable-2021-05-01";
+   perlVersion = lib.getVersion perl;
+ 
+   botan = callPackage ./botan2.nix { enableForMonotone = true; };
+@@ -30,13 +29,16 @@ in
+ 
+ assert perlVersion != "";
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "monotone";
+-  inherit version;
++  version = "1.1-unstable-2021-05-01";
++
++  strictDeps = true;
++  __structuredAttrs = true;
+ 
+   #  src = fetchurl {
+   #    url = "http://monotone.ca/downloads/${version}/monotone-${version}.tar.bz2";
+-  #    sha256 = "124cwgi2q86hagslbk5idxbs9j896rfjzryhr6z63r6l485gcp7r";
++  #    hash = "sha256-+Vz2CiLU5GG+ydDnL102CcmkV2+xzEX1U9AgLOLjjIg=";
+   #  };
+ 
+   # My mirror of upstream Monotone repository
+@@ -46,7 +48,7 @@ stdenv.mkDerivation rec {
+     owner = "7c6f434c";
+     repo = "monotone-mirror";
+     rev = "b30b0e1c16def043d2dad57d1467d5bfdecdb070";
+-    hash = "sha256:1hfy8vaap3184cd7h3qhz0da7c992idkc6q2nz9frhma45c5vgmd";
++    hash = "sha256-rb5dWCGqwuzStwIbNlsUKbGjGvgQD3gaIyiMq9RG3sE=";
+   };
+ 
+   patches = [
+@@ -56,7 +58,7 @@ stdenv.mkDerivation rec {
+       name = "rm-clang-float128-hack.patch";
+       url = "https://github.com/7c6f434c/monotone-mirror/commit/5f01a3a9326a8dbdae7fc911b208b7c319e5f456.patch";
+       revert = true;
+-      sha256 = "0fzjdv49dx5lzvqhkvk50lkccagwx8h0bfha4a0k6l4qh36f9j7c";
++      hash = "sha256-7MjkzICYUDOBIgq6BSDq/CnGJgVl7gnx/rT0lshu8js=";
+     })
+     ./monotone-1.1-gcc-14.patch
+   ];
+@@ -94,15 +96,15 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postInstall = ''
+-    mkdir -p $out/share/${pname}-${version}
+-    cp -rv contrib/ $out/share/${pname}-${version}/contrib
++    mkdir -p $out/share/monotone-${finalAttrs.version}
++    cp -rv contrib/ $out/share/monotone-${finalAttrs.version}/contrib
+     mkdir -p $out/${perl.libPrefix}/${perlVersion}
+     cp -v contrib/Monotone.pm $out/${perl.libPrefix}/${perlVersion}
+ 
+     patchShebangs "$out/share/monotone"
+-    patchShebangs "$out/share/${pname}-${version}"
++    patchShebangs "$out/share/monotone-${finalAttrs.version}"
+ 
+-    find "$out"/share/{doc/monotone,${pname}-${version}}/contrib/ -type f | xargs sed -e 's@! */usr/bin/@!/usr/bin/env @; s@! */bin/bash@!/usr/bin/env bash@' -i
++    find "$out"/share/{doc/monotone,monotone-${finalAttrs.version}}/contrib/ -type f | xargs sed -e 's@! */usr/bin/@!/usr/bin/env @; s@! */bin/bash@!/usr/bin/env bash@' -i
+   '';
+ 
+   #doCheck = true; # some tests fail (and they take VERY long)
+@@ -114,4 +116,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.unix;
+     license = lib.licenses.gpl2Plus;
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79f255ec1773..5cecfaa6753a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9029,9 +9029,7 @@ with pkgs;
+ 
+   mercurialFull = mercurial.override { fullBuild = true; };
+ 
+-  monotone = callPackage ../applications/version-management/monotone {
+-    lua = lua5;
+-  };
++  monotone = callPackage ../applications/version-management/monotone { };
+ 
+   mopidyPackages = recurseIntoAttrs (
+     callPackages ../applications/audio/mopidy {
