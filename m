@@ -1,19 +1,15 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] rapidraw: 1.5.5 -> 1.5.6
-Date: Mon, 08 Jun 2026 17:19:08 +0000
-Message-ID: <529191.r4451821180@nixpkgs.nixlore.dev>
-In-Reply-To: <529191@nixpkgs.nixlore.dev>
-References: <529191@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ollama 0.30.5 (Darwin)
+Date: Mon, 08 Jun 2026 17:24:44 +0000
+Message-ID: <529280.c4651598008@nixpkgs.nixlore.dev>
+In-Reply-To: <529280@nixpkgs.nixlore.dev>
+References: <529280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529191#pullrequestreview-4451821180
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529280#issuecomment-4651598008
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and runs fine locally on `x86_64-linux`.
-
-Reviewed-by: PhiliPdB <PhiliPdB@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/529079 + https://github.com/NixOS/nixpkgs/pull/529307
