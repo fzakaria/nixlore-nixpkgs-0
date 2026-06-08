@@ -1,46 +1,24 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.cobs: modernize
-Date: Mon, 08 Jun 2026 12:58:25 +0000
-Message-ID: <529520.patch.91c5c8e46c3f@nixpkgs.nixlore.dev>
-In-Reply-To: <529520@nixpkgs.nixlore.dev>
-References: <529520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] olivetin-3k: 3000.13.0 -> 3000.14.0
+Date: Mon, 08 Jun 2026 13:06:07 +0000
+Message-ID: <529522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529520/commits/91c5c8e46c3fbb73e675cdea431201ef37cf699a
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529522
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cobs/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #529363.
 
-diff --git a/pkgs/development/python-modules/cobs/default.nix b/pkgs/development/python-modules/cobs/default.nix
-index 3b5ae835184f..2dc6ba4641db 100644
---- a/pkgs/development/python-modules/cobs/default.nix
-+++ b/pkgs/development/python-modules/cobs/default.nix
-@@ -5,13 +5,15 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "cobs";
-   version = "1.2.2";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-291eMhEdcnhvg9DCaSFdzWrGKbGsGWLGh4Ih87LKmNo=";
-   };
- 
-@@ -41,4 +43,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ kip93 ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529522
+base-commit: d7fed073bedb1782de1f26683422ccd5b0207cd9
