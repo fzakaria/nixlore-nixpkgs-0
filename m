@@ -1,10 +1,12 @@
-From: "S0AndS0" <S0AndS0@users.noreply.github.com>
+From: "S0AndS0" <strangerthanbland@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prettier: use pnpm_10
-Date: Mon, 08 Jun 2026 01:19:36 +0000
-Message-ID: <529344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prettier: use pnpm_10
+Date: Mon, 08 Jun 2026 01:19:37 +0000
+Message-ID: <529344.patch.94b4fde482a4@nixpkgs.nixlore.dev>
+In-Reply-To: <529344@nixpkgs.nixlore.dev>
+References: <529344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529344/commits/94b4fde482a48b8eeae984f8cfc0e9550f4c45da
 X-GitHub-Login: S0AndS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 This _should_ address issue #529285 notice that pnpm_9 is EoL
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- ~~[ ] Follows the [automation/AI policy].~~ I do not use the AI/LLM/ML code gen stuff
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Victor Engmark <victor@engmark.name>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529344
-base-commit: dd355af63ef92c1509bd0b1ade433aadf1951a7f
+ pkgs/by-name/pr/prettier/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
+index 0f071d92102a..1baf32402fea 100644
+--- a/pkgs/by-name/pr/prettier/package.nix
++++ b/pkgs/by-name/pr/prettier/package.nix
+@@ -6,7 +6,7 @@
+   makeBinaryWrapper,
+   nodejs,
+   pnpmConfigHook,
+-  pnpm_9,
++  pnpm_10,
+   stdenv,
+   versionCheckHook,
+   yarn-berry,
+@@ -87,7 +87,7 @@ let
+     nativeBuildInputs = [
+       nodejs
+       pnpmConfigHook
+-      pnpm_9
++      pnpm_10
+     ];
+ 
+     patches = [
+@@ -102,9 +102,9 @@ let
+         patches
+         ;
+ 
+-      pnpm = pnpm_9;
++      pnpm = pnpm_10;
+       fetcherVersion = 3;
+-      hash = "sha256-WPsVL05rVku2YSbfjHX4/BoFM+qvIm4sZip7pISg0vA=";
++      hash = "sha256-S9d89o5GNUGLoc9SBe58qKmbPEdGj3PEnQN+eADG4SU=";
+     };
+ 
+     buildPhase = ''
