@@ -1,55 +1,30 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.croniter: 6.0.0 -> 6.2.4
-Date: Mon, 08 Jun 2026 15:24:51 +0000
-Message-ID: <529086.c4650539841@nixpkgs.nixlore.dev>
-In-Reply-To: <529086@nixpkgs.nixlore.dev>
-References: <529086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.px68k: init at 0-unstable-2026-04-20
+Date: Mon, 08 Jun 2026 15:30:13 +0000
+Message-ID: <529325.rc3374439138@nixpkgs.nixlore.dev>
+In-Reply-To: <529325.r4450972609@nixpkgs.nixlore.dev>
+References: <529325@nixpkgs.nixlore.dev> <529325.r4450972609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529086#issuecomment-4650539841
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529325#discussion_r3374439138
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/emulators/libretro/cores/px86k.nix b/pkgs/applications/emulators/libretro/cores/px86k.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  };
+> +
+> +  makefile = "Makefile";
+> +
+> +  meta = {
+> +    description = "Portable SHARP X68000 Emulator for Libretro";
+> +    homepage = "https://github.com/libretro/px68k-libretro";
+> +    license = lib.licenses.gpl2;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 529086 -p python313Packages.croniter -p python314Packages.croniter`
-Commit: [`11a34491cd6b7bf73a1aecd30c0672bc62bea725`](https://github.com/NixOS/nixpkgs/commit/11a34491cd6b7bf73a1aecd30c0672bc62bea725) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11a34491cd6b7bf73a1aecd30c0672bc62bea725..pull/529086/head))
-Merge: [`e99d128269c49040183aa70def9f05ec350ea6cd`](https://github.com/NixOS/nixpkgs/commit/e99d128269c49040183aa70def9f05ec350ea6cd)
-
-Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/27122535577
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.croniter
-- python314Packages.croniter
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.croniter
-- python314Packages.croniter
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.croniter
-- python314Packages.croniter
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.croniter
-- python314Packages.croniter
+given there's both GPL-2.0-only and GPL-2.0-or-later content, should be 
+```suggestion
+    license = lib.licenses.gpl2Only;
+```
