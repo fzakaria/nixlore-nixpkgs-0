@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tldx: 1.4.0 -> 1.5.0
-Date: Mon, 08 Jun 2026 09:07:54 +0000
-Message-ID: <529445.patch.60bb78370e16@nixpkgs.nixlore.dev>
-In-Reply-To: <529445@nixpkgs.nixlore.dev>
-References: <529445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-gateway: 2.12.1 -> 2.12.2
+Date: Mon, 08 Jun 2026 09:08:29 +0000
+Message-ID: <529375.c4647087634@nixpkgs.nixlore.dev>
+In-Reply-To: <529375@nixpkgs.nixlore.dev>
+References: <529375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529445/commits/60bb78370e1641ac39959d5c9c14ebf8d892c254
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529375#issuecomment-4647087634
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tl/tldx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tl/tldx/package.nix b/pkgs/by-name/tl/tldx/package.nix
-index f0de6e87b6f9..4073cb0c9fdd 100644
---- a/pkgs/by-name/tl/tldx/package.nix
-+++ b/pkgs/by-name/tl/tldx/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tldx";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "brandonyoungdev";
-     repo = "tldx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SN5uGIzC6a+cPSnrfL+1A+3NIQR6gbILFv7X9L8g/N8=";
-+    hash = "sha256-3eVVN5PP3MxMSlZK+cASw7twgUZryMdTNOuseoynSZI=";
-   };
- 
--  vendorHash = "sha256-IVxhgsw36/fNVV0Kn7aBza3htPzK09l84qBg3FBtOo0=";
-+  vendorHash = "sha256-ApR/XDuOpXiZuyJWEsMbrwYn81Rq9XAYh38fbPoh7rM=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 529375`
+Commit: [`476e29a2fb9dba331a422c532323f134afa262be`](https://github.com/NixOS/nixpkgs/commit/476e29a2fb9dba331a422c532323f134afa262be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/476e29a2fb9dba331a422c532323f134afa262be..pull/529375/head))
+Merge: [`aa1d6cfd1586c94edfb48661a6a6c8b8ce9cff6b`](https://github.com/NixOS/nixpkgs/commit/aa1d6cfd1586c94edfb48661a6a6c8b8ce9cff6b)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/27126354983
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcp-gateway
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcp-gateway
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mcp-gateway
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mcp-gateway
