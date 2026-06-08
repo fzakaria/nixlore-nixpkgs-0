@@ -1,37 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octave: 11.2.0 -> 11.3.0
-Date: Mon, 08 Jun 2026 23:50:13 +0000
-Message-ID: <529703.patch.656d35fdefc4@nixpkgs.nixlore.dev>
-In-Reply-To: <529703@nixpkgs.nixlore.dev>
-References: <529703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libmobility: init at 1.1.2
+Date: Mon, 08 Jun 2026 23:52:15 +0000
+Message-ID: <529697.c4654596105@nixpkgs.nixlore.dev>
+In-Reply-To: <529697@nixpkgs.nixlore.dev>
+References: <529697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529703/commits/656d35fdefc4eb9a07286c4a93763e944f0ca72b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529697#issuecomment-4654596105
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/octave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
-index 19a3314a36e9..aac3d80afcfe 100644
---- a/pkgs/development/interpreters/octave/default.nix
-+++ b/pkgs/development/interpreters/octave/default.nix
-@@ -100,12 +100,12 @@ let
-   allPkgs = pkgs;
- in
- stdenv.mkDerivation (finalAttrs: {
--  version = "11.2.0";
-+  version = "11.3.0";
-   pname = "octave";
- 
-   src = fetchurl {
-     url = "mirror://gnu/octave/octave-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-zV0nMbYchh/yDKMN3ezrNmREuRjHoulZmG8DrsNuT6I=";
-+    sha256 = "sha256-y1if6zzvhNE0hUaDcYycE+C0ceqRbQdhvnqMTiYaMtE=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529697 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `874a8bc733519d1d3de451ea53f5fd0eec678ebd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.libmobility
+- python314Packages.libmobility
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.libmobility
+- python314Packages.libmobility
