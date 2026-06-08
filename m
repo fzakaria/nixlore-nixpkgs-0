@@ -1,28 +1,17 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbit-manage: 4.8.0 -> 4.8.1
-Date: Mon, 08 Jun 2026 05:25:20 +0000
-Message-ID: <529392.c4645706627@nixpkgs.nixlore.dev>
-In-Reply-To: <529392@nixpkgs.nixlore.dev>
-References: <529392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.google-cloud-securitycenter: 1.44.0 -> 1.45.0
+Date: Mon, 08 Jun 2026 05:31:38 +0000
+Message-ID: <529387.r4446814793@nixpkgs.nixlore.dev>
+In-Reply-To: <529387@nixpkgs.nixlore.dev>
+References: <529387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529392#issuecomment-4645706627
-X-GitHub-Login: flyingpeakock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529387#pullrequestreview-4446814793
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 529392`
-Commit: `fd45d8736a80146f31d14fda645055477b001eb0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- qbit-manage
-- qbit-manage.dist
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
