@@ -1,19 +1,15 @@
-From: "igorcafe" <igorcafe@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libretro.dolphin: removed unnecessary dependencies, add glslang as extraBuildInputs
-Date: Mon, 08 Jun 2026 16:11:31 +0000
-Message-ID: <529454.r4451298182@nixpkgs.nixlore.dev>
-In-Reply-To: <529454@nixpkgs.nixlore.dev>
-References: <529454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deltachat-desktop: use pnpm_10
+Date: Mon, 08 Jun 2026 16:12:24 +0000
+Message-ID: <529291.merged.1780935144@nixpkgs.nixlore.dev>
+In-Reply-To: <529291@nixpkgs.nixlore.dev>
+References: <529291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529454#pullrequestreview-4451298182
-X-GitHub-Login: igorcafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529291
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on a GameCube and a Wii rom. Both seems to be working normally.
-
-Reviewed-by: igorcafe <igorcafe@users.noreply.github.com>
+Merged into master as 2b2c8214e7ad0c3d6c1f9d5f4620777ae4eb3ffd.
