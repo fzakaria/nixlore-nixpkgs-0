@@ -1,25 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "wattmto" <wattmto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: enable __structuredAttrs
-Date: Mon, 08 Jun 2026 02:22:35 +0000
-Message-ID: <528753.rc3370542792@nixpkgs.nixlore.dev>
-In-Reply-To: <528753.patch.bb6913c30411@nixpkgs.nixlore.dev>
-References: <528753@nixpkgs.nixlore.dev> <528753.patch.bb6913c30411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: 1.2026.048 -> 1.2026.119
+Date: Mon, 08 Jun 2026 02:24:49 +0000
+Message-ID: <528937.c4644962335@nixpkgs.nixlore.dev>
+In-Reply-To: <528937@nixpkgs.nixlore.dev>
+References: <528937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528753#discussion_r3370542792
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528937#issuecomment-4644962335
+X-GitHub-Login: wattmto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-> @@ -488,6 +488,9 @@ stdenv.mkDerivation (finalAttrs: {
->      };
->    };
->  
-> +  __structuredAttrs = true;
-> +  strictDeps = true;
+## `nixpkgs-review` result
 
-`strictDeps` also needs to change `sigtool`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-(To fix Emacs 30 on darwin, I end up also enabling `strictDeps` in #529355.  What about handling `strictDeps` there?)
+Command: `nixpkgs-review pr 528937`
+Commit: `4c1ecd939bd63b6d406cfe7d3d9d4052e8dfd1fa`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- chatgpt
