@@ -1,27 +1,27 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "inomish" <inomish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prototools: init at 0.2.0
-Date: Mon, 08 Jun 2026 12:02:28 +0000
-Message-ID: <525997.rc3373014262@nixpkgs.nixlore.dev>
-In-Reply-To: <525997.patch.d5a18920720a@nixpkgs.nixlore.dev>
-References: <525997@nixpkgs.nixlore.dev> <525997.patch.d5a18920720a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concord-tui: init at 2.2.2
+Date: Mon, 08 Jun 2026 13:22:31 +0000
+Message-ID: <525608.rc3373516032@nixpkgs.nixlore.dev>
+In-Reply-To: <525608.rc3369867297@nixpkgs.nixlore.dev>
+References: <525608@nixpkgs.nixlore.dev> <525608.rc3369867297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3373014262
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525608#discussion_r3373516032
+X-GitHub-Login: inomish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/prototext-codec/default.nix b/pkgs/development/python-modules/prototext-codec/default.nix
-> @@ -0,0 +1,109 @@
+> diff --git a/pkgs/by-name/co/concord-tui/package.nix b/pkgs/by-name/co/concord-tui/package.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +  # three pre-compiled .pb fixture files.
-> +  patchPhase = ''
-> +    runHook prePatch
-> +    mkdir -p prototext/fixtures/prebuilt
-> +    protoc \
-> +      --descriptor_set_out=prototext/fixtures/prebuilt/descriptor.pb \
-> +      -I${pkgs.protobuf}/include \
-> +      google/protobuf/descriptor.proto
+> +    repo = "concord";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-y5/KzsJxhi4sZcOZ9ppEzodHYWmyQMIy227Bp+f1nmU=";
+> +  };
+> +
+> +  cargoHash = "sha256-iwUzRHtOmFK8HSaOKPYGiN1dtk4oMXhoGnqTCrYURpc=";
+> +
+> +  buildFeatures = [ "voice-playback" ];
 
-This derivation takes both `pkgs` and `protobuf` as arguments but uses `pkgs.protobuf` directly. This makes the dependency wiring less clear and can complicate overrides. Prefer consistently using the `protobuf` argument for `nativeBuildInputs` and for the include path (and drop the `pkgs` dependency here if it’s only used for protobuf).
+It is, no?
