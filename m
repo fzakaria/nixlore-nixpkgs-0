@@ -1,15 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtWrapperArgs is broken with __structuredAttrs = true
-Date: Mon, 08 Jun 2026 17:11:47 +0000
-Message-ID: <526275.closed.1780938707@nixpkgs.nixlore.dev>
-In-Reply-To: <526275@nixpkgs.nixlore.dev>
-References: <526275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.idea: 2026.1.1 -> 2026.1.3
+Date: Mon, 08 Jun 2026 17:43:57 +0000
+Message-ID: <526057.r4452001897@nixpkgs.nixlore.dev>
+In-Reply-To: <526057@nixpkgs.nixlore.dev>
+References: <526057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526275
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526057#pullrequestreview-4452001897
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
