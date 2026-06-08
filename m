@@ -1,67 +1,33 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cock: migrate to pyproject
-Date: Mon, 08 Jun 2026 13:05:45 +0000
-Message-ID: <529519.c4649267006@nixpkgs.nixlore.dev>
-In-Reply-To: <529519@nixpkgs.nixlore.dev>
-References: <529519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] licomp-toolkit: init at 0.5.20
+Date: Mon, 08 Jun 2026 13:05:46 +0000
+Message-ID: <529429.rc3373401252@nixpkgs.nixlore.dev>
+In-Reply-To: <529429.rc3371806726@nixpkgs.nixlore.dev>
+References: <529429@nixpkgs.nixlore.dev> <529429.rc3371806726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529519#issuecomment-4649267006
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429#discussion_r3373401252
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/foss-flame/default.nix b/pkgs/development/python-modules/foss-flame/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  spdx-license-list,
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "foss-flame";
+> +  version = "0.21.8";
+> +  __structuredAttrs = true;
+> +  pyproject = true;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+`nix-init` put `__structuredAttrs` there and I don't have a personal preference, so I prefer that we keep it as-is. Also, there is no consensus around where to put it AFAIK, so according to the [contribution guildeline](https://github.com/NixOS/nixpkgs/blob/4ed9d7b68ad32782aa59de145067bf8209371ed7/CONTRIBUTING.md#syntax):
 
-Command: `nixpkgs-review pr 529519`
-Commit: [`517c548186f088431cba35107df4a1ee2dfc871f`](https://github.com/NixOS/nixpkgs/commit/517c548186f088431cba35107df4a1ee2dfc871f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/517c548186f088431cba35107df4a1ee2dfc871f..pull/529519/head))
-Merge: [`5b6b4f499cc623b5b95fe5852a8d50806d277d8b`](https://github.com/NixOS/nixpkgs/commit/5b6b4f499cc623b5b95fe5852a8d50806d277d8b)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27139233907
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- patray
-- patray.dist
-- python313Packages.cock
-- python313Packages.cock.dist
-- python314Packages.cock
-- python314Packages.cock.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- patray
-- patray.dist
-- python313Packages.cock
-- python313Packages.cock.dist
-- python314Packages.cock
-- python314Packages.cock.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.cock
-- python313Packages.cock.dist
-- python314Packages.cock
-- python314Packages.cock.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.cock
-- python313Packages.cock.dist
-- python314Packages.cock
-- python314Packages.cock.dist
+> - Any style choices not covered here but that can be expressed as general rules should be left at the discretion of the authors of changes and _not_ commented in reviews.
+>   The purpose of this is:
+>    - to avoid churn as contributors with different style preferences undo each other's changes,
+>    - to ensure that style rules are written down and consistent (and can thus be followed when authoring changes, reducing review cycles),
+>    - and to encourage reviews to focus on more impactful considerations.
