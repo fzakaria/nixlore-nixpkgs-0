@@ -1,13 +1,13 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dovecot: add mysql-config dependency
-Date: Sun, 07 Jun 2026 23:17:41 +0000
-Message-ID: <498421.rc3370258214@nixpkgs.nixlore.dev>
-In-Reply-To: <498421.patch.6316ae4c30ec@nixpkgs.nixlore.dev>
-References: <498421@nixpkgs.nixlore.dev> <498421.patch.6316ae4c30ec@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2026 05:55:44 +0000
+Message-ID: <498421.rc3371074864@nixpkgs.nixlore.dev>
+In-Reply-To: <498421.rc3370258214@nixpkgs.nixlore.dev>
+References: <498421@nixpkgs.nixlore.dev> <498421.rc3370258214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498421#discussion_r3370258214
-X-GitHub-Login: n0099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498421#discussion_r3371074864
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +    fi
 > +  '';
 
-Should we replace all occurs of manually passing `libmysqlclient` to `{C,LD}FLAGS`: https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20%2F-(I%7CL)%5C%24%5C%7B.*libmysqlclient%2F&type=code with this `fake-mysql-config` in `nativeBuildInputs`?
+I do not think so.
+
+The reason that this `fake-mysql-config` is needed is two-fold:
+1. 'dovecot' 2.3 explicitly requires `mysql_config`; replacing it with manually specified flags would require patching the `configure` file[^1].
+2. The way that `libmysqlclient` is built/packaged means that when building in a cross environment, `mysql_config` emits build instead of host library paths.
+
+[^1]: This was my first approach, but a prior reviewer suggested using the fake script instead.
+
+For the packages listed in the search results, such as `cppdb`, `mysql_config` is not used, so explicitly setting the linker flag is sufficient. Because `libmysqlclient` is in `buildInputs`, the correct architecture-specific paths are provided during cross-compilation.
+
+The only package in the list that I am uncertain of is `rPackages.RMySQL`.
