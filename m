@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove rb2k
-Date: Mon, 08 Jun 2026 15:50:23 +0000
-Message-ID: <529510.merged.1780933823@nixpkgs.nixlore.dev>
-In-Reply-To: <529510@nixpkgs.nixlore.dev>
-References: <529510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.px68k: init at 0-unstable-2026-04-20
+Date: Mon, 08 Jun 2026 15:57:54 +0000
+Message-ID: <529325.c4650851429@nixpkgs.nixlore.dev>
+In-Reply-To: <529325@nixpkgs.nixlore.dev>
+References: <529325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529510
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529325#issuecomment-4650851429
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32fae6a7c4fc8528d9fd72b9883798af24dbcb45.
+gotta squash the commits, packages are supposed to be added in one commit each
