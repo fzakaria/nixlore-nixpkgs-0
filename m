@@ -1,46 +1,46 @@
 From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mealie: update frontend via update script
-Date: Mon, 08 Jun 2026 12:14:29 +0000
-Message-ID: <529500.patch.fb1c6281910f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mealie: 3.16.0 -> 3.19.2
+Date: Mon, 08 Jun 2026 12:14:30 +0000
+Message-ID: <529500.patch.6c1076f48007@nixpkgs.nixlore.dev>
 In-Reply-To: <529500@nixpkgs.nixlore.dev>
 References: <529500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529500/commits/fb1c6281910f6d96d823f85c5ea6d3b5f5b1e42a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529500/commits/6c1076f48007fd119ab5e558eeb67adf4b984ab4
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/mealie/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/me/mealie/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
-index 5fd9680be008..2091aa86aa65 100644
+index 2091aa86aa65..ffcf70e2763f 100644
 --- a/pkgs/by-name/me/mealie/package.nix
 +++ b/pkgs/by-name/me/mealie/package.nix
-@@ -183,7 +183,7 @@ pythonpkgs.buildPythonApplication (finalAttrs: {
+@@ -19,12 +19,12 @@
+ }:
  
-       makeWrapper ${start_script} $out/bin/mealie \
-         --set PYTHONPATH "$out/${python.sitePackages}:${pythonpkgs.makePythonPath finalAttrs.passthru.dependencies}" \
--        --set STATIC_FILES "${frontend}"
-+        --set STATIC_FILES "${finalAttrs.passthru.frontend}"
+ let
+-  version = "3.16.0";
++  version = "3.19.2";
+   src = fetchFromGitHub {
+     owner = "mealie-recipes";
+     repo = "mealie";
+     tag = "v${version}";
+-    hash = "sha256-DUwLCe221MQb6AEYNxNDWXoaEdf9q/dNklOXJncnnJ4=";
++    hash = "sha256-OH48XiOoaIdVCl5tm22OaI5UKKlhj8b0uVsGlgsjx6I=";
+   };
  
-       makeWrapper ${init_db} $out/libexec/init_db \
-         --set PYTHONPATH "$out/${python.sitePackages}:${pythonpkgs.makePythonPath finalAttrs.passthru.dependencies}" \
-@@ -206,7 +206,13 @@ pythonpkgs.buildPythonApplication (finalAttrs: {
-   ];
+   frontend = stdenv.mkDerivation {
+@@ -36,7 +36,7 @@ let
  
-   passthru = {
--    updateScript = nix-update-script { };
-+    inherit frontend;
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "-s"
-+        "frontend"
-+      ];
-+    };
-     tests = {
-       inherit (nixosTests) mealie;
+     yarnOfflineCache = fetchYarnDeps {
+       yarnLock = "${src}/frontend/yarn.lock";
+-      hash = "sha256-F1dhdBHfT9N1Ejk7WLyz2BbKlTPfqqEDNi7ZTL3phWY=";
++      hash = "sha256-q3dqJrzqEx0G3Q/EGhjVzBd6XTAn6cELfaqLJCD5kFs=";
      };
+ 
+     nativeBuildInputs = [
