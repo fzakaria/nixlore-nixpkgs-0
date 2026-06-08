@@ -1,40 +1,43 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "n4kama" <n4kama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leanify: 0.4.3-unstable-2025-12-12 -> 0.4.3-unstable-2026-06-05
-Date: Mon, 08 Jun 2026 21:35:08 +0000
-Message-ID: <529677.patch.00e5cee4a58a@nixpkgs.nixlore.dev>
-In-Reply-To: <529677@nixpkgs.nixlore.dev>
-References: <529677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pinentry_mac: 1.1.1.1 -> 1.3.1.1
+Date: Mon, 08 Jun 2026 21:35:11 +0000
+Message-ID: <529678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529677/commits/00e5cee4a58a31c63a26a12542d644263e6def0f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529678
+X-GitHub-Login: n4kama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aa5bfc912568458c8bf879ebfaf8e5e8856e700c)
----
- pkgs/by-name/le/leanify/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Updates `pinentry_mac` from 1.1.1.1 to the latest GPGTools release, [v1.3.1.1](https://github.com/GPGTools/pinentry/releases/tag/v1.3.1.1), and adds myself as maintainer of this previously-unmaintained package.
 
-diff --git a/pkgs/by-name/le/leanify/package.nix b/pkgs/by-name/le/leanify/package.nix
-index 9e7bed6792ec..9a8c142fe30c 100644
---- a/pkgs/by-name/le/leanify/package.nix
-+++ b/pkgs/by-name/le/leanify/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation {
-   pname = "leanify";
--  version = "0.4.3-unstable-2025-12-12";
-+  version = "0.4.3-unstable-2026-06-05";
- 
-   src = fetchFromGitHub {
-     owner = "JayXon";
-     repo = "Leanify";
--    rev = "d2ba1671056e022623e8445f5700670bc05204bf";
--    hash = "sha256-MXQnJyA6z01lodes6CINV7mzbRr6GnZaMAsjloGJzeg=";
-+    rev = "dc557c4027fc8a7479c4a71506c75c98ea8829f9";
-+    hash = "sha256-jyz0F0mY4z0lFA5a1ibJKHYKb35MvuVhFct2Him/my8=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+Two notes for reviewers:
+
+- The `gpg-error.m4` bundled in the 1.3.1.1 source is too old to locate `libgpg-error` via `gpgrt-config` (it only finds the now-deprecated `gpg-error-config` stub), which breaks `configure`. Fixed in `postPatch` by copying the updated macro from `libgpg-error`'s dev output — mirroring the existing `libassuan.m4` workaround already in the file.
+- The `macosx/*.xib` UI sources are byte-identical between v1.1.1.1 and v1.3.1.1, so the pregenerated `.nib` files are intentionally kept as-is; no Xcode/`ibtool` regeneration was needed (the package's `updateScript` would normally regenerate them on a Mac with Xcode).
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529678
+base-commit: 5b40b62125f71f9a8c36c064239a183fffdae493
