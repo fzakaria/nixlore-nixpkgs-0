@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ppom" <38916722+ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] peertube: 8.1.5 -> 8.1.8
-Date: Mon, 08 Jun 2026 21:02:26 +0000
-Message-ID: <529661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] peertube: 8.1.5 -> 8.1.8
+Date: Mon, 08 Jun 2026 21:02:27 +0000
+Message-ID: <529661.patch.e0e0bed0f5a1@nixpkgs.nixlore.dev>
+In-Reply-To: <529661@nixpkgs.nixlore.dev>
+References: <529661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529661/commits/e0e0bed0f5a1c1b76c19f2eac2e38fcd57c6b46b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523443.
+Important security fix
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9b6d76a89fb81efeda685f892992519e562323de)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529661
-base-commit: cc6d320410729c566e6d10fe1b7903e74accd78e
+ pkgs/by-name/pe/peertube/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pe/peertube/package.nix b/pkgs/by-name/pe/peertube/package.nix
+index eb1285cc4242..dcc6bac700ac 100644
+--- a/pkgs/by-name/pe/peertube/package.nix
++++ b/pkgs/by-name/pe/peertube/package.nix
+@@ -21,13 +21,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "peertube";
+-  version = "8.1.5";
++  version = "8.1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "Chocobozzz";
+     repo = "PeerTube";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-vLKjTn8tdHb/DUHj/w3ovXmRNzD8CMSKCaPleW+i7Tc=";
++    hash = "sha256-Ei7MgEyHDJyLXnjI8mT7S7pLno+pTmFWZHc6oEZaTcM=";
+   };
+ 
+   outputs = [
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+     fetcherVersion = 3;
+-    hash = "sha256-gvjk4OmKR6W/nllUCSaiX/lVXJSac9r04xr7fNiBftI=";
++    hash = "sha256-fQ0FyBPZ3v3lCSoWYz1ccbOSrfgnzwQvOyE7Dp3ZGRY=";
+   };
+ 
+   nativeBuildInputs = [
