@@ -1,15 +1,27 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: enable __structuredAttrs
-Date: Mon, 08 Jun 2026 15:48:34 +0000
-Message-ID: <528753.c4650763864@nixpkgs.nixlore.dev>
-In-Reply-To: <528753@nixpkgs.nixlore.dev>
-References: <528753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/llama-cpp: switch to RFC42-style settings
+Date: Mon, 08 Jun 2026 15:49:05 +0000
+Message-ID: <528626.rc3374560351@nixpkgs.nixlore.dev>
+In-Reply-To: <528626.patch.260d1c6c8158@nixpkgs.nixlore.dev>
+References: <528626@nixpkgs.nixlore.dev> <528626.patch.260d1c6c8158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528753#issuecomment-4650763864
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528626#discussion_r3374560351
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running `nixpkgs-review` (in progress), there is an error building SIRIUS, due to a timeout while running a test.
+> diff --git a/nixos/modules/services/misc/llama-cpp.nix b/nixos/modules/services/misc/llama-cpp.nix
+> @@ -2,168 +2,156 @@
+> [...]
+> +      description = "llama.cpp HTTP server";
+> +      wants = [ "network.target" ];
+>        after = [ "network.target" ];
+>        wantedBy = [ "multi-user.target" ];
+> 
+>        serviceConfig = {
+> -        Type = "idle";
+> -        KillSignal = "SIGINT";
+
+FYI incase this wasn't intentional.  This was removed, the default will be SIGTERM.  I forget why I set this to SIGINT, so I don't care if it changes.
