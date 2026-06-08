@@ -1,15 +1,15 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] cargo-mutants: 27.0.0 -> 27.1.0
-Date: Mon, 08 Jun 2026 17:26:34 +0000
-Message-ID: <529173.closed.1780939594@nixpkgs.nixlore.dev>
-In-Reply-To: <529173@nixpkgs.nixlore.dev>
-References: <529173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pgrok: remove myself from maintainers
+Date: Mon, 08 Jun 2026 17:40:31 +0000
+Message-ID: <529461.c4651730912@nixpkgs.nixlore.dev>
+In-Reply-To: <529461@nixpkgs.nixlore.dev>
+References: <529461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529173
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529461#issuecomment-4651730912
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Happy to do that. Do you want to do add me in the same PR or should i open one myself?
