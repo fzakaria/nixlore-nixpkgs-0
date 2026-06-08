@@ -1,30 +1,29 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.px68k: init at 0-unstable-2026-04-20
-Date: Mon, 08 Jun 2026 15:30:13 +0000
-Message-ID: <529325.rc3374439138@nixpkgs.nixlore.dev>
-In-Reply-To: <529325.r4450972609@nixpkgs.nixlore.dev>
-References: <529325@nixpkgs.nixlore.dev> <529325.r4450972609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpunit: 13.1.13 -> 13.2.0
+Date: Mon, 08 Jun 2026 15:33:26 +0000
+Message-ID: <529345.c4650630966@nixpkgs.nixlore.dev>
+In-Reply-To: <529345@nixpkgs.nixlore.dev>
+References: <529345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529325#discussion_r3374439138
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529345#issuecomment-4650630966
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/libretro/cores/px86k.nix b/pkgs/applications/emulators/libretro/cores/px86k.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  };
-> +
-> +  makefile = "Makefile";
-> +
-> +  meta = {
-> +    description = "Portable SHARP X68000 Emulator for Libretro";
-> +    homepage = "https://github.com/libretro/px68k-libretro";
-> +    license = lib.licenses.gpl2;
+@patka-123 wants to merge this PR.
 
-given there's both GPL-2.0-only and GPL-2.0-or-later content, should be 
-```suggestion
-    license = lib.licenses.gpl2Only;
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
