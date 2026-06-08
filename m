@@ -1,17 +1,27 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdf: build with zopfli support
-Date: Mon, 08 Jun 2026 12:57:08 +0000
-Message-ID: <529515.r4449648607@nixpkgs.nixlore.dev>
-In-Reply-To: <529515@nixpkgs.nixlore.dev>
-References: <529515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] licomp-toolkit: init at 0.5.20
+Date: Mon, 08 Jun 2026 12:57:22 +0000
+Message-ID: <529429.rc3373349104@nixpkgs.nixlore.dev>
+In-Reply-To: <529429.rc3371814403@nixpkgs.nixlore.dev>
+References: <529429@nixpkgs.nixlore.dev> <529429.rc3371814403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529515#pullrequestreview-4449648607
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429#discussion_r3373349104
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 2459 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> diff --git a/pkgs/development/python-modules/foss-flame/default.nix b/pkgs/development/python-modules/foss-flame/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  dependencies = [
+> +    jsonschema
+> +    license-expression
+> +    osadl-matrix
+> +    pyyaml
+> +    spdx-license-list
+> +  ];
+> +
+
+I tried to enable them, but I had issues. I'll try again.
