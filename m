@@ -1,65 +1,24 @@
-From: "teto" <886074+teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-matchup: run tests
-Date: Mon, 08 Jun 2026 14:16:42 +0000
-Message-ID: <529543.patch.433a1d63b3cc@nixpkgs.nixlore.dev>
-In-Reply-To: <529543@nixpkgs.nixlore.dev>
-References: <529543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] spaceship-prompt: 4.22.1 -> 4.22.3
+Date: Mon, 08 Jun 2026 14:20:25 +0000
+Message-ID: <529544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529543/commits/433a1d63b3cc3314cf36e56304f7a6b6ea97cdb6
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529544
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally we would test nvim-treesitter as well but dont want to get into
-it right now
----
- .../editors/vim/plugins/overrides.nix         | 27 +++++++++++++++++++
- 1 file changed, 27 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #519791.
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 93d5479dd182..cbda808399a8 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -134,6 +134,7 @@
-   tree-sitter,
-   # fugit2-nvim
-   gpgme,
-+  writableTmpDirAsHomeHook,
- }:
- self: super:
- let
-@@ -5316,6 +5317,32 @@ assertNoAdditions {
-     };
-   });
- 
-+  vim-matchup = super.vim-matchup.overrideAttrs {
-+    doCheck = true;
-+
-+    nativeCheckInputs = [
-+      neovim-unwrapped
-+    ];
-+
-+    checkInputs = [
-+      self.vader-vim
-+      writableTmpDirAsHomeHook
-+    ];
-+
-+    checkPhase = ''
-+      runHook preCheck
-+
-+      export TESTS_ENABLE_TREESITTER=1
-+      ln -s ${self.vader-vim} test/vader/vader.vim
-+
-+      for testdir in test/new/test-*; do
-+        make -C "$testdir" MYVIM="nvim --headless"
-+      done
-+
-+      runHook postCheck
-+    '';
-+  };
-+
-   vim-mediawiki-editor = super.vim-mediawiki-editor.overrideAttrs (old: {
-     passthru = old.passthru // {
-       python3Dependencies = ps: [ ps.mwclient ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529544
+base-commit: a3f7376414426c7f149020f7b9b9f515c97f9ba4
