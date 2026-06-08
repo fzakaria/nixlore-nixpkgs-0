@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bngblaster: 0.9.34 -> 0.9.38
-Date: Mon, 08 Jun 2026 21:35:36 +0000
-Message-ID: <529679.patch.bc982371e448@nixpkgs.nixlore.dev>
-In-Reply-To: <529679@nixpkgs.nixlore.dev>
-References: <529679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinentry_mac: 1.1.1.1 -> 1.3.1.1
+Date: Mon, 08 Jun 2026 21:40:13 +0000
+Message-ID: <529678.r4453625379@nixpkgs.nixlore.dev>
+In-Reply-To: <529678@nixpkgs.nixlore.dev>
+References: <529678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529679/commits/bc982371e44833b119a28d7c9b957669776a010e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529678#pullrequestreview-4453625379
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bn/bngblaster/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bn/bngblaster/package.nix b/pkgs/by-name/bn/bngblaster/package.nix
-index 959259c557ad..2f6b5fc7754f 100644
---- a/pkgs/by-name/bn/bngblaster/package.nix
-+++ b/pkgs/by-name/bn/bngblaster/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bngblaster";
--  version = "0.9.34";
-+  version = "0.9.38";
- 
-   src = fetchFromGitHub {
-     owner = "rtbrick";
-     repo = "bngblaster";
-     rev = finalAttrs.version;
--    hash = "sha256-XkJyNybA0/zjYaz5S1yr6IOVnBOqdXcqRu7bCGpv3CA=";
-+    hash = "sha256-fz/hS47pCw01dRF7DaPpnZMv2QQBD1hgES4eVGXe/LI=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+The PR's base branch is set to `master`, and this PR causes 696 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
