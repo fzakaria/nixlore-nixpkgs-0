@@ -1,27 +1,17 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] digikam: 9.0.0 -> 9.1.0
-Date: Mon, 08 Jun 2026 18:19:05 +0000
-Message-ID: <529615.c4652062777@nixpkgs.nixlore.dev>
-In-Reply-To: <529615@nixpkgs.nixlore.dev>
-References: <529615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umap: switch to finalAttrs, add strictDeps and structuredAttrs, add umapDeps to fix eval
+Date: Mon, 08 Jun 2026 18:19:33 +0000
+Message-ID: <529600.r4452262231@nixpkgs.nixlore.dev>
+In-Reply-To: <529600@nixpkgs.nixlore.dev>
+References: <529600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529615#issuecomment-4652062777
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529600#pullrequestreview-4452262231
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `3bf742ccb0336447c15e1bb6fddf882ff89afff9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- digikam
+Reviewed-by: jcollie <jcollie@users.noreply.github.com>
