@@ -1,18 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinentry_mac: 1.1.1.1 -> 1.3.1.1
-Date: Mon, 08 Jun 2026 21:40:13 +0000
-Message-ID: <529678.r4453625379@nixpkgs.nixlore.dev>
-In-Reply-To: <529678@nixpkgs.nixlore.dev>
-References: <529678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] leanify: 0.4.3-unstable-2025-12-12 -> 0.4.3-unstable-2026-06-05
+Date: Mon, 08 Jun 2026 21:40:45 +0000
+Message-ID: <529677.c4653794765@nixpkgs.nixlore.dev>
+In-Reply-To: <529677@nixpkgs.nixlore.dev>
+References: <529677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529678#pullrequestreview-4453625379
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529677#issuecomment-4653794765
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 696 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+We can finally backport this.
+
+@NixOS/nixpkgs-merge-bot merge
