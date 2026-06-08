@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.72.1 -> 0.72.2
-Date: Mon, 08 Jun 2026 07:52:17 +0000
-Message-ID: <529420.merged.1780905137@nixpkgs.nixlore.dev>
-In-Reply-To: <529420@nixpkgs.nixlore.dev>
-References: <529420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netwatch: 0.25.4 -> 0.25.5
+Date: Mon, 08 Jun 2026 07:54:10 +0000
+Message-ID: <529376.c4646534991@nixpkgs.nixlore.dev>
+In-Reply-To: <529376@nixpkgs.nixlore.dev>
+References: <529376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529420
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529376#issuecomment-4646534991
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb72a931f186d68fd17538188f1e651b55922154.
+@NixOS/nixpkgs-merge-bot merge
