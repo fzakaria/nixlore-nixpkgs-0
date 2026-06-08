@@ -1,48 +1,70 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin{,-web}: 10.11.10 -> 10.11.11
-Date: Mon, 08 Jun 2026 08:35:36 +0000
-Message-ID: <529432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin{,-web}: 10.11.10 -> 10.11.11
+Date: Mon, 08 Jun 2026 08:35:37 +0000
+Message-ID: <529432.patch.9a65460a9039@nixpkgs.nixlore.dev>
+In-Reply-To: <529432@nixpkgs.nixlore.dev>
+References: <529432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529432/commits/9a65460a903916dd3a970e843fa8065e13356f14
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529432
-base-commit: 6115d635effba217cd496311faac646d808e5222
+ pkgs/by-name/je/jellyfin-web/package.nix | 6 +++---
+ pkgs/by-name/je/jellyfin/package.nix     | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/je/jellyfin-web/package.nix b/pkgs/by-name/je/jellyfin-web/package.nix
+index 9a3cdc75d5f3..29f64fc61ab8 100644
+--- a/pkgs/by-name/je/jellyfin-web/package.nix
++++ b/pkgs/by-name/je/jellyfin-web/package.nix
+@@ -13,7 +13,7 @@
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "jellyfin-web";
+-  version = "10.11.10";
++  version = "10.11.11";
+ 
+   src =
+     assert finalAttrs.version == jellyfin.version;
+@@ -21,7 +21,7 @@ buildNpmPackage (finalAttrs: {
+       owner = "jellyfin";
+       repo = "jellyfin-web";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-fSpzF6Arx0JfL9fuQHjzf3m82XZR2BZkV0lA37L4DN4=";
++      hash = "sha256-3Gyg0eSbOXO0wgdgzuOtD8nDmSM37z7Bc0fKcbo9ffA=";
+     };
+ 
+   nodejs = nodejs_22;
+@@ -31,7 +31,7 @@ buildNpmPackage (finalAttrs: {
+       --replace-fail "git describe --always --dirty" "echo ${finalAttrs.src.rev}"
+   '';
+ 
+-  npmDepsHash = "sha256-DCFgivbZrDufRaB+4PeFxO6ISbEM9lXhXmlzc/5GbVU=";
++  npmDepsHash = "sha256-4kZo50xY/SvjpHToeIt0E91yeM7ab6Q6XtBMU5zSrF4=";
+ 
+   preBuild = ''
+     # using sass-embedded fails at executing node_modules/sass-embedded-linux-x64/dart-sass/src/dart
+diff --git a/pkgs/by-name/je/jellyfin/package.nix b/pkgs/by-name/je/jellyfin/package.nix
+index 89353c557a47..15505b3a49a6 100644
+--- a/pkgs/by-name/je/jellyfin/package.nix
++++ b/pkgs/by-name/je/jellyfin/package.nix
+@@ -14,13 +14,13 @@
+ 
+ buildDotnetModule (finalAttrs: {
+   pname = "jellyfin";
+-  version = "10.11.10"; # ensure that jellyfin-web has matching version
++  version = "10.11.11"; # ensure that jellyfin-web has matching version
+ 
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bad532F8Ln5Y3TV4x5c7mgsiI+ZJGTZoahuSZhefMvQ=";
++    hash = "sha256-HCs4ZsutVoVH+bBZANjpPeMyV8e63Yemjg9DSr0R9zg=";
+   };
+ 
+   propagatedBuildInputs = [ sqlite ];
