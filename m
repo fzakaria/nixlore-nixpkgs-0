@@ -1,17 +1,15 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-switch: 3.15.0 -> 3.16.1
-Date: Mon, 08 Jun 2026 08:07:37 +0000
-Message-ID: <529352.r4447585428@nixpkgs.nixlore.dev>
-In-Reply-To: <529352@nixpkgs.nixlore.dev>
-References: <529352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 4.6.0 -> 4.6.1
+Date: Mon, 08 Jun 2026 08:08:00 +0000
+Message-ID: <529321.merged.1780906080@nixpkgs.nixlore.dev>
+In-Reply-To: <529321@nixpkgs.nixlore.dev>
+References: <529321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529352#pullrequestreview-4447585428
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529321
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: imcvampire <imcvampire@users.noreply.github.com>
+Merged into master as f1de726c65460757ab6d48da6ed626df1810b703.
