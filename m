@@ -1,12 +1,12 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] {python3Packages.,}foss-flame: init at 0.21.8
-Date: Mon, 08 Jun 2026 08:22:17 +0000
-Message-ID: <529429.patch.e65518d7b343@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] python3Packages.licomp: init at 0.5.22
+Date: Mon, 08 Jun 2026 08:22:18 +0000
+Message-ID: <529429.patch.ca1f3b250fbb@nixpkgs.nixlore.dev>
 In-Reply-To: <529429@nixpkgs.nixlore.dev>
 References: <529429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429/commits/e65518d7b343e2071d41972089b41e7e4ad3318f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429/commits/ca1f3b250fbbd58aa60dfd1ff425e18f8fe4cc33
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,108 +14,68 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-By: nix-init
 ---
- pkgs/by-name/fo/foss-flame/package.nix        |  3 +
- .../python-modules/foss-flame/default.nix     | 86 +++++++++++++++++++
+ .../python-modules/licomp/default.nix         | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 91 insertions(+)
- create mode 100644 pkgs/by-name/fo/foss-flame/package.nix
- create mode 100644 pkgs/development/python-modules/foss-flame/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/licomp/default.nix
 
-diff --git a/pkgs/by-name/fo/foss-flame/package.nix b/pkgs/by-name/fo/foss-flame/package.nix
+diff --git a/pkgs/development/python-modules/licomp/default.nix b/pkgs/development/python-modules/licomp/default.nix
 new file mode 100644
-index 000000000000..9948ec41f3e6
+index 000000000000..961ed68edb69
 --- /dev/null
-+++ b/pkgs/by-name/fo/foss-flame/package.nix
-@@ -0,0 +1,3 @@
-+{ python3Packages }:
-+
-+python3Packages.toPythonApplication python3Packages.foss-flame
-diff --git a/pkgs/development/python-modules/foss-flame/default.nix b/pkgs/development/python-modules/foss-flame/default.nix
-new file mode 100644
-index 000000000000..e5d125716872
---- /dev/null
-+++ b/pkgs/development/python-modules/foss-flame/default.nix
-@@ -0,0 +1,86 @@
++++ b/pkgs/development/python-modules/licomp/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchFromGitea,
 +
 +  # build-system
 +  setuptools,
 +
 +  # dependencies
-+  jsonschema,
-+  license-expression,
-+  osadl-matrix,
 +  pyyaml,
-+  spdx-license-list,
 +
 +  # tests
 +  pytestCheckHook,
++  jsonschema,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "foss-flame";
-+  version = "0.21.8";
-+  __structuredAttrs = true;
++  pname = "licomp";
++  version = "0.5.22";
 +  pyproject = true;
++  __structuredAttrs = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "hesa";
-+    repo = "foss-licenses";
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "software-compliance-org";
++    repo = "licomp";
 +    tag = finalAttrs.version;
-+    hash = "sha256-vtiwY5l9zlNKQdoO3NSOG+9U1chqD5tvzBE20xSnGPA=";
-+    postFetch = ''
-+      # We have `CONSIDERATIONS.md` and `considerations.md` with almost the
-+      # same contents, but because Darwin is case-insensitive, having both
-+      # files results in a conflict, and therefore different source hashes than
-+      # other platforms.
-+      find $out -iname "considerations.md" -delete
-+    '';
++    hash = "sha256-yZZfWinXdMmF/FQQ3+MwHRypK5Xz2EEMruJLCAtl/6Q=";
 +  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/python";
 +
 +  build-system = [
 +    setuptools
 +  ];
 +
 +  dependencies = [
-+    jsonschema
-+    license-expression
-+    osadl-matrix
 +    pyyaml
-+    spdx-license-list
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    jsonschema
 +  ];
-+
-+  # Upstream setup.cfg has addopts, requiring pytest-{cov,forked,random-order}.
-+  # Clearing it is simpler than replicating those plugins, especially since
-+  # they only affect how tests run.
-+  pytestFlags = [
-+    "--override-ini=addopts="
-+  ];
-+
-+  preCheck = ''
-+    ln -s ../tests .
-+  '';
 +
 +  pythonImportsCheck = [
-+    "flame"
++    "licomp"
 +  ];
 +
 +  meta = {
-+    description = "License meta data: data and python module/cli";
-+    homepage = "https://github.com/hesa/foss-licenses";
-+    changelog = "https://github.com/hesa/foss-licenses/releases/tag/${finalAttrs.src.tag}";
-+    mainProgram = "flame";
++    description = "License Compatibility - Generalised API for use in license compatibility";
++    homepage = "https://codeberg.org/software-compliance-org/licomp";
 +    license = with lib.licenses; [
-+      bsd2
-+      cc-by-40
 +      gpl3Plus
 +    ];
 +    maintainers = with lib.maintainers; [ eljamm ];
@@ -123,15 +83,15 @@ index 000000000000..e5d125716872
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4323712b78d8..8ee5bf59d131 100644
+index 8ee5bf59d131..fd7c76d9e1d2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5964,6 +5964,8 @@ self: super: with self; {
+@@ -9059,6 +9059,8 @@ self: super: with self; {
  
-   fortune = callPackage ../development/python-modules/fortune { };
+   license-expression = callPackage ../development/python-modules/license-expression { };
  
-+  foss-flame = callPackage ../development/python-modules/foss-flame { };
++  licomp = callPackage ../development/python-modules/licomp { };
 +
-   foundationdb = callPackage ../development/python-modules/foundationdb {
-     inherit (pkgs) foundationdb;
-   };
+   lida = callPackage ../development/python-modules/lida { };
+ 
+   lief = (toPythonModule (pkgs.lief.override { python3 = python; })).py;
