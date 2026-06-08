@@ -1,19 +1,17 @@
-From: "rseichter" <rseichter@users.noreply.github.com>
+From: "FelixLusseau" <FelixLusseau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ollama 0.30.5 (Darwin)
-Date: Mon, 08 Jun 2026 19:41:31 +0000
-Message-ID: <529280.c4652780840@nixpkgs.nixlore.dev>
-In-Reply-To: <529280@nixpkgs.nixlore.dev>
-References: <529280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deezer-desktop: 7.1.220 -> 7.1.230
+Date: Mon, 08 Jun 2026 19:44:02 +0000
+Message-ID: <529353.r4452889425@nixpkgs.nixlore.dev>
+In-Reply-To: <529353@nixpkgs.nixlore.dev>
+References: <529353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529280#issuecomment-4652780840
-X-GitHub-Login: rseichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529353#pullrequestreview-4452889425
+X-GitHub-Login: FelixLusseau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak That was quick, thank you!
+Approved.
 
-As for the CI process: Obtaining information via the [Hydra Web UI](https://hydra.nixos.org/) was impaired yet again. Searching for the simple substring "ollama" only resulted in HTTP code 500 due to database access timeouts, for several attempts spread over 15-ish minutes, until I got lucky. I take this as an indicator of Hydra being under high stresses. Package maintainers and end users alike suffer the fallout.  No PM is at fault, and I appreciate your work!
-
-Also, it is called the unstable branch for a reason, after all, and hence I expect breakages to happen. I typically revert the offending package.nix to an earlier commit in a personal branch of mine and move on to checking/creating a GitHub issue as necessary. No sweat. Hydra however is obviously sweating a lot. 😬
+Reviewed-by: FelixLusseau <FelixLusseau@users.noreply.github.com>
