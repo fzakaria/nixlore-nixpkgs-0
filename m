@@ -1,27 +1,29 @@
 From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prototools: init at 0.2.0
-Date: Mon, 08 Jun 2026 13:36:36 +0000
-Message-ID: <525997.rc3373608651@nixpkgs.nixlore.dev>
-In-Reply-To: <525997.rc3373014179@nixpkgs.nixlore.dev>
-References: <525997@nixpkgs.nixlore.dev> <525997.rc3373014179@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2026 13:38:42 +0000
+Message-ID: <525997.rc3373622182@nixpkgs.nixlore.dev>
+In-Reply-To: <525997.rc3373014222@nixpkgs.nixlore.dev>
+References: <525997@nixpkgs.nixlore.dev> <525997.rc3373014222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3373608651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3373622182
 X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/protoscan/default.nix b/pkgs/development/python-modules/protoscan/default.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/development/python-modules/prototext-codec/default.nix b/pkgs/development/python-modules/prototext-codec/default.nix
+> @@ -0,0 +1,109 @@
 > [...]
+> +    hash = "sha256-6lubcdqK5tm5pecnkID+xdiClvTyxKYQelFOUIwRb1o=";
+> +  };
 > +
-> +  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> +    installShellCompletion --cmd protoscan \
-> +      --bash <(_PROTOSCAN_COMPLETE=bash_source $out/bin/protoscan) \
-> +      --zsh  <(_PROTOSCAN_COMPLETE=zsh_source  $out/bin/protoscan) \
-> +      --fish <(_PROTOSCAN_COMPLETE=fish_source $out/bin/protoscan)
-> +    $out/bin/protoscan-gen-man $out/share/man/man1
-> +  '';
+> +  nativeBuildInputs = [
+> +    cargo
+> +    rustc
+> +    rustPlatform.cargoSetupHook
+> +    pkgs.protobuf # for protoc and WKT includes
 
-Added a comment to clarify that the directory is created by the generator.
+Arf, dropping pkgs here would actually break the build: in a buildPythonPackage scope, the plain protobuf argument resolves to python3Packages.protobuf (the Python library), not the C++ toolchain package that provides protoc.
+
+Using pkgs.protobuf explicitly is a correct pattern for this situation — see e.g. rerun-sdk and jaxlib in nixpkgs for precedent. I've added a comment to the code to make the intent clear.
