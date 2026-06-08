@@ -1,27 +1,22 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "mert-kurttutan" <mert-kurttutan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bindery: init at 1.17.0
-Date: Mon, 08 Jun 2026 21:30:49 +0000
-Message-ID: <529669.c4653727641@nixpkgs.nixlore.dev>
-In-Reply-To: <529669@nixpkgs.nixlore.dev>
-References: <529669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: Add mert-kurttutan
+Date: Mon, 08 Jun 2026 21:32:04 +0000
+Message-ID: <529635.c4653736595@nixpkgs.nixlore.dev>
+In-Reply-To: <529635@nixpkgs.nixlore.dev>
+References: <529635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529669#issuecomment-4653727641
-X-GitHub-Login: flyingpeakock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529635#issuecomment-4653736595
+X-GitHub-Login: mert-kurttutan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Based on this part from maintainers readme.md, I was under the impression that I was supposed put up a separate PR:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 529669`
-Commit: `0821280eed3c88cc85188a2e26c6807283da621d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bindery
+> How to become a maintainer
+> We encourage people who care about a package to assign themselves as a maintainer. Commit access to the Nixpkgs repository is not required for that.
+>
+> In order to do so, add yourself to the [maintainer-list.nix](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix), and then to the desired package's meta.maintainers list, and send a PR with the changes.
+>
+> If you're adding yourself as a maintainer as part of another PR (in which you become a maintainer of a package, for example), make your change to maintainer-list.nix in a separate commit titled maintainers: add <handle>.
