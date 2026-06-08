@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factoriolab: 3.20.0 -> 3.21.2
-Date: Mon, 08 Jun 2026 09:18:55 +0000
-Message-ID: <521311.merged.1780910335@nixpkgs.nixlore.dev>
-In-Reply-To: <521311@nixpkgs.nixlore.dev>
-References: <521311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: build and bundle lrclib-solver
+Date: Mon, 08 Jun 2026 14:49:34 +0000
+Message-ID: <521432.r4450636802@nixpkgs.nixlore.dev>
+In-Reply-To: <521432@nixpkgs.nixlore.dev>
+References: <521432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521311
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521432#pullrequestreview-4450636802
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa59e5748887fc6168db5cd1df89fe514027314c.
+Changes requested.
+
+Please rebase again and drop the redundant commits now that their respective PRs are merged. After that this is good to go.
