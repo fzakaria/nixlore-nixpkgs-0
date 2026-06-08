@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taproot-assets: 0.7.2 -> 0.8.0
-Date: Mon, 08 Jun 2026 12:08:28 +0000
-Message-ID: <529499.patch.a0fa2a24d5d1@nixpkgs.nixlore.dev>
-In-Reply-To: <529499@nixpkgs.nixlore.dev>
-References: <529499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stats: fix app bundle signing; 2.12.7 -> 3.0.3
+Date: Mon, 08 Jun 2026 12:09:08 +0000
+Message-ID: <529479.c4648819007@nixpkgs.nixlore.dev>
+In-Reply-To: <529479@nixpkgs.nixlore.dev>
+References: <529479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529499/commits/a0fa2a24d5d1cc43790999bcf768e3a1dc6920d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529479#issuecomment-4648819007
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taproot-assets/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/taproot-assets/package.nix b/pkgs/by-name/ta/taproot-assets/package.nix
-index f842eddb0227..bbd886bedd8b 100644
---- a/pkgs/by-name/ta/taproot-assets/package.nix
-+++ b/pkgs/by-name/ta/taproot-assets/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "taproot-assets";
--  version = "0.7.2";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "lightninglabs";
-     repo = "taproot-assets";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-HFWSO5h/hp/XGCQ9MEqwe++P12XPbxv878xcJhUZTpQ=";
-+    hash = "sha256-pgsorq+dWjGTkbdrHSIZm36S16xhcjvDCUin2bzcldc=";
-   };
- 
--  vendorHash = "sha256-sKyaj/PiNz0VbzWon4g5jIKcYAUdlXwBQwJoWEkMYsM=";
-+  vendorHash = "sha256-K8XwCRTj4UECZpVb8g7+6VAC4khTcnRrhPaKDXJvJCI=";
- 
-   subPackages = [
-     "cmd/tapcli"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 529479`
+Commit: [`2c0991ac75694483786074d9798440fc156388be`](https://github.com/NixOS/nixpkgs/commit/2c0991ac75694483786074d9798440fc156388be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c0991ac75694483786074d9798440fc156388be..pull/529479/head))
+Merge: [`1db7db768ece831cb91f7796da4bb19be9d7762f`](https://github.com/NixOS/nixpkgs/commit/1db7db768ece831cb91f7796da4bb19be9d7762f)
+
+Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/27136074419
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- stats
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- stats
