@@ -1,35 +1,68 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] licomp-toolkit: init at 0.5.20
-Date: Mon, 08 Jun 2026 13:45:39 +0000
-Message-ID: <529429.c4649611826@nixpkgs.nixlore.dev>
-In-Reply-To: <529429@nixpkgs.nixlore.dev>
-References: <529429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.praw: 7.8.1 -> 7.8.2
+Date: Mon, 08 Jun 2026 13:53:27 +0000
+Message-ID: <529380.c4649679779@nixpkgs.nixlore.dev>
+In-Reply-To: <529380@nixpkgs.nixlore.dev>
+References: <529380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429#issuecomment-4649611826
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529380#issuecomment-4649679779
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin build errors are from [dependency failures](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/27141084190/job/80106207239#step:6:3632):
-```
-error: Cannot build '/nix/store/dryx1pscyn48xr0v7bnq37lnqh2fhdip-python3.14-licomp-toolkit-0.5.20.drv'.
-       Reason: 2 dependencies failed.
-       Output paths:
-         /nix/store/01fkpnjr0pw82h6zhjpq71f73dkhc1yz-python3.14-licomp-toolkit-0.5.20
-         /nix/store/k12f3v9xf3f1f879k4iavri3kzjswqgf-python3.14-licomp-toolkit-0.5.20-dist
-error: Build failed due to failed dependency
-error: Cannot build '/nix/store/crpww12grwll133w9q33s5amcmk37x2i-env.drv'.
-       Reason: 6 dependencies failed.
-       Output paths:
-         /nix/store/alm74wz4q1vgg5nz0cskqzrwl8caz47y-env
-error: Build failed due to failed dependency
-error: Cannot build '/nix/store/r2hxfwjqpyz7fz5zr24gnn909szxakl5-review-shell.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/azx0w7dgqn7kmmrhdba16q30mdsx622c-review-shell
-error: Build failed due to failed dependency
-12 packages failed to build:
-foss-flame foss-flame.dist licomp-toolkit licomp-toolkit.dist python313Packages.licomp-oslc-handbook python313Packages.licomp-oslc-handbook.dist python314Packages.foss-flame python314Packages.foss-flame.dist python314Packages.licomp-oslc-handbook python314Packages.licomp-oslc-handbook.dist python314Packages.licomp-toolkit python314Packages.licomp-toolkit.dist
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529380`
+Commit: `29ddc603bda0cc2a830b0675f58670d57b66fa54`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 42 packages built:
+
+- aider-chat-full
+- aider-chat-with-help
+- alpaca
+- giara
+- open-webui
+- phonemizer (python313Packages.phonemizer)
+- py-wacz (python313Packages.wacz)
+- python313Packages.csvw
+- python313Packages.daft
+- python313Packages.frictionless
+- python313Packages.kokoro
+- python313Packages.langchain-huggingface
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llm-sentence-transformers
+- python313Packages.manifest-ml
+- python313Packages.misaki
+- python313Packages.pandera
+- python313Packages.praw
+- python313Packages.segments
+- python313Packages.sentence-transformers
+- python313Packages.sopel
+- python313Packages.svgdigitizer
+- python313Packages.txtai
+- python314Packages.csvw
+- python314Packages.frictionless
+- python314Packages.langchain-huggingface
+- python314Packages.llm-sentence-transformers
+- python314Packages.manifest-ml
+- python314Packages.misaki
+- python314Packages.pandera
+- python314Packages.phonemizer
+- python314Packages.praw
+- python314Packages.segments
+- python314Packages.sentence-transformers
+- python314Packages.sopel
+- python314Packages.svgdigitizer
+- python314Packages.txtai
+- python314Packages.wacz
+- tests.home-assistant-components.reddit
+- vectorcode
+- vimPlugins.vectorcode-nvim
+- visidata
