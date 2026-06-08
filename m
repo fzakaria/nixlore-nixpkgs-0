@@ -1,15 +1,15 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] qq: 2026-04-01 -> 2026-05-28
-Date: Mon, 08 Jun 2026 08:29:14 +0000
-Message-ID: <529386.merged.1780907354@nixpkgs.nixlore.dev>
-In-Reply-To: <529386@nixpkgs.nixlore.dev>
-References: <529386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.helium: 7.0.1 -> 7.0.2
+Date: Mon, 08 Jun 2026 08:31:03 +0000
+Message-ID: <529381.merged.1780907463@nixpkgs.nixlore.dev>
+In-Reply-To: <529381@nixpkgs.nixlore.dev>
+References: <529381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529381
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b1d735948e5ca778ca50a881be98db8333372972.
+Merged into master as 09987f2ee209aa6f3046fc286a36a72b33e5bb64.
