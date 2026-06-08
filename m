@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nodejs 20 EOL
-Date: Sun, 07 Jun 2026 22:40:47 +0000
-Message-ID: <515284.c4644315966@nixpkgs.nixlore.dev>
-In-Reply-To: <515284@nixpkgs.nixlore.dev>
-References: <515284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symphony: fix changelog url
+Date: Mon, 08 Jun 2026 02:56:34 +0000
+Message-ID: <515344.merged.1780887394@nixpkgs.nixlore.dev>
+In-Reply-To: <515344@nixpkgs.nixlore.dev>
+References: <515344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515284#issuecomment-4644315966
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515344
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dependency-track v5 released @e1mo, @xanderio
+Merged into master as 68fd179ccb44a18d44f450a6d13b6aac6796b72a.
