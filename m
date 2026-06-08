@@ -1,27 +1,20 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yacreader: 9.16.3 -> 10.0.0
-Date: Mon, 08 Jun 2026 14:58:34 +0000
-Message-ID: <527314.rc3374218761@nixpkgs.nixlore.dev>
-In-Reply-To: <527314.rc3369865332@nixpkgs.nixlore.dev>
-References: <527314@nixpkgs.nixlore.dev> <527314.rc3369865332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] portfolio: use minimal JRE and avoid double wrapping
+Date: Mon, 08 Jun 2026 19:44:48 +0000
+Message-ID: <527074.r4452894809@nixpkgs.nixlore.dev>
+In-Reply-To: <527074@nixpkgs.nixlore.dev>
+References: <527074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527314#discussion_r3374218761
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527074#pullrequestreview-4452894809
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yacreader/package.nix b/pkgs/by-name/ya/yacreader/package.nix
-> @@ -2,50 +2,88 @@
-> [...]
->    nativeBuildInputs = [
-> -    libsForQt5.qmake
-> -    libsForQt5.qttools # for translations
-> -    libsForQt5.wrapQtAppsHook
-> +    cmake
->      pkg-config
-> +    qtPackages.wrapQtAppsHook
-> +    breakpointHook
+Approved.
 
-oops, good catch
+the localization works now fine for me.
+The pipeline failures seem not to be related to this change.
+
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
