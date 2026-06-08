@@ -1,19 +1,17 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tdarr: add missing options, fix major propagation bug
-Date: Mon, 08 Jun 2026 01:37:01 +0000
-Message-ID: <506201.c4644795248@nixpkgs.nixlore.dev>
-In-Reply-To: <506201@nixpkgs.nixlore.dev>
-References: <506201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sure: init at 0.7.1
+Date: Mon, 08 Jun 2026 17:47:46 +0000
+Message-ID: <506299.c4651790249@nixpkgs.nixlore.dev>
+In-Reply-To: <506299@nixpkgs.nixlore.dev>
+References: <506299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506201#issuecomment-4644795248
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506299#issuecomment-4651790249
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Mistyttm by the way, what is "propation"? I can't find a definition anywhere and I'm intrigued. (Did you mean "propagation", perhaps?) 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Oh... Yes
-Lol
-Im not the greatest speller on the planet at times
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7043
