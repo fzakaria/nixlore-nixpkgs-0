@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zapzap: 6.5.0.0.1 -> 6.5.1
-Date: Mon, 08 Jun 2026 06:09:50 +0000
-Message-ID: <529400.patch.a28026df2708@nixpkgs.nixlore.dev>
-In-Reply-To: <529400@nixpkgs.nixlore.dev>
-References: <529400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.greatfet: 2025.0.0 -> 2026.0.0
+Date: Mon, 08 Jun 2026 06:12:47 +0000
+Message-ID: <529167.merged.1780899167@nixpkgs.nixlore.dev>
+In-Reply-To: <529167@nixpkgs.nixlore.dev>
+References: <529167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529400/commits/a28026df2708570bbfc410e21b3ef14b11f7f862
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529167
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zapzap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
-index e58289fcc58e..f151e271f559 100644
---- a/pkgs/by-name/za/zapzap/package.nix
-+++ b/pkgs/by-name/za/zapzap/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "zapzap";
--  version = "6.5.0.0.1";
-+  version = "6.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "rafatosta";
-     repo = "zapzap";
-     tag = finalAttrs.version;
--    hash = "sha256-rUIM7Mn4ctBr3kfwHHnr1a7tuPc5aKEJCnwfHe92thA=";
-+    hash = "sha256-elSMrH62oKZ2F6W9gkormdUi60u0r7Yy3AYOm47vGcE=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 96d3bf73c9bb466b1399d408c4a7ffcb53d862ee.
