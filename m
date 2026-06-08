@@ -1,21 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 50.4.0 -> 50.8.0
-Date: Mon, 08 Jun 2026 12:43:58 +0000
-Message-ID: <527522.r4449555343@nixpkgs.nixlore.dev>
-In-Reply-To: <527522@nixpkgs.nixlore.dev>
-References: <527522@nixpkgs.nixlore.dev>
+Subject: Re: netdata: no local dashboard
+Date: Mon, 08 Jun 2026 13:49:34 +0000
+Message-ID: <527521.c4649645203@nixpkgs.nixlore.dev>
+In-Reply-To: <527521@nixpkgs.nixlore.dev>
+References: <527521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527522#pullrequestreview-4449555343
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527521#issuecomment-4649645203
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This looks feasible based on the CMake files: https://github.com/search?q=repo%3Anetdata%2Fnetdata%20ENABLE_DASHBOARD&type=code.
 
-changelog: https://codeberg.org/valos/Komikku/releases/tag/v50.5.0
-
-Browsed a few mangas, LGTM.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Feel free to submit a PR that manually copies the dependency, following the approach used by the make target: https://github.com/netdata/netdata/blob/ecf85b536835edb20ab6a1c00449ab1f51872f6e/CMakeLists.txt#L4282-L4290.
