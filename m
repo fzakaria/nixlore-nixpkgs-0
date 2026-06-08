@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spruce: 1.35.5 -> 1.35.6
-Date: Mon, 08 Jun 2026 01:47:07 +0000
-Message-ID: <529348.patch.ecddab4232d1@nixpkgs.nixlore.dev>
-In-Reply-To: <529348@nixpkgs.nixlore.dev>
-References: <529348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openthread-border-router: build with nixpkgs cjson, remove boost
+Date: Mon, 08 Jun 2026 01:54:32 +0000
+Message-ID: <529064.r4446238478@nixpkgs.nixlore.dev>
+In-Reply-To: <529064@nixpkgs.nixlore.dev>
+References: <529064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529348/commits/ecddab4232d16e0a31b59600e1cb46ece69d7654
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529064#pullrequestreview-4446238478
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spruce/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sp/spruce/package.nix b/pkgs/by-name/sp/spruce/package.nix
-index a371df25bc2b..f654ca2b32e6 100644
---- a/pkgs/by-name/sp/spruce/package.nix
-+++ b/pkgs/by-name/sp/spruce/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "spruce";
--  version = "1.35.5";
-+  version = "1.35.6";
- 
-   src = fetchFromGitHub {
-     owner = "geofffranks";
-     repo = "spruce";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-VMHtIjg0Fact1gupE0GeZNHX0Tk34rpS6/M8Yiyeuhk=";
-+    hash = "sha256-Rk8NZ8CKK1bzwbfFrBx4I2lkAkViwVknZpuJGSAqGyA=";
-   };
- 
-   vendorHash = null;
+Reviewed-by: mrene <mrene@users.noreply.github.com>
