@@ -1,84 +1,512 @@
-From: "Lubsch" <Lubsch@users.noreply.github.com>
+From: "lubsch" <33580245+Lubsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/etc-overlay: reimplement `build-composefs-dump.py` in Rust
-Date: Mon, 08 Jun 2026 08:06:20 +0000
-Message-ID: <529425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] build-composefs-dump: init
+Date: Mon, 08 Jun 2026 08:06:21 +0000
+Message-ID: <529425.patch.d01a494424cc@nixpkgs.nixlore.dev>
+In-Reply-To: <529425@nixpkgs.nixlore.dev>
+References: <529425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529425/commits/d01a494424cc9903202a06ae7d33d96cece778b8
 X-GitHub-Login: Lubsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-While profiling NixOS rebuilds, I noticed that `build-composefs-dump.py` takes a measurable amount of time (around 100ms). If a user has etc as overlayfs enabled, the script is executed every time they modify anything in `/etc`. I think this makes it significant enough to want to avoid this delay, so I rewrote the script in Rust. The new implementation closely mirrors the previous one and it has exactly the same output. On my machine with 180 entries in `/etc`, it takes less than 10ms.
-
-I took inspiration from `switch-to-configuration-ng` and includes the source directly in nixpkgs next to its `package.nix`. The package includes NixOS tests for etc as overlayfs which the old python script didn't.
-
-Possible disadvantages:
-- The package must be present to rebuild a system (556KB vs. 7KB for the old script assuming python is present)
-- This script may not be appropriate to be included as a package
-- May be harder to read or modify
-
-I've been daily driving this successfully for a few months and got the idea to upstream it. I'd really appreciate feedback.
-
-@nikstur (original author of `build-composefs-dump.py`)
-
-- - -
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `cd654afe019f5665fb694a4531eb06356ef3f931`
-
+This is a rewrite of the previous build-composefs-dump.py script to use
+an overlayfs for /etc in NixOS. Its behavior mirrors that of the
+previous script closely. Including it in pkgs is inspired by
+switch-to-configuration-ng.
 ---
-### `x86_64-linux`
+ .../bu/build-composefs-dump/.gitignore        |   2 +
+ .../bu/build-composefs-dump/Cargo.lock        | 121 ++++++++
+ .../bu/build-composefs-dump/Cargo.toml        |  15 +
+ .../bu/build-composefs-dump/package.nix       |  35 +++
+ .../bu/build-composefs-dump/src/main.rs       | 278 ++++++++++++++++++
+ 5 files changed, 451 insertions(+)
+ create mode 100644 pkgs/by-name/bu/build-composefs-dump/.gitignore
+ create mode 100644 pkgs/by-name/bu/build-composefs-dump/Cargo.lock
+ create mode 100644 pkgs/by-name/bu/build-composefs-dump/Cargo.toml
+ create mode 100644 pkgs/by-name/bu/build-composefs-dump/package.nix
+ create mode 100644 pkgs/by-name/bu/build-composefs-dump/src/main.rs
 
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- build-composefs-dump
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/529425
-base-commit: dab201c0a2168068f3092cc723cc45f0f36adbe8
+diff --git a/pkgs/by-name/bu/build-composefs-dump/.gitignore b/pkgs/by-name/bu/build-composefs-dump/.gitignore
+new file mode 100644
+index 000000000000..a918bccd1d5e
+--- /dev/null
++++ b/pkgs/by-name/bu/build-composefs-dump/.gitignore
+@@ -0,0 +1,2 @@
++.direnv
++target/
+diff --git a/pkgs/by-name/bu/build-composefs-dump/Cargo.lock b/pkgs/by-name/bu/build-composefs-dump/Cargo.lock
+new file mode 100644
+index 000000000000..19ade67ae908
+--- /dev/null
++++ b/pkgs/by-name/bu/build-composefs-dump/Cargo.lock
+@@ -0,0 +1,121 @@
++# This file is automatically @generated by Cargo.
++# It is not intended for manual editing.
++version = 4
++
++[[package]]
++name = "anyhow"
++version = "1.0.102"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
++
++[[package]]
++name = "build-composefs-dump"
++version = "0.1.0"
++dependencies = [
++ "anyhow",
++ "glob",
++ "serde",
++ "serde_json",
++]
++
++[[package]]
++name = "glob"
++version = "0.3.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0cc23270f6e1808e30a928bdc84dea0b9b4136a8bc82338574f23baf47bbd280"
++
++[[package]]
++name = "itoa"
++version = "1.0.17"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "92ecc6618181def0457392ccd0ee51198e065e016d1d527a7ac1b6dc7c1f09d2"
++
++[[package]]
++name = "memchr"
++version = "2.8.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79"
++
++[[package]]
++name = "proc-macro2"
++version = "1.0.106"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934"
++dependencies = [
++ "unicode-ident",
++]
++
++[[package]]
++name = "quote"
++version = "1.0.45"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "41f2619966050689382d2b44f664f4bc593e129785a36d6ee376ddf37259b924"
++dependencies = [
++ "proc-macro2",
++]
++
++[[package]]
++name = "serde"
++version = "1.0.228"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e"
++dependencies = [
++ "serde_core",
++ "serde_derive",
++]
++
++[[package]]
++name = "serde_core"
++version = "1.0.228"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad"
++dependencies = [
++ "serde_derive",
++]
++
++[[package]]
++name = "serde_derive"
++version = "1.0.228"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "serde_json"
++version = "1.0.149"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86"
++dependencies = [
++ "itoa",
++ "memchr",
++ "serde",
++ "serde_core",
++ "zmij",
++]
++
++[[package]]
++name = "syn"
++version = "2.0.117"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e665b8803e7b1d2a727f4023456bbbbe74da67099c585258af0ad9c5013b9b99"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "unicode-ident",
++]
++
++[[package]]
++name = "unicode-ident"
++version = "1.0.24"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
++
++[[package]]
++name = "zmij"
++version = "1.0.21"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa"
+diff --git a/pkgs/by-name/bu/build-composefs-dump/Cargo.toml b/pkgs/by-name/bu/build-composefs-dump/Cargo.toml
+new file mode 100644
+index 000000000000..90432787b331
+--- /dev/null
++++ b/pkgs/by-name/bu/build-composefs-dump/Cargo.toml
+@@ -0,0 +1,15 @@
++[package]
++name = "build-composefs-dump"
++version = "0.1.0"
++edition = "2024"
++
++[profile.release]
++codegen-units = 1
++opt-level = "s"
++lto = true
++
++[dependencies]
++anyhow = "1.0.102"
++glob = "0.3.3"
++serde = { version = "1.0.228", features = ["derive"] }
++serde_json = "1.0.149"
+diff --git a/pkgs/by-name/bu/build-composefs-dump/package.nix b/pkgs/by-name/bu/build-composefs-dump/package.nix
+new file mode 100644
+index 000000000000..4606e792adea
+--- /dev/null
++++ b/pkgs/by-name/bu/build-composefs-dump/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  rustPlatform,
++  clippy,
++  nixosTests,
++}:
++
++rustPlatform.buildRustPackage {
++  pname = "build-composefs-dump";
++  version = "0.1.0";
++  cargoLock.lockFile = ./Cargo.lock;
++
++  src = builtins.filterSource (name: _: !(lib.hasSuffix ".nix" name)) ./.;
++
++  nativeCheckInputs = [
++    clippy
++  ];
++
++  preCheck = ''
++    cargo clippy -- -Dwarnings
++  '';
++
++  passthru.tests = {
++    inherit (nixosTests) activation-etc-overlay-immutable activation-etc-overlay-mutable;
++  };
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "NixOS script to build a composefs dump for etc as overlayfs";
++    mainProgram = "build-composefs-dump";
++    maintainers = [ lib.maintainers.lubsch ];
++    license = lib.licenses.mit;
++  };
++}
+diff --git a/pkgs/by-name/bu/build-composefs-dump/src/main.rs b/pkgs/by-name/bu/build-composefs-dump/src/main.rs
+new file mode 100644
+index 000000000000..e736070a4ea5
+--- /dev/null
++++ b/pkgs/by-name/bu/build-composefs-dump/src/main.rs
+@@ -0,0 +1,278 @@
++//! Build a composefs dump from a Json config
++//! See the man page of composefs-dump for details about the format:
++//! https://github.com/containers/composefs/blob/main/man/composefs-dump.md
++
++use std::collections::BTreeMap;
++use std::env;
++use std::fs;
++use std::os::linux::fs::MetadataExt as _;
++use std::os::unix::ffi::OsStrExt;
++use std::path;
++use std::path::Path;
++use std::path::PathBuf;
++
++use anyhow::Context;
++
++const INLINE_CONTENT_MAX: u64 = 4096;
++
++#[derive(serde::Deserialize)]
++struct Attrs {
++    target: PathBuf,
++    source: String,
++    mode: String,
++    uid: u64,
++    gid: u64,
++}
++
++/// The filetype as defined by the `st_mode` stat field in octal
++///
++/// You can check the st_mode stat field of a path in Python with
++/// `oct(os.stat("/path/").st_mode)`
++enum FileType {
++    Directory,
++    File,
++    Symlink,
++}
++
++impl std::fmt::Display for FileType {
++    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
++        match self {
++            Self::Directory => "4",
++            Self::File => "10",
++            Self::Symlink => "12",
++        }
++        .fmt(f)
++    }
++}
++
++struct ComposefsPath {
++    path: PathBuf,
++    size: u64,
++    filetype: FileType,
++    mode: String,
++    uid: String,
++    gid: String,
++    payload: String,
++    rdev: String,
++    nlink: usize,
++    mtime: String,
++    content: String,
++    digest: String,
++}
++
++impl ComposefsPath {
++    fn new(
++        attrs: &Attrs,
++        size: u64,
++        filetype: FileType,
++        mode: &str,
++        payload: &str,
++        path: Option<PathBuf>,
++        content: Option<String>,
++    ) -> Self {
++        assert!(
++            matches!(mode.len(), 3 | 4) && u32::from_str_radix(mode, 8).is_ok(),
++            "mode should be 3 or 4 octal digits, got: {}",
++            mode
++        );
++
++        Self {
++            path: path.unwrap_or_else(|| attrs.target.clone()),
++            size,
++            filetype,
++            mode: mode.to_string(),
++            uid: attrs.uid.to_string(),
++            gid: attrs.gid.to_string(),
++            payload: payload.to_string(),
++            rdev: String::from("0"),
++            nlink: 1,
++            mtime: String::from("1.0"),
++            content: content.unwrap_or("-".to_string()),
++            digest: String::from("-"),
++        }
++    }
++    fn write_line(&self) -> String {
++        [
++            self.path.to_str().unwrap(),
++            &self.size.to_string(),
++            &format!("{}{:0>4}", self.filetype, self.mode),
++            &self.nlink.to_string(),
++            &self.uid,
++            &self.gid,
++            &self.rdev,
++            &self.mtime,
++            &self.payload,
++            &self.content,
++            &self.digest,
++        ]
++        .join(" ")
++    }
++}
++
++fn dump_short_escapes(b: u8) -> Option<&'static str> {
++    match b {
++        b'\\' => Some("\\\\"),
++        b'\n' => Some("\\n"),
++        b'\r' => Some("\\r"),
++        b'\t' => Some("\\t"),
++        _ => None,
++    }
++}
++
++fn escape_dump_field(data: &[u8]) -> String {
++    if data.is_empty() {
++        panic!("cannot escape empty content; emit '-' instead");
++    }
++    if data == b"-" {
++        return String::from("\u{2d}");
++    }
++    let mut out = String::new();
++    for b in data {
++        if let Some(bs) = dump_short_escapes(*b) {
++            out.push_str(bs);
++        } else if *b == b' ' || *b == b'=' || !(0x20 <= *b && *b <= 0x7E) {
++            out.push_str(&format!("\\x{b:02x}"));
++        } else {
++            out.push(char::from(*b));
++        }
++    }
++
++    out
++}
++
++fn normalize_path(path: &Path) -> std::io::Result<PathBuf> {
++    path::absolute(Path::new("/").join(path))
++}
++
++/// Return the leading directories of `path`
++fn leading_directories(path: &Path) -> Vec<PathBuf> {
++    let mut parents: Vec<_> = path
++        .ancestors()
++        // remove the implicit `.` from the start of a relative path or `/` from an
++        // absolute path
++        .skip(1)
++        .filter(|p| !matches!(p.as_os_str().as_bytes(), b"" | b"/"))
++        .map(|p: &Path| p.to_owned())
++        .collect();
++
++    parents.reverse();
++    parents
++}
++
++#[test]
++fn test_leading_directories() {
++    let leading = leading_directories(Path::new("alsa/conf.d/50-pipewire.conf"));
++    assert_eq!(
++        leading,
++        vec![PathBuf::from("alsa"), PathBuf::from("alsa/conf.d")]
++    );
++}
++
++/// Add the leading directories of a target path to the composefs paths
++///
++/// mkcomposefs expects that all leading directories are explicitly listed in
++/// the dump file. Given the path "alsa/conf.d/50-pipewire.conf", for example,
++/// this function adds "alsa" and "alsa/conf.d" to the composefs paths.
++fn add_leading_directories(
++    target: &Path,
++    attrs: &Attrs,
++    paths: &mut BTreeMap<PathBuf, ComposefsPath>,
++) {
++    let path_components = leading_directories(target);
++    for component in path_components {
++        let composefs_path = ComposefsPath::new(
++            attrs,
++            4096,
++            FileType::Directory,
++            "0755",
++            "-",
++            Some(component.clone()),
++            None,
++        );
++        paths.insert(component, composefs_path);
++    }
++}
++
++fn main() -> anyhow::Result<()> {
++    let config_path = env::args()
++        .nth(1)
++        .context("No config file supplied as argument")?;
++    let config_bytes = fs::read(&config_path).context("Config isn't accessible")?;
++    let mut config: Vec<Attrs> =
++        serde_json::from_slice(&config_bytes).with_context(|| format!("Config for etc {config_path:?} isn't parsable"))?;
++
++    eprintln!("Building composefs dump...");
++
++    let mut paths: BTreeMap<PathBuf, ComposefsPath> = BTreeMap::new();
++
++    for attrs in &mut config {
++        attrs.target = normalize_path(&attrs.target)?;
++
++        let target = &attrs.target;
++        let source = &attrs.source;
++        let mode = &attrs.mode;
++
++        if source.as_bytes().contains(&b'*') {
++            let glob_sources = glob::glob(source)?;
++            for glob_source in glob_sources {
++                let glob_source = glob_source?;
++                let basename = glob_source.file_name().unwrap();
++                let glob_target = target.join(basename);
++
++                let composefs_path = ComposefsPath::new(
++                    attrs,
++                    100, // a high approximation for the size of a symlink
++                    FileType::Symlink,
++                    "0777",
++                    glob_source.to_str().unwrap(),
++                    Some(glob_target.clone()),
++                    None,
++                );
++                paths.insert(glob_target.clone(), composefs_path);
++                add_leading_directories(&glob_target, attrs, &mut paths);
++            }
++        } else {
++            let composefs_path = if matches!(mode.as_str(), "symlink" | "direct-symlink") {
++                ComposefsPath::new(attrs, 100, FileType::Symlink, "0777", source, None, None)
++            } else if Path::new(source).is_dir() {
++                ComposefsPath::new(attrs, 4096, FileType::Directory, mode, source, None, None)
++            } else {
++                let mut size = Path::new(source).metadata().unwrap().st_size();
++                if size <= INLINE_CONTENT_MAX {
++                    let content = if size > 0 {
++                        let raw = fs::read(Path::new(source)).unwrap();
++                        size = raw.len() as u64;
++                        escape_dump_field(&raw)
++                    } else {
++                        String::from("-")
++                    };
++                    ComposefsPath::new(attrs, size, FileType::File, mode, "-", None, Some(content))
++                } else {
++                    ComposefsPath::new(
++                        attrs,
++                        size,
++                        FileType::File,
++                        mode,
++                        // payload needs to be relative path in this case
++                        target.to_str().unwrap().strip_prefix("/").unwrap(),
++                        None,
++                        None,
++                    )
++                }
++            };
++
++            paths.insert(target.clone(), composefs_path);
++            add_leading_directories(target, attrs, &mut paths);
++        }
++    }
++
++    let mut composefs_dump = String::from("/ 4096 40755 1 0 0 0 0.0 - - -"); // Root directory
++    for (_, composefs_path) in paths {
++        composefs_dump.push('\n');
++        eprintln!("{}", composefs_path.path.display());
++        composefs_dump.push_str(&composefs_path.write_line())
++    }
++
++    println!("{composefs_dump}");
++    Ok(())
++}
