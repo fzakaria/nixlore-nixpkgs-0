@@ -1,24 +1,29 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deltachat-desktop: use pnpm_10
-Date: Mon, 08 Jun 2026 00:21:06 +0000
-Message-ID: <529291.rc3370338201@nixpkgs.nixlore.dev>
-In-Reply-To: <529291.rc3370218650@nixpkgs.nixlore.dev>
-References: <529291@nixpkgs.nixlore.dev> <529291.rc3370218650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skills: 1.5.9 -> 1.5.10
+Date: Mon, 08 Jun 2026 00:23:05 +0000
+Message-ID: <529074.c4644563353@nixpkgs.nixlore.dev>
+In-Reply-To: <529074@nixpkgs.nixlore.dev>
+References: <529074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529291#discussion_r3370338201
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529074#issuecomment-4644563353
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deltachat-desktop/package.nix b/pkgs/by-name/de/deltachat-desktop/package.nix
-> @@ -49,18 +50,20 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    pnpmDeps = fetchPnpmDeps {
->      inherit (finalAttrs) pname version src;
-> -    pnpm = pnpm_9;
-> +    pnpm = pnpm_10;
->      fetcherVersion = 3;
+@aaronjheng wants to merge this PR.
 
-Opened #529335
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
