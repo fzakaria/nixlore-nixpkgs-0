@@ -1,261 +1,35 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] licomp-toolkit: init at 0.5.20
-Date: Mon, 08 Jun 2026 13:43:25 +0000
-Message-ID: <529429.c4649592896@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2026 13:45:39 +0000
+Message-ID: <529429.c4649611826@nixpkgs.nixlore.dev>
 In-Reply-To: <529429@nixpkgs.nixlore.dev>
 References: <529429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429#issuecomment-4649592896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429#issuecomment-4649611826
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#529429](https://github.com/NixOS/nixpkgs/pull/529429)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 529429`
-Commit: [`bd96008b7cd659d570522fdc0fafe7e4337dfbd4`](https://github.com/NixOS/nixpkgs/commit/bd96008b7cd659d570522fdc0fafe7e4337dfbd4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd96008b7cd659d570522fdc0fafe7e4337dfbd4..pull/529429/head))
-Merge: [`54079590561a7c12e893b87876a59e1f6c9199d2`](https://github.com/NixOS/nixpkgs/commit/54079590561a7c12e893b87876a59e1f6c9199d2)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/27141084190
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 52 packages built:
-
-- foss-flame (python313Packages.foss-flame)
-- foss-flame.dist (python313Packages.foss-flame.dist)
-- licomp-toolkit (python313Packages.licomp-toolkit)
-- licomp-toolkit.dist (python313Packages.licomp-toolkit.dist)
-- python313Packages.licomp
-- python313Packages.licomp-doubleopen
-- python313Packages.licomp-doubleopen.dist
-- python313Packages.licomp-dwheeler
-- python313Packages.licomp-dwheeler.dist
-- python313Packages.licomp-gnuguide
-- python313Packages.licomp-gnuguide.dist
-- python313Packages.licomp-hermione
-- python313Packages.licomp-hermione.dist
-- python313Packages.licomp-osadl
-- python313Packages.licomp-osadl.dist
-- python313Packages.licomp-oslc-handbook
-- python313Packages.licomp-oslc-handbook.dist
-- python313Packages.licomp-proprietary
-- python313Packages.licomp-proprietary.dist
-- python313Packages.licomp-reclicense
-- python313Packages.licomp-reclicense.dist
-- python313Packages.licomp.dist
-- python313Packages.osadl-matrix
-- python313Packages.osadl-matrix.dist
-- python313Packages.spdx-license-list
-- python313Packages.spdx-license-list.dist
-- python314Packages.foss-flame
-- python314Packages.foss-flame.dist
-- python314Packages.licomp
-- python314Packages.licomp-doubleopen
-- python314Packages.licomp-doubleopen.dist
-- python314Packages.licomp-dwheeler
-- python314Packages.licomp-dwheeler.dist
-- python314Packages.licomp-gnuguide
-- python314Packages.licomp-gnuguide.dist
-- python314Packages.licomp-hermione
-- python314Packages.licomp-hermione.dist
-- python314Packages.licomp-osadl
-- python314Packages.licomp-osadl.dist
-- python314Packages.licomp-oslc-handbook
-- python314Packages.licomp-oslc-handbook.dist
-- python314Packages.licomp-proprietary
-- python314Packages.licomp-proprietary.dist
-- python314Packages.licomp-reclicense
-- python314Packages.licomp-reclicense.dist
-- python314Packages.licomp-toolkit
-- python314Packages.licomp-toolkit.dist
-- python314Packages.licomp.dist
-- python314Packages.osadl-matrix
-- python314Packages.osadl-matrix.dist
-- python314Packages.spdx-license-list
-- python314Packages.spdx-license-list.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 52 packages built:
-
-- foss-flame (python313Packages.foss-flame)
-- foss-flame.dist (python313Packages.foss-flame.dist)
-- licomp-toolkit (python313Packages.licomp-toolkit)
-- licomp-toolkit.dist (python313Packages.licomp-toolkit.dist)
-- python313Packages.licomp
-- python313Packages.licomp-doubleopen
-- python313Packages.licomp-doubleopen.dist
-- python313Packages.licomp-dwheeler
-- python313Packages.licomp-dwheeler.dist
-- python313Packages.licomp-gnuguide
-- python313Packages.licomp-gnuguide.dist
-- python313Packages.licomp-hermione
-- python313Packages.licomp-hermione.dist
-- python313Packages.licomp-osadl
-- python313Packages.licomp-osadl.dist
-- python313Packages.licomp-oslc-handbook
-- python313Packages.licomp-oslc-handbook.dist
-- python313Packages.licomp-proprietary
-- python313Packages.licomp-proprietary.dist
-- python313Packages.licomp-reclicense
-- python313Packages.licomp-reclicense.dist
-- python313Packages.licomp.dist
-- python313Packages.osadl-matrix
-- python313Packages.osadl-matrix.dist
-- python313Packages.spdx-license-list
-- python313Packages.spdx-license-list.dist
-- python314Packages.foss-flame
-- python314Packages.foss-flame.dist
-- python314Packages.licomp
-- python314Packages.licomp-doubleopen
-- python314Packages.licomp-doubleopen.dist
-- python314Packages.licomp-dwheeler
-- python314Packages.licomp-dwheeler.dist
-- python314Packages.licomp-gnuguide
-- python314Packages.licomp-gnuguide.dist
-- python314Packages.licomp-hermione
-- python314Packages.licomp-hermione.dist
-- python314Packages.licomp-osadl
-- python314Packages.licomp-osadl.dist
-- python314Packages.licomp-oslc-handbook
-- python314Packages.licomp-oslc-handbook.dist
-- python314Packages.licomp-proprietary
-- python314Packages.licomp-proprietary.dist
-- python314Packages.licomp-reclicense
-- python314Packages.licomp-reclicense.dist
-- python314Packages.licomp-toolkit
-- python314Packages.licomp-toolkit.dist
-- python314Packages.licomp.dist
-- python314Packages.osadl-matrix
-- python314Packages.osadl-matrix.dist
-- python314Packages.spdx-license-list
-- python314Packages.spdx-license-list.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 12 packages failed to build:
-
-- foss-flame (python313Packages.foss-flame)
-- foss-flame.dist (python313Packages.foss-flame.dist)
-- licomp-toolkit (python313Packages.licomp-toolkit)
-- licomp-toolkit.dist (python313Packages.licomp-toolkit.dist)
-- python313Packages.licomp-oslc-handbook
-- python313Packages.licomp-oslc-handbook.dist
-- python314Packages.foss-flame
-- python314Packages.foss-flame.dist
-- python314Packages.licomp-oslc-handbook
-- python314Packages.licomp-oslc-handbook.dist
-- python314Packages.licomp-toolkit
-- python314Packages.licomp-toolkit.dist
-
-  :white_check_mark: 40 packages built:
-
-- python313Packages.licomp
-- python313Packages.licomp-doubleopen
-- python313Packages.licomp-doubleopen.dist
-- python313Packages.licomp-dwheeler
-- python313Packages.licomp-dwheeler.dist
-- python313Packages.licomp-gnuguide
-- python313Packages.licomp-gnuguide.dist
-- python313Packages.licomp-hermione
-- python313Packages.licomp-hermione.dist
-- python313Packages.licomp-osadl
-- python313Packages.licomp-osadl.dist
-- python313Packages.licomp-proprietary
-- python313Packages.licomp-proprietary.dist
-- python313Packages.licomp-reclicense
-- python313Packages.licomp-reclicense.dist
-- python313Packages.licomp.dist
-- python313Packages.osadl-matrix
-- python313Packages.osadl-matrix.dist
-- python313Packages.spdx-license-list
-- python313Packages.spdx-license-list.dist
-- python314Packages.licomp
-- python314Packages.licomp-doubleopen
-- python314Packages.licomp-doubleopen.dist
-- python314Packages.licomp-dwheeler
-- python314Packages.licomp-dwheeler.dist
-- python314Packages.licomp-gnuguide
-- python314Packages.licomp-gnuguide.dist
-- python314Packages.licomp-hermione
-- python314Packages.licomp-hermione.dist
-- python314Packages.licomp-osadl
-- python314Packages.licomp-osadl.dist
-- python314Packages.licomp-proprietary
-- python314Packages.licomp-proprietary.dist
-- python314Packages.licomp-reclicense
-- python314Packages.licomp-reclicense.dist
-- python314Packages.licomp.dist
-- python314Packages.osadl-matrix
-- python314Packages.osadl-matrix.dist
-- python314Packages.spdx-license-list
-- python314Packages.spdx-license-list.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 12 packages failed to build:
-
-- foss-flame (python313Packages.foss-flame)
-- foss-flame.dist (python313Packages.foss-flame.dist)
-- licomp-toolkit (python313Packages.licomp-toolkit)
-- licomp-toolkit.dist (python313Packages.licomp-toolkit.dist)
-- python313Packages.licomp-oslc-handbook
-- python313Packages.licomp-oslc-handbook.dist
-- python314Packages.foss-flame
-- python314Packages.foss-flame.dist
-- python314Packages.licomp-oslc-handbook
-- python314Packages.licomp-oslc-handbook.dist
-- python314Packages.licomp-toolkit
-- python314Packages.licomp-toolkit.dist
-
-  :white_check_mark: 40 packages built:
-
-- python313Packages.licomp
-- python313Packages.licomp-doubleopen
-- python313Packages.licomp-doubleopen.dist
-- python313Packages.licomp-dwheeler
-- python313Packages.licomp-dwheeler.dist
-- python313Packages.licomp-gnuguide
-- python313Packages.licomp-gnuguide.dist
-- python313Packages.licomp-hermione
-- python313Packages.licomp-hermione.dist
-- python313Packages.licomp-osadl
-- python313Packages.licomp-osadl.dist
-- python313Packages.licomp-proprietary
-- python313Packages.licomp-proprietary.dist
-- python313Packages.licomp-reclicense
-- python313Packages.licomp-reclicense.dist
-- python313Packages.licomp.dist
-- python313Packages.osadl-matrix
-- python313Packages.osadl-matrix.dist
-- python313Packages.spdx-license-list
-- python313Packages.spdx-license-list.dist
-- python314Packages.licomp
-- python314Packages.licomp-doubleopen
-- python314Packages.licomp-doubleopen.dist
-- python314Packages.licomp-dwheeler
-- python314Packages.licomp-dwheeler.dist
-- python314Packages.licomp-gnuguide
-- python314Packages.licomp-gnuguide.dist
-- python314Packages.licomp-hermione
-- python314Packages.licomp-hermione.dist
-- python314Packages.licomp-osadl
-- python314Packages.licomp-osadl.dist
-- python314Packages.licomp-proprietary
-- python314Packages.licomp-proprietary.dist
-- python314Packages.licomp-reclicense
-- python314Packages.licomp-reclicense.dist
-- python314Packages.licomp.dist
-- python314Packages.osadl-matrix
-- python314Packages.osadl-matrix.dist
-- python314Packages.spdx-license-list
-- python314Packages.spdx-license-list.dist
+Darwin build errors are from [dependency failures](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/27141084190/job/80106207239#step:6:3632):
+```
+error: Cannot build '/nix/store/dryx1pscyn48xr0v7bnq37lnqh2fhdip-python3.14-licomp-toolkit-0.5.20.drv'.
+       Reason: 2 dependencies failed.
+       Output paths:
+         /nix/store/01fkpnjr0pw82h6zhjpq71f73dkhc1yz-python3.14-licomp-toolkit-0.5.20
+         /nix/store/k12f3v9xf3f1f879k4iavri3kzjswqgf-python3.14-licomp-toolkit-0.5.20-dist
+error: Build failed due to failed dependency
+error: Cannot build '/nix/store/crpww12grwll133w9q33s5amcmk37x2i-env.drv'.
+       Reason: 6 dependencies failed.
+       Output paths:
+         /nix/store/alm74wz4q1vgg5nz0cskqzrwl8caz47y-env
+error: Build failed due to failed dependency
+error: Cannot build '/nix/store/r2hxfwjqpyz7fz5zr24gnn909szxakl5-review-shell.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/azx0w7dgqn7kmmrhdba16q30mdsx622c-review-shell
+error: Build failed due to failed dependency
+12 packages failed to build:
+foss-flame foss-flame.dist licomp-toolkit licomp-toolkit.dist python313Packages.licomp-oslc-handbook python313Packages.licomp-oslc-handbook.dist python314Packages.foss-flame python314Packages.foss-flame.dist python314Packages.licomp-oslc-handbook python314Packages.licomp-oslc-handbook.dist python314Packages.licomp-toolkit python314Packages.licomp-toolkit.dist
+```
