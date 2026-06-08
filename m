@@ -1,15 +1,24 @@
-From: "brokenglasszero" <brokenglasszero@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libretro.px68k: init at 0-unstable-2026-04-20
-Date: Mon, 08 Jun 2026 04:53:13 +0000
-Message-ID: <529133.c4645577121@nixpkgs.nixlore.dev>
-In-Reply-To: <529133@nixpkgs.nixlore.dev>
-References: <529133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nwg-displays: 0.4.1 -> 0.4.3
+Date: Mon, 08 Jun 2026 04:53:21 +0000
+Message-ID: <529385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529133#issuecomment-4645577121
-X-GitHub-Login: brokenglasszero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529385
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I tried to do that, it closed the original pull request and showed me every single file in my repo had changed by the force push. I redid the PR over here: https://github.com/NixOS/nixpkgs/pull/529325
+Bot-based backport to `release-26.05`, triggered by a label in #521410.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529385
+base-commit: c3deb40a7f4febf184129b675684aee7ebf65391
