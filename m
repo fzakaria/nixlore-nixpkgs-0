@@ -1,62 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.ruby-mine: 2026.1.2 -> 2026.1.3
-Date: Mon, 08 Jun 2026 13:18:38 +0000
-Message-ID: <529527.patch.9c4068ff6ee3@nixpkgs.nixlore.dev>
-In-Reply-To: <529527@nixpkgs.nixlore.dev>
-References: <529527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncyomi: migrate to pnpm 10 and fetcherVersion 4
+Date: Mon, 08 Jun 2026 13:18:41 +0000
+Message-ID: <529525.c4649382690@nixpkgs.nixlore.dev>
+In-Reply-To: <529525@nixpkgs.nixlore.dev>
+References: <529525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529527/commits/9c4068ff6ee3bf1a7650ed9ec6b893fa2c8e7075
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529525#issuecomment-4649382690
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/jetbrains/ides/ruby-mine.nix      | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix b/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix
-index 6c22776e6acf..807fe17c4e06 100644
---- a/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix
-@@ -12,20 +12,20 @@ let
-   # update-script-start: urls
-   urls = {
-     x86_64-linux = {
--      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.2.tar.gz";
--      hash = "sha256-6rvtK1TsZsuuVqfya9eh7fHk7LJyyxg4SYrU/yXnK1I=";
-+      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.3.tar.gz";
-+      hash = "sha256-0KF/IEVRT8kgHpULEmqMy9gOf06IIDA4vEV3RujjQoE=";
-     };
-     aarch64-linux = {
--      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.2-aarch64.tar.gz";
--      hash = "sha256-EvKpY3zbUHT03GVIT/HJxVkOtJgsCG+jYNcKfiX0mTI=";
-+      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.3-aarch64.tar.gz";
-+      hash = "sha256-kiuRp9JhdS0aUFPX1brI1T9ik/iWhglIckHvv4bdPWk=";
-     };
-     x86_64-darwin = {
--      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.2.dmg";
--      hash = "sha256-KWbysSPVHM0BS09rntD78i8BuP3v26zha8GatFMZtg0=";
-+      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.3.dmg";
-+      hash = "sha256-UjpwMCXhI+bMOvyyEbRBoNW3GGCDpi7aF6hUxffW/h0=";
-     };
-     aarch64-darwin = {
--      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.2-aarch64.dmg";
--      hash = "sha256-NEmps3wxao9cb2wgbmIndXPs78Tmona4wC9+8DBv7cI=";
-+      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.3-aarch64.dmg";
-+      hash = "sha256-lqa3L+rBiEH/hPmFcevWBumvvyBBzoUR3ttvA8s0uT0=";
-     };
-   };
-   # update-script-end: urls
-@@ -39,8 +39,8 @@ mkJetBrainsProduct {
-   product = "RubyMine";
- 
-   # update-script-start: version
--  version = "2026.1.2";
--  buildNumber = "261.24374.145";
-+  version = "2026.1.3";
-+  buildNumber = "261.25134.97";
-   # update-script-end: version
- 
-   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 529525`
+Commit: [`73ad55b02e07e33afb90f2d71bcc1b44804e4651`](https://github.com/NixOS/nixpkgs/commit/73ad55b02e07e33afb90f2d71bcc1b44804e4651) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/73ad55b02e07e33afb90f2d71bcc1b44804e4651..pull/529525/head))
+Merge: [`55f40a7c59f2139a58f05e62a4bc1dcc8bcaa190`](https://github.com/NixOS/nixpkgs/commit/55f40a7c59f2139a58f05e62a4bc1dcc8bcaa190)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27139963695
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- syncyomi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- syncyomi
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- syncyomi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- syncyomi
