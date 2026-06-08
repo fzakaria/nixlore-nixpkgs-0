@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] affine: 0.26.6 -> 0.26.7
-Date: Mon, 08 Jun 2026 19:54:33 +0000
-Message-ID: <528498.r4452959515@nixpkgs.nixlore.dev>
-In-Reply-To: <528498@nixpkgs.nixlore.dev>
-References: <528498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i7z: refactor
+Date: Mon, 08 Jun 2026 20:00:37 +0000
+Message-ID: <528490.merged.1780948837@nixpkgs.nixlore.dev>
+In-Reply-To: <528490@nixpkgs.nixlore.dev>
+References: <528490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528498#pullrequestreview-4452959515
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528490
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 034a1fc1f8ad11f6f3b74ea32cd23cdd4f13ed48.
