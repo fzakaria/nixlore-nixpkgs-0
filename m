@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cock: migrate to pyproject
-Date: Mon, 08 Jun 2026 16:13:09 +0000
-Message-ID: <529519.r4451312200@nixpkgs.nixlore.dev>
-In-Reply-To: <529519@nixpkgs.nixlore.dev>
-References: <529519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scanservjs: add NixOS test
+Date: Mon, 08 Jun 2026 16:19:04 +0000
+Message-ID: <529221.c4651038960@nixpkgs.nixlore.dev>
+In-Reply-To: <529221@nixpkgs.nixlore.dev>
+References: <529221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529519#pullrequestreview-4451312200
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529221#issuecomment-4651038960
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Superseded by https://github.com/NixOS/nixpkgs/pull/529590.
