@@ -1,27 +1,27 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prototools: init at 0.2.0
-Date: Mon, 08 Jun 2026 21:49:52 +0000
-Message-ID: <525997.rc3376559220@nixpkgs.nixlore.dev>
-In-Reply-To: <525997.rc3376481295@nixpkgs.nixlore.dev>
-References: <525997@nixpkgs.nixlore.dev> <525997.rc3376481295@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2026 22:02:41 +0000
+Message-ID: <525997.rc3376616160@nixpkgs.nixlore.dev>
+In-Reply-To: <525997.patch.d5a18920720a@nixpkgs.nixlore.dev>
+References: <525997@nixpkgs.nixlore.dev> <525997.patch.d5a18920720a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3376559220
-X-GitHub-Login: douzebis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3376616160
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -13159,6 +13161,15 @@ self: super: with self; {
+> diff --git a/pkgs/development/python-modules/prototext-codec/default.nix b/pkgs/development/python-modules/prototext-codec/default.nix
+> @@ -0,0 +1,90 @@
 > [...]
-> +  protoscan = callPackage ../development/python-modules/protoscan { };
+> +      --offline \
+> +      --frozen
+> +    runHook postBuild
+> +  '';
 > +
-> +  prototext-codec = callPackage ../development/python-modules/prototext-codec {
-> +    prototoolsFixtures = pkgs.callPackage ../by-name/pr/prototools/fixtures.nix {
-> +      src = pkgs.prototools.src;
-> +    };
-> +    pythonProtobuf = self.protobuf;
-> +  };
+> +  installPhase = ''
+> +    runHook preInstall
+> +    site="$out/lib/${python.libPrefix}/site-packages"
 
-Done. Refactored the source fetch into a standalone pkgs/by-name/pr/prototools/src.nix (a plain fetchFromGitHub with no dependencies on any Python package). python-packages.nix now calls src.nix and fixtures.nix directly — there is no reference to pkgs.prototools anywhere in the Python package set. The dependency graph is fully acyclic.
+The install path is being constructed manually. In nixpkgs Python packaging, prefer using the canonical `${python.sitePackages}` (e.g., `site=\"$out/${python.sitePackages}\"`) to avoid path mismatches across Python implementations/variants and reduce churn if the layout changes.
