@@ -1,29 +1,41 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authentik: add updateScript
-Date: Mon, 08 Jun 2026 08:23:00 +0000
-Message-ID: <492436.rc3371715434@nixpkgs.nixlore.dev>
-In-Reply-To: <492436.rc3371408116@nixpkgs.nixlore.dev>
-References: <492436@nixpkgs.nixlore.dev> <492436.rc3371408116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysnmplib: disable on python >=3.12
+Date: Mon, 08 Jun 2026 10:07:34 +0000
+Message-ID: <492283.c4647766899@nixpkgs.nixlore.dev>
+In-Reply-To: <492283@nixpkgs.nixlore.dev>
+References: <492283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492436#discussion_r3371715434
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492283#issuecomment-4647766899
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/authentik/proxy.nix b/pkgs/by-name/au/authentik/proxy.nix
-> @@ -2,13 +2,13 @@
-> [...]
-> +  proxy,
->  }:
->  
->  buildGoModule {
->    pname = "authentik-proxy-outpost";
->    inherit (authentik) version src;
-> -  inherit vendorHash;
-> +  inherit (proxy) vendorHash;
+I think we should just add pyasyncore as pysnmplip dependency for python3.12 and newer:
 
-It's not. `proxy` comes from the the `scope` and refers to the proxy component and not the proxy outpost.
+``` patch
+diff --git a/pkgs/development/python-modules/pysnmplib/default.nix b/pkgs/development/python-modules/pysnmplib/default.nix
+index 5a5f3fd2ca9c..3107bf51d9f2 100644
+--- a/pkgs/development/python-modules/pysnmplib/default.nix
++++ b/pkgs/development/python-modules/pysnmplib/default.nix
+@@ -6,6 +6,8 @@
+   pycryptodomex,
+   pysnmp-pyasn1,
+   pysnmp-pysmi,
++  pythonAtLeast,
++  pyasyncore,
+ }:
 
-In `2026.5` the `proxy` component has been renamed to `server` (the `authentik-server` binary), which would avoid the name confusion.
+ buildPythonPackage rec {
+@@ -26,6 +28,9 @@ buildPythonPackage rec {
+     pysnmp-pysmi
+     pysnmp-pyasn1
+     pycryptodomex
++  ]
++  ++ lib.optionals (pythonAtLeast "3.12") [
++    pyasyncore
+   ];
+
+   # Module has no test, examples are used for testing
+```
