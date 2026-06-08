@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nooneknowspeter" <nooneknowspeter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayland-protocols: 1.48 -> 1.49
-Date: Mon, 08 Jun 2026 00:45:16 +0000
-Message-ID: <529339.patch.3d3f33094c92@nixpkgs.nixlore.dev>
-In-Reply-To: <529339@nixpkgs.nixlore.dev>
-References: <529339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glad: init at 2.0.8
+Date: Mon, 08 Jun 2026 00:46:16 +0000
+Message-ID: <529172.rc3370376970@nixpkgs.nixlore.dev>
+In-Reply-To: <529172.rc3369870251@nixpkgs.nixlore.dev>
+References: <529172@nixpkgs.nixlore.dev> <529172.rc3369870251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529339/commits/3d3f33094c92102067a996c83216bed3b5c11764
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529172#discussion_r3370376970
+X-GitHub-Login: nooneknowspeter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wayland/protocols.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gl/glad/package.nix b/pkgs/by-name/gl/glad/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  build-system = with python3Packages; [ setuptools ];
+> +
+> +  dependencies = with python3Packages; [
+> +    jinja2
+> +  ];
+> +
+> +  postFixup = "wrapProgram $out/bin/glad --add-flags '--quiet'";
 
-diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
-index 8a14819a2805..3aeaf002b5dd 100644
---- a/pkgs/development/libraries/wayland/protocols.nix
-+++ b/pkgs/development/libraries/wayland/protocols.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wayland-protocols";
--  version = "1.48";
-+  version = "1.49";
- 
-   doCheck =
-     stdenv.hostPlatform == stdenv.buildPlatform
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://gitlab.freedesktop.org/wayland/${finalAttrs.pname}/-/releases/${finalAttrs.version}/downloads/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
--    hash = "sha256-OYA2rA62SEmC3b3n/4aEjXUyMfnN7q6YPwa1KUZiWqE=";
-+    hash = "sha256-7EyPdJQtbf96zotM5HZPDvn/YYqTXZdOp37e4q0kCxQ=";
-   };
- 
-   postPatch = lib.optionalString finalAttrs.finalPackage.doCheck ''
+the --quiet is a flag to disable debug/logging statements so i figured adding that would help, so running `glad` would run `glad --quiet`
+
+in the project root; glad, when you run the module with `python -m glad` since this module is setup in the `pyproject.toml` of the project
+```toml
+[project.scripts]
+glad = "glad.__main__:main"
+```
+it runs it in quiet mode; no debug statements/logs
+
+for some reason when built with nix it is not suppressed, i am contemplating about removing this as this can also be packaged as a python package; the debug statements could be beneficial but i would like the application to be used in "release mode"
+```sh
+nixpkgs on  init/glad [$!] on   (us-east-1) took 2s
+❯ ./result/bin/glad
+[07.06.2026 20:42:14][DEBUG	][glad.plugin	]: loaded language c: <class 'glad.generator.c.__init__.CGenerator'>
+[07.06.2026 20:42:14][DEBUG	][glad.plugin	]: loaded language rust: <class 'glad.generator.rust.__init__.RustGenerator'>
+usage: glad [-h] [--version] --api API [--extensions EXTENSIONS] [--merge] --out-path OUT_PATH [--quiet] [--reproducible] {c,rust} ...
+glad: error: the following arguments are required: --api, --out-path
+
+nixpkgs on  init/glad [$!] on   (us-east-1)
+❯ ./result/bin/glad --quiet
+usage: glad [-h] [--version] --api API [--extensions EXTENSIONS] [--merge] --out-path OUT_PATH [--quiet] [--reproducible] {c,rust} ...
+glad: error: the following arguments are required: --api, --out-path
+```
