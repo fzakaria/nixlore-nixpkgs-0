@@ -1,29 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: 0.17.4 -> 0.17.5
-Date: Mon, 08 Jun 2026 21:28:06 +0000
-Message-ID: <528588.c4653707379@nixpkgs.nixlore.dev>
-In-Reply-To: <528588@nixpkgs.nixlore.dev>
-References: <528588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.strawberry-graphql: 0.289.2 -> 0.316.0, python3Packages.cross-web: 0.4.1 -> 0.7.0, python3Packages.strawberry-django: 0.75.1 -> 0.86.0
+Date: Mon, 08 Jun 2026 21:30:27 +0000
+Message-ID: <528725.c4653725155@nixpkgs.nixlore.dev>
+In-Reply-To: <528725@nixpkgs.nixlore.dev>
+References: <528725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528588#issuecomment-4653707379
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528725#issuecomment-4653725155
+X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nwjsmith wants to merge this PR.
+Should this be backported to `26.05`?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: nwjsmith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nwjsmith is a maintainer of all touched packages on the master branch.
+Current status of the packages is as it was for that PR currently in unstable (`0.289.2`).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Thus, for `stawberry-django`, the following advisories apply:
+
+ - GHSA-x97m-qp5c-w9xj  (CVE-2026-45739) 
+ - GHSA-qfwv-87qj-98xq (CVE-2026-47706) 
+ - GHSA-fr49-mhgj-crfc (CVE-2026-47707) 
+ - GHSA-vpwc-v33q-mq89 (CVE-2026-35523) 
+ - GHSA-hv3w-m4g2-5x77 (CVE-2026-35526)
