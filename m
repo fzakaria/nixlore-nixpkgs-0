@@ -1,41 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.tombi-toml.tombi: 1.1.1 -> 1.1.2
-Date: Mon, 08 Jun 2026 23:58:47 +0000
-Message-ID: <529558.c4654631548@nixpkgs.nixlore.dev>
-In-Reply-To: <529558@nixpkgs.nixlore.dev>
-References: <529558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libmobility: init at 1.1.2
+Date: Mon, 08 Jun 2026 23:58:59 +0000
+Message-ID: <529697.rc3377027489@nixpkgs.nixlore.dev>
+In-Reply-To: <529697.patch.90f84116c4d7@nixpkgs.nixlore.dev>
+References: <529697@nixpkgs.nixlore.dev> <529697.patch.90f84116c4d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529558#issuecomment-4654631548
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529697#discussion_r3377027489
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/libmobility/default.nix b/pkgs/development/python-modules/libmobility/default.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +  };
+> +
+> +  postPatch =
+> +    # Various setup.py patches:
+> +    # - Inject nix's cmakeFlags
+> +    # - Patch install destination
+> +    # - Don't let setuptools ship the `solvers/` directory as the package is already installed by
+> +    #   cmake
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 529558`
-Commit: `6d5e7c07ed26dc5f5fbea0965b2cd4f689fcbee1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.tombi-toml.tombi
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.tombi-toml.tombi
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.tombi-toml.tombi
+Nit: the line break could have occurred early in the sentence.
