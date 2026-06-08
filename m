@@ -1,17 +1,19 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deep-chainmap: 0.1.3 -> 0.2.0
-Date: Mon, 08 Jun 2026 06:02:49 +0000
-Message-ID: <529383.r4446930367@nixpkgs.nixlore.dev>
-In-Reply-To: <529383@nixpkgs.nixlore.dev>
-References: <529383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.coop-nvim: init at 0-unstable-2026-04-20
+Date: Mon, 08 Jun 2026 06:05:06 +0000
+Message-ID: <529266.r4446939030@nixpkgs.nixlore.dev>
+In-Reply-To: <529266@nixpkgs.nixlore.dev>
+References: <529266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529383#pullrequestreview-4446930367
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529266#pullrequestreview-4446939030
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+issue: this is a library (meant to be used by other plugins as a dependency) that [exists on luarocks](https://luarocks.org/modules/gregorias/coop.nvim). It should be packaged via the `luaPackages`.
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/blob/7b858fd0651ce367a4d4aa49836451d1698607aa/doc/languages-frameworks/neovim.section.md?plain=1#L137-L152
+
+Because it's a library and not a plugin, it doesn't really need to be added to `vimPlugins`.
