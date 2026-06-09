@@ -1,15 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: fix fwupd-efi signing script under strict shell checks
-Date: Tue, 09 Jun 2026 16:44:40 +0000
-Message-ID: <526918.merged.1781023480@nixpkgs.nixlore.dev>
-In-Reply-To: <526918@nixpkgs.nixlore.dev>
-References: <526918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/limine: correct timeout logic
+Date: Tue, 09 Jun 2026 16:46:10 +0000
+Message-ID: <526602.merged.1781023570@nixpkgs.nixlore.dev>
+In-Reply-To: <526602@nixpkgs.nixlore.dev>
+References: <526602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526602
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b59bc72abf4c35f56c671e3b28c4d4e6ae51e43.
+Merged into release-25.11 as 84ed93a70f3d0e315b0437f6b7ea6c6812fa315d.
