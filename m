@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] rabbitmqadmin-ng: 2.29.0 -> 2.32.0
-Date: Tue, 09 Jun 2026 12:40:25 +0000
-Message-ID: <529916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rabbitmqadmin-ng: 2.29.0 -> 2.32.0
+Date: Tue, 09 Jun 2026 12:40:26 +0000
+Message-ID: <529916.patch.5aa762b38ed8@nixpkgs.nixlore.dev>
+In-Reply-To: <529916@nixpkgs.nixlore.dev>
+References: <529916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529916/commits/5aa762b38ed838202efef7ee3c01c0e01009ee5c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #516750.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f7bb17f77146bfca7cab89062065a4174e264c26)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529916
-base-commit: d79fdf259deedb11f2ff6208bc83fcca020a6e41
+ pkgs/by-name/ra/rabbitmqadmin-ng/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix b/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix
+index 415c77e9b913..75300aa7f258 100644
+--- a/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix
++++ b/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rabbitmqadmin-ng";
+-  version = "2.29.0";
++  version = "2.32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rabbitmq";
+     repo = "rabbitmqadmin-ng";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-On4eUeFM4/GDfbGJ7249LTAu3srAbxU6vizsGP3sXj4=";
++    hash = "sha256-RCDjMOKPRRm1l9hcLPyxa6Qzf7fHXe1898SLqwZ+n7I=";
+   };
+ 
+-  cargoHash = "sha256-Xr6j5lCdl0CXj3nWBMawHAWoizrMR7KABC3nIFc9kgk=";
++  cargoHash = "sha256-VO7Kwm2mtED4/eirL6lsYSFMsyE8A2LdAFkXIjHFgUE=";
+ 
+   buildInputs = [ openssl ];
+   nativeBuildInputs = [ pkg-config ];
