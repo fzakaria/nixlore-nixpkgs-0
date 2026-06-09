@@ -1,74 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] radicle-desktop: 0.11.0 -> 0.12.0
-Date: Tue, 09 Jun 2026 16:28:26 +0000
-Message-ID: <529986.c4661821318@nixpkgs.nixlore.dev>
-In-Reply-To: <529986@nixpkgs.nixlore.dev>
-References: <529986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] curl: fix busy-wait loop in event-based multi-socket processing
+Date: Tue, 09 Jun 2026 16:28:42 +0000
+Message-ID: <529994.r4460548742@nixpkgs.nixlore.dev>
+In-Reply-To: <529994@nixpkgs.nixlore.dev>
+References: <529994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529986#issuecomment-4661821318
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994#pullrequestreview-4460548742
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c0eee72`](https://github.com/Defelo/nixpkgs-review-gha/commit/c0eee721f8fe0d42d8c4b6b2c358ade168f0c250))
-
-Command: `nixpkgs-review pr 529986`
-Commit: [`1183c0145b87945dc9350af37b2c8ccd1d785e23`](https://github.com/NixOS/nixpkgs/commit/1183c0145b87945dc9350af37b2c8ccd1d785e23) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1183c0145b87945dc9350af37b2c8ccd1d785e23..pull/529986/head))
-Merge: [`9947dd9bec88fcde567b4a6409baef563bc65125`](https://github.com/NixOS/nixpkgs/commit/9947dd9bec88fcde567b4a6409baef563bc65125)
-
-Triggered by @Defelo (41747605)
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/27219068703
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/wla0zgn2p508fzdk29pl24pqi612mlbg-radicle-desktop-0.12.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/hgx69gyds5pp2fmvm8n0393v1smxjx9s-radicle-desktop-0.12.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/9406039907r6dsi0bz22c6sk5s34gs0s-radicle-desktop-0.12.0
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- radicle-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- radicle-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- radicle-desktop
+The PR's base branch is set to `staging`, but 100 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto a6d914805c364052e52531c2c6a80b270710a507 ba80da0b3690f243f60e1f074f1917a997013c6e
+  git push --force-with-lease
+  ```
