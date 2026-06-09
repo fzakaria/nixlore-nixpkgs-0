@@ -1,17 +1,17 @@
-From: "jeremystucki" <jeremystucki@users.noreply.github.com>
+From: "autophagy" <autophagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] license-plist: init at 3.27.7
-Date: Mon, 08 Jun 2026 21:28:26 +0000
-Message-ID: <519335.rc3376468777@nixpkgs.nixlore.dev>
-In-Reply-To: <519335.rc3376374688@nixpkgs.nixlore.dev>
-References: <519335@nixpkgs.nixlore.dev> <519335.rc3376374688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flink: 2.2.0 -> 2.2.1
+Date: Tue, 09 Jun 2026 13:59:26 +0000
+Message-ID: <519407.r4459315340@nixpkgs.nixlore.dev>
+In-Reply-To: <519407@nixpkgs.nixlore.dev>
+References: <519407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519335#discussion_r3376468777
-X-GitHub-Login: jeremystucki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519407#pullrequestreview-4459315340
+X-GitHub-Login: autophagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/license-plist/package.nix b/pkgs/by-name/li/license-plist/package.nix
+Approved.
 
-The Swift version in nixpkgs is too old unfortunately. It would be nice if we could do that at some point, but for now the binary makes sense imo.
+Reviewed-by: autophagy <autophagy@users.noreply.github.com>
