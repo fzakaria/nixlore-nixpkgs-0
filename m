@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ona-cli: init at 20260522.11804.0
-Date: Tue, 09 Jun 2026 23:21:06 +0000
-Message-ID: <529948.rc3384449068@nixpkgs.nixlore.dev>
-In-Reply-To: <529948.rc3384290542@nixpkgs.nixlore.dev>
-References: <529948@nixpkgs.nixlore.dev> <529948.rc3384290542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] immudb: 1.10.0 -> 1.11.0, adopt
+Date: Tue, 09 Jun 2026 23:23:29 +0000
+Message-ID: <529570.merged.1781047409@nixpkgs.nixlore.dev>
+In-Reply-To: <529570@nixpkgs.nixlore.dev>
+References: <529570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529948#discussion_r3384449068
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529570
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/ona-cli/package.nix b/pkgs/by-name/on/ona-cli/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "https://releases.gitpod.io/cli/releases/${finalAttrs.version}/gitpod-${platform}";
-> +    hash = hashes.${stdenv.hostPlatform.system};
-> +  };
-> +
-> +  dontUnpack = true;
-> +  dontBuild = true;
-> +  dontStrip = true;
-
-on that note, you probably also want to add `dontConfigure = true;`
+Merged into master as cd6fd86981d7218cff5c1318013ff7f5ad00f71e.
