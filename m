@@ -1,52 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.safetensors: 0.7.0 -> 0.8.0
-Date: Tue, 09 Jun 2026 09:21:59 +0000
-Message-ID: <529838.c4658320184@nixpkgs.nixlore.dev>
-In-Reply-To: <529838@nixpkgs.nixlore.dev>
-References: <529838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muffet: 2.11.4 -> 2.11.5
+Date: Tue, 09 Jun 2026 09:22:11 +0000
+Message-ID: <529821.c4658321586@nixpkgs.nixlore.dev>
+In-Reply-To: <529821@nixpkgs.nixlore.dev>
+References: <529821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529838#issuecomment-4658320184
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529821#issuecomment-4658321586
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+changelog: https://github.com/raviqqe/muffet/releases/tag/v2.11.5
+diff: https://github.com/raviqqe/muffet/compare/v2.11.4...v2.11.5
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Only fixes and dependency updates. LGTM
 
-Command: `nixpkgs-review pr 529838 --package python3Packages.safetensors --package python314Packages.safetensors`
-Commit: `a3f14f36cd64214cce6591fab3bdc35c764faee4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.safetensors
-- python3Packages.safetensors
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.safetensors
-- python3Packages.safetensors
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.safetensors
-- python3Packages.safetensors
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.safetensors
-- python3Packages.safetensors
+@NixOS/nixpkgs-merge-bot merge
