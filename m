@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: fix missing systemd-udev-settle dependency
-Date: Tue, 09 Jun 2026 17:31:43 +0000
-Message-ID: <529602.c4662321436@nixpkgs.nixlore.dev>
-In-Reply-To: <529602@nixpkgs.nixlore.dev>
-References: <529602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensorflow-metadata: 1.17.3 -> 1.21.0
+Date: Tue, 09 Jun 2026 17:32:45 +0000
+Message-ID: <529842.merged.1781026365@nixpkgs.nixlore.dev>
+In-Reply-To: <529842@nixpkgs.nixlore.dev>
+References: <529842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529602#issuecomment-4662321436
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529842
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our own wiki under guides also describes this contractiary to what you explained https://wiki.nixos.org/wiki/ZFS
-
-So if this is a mistake, it is a really common and widespread one.
+Merged into master as 1dc2bb7a7b780300ea25ee3b1e68404c1f50119d.
