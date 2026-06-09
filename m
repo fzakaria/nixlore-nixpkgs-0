@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-roborock: 5.31.1 -> 7.1.1
-Date: Tue, 09 Jun 2026 21:25:25 +0000
-Message-ID: <530089.patch.0ae85bab8e25@nixpkgs.nixlore.dev>
-In-Reply-To: <530089@nixpkgs.nixlore.dev>
-References: <530089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 149.0.7827.53 -> 149.0.7827.102
+Date: Tue, 09 Jun 2026 21:30:18 +0000
+Message-ID: <530086.c4664238936@nixpkgs.nixlore.dev>
+In-Reply-To: <530086@nixpkgs.nixlore.dev>
+References: <530086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530089/commits/0ae85bab8e25352018eaae0e7bfb63162c94ea08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530086#issuecomment-4664238936
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index 1d3954653b81..be93466bcaa9 100644
---- a/pkgs/development/python-modules/python-roborock/default.nix
-+++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-roborock";
--  version = "5.31.1";
-+  version = "7.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Python-roborock";
-     repo = "python-roborock";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HjiOZd+fkCTlxMEiuHWxaFeHwf7vHAYESMLkJ9Cye1U=";
-+    hash = "sha256-6sLF/QmleofdsKnJi2IfOmtWAyBRS3GQgIwZz/tWODs=";
-   };
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530086`
+Commit: `49dce29261391363f7de456a76b0fb0e7ba83598`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
