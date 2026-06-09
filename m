@@ -1,38 +1,44 @@
 From: "Ian Mitchell" <mitchell.ian.2001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] sc3-plugins: add compiler optimization flag
-Date: Tue, 09 Jun 2026 16:40:56 +0000
-Message-ID: <530004.patch.e250f86e32fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] supercollider: add option to disable QtWebEngine
+Date: Tue, 09 Jun 2026 16:40:57 +0000
+Message-ID: <530004.patch.669790f3b8bc@nixpkgs.nixlore.dev>
 In-Reply-To: <530004@nixpkgs.nixlore.dev>
 References: <530004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530004/commits/e250f86e32fae409532bf278cffa21a990ac8acf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530004/commits/669790f3b8bc0bd46524062a86cf8b1d71513ecf
 X-GitHub-Login: pretentiousUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also fixed the formatting in the file for this commit, since I've
-gotten a bit too used to PEP8 standards.
+Since QtWebEngine is a major feature in the language---again, it powers
+the documentation system, which is critical---it should be used by
+default. However, it was disabled for security reasons. I have provided
+a parameter to disable QtWebEngine for users wary about the package's
+security.
 ---
- .../interpreters/supercollider/plugins/sc3-plugins.nix         | 3 ++-
+ pkgs/development/interpreters/supercollider/default.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix b/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
-index 67614996cef1..bdb264fc6d27 100644
---- a/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
-+++ b/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
-@@ -26,11 +26,12 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     supercollider
-     fftw
--    fftwFloat  # builds without this will return an error message about no FFTW3F-INCLUDE-DIR
-+    fftwFloat # builds without this will return an error message about no FFTW3F-INCLUDE-DIR
+diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
+index bb01a4393c25..eca57116e04b 100644
+--- a/pkgs/development/interpreters/supercollider/default.nix
++++ b/pkgs/development/interpreters/supercollider/default.nix
+@@ -16,6 +16,7 @@
+   libxt,
+   readline,
+   useSCEL ? false,
++  useQtWebEngine ? true,
+   emacs,
+   gitUpdater,
+   supercollider-with-plugins,
+@@ -76,7 +77,7 @@ stdenv.mkDerivation rec {
+     "-DSC_WII=OFF"
+     "-DCMAKE_BUILD_TYPE=Release"
+     "-DSC_EL=${if useSCEL then "ON" else "OFF"}"
+-    (lib.cmakeBool "SC_USE_QTWEBENGINE" true)
++    (lib.cmakeBool "SC_USE_QTWEBENGINE" useQtWebEngine)
    ];
  
-   cmakeFlags = [
-     "-DSC_PATH=${supercollider}/include/SuperCollider"
-+    "-DCMAKE_BUILD_TYPE=Release"
-     "-DSUPERNOVA=ON"
-   ];
- 
+   passthru = {
