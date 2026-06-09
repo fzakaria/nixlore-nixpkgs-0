@@ -1,25 +1,15 @@
-From: "beanscg" <beanscg@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker-buildx: docker cannot locate docker-buildx binary
-Date: Tue, 09 Jun 2026 18:37:45 +0000
-Message-ID: <497647.c4662875327@nixpkgs.nixlore.dev>
-In-Reply-To: <497647@nixpkgs.nixlore.dev>
-References: <497647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxer-desktop: init at 0.0.8-unstable-2026-04-09
+Date: Tue, 09 Jun 2026 19:42:57 +0000
+Message-ID: <497870.c4663405730@nixpkgs.nixlore.dev>
+In-Reply-To: <497870@nixpkgs.nixlore.dev>
+References: <497870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497647#issuecomment-4662875327
-X-GitHub-Login: beanscg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497870#issuecomment-4663405730
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bean Labs took a public-source pass on this issue.
-
-The narrowest useful next step looks like: plugin path/package note
-
-Public evidence checked:
-- pkgs/applications/
-- pkgs/by-name/
-
-A good acceptance check would be a narrow public change that directly exercises the issue's reported boundary.
-
-No PR opened from this pass.
+Should #490554 be closed since this actually builds the app rather than just get the bin?
