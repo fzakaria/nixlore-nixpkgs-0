@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] rmfakecloud: remove euxane from maintainers
-Date: Tue, 09 Jun 2026 13:22:20 +0000
-Message-ID: <529935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rmfakecloud: remove euxane from maintainers
+Date: Tue, 09 Jun 2026 13:22:21 +0000
+Message-ID: <529935.patch.13005abf24ee@nixpkgs.nixlore.dev>
+In-Reply-To: <529935@nixpkgs.nixlore.dev>
+References: <529935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529935/commits/13005abf24ee4bf8c06ec4ca6dd39353e382e44a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529771.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 17118eb1d51324110802ff6dd489e32290f80979)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529935
-base-commit: 4a0f49ebb27d49eb7af86286b8fc7d093436766d
+ nixos/modules/services/misc/rmfakecloud.nix | 2 +-
+ pkgs/by-name/rm/rmfakecloud/package.nix     | 1 -
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/misc/rmfakecloud.nix b/nixos/modules/services/misc/rmfakecloud.nix
+index 674309ddbf45..f04fcc35de6b 100644
+--- a/nixos/modules/services/misc/rmfakecloud.nix
++++ b/nixos/modules/services/misc/rmfakecloud.nix
+@@ -146,5 +146,5 @@ in
+     };
+   };
+ 
+-  meta.maintainers = with lib.maintainers; [ euxane ];
++  meta.maintainers = with lib.maintainers; [ ];
+ }
+diff --git a/pkgs/by-name/rm/rmfakecloud/package.nix b/pkgs/by-name/rm/rmfakecloud/package.nix
+index 821484bbd4fc..ed0a7f21170c 100644
+--- a/pkgs/by-name/rm/rmfakecloud/package.nix
++++ b/pkgs/by-name/rm/rmfakecloud/package.nix
+@@ -70,7 +70,6 @@ buildGoModule rec {
+     homepage = "https://ddvk.github.io/rmfakecloud/";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [
+-      euxane
+       martinetd
+     ];
+     mainProgram = "rmfakecloud";
