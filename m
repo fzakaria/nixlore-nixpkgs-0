@@ -1,15 +1,15 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.137.0 -> 0.139.0
-Date: Tue, 09 Jun 2026 10:27:48 +0000
-Message-ID: <529828.c4658843492@nixpkgs.nixlore.dev>
-In-Reply-To: <529828@nixpkgs.nixlore.dev>
-References: <529828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] bluesky-pds: 0.4.219 -> 0.4.5001
+Date: Tue, 09 Jun 2026 10:29:52 +0000
+Message-ID: <529847.merged.1781000992@nixpkgs.nixlore.dev>
+In-Reply-To: <529847@nixpkgs.nixlore.dev>
+References: <529847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529828#issuecomment-4658843492
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529847
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not exactly sure what is going on. With the explicit `lld` path, it builds now on Darwin, but `nixpkgs-review` still fails, as if picking up an old commit. I'll try again.
+Merged into release-26.05 as 124208305075b667cc3efd87445b6cd90651aa24.
