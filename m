@@ -1,17 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
-Date: Tue, 09 Jun 2026 23:52:21 +0000
-Message-ID: <530106.r4463372998@nixpkgs.nixlore.dev>
-In-Reply-To: <530106@nixpkgs.nixlore.dev>
-References: <530106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sif: 0-unstable-2026-04-24 -> 0-unstable-2026-06-09
+Date: Tue, 09 Jun 2026 23:52:29 +0000
+Message-ID: <530117.r4463373520@nixpkgs.nixlore.dev>
+In-Reply-To: <530117@nixpkgs.nixlore.dev>
+References: <530117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#pullrequestreview-4463372998
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530117#pullrequestreview-4463373520
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+Followup: set main.Version and install manpages.
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Diff: https://github.com/vmfunc/sif/compare/bf802a7c0b83e7ba41b837fe9e1e3265e52d11f1...83ac92a4b82a0ab92257c580c9b6a3b82ab66af9
