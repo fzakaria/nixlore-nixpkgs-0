@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/boinc: update documentation link
-Date: Tue, 09 Jun 2026 21:24:30 +0000
-Message-ID: <525305.merged.1781040270@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 21:25:06 +0000
+Message-ID: <525305.c4664199197@nixpkgs.nixlore.dev>
 In-Reply-To: <525305@nixpkgs.nixlore.dev>
 References: <525305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525305
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525305#issuecomment-4664199197
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3b97ebfd01766a65177cc83b763631e31a1648b.
+Successfully created backport PR for `release-26.05`:
+- #530087
