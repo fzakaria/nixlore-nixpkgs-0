@@ -1,45 +1,41 @@
-From: "Gigahawk" <Gigahawk@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] preflight: init at 1.2.0
-Date: Mon, 08 Jun 2026 23:01:05 +0000
-Message-ID: <522441.c4654318631@nixpkgs.nixlore.dev>
-In-Reply-To: <522441@nixpkgs.nixlore.dev>
-References: <522441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsc: 2.12.2 -> 2.15.0
+Date: Tue, 09 Jun 2026 00:16:06 +0000
+Message-ID: <522433.c4654727181@nixpkgs.nixlore.dev>
+In-Reply-To: <522433@nixpkgs.nixlore.dev>
+References: <522433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522441#issuecomment-4654318631
-X-GitHub-Login: Gigahawk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522433#issuecomment-4654727181
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 522441`
-Commit: [`46f3f3870092edcab1526d36ae64db4e0a903eb7`](https://github.com/NixOS/nixpkgs/commit/46f3f3870092edcab1526d36ae64db4e0a903eb7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46f3f3870092edcab1526d36ae64db4e0a903eb7..pull/522441/head))
-Merge: [`68fc4fc2a35c4575a4ca1cfe1fffcc3439639732`](https://github.com/NixOS/nixpkgs/commit/68fc4fc2a35c4575a4ca1cfe1fffcc3439639732)
-
-Logs: https://github.com/Gigahawk/nixpkgs-review-gha/actions/runs/27170087500
+Command: `nixpkgs-review pr 522433`
+Commit: `aae286190995cc4aa2f5c3bb88de38e4f54d0a13`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- preflight
+- nsc
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- preflight
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- nsc
 
 ---
 ### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 1 package built:
+
+- nsc
