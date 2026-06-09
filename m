@@ -1,17 +1,28 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers: remove tcbravo
-Date: Tue, 09 Jun 2026 22:47:10 +0000
-Message-ID: <529812.r4463038933@nixpkgs.nixlore.dev>
-In-Reply-To: <529812@nixpkgs.nixlore.dev>
-References: <529812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.137.0 -> 0.139.0
+Date: Tue, 09 Jun 2026 22:47:31 +0000
+Message-ID: <529828.c4664791756@nixpkgs.nixlore.dev>
+In-Reply-To: <529828@nixpkgs.nixlore.dev>
+References: <529828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529812#pullrequestreview-4463038933
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529828#issuecomment-4664791756
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529828`
+Commit: `b502e8ddbf5e53714afbfa8041020786e9815ad0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- codex
+- t3code
