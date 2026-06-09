@@ -1,31 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.xdg-desktop-portal-pantheon: 8.2.0-unstable-2026-06-04 -> 8.2.0
-Date: Tue, 09 Jun 2026 04:55:23 +0000
-Message-ID: <529768.patch.96f3554cf01c@nixpkgs.nixlore.dev>
-In-Reply-To: <529768@nixpkgs.nixlore.dev>
-References: <529768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cloudflared: 2026.5.0 -> 2026.5.2
+Date: Tue, 09 Jun 2026 05:01:06 +0000
+Message-ID: <529729.c4656293442@nixpkgs.nixlore.dev>
+In-Reply-To: <529729@nixpkgs.nixlore.dev>
+References: <529729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529768/commits/96f3554cf01cd0601bda386ad06801b600624fde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529729#issuecomment-4656293442
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pantheon/services/xdg-desktop-portal-pantheon/default.nix   | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@ryand56 wants to merge this PR.
 
-diff --git a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-index 46f3f614fabc..19de757d2f48 100644
---- a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-+++ b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-@@ -21,7 +21,7 @@
- 
- stdenv.mkDerivation {
-   pname = "xdg-desktop-portal-pantheon";
--  version = "8.2.0-unstable-2026-06-04";
-+  version = "8.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryand56 is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
