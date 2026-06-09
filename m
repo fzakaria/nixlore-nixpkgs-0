@@ -1,42 +1,50 @@
-From: "Zain Kergaye" <zain@zkergaye.me>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] syncthing: 2.0.15 -> 2.1.0
-Date: Tue, 09 Jun 2026 02:23:08 +0000
-Message-ID: <529739.patch.a22e20d77500@nixpkgs.nixlore.dev>
-In-Reply-To: <529739@nixpkgs.nixlore.dev>
-References: <529739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.sqlite-lua: skip bookmarks example check
+Date: Tue, 09 Jun 2026 02:24:09 +0000
+Message-ID: <529740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529739/commits/a22e20d775005c5d1ad847b8f33f129d7aa963ff
-X-GitHub-Login: ZainKergaye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529740
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syncthing/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Removed in recent PR but example is non deterministic and not safe on darwin.
 
-diff --git a/pkgs/by-name/sy/syncthing/package.nix b/pkgs/by-name/sy/syncthing/package.nix
-index 307b47bdb918..7b963e50ca41 100644
---- a/pkgs/by-name/sy/syncthing/package.nix
-+++ b/pkgs/by-name/sy/syncthing/package.nix
-@@ -22,16 +22,16 @@ assert builtins.elem target [
- 
- buildGoModule (finalAttrs: {
-   pname = "syncthing";
--  version = "2.0.15";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "syncthing";
-     repo = "syncthing";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-v77ovjV+UoCRA1GteP+HDqC8dsRvtOhFX/IkSgSIf8Y=";
-+    hash = "sha256-sTtFmZBPJIHMksaFFLmA3Abt9EhAC8Nz/ibdzg2LMd4=";
-   };
- 
--  vendorHash = "sha256-boYTLgvH+iWlh3y3Z0LPvSVGEget3X94AthtJKphhCw=";
-+  vendorHash = "sha256-rOsdg98WVAKqjV7AxH+m4oSf8Z4FPru4NSbgGFtUMVE=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     # Recent versions of macOS seem to require binaries to be signed when
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529740
+base-commit: c5789a6d74e7f2d4aab2899857b636913333a2d8
