@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] necesse-server: 1.2.0-22728942 -> 1.2.0-23522718
-Date: Tue, 09 Jun 2026 12:19:37 +0000
-Message-ID: <528564.c4659639104@nixpkgs.nixlore.dev>
-In-Reply-To: <528564@nixpkgs.nixlore.dev>
-References: <528564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep: 1.164.0 -> 1.170.0
+Date: Tue, 09 Jun 2026 12:25:19 +0000
+Message-ID: <528590.r4458473302@nixpkgs.nixlore.dev>
+In-Reply-To: <528590@nixpkgs.nixlore.dev>
+References: <528590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528564#issuecomment-4659639104
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528590#pullrequestreview-4458473302
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #529909
+Changes requested.
+
+aarch64-linux is failing, something it doesn't like about semgrep-core
