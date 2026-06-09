@@ -1,46 +1,31 @@
-From: "Elliot Berman" <eberman@anduril.com>
+From: "amusingimpala75" <69653100+amusingimpala75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] cudaPackages.tensorrt-samples: Add support for 10.16.1
-Date: Tue, 09 Jun 2026 16:11:42 +0000
-Message-ID: <529994.patch.5bb67e892a77@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] angle: fix pkg-config path string interpolation
+Date: Tue, 09 Jun 2026 16:11:43 +0000
+Message-ID: <529994.patch.6fe092add31a@nixpkgs.nixlore.dev>
 In-Reply-To: <529994@nixpkgs.nixlore.dev>
 References: <529994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/5bb67e892a77f1a4789e9d9a163a28289ba20eb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/6fe092add31ac9a4a208325a2b927c4bd6859cfe
 X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cuda-modules/packages/tensorrt-samples/package.nix        | 4 ++++
- .../cuda-modules/packages/tensorrt-samples/passthru.nix       | 1 +
- 2 files changed, 5 insertions(+)
+ pkgs/by-name/an/angle/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/cuda-modules/packages/tensorrt-samples/package.nix b/pkgs/development/cuda-modules/packages/tensorrt-samples/package.nix
-index 174831cb5ff9..f292e0ffc3de 100644
---- a/pkgs/development/cuda-modules/packages/tensorrt-samples/package.nix
-+++ b/pkgs/development/cuda-modules/packages/tensorrt-samples/package.nix
-@@ -117,6 +117,10 @@ backendStdenv.mkDerivation (finalAttrs: {
-         tag = "v10.14";
-         hash = "sha256-pWvXpXiUriLDYHqro3HWAmO/9wbGznyUrc9qxq/t0/U=";
-       };
-+      "10.16.1" = {
-+        tag = "v10.16";
-+        hash = "sha256-Wm5oOXxAIpIlwiJKhH0WjgUAuTB9H2xFEVpM/sO36qk=";
-+      };
-     }
-   );
+diff --git a/pkgs/by-name/an/angle/package.nix b/pkgs/by-name/an/angle/package.nix
+index a7920e4b0e94..ea19de2455bc 100644
+--- a/pkgs/by-name/an/angle/package.nix
++++ b/pkgs/by-name/an/angle/package.nix
+@@ -146,7 +146,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-diff --git a/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix b/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix
-index a91317465ced..8b2eea89ebd1 100644
---- a/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix
-+++ b/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix
-@@ -27,6 +27,7 @@ in
-       else
-         lib.getAttr finalAttrs.version {
-           "10.14.1" = sample-data_10_14_1;
-+          "10.16.1" = sample-data_10_14_1; # Release 10.16 is missing sample data
-         }
-     );
+     mkdir -p $out/lib/pkgconfig
  
+-    cat > $out/lib/pkgconfig/angle.pc <<EOF
++    cat > $out/lib/pkgconfig/angle.pc <<'EOF'
+     prefix=${placeholder "out"}
+     exec_prefix=''${prefix}
+     libdir=''${prefix}/lib
