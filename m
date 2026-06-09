@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.smpclient: set `__darwinAllowLocalNetworking` to true
-Date: Mon, 08 Jun 2026 23:59:49 +0000
-Message-ID: <529437.c4654637068@nixpkgs.nixlore.dev>
-In-Reply-To: <529437@nixpkgs.nixlore.dev>
-References: <529437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: add code-cursor runtime option
+Date: Tue, 09 Jun 2026 00:01:36 +0000
+Message-ID: <529406.r4454240441@nixpkgs.nixlore.dev>
+In-Reply-To: <529406@nixpkgs.nixlore.dev>
+References: <529406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529437#issuecomment-4654637068
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529406#pullrequestreview-4454240441
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #529706
+Approved.
+
+Diff LGTM.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
