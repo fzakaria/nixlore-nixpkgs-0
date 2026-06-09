@@ -1,48 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hcxtools: modernize
-Date: Tue, 09 Jun 2026 10:34:42 +0000
-Message-ID: <529869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hcxtools: modernize
+Date: Tue, 09 Jun 2026 10:34:43 +0000
+Message-ID: <529869.patch.a9e2ef301c6b@nixpkgs.nixlore.dev>
+In-Reply-To: <529869@nixpkgs.nixlore.dev>
+References: <529869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529869/commits/a9e2ef301c6bb4913f80d1948add4f87af753a6e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529869
-base-commit: 9bdc8f0616052bace8a445da869116b7aa44b129
+ pkgs/by-name/hc/hcxtools/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/hc/hcxtools/package.nix b/pkgs/by-name/hc/hcxtools/package.nix
+index 302c75079269..3770152566b3 100644
+--- a/pkgs/by-name/hc/hcxtools/package.nix
++++ b/pkgs/by-name/hc/hcxtools/package.nix
+@@ -15,11 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "ZerBea";
+     repo = "hcxtools";
+-    rev = finalAttrs.version;
+-    sha256 = "sha256-v33RpDKA4OeUU4YXXWhHpdlqQvxk4HIWQKCPskdTSTU=";
++    tag = finalAttrs.version;
++    hash = "sha256-v33RpDKA4OeUU4YXXWhHpdlqQvxk4HIWQKCPskdTSTU=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
++
+   buildInputs = [
+     curl
+     openssl
+@@ -33,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Tools for capturing wlan traffic and conversion to hashcat and John the Ripper formats";
+     homepage = "https://github.com/ZerBea/hcxtools";
++    changelog = "https://github.com/ZerBea/hcxtools/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ dywedir ];
