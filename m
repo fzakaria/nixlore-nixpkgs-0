@@ -1,17 +1,22 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cook-cli: 0.30.0 -> 0.31.0
-Date: Tue, 09 Jun 2026 19:31:08 +0000
-Message-ID: <529940.r4461780293@nixpkgs.nixlore.dev>
-In-Reply-To: <529940@nixpkgs.nixlore.dev>
-References: <529940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bluezero: init at 0.9.1
+Date: Tue, 09 Jun 2026 19:33:55 +0000
+Message-ID: <529906.r4461797124@nixpkgs.nixlore.dev>
+In-Reply-To: <529906@nixpkgs.nixlore.dev>
+References: <529906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529940#pullrequestreview-4461780293
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529906#pullrequestreview-4461797124
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ginkogruen <ginkogruen@users.noreply.github.com>
+😎 👍 
+
+Successfully builds on x86, sha256 of the result dir is:
+`sha256-McVDmQMukXZqnHCBIl0uTJ7rn+kfbRgWJMRlYeVizfM=`
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
