@@ -1,17 +1,16 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep: 1.164.0 -> 1.170.0
-Date: Tue, 09 Jun 2026 12:25:19 +0000
-Message-ID: <528590.r4458473302@nixpkgs.nixlore.dev>
-In-Reply-To: <528590@nixpkgs.nixlore.dev>
-References: <528590@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libretro-mame
+Date: Tue, 09 Jun 2026 12:29:51 +0000
+Message-ID: <528815.c4659713390@nixpkgs.nixlore.dev>
+In-Reply-To: <528815@nixpkgs.nixlore.dev>
+References: <528815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528590#pullrequestreview-4458473302
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528815#issuecomment-4659713390
+X-GitHub-Login: YoshiRulz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-aarch64-linux is failing, something it doesn't like about semgrep-core
+First machine is my junkus desktop, running NixOS: Intel i5-2400, 12 GiB RAM
+Second machine is my gaming laptop, running Ubuntu: AMD Ryzen 7 7840HS, 16 GiB RAM
