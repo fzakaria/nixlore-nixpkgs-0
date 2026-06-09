@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "capsudo" <capsudo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] muffet: 2.11.4 -> 2.11.5
-Date: Tue, 09 Jun 2026 19:49:54 +0000
-Message-ID: <529853.c4663454349@nixpkgs.nixlore.dev>
-In-Reply-To: <529853@nixpkgs.nixlore.dev>
-References: <529853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Beeper - fix launcher badge
+Date: Tue, 09 Jun 2026 19:52:08 +0000
+Message-ID: <529945.c4663469410@nixpkgs.nixlore.dev>
+In-Reply-To: <529945@nixpkgs.nixlore.dev>
+References: <529945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529853#issuecomment-4663454349
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529945#issuecomment-4663469410
+X-GitHub-Login: capsudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera wants to merge this PR.
+> This PR description reads very LLM written considering the verbosity and the broken formatting. Please take note of the AI usage guidelines.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+written 100% myself 🫡 I actually thought of passing it through my chatbot for clarity, maybe I should have 😅
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+gosh the world we live in
