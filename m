@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] scanservjs: 3.0.4 -> 3.1.0
-Date: Tue, 09 Jun 2026 18:08:50 +0000
-Message-ID: <530027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scanservjs: 3.0.4 -> 3.1.0
+Date: Tue, 09 Jun 2026 18:08:51 +0000
+Message-ID: <530027.patch.d9356277d807@nixpkgs.nixlore.dev>
+In-Reply-To: <530027@nixpkgs.nixlore.dev>
+References: <530027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530027/commits/d9356277d807c60f856857143e1c31fe92020ffd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526729.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cb998250f23b91901189c66d74a8551536e8d0f9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530027
-base-commit: dd8540937a177c57791a945adee6efd2c205d735
+ pkgs/by-name/sc/scanservjs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sc/scanservjs/package.nix b/pkgs/by-name/sc/scanservjs/package.nix
+index 76a0c39909f1..7682146340d9 100644
+--- a/pkgs/by-name/sc/scanservjs/package.nix
++++ b/pkgs/by-name/sc/scanservjs/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "scanservjs";
+-  version = "3.0.4";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sbs20";
+     repo = "scanservjs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qCJyQO/hSDF4NOupV7sepwvpNyjSElnqT71LJuIKe+A=";
++    hash = "sha256-VfFahIyn2MIW4E0sMCpqdduP7F0U7t4a5c1fwpQl7Dc=";
+   };
+ 
+-  npmDepsHash = "sha256-HIWT09G8gqSFt9CIjsjJaDRnj2GO0G6JOGeI0p4/1vw=";
++  npmDepsHash = "sha256-VB4z7PCOUzhSbSbxLj/47oppMdTvd2lT7WZKDqd+jfo=";
+ 
+   patches = [
+     ./nix-compatibility.patch
