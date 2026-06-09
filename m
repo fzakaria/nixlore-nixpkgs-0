@@ -1,30 +1,44 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/system/boot/systemd.nix: `systemd.mounts`: Unit names not properly derived
-Date: Tue, 09 Jun 2026 03:06:17 +0000
-Message-ID: <515270.c4655643846@nixpkgs.nixlore.dev>
-In-Reply-To: <515270@nixpkgs.nixlore.dev>
-References: <515270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.mike: 2.1.3 -> 2.2.0
+Date: Tue, 09 Jun 2026 23:39:30 +0000
+Message-ID: <515166.c4665076833@nixpkgs.nixlore.dev>
+In-Reply-To: <515166@nixpkgs.nixlore.dev>
+References: <515166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515270#issuecomment-4655643846
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515166#issuecomment-4665076833
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note:
+## `nixpkgs-review` result
 
-```
-$ systemd-escape '/foo/./bar'
--foo-.-bar
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-[will@jace:~]
-$ systemd-escape --path '/foo/./bar'
-foo-bar
+Command: `nixpkgs-review pr 515166`
+Commit: `e38b669310e3293aa8e68a8da1f1e5ae5f002f62`
 
-[will@jace:~]
-$ systemd-escape --path '/foo/../bar'
-Input '/foo/../bar' is not a normalized file system path, failed to escape.
-```
+---
+### `x86_64-linux`
 
-We should ideally match what `systemd-escape` does *exactly*, including rejecting `..`, and preserving `.` if we were to add a non-path variant.
+  :white_check_mark: 2 packages built:
+
+- mike (python313Packages.mike)
+- python312Packages.mike
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mike (python313Packages.mike)
+- python312Packages.mike
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- mike (python313Packages.mike)
+- python312Packages.mike
