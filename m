@@ -1,41 +1,33 @@
 From: "Cryolitia PukNgae" <Cryolitia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] geekbench_6: 6.4.0->6.7.1
-Date: Tue, 09 Jun 2026 00:30:09 +0000
-Message-ID: <529715.patch.6785a13f1563@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] geekbench6: add riscv64-linux
+Date: Tue, 09 Jun 2026 00:30:10 +0000
+Message-ID: <529715.patch.dd46cb52fcc6@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/6785a13f15636024caad6b7f150580ed12a51c72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/dd46cb52fcc6ef96b25121abb44b9cbd58a8dabe
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ge/geekbench/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ge/geekbench/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/ge/geekbench/package.nix b/pkgs/by-name/ge/geekbench/package.nix
-index 41ff65ced4e0..becd43e94d3c 100644
+index becd43e94d3c..e351e85219e2 100644
 --- a/pkgs/by-name/ge/geekbench/package.nix
 +++ b/pkgs/by-name/ge/geekbench/package.nix
-@@ -11,15 +11,15 @@
- 
- let
-   inherit (stdenv.hostPlatform.uname) processor;
--  version = "6.4.0";
-+  version = "6.7.1";
-   sources = {
-     "x86_64-linux" = {
-       url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
--      hash = "sha256-Q4MwU3dIFheKKSMxzCBZI8XoForaN41BuRGVMhJaUKw=";
-+      hash = "sha256-Ddypd9622dtL2GZIX5QI5y4oadDeoHN7GNS/5HKFis4=";
-     };
-     "aarch64-linux" = {
+@@ -21,6 +21,10 @@ let
        url = "https://cdn.geekbench.com/Geekbench-${version}-LinuxARMPreview.tar.gz";
--      hash = "sha256-PZ95w2X4sqTLZGZ5wygt7WjSK4Gfgtdh/UCPo+8Ysc8=";
-+      hash = "sha256-blmsuD5t6jZx4uKVNl/DfED90oDNvd1QrPJIkQ4UoOM=";
+       hash = "sha256-blmsuD5t6jZx4uKVNl/DfED90oDNvd1QrPJIkQ4UoOM=";
      };
++    "riscv64-linux" = {
++      url = "https://cdn.geekbench.com/Geekbench-${version}-LinuxRISCVPreview.tar.gz";
++      hash = "sha256-TByNeLqqHrnrLcX/meXNy6Evvebf0/xWnUohd/TwiAk=";
++    };
    };
    geekbench_avx2 = lib.optionalString stdenv.hostPlatform.isx86_64 "geekbench_avx2";
+ in
