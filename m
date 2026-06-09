@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2026-04-08 -> 2.0.0-unstable-2026-06-06
-Date: Tue, 09 Jun 2026 15:34:10 +0000
-Message-ID: <522437.merged.1781019250@nixpkgs.nixlore.dev>
-In-Reply-To: <522437@nixpkgs.nixlore.dev>
-References: <522437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpy-utils: drop fusepy, modernize derivation and unbreak on darwin
+Date: Tue, 09 Jun 2026 17:24:28 +0000
+Message-ID: <522549.c4662260892@nixpkgs.nixlore.dev>
+In-Reply-To: <522549@nixpkgs.nixlore.dev>
+References: <522549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522437
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522549#issuecomment-4662260892
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fefa3ee5f1cdb26177f55fd702f1acd0b48c0d06.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522549`
+Commit: `cd63cf95627c9c0e602d8dd31a48439952c76aa5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mpy-utils
