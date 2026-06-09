@@ -1,47 +1,32 @@
 From: "ProxyVT" <tikit.us@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] usbmuxd: switch to finalAttrs
-Date: Tue, 09 Jun 2026 17:51:26 +0000
-Message-ID: <530024.patch.c8b3b1bdc36f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] usbmuxd: add ProxyVT as maintainer
+Date: Tue, 09 Jun 2026 17:51:27 +0000
+Message-ID: <530024.patch.fc66b8dc68ba@nixpkgs.nixlore.dev>
 In-Reply-To: <530024@nixpkgs.nixlore.dev>
 References: <530024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530024/commits/c8b3b1bdc36fb0ebe70cc17f6fc367b4fef40576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530024/commits/fc66b8dc68bade639caaeb731d7b7c6d39cda541
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3afae4043a8f2f069263a6fd3711525f253c0e94)
+(cherry picked from commit aaf2bd4a4d8b0eee6c2be0a486c0d6699f3881df)
 ---
- pkgs/by-name/us/usbmuxd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/us/usbmuxd/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/us/usbmuxd/package.nix b/pkgs/by-name/us/usbmuxd/package.nix
-index e60862e35ae7..7708e5f5cc60 100644
+index 7708e5f5cc60..e9d9d019415f 100644
 --- a/pkgs/by-name/us/usbmuxd/package.nix
 +++ b/pkgs/by-name/us/usbmuxd/package.nix
-@@ -8,7 +8,7 @@
-   libusb1,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "usbmuxd";
-   version = "1.1.1+date=2023-05-05";
- 
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   preAutoreconf = ''
--    export RELEASE_VERSION=${version}
-+    export RELEASE_VERSION=${finalAttrs.version}
-   '';
- 
-   configureFlags = [
-@@ -57,4 +57,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ ];
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.unix;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ ProxyVT ];
      mainProgram = "usbmuxd";
    };
--}
-+})
+ })
