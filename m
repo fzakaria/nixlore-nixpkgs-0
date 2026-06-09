@@ -1,49 +1,40 @@
 From: "Adam Rizkalla" <ajarizzo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] zenoh-c: 1.4.0 -> 1.9.0
-Date: Tue, 09 Jun 2026 19:43:06 +0000
-Message-ID: <530057.patch.4071a4246112@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] zenoh-cpp: 1.4.0 -> 1.9.0
+Date: Tue, 09 Jun 2026 19:43:07 +0000
+Message-ID: <530057.patch.e4e4e4e5900c@nixpkgs.nixlore.dev>
 In-Reply-To: <530057@nixpkgs.nixlore.dev>
 References: <530057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530057/commits/4071a42461127a64417867340747f68fe32d0cad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530057/commits/e4e4e4e5900c2ae33ee2abd0f502ac4d47e8b23d
 X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Adam Rizkalla <ajarizzo@gmail.com>
-(cherry picked from commit 673fa5e9635453ede128408fe73dd098435e8a7a)
+(cherry picked from commit 8b3316f9fb0a86db2c71d6ba43a5eb2c207ed6be)
 ---
- pkgs/by-name/ze/zenoh-c/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/ze/zenoh-cpp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zenoh-c/package.nix b/pkgs/by-name/ze/zenoh-c/package.nix
-index 39286f61322c..1df4eaac5ac4 100644
---- a/pkgs/by-name/ze/zenoh-c/package.nix
-+++ b/pkgs/by-name/ze/zenoh-c/package.nix
-@@ -10,18 +10,20 @@
+diff --git a/pkgs/by-name/ze/zenoh-cpp/package.nix b/pkgs/by-name/ze/zenoh-cpp/package.nix
+index fcfd64f6f13b..5dd17a57ae9a 100644
+--- a/pkgs/by-name/ze/zenoh-cpp/package.nix
++++ b/pkgs/by-name/ze/zenoh-cpp/package.nix
+@@ -8,13 +8,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "zenoh-c";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zenoh-cpp";
 -  version = "1.4.0"; # nixpkgs-update: no auto update
 +  version = "1.9.0"; # nixpkgs-update: no auto update
  
    src = fetchFromGitHub {
      owner = "eclipse-zenoh";
-     repo = "zenoh-c";
--    tag = version;
--    hash = "sha256-Mn3diwJgMkYXP9Dn5AqquN1UJ+P+b4QadiXqzzYZK+o=";
-+    # tag = version;
-+    # Use 1.9.0 PR merge commit with up-to-date Cargo.lock file
-+    rev = "8858e129271f4e05bb34d8ae6df3f3d221ef5299";
-+    hash = "sha256-rNvtFFM9tRttuBAIrpaYTadFcUe1El7q5t7PNnMEJXA=";
+     repo = "zenoh-cpp";
+     tag = finalAttrs.version;
+-    hash = "sha256-rznvif87UZbYzZB4yHG4R850qm6Z3beJ1NSG4wrf58M=";
++    hash = "sha256-MwQKTxrQqfoASCRk+vBeS9EHvmh6sqrpqygQVrdGkWw=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src pname version;
--    hash = "sha256-Z9xKC7svGPSuQm4KCKOfGAFOdWgSjBK+/LFT3rAebTg=";
-+    hash = "sha256-7xWu9wgZqDzd60buMnF9B6Y5LRkG5C2JWiG7VwgSCvU=";
-   };
- 
-   outputs = [
+   cmakeFlags = [
