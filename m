@@ -1,55 +1,24 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_remind:_06.02.06_=E2=86=92_06.02.07?=
-Date: Tue, 09 Jun 2026 19:08:50 +0000
-Message-ID: <530042.c4663140883@nixpkgs.nixlore.dev>
-In-Reply-To: <530042@nixpkgs.nixlore.dev>
-References: <530042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] jasterix: init at 0.1.4
+Date: Tue, 09 Jun 2026 19:10:13 +0000
+Message-ID: <530045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530042#issuecomment-4663140883
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530045
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #528477.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 530042`
-Commit: [`652675a4f893663c3cc952b6bb516feb156f6626`](https://github.com/NixOS/nixpkgs/commit/652675a4f893663c3cc952b6bb516feb156f6626) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/652675a4f893663c3cc952b6bb516feb156f6626..pull/530042/head))
-Merge: [`9c11ef87e44ceca3f094da84a8654593c9c5d44f`](https://github.com/NixOS/nixpkgs/commit/9c11ef87e44ceca3f094da84a8654593c9c5d44f)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/27228987402
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- remind
-- wyrd
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- remind
-- wyrd
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- remind
-- wyrd
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- remind
-- wyrd
+GitHub: https://github.com/NixOS/nixpkgs/pull/530045
+base-commit: fb4eb89fa6a4cb5c7bf9c47fb54b77a3c44efd88
