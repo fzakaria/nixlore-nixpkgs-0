@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Meow" <github@xela.codes>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] colloid-cursors: init at 2025-07-19
-Date: Tue, 09 Jun 2026 21:05:20 +0000
-Message-ID: <530080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add xelacodes
+Date: Tue, 09 Jun 2026 21:05:21 +0000
+Message-ID: <530080.patch.05cfbfbe1bac@nixpkgs.nixlore.dev>
+In-Reply-To: <530080@nixpkgs.nixlore.dev>
+References: <530080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530080/commits/05cfbfbe1bac2206c25098e9a9d21b4a5cf6dbe4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #487168.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3f12ac50c2f47b3c862ed88bb6aa25ec78dc76cf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530080
-base-commit: 83addfe6d855f28cee44dd20c27f11b669702103
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e074ce8eb8fe..3fab9c8cd266 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28724,6 +28724,12 @@
+     githubId = 36407913;
+     name = "Uli Baum";
+   };
++  xelacodes = {
++    name = "Alex";
++    github = "itzTheMeow";
++    githubId = 50887230;
++    email = "nixpkgs@xela.codes";
++  };
+   xelden = {
+     email = "anpiz@protonmail.com";
+     github = "Xelden";
