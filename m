@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hstr: 3.1 -> 3.2
-Date: Tue, 09 Jun 2026 16:55:58 +0000
-Message-ID: <521020.merged.1781024158@nixpkgs.nixlore.dev>
-In-Reply-To: <521020@nixpkgs.nixlore.dev>
-References: <521020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zathura_core: set strictDeps, structuredAttrs, add versionCheckHook
+Date: Tue, 09 Jun 2026 17:12:25 +0000
+Message-ID: <520766.c4662159443@nixpkgs.nixlore.dev>
+In-Reply-To: <520766@nixpkgs.nixlore.dev>
+References: <520766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521020
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520766#issuecomment-4662159443
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40f02de15481d55678a635e43ef89c70f62c925e.
+hi, I don't know why but this PR broke zathura's link numbering (index numbers in `f`). 
+
+Specifically the `__structuredAttrs = true;` which removes the `webp-pixbuf-loader` and `gdk-pixbuf-loaders.cache` dependency which seems to be required for link numbering.
