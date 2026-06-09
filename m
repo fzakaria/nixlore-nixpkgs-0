@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcloud: 2.1.0 -> 2.1.1
-Date: Tue, 09 Jun 2026 01:43:43 +0000
-Message-ID: <528765.merged.1780969423@nixpkgs.nixlore.dev>
-In-Reply-To: <528765@nixpkgs.nixlore.dev>
-References: <528765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-26.05 iteration 1 - 2026-06-06
+Date: Tue, 09 Jun 2026 01:54:45 +0000
+Message-ID: <528906.c4655289159@nixpkgs.nixlore.dev>
+In-Reply-To: <528906@nixpkgs.nixlore.dev>
+References: <528906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528765
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528906#issuecomment-4655289159
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 014f9078b230c8ea6203e650a90635eeee7ffc4b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/security-fixes-should-bypass-staging-unbound-cve-batch-as-a-case-study/78147/1
