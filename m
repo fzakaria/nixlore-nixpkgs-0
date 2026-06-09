@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: fix missing systemd-udev-settle dependency
-Date: Tue, 09 Jun 2026 17:24:38 +0000
-Message-ID: <529602.c4662262411@nixpkgs.nixlore.dev>
-In-Reply-To: <529602@nixpkgs.nixlore.dev>
-References: <529602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openocd-adi: 0.12.0-1.3.1-1 -> 0.12.0-1.3.1-2
+Date: Tue, 09 Jun 2026 17:25:06 +0000
+Message-ID: <529942.rc3382600163@nixpkgs.nixlore.dev>
+In-Reply-To: <529942.rc3382303907@nixpkgs.nixlore.dev>
+References: <529942@nixpkgs.nixlore.dev> <529942.rc3382303907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529602#issuecomment-4662262411
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529942#discussion_r3382600163
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It makes me wonder if you've got mountpoint=/var/lib/forgejo on a dataset while also having that dataset listed in fileSystems, which is an invalid configuration.
+> diff --git a/pkgs/by-name/op/openocd-adi/package.nix b/pkgs/by-name/op/openocd-adi/package.nix
+> @@ -7,12 +7,12 @@
+> [...]
+> -  version = "0.12.0-1.3.1-1";
+> +  version = "0.12.0-1.3.1-2";
+>    src = fetchFromGitHub {
+>      owner = "analogdevicesinc";
+>      repo = "openocd";
+> -    tag = "0.12.0-1.3.1-1";
+> -    hash = "sha256-e25mAxUmbF/hZC+aWRMt9HdwKY0FClNrZXwP3888Z9A=";
+> +    tag = "0.12.0-1.3.1-2";
 
-That so new to me. Actually I thought the opposite is true as otherwise the datasets are mounted without any mount units being generated which misses important dependency chains.
-The source of that is also not mine or his or our configs but https://github.com/nix-community/disko/blob/24fed06cac83bcc44ac8efbb57cab1a82fa0bedc/lib/types/zfs_fs.nix#L176
-
-Or do we have a systemd generator in the meantime which takes care of that and now maybe duplicated mount units exist? 
-
-If so we should get the disko people into the loop to update their golden configuration for that.
+On it :)
