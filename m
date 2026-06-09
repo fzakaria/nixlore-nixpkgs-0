@@ -1,41 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/73] libslirp: add meta.changelog
-Date: Tue, 09 Jun 2026 11:04:22 +0000
-Message-ID: <529881.patch.238e6ff7d805@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/73] libslirp: 4.9.1 -> 4.9.3 (#523645)
+Date: Tue, 09 Jun 2026 11:04:23 +0000
+Message-ID: <529881.patch.9a831a149ccd@nixpkgs.nixlore.dev>
 In-Reply-To: <529881@nixpkgs.nixlore.dev>
 References: <529881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529881/commits/238e6ff7d80576087d74e817eb1793c13164acdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529881/commits/9a831a149ccdefaa09e38e8b9a819b246c1a3cb3
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libslirp/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libslirp/package.nix b/pkgs/by-name/li/libslirp/package.nix
-index bb7779cff8b6..a7984b9e5b66 100644
---- a/pkgs/by-name/li/libslirp/package.nix
-+++ b/pkgs/by-name/li/libslirp/package.nix
-@@ -16,8 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
-     domain = "gitlab.freedesktop.org";
-     owner = "slirp";
-     repo = "libslirp";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-Spr3dO5ehuUlzx3EnJi8najANWOirwQcTsWTVRVXYuY=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Spr3dO5ehuUlzx3EnJi8najANWOirwQcTsWTVRVXYuY=";
-   };
- 
-   separateDebugInfo = true;
-@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   meta = {
-+    changelog = "https://gitlab.freedesktop.org/slirp/libslirp/-/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "General purpose TCP-IP emulator";
-     homepage = "https://gitlab.freedesktop.org/slirp/libslirp";
-     license = lib.licenses.bsd3;
+[nixlore: commit 9a831a149ccdefaa09e38e8b9a819b246c1a3cb3 is a merge and has no patch of its own.]
