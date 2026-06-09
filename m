@@ -1,52 +1,123 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] xen: patch with XSA-491
-Date: Tue, 09 Jun 2026 12:58:53 +0000
-Message-ID: <529926.patch.1629ccf012bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] xen: patch with XSA-492
+Date: Tue, 09 Jun 2026 12:58:54 +0000
+Message-ID: <529926.patch.3d1d9bee1616@nixpkgs.nixlore.dev>
 In-Reply-To: <529926@nixpkgs.nixlore.dev>
 References: <529926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529926/commits/1629ccf012bd98563ee9f4b418ecc0ae490fb3d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529926/commits/3d1d9bee1616544fa90f30edecaa15d57eaede11
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-            Xen Security Advisory CVE-2026-42487 / XSA-491
-                               version 2
+     Xen Security Advisory CVE-2026-42489,CVE-2026-42490 / XSA-492
+                               version 3
 
-                    x86 HVM I/O port list traversal
+                       domctl lock open to abuse
 
-HVM guest I/O port accesses are subject to either emulation or at least
-translation.  Translations are managed by the device model (via
-XEN_DOMCTL_ioport_mapping), and hence the linked list used may changed
-at any time.  Traversal of those lists (while handling guest I/O port
-accesses) therefore needs synchronizing with updates, which was missing
-so far.
+To create and manage guests, domctl operations are used by the control
+domain, a possible Xenstore domain, or by a domain controlling a
+particular guest.  Some of these operations may not be executed in
+parallel, so a system-wide lock is used.  The way that lock is acquired
+is, however, not providing any fairness.  This is CVE-2026-42489.
 
-A device model of a HVM guest can cause a hypervisor crash, causing a
-Denial of Service (DoS) of the entire host.  Privilege escalation and
-information leaks cannot be ruled out.
+Furthermore, with XSM/Flask in use, the lock acquire will, for some
+operations, occur ahead of any permission checking.  This is
+CVE-2026-42490.
 
-https://xenbits.xen.org/xsa/advisory-491.html
+A less privileged entity may stall an equally or more privileged entity,
+potentially leading to a Denial od Service (DoS) of up to the entire
+host.
+
+https://xenbits.xen.org/xsa/advisory-492.html
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/by-name/xe/xen/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/xe/xen/package.nix | 74 +++++++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
 
 diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index b58547fe854a..b6a8ba918951 100644
+index b6a8ba918951..4c44eddedc39 100644
 --- a/pkgs/by-name/xe/xen/package.nix
 +++ b/pkgs/by-name/xe/xen/package.nix
-@@ -216,6 +216,12 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-PF4zNeaS8aXHBNKLcgjVBUqmREg+nvdyHyLlhX2YBiw=";
+@@ -222,6 +222,80 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-I21YIcaK1v7BfBJi/aiVACgR3QyN+/gXnB4YMprT4zA=";
      })
  
-+    # XSA #491
++    # XSA #492
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa491-4.21.patch";
-+      hash = "sha256-I21YIcaK1v7BfBJi/aiVACgR3QyN+/gXnB4YMprT4zA=";
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-01.patch";
++      hash = "sha256-U3nE7jgTKh2HmS9tMVQG+TIGvgU5B1aikC3NSER0CaY=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-02.patch";
++      hash = "sha256-Y3k9ICThfnIcu59F2pFDbFWD5DL6siPJmINmC7nT2uY=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-03.patch";
++      hash = "sha256-k4nPft59/MQwYKcdrzj5d80+LDhp05e86iJWzabjkQc=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-04.patch";
++      hash = "sha256-Mn+8q9zsstXbmrS/rkDdtwWEiD3EGNlmpa+eB1wESA4=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-05.patch";
++      hash = "sha256-csf9nf6cz3skhq1ph8HIs2AEVgBkw29hP39zwqy2vwM=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-06.patch";
++      hash = "sha256-urY9bjqqzKSGqGqEhDnagLUrzDsKkARMERT7vmukeUU=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-07.patch";
++      hash = "sha256-OyUC9bJevxiMuJuyJO9Z3ScXebe7lZM95HkK5YxGino=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-08.patch";
++      hash = "sha256-g3zV+r9LKjuMbkl4gprhWqClOgDU/Kbesr39LQiM+Aw=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-09.patch";
++      hash = "sha256-Wuc5dqwm+zwlYOzDXpRgyQH584sKwETi+xcE7HASHyI=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-10.patch";
++      hash = "sha256-ggln1O+epVOErBSUhIxX7xhwBy808vnQtcae3KYoQdo=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-11.patch";
++      hash = "sha256-/Yb1i/ms8MaVsEa/nK84CTFclOKcJoWMjjQJQab7l40=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-12.patch";
++      hash = "sha256-IpUeM+t7AZ8IVlzake+PiFAe0FCeFzChy+eaN9MAiSM=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-13.patch";
++      hash = "sha256-3vZj9VrDcFtlKrlMy1OD//F+6O252m23jJ0BRShQ6wA=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-14.patch";
++      hash = "sha256-LiBavW+FTfXdELs8Fm79KeOvskRqDXytv/e7eYRgSvY=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-15.patch";
++      hash = "sha256-0eK2hIFPNDIfv2W0ivkGL8Z3F+NpN4p2X0JVKjeBYWE=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-16.patch";
++      hash = "sha256-iEEkPC9mIuSF6Swt3/myUizsc8DubSPEkLkf1zm0/NE=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-17.patch";
++      hash = "sha256-YNo1wr+fRKk8+78Jf/zqJ7q9ugbzg7gyiyJ3zU+nB60=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-18.patch";
++      hash = "sha256-qNWe3iw+bYDtvBZ2KVfcy4VKu/waOyhoKZ0L8bqLdNc=";
 +    })
 +
      # patch `libxl` to search for `qemu-system-i386` properly. (Before 4.21)
