@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 149.0.7827.53 -> 149.0.7827.102
-Date: Tue, 09 Jun 2026 21:55:14 +0000
-Message-ID: <530099.merged.1781042114@nixpkgs.nixlore.dev>
-In-Reply-To: <530099@nixpkgs.nixlore.dev>
-References: <530099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inxi: Added Handle to Maintainer Meta
+Date: Tue, 09 Jun 2026 21:55:29 +0000
+Message-ID: <530084.r4462733943@nixpkgs.nixlore.dev>
+In-Reply-To: <530084@nixpkgs.nixlore.dev>
+References: <530084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530099
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530084#pullrequestreview-4462733943
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b3e70d8bd239bcc32f5cd834030899dd5ec15857.
+Changes requested.
+
+Please change the commit to `inxi: add nick-linux to maintainers`
