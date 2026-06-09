@@ -1,17 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysmart: 1.4.2 -> 1.4.3
-Date: Tue, 09 Jun 2026 08:44:19 +0000
-Message-ID: <529829.r4456865112@nixpkgs.nixlore.dev>
-In-Reply-To: <529829@nixpkgs.nixlore.dev>
-References: <529829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] alvr: add patch to make alvr work with steam bubblewrap
+Date: Tue, 09 Jun 2026 08:45:32 +0000
+Message-ID: <529825.c4658010374@nixpkgs.nixlore.dev>
+In-Reply-To: <529825@nixpkgs.nixlore.dev>
+References: <529825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529829#pullrequestreview-4456865112
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529825#issuecomment-4658010374
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
