@@ -1,79 +1,24 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rnsh: init at 0.1.7
-Date: Tue, 09 Jun 2026 13:36:35 +0000
-Message-ID: <529937.patch.ab6ddb1268af@nixpkgs.nixlore.dev>
-In-Reply-To: <529937@nixpkgs.nixlore.dev>
-References: <529937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 149.0.7827.53 -> 149.0.7827.102
+Date: Tue, 09 Jun 2026 13:37:20 +0000
+Message-ID: <529938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529937/commits/ab6ddb1268af446dd42915e77f85d898af3a8f54
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529938
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rn/rnsh/package.nix | 54 ++++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/rn/rnsh/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #529892.
 
-diff --git a/pkgs/by-name/rn/rnsh/package.nix b/pkgs/by-name/rn/rnsh/package.nix
-new file mode 100644
-index 000000000000..1426ecaeb2de
---- /dev/null
-+++ b/pkgs/by-name/rn/rnsh/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "rnsh";
-+  version = "0.1.7";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "acehoss";
-+    repo = "rnsh";
-+    tag = "release/v${finalAttrs.version}";
-+    hash = "sha256-nVrRW4VJINUCVX2imzddzKN7nlrjFZ1iFE8lY5GTCZA=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    poetry-core
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    rns
-+  ];
-+
-+  pythonImportsCheck = [
-+    "rnsh"
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+    pytest-asyncio
-+  ];
-+
-+  disabledTestPaths = [
-+    # Flaky
-+    "tests/test_retry.py"
-+    "tests/test_rnsh.py"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "A command-line utility written in Python that facilitates shell sessions over Reticulum networks and aims to provide a similar experience to SSH";
-+    homepage = "https://github.com/acehoss/rnsh";
-+    changelog = "https://github.com/acehoss/rnsh/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "rnsh";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529938
+base-commit: 13b7c3975497b9b85bf30d354dbea31468a7df33
