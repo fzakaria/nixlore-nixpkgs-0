@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marc Jakobi" <marc@jakobi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] neovim-unwrapped: apply CVE-2026-11487.patch
-Date: Tue, 09 Jun 2026 11:24:21 +0000
-Message-ID: <529890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim-unwrapped: apply CVE-2026-11487.patch
+Date: Tue, 09 Jun 2026 11:24:22 +0000
+Message-ID: <529890.patch.ed294a5b36e2@nixpkgs.nixlore.dev>
+In-Reply-To: <529890@nixpkgs.nixlore.dev>
+References: <529890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529890/commits/ed294a5b36e216f380c53cc817ede613fe5cddde
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529865.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fcbcfa55dd1a63fa7bd99eda272080ef9585638d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529890
-base-commit: 76de5a98328a515ff3e38a8d515533dc732db9c4
+ pkgs/by-name/ne/neovim-unwrapped/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+index 0f0f799d5ccd..ae0c858bf89f 100644
+--- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
++++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   gettext,
+   libuv,
+@@ -123,6 +124,11 @@ stdenv.mkDerivation (
+       # necessary so that nix can handle `UpdateRemotePlugins` for the plugins
+       # it installs. See https://github.com/neovim/neovim/issues/9413.
+       ./system_rplugin_manifest.patch
++      (fetchpatch {
++        name = "CVE-2026-11487.patch";
++        url = "https://github.com/neovim/neovim/commit/f83e0dcaf8cf18de94828341b0a1a61a86c75baf.patch";
++        hash = "sha256-iWnq0ezbKYJqjvevVlcTJBvUc17ZvrhsanhtuKrh8zM=";
++      })
+     ];
+ 
+     inherit lua;
