@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci: update pinned; ci/update-pinned.sh: 2 misc improvements
-Date: Tue, 09 Jun 2026 21:52:02 +0000
-Message-ID: <529691.c4664391550@nixpkgs.nixlore.dev>
-In-Reply-To: <529691@nixpkgs.nixlore.dev>
-References: <529691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cook-cli: 0.30.0 -> 0.31.0
+Date: Tue, 09 Jun 2026 21:54:05 +0000
+Message-ID: <529940.c4664406255@nixpkgs.nixlore.dev>
+In-Reply-To: <529940@nixpkgs.nixlore.dev>
+References: <529940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529691#issuecomment-4664391550
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529940#issuecomment-4664406255
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #530102
+> I wonder if it would've been better if we waited a little more for @r-ryantm in order to get it merged faster due to not needing someone with an commit bit?
+
+i wanted to have it faster
+
+but maybe, it is better to wait the bot in order to be autonomous
+
+should i close it ?
