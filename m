@@ -1,51 +1,34 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Ch4s3r" <Ch4s3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pfetch: 1.10.0 -> 1.11.0
-Date: Tue, 09 Jun 2026 14:25:22 +0000
-Message-ID: <529844.c4660765495@nixpkgs.nixlore.dev>
-In-Reply-To: <529844@nixpkgs.nixlore.dev>
-References: <529844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] headroom-ai, ast-grep-cli: init
+Date: Tue, 09 Jun 2026 14:27:14 +0000
+Message-ID: <529964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529844#issuecomment-4660765495
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529964
+X-GitHub-Login: Ch4s3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Context compression layer for LLM applications — reduces token counts 60–95%.
+https://github.com/chopratejas/headroom
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Also adds `ast-grep-cli` (Python binary wheel wrapping the ast-grep Rust CLI, same source as existing `ast-grep` package) as a required dependency.
 
-Command: `nixpkgs-review pr 529844`
-Commit: [`23490a11705fb74a4b0f49a6dba091bc87efaa8e`](https://github.com/NixOS/nixpkgs/commit/23490a11705fb74a4b0f49a6dba091bc87efaa8e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/23490a11705fb74a4b0f49a6dba091bc87efaa8e..pull/529844/head))
-Merge: [`b6ae4ef28e400e6816689949c0af66b748da9fc0`](https://github.com/NixOS/nixpkgs/commit/b6ae4ef28e400e6816689949c0af66b748da9fc0)
+## Things done
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/27212264765
+- Built on platform:
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Tested basic functionality of all binary files (`headroom --version`)
+- [ ] Runs `nixpkgs-review` on this PR.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pfetch
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pfetch
+**Notes:**
+- Patches `crates/headroom-core/Cargo.toml` to use `ort-load-dynamic` instead of `ort-download-binaries-rustls-tls` (download-at-build-time is incompatible with the nix sandbox).
+- Tests disabled: all tests require `fastapi` and other optional proxy dependencies.
+- `pythonRelaxDeps = [ "litellm" ]` because nixpkgs ships litellm 1.86.0, headroom requires `>=1.86.2`.
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- pfetch
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- pfetch
+GitHub: https://github.com/NixOS/nixpkgs/pull/529964
+base-commit: 034168e8ff7e07f82f31d273eb48ad8f64c447e9
