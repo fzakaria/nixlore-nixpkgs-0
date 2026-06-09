@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.securityreporter: 1.4.0 -> 1.5.0
-Date: Tue, 09 Jun 2026 00:29:39 +0000
-Message-ID: <529715.patch.7bdc9be75f56@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] gogdl: 1.2.1 -> 1.2.2
+Date: Tue, 09 Jun 2026 00:29:40 +0000
+Message-ID: <529715.patch.ac0572aa0791@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/7bdc9be75f56265311e04022747336a9391590d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/ac0572aa079154e71e774a2f84aa2f5f6070b520
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/securityreporter/default.nix | 4 ++--
+ pkgs/by-name/go/gogdl/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/securityreporter/default.nix b/pkgs/development/python-modules/securityreporter/default.nix
-index 2b5e11cfdce8..a534ef706a2d 100644
---- a/pkgs/development/python-modules/securityreporter/default.nix
-+++ b/pkgs/development/python-modules/securityreporter/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/by-name/go/gogdl/package.nix b/pkgs/by-name/go/gogdl/package.nix
+index 8d10143de43d..3c5df2a78ba0 100644
+--- a/pkgs/by-name/go/gogdl/package.nix
++++ b/pkgs/by-name/go/gogdl/package.nix
+@@ -6,7 +6,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "securityreporter";
--  version = "1.4.0";
-+  version = "1.5.0";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "gogdl";
+-  version = "1.2.1";
++  version = "1.2.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "dongit-org";
-     repo = "python-reporter";
+@@ -14,7 +14,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     repo = "heroic-gogdl";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-bM11ztDd7Zg0O2+yGn9ZxKSo3B8nvhqUHSmdea/6sTg=";
-+    hash = "sha256-XlM3xrQwfuKYkW9NJmNcq/9QiaUrJla5P1fjonqGkE8=";
+     fetchSubmodules = true;
+-    hash = "sha256-qYarDcwrVrTpLHQYdWQvXL5+V1wMyL06+n5t6LXKBHI=";
++    hash = "sha256-gXAlZa4rml8fH54jpOIXZN0/1iieLpZwpii5ICHQ2Sc=";
    };
  
-   postPatch = ''
+   build-system = with python3Packages; [
