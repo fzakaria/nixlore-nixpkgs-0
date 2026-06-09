@@ -1,15 +1,27 @@
-From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glibc: 2.42-61 -> 2.42-67, linuxHeaders: 6.18.7 -> 7.0
-Date: Mon, 08 Jun 2026 21:23:16 +0000
-Message-ID: <517918.c4653673999@nixpkgs.nixlore.dev>
-In-Reply-To: <517918@nixpkgs.nixlore.dev>
-References: <517918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tzpfms: init
+Date: Tue, 09 Jun 2026 03:35:50 +0000
+Message-ID: <517991.rc3377726184@nixpkgs.nixlore.dev>
+In-Reply-To: <517991.rc3366676491@nixpkgs.nixlore.dev>
+References: <517991@nixpkgs.nixlore.dev> <517991.rc3366676491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517918#issuecomment-4653673999
-X-GitHub-Login: samueldr-at-cyberus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517991#discussion_r3377726184
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cross-referencing) `glibc` issues handled for `26.05` through https://github.com/NixOS/nixpkgs/pull/523468.
+> diff --git a/nixos/modules/system/boot/tzpfms.nix b/nixos/modules/system/boot/tzpfms.nix
+> @@ -0,0 +1,253 @@
+> [...]
+> +      serviceConfig = {
+> +        Type = "oneshot";
+> +        RemainAfterExit = true;
+> +      };
+> +      inherit script;
+> +    }
+> +    // lib.optionalAttrs useWantedBy {
+> +      wantedBy = [ "zfs-import-${pool}.service" ];
+
+Yep!
