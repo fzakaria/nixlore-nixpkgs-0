@@ -1,55 +1,19 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krita: add gapps wrapper
-Date: Tue, 09 Jun 2026 00:34:54 +0000
-Message-ID: <529716.patch.7696dc92432c@nixpkgs.nixlore.dev>
-In-Reply-To: <529716@nixpkgs.nixlore.dev>
-References: <529716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pure-magic-rs: 0.3.2 -> 0.3.3
+Date: Tue, 09 Jun 2026 00:38:10 +0000
+Message-ID: <529689.r4454386734@nixpkgs.nixlore.dev>
+In-Reply-To: <529689@nixpkgs.nixlore.dev>
+References: <529689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529716/commits/7696dc92432c67dfe9541af11a773be4ed2a5f90
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529689#pullrequestreview-4454386734
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes #509315. The gappsWrapperArgsHook has to be invoked
-explicitly as it is normally invoked in preFixupPhase, which is not
-present in symlinkJoin.
+Approved.
 
-(cherry picked from commit 3bd8e1683294c0179cc6bc5ae00b37287578e34c)
----
- pkgs/by-name/kr/krita/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Change looks good to me.
 
-diff --git a/pkgs/by-name/kr/krita/package.nix b/pkgs/by-name/kr/krita/package.nix
-index 6dc47408d0b4..67f9e84d29f7 100644
---- a/pkgs/by-name/kr/krita/package.nix
-+++ b/pkgs/by-name/kr/krita/package.nix
-@@ -6,20 +6,26 @@
-     krita-plugin-gmic
-   ],
-   krita-unwrapped,
-+  wrapGAppsHook3,
- }:
- symlinkJoin {
-   pname = "krita";
-   inherit (krita-unwrapped)
-     version
-     buildInputs
--    nativeBuildInputs
-     meta
-     ;
- 
-+  nativeBuildInputs = krita-unwrapped.nativeBuildInputs ++ [
-+    wrapGAppsHook3
-+  ];
-+
-   paths = [ krita-unwrapped ] ++ binaryPlugins;
- 
-   postBuild = ''
-+    gappsWrapperArgsHook
-     wrapQtApp "$out/bin/krita" \
-+      "''${gappsWrapperArgs[@]}" \
-       --prefix PYTHONPATH : "$PYTHONPATH" \
-       --set KRITA_PLUGIN_PATH "$out/lib/kritaplugins"
-   '';
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
