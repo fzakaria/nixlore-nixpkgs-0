@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.primp: 1.3.0 -> 1.3.1
-Date: Tue, 09 Jun 2026 02:11:51 +0000
-Message-ID: <525832.merged.1780971111@nixpkgs.nixlore.dev>
-In-Reply-To: <525832@nixpkgs.nixlore.dev>
-References: <525832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prototools: init at 0.2.0
+Date: Tue, 09 Jun 2026 05:01:40 +0000
+Message-ID: <525997.rc3378038349@nixpkgs.nixlore.dev>
+In-Reply-To: <525997.rc3376810433@nixpkgs.nixlore.dev>
+References: <525997@nixpkgs.nixlore.dev> <525997.rc3376810433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525832
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3378038349
+X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00e763e6d9662f159697089caccd1fd200d12cfe.
+> diff --git a/pkgs/development/python-modules/prototext-codec/default.nix b/pkgs/development/python-modules/prototext-codec/default.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +    Version: ${version}
+> +  '';
+> +  distInfoWheel = writeText "prototext-codec-WHEEL" ''
+> +    Wheel-Version: 1.0
+> +    Generator: nixpkgs
+> +    Root-Is-Purelib: false
+> +    Tag: py3-none-any
+> +  '';
+
+Fixed. Dropped the WHEEL file entirely — only METADATA is needed for importlib.metadata lookups. This avoids any incorrect platform/python tag claims.
