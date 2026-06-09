@@ -1,13 +1,13 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sandhole: 0.9.5 -> 0.10.0
+Subject: Re: [PATCH 0/3] python3Packages.langchain-ollama: fixes
 Date: Tue, 09 Jun 2026 22:09:36 +0000
-Message-ID: <530107.c4664531836@nixpkgs.nixlore.dev>
-In-Reply-To: <530107@nixpkgs.nixlore.dev>
-References: <530107@nixpkgs.nixlore.dev>
+Message-ID: <530111.c4664531778@nixpkgs.nixlore.dev>
+In-Reply-To: <530111@nixpkgs.nixlore.dev>
+References: <530111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530107#issuecomment-4664531836
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530111#issuecomment-4664531778
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 530107`
-Commit: `4eafbbd1c52a405c502611aa5c870a4c98456088`
+Command: `nixpkgs-review pr 530111`
+Commit: `1edf3900ab51e800026c66b975a32cd970c0a605`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 8 packages built:
 
-- sandhole
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-ollama
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-store-mongodb
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-ollama
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-store-mongodb
