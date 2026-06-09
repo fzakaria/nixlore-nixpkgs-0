@@ -1,40 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vmfunc" <vmfunc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lammps: cleanup
-Date: Tue, 09 Jun 2026 22:21:36 +0000
-Message-ID: <530108.c4664613631@nixpkgs.nixlore.dev>
-In-Reply-To: <530108@nixpkgs.nixlore.dev>
-References: <530108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sif: 0-unstable-2026-04-24 -> 0-unstable-2026-06-09
+Date: Tue, 09 Jun 2026 22:24:58 +0000
+Message-ID: <530117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530108#issuecomment-4664613631
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530117
+X-GitHub-Login: vmfunc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bumps `sif` to the latest default-branch commit (`0-unstable-2026-06-09`). The r-ryantm auto-update has been lagging (last bump 2026-05-03), so this is a manual bump, I maintain this package.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+rev + `hash` + `vendorHash` were refreshed with `nix-update`.
 
-Command: `nixpkgs-review pr 530108`
-Commit: `b2d648ff9b219981860ec1baf4df76a98cc4a001`
+###### Things done
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- lammps
-- lammps-mpi
-- python313Packages.lammps
-- python314Packages.lammps
+- Built the package locally (`nix-build -A sif`) and ran the resulting binary
+- `doCheck` stays off — the test suite needs network (httptest)
+- Tested via `nix-update sif --version=branch`
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- lammps
-- lammps-mpi
-- python313Packages.lammps
-- python314Packages.lammps
+GitHub: https://github.com/NixOS/nixpkgs/pull/530117
+base-commit: 68faecd3a750d12ac51322c0ac3d1c12e519efaa
