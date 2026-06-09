@@ -1,42 +1,33 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] gat: 0.27.3 -> 0.30.2
-Date: Tue, 09 Jun 2026 00:30:01 +0000
-Message-ID: <529715.patch.2559af060404@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] grafanaPlugins.victoriametrics-metrics-datasource: 0.24.0 -> 0.25.0
+Date: Tue, 09 Jun 2026 00:30:02 +0000
+Message-ID: <529715.patch.6b54b0332f5e@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/2559af060404e9a8ac6a6d9828d2115591ef68d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/6b54b0332f5ee79cd6675099630c2581b8ea3828
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ga/gat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../plugins/victoriametrics-metrics-datasource/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ga/gat/package.nix b/pkgs/by-name/ga/gat/package.nix
-index 13a2fc1ad455..5dd61466495f 100644
---- a/pkgs/by-name/ga/gat/package.nix
-+++ b/pkgs/by-name/ga/gat/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix
+index 8bcc2e23b9c5..724d5650f561 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix
+@@ -2,8 +2,8 @@
  
- buildGoModule (finalAttrs: {
-   pname = "gat";
--  version = "0.27.3";
-+  version = "0.30.2";
- 
-   src = fetchFromGitHub {
-     owner = "koki-develop";
-     repo = "gat";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PCHCBYflW+wUYzwlMOSno/xG5UX34QM9aG0RaCtC9h0=";
-+    hash = "sha256-xDzjahtPD53sCmZOFbogrU7/y+YvpVC0l5K2dtTks1o=";
-   };
- 
--  vendorHash = "sha256-tFEir5386McMi5i6Mk/6B4KPZhEucOcWAO2jECouDDg=";
-+  vendorHash = "sha256-HHhvJNuoUHjHdQ864YpUWxRHCXeL/cd4EHSFq3N2mo4=";
- 
-   env.CGO_ENABLED = 0;
- 
+ grafanaPlugin {
+   pname = "victoriametrics-metrics-datasource";
+-  version = "0.24.0";
+-  zipHash = "sha256-NR5mUC5ctByObxRb+wJw7lRxuXbC4jgNjaIUXY0Y/94=";
++  version = "0.25.0";
++  zipHash = "sha256-eMXn1rBf0adc0obsMVbkPf3FPFpt7x+k0hr6rdCoGwE=";
+   meta = {
+     description = "VictoriaMetrics metrics datasource for Grafana";
+     license = lib.licenses.agpl3Only;
