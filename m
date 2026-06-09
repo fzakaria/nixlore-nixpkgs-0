@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rabbitmqadmin-ng: 2.29.0 -> 2.32.0
-Date: Tue, 09 Jun 2026 12:40:26 +0000
-Message-ID: <529916.patch.5aa762b38ed8@nixpkgs.nixlore.dev>
-In-Reply-To: <529916@nixpkgs.nixlore.dev>
-References: <529916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pretix: 2026.5.0 -> 2026.5.1
+Date: Tue, 09 Jun 2026 12:43:35 +0000
+Message-ID: <529912.merged.1781009015@nixpkgs.nixlore.dev>
+In-Reply-To: <529912@nixpkgs.nixlore.dev>
+References: <529912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529916/commits/5aa762b38ed838202efef7ee3c01c0e01009ee5c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529912
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f7bb17f77146bfca7cab89062065a4174e264c26)
----
- pkgs/by-name/ra/rabbitmqadmin-ng/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix b/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix
-index 415c77e9b913..75300aa7f258 100644
---- a/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix
-+++ b/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rabbitmqadmin-ng";
--  version = "2.29.0";
-+  version = "2.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "rabbitmq";
-     repo = "rabbitmqadmin-ng";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-On4eUeFM4/GDfbGJ7249LTAu3srAbxU6vizsGP3sXj4=";
-+    hash = "sha256-RCDjMOKPRRm1l9hcLPyxa6Qzf7fHXe1898SLqwZ+n7I=";
-   };
- 
--  cargoHash = "sha256-Xr6j5lCdl0CXj3nWBMawHAWoizrMR7KABC3nIFc9kgk=";
-+  cargoHash = "sha256-VO7Kwm2mtED4/eirL6lsYSFMsyE8A2LdAFkXIjHFgUE=";
- 
-   buildInputs = [ openssl ];
-   nativeBuildInputs = [ pkg-config ];
+Merged into master as f88a9da36033019aff6a42323370da8886235b2b.
