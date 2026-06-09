@@ -1,35 +1,46 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pizauth: fix systemd units substitutions
-Date: Tue, 09 Jun 2026 00:29:10 +0000
-Message-ID: <529714.patch.49091d78a4df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pizauth: 1.0.11 -> 1.1.0
+Date: Tue, 09 Jun 2026 00:29:11 +0000
+Message-ID: <529714.patch.974e2cf0a58a@nixpkgs.nixlore.dev>
 In-Reply-To: <529714@nixpkgs.nixlore.dev>
 References: <529714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529714/commits/49091d78a4df7a536c4aa0f385f7481833999db6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529714/commits/974e2cf0a58a7e4b828b88692b925d621cd715c7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should have been part of 4b0398fd2c8205ce10c81aef2f1b63cadd75241a.
 ---
- pkgs/by-name/pi/pizauth/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/pi/pizauth/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/pi/pizauth/package.nix b/pkgs/by-name/pi/pizauth/package.nix
-index 953a3fe1932c..0af0150531aa 100644
+index 0af0150531aa..1d0a5f9bb3cf 100644
 --- a/pkgs/by-name/pi/pizauth/package.nix
 +++ b/pkgs/by-name/pi/pizauth/package.nix
-@@ -19,6 +19,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -8,16 +8,20 @@
  
-   cargoHash = "sha256-9cDVbDCb8vY6KxreyiMX3gp13bXZpxTQOwYbk6TEVpc=";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "pizauth";
+-  version = "1.0.11";
++  version = "1.1.0";
  
-+  preConfigure = ''
-+    substituteInPlace lib/systemd/user/pizauth.service \
-+      --replace-fail /usr/bin/ ''${!outputBin}/bin/
-+  '';
+   src = fetchFromGitHub {
+     owner = "ltratt";
+     repo = "pizauth";
+     tag = "pizauth-${finalAttrs.version}";
+-    hash = "sha256-e9YBeYMC9tfxZoXZi/QBW3FO5V6BAe7RSvVWs7rv0PI=";
++    hash = "sha256-VL58v/mBwFwDmF4Xg43bzitcBCsPsEwEaLKqV5X9rpg=";
+   };
+ 
+-  cargoHash = "sha256-9cDVbDCb8vY6KxreyiMX3gp13bXZpxTQOwYbk6TEVpc=";
++  cargoHash = "sha256-pxzPcieUXE3VOyGNDaeDHUQPayRDZXpW57VWMejlZ4k=";
 +
-   postInstall = ''
-     make PREFIX=$out install ${lib.optionalString stdenv.hostPlatform.isLinux "install-systemd"}
-   '';
++  buildFeatures = lib.optionals stdenv.hostPlatform.isLinux [
++    "systemd"
++  ];
+ 
+   preConfigure = ''
+     substituteInPlace lib/systemd/user/pizauth.service \
