@@ -1,81 +1,158 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pybase62: init at 0.5.0
-Date: Tue, 09 Jun 2026 10:30:07 +0000
-Message-ID: <529868.patch.19c5f7bd7c31@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.credsweeper: init at 1.16.0
+Date: Tue, 09 Jun 2026 10:30:08 +0000
+Message-ID: <529868.patch.10460c59cba4@nixpkgs.nixlore.dev>
 In-Reply-To: <529868@nixpkgs.nixlore.dev>
 References: <529868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529868/commits/19c5f7bd7c31966d28dbd39182806d005845e4f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529868/commits/10460c59cba454e8ed05e6d96146018edb158598
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module for base62 encoding
+Tool to detect credentials in any directories or files
 
-https://github.com/suminb/base62
+https://github.com/Samsung/CredSweeper
 ---
- .../python-modules/pybase62/default.nix       | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/pybase62/default.nix
+ pkgs/by-name/cr/credsweeper/package.nix       |   1 +
+ .../python-modules/credsweeper/default.nix    | 107 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 110 insertions(+)
+ create mode 100644 pkgs/by-name/cr/credsweeper/package.nix
+ create mode 100644 pkgs/development/python-modules/credsweeper/default.nix
 
-diff --git a/pkgs/development/python-modules/pybase62/default.nix b/pkgs/development/python-modules/pybase62/default.nix
+diff --git a/pkgs/by-name/cr/credsweeper/package.nix b/pkgs/by-name/cr/credsweeper/package.nix
 new file mode 100644
-index 000000000000..eb0128481761
+index 000000000000..56fd0e14bb7b
 --- /dev/null
-+++ b/pkgs/development/python-modules/pybase62/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/cr/credsweeper/package.nix
+@@ -0,0 +1 @@
++{ python3Packages }: with python3Packages; toPythonApplication credsweeper
+diff --git a/pkgs/development/python-modules/credsweeper/default.nix b/pkgs/development/python-modules/credsweeper/default.nix
+new file mode 100644
+index 000000000000..df3793d3da01
+--- /dev/null
++++ b/pkgs/development/python-modules/credsweeper/default.nix
+@@ -0,0 +1,107 @@
 +{
 +  lib,
++  base58,
++  beautifulsoup4,
 +  buildPythonPackage,
++  colorama,
++  cryptography,
++  deepdiff,
 +  fetchFromGitHub,
++  gitpython,
++  hatchling,
++  humanfriendly,
++  hypothesis,
++  lxml,
 +  nix-update-script,
++  numpy,
++  odfpy,
++  onnxruntime,
++  openpyxl,
++  pandas,
++  pdfminer-six,
++  pybase62,
++  pyjks,
 +  pytestCheckHook,
-+  setuptools,
++  python-dateutil,
++  python-docx,
++  python-pptx,
++  pyxlsb,
++  pyyaml,
++  rpmfile,
++  striprtf,
++  whatthepatch,
++  xlrd,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pybase62";
-+  version = "0.5.0";
++  pname = "credsweeper";
++  version = "1.16.0";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "suminb";
-+    repo = "base62";
-+    tag = finalAttrs.version;
-+    hash = "sha256-/H16MT3mKCdXItoeOn1LWTHlgWmtwJdQHUaCp18eMz0=";
++    owner = "Samsung";
++    repo = "CredSweeper";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-DiIT7DzH6ut/Ax2qgga5vKjeXocROGbHdARLWJijejY=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ hatchling ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  dependencies = [
++    base58
++    beautifulsoup4
++    colorama
++    cryptography
++    gitpython
++    humanfriendly
++    lxml
++    numpy
++    odfpy
++    onnxruntime
++    openpyxl
++    pandas
++    pdfminer-six
++    pybase62
++    pyjks
++    python-dateutil
++    python-docx
++    python-pptx
++    pyxlsb
++    pyyaml
++    rpmfile
++    striprtf
++    whatthepatch
++    xlrd
++  ];
 +
-+  pythonImportsCheck = [ "base62" ];
++  nativeCheckInputs = [
++    deepdiff
++    hypothesis
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "credsweeper" ];
++
++  disabledTests = [
++    # Probability tests
++    "test_data_p"
++    "test_depth_n"
++    "test_depth_p"
++    "test_match_n"
++    "test_multi_jobs_p"
++    "test_rules_ml_p"
++  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Module for base62 encoding";
-+    homepage = "https://github.com/suminb/base62";
-+    changelog = "https://github.com/suminb/base62/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd2WithViews;
++    description = "Tool to detect credentials in any directories or files";
++    homepage = "https://github.com/Samsung/CredSweeper";
++    changelog = "https://github.com/Samsung/CredSweeper/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "credsweeper";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9940f1ae2498..2cdd34dba034 100644
+index 2cdd34dba034..a0772cc3ad93 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13617,6 +13617,8 @@ self: super: with self; {
+@@ -3338,6 +3338,8 @@ self: super: with self; {
  
-   pybars3 = callPackage ../development/python-modules/pybars3 { };
+   credstash = callPackage ../development/python-modules/credstash { };
  
-+  pybase62 = callPackage ../development/python-modules/pybase62 { };
++  credsweeper = callPackage ../development/python-modules/credsweeper { };
 +
-   pybase64 = callPackage ../development/python-modules/pybase64 { };
+   crewai = callPackage ../development/python-modules/crewai { };
  
-   pybbox = callPackage ../development/python-modules/pybbox { };
+   crispy-bootstrap3 = callPackage ../development/python-modules/crispy-bootstrap3 { };
