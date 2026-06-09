@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] flake-checker: 0.2.11 -> 0.2.13
-Date: Tue, 09 Jun 2026 10:11:01 +0000
-Message-ID: <529864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flake-checker: 0.2.11 -> 0.2.13
+Date: Tue, 09 Jun 2026 10:11:02 +0000
+Message-ID: <529864.patch.b1f1e4428406@nixpkgs.nixlore.dev>
+In-Reply-To: <529864@nixpkgs.nixlore.dev>
+References: <529864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529864/commits/b1f1e442840698946c3c748d299d2ec505a4d810
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525396.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit de136dee27cc7730076bd08179caf6faadd76b3a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529864
-base-commit: 623b14e8f00ffc3660a21b10e459eae720d5b6fe
+ pkgs/by-name/fl/flake-checker/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fl/flake-checker/package.nix b/pkgs/by-name/fl/flake-checker/package.nix
+index 7726064758b6..c7617b718e06 100644
+--- a/pkgs/by-name/fl/flake-checker/package.nix
++++ b/pkgs/by-name/fl/flake-checker/package.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "flake-checker";
+-  version = "0.2.11";
++  version = "0.2.13";
+ 
+   src = fetchFromGitHub {
+     owner = "DeterminateSystems";
+     repo = "flake-checker";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-0ftHzqFpFkKZKByWJ49/YySrXBU4lCxvcpbTuMY8ZXs=";
++    hash = "sha256-QE/Druzo/EDiuh7Vb+kipPgUxkIRPLsHFMSpSRMFIVw=";
+   };
+ 
+-  cargoHash = "sha256-5zzSLk5QT3X6rdGEPHPelXFd5nOxNtlbqDHwV7fFDKY=";
++  cargoHash = "sha256-kKEHYKXtccXRsa1cON0oMHOWagi3mVdnf3pEgkoNn/k=";
+ 
+   meta = {
+     description = "Health checks for your Nix flakes";
