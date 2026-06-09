@@ -1,19 +1,15 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] misskey: 2025.12.2 -> 2026.5.4
-Date: Tue, 09 Jun 2026 08:55:25 +0000
-Message-ID: <529788.r4456978267@nixpkgs.nixlore.dev>
-In-Reply-To: <529788@nixpkgs.nixlore.dev>
-References: <529788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] misskey: fix pnpm EROFS error
+Date: Tue, 09 Jun 2026 08:59:03 +0000
+Message-ID: <529787.merged.1780995543@nixpkgs.nixlore.dev>
+In-Reply-To: <529787@nixpkgs.nixlore.dev>
+References: <529787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529788#pullrequestreview-4456978267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529787
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Merged into master as 25146264e5a70cf9420268bbee1514990fbaeb6d.
