@@ -1,40 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.kagglehub: 1.0.1 -> 1.0.2
-Date: Tue, 09 Jun 2026 22:31:54 +0000
-Message-ID: <530119.patch.7ce659635c13@nixpkgs.nixlore.dev>
-In-Reply-To: <530119@nixpkgs.nixlore.dev>
-References: <530119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandhole: 0.9.5 -> 0.10.0
+Date: Tue, 09 Jun 2026 22:32:43 +0000
+Message-ID: <530107.c4664697314@nixpkgs.nixlore.dev>
+In-Reply-To: <530107@nixpkgs.nixlore.dev>
+References: <530107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530119/commits/7ce659635c13e444985f67dc35647f260d50979d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530107#issuecomment-4664697314
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kagglehub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/kagglehub/default.nix b/pkgs/development/python-modules/kagglehub/default.nix
-index d6a217d5dbea..db88d1797753 100644
---- a/pkgs/development/python-modules/kagglehub/default.nix
-+++ b/pkgs/development/python-modules/kagglehub/default.nix
-@@ -38,7 +38,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "kagglehub";
--  version = "1.0.1";
-+  version = "1.0.2";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -46,7 +46,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "Kaggle";
-     repo = "kagglehub";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HyPFGde1v++7Ef5dSLHLA2u2RfnlwM+63RAV+lulTjw=";
-+    hash = "sha256-a21HFUNU7zWGb0ZpXx8MSDVpgu7Ykx6SLbLaIO6wRm8=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`19a7901`](https://github.com/Defelo/nixpkgs-review-gha/commit/19a79016d8320d672b290ee46185540067f241e8))
+
+Command: `nixpkgs-review pr 530107`
+Commit: [`4eafbbd1c52a405c502611aa5c870a4c98456088`](https://github.com/NixOS/nixpkgs/commit/4eafbbd1c52a405c502611aa5c870a4c98456088) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4eafbbd1c52a405c502611aa5c870a4c98456088..pull/530107/head))
+Merge: [`c9891228a86f50d18bd1fa054d00918e1e8dcd96`](https://github.com/NixOS/nixpkgs/commit/c9891228a86f50d18bd1fa054d00918e1e8dcd96)
+
+Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/27238849585/attempts/1
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sandhole
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sandhole
