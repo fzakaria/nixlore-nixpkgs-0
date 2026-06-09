@@ -1,29 +1,17 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nmap: fix static build
-Date: Tue, 09 Jun 2026 16:25:04 +0000
-Message-ID: <526970.rc3382234598@nixpkgs.nixlore.dev>
-In-Reply-To: <526970.patch.8b41c4f05570@nixpkgs.nixlore.dev>
-References: <526970@nixpkgs.nixlore.dev> <526970.patch.8b41c4f05570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kernel updates for 2026-06-01
+Date: Tue, 09 Jun 2026 16:32:07 +0000
+Message-ID: <526772.c4661848620@nixpkgs.nixlore.dev>
+In-Reply-To: <526772@nixpkgs.nixlore.dev>
+References: <526772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526970#discussion_r3382234598
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526772#issuecomment-4661848620
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nm/nmap/package.nix b/pkgs/by-name/nm/nmap/package.nix
-> @@ -53,11 +54,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      pcre2
-> -    liblinear
->      libssh2
->      libpcap
->      openssl
->      zlib
-> +  ]
-> +  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform liblinear) [
+Is there a documented reason for changing kernel ~backports~ update branches (not just backports, oops) from release to staging starting with this PR? Doesn't this mean significantly increased delay in CVE patch releases?
 
-```suggestion
-  ++ lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
-```
+Sorry if I'm missing the memo somewhere--searched and found nothing so asking the dumb question here.
