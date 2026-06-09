@@ -1,62 +1,50 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.langchain-fireworks: modernize
-Date: Tue, 09 Jun 2026 23:44:52 +0000
-Message-ID: <530131.patch.12547c94a9b7@nixpkgs.nixlore.dev>
-In-Reply-To: <530131@nixpkgs.nixlore.dev>
-References: <530131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iw: add nick-linux to maintainers
+Date: Tue, 09 Jun 2026 23:49:07 +0000
+Message-ID: <530132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530131/commits/12547c94a9b7c0b990e35d36aa7b32b80ba61f58
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530132
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langchain-fireworks/default.nix   | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+## Summary
+Added myself as maintainer going through my packages that don't have maintainers read the code and found none of the standard old conventions and will adopt
+## Things done
 
-diff --git a/pkgs/development/python-modules/langchain-fireworks/default.nix b/pkgs/development/python-modules/langchain-fireworks/default.nix
-index 4db16ad05d08..078a77568031 100644
---- a/pkgs/development/python-modules/langchain-fireworks/default.nix
-+++ b/pkgs/development/python-modules/langchain-fireworks/default.nix
-@@ -22,19 +22,21 @@
-   gitUpdater,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "langchain-fireworks";
-   version = "1.4.2";
-   pyproject = true;
-+  __structuredAttrs = true;
-+  strictDeps = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
--    tag = "langchain-fireworks==${version}";
-+    tag = "langchain-fireworks==${finalAttrs.version}";
-     hash = "sha256-d0Pd44/+YX+eOZ9a5P3V9cBASTEW/vvLUv5Kt5nWI8w=";
-   };
- 
--  sourceRoot = "${src.name}/libs/partners/fireworks";
-+  sourceRoot = "${finalAttrs.src.name}/libs/partners/fireworks";
- 
-   build-system = [ hatchling ];
- 
-@@ -75,7 +77,7 @@ buildPythonPackage rec {
-   };
- 
-   meta = {
--    changelog = "https://github.com/langchain-ai/langchain/releases/tag/${src.tag}";
-+    changelog = "https://github.com/langchain-ai/langchain/releases/tag/${finalAttrs.src.tag}";
-     description = "Build LangChain applications with Fireworks";
-     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/fireworks";
-     license = lib.licenses.mit;
-@@ -83,4 +85,4 @@ buildPythonPackage rec {
-       sarahec
-     ];
-   };
--}
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530132
+base-commit: 485b2f7c60ab96900c93ee6319d6a93aabfffa38
