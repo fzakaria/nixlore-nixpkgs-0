@@ -1,37 +1,15 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/73] perlPackages.DBI: 1.644 -> 1.648
-Date: Tue, 09 Jun 2026 11:04:11 +0000
-Message-ID: <529881.patch.5083b1377152@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/73] Merge master into staging-nixos
+Date: Tue, 09 Jun 2026 11:04:12 +0000
+Message-ID: <529881.patch.20a844fabd6d@nixpkgs.nixlore.dev>
 In-Reply-To: <529881@nixpkgs.nixlore.dev>
 References: <529881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529881/commits/5083b1377152b05e24edcc78f6e1c26575b39178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529881/commits/20a844fabd6debc26e9a65715b4b77be13763120
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a10771a65cb2..e88965bcac17 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -9997,11 +9997,11 @@ with self;
- 
-   DBI = buildPerlPackage {
-     pname = "DBI";
--    version = "1.644";
-+    version = "1.648";
- 
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/H/HM/HMBRAND/DBI-1.644.tar.gz";
--      hash = "sha256-Ipe5neCeZwhmQLWQaZ4OmC+0adpjqT/ijcFHgtt6U8g=";
-+      url = "mirror://cpan/authors/id/H/HM/HMBRAND/DBI-1.648.tgz";
-+      hash = "sha256-7yZqrWAQzi6rt+Rl69c8owILxYFQ9pib2Jwrj5usaoY=";
-     };
- 
-     env = lib.optionalAttrs stdenv.cc.isGNU {
+[nixlore: commit 20a844fabd6debc26e9a65715b4b77be13763120 is a merge and has no patch of its own.]
