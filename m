@@ -1,31 +1,15 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "vmfunc" <vmfunc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fontconfig: add `doc` output
-Date: Tue, 09 Jun 2026 22:54:24 +0000
-Message-ID: <530122.patch.d48e2a2e367a@nixpkgs.nixlore.dev>
-In-Reply-To: <530122@nixpkgs.nixlore.dev>
-References: <530122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sif: 0-unstable-2026-04-24 -> 0-unstable-2026-06-09
+Date: Tue, 09 Jun 2026 22:56:33 +0000
+Message-ID: <530117.c4664845327@nixpkgs.nixlore.dev>
+In-Reply-To: <530117@nixpkgs.nixlore.dev>
+References: <530117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530122/commits/d48e2a2e367a38ea416596f2c6e7ad26a58dbe05
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530117#issuecomment-4664845327
+X-GitHub-Login: vmfunc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This moves 1108K from `out` to `doc`.
----
- pkgs/development/libraries/fontconfig/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
-index 37786c3c8781..493e2080925e 100644
---- a/pkgs/development/libraries/fontconfig/default.nix
-+++ b/pkgs/development/libraries/fontconfig/default.nix
-@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "lib"
-     "out"
-     "man"
-+    "doc"
-   ]; # $out contains all the config
- 
-   # GitLab repositrory does not include pre-generated man pages.
+@NixOS/nixpkgs-merge-bot merge
