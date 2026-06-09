@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] anytype-cli: 0.3.3 -> 0.3.5
-Date: Tue, 09 Jun 2026 22:07:11 +0000
-Message-ID: <530113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anytype-cli: 0.3.3 -> 0.3.5
+Date: Tue, 09 Jun 2026 22:07:12 +0000
+Message-ID: <530113.patch.80c985d31dc2@nixpkgs.nixlore.dev>
+In-Reply-To: <530113@nixpkgs.nixlore.dev>
+References: <530113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530113/commits/80c985d31dc24809746dd5859fe3cbb444308528
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529179.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f7e7de17209af339b0171cb452ae4b06dd07ff9a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530113
-base-commit: b3e70d8bd239bcc32f5cd834030899dd5ec15857
+ pkgs/by-name/an/anytype-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/an/anytype-cli/package.nix b/pkgs/by-name/an/anytype-cli/package.nix
+index 7c112e42cb8e..b8eacca1f8e7 100644
+--- a/pkgs/by-name/an/anytype-cli/package.nix
++++ b/pkgs/by-name/an/anytype-cli/package.nix
+@@ -9,16 +9,16 @@ buildGoModule (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "anytype-cli";
+-  version = "0.3.3";
++  version = "0.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "anyproto";
+     repo = "anytype-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-t1EdNrXmG1kTMx17Ni5jM81V1bfZTGA2jMDm+wdqKAE=";
++    hash = "sha256-+GVV5HiOB/589IKRs+uJaK8X29MCg5cv0C8u6spb7Jg=";
+   };
+ 
+-  vendorHash = "sha256-/yF5niHBEPKvIGoWUVvZ00vrEaxG5s3kK5uFNdGCYcA=";
++  vendorHash = "sha256-uxKDO55CQYn50XpnlP5tv5Rcl6+fq7nsOD7/2foRZX8=";
+   proxyVendor = true;
+ 
+   env.CGO_ENABLED = 1;
