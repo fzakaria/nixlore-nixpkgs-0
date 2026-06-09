@@ -1,76 +1,50 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.boost-histogram: disable crashing tests on darwin
-Date: Tue, 09 Jun 2026 17:16:35 +0000
-Message-ID: <530012.patch.4a1054fc6eb9@nixpkgs.nixlore.dev>
-In-Reply-To: <530012@nixpkgs.nixlore.dev>
-References: <530012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.primp: remove Cargo.lock
+Date: Tue, 09 Jun 2026 17:16:36 +0000
+Message-ID: <530013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530012/commits/4a1054fc6eb9800a680d5aa01e7b886a4f047d63
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530013
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../boost-histogram/default.nix               | 26 ++++++++++++-------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+Packaged upstream now https://github.com/deedy5/primp
 
-diff --git a/pkgs/development/python-modules/boost-histogram/default.nix b/pkgs/development/python-modules/boost-histogram/default.nix
-index bc57ed4a927d..3ee69a0dea7f 100644
---- a/pkgs/development/python-modules/boost-histogram/default.nix
-+++ b/pkgs/development/python-modules/boost-histogram/default.nix
-@@ -28,17 +28,18 @@
-   hypothesis,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "boost-histogram";
-   version = "1.7.2";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "boost-histogram";
--    tag = "v${version}";
--    hash = "sha256-nDNSLpmQ3YOo/nEkHfvsE0l9yATzQnrlunX1qWupbLQ=";
-+    tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
-+    hash = "sha256-nDNSLpmQ3YOo/nEkHfvsE0l9yATzQnrlunX1qWupbLQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -67,19 +68,24 @@ buildPythonPackage rec {
- 
-   pytestFlags = [ "--benchmark-disable" ];
- 
--  disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
--    # Segfaults: boost_histogram/_internal/hist.py", line 799 in sum
--    # Fatal Python error: Segmentation fault
--    "test_numpy_conversion_4"
--  ];
-+  disabledTests =
-+    lib.optionals stdenv.hostPlatform.isDarwin [
-+      # Trace/BPT trap: 5
-+      "test_round_trip_3d_histogram_json"
-+    ]
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-+      # Segfaults: boost_histogram/_internal/hist.py", line 799 in sum
-+      # Fatal Python error: Segmentation fault
-+      "test_numpy_conversion_4"
-+    ];
- 
-   pythonImportsCheck = [ "boost_histogram" ];
- 
-   meta = {
-     description = "Python bindings for the C++14 Boost::Histogram library";
-     homepage = "https://github.com/scikit-hep/boost-histogram";
--    changelog = "https://github.com/scikit-hep/boost-histogram/releases/tag/${src.tag}";
-+    changelog = "https://github.com/scikit-hep/boost-histogram/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ veprbl ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530013
+base-commit: 7e927898d9f084155d862b5b24c46f9673fc4202
