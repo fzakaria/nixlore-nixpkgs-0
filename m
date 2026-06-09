@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pure-magic-rs: 0.3.2 -> 0.3.3
-Date: Tue, 09 Jun 2026 00:38:10 +0000
-Message-ID: <529689.r4454386734@nixpkgs.nixlore.dev>
-In-Reply-To: <529689@nixpkgs.nixlore.dev>
-References: <529689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] unbound: 1.25.0 -> 1.25.1
+Date: Tue, 09 Jun 2026 00:39:32 +0000
+Message-ID: <529715.closed.1780965572@nixpkgs.nixlore.dev>
+In-Reply-To: <529715@nixpkgs.nixlore.dev>
+References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529689#pullrequestreview-4454386734
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Closed without merging.
