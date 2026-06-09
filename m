@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pe-bear: 0.7.1 -> 0.7.2
+Subject: Re: [PATCH 0/2] python3Packages.binaryornot: migrate to pyproject
 Date: Tue, 09 Jun 2026 21:24:30 +0000
-Message-ID: <528594.merged.1781040270@nixpkgs.nixlore.dev>
-In-Reply-To: <528594@nixpkgs.nixlore.dev>
-References: <528594@nixpkgs.nixlore.dev>
+Message-ID: <528735.merged.1781040270@nixpkgs.nixlore.dev>
+In-Reply-To: <528735@nixpkgs.nixlore.dev>
+References: <528735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528594
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528735
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14483f68bdf5767c9000877c9c3912ad8432a9c7.
+Merged into master as d95add19e92edfdfa695810c8ec5e47157506506.
