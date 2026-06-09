@@ -1,49 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyclopts: 4.16.1 -> 4.17.0
-Date: Tue, 09 Jun 2026 23:01:02 +0000
-Message-ID: <530049.c4664870663@nixpkgs.nixlore.dev>
-In-Reply-To: <530049@nixpkgs.nixlore.dev>
-References: <530049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] diffutils: enableParallelBuilding
+Date: Tue, 09 Jun 2026 23:03:43 +0000
+Message-ID: <530048.c4664885339@nixpkgs.nixlore.dev>
+In-Reply-To: <530048@nixpkgs.nixlore.dev>
+References: <530048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530049#issuecomment-4664870663
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530048#issuecomment-4664885339
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> so sad. we need ca-derivations asap
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+From what I can tell, this is currently stuck on https://github.com/NixOS/nix side of things?
 
-Command: `nixpkgs-review pr 530049`
-Commit: `624be244f788d1ae604838c465be8ba53ed5f313`
+It feels like the feature had seriously stagnated.
 
----
-### `x86_64-linux`
+`nix copy` has been broken with `ca-derivations` [for nearly three years](https://github.com/NixOS/nix/issues/8957).
 
-  :white_check_mark: 23 packages built:
+IIRC, `lix` tore out this feature entirely in their fork due to it being incomplete, but complicating the rest of the codebase considerably.
 
-- ark-pixel-font
-- connect-box
-- ghcherry
-- ha-mcp
-- mcp-nixos
-- oterm
-- past-time
-- prefect (python313Packages.prefect)
-- python313Packages.connect-box3
-- python313Packages.cyclopts
-- python313Packages.emmiai-noether
-- python313Packages.fast-simplification
-- python313Packages.fastmcp
-- python313Packages.gstools
-- python313Packages.pykrige
-- python313Packages.pyvista
-- python314Packages.connect-box3
-- python314Packages.cyclopts
-- python314Packages.emmiai-noether
-- python314Packages.fast-simplification
-- python314Packages.gstools
-- python314Packages.pykrige
-- python314Packages.pyvista
+Are there some technical difficulties or is there just a lack of push for it?
