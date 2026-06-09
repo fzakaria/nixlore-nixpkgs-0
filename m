@@ -1,71 +1,79 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "Varun Biniwale" <vbiniwale@qumulo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] oxidized: 0.36.0 -> 0.37.0
-Date: Tue, 09 Jun 2026 16:11:26 +0000
-Message-ID: <529994.patch.526d0decdc1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] vmTools: add Ubuntu 26.04 "Resolute" (amd64) disk image
+Date: Tue, 09 Jun 2026 16:11:27 +0000
+Message-ID: <529994.patch.fe37bcee2260@nixpkgs.nixlore.dev>
 In-Reply-To: <529994@nixpkgs.nixlore.dev>
 References: <529994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/526d0decdc1af0b2cd1e5a1794a2603548f514cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/fe37bcee2260eada371799ce30f19b534e252d66
 X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Adds `ubuntu2604x86_64` to the VM disk image definitions using a
+snapshot from 2026-05-15, along with a corresponding test target
+`testUbuntu2604x86_64Image` in test.nix.
 ---
- pkgs/by-name/ox/oxidized/Gemfile      | 2 +-
- pkgs/by-name/ox/oxidized/Gemfile.lock | 4 ++--
- pkgs/by-name/ox/oxidized/gemset.nix   | 4 ++--
- 3 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/build-support/vm/default.nix | 36 +++++++++++++++++++++++++++++++
+ pkgs/build-support/vm/test.nix    |  1 +
+ 2 files changed, 37 insertions(+)
 
-diff --git a/pkgs/by-name/ox/oxidized/Gemfile b/pkgs/by-name/ox/oxidized/Gemfile
-index c89aabe1432b..af1bf8eafce3 100644
---- a/pkgs/by-name/ox/oxidized/Gemfile
-+++ b/pkgs/by-name/ox/oxidized/Gemfile
-@@ -1,6 +1,6 @@
- source 'https://rubygems.org'
- 
--gem 'oxidized', '0.36.0'
-+gem 'oxidized', '0.37.0'
- gem 'oxidized-web', '0.18.1'
- gem 'oxidized-script', '0.7.0'
- gem 'psych', '~> 5.0'
-diff --git a/pkgs/by-name/ox/oxidized/Gemfile.lock b/pkgs/by-name/ox/oxidized/Gemfile.lock
-index 341165ab0474..70b3ae65075d 100644
---- a/pkgs/by-name/ox/oxidized/Gemfile.lock
-+++ b/pkgs/by-name/ox/oxidized/Gemfile.lock
-@@ -30,7 +30,7 @@ GEM
-     net-ssh (7.3.2)
-     net-telnet (0.2.0)
-     nio4r (2.7.5)
--    oxidized (0.36.0)
-+    oxidized (0.37.0)
-       asetus (~> 0.4)
-       bcrypt_pbkdf (~> 1.0)
-       ed25519 (~> 1.2)
-@@ -103,7 +103,7 @@ PLATFORMS
- 
- DEPENDENCIES
-   net-scp (~> 4.1)
--  oxidized (= 0.36.0)
-+  oxidized (= 0.37.0)
-   oxidized-script (= 0.7.0)
-   oxidized-web (= 0.18.1)
-   psych (~> 5.0)
-diff --git a/pkgs/by-name/ox/oxidized/gemset.nix b/pkgs/by-name/ox/oxidized/gemset.nix
-index 7b6c788c2278..b5f2946faa97 100644
---- a/pkgs/by-name/ox/oxidized/gemset.nix
-+++ b/pkgs/by-name/ox/oxidized/gemset.nix
-@@ -241,10 +241,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0g2a60bwpjidwkksai6l2ndnq3qbvqj33jv53c800m7m4hgr5r0n";
-+      sha256 = "0apg5psqdkc0h71qpgiq52qnifr41g57agvgyxiq10335gh6c2v0";
-       type = "gem";
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index 6be7d9ebb3f4..f89a29915778 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -1333,6 +1333,42 @@ let
+       ];
      };
--    version = "0.36.0";
-+    version = "0.37.0";
-   };
-   oxidized-script = {
-     dependencies = [
+ 
++    ubuntu2604x86_64 = {
++      name = "ubuntu-26.04-resolute-amd64";
++      fullName = "Ubuntu 26.04 Resolute (amd64)";
++      packagesLists = [
++        (fetchurl {
++          url = "https://snapshot.ubuntu.com/ubuntu/20260515T222303Z/dists/resolute/main/binary-amd64/Packages.xz";
++          hash = "sha256-7ZrEHLJj767MWgagdC3FZXDi+1/5TE8uSy+9zd1zzyQ=";
++        })
++        (fetchurl {
++          url = "https://snapshot.ubuntu.com/ubuntu/20260515T222303Z/dists/resolute/universe/binary-amd64/Packages.xz";
++          hash = "sha256-FYe+htZtOFQjJSFeDhCfdb1pXI8k15Os4nYgOKatWB4=";
++        })
++        (fetchurl {
++          url = "https://snapshot.ubuntu.com/ubuntu/20260515T222303Z/dists/resolute-updates/main/binary-amd64/Packages.xz";
++          hash = "sha256-EVMoiLf7KqEfG+QtBKbCbQY+creamYm6EbndC+Ogqj4=";
++        })
++        (fetchurl {
++          url = "https://snapshot.ubuntu.com/ubuntu/20260515T222303Z/dists/resolute-updates/universe/binary-amd64/Packages.xz";
++          hash = "sha256-Xw3Ao/IR6j2tTsAotuestXZBpBvPles4gKGCAILmhMw=";
++        })
++        (fetchurl {
++          url = "https://snapshot.ubuntu.com/ubuntu/20260515T222303Z/dists/resolute-security/main/binary-amd64/Packages.xz";
++          hash = "sha256-Qcrp4D/K+a/bWEQLWzI8bw50Y9IuDmZ/qW+0YOOgsmc=";
++        })
++        (fetchurl {
++          url = "https://snapshot.ubuntu.com/ubuntu/20260515T222303Z/dists/resolute-security/universe/binary-amd64/Packages.xz";
++          hash = "sha256-7COZT1+EDlfzJCiJ+rOPpCUo9WTkMHniUOTOvkrBOGg=";
++        })
++      ];
++      urlPrefix = "https://snapshot.ubuntu.com/ubuntu/20260515T222303Z";
++      packages = commonDebPackages ++ [
++        "diffutils"
++        "libc-bin"
++      ];
++    };
++
+     debian11i386 = {
+       name = "debian-11.11-bullseye-i386";
+       fullName = "Debian 11.11 Bullseye (i386)";
+diff --git a/pkgs/build-support/vm/test.nix b/pkgs/build-support/vm/test.nix
+index ec27d06cd7b9..de9042ba18c6 100644
+--- a/pkgs/build-support/vm/test.nix
++++ b/pkgs/build-support/vm/test.nix
+@@ -83,4 +83,5 @@ in
+   testUbuntu2204i386Image = makeImageTestScript diskImages.ubuntu2204i386;
+   testUbuntu2204x86_64Image = makeImageTestScript diskImages.ubuntu2204x86_64;
+   testUbuntu2404x86_64Image = makeImageTestScript diskImages.ubuntu2404x86_64;
++  testUbuntu2604x86_64Image = makeImageTestScript diskImages.ubuntu2604x86_64;
+ }
