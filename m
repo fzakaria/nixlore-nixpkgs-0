@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.curl-cffi: 0.14.0 -> 0.15.0
-Date: Tue, 09 Jun 2026 15:58:37 +0000
-Message-ID: <528539.r4460336194@nixpkgs.nixlore.dev>
-In-Reply-To: <528539@nixpkgs.nixlore.dev>
-References: <528539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.8.0 -> 2.8.2
+Date: Tue, 09 Jun 2026 16:03:26 +0000
+Message-ID: <528526.merged.1781021006@nixpkgs.nixlore.dev>
+In-Reply-To: <528526@nixpkgs.nixlore.dev>
+References: <528526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528539#pullrequestreview-4460336194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528526
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 416d0e0c8909802f8d914cbc9ea875ab89fe18ee.
