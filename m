@@ -1,103 +1,247 @@
 From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] mir-qualia: migrate to by-name
-Date: Tue, 09 Jun 2026 01:25:03 +0000
-Message-ID: <529731.patch.50f2a13e49a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] openconnect{,_openssl}: migrate to by-name
+Date: Tue, 09 Jun 2026 01:25:04 +0000
+Message-ID: <529731.patch.1aa08524d628@nixpkgs.nixlore.dev>
 In-Reply-To: <529731@nixpkgs.nixlore.dev>
 References: <529731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529731/commits/50f2a13e49a21c2a6d017c7813970b27debcd863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529731/commits/1aa08524d6282b64ffcef7e1aaa9b15aac748cb7
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/mir-qualia/package.nix | 27 ++++++++++++++++++++++++++
- pkgs/tools/text/mir-qualia/default.nix | 27 --------------------------
- pkgs/top-level/all-packages.nix        |  4 ----
- 3 files changed, 27 insertions(+), 31 deletions(-)
- create mode 100644 pkgs/by-name/mi/mir-qualia/package.nix
- delete mode 100644 pkgs/tools/text/mir-qualia/default.nix
+ pkgs/by-name/op/openconnect/package.nix       | 77 +++++++++++++++++++
+ .../op/openconnect_openssl/package.nix        |  7 ++
+ pkgs/tools/networking/openconnect/common.nix  | 74 ------------------
+ pkgs/tools/networking/openconnect/default.nix | 22 ------
+ pkgs/top-level/all-packages.nix               |  6 +-
+ 5 files changed, 87 insertions(+), 99 deletions(-)
+ create mode 100644 pkgs/by-name/op/openconnect/package.nix
+ create mode 100644 pkgs/by-name/op/openconnect_openssl/package.nix
+ delete mode 100644 pkgs/tools/networking/openconnect/common.nix
+ delete mode 100644 pkgs/tools/networking/openconnect/default.nix
 
-diff --git a/pkgs/by-name/mi/mir-qualia/package.nix b/pkgs/by-name/mi/mir-qualia/package.nix
+diff --git a/pkgs/by-name/op/openconnect/package.nix b/pkgs/by-name/op/openconnect/package.nix
 new file mode 100644
-index 000000000000..cf1ca8593f11
+index 000000000000..ff4056cfc531
 --- /dev/null
-+++ b/pkgs/by-name/mi/mir-qualia/package.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/by-name/op/openconnect/package.nix
+@@ -0,0 +1,77 @@
 +{
 +  lib,
-+  python3Packages,
-+  fetchurl,
++  stdenv,
++  fetchFromGitLab,
++  pkg-config,
++  gnutls,
++  p11-kit,
++  openssl,
++  useOpenSSL ? false,
++  gmp,
++  libxml2,
++  stoken,
++  zlib,
++  pcsclite,
++  vpnc-scripts,
++  useDefaultExternalBrowser ?
++    stdenv.hostPlatform.isLinux && stdenv.buildPlatform == stdenv.hostPlatform, # xdg-utils doesn't cross-compile
++  xdg-utils,
++  autoreconfHook,
 +}:
 +
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "mir.qualia";
-+  version = "2.0.0";
-+  format = "setuptools";
-+  doCheck = false; # 2.0.0-released pytests are broken
++stdenv.mkDerivation {
++  pname = "openconnect";
++  version = "9.12-unstable-2025-11-03";
 +
-+  buildInputs = with python3Packages; [ pytest ];
-+
-+  src = fetchurl {
-+    url = "mirror://pypi/m/mir.qualia/mir.qualia-${finalAttrs.version}.tar.gz";
-+    sha256 = "1ybq6jb5clh9hw0sp3idp4hjv2gkm9yiaph48gcc208affflc8m9";
++  src = fetchFromGitLab {
++    owner = "openconnect";
++    repo = "openconnect";
++    rev = "0dcdff87db65daf692dc323732831391d595d98d";
++    hash = "sha256-AvowUEDkXvR+QkhJbZU759fZjIqj/mO8HjP2Ka3lH1U=";
 +  };
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  configureFlags = [
++    "--with-vpnc-script=${vpnc-scripts}/bin/vpnc-script"
++    "--disable-nls"
++    "--without-openssl-version-check"
++  ];
++
++  # Not finding iconv on Darwin
++  env = {
++    am_cv_func_iconv_works = "yes";
++  };
++
++  buildInputs = [
++    gmp
++    libxml2
++    stoken
++    zlib
++    (if useOpenSSL then openssl else gnutls)
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    p11-kit
++    pcsclite
++  ]
++  ++ lib.optional useDefaultExternalBrowser xdg-utils;
++  nativeBuildInputs = [
++    pkg-config
++    autoreconfHook
++  ];
 +
 +  meta = {
-+    description = "Dynamically enable sections of config files";
-+    mainProgram = "qualia";
-+    homepage = "https://github.com/darkfeline/mir.qualia";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.srhb ];
++    description = "VPN Client for Cisco's AnyConnect SSL VPN";
++    homepage = "https://www.infradead.org/openconnect/";
++    license = lib.licenses.lgpl21Only;
++    maintainers = with lib.maintainers; [
++      tricktron
++      pentane
++    ];
++    platforms = lib.platforms.unix;
++    mainProgram = "openconnect";
 +  };
-+})
-diff --git a/pkgs/tools/text/mir-qualia/default.nix b/pkgs/tools/text/mir-qualia/default.nix
++}
+diff --git a/pkgs/by-name/op/openconnect_openssl/package.nix b/pkgs/by-name/op/openconnect_openssl/package.nix
+new file mode 100644
+index 000000000000..42b85ff0fb1c
+--- /dev/null
++++ b/pkgs/by-name/op/openconnect_openssl/package.nix
+@@ -0,0 +1,7 @@
++{
++  openconnect,
++}:
++
++openconnect.override {
++  useOpenSSL = true;
++}
+diff --git a/pkgs/tools/networking/openconnect/common.nix b/pkgs/tools/networking/openconnect/common.nix
 deleted file mode 100644
-index 95da7c83e755..000000000000
---- a/pkgs/tools/text/mir-qualia/default.nix
+index b9ff4d68382e..000000000000
+--- a/pkgs/tools/networking/openconnect/common.nix
 +++ /dev/null
-@@ -1,27 +0,0 @@
+@@ -1,74 +0,0 @@
 -{
--  lib,
--  pythonPackages,
--  fetchurl,
+-  version,
+-  src,
 -}:
 -
--pythonPackages.buildPythonApplication rec {
--  pname = "mir.qualia";
--  version = "2.0.0";
--  format = "setuptools";
--  doCheck = false; # 2.0.0-released pytests are broken
+-{
+-  lib,
+-  stdenv,
+-  pkg-config,
+-  gnutls,
+-  p11-kit,
+-  openssl,
+-  useOpenSSL ? false,
+-  gmp,
+-  libxml2,
+-  stoken,
+-  zlib,
+-  pcsclite,
+-  vpnc-scripts,
+-  useDefaultExternalBrowser ?
+-    stdenv.hostPlatform.isLinux && stdenv.buildPlatform == stdenv.hostPlatform, # xdg-utils doesn't cross-compile
+-  xdg-utils,
+-  autoreconfHook,
+-}:
 -
--  buildInputs = with pythonPackages; [ pytest ];
+-stdenv.mkDerivation {
+-  pname = "openconnect";
+-  inherit version src;
 -
--  src = fetchurl {
--    url = "mirror://pypi/m/mir.qualia/mir.qualia-${version}.tar.gz";
--    sha256 = "1ybq6jb5clh9hw0sp3idp4hjv2gkm9yiaph48gcc208affflc8m9";
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
+-
+-  configureFlags = [
+-    "--with-vpnc-script=${vpnc-scripts}/bin/vpnc-script"
+-    "--disable-nls"
+-    "--without-openssl-version-check"
+-  ];
+-
+-  # Not finding iconv on Darwin
+-  env = {
+-    am_cv_func_iconv_works = "yes";
 -  };
 -
+-  buildInputs = [
+-    gmp
+-    libxml2
+-    stoken
+-    zlib
+-    (if useOpenSSL then openssl else gnutls)
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    p11-kit
+-    pcsclite
+-  ]
+-  ++ lib.optional useDefaultExternalBrowser xdg-utils;
+-  nativeBuildInputs = [
+-    pkg-config
+-    autoreconfHook
+-  ];
+-
 -  meta = {
--    description = "Dynamically enable sections of config files";
--    mainProgram = "qualia";
--    homepage = "https://github.com/darkfeline/mir.qualia";
--    license = lib.licenses.asl20;
--    maintainers = [ lib.maintainers.srhb ];
+-    description = "VPN Client for Cisco's AnyConnect SSL VPN";
+-    homepage = "https://www.infradead.org/openconnect/";
+-    license = lib.licenses.lgpl21Only;
+-    maintainers = with lib.maintainers; [
+-      tricktron
+-      pentane
+-    ];
+-    platforms = lib.platforms.unix;
+-    mainProgram = "openconnect";
+-  };
+-}
+diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
+deleted file mode 100644
+index 80409477f9bf..000000000000
+--- a/pkgs/tools/networking/openconnect/default.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{
+-  callPackage,
+-  fetchFromGitLab,
+-}:
+-let
+-  common = opts: callPackage (import ./common.nix opts) { };
+-in
+-rec {
+-  openconnect = common {
+-    version = "9.12-unstable-2025-11-03";
+-    src = fetchFromGitLab {
+-      owner = "openconnect";
+-      repo = "openconnect";
+-      rev = "0dcdff87db65daf692dc323732831391d595d98d";
+-      hash = "sha256-AvowUEDkXvR+QkhJbZU759fZjIqj/mO8HjP2Ka3lH1U=";
+-    };
+-  };
+-
+-  openconnect_openssl = openconnect.override {
+-    useOpenSSL = true;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bbf5b4e2a9da..a1698fcfed5a 100644
+index a1698fcfed5a..56834e3bd07d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2629,10 +2629,6 @@ with pkgs;
+@@ -3114,9 +3114,9 @@ with pkgs;
+   voxtype-vulkan = callPackage ../by-name/vo/voxtype/package.nix { vulkanSupport = true; };
+   voxtype-onnx = callPackage ../by-name/vo/voxtype/package.nix { onnxSupport = true; };
  
-   miniupnpd-nftables = miniupnpd.override { firewall = "nftables"; };
- 
--  mir-qualia = callPackage ../tools/text/mir-qualia {
--    pythonPackages = python3Packages;
--  };
+-  openconnectPackages = callPackage ../tools/networking/openconnect { };
 -
-   mitmproxy = with python3Packages; toPythonApplication mitmproxy;
+-  inherit (openconnectPackages) openconnect openconnect_openssl;
++  openconnectPackages = {
++    inherit openconnect openconnect_openssl;
++  };
  
-   mjpegtoolsFull = mjpegtools.override {
+   buildWasmBindgenCli = callPackage ../build-support/wasm-bindgen-cli { };
+ 
