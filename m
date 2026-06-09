@@ -1,59 +1,24 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.161 -> 2.1.169
-Date: Tue, 09 Jun 2026 07:18:02 +0000
-Message-ID: <529792.c4657196816@nixpkgs.nixlore.dev>
-In-Reply-To: <529792@nixpkgs.nixlore.dev>
-References: <529792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/inventree: fix duplicate Host header causing Django DisallowedHost
+Date: Tue, 09 Jun 2026 07:18:52 +0000
+Message-ID: <529795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529792#issuecomment-4657196816
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529795
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #529442.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 529792`
-Commit: [`de38827b4c3edf5af53869a9fdc49b1a8b187bee`](https://github.com/NixOS/nixpkgs/commit/de38827b4c3edf5af53869a9fdc49b1a8b187bee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de38827b4c3edf5af53869a9fdc49b1a8b187bee..pull/529792/head))
-Merge: [`645f7bc1758d25c0ab6a3e005529e46440327788`](https://github.com/NixOS/nixpkgs/commit/645f7bc1758d25c0ab6a3e005529e46440327788)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/27189972733
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/529795
+base-commit: 0d6d05401d9aa003f70480725baa499121656fb1
