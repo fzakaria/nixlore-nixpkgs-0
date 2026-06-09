@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ome-zarr: 0.16.0 -> 0.17.0
-Date: Tue, 09 Jun 2026 13:08:31 +0000
-Message-ID: <529928.patch.3db040863928@nixpkgs.nixlore.dev>
-In-Reply-To: <529928@nixpkgs.nixlore.dev>
-References: <529928@nixpkgs.nixlore.dev>
+Subject: Missing Documentation: `services.displayManager.plasma-login-manager.settings`
+Date: Tue, 09 Jun 2026 13:08:33 +0000
+Message-ID: <529929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529928/commits/3db040863928cc816c85913ec61b8b703ff4ddfc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529929
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ome-zarr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the problem
 
-diff --git a/pkgs/development/python-modules/ome-zarr/default.nix b/pkgs/development/python-modules/ome-zarr/default.nix
-index 980adf7d6864..ed15fe93393f 100644
---- a/pkgs/development/python-modules/ome-zarr/default.nix
-+++ b/pkgs/development/python-modules/ome-zarr/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ome-zarr";
--  version = "0.16.0";
-+  version = "0.17.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -34,7 +34,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "ome";
-     repo = "ome-zarr-py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hrk+F1a1yJzaIb7G80sGdqeMb2POIAD2gLOfK57A22A=";
-+    hash = "sha256-Z3jSRhOW6e2YTfyDATOoDRdrJyQcdZaWvuWkGdwL5Mo=";
-   };
- 
-   build-system = [
+`services.displayManager.plasma-login-manager.settings`'s description states :
+
+> (see `man plasmalogin.conf`)
+
+https://github.com/NixOS/nixpkgs/blob/a799d3e3886da994fa307f817a6bc705ae538eeb/nixos/modules/services/display-managers/plasma-login-manager.nix#L52
+
+However, `man plasmalogin.conf` doesn't yield any manual entry, even with `services.displayManager.plasma-login-manager.enable = true;`
+
+### Proposed solution
+
+Fixing the documentation OR making the manual entry available when `services.displayManager.plasma-login-manager.enable = true;`
+
+### Notify maintainers
+
+from [`kdePackages.plasma-login-manager`](https://search.nixos.org/packages?channel=unstable&query=plasma-login-manager) nixpkgs : @K900 @NickCao @SuperSandro2000 @FRidh @LunNova @bkchr @ilya-fedin @mjm @nyanloutre @peterhoeg 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this request is not already implemented in the latest [NixOS](https://nixos.org/manual/nixos/unstable/) or [Nixpkgs](https://nixos.org/manual/nixpkgs/unstable/) manuals.
+- [x] I assert that this is not a [duplicate of an existing documentation issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+documentation%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/529929
