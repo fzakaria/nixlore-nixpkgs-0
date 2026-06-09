@@ -1,16 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt.withConfig: add `check` function
-Date: Tue, 09 Jun 2026 08:00:38 +0000
-Message-ID: <529783.c4657542236@nixpkgs.nixlore.dev>
-In-Reply-To: <529783@nixpkgs.nixlore.dev>
-References: <529783@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_unblob:_26.3.30_=E2=86=92_26.6.4?=
+Date: Tue, 09 Jun 2026 08:02:13 +0000
+Message-ID: <529682.merged.1780992133@nixpkgs.nixlore.dev>
+In-Reply-To: <529682@nixpkgs.nixlore.dev>
+References: <529682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529783#issuecomment-4657542236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529682
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #529809
+Merged into master as e3599c7b1243583118330fc180141581357e35bb.
