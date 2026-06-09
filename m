@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fast-float: 8.2.5 -> 8.2.8
-Date: Tue, 09 Jun 2026 20:21:58 +0000
-Message-ID: <529708.merged.1781036518@nixpkgs.nixlore.dev>
-In-Reply-To: <529708@nixpkgs.nixlore.dev>
-References: <529708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.rns: add `drupol` as maintainer
+Date: Tue, 09 Jun 2026 20:23:13 +0000
+Message-ID: <529908.r4462172364@nixpkgs.nixlore.dev>
+In-Reply-To: <529908@nixpkgs.nixlore.dev>
+References: <529908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529708
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529908#pullrequestreview-4462172364
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbfb3e71a5269835089949997f3b0c0eddaf4765.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
