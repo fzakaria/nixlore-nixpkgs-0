@@ -1,17 +1,17 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.troposphere: 4.10.1 -> 4.10.2
-Date: Tue, 09 Jun 2026 13:09:44 +0000
-Message-ID: <521808.r4458856611@nixpkgs.nixlore.dev>
-In-Reply-To: <521808@nixpkgs.nixlore.dev>
-References: <521808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] taisei: on darwin now!
+Date: Tue, 09 Jun 2026 14:46:39 +0000
+Message-ID: <521761.c4660960442@nixpkgs.nixlore.dev>
+In-Reply-To: <521761@nixpkgs.nixlore.dev>
+References: <521761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521808#pullrequestreview-4458856611
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521761#issuecomment-4660960442
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3077
