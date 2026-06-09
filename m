@@ -1,35 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homebank: 5.10 -> 5.10.1
-Date: Tue, 09 Jun 2026 01:02:56 +0000
-Message-ID: <529723.patch.5392e631a02f@nixpkgs.nixlore.dev>
-In-Reply-To: <529723@nixpkgs.nixlore.dev>
-References: <529723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: fuse3
+Date: Tue, 09 Jun 2026 01:03:39 +0000
+Message-ID: <529717.c4655008060@nixpkgs.nixlore.dev>
+In-Reply-To: <529717@nixpkgs.nixlore.dev>
+References: <529717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529723/commits/5392e631a02f88025e6aa7997b2d4245ccf2ee49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529717#issuecomment-4655008060
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/homebank/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+CI building this[^this] for *x86_64-linux*: https://hydra.cloud.bsocat.net/build/1122545
 
-diff --git a/pkgs/by-name/ho/homebank/package.nix b/pkgs/by-name/ho/homebank/package.nix
-index 83f62f87bbe9..de3635b82153 100644
---- a/pkgs/by-name/ho/homebank/package.nix
-+++ b/pkgs/by-name/ho/homebank/package.nix
-@@ -13,10 +13,10 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "homebank";
--  version = "5.10";
-+  version = "5.10.1";
-   src = fetchurl {
-     url = "https://www.gethomebank.org/public/sources/homebank-${finalAttrs.version}.tar.gz";
--    hash = "sha256-eD/Yuy67oJcT5dfBg9RU9KQ5PoKK9XY/dotIr6vFQ4Y=";
-+    hash = "sha256-Z1EtMYjqRfkqb5Mm6CnBQq9a1QkwZwLzsEV6GrYR1Co=";
-   };
- 
-   nativeBuildInputs = [
+[^this]: where *this* is the change of this PR backported onto the latest *nixos-unstable* together with a few other patches I generally use in Ceph, none of which should affect CephFS in any meaningful way
