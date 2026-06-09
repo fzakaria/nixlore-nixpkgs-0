@@ -1,49 +1,67 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] jellyfin-ffmpeg: 7.1.2-2 -> 7.1.4-3
-Date: Tue, 09 Jun 2026 07:52:26 +0000
-Message-ID: <529801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jellyfin-ffmpeg: 7.1.2-2 -> 7.1.4-1
+Date: Tue, 09 Jun 2026 07:52:27 +0000
+Message-ID: <529801.patch.543528f29492@nixpkgs.nixlore.dev>
+In-Reply-To: <529801@nixpkgs.nixlore.dev>
+References: <529801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529801/commits/543528f294922118672a7e70446da4373dd6ce50
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/jellyfin/jellyfin-ffmpeg/compare/v7.1.2-2...v7.1.4-1
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/jellyfin/jellyfin-ffmpeg/releases/tag/v7.1.4-1
+(cherry picked from commit 437fc6716443c8a7b73744e5c5aded5939abc3cc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529801
-base-commit: 61cddb153132765e9d38128f99dc3611b2bf2a93
+ pkgs/by-name/je/jellyfin-ffmpeg/package.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
+index d6beab13bd0a..4100158669c9 100644
+--- a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
++++ b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
+@@ -1,12 +1,11 @@
+ {
+   ffmpeg_7-full,
+   fetchFromGitHub,
+-  fetchpatch2,
+   lib,
+ }:
+ 
+ let
+-  version = "7.1.2-2";
++  version = "7.1.4-1";
+ in
+ 
+ (ffmpeg_7-full.override {
+@@ -14,8 +13,8 @@ in
+   source = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin-ffmpeg";
+-    rev = "v${version}";
+-    hash = "sha256-0dUQ/3843wWpb10XZl3ddCbjjbFGWh3eoNH4EuWSQiQ=";
++    tag = "v${version}";
++    hash = "sha256-VijSSbtcaeQNf1UwpPKTIfzAHHp2BHvBdhXeigTQEbI=";
+   };
+ }).overrideAttrs
+   (old: {
+@@ -26,15 +25,6 @@ in
+       "--disable-ptx-compression" # https://github.com/jellyfin/jellyfin/issues/7944#issuecomment-1156880067
+     ];
+ 
+-    # Clobber upstream patches as they don't apply to the Jellyfin fork
+-    patches = [
+-      (fetchpatch2 {
+-        name = "lcevcdec-4.0.0-compat.patch";
+-        url = "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/fa23202cc7baab899894e8d22d82851a84967848.patch";
+-        hash = "sha256-Ixkf1xzuDGk5t8J/apXKtghY0X9cfqSj/q987zrUuLQ=";
+-      })
+-    ];
+-
+     postPatch = ''
+       for file in $(cat debian/patches/series); do
+         patch -p1 < debian/patches/$file
