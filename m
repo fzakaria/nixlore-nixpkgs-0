@@ -1,28 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libmobility: init at 1.1.2
-Date: Tue, 09 Jun 2026 09:12:34 +0000
-Message-ID: <529697.c4658245036@nixpkgs.nixlore.dev>
-In-Reply-To: <529697@nixpkgs.nixlore.dev>
-References: <529697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] freetube: 0.24.0 -> 0.24.1
+Date: Tue, 09 Jun 2026 09:13:12 +0000
+Message-ID: <529834.merged.1780996392@nixpkgs.nixlore.dev>
+In-Reply-To: <529834@nixpkgs.nixlore.dev>
+References: <529834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529697#issuecomment-4658245036
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529834
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 529697 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python3Packages.libmobility.gpuCheck --package python314Packages.libmobility.gpuCheck`
-Commit: `90f84116c4d7db08368e9251fb5d8a23c607b50c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.libmobility.gpuCheck
-- python3Packages.libmobility.gpuCheck
+Merged into release-25.11 as b53b728872bb7d9c52b6771cee0e383465a7457c.
