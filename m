@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] krita: add gapps wrapper
-Date: Tue, 09 Jun 2026 00:34:53 +0000
-Message-ID: <529716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krita: add gapps wrapper
+Date: Tue, 09 Jun 2026 00:34:54 +0000
+Message-ID: <529716.patch.7696dc92432c@nixpkgs.nixlore.dev>
+In-Reply-To: <529716@nixpkgs.nixlore.dev>
+References: <529716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529716/commits/7696dc92432c67dfe9541af11a773be4ed2a5f90
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523450.
+This fixes #509315. The gappsWrapperArgsHook has to be invoked
+explicitly as it is normally invoked in preFixupPhase, which is not
+present in symlinkJoin.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3bd8e1683294c0179cc6bc5ae00b37287578e34c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529716
-base-commit: 9c92db6010fb025455c6835a660b1fa8f24eed92
+ pkgs/by-name/kr/krita/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/kr/krita/package.nix b/pkgs/by-name/kr/krita/package.nix
+index 6dc47408d0b4..67f9e84d29f7 100644
+--- a/pkgs/by-name/kr/krita/package.nix
++++ b/pkgs/by-name/kr/krita/package.nix
+@@ -6,20 +6,26 @@
+     krita-plugin-gmic
+   ],
+   krita-unwrapped,
++  wrapGAppsHook3,
+ }:
+ symlinkJoin {
+   pname = "krita";
+   inherit (krita-unwrapped)
+     version
+     buildInputs
+-    nativeBuildInputs
+     meta
+     ;
+ 
++  nativeBuildInputs = krita-unwrapped.nativeBuildInputs ++ [
++    wrapGAppsHook3
++  ];
++
+   paths = [ krita-unwrapped ] ++ binaryPlugins;
+ 
+   postBuild = ''
++    gappsWrapperArgsHook
+     wrapQtApp "$out/bin/krita" \
++      "''${gappsWrapperArgs[@]}" \
+       --prefix PYTHONPATH : "$PYTHONPATH" \
+       --set KRITA_PLUGIN_PATH "$out/lib/kritaplugins"
+   '';
