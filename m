@@ -1,43 +1,52 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] navidromePlugins.discord-rich-presence: 1.0.0 -> 2.0.0
-Date: Tue, 09 Jun 2026 03:04:27 +0000
-Message-ID: <529749.patch.810a37520c64@nixpkgs.nixlore.dev>
-In-Reply-To: <529749@nixpkgs.nixlore.dev>
-References: <529749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.wassima: 2.1.0 -> 2.1.1
+Date: Tue, 09 Jun 2026 03:05:52 +0000
+Message-ID: <529750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529749/commits/810a37520c64b056129c00c43ac0da9d412a4934
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529750
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/navidrome/discord-rich-presence-plugin/releases/tag/v2.0.0
----
- .../na/navidrome/plugins/discord-rich-presence/package.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/jawah/wassima/compare/2.1.0...2.1.1
 
-diff --git a/pkgs/by-name/na/navidrome/plugins/discord-rich-presence/package.nix b/pkgs/by-name/na/navidrome/plugins/discord-rich-presence/package.nix
-index 07ebe9440af5..1aee85c00051 100644
---- a/pkgs/by-name/na/navidrome/plugins/discord-rich-presence/package.nix
-+++ b/pkgs/by-name/na/navidrome/plugins/discord-rich-presence/package.nix
-@@ -5,16 +5,16 @@
- }:
- buildNavidromePlugin rec {
-   pname = "discord-rich-presence-plugin";
--  version = "1.0.0";
-+  version = "2.0.0";
- 
-   src = pkgs.fetchFromGitHub {
-     owner = "navidrome";
-     repo = "discord-rich-presence-plugin";
-     tag = "v${version}";
--    hash = "sha256-YH1K6uagIloQQ4gdezKMAfx9KbGL9chiTx/i8CiH4io=";
-+    hash = "sha256-j4iGymXH9JstPGdpPl5TFLiH8ShfE46U+BZk1n7a2yQ=";
-   };
- 
--  vendorHash = "sha256-M5dI0gNfy2x9IVN1284pdvUaCui0sgxFCC+9weq2ipM=";
-+  vendorHash = "sha256-5ZlqyUa+UcLCBdLQaYAlb818Y8sOENjIFfb2hpRsbpQ=";
- 
-   meta = {
-     description = "Displays your currently playing track in your Discord status";
+Changelog: https://github.com/jawah/wassima/blob/2.1.1/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529750
+base-commit: 4ea89ff69f570c228c6d5f0d18eae61ea5a27ef5
