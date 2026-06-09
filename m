@@ -1,15 +1,15 @@
-From: "Golbinex" <Golbinex@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/adguardhome: adguardhome overrides http settings
-Date: Tue, 09 Jun 2026 10:38:44 +0000
-Message-ID: <526188.c4658923181@nixpkgs.nixlore.dev>
-In-Reply-To: <526188@nixpkgs.nixlore.dev>
-References: <526188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copyq: 15.0.0 -> 16.0.0
+Date: Tue, 09 Jun 2026 11:05:56 +0000
+Message-ID: <526281.merged.1781003156@nixpkgs.nixlore.dev>
+In-Reply-To: <526281@nixpkgs.nixlore.dev>
+References: <526281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526188#issuecomment-4658923181
-X-GitHub-Login: Golbinex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526281
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed with #483921
+Merged into master as 74d38bfa578b34e4ac10d9e4ad7a9582c2a4f94e.
