@@ -1,15 +1,16 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dateutils: fix build errors
-Date: Tue, 09 Jun 2026 19:18:51 +0000
-Message-ID: <526257.merged.1781032731@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 19:24:29 +0000
+Message-ID: <526257.c4663265758@nixpkgs.nixlore.dev>
 In-Reply-To: <526257@nixpkgs.nixlore.dev>
 References: <526257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526257
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526257#issuecomment-4663265758
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 670c46f746ea46f6a3acab704abff3869a5bcb38.
+Successfully created backport PR for `release-26.05`:
+- #530052
