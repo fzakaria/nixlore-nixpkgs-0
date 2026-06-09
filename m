@@ -1,34 +1,45 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] linux_6_18: 6.18.34 -> 6.18.35
-Date: Tue, 09 Jun 2026 11:03:47 +0000
-Message-ID: <529883.patch.e71b7e57302a@nixpkgs.nixlore.dev>
-In-Reply-To: <529883@nixpkgs.nixlore.dev>
-References: <529883@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/73] nixos-rebuild-ng: add tests for --file/--attr disabling flake auto-detection
+Date: Tue, 09 Jun 2026 11:03:48 +0000
+Message-ID: <529881.patch.b63a81166a10@nixpkgs.nixlore.dev>
+In-Reply-To: <529881@nixpkgs.nixlore.dev>
+References: <529881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529883/commits/e71b7e57302a3678bc004c10e34c33810624715f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529881/commits/b63a81166a10957b70d303c181adbec59c0f74f4
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4e8d7d7406b6870487a607098edf53714a31773f)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../ni/nixos-rebuild-ng/src/tests/test_main.py   | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 0113d950448b..7830ae610cdd 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -30,8 +30,8 @@
-         "lts": true
-     },
-     "6.18": {
--        "version": "6.18.34",
--        "hash": "sha256:0q6palsvwx0gnisjr658hlngfpvyzv0k5q4pvdk23122zcr4f334",
-+        "version": "6.18.35",
-+        "hash": "sha256:0dpjprjzc4w44kw49jcgx1ffrm6gxn2gsnsz3hhmw4hr4a9h51pp",
-         "lts": true
-     },
-     "7.0": {
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+index 1e0e5779ac90..12bacafba8d5 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+@@ -89,6 +89,22 @@ def test_parse_args() -> None:
+     assert r_store_path.flake is False
+     assert r_store_path.store_path == "/nix/store/foo"
+ 
++    # --file and --attr should disable flake auto-detection
++    r_file, _ = nr.parse_args(["nixos-rebuild", "switch", "--file", "foo.nix"])
++    assert r_file.flake is False
++    assert r_file.file == "foo.nix"
++
++    r_attr, _ = nr.parse_args(["nixos-rebuild", "switch", "--attr", "bar"])
++    assert r_attr.flake is False
++    assert r_attr.attr == "bar"
++
++    r_file_attr, _ = nr.parse_args(
++        ["nixos-rebuild", "switch", "--file", "foo.nix", "--attr", "bar"]
++    )
++    assert r_file_attr.flake is False
++    assert r_file_attr.file == "foo.nix"
++    assert r_file_attr.attr == "bar"
++
+     r1, g1 = nr.parse_args(
+         [
+             "nixos-rebuild",
