@@ -1,24 +1,17 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.pyxdg: migrate to pyproject, enable __structuredAttrs, use finalAttrs, enable tests, adopt
-Date: Tue, 09 Jun 2026 20:00:01 +0000
-Message-ID: <529901.r4461988806@nixpkgs.nixlore.dev>
-In-Reply-To: <529901@nixpkgs.nixlore.dev>
-References: <529901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yfklog: init at 0.7.0
+Date: Tue, 09 Jun 2026 20:01:23 +0000
+Message-ID: <529899.rc3383488280@nixpkgs.nixlore.dev>
+In-Reply-To: <529899.patch.53fbbec10942@nixpkgs.nixlore.dev>
+References: <529899@nixpkgs.nixlore.dev> <529899.patch.53fbbec10942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529901#pullrequestreview-4461988806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529899#discussion_r3383488280
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/yf/yfklog/package.nix b/pkgs/by-name/yf/yfklog/package.nix
 
-Very nice. Builds for me on x64.
-
-https://github.com/user-attachments/assets/110a924b-595c-4801-8889-95ea81637c7b
-
-Hash of the result dir:
-`sha256-GNgNyZonuOcQ4pmbojpIIYF9cQE4TzitDMwni/UoS7Y=`
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Add `perl` to your build outputs and they will be patched automatically.
