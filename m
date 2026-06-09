@@ -1,26 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silo: init at 2026-06-18T00-00-00Z
-Date: Tue, 09 Jun 2026 21:19:28 +0000
-Message-ID: <525650.rc3383918217@nixpkgs.nixlore.dev>
-In-Reply-To: <525650.patch.cc1c0d218984@nixpkgs.nixlore.dev>
-References: <525650@nixpkgs.nixlore.dev> <525650.patch.cc1c0d218984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] barracuda: init at 0.5
+Date: Tue, 09 Jun 2026 21:23:21 +0000
+Message-ID: <525969.c4664185236@nixpkgs.nixlore.dev>
+In-Reply-To: <525969@nixpkgs.nixlore.dev>
+References: <525969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525650#discussion_r3383918217
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525969#issuecomment-4664185236
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/silo/package.nix b/pkgs/by-name/si/silo/package.nix
-> @@ -0,0 +1,75 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +}:
-> +let
-> +  # The web client verifies that the server version is a valid datetime string:
-> +  # https://github.com/minio/minio/blob/3a0e7347cad25c60b2e51ff3194588b34d9e424c/browser/app/js/web.js#L51-L53
+## `nixpkgs-review` result
 
-Should we not update that link?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525969`
+Commit: `93a201c4b609e7570b045a866291b7fbff4910c4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- barracuda
