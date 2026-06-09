@@ -1,46 +1,48 @@
-From: "Brandon Chinn" <brandonchinn178@gmail.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hooky: 1.0.3 -> 1.0.4
-Date: Tue, 09 Jun 2026 01:34:15 +0000
-Message-ID: <529732.patch.fa61e63f2451@nixpkgs.nixlore.dev>
-In-Reply-To: <529732@nixpkgs.nixlore.dev>
-References: <529732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] t3code: 0.0.25 -> 0.0.27, add optional Cursor CLI and OpenCode integrations
+Date: Tue, 09 Jun 2026 01:45:02 +0000
+Message-ID: <529733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529732/commits/fa61e63f2451a515939d294a6bd7266f0bfe03fe
-X-GitHub-Login: brandonchinn178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529733
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/hooky/package.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ho/hooky/package.nix b/pkgs/by-name/ho/hooky/package.nix
-index 9a087b351419..8d479b9efea9 100644
---- a/pkgs/by-name/ho/hooky/package.nix
-+++ b/pkgs/by-name/ho/hooky/package.nix
-@@ -11,20 +11,15 @@ in
- 
- haskellPackages.mkDerivation {
-   pname = "hooky";
--  version = "1.0.3";
-+  version = "1.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "brandonchinn178";
-     repo = "hooky";
--    rev = "5ce665f376bc80948f45764bf3f2e0d590245938";
--    hash = "sha256-w4sWD5dZTNKwrYhrJw9RcwGoeNxpJnm/6RRqYjiIiBg=";
-+    rev = "281ec8b52f92bdbdad567d673cd5bb581dc6991b";
-+    hash = "sha256-Salq9DuFc+V88tRhLN62GGKIhCCSznUsnr3TD5ivN/I=";
-   };
- 
--  postPatch = ''
--    substituteInPlace src/Hooky/Config.hs \
--      --replace-fail 'KDL.text' 'KDL.string'
--  '';
--
-   isLibrary = true;
-   isExecutable = true;
-   libraryHaskellDepends = with haskellPackages; [
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529733
+base-commit: 014f9078b230c8ea6203e650a90635eeee7ffc4b
