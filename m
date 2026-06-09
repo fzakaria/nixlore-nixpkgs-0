@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Amir-Hossein-Azimi" <Amir-Hossein-Azimi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemdgenie: 0.99.0-unstable-2026-05-03 -> 0.99.0-unstable-2026-06-04
-Date: Tue, 09 Jun 2026 18:31:45 +0000
-Message-ID: <529850.c4662817009@nixpkgs.nixlore.dev>
-In-Reply-To: <529850@nixpkgs.nixlore.dev>
-References: <529850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] throne: update to 1.1.6
+Date: Tue, 09 Jun 2026 18:32:52 +0000
+Message-ID: <529887.closed.1781029972@nixpkgs.nixlore.dev>
+In-Reply-To: <529887@nixpkgs.nixlore.dev>
+References: <529887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529850#issuecomment-4662817009
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529887
+X-GitHub-Login: Amir-Hossein-Azimi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
