@@ -1,68 +1,24 @@
-From: "Lan Tian" <xuyh0120@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dump978: init at 11.0
-Date: Tue, 09 Jun 2026 06:12:17 +0000
-Message-ID: <529778.patch.f0a5de5d2018@nixpkgs.nixlore.dev>
-In-Reply-To: <529778@nixpkgs.nixlore.dev>
-References: <529778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mochi: 1.21.11 -> 1.21.14
+Date: Tue, 09 Jun 2026 06:14:08 +0000
+Message-ID: <529779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529778/commits/f0a5de5d201833948a3ab385dcba077f418f8cdf
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529779
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dump978/package.nix | 43 +++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/du/dump978/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #528911.
 
-diff --git a/pkgs/by-name/du/dump978/package.nix b/pkgs/by-name/du/dump978/package.nix
-new file mode 100644
-index 000000000000..0803d979dde8
---- /dev/null
-+++ b/pkgs/by-name/du/dump978/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  stdenv,
-+  boost186,
-+  soapysdr-with-plugins,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "dump978";
-+  version = "11.0";
-+  src = fetchFromGitHub {
-+    owner = "flightaware";
-+    repo = "dump978";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-phXdZNin0wuV8lSOUIgQ1IvtqH+WClD2ApuI8nftQUo=";
-+  };
-+
-+  enableParallelBuilding = true;
-+
-+  buildInputs = [
-+    boost186
-+    soapysdr-with-plugins
-+  ];
-+
-+  makeFlags = [ "VERSION=${finalAttrs.version}" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp -v dump978-fa skyaware978 $out/bin
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "FlightAware's 978MHz UAT demodulator";
-+    homepage = "https://github.com/flightaware/dump978";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ xddxdd ];
-+    mainProgram = "dump978-fa";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529779
+base-commit: 90a9171e0bffbcaefd345f5ccb3a40868f470d07
