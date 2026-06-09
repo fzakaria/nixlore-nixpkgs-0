@@ -1,23 +1,15 @@
-From: "hfxbse" <hfxbse@users.noreply.github.com>
+From: "sepointon" <sepointon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/haproxy: don't check config
-Date: Tue, 09 Jun 2026 10:23:05 +0000
-Message-ID: <512679.r4457670356@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 13:42:12 +0000
+Message-ID: <512679.c4660367086@nixpkgs.nixlore.dev>
 In-Reply-To: <512679@nixpkgs.nixlore.dev>
 References: <512679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512679#pullrequestreview-4457670356
-X-GitHub-Login: hfxbse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512679#issuecomment-4660367086
+X-GitHub-Login: sepointon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I agree that the check right before the service starts is redundant and can be dropped. A quick sanity check applying these changes to my use cases confirms everything works as intended.
-
-I briefly looked into [build-time checking](https://github.com/NixOS/nixpkgs/commit/ade24d2bb654a05e1523ed81475acec43e8b2b62), but even a common use case like a trust proxy would fail without some non-trivial mocking of the certificate file paths. Since it’s pretty much unusable in most cases without that mocking, build-time checks can be in a separate PR.
-
-One nitpick, could the commit message summary be a bit more specific? Something like "nixos/haproxy: drop redundant and faulty config check" would capture the intent more clearly.
-
-Reviewed-by: hfxbse <hfxbse@users.noreply.github.com>
+Thanks for the review. I've stolen your suggestion for the commit message's subject line wholesale (and rebased on master because I might as well). Having a config check in an early phase is definitely desirable, but I think it's probably blocked on HAProxy upstream changes to gracefully deal with environmental differences.
