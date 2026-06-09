@@ -1,39 +1,51 @@
-From: "Dmitry Voronin" <hi@voronind.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/73] systemd-logind: allow service reloads to apply new configuration
-Date: Tue, 09 Jun 2026 11:04:00 +0000
-Message-ID: <529881.patch.be84ec22c5a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/73] ty: 0.0.42 -> 0.0.44
+Date: Tue, 09 Jun 2026 11:04:01 +0000
+Message-ID: <529881.patch.dc965bdf7f16@nixpkgs.nixlore.dev>
 In-Reply-To: <529881@nixpkgs.nixlore.dev>
 References: <529881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529881/commits/be84ec22c5a24032337fc05652c0575dd293f807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529881/commits/dc965bdf7f16194a1d1ad5eafc23049321ff993f
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.44
+Diff: https://github.com/astral-sh/ty/compare/0.0.42...0.0.44
 ---
- nixos/modules/system/boot/systemd/logind.nix | 6 +++---
+ pkgs/by-name/ty/ty/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd/logind.nix b/nixos/modules/system/boot/systemd/logind.nix
-index f81baae8813e..bdf4ab4d4873 100644
---- a/nixos/modules/system/boot/systemd/logind.nix
-+++ b/nixos/modules/system/boot/systemd/logind.nix
-@@ -64,13 +64,13 @@
-     environment.etc."systemd/logind.conf".text =
-       utils.systemdUtils.lib.settingsToSections config.services.logind.settings;
+diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+index 29f1b3196dc0..fad959f944ae 100644
+--- a/pkgs/by-name/ty/ty/package.nix
++++ b/pkgs/by-name/ty/ty/package.nix
+@@ -17,7 +17,7 @@
  
--    # Restarting systemd-logind breaks X11
-+    # Restarting systemd-logind breaks X11 and other user sessions.
-+    # However, reloading the service seems to do the trick of loading new configuration without breaking anything.
-     # - upstream commit: https://cgit.freedesktop.org/xorg/xserver/commit/?id=dc48bd653c7e101
-     # - systemd announcement: https://github.com/systemd/systemd/blob/22043e4317ecd2bc7834b48a6d364de76bb26d91/NEWS#L103-L112
-     # - this might be addressed in the future by xorg
-     #systemd.services.systemd-logind.restartTriggers = [ config.environment.etc."systemd/logind.conf".source ];
--    systemd.services.systemd-logind.restartIfChanged = false;
--    systemd.services.systemd-logind.stopIfChanged = false;
-+    systemd.services.systemd-logind.reloadIfChanged = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ty";
+-  version = "0.0.42";
++  version = "0.0.44";
+   __structuredAttrs = true;
  
-     # The user-runtime-dir@ service is managed by systemd-logind we should not touch it or else we break the users' sessions.
-     systemd.services."user-runtime-dir@".stopIfChanged = false;
+   src = fetchFromGitHub {
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "ty";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-PTyxx618J08eB1eH8vdmv+R9yU4/LMP9xfk3hvze0/M=";
++    hash = "sha256-P19+C6u0mkIrR0H8M/l7Wn3r8JSY4Ul9p64oXaLdWCQ=";
+   };
+ 
+   # For Darwin platforms, remove the integration test for file notifications,
+@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoBuildFlags = [ "--package=ty" ];
+ 
+-  cargoHash = "sha256-dYCt0GP4b5qL/acfNe8ufdqF24yTpm5MTsjplMMKClg=";
++  cargoHash = "sha256-d2iV7iWf7lVhj1Bbaxxk5Zao4KK3oC7whppRvk0erzA=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = [ rust-jemalloc-sys ];
