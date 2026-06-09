@@ -1,56 +1,53 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.elixir-ls: 0.30.0 -> 0.31.0
-Date: Tue, 09 Jun 2026 17:46:30 +0000
-Message-ID: <530011.c4662444494@nixpkgs.nixlore.dev>
-In-Reply-To: <530011@nixpkgs.nixlore.dev>
-References: <530011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] taler-wallet-core: update pnpm & fetcher versions
+Date: Tue, 09 Jun 2026 17:48:35 +0000
+Message-ID: <530015.c4662461158@nixpkgs.nixlore.dev>
+In-Reply-To: <530015@nixpkgs.nixlore.dev>
+References: <530015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530011#issuecomment-4662444494
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530015#issuecomment-4662461158
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## `nixpkgs-review` result for [#530015](https://github.com/NixOS/nixpkgs/pull/530015)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 530011`
-Commit: `beeb8159dc4f4750262ef52cd25af08cc9c86cb2`
+Command: `nixpkgs-review pr 530015`
+Commit: [`10dccd8e38047b1090be8a9377ca96e90e6337f2`](https://github.com/NixOS/nixpkgs/commit/10dccd8e38047b1090be8a9377ca96e90e6337f2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/10dccd8e38047b1090be8a9377ca96e90e6337f2..pull/530015/head))
+Merge: [`5b1dc5cf19b3394ca739e7d6a4eca5b1fffd00e3`](https://github.com/NixOS/nixpkgs/commit/5b1dc5cf19b3394ca739e7d6a4eca5b1fffd00e3)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/27223770145
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :x: 5 packages failed to build:
 
-- elixir-ls (beam27Packages.elixir-ls)
-- beam28Packages.elixir-ls
-- beam29Packages.elixir-ls
-- beamMinimal27Packages.elixir-ls
-- beamMinimal28Packages.elixir-ls
-- beamMinimal29Packages.elixir-ls
+- taler-challenger
+- taler-mdb
+- taler-merchant
+- taler-sync
+- taler-wallet-core
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 6 packages built:
+  :x: 5 packages failed to build:
 
-- elixir-ls (beam27Packages.elixir-ls)
-- beam28Packages.elixir-ls
-- beam29Packages.elixir-ls
-- beamMinimal27Packages.elixir-ls
-- beamMinimal28Packages.elixir-ls
-- beamMinimal29Packages.elixir-ls
+- taler-challenger
+- taler-mdb
+- taler-merchant
+- taler-sync
+- taler-wallet-core
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- elixir-ls (beam27Packages.elixir-ls)
-- beam28Packages.elixir-ls
-- beam29Packages.elixir-ls
-- beamMinimal27Packages.elixir-ls
-- beamMinimal28Packages.elixir-ls
-- beamMinimal29Packages.elixir-ls
+:white_check_mark: *No rebuilds*
