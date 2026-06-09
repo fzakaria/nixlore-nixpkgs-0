@@ -1,28 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyg-lib: init at 0.7.0
-Date: Tue, 09 Jun 2026 18:34:47 +0000
-Message-ID: <530022.c4662847503@nixpkgs.nixlore.dev>
-In-Reply-To: <530022@nixpkgs.nixlore.dev>
-References: <530022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] docker: 29.5.2 -> 29.5.3
+Date: Tue, 09 Jun 2026 18:38:50 +0000
+Message-ID: <530036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530022#issuecomment-4662847503
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530036
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #528980.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 530022 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `4347f5d54b9bc16dffbfd79218ed3b0ec77ec9a7`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.pyg-lib
-- python314Packages.pyg-lib
+GitHub: https://github.com/NixOS/nixpkgs/pull/530036
+base-commit: fb4eb89fa6a4cb5c7bf9c47fb54b77a3c44efd88
