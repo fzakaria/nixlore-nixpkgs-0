@@ -1,22 +1,29 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wassima: 2.1.0 -> 2.1.1
-Date: Tue, 09 Jun 2026 08:02:59 +0000
-Message-ID: <529750.r4456504114@nixpkgs.nixlore.dev>
-In-Reply-To: <529750@nixpkgs.nixlore.dev>
-References: <529750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] jellyfin-ffmpeg: 7.1.2-2 -> 7.1.4-3
+Date: Tue, 09 Jun 2026 08:04:53 +0000
+Message-ID: <529801.c4657589423@nixpkgs.nixlore.dev>
+In-Reply-To: <529801@nixpkgs.nixlore.dev>
+References: <529801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529750#pullrequestreview-4456504114
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529801#issuecomment-4657589423
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-After `review`-ing with sandbox=false, niquests failed to build with errors are the same as what the current hydra build is:
-- https://hydra.nixos.org/build/331392778
-- https://hydra.nixos.org/build/331393261 
-So this PR is not the breakage.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Command: `nixpkgs-review pr 529801`
+Commit: `ac97ad7381c7dd21015accbc019a0458100c2053`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- immich
+- jellyfin
+- jellyfin-ffmpeg
