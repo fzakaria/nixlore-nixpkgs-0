@@ -1,36 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] allure: 2.42.0 -> 2.42.1
-Date: Tue, 09 Jun 2026 00:29:59 +0000
-Message-ID: <529715.patch.6f9979ce6a25@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] notesnook: 3.3.20 -> 3.3.21
+Date: Tue, 09 Jun 2026 00:30:00 +0000
+Message-ID: <529715.patch.1c7414aeb80a@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/6f9979ce6a256bb8c4ca21be8ff967d49276729a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/1c7414aeb80a5e8ad4b7ee75ea2595a306c5e3c4
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/allure/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/no/notesnook/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/al/allure/package.nix b/pkgs/by-name/al/allure/package.nix
-index 7c5922f260b4..9e64f10b90aa 100644
---- a/pkgs/by-name/al/allure/package.nix
-+++ b/pkgs/by-name/al/allure/package.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/by-name/no/notesnook/package.nix b/pkgs/by-name/no/notesnook/package.nix
+index e8cc52f57f8d..8669a0f49526 100644
+--- a/pkgs/by-name/no/notesnook/package.nix
++++ b/pkgs/by-name/no/notesnook/package.nix
+@@ -9,7 +9,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "allure";
--  version = "2.42.0";
-+  version = "2.42.1";
+ let
+   pname = "notesnook";
+-  version = "3.3.20";
++  version = "3.3.21";
  
-   src = fetchurl {
-     url = "https://github.com/allure-framework/allure2/releases/download/${finalAttrs.version}/allure-${finalAttrs.version}.tgz";
--    hash = "sha256-cpEtOo/fIH9RTvVbvu4gD2idIZ5PG7S7SaOmeQ7QTf4=";
-+    hash = "sha256-+Pc79LvSz1uO7lHSdIeu9VydLyZQ2xEaUvqBCIZrqGw=";
+   inherit (stdenv.hostPlatform) system;
+   throwSystem = throw "Unsupported system: ${system}";
+@@ -27,10 +27,10 @@ let
+     url = "https://github.com/streetwriters/notesnook/releases/download/v${version}/notesnook_${suffix}";
+     hash =
+       {
+-        x86_64-linux = "sha256-4TMQAs4ovBc2HFPxu0aNGZpA+N/xUBgcforJqT7jSCg=";
+-        aarch64-linux = "sha256-royjfwu8bU6FJY3M18c0fRoRoM1dwWzhkuftdZ/XKeI=";
+-        x86_64-darwin = "sha256-iqZbOlSkCXMsDYUsImAVROeKb11Rj6vKVbyTDGayfzY=";
+-        aarch64-darwin = "sha256-ozPAwuM3mTq8r9iD+kKAXzeb8Z5xYaMBbHyXx4UEhY8=";
++        x86_64-linux = "sha256-NmhV+x5HrKBO7BX1bJyjChKQF/j38kQqJ3x0amSXzGU=";
++        aarch64-linux = "sha256-IU4hF/ol4pyh+ABTri2aqwqaB+cfrHLtsF7wrqE+wEY=";
++        x86_64-darwin = "sha256-YhJvkKreWUReEgs4R9lWV0/cx3d0hrjKTHZn0hDsp3k=";
++        aarch64-darwin = "sha256-9CTGpCPJY6sq6JWDpoCTyOTt/vtCazDaoDzFFUzR9zg=";
+       }
+       .${system} or throwSystem;
    };
- 
-   dontConfigure = true;
