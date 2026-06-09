@@ -1,52 +1,32 @@
-From: "Nadim147c" <Nadim147c@users.noreply.github.com>
+From: "Ephemeral" <ephemeral.those316@slmails.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] charm-freeze: exclude test/input package
-Date: Tue, 09 Jun 2026 15:42:28 +0000
-Message-ID: <529984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] charm-freeze: exclude test/input package
+Date: Tue, 09 Jun 2026 15:42:29 +0000
+Message-ID: <529984.patch.4b6bedb169e5@nixpkgs.nixlore.dev>
+In-Reply-To: <529984@nixpkgs.nixlore.dev>
+References: <529984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529984/commits/4b6bedb169e578c89f73cbdf4d7a8cadf42d4733
 X-GitHub-Login: Nadim147c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prevent the test `input` binary from being added to $out/bin.
-
-Maintainer ping: @caarlos0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Prevent the test `input` binary from being added to $out/bin
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529984
-base-commit: daddfe3341c1039294d8be31a2e0cecd1deec962
+ pkgs/by-name/ch/charm-freeze/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ch/charm-freeze/package.nix b/pkgs/by-name/ch/charm-freeze/package.nix
+index 5ce7e0d1a319..e9ff10c34681 100644
+--- a/pkgs/by-name/ch/charm-freeze/package.nix
++++ b/pkgs/by-name/ch/charm-freeze/package.nix
+@@ -23,6 +23,8 @@ buildGoModule (finalAttrs: {
+     "-X=main.Version=${finalAttrs.version}"
+   ];
+ 
++  excludedPackages = [ "test/input" ];
++
+   meta = {
+     description = "Tool to generate images of code and terminal output";
+     mainProgram = "freeze";
