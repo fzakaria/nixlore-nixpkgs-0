@@ -1,27 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] licomp-toolkit: init at 0.5.20
-Date: Tue, 09 Jun 2026 16:17:30 +0000
-Message-ID: <529429.rc3382191072@nixpkgs.nixlore.dev>
-In-Reply-To: <529429.rc3371814403@nixpkgs.nixlore.dev>
-References: <529429@nixpkgs.nixlore.dev> <529429.rc3371814403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.croniter: 6.0.0 -> 6.2.4
+Date: Tue, 09 Jun 2026 16:17:50 +0000
+Message-ID: <529086.rc3382193672@nixpkgs.nixlore.dev>
+In-Reply-To: <529086.rc3382177993@nixpkgs.nixlore.dev>
+References: <529086@nixpkgs.nixlore.dev> <529086.rc3382177993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429#discussion_r3382191072
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529086#discussion_r3382193672
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/foss-flame/default.nix b/pkgs/development/python-modules/foss-flame/default.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/development/python-modules/croniter/default.nix b/pkgs/development/python-modules/croniter/default.nix
+> @@ -1,43 +1,73 @@
 > [...]
-> +  dependencies = [
-> +    jsonschema
-> +    license-expression
-> +    osadl-matrix
-> +    pyyaml
-> +    spdx-license-list
-> +  ];
-> +
+> +    pytz
+>      tzlocal
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace '"packaging==26.0"' '"packaging>=26.0"' \
+> +      --replace '"trove-classifiers==2026.1.14.14"' '"trove-classifiers>=2026.1.14.14"'
 
-This started as an `mkDerivation` so I forgot it, thanks.
+Also --replace must be replaced with --replace-fail
