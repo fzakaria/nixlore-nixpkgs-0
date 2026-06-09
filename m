@@ -1,27 +1,27 @@
 From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prototools: init at 0.2.0
-Date: Tue, 09 Jun 2026 05:02:43 +0000
-Message-ID: <525997.rc3378041275@nixpkgs.nixlore.dev>
-In-Reply-To: <525997.rc3376810462@nixpkgs.nixlore.dev>
-References: <525997@nixpkgs.nixlore.dev> <525997.rc3376810462@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 05:03:35 +0000
+Message-ID: <525997.rc3378043983@nixpkgs.nixlore.dev>
+In-Reply-To: <525997.rc3376810406@nixpkgs.nixlore.dev>
+References: <525997@nixpkgs.nixlore.dev> <525997.rc3376810406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3378041275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3378043983
 X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/prototext-codec/default.nix b/pkgs/development/python-modules/prototext-codec/default.nix
-> @@ -0,0 +1,107 @@
+> diff --git a/pkgs/by-name/pr/prototools/src.nix b/pkgs/by-name/pr/prototools/src.nix
+> @@ -0,0 +1,10 @@
 > [...]
+> +}:
 > +
-> +let
-> +  version = "0.2.0";
-> +  distInfoMeta = writeText "prototext-codec-METADATA" ''
-> +    Metadata-Version: 2.4
-> +    Name: prototext-codec
-> +    Version: ${version}
-> +  '';
+> +fetchFromGitHub {
+> +  owner = "ThalesGroup";
+> +  repo = "prototools";
+> +  tag = "prototext-v0.2.0";
+> +  hash = "sha256-atZa25hjH9YE2nkEdZxleH4i+/ETE476TLOvQsm2wos=";
+> +}
 
-Done. Factored the dist-info generation into pkgs/by-name/pr/prototools/make-dist-info.nix, a small helper that takes pname and version and   returns a writeText store path for the METADATA file. Both fdp-scan and prototext-codec now receive distInfoMetadata as an argument wired from python-packages.nix.
+This comment is wrong.
