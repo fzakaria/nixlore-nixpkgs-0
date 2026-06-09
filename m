@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cloudflared: 2026.5.0 -> 2026.5.2
-Date: Tue, 09 Jun 2026 01:19:06 +0000
-Message-ID: <525048.merged.1780967946@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 01:19:46 +0000
+Message-ID: <525048.c4655088248@nixpkgs.nixlore.dev>
 In-Reply-To: <525048@nixpkgs.nixlore.dev>
 References: <525048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525048
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525048#issuecomment-4655088248
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 556d3bc8e39b54eaea41c640378bd645daa83a68.
+Successfully created backport PR for `release-26.05`:
+- #529729
