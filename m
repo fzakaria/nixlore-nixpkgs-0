@@ -1,52 +1,70 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: YesWiki has Unsafe eval() in Formula Calculator - Remote Code Execution (RCE) & Denial of Service (DoS)
-Date: Tue, 09 Jun 2026 08:09:26 +0000
-Message-ID: <529816@nixpkgs.nixlore.dev>
+Subject: Neovim View Branch secure.lua M.read command injection
+Date: Tue, 09 Jun 2026 08:09:30 +0000
+Message-ID: <529817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529817
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1889)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1890)
 
-## [CVE-2026-52778](https://nvd.nist.gov/vuln/detail/CVE-2026-52778)
+## [CVE-2026-11487](https://nvd.nist.gov/vuln/detail/CVE-2026-11487)
 
-**9.8 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
+**1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
 
-**YesWiki has Unsafe eval() in Formula Calculator - Remote Code Execution (RCE) & Denial of Service (DoS)**
-YesWiki is a wiki system written in PHP. Prior to version 4.6.6, an unsafe execution vulnerability exists in the Bazar form field calculator (CalcField.php) of YesWiki. The application attempts to sanitize user-defined mathematical formulas using a complex recursive regular expression before passing them to the PHP eval() function. This implementation is inherently flawed: it is vulnerable to Regular Expression Denial of Service (ReDoS / Stack Overflow) which can crash the server, and it creates a high-risk architecture where any logic bypass directly results in arbitrary PHP code execution. Version 4.6.6 patches the issue.
+**Neovim View Branch secure.lua M.read command injection**
+A flaw has been found in Neovim up to 0.12.2. Affected by this issue is the function M.read of the file runtime/lua/vim/secure.lua of the component View Branch. Executing a manipulation of the argument path can lead to command injection. It is possible to launch the attack on the local host. The exploit has been published and may be used. This patch is called f83e0dcaf8cf18de94828341b0a1a61a86c75baf. A patch should be applied to remediate this issue.
 
 ### References
 
-- [https://github.com/YesWiki/yeswiki/security/advisories/GHSA-px5m-h76g-p7p8](https://github.com/YesWiki/yeswiki/security/advisories/GHSA-px5m-h76g-p7p8) (`x_refsource_CONFIRM`)
-- [https://github.com/YesWiki/yeswiki/commit/dd2bd8fb099de0d21504bda8a810693b3fcb8e52](https://github.com/YesWiki/yeswiki/commit/dd2bd8fb099de0d21504bda8a810693b3fcb8e52) (`x_refsource_MISC`)
-- [https://github.com/YesWiki/yeswiki/releases/tag/v4.6.6](https://github.com/YesWiki/yeswiki/releases/tag/v4.6.6) (`x_refsource_MISC`)
+- [VDB-369107 | Neovim View Branch secure.lua M.read command injection](https://vuldb.com/vuln/369107) (`vdb-entry`, `technical-description`)
+- https://github.com/neovim/neovim/issues/39914 (`issue-tracking`, `exploit`)
+- https://github.com/neovim/neovim/pull/39918 (`issue-tracking`, `patch`)
+- https://github.com/neovim/neovim/commit/f83e0dcaf8cf18de94828341b0a1a61a86c75baf (`patch`)
 
 ### Affected packages
 
-- `yeswiki` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+yeswiki+in%3Atitle+-%3E+in%3Atitle))
-  - 4.4.2@nixos-26.05
-  - 4.4.2@nixos-unstable
+- `neovim-unwrapped` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+neovim-unwrapped+in%3Atitle+-%3E+in%3Atitle))
+  - 0.12.2@nixos-26.05
+  - 0.12.2@nixos-unstable
+Affected package maintainers: cc @GaetanLepage, @PerchunPak, @mrcjkb, @khaneliman
 
 # Next steps
 
@@ -54,4 +72,4 @@ YesWiki is a wiki system written in PHP. Prior to version 4.6.6, an unsafe execu
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/529816
+GitHub: https://github.com/NixOS/nixpkgs/issues/529817
