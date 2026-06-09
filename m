@@ -1,17 +1,21 @@
-From: "frantathefranta" <frantathefranta@users.noreply.github.com>
+From: "Amir-Hossein-Azimi" <Amir-Hossein-Azimi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rura: 1.3.0 -> 1.5.0
-Date: Tue, 09 Jun 2026 13:25:01 +0000
-Message-ID: <529687.r4458991716@nixpkgs.nixlore.dev>
-In-Reply-To: <529687@nixpkgs.nixlore.dev>
-References: <529687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] throne: update to 1.1.6
+Date: Tue, 09 Jun 2026 13:25:17 +0000
+Message-ID: <529887.c4660188686@nixpkgs.nixlore.dev>
+In-Reply-To: <529887@nixpkgs.nixlore.dev>
+References: <529887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529687#pullrequestreview-4458991716
-X-GitHub-Login: frantathefranta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529887#issuecomment-4660188686
+X-GitHub-Login: Amir-Hossein-Azimi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi [TomaSajt](https://github.com/TomaSajt),
 
-Reviewed-by: frantathefranta <frantathefranta@users.noreply.github.com>
+I have updated the package to version 1.1.6 according to the latest release and fixed the vendorHash mismatch. I also ran nix-build -A throne locally, and it compiles and builds perfectly now.
+
+This is actually my very first pull request to nixpkgs, so please let me know if everything looks good or if there is anything else I should modify.
+
+Thanks for your guidance! 😊
