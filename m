@@ -1,15 +1,27 @@
-From: "sepointon" <sepointon@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/haproxy: don't check config
-Date: Tue, 09 Jun 2026 13:42:12 +0000
-Message-ID: <512679.c4660367086@nixpkgs.nixlore.dev>
-In-Reply-To: <512679@nixpkgs.nixlore.dev>
-References: <512679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantata: 3.3.1 -> 3.4.0
+Date: Tue, 09 Jun 2026 20:52:53 +0000
+Message-ID: <512788.c4663915639@nixpkgs.nixlore.dev>
+In-Reply-To: <512788@nixpkgs.nixlore.dev>
+References: <512788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512679#issuecomment-4660367086
-X-GitHub-Login: sepointon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512788#issuecomment-4663915639
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review. I've stolen your suggestion for the commit message's subject line wholesale (and rebased on master because I might as well). Having a config check in an early phase is definitely desirable, but I think it's probably blocked on HAProxy upstream changes to gracefully deal with environmental differences.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 512788`
+Commit: `bd67210ad907e3adc402640d77eb8321ad03db1c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cantata
