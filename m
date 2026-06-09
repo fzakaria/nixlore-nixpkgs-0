@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] misskey: 2025.12.2 -> 2026.5.4
-Date: Tue, 09 Jun 2026 07:01:48 +0000
-Message-ID: <529531.closed.1780988508@nixpkgs.nixlore.dev>
-In-Reply-To: <529531@nixpkgs.nixlore.dev>
-References: <529531@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dix
+Date: Tue, 09 Jun 2026 07:28:29 +0000
+Message-ID: <529537.closed.1780990109@nixpkgs.nixlore.dev>
+In-Reply-To: <529537@nixpkgs.nixlore.dev>
+References: <529537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529531
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529537
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
