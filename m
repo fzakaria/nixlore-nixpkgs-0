@@ -1,33 +1,51 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.tinygrad: fix test failing with safetensors 0.8.0
-Date: Tue, 09 Jun 2026 09:08:55 +0000
-Message-ID: <529838.patch.b0114bd38431@nixpkgs.nixlore.dev>
-In-Reply-To: <529838@nixpkgs.nixlore.dev>
-References: <529838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] just: 1.51.0 -> 1.53.0
+Date: Tue, 09 Jun 2026 09:09:19 +0000
+Message-ID: <529839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529838/commits/b0114bd38431140851d00d304e3d26d2aa12605f
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529839
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tinygrad/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+changelog: https://github.com/casey/just/blob/1.53.0/CHANGELOG.md
+diff: https://github.com/casey/just/compare/1.51.0...1.53.0
 
-diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
-index a1a0f06aa2ed..f1b3c33ba2ed 100644
---- a/pkgs/development/python-modules/tinygrad/default.nix
-+++ b/pkgs/development/python-modules/tinygrad/default.nix
-@@ -179,6 +179,10 @@ buildPythonPackage (finalAttrs: {
-   ++ finalAttrs.passthru.optional-dependencies.testing;
- 
-   disabledTests = [
-+    # Benign regression since safetensors >= 0.8.0
-+    #   json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 235 (char 234)
-+    "test_load_supported_types"
-+
-     # RuntimeError: Attempting to relocate against an undefined symbol 'fmaxf'
-     "test_backward_sum_acc_dtype"
-     "test_failure_27"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529839
+base-commit: 5e38a171808d960a9e0d44e8cb36b1159f503724
