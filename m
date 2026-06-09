@@ -1,48 +1,63 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] t3code: 0.0.25 -> 0.0.27, add optional Cursor CLI and OpenCode integrations
-Date: Tue, 09 Jun 2026 01:45:02 +0000
-Message-ID: <529733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] t3code: add optional Cursor CLI and OpenCode integrations
+Date: Tue, 09 Jun 2026 01:45:03 +0000
+Message-ID: <529733.patch.191c31afecba@nixpkgs.nixlore.dev>
+In-Reply-To: <529733@nixpkgs.nixlore.dev>
+References: <529733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529733/commits/191c31afecba8a6155670761c5f7a80415b9ac97
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529733
-base-commit: 014f9078b230c8ea6203e650a90635eeee7ffc4b
+ pkgs/by-name/t3/t3code/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+index b833ddc2d99a..87629cde758b 100644
+--- a/pkgs/by-name/t3/t3code/package.nix
++++ b/pkgs/by-name/t3/t3code/package.nix
+@@ -31,6 +31,8 @@
+   codex,
+   enableCursor ? false,
+   code-cursor,
++  enableCursorCli ? false,
++  cursor-cli,
+   enableGitHub ? true,
+   gh,
+   enableGit ? true,
+@@ -39,6 +41,8 @@
+   glab,
+   enableJujutsu ? false,
+   jujutsu,
++  enableOpencode ? false,
++  opencode,
+ }:
+ 
+ stdenv.mkDerivation (
+@@ -52,6 +56,7 @@ stdenv.mkDerivation (
+         "assets/prod/black-macos-1024.png"
+       else
+         "assets/prod/black-universal-1024.png";
++
+     runtimePackages =
+       lib.optionals enableAzureDevOps [
+         azure-cli.withExtensions
+@@ -61,10 +66,13 @@ stdenv.mkDerivation (
+       ++ lib.optionals enableClaude [ claude-code ]
+       ++ lib.optionals enableCodex [ codex ]
+       ++ lib.optionals enableCursor [ code-cursor ]
++      ++ lib.optionals enableCursorCli [ cursor-cli ]
+       ++ lib.optionals enableGitHub [ gh ]
+       ++ lib.optionals enableGit [ git ]
+       ++ lib.optionals enableGitLab [ glab ]
+-      ++ lib.optionals enableJujutsu [ jujutsu ];
++      ++ lib.optionals enableJujutsu [ jujutsu ]
++      ++ lib.optionals enableOpencode [ opencode ];
++
+     runtimePathWrapperArgs = lib.optionalString (runtimePackages != [ ]) ''
+       \
+         --prefix PATH : ${lib.makeBinPath runtimePackages}
