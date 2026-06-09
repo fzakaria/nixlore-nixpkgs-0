@@ -1,115 +1,116 @@
 From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] pandoc-plantuml-filter: migrate to by-name
-Date: Tue, 09 Jun 2026 00:00:57 +0000
-Message-ID: <529707.patch.c6e864cc6fee@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] pandoc-eqnos: migrate to by-name
+Date: Tue, 09 Jun 2026 00:00:58 +0000
+Message-ID: <529707.patch.46d192921a5e@nixpkgs.nixlore.dev>
 In-Reply-To: <529707@nixpkgs.nixlore.dev>
 References: <529707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529707/commits/c6e864cc6fee03429a0b313b48e8533bf77376bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529707/commits/46d192921a5eb70c271005e563a5e3becca65de3
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pa/pandoc-plantuml-filter/package.nix     | 34 +++++++++++++++++++
- .../misc/pandoc-plantuml-filter/default.nix   | 34 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 34 insertions(+), 36 deletions(-)
- create mode 100644 pkgs/by-name/pa/pandoc-plantuml-filter/package.nix
- delete mode 100644 pkgs/tools/misc/pandoc-plantuml-filter/default.nix
+ pkgs/by-name/pa/pandoc-eqnos/package.nix | 35 ++++++++++++++++++++++++
+ pkgs/tools/misc/pandoc-eqnos/default.nix | 35 ------------------------
+ pkgs/top-level/all-packages.nix          |  1 -
+ 3 files changed, 35 insertions(+), 36 deletions(-)
+ create mode 100644 pkgs/by-name/pa/pandoc-eqnos/package.nix
+ delete mode 100644 pkgs/tools/misc/pandoc-eqnos/default.nix
 
-diff --git a/pkgs/by-name/pa/pandoc-plantuml-filter/package.nix b/pkgs/by-name/pa/pandoc-plantuml-filter/package.nix
+diff --git a/pkgs/by-name/pa/pandoc-eqnos/package.nix b/pkgs/by-name/pa/pandoc-eqnos/package.nix
 new file mode 100644
-index 000000000000..67b55b2564a7
+index 000000000000..ce2aa77e2c78
 --- /dev/null
-+++ b/pkgs/by-name/pa/pandoc-plantuml-filter/package.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/by-name/pa/pandoc-eqnos/package.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
 +  python3Packages,
-+  fetchPypi,
++  fetchFromGitHub,
 +}:
 +
 +python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "pandoc-plantuml-filter";
-+  version = "0.1.5";
++  pname = "pandoc-eqnos";
++  version = "2.5.0";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-9qXeIZuCu44m9EoPCPL7MgEboEwN91OylLfbkwhkZYQ=";
++  src = fetchFromGitHub {
++    owner = "tomduck";
++    repo = "pandoc-eqnos";
++    tag = finalAttrs.version;
++    hash = "sha256-7GQdfGHhtQs6LZK+ZyMmcPSkoFfBWmATTMejMiFcS7Y=";
 +  };
 +
-+  build-system = with python3Packages; [
++  nativeBuildInputs = with python3Packages; [
 +    setuptools
-+    setuptools-scm
 +  ];
 +
-+  dependencies = with python3Packages; [ pandocfilters ];
++  propagatedBuildInputs = with python3Packages; [ pandoc-xnos ];
++
++  # Different pandoc executables are not available
++  doCheck = false;
 +
 +  meta = {
-+    homepage = "https://github.com/timofurrer/pandoc-plantuml-filter";
-+    description = "Pandoc filter which converts PlantUML code blocks to PlantUML images";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      cmcdragonkai
-+      l33tname
-+    ];
-+    mainProgram = "pandoc-plantuml";
++    description = "Standalone pandoc filter from the pandoc-xnos suite for numbering equations and equation references";
++    homepage = "https://github.com/tomduck/pandoc-eqnos";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ ppenguin ];
++    mainProgram = "pandoc-eqnos";
 +  };
 +})
-diff --git a/pkgs/tools/misc/pandoc-plantuml-filter/default.nix b/pkgs/tools/misc/pandoc-plantuml-filter/default.nix
+diff --git a/pkgs/tools/misc/pandoc-eqnos/default.nix b/pkgs/tools/misc/pandoc-eqnos/default.nix
 deleted file mode 100644
-index f84e72e72f8b..000000000000
---- a/pkgs/tools/misc/pandoc-plantuml-filter/default.nix
+index edc639a84c7b..000000000000
+--- a/pkgs/tools/misc/pandoc-eqnos/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
+@@ -1,35 +0,0 @@
 -{
 -  lib,
 -  python3Packages,
--  fetchPypi,
+-  fetchFromGitHub,
 -}:
 -
 -python3Packages.buildPythonApplication rec {
--  pname = "pandoc-plantuml-filter";
--  version = "0.1.5";
+-  pname = "pandoc-eqnos";
+-  version = "2.5.0";
 -  pyproject = true;
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-9qXeIZuCu44m9EoPCPL7MgEboEwN91OylLfbkwhkZYQ=";
+-  src = fetchFromGitHub {
+-    owner = "tomduck";
+-    repo = "pandoc-eqnos";
+-    tag = version;
+-    hash = "sha256-7GQdfGHhtQs6LZK+ZyMmcPSkoFfBWmATTMejMiFcS7Y=";
 -  };
 -
--  build-system = with python3Packages; [
+-  nativeBuildInputs = with python3Packages; [
 -    setuptools
--    setuptools-scm
 -  ];
 -
--  dependencies = with python3Packages; [ pandocfilters ];
+-  propagatedBuildInputs = with python3Packages; [ pandoc-xnos ];
+-
+-  # Different pandoc executables are not available
+-  doCheck = false;
 -
 -  meta = {
--    homepage = "https://github.com/timofurrer/pandoc-plantuml-filter";
--    description = "Pandoc filter which converts PlantUML code blocks to PlantUML images";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      cmcdragonkai
--      l33tname
--    ];
--    mainProgram = "pandoc-plantuml";
+-    description = "Standalone pandoc filter from the pandoc-xnos suite for numbering equations and equation references";
+-    homepage = "https://github.com/tomduck/pandoc-eqnos";
+-    license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ ppenguin ];
+-    mainProgram = "pandoc-eqnos";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 59158c3bedf4..cb5579906d07 100644
+index cb5579906d07..383808706f57 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2776,8 +2776,6 @@ with pkgs;
+@@ -2776,7 +2776,6 @@ with pkgs;
  
    nvfetcher = haskell.lib.compose.justStaticExecutables haskellPackages.nvfetcher;
  
--  pandoc-plantuml-filter = callPackage ../tools/misc/pandoc-plantuml-filter { };
--
-   pandoc-eqnos = callPackage ../tools/misc/pandoc-eqnos { };
+-  pandoc-eqnos = callPackage ../tools/misc/pandoc-eqnos { };
    pandoc-fignos = callPackage ../tools/misc/pandoc-fignos { };
    pandoc-secnos = callPackage ../tools/misc/pandoc-secnos { };
+   pandoc-tablenos = callPackage ../tools/misc/pandoc-tablenos { };
