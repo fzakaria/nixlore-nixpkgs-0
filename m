@@ -1,31 +1,36 @@
-From: "DerGrumpf" <phil.keier@hotmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] gs1200-exporter: add release notes entry
-Date: Tue, 09 Jun 2026 00:29:31 +0000
-Message-ID: <529715.patch.b539bb0a2c31@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] quarkus: 3.35.3 -> 3.36.1
+Date: Tue, 09 Jun 2026 00:29:32 +0000
+Message-ID: <529715.patch.f2925cde4639@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/b539bb0a2c313134eed69a0da5351460ce772e91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/f2925cde4639fa4f65fbb66fd8c4fb0f9a6d2547
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2605.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/qu/quarkus/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-index 7abb090aa47e..23e888c602eb 100644
---- a/nixos/doc/manual/release-notes/rl-2605.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2605.section.md
-@@ -130,6 +130,8 @@
+diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
+index d8ca9b34961d..d6e0b5362112 100644
+--- a/pkgs/by-name/qu/quarkus/package.nix
++++ b/pkgs/by-name/qu/quarkus/package.nix
+@@ -8,11 +8,11 @@
  
- - [linkding](https://linkding.link/), a self-hosted bookmark manager designed to be minimal, fast, and easy to set up. Available as [services.linkding](#opt-services.linkding.enable).
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "quarkus-cli";
+-  version = "3.35.3";
++  version = "3.36.1";
  
-+- [gs1200-exporter](https://github.com/robinelfrink/gs1200-exporter), a Prometheus exporter for Zyxel GS1200 series switches. Available as [services.gs1200-exporter](#opt-services.gs1200-exporter.enable).
-+
- - [Tinyauth](https://tinyauth.app/), a simple authentication middleware for web apps, with OAuth and LDAP support. Available as [services.tinyauth](#opt-services.tinyauth.enable).
+   src = fetchurl {
+     url = "https://github.com/quarkusio/quarkus/releases/download/${finalAttrs.version}/quarkus-cli-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-fxwAYpQimDmctRCfPqi11RzK2/95DeSh+ULaC9jrHQo=";
++    hash = "sha256-fhGWH8ksB0JzhQL8EWkKCFA+8EpY7EMsgnTMHqGFbQ0=";
+   };
  
- - [Strichliste](https://www.strichliste.org), a digital self-service tallysheet used in hackerspaces, clubs and offices. Available as [services.strichliste](#opt-services.strichliste.enable).
+   nativeBuildInputs = [ makeWrapper ];
