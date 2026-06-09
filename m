@@ -1,17 +1,15 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inxi: Added Handle to Maintainer Meta
-Date: Tue, 09 Jun 2026 22:39:41 +0000
-Message-ID: <530084.c4664744449@nixpkgs.nixlore.dev>
-In-Reply-To: <530084@nixpkgs.nixlore.dev>
-References: <530084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.langchain-ollama: fixes
+Date: Tue, 09 Jun 2026 22:41:21 +0000
+Message-ID: <530111.merged.1781044881@nixpkgs.nixlore.dev>
+In-Reply-To: <530111@nixpkgs.nixlore.dev>
+References: <530111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530084#issuecomment-4664744449
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530111
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please change the commit to `inxi: add nick-linux to maintainers`
-
-This is complete thank you
+Merged into master as 62acab832fe67ffd98a596640f61c9f746499bb4.
