@@ -1,15 +1,48 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/etc-overlay: ship empty /etc/machine-id placeholder on immutable /etc
-Date: Tue, 09 Jun 2026 15:21:06 +0000
-Message-ID: <529950.c4661268247@nixpkgs.nixlore.dev>
-In-Reply-To: <529950@nixpkgs.nixlore.dev>
-References: <529950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.44 -> 0.0.46
+Date: Tue, 09 Jun 2026 15:22:26 +0000
+Message-ID: <529784.c4661281023@nixpkgs.nixlore.dev>
+In-Reply-To: <529784@nixpkgs.nixlore.dev>
+References: <529784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529950#issuecomment-4661268247
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529784#issuecomment-4661281023
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I would prefer to make minimal changes to upstream services though, and stay closer to what upstream expects, to lower the maintenance burden.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529784 --package ty`
+Commit: `a30bc54b6a5b6b7b0ec5b87d2be3a4b013aef369`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty
