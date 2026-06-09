@@ -1,41 +1,15 @@
-From: "ProxyVT" <tikit.us@outlook.com>
+From: "singhc7" <singhc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] usbmuxd: 1.1.1+date=2023-05-05 -> 1.1.1+date=2025-12-06
-Date: Tue, 09 Jun 2026 18:28:02 +0000
-Message-ID: <530035.patch.8049cc7937ec@nixpkgs.nixlore.dev>
-In-Reply-To: <530035@nixpkgs.nixlore.dev>
-References: <530035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] filezilla: 3.70.5 -> 3.70.6, fzssh: 1.2.1 -> 1.3.0, libfilezilla: 0.55.5 -> 0.56.1
+Date: Tue, 09 Jun 2026 18:30:42 +0000
+Message-ID: <530033.c4662807209@nixpkgs.nixlore.dev>
+In-Reply-To: <530033@nixpkgs.nixlore.dev>
+References: <530033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530035/commits/8049cc7937ec7d803c040ab98041b9055bb7eb09
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530033#issuecomment-4662807209
+X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libimobiledevice/usbmuxd/compare/01c94c7...3ded00c
-(cherry picked from commit 6c49efdbdc39e9c5cd5fbc7f43df184660e91ed6)
----
- pkgs/by-name/us/usbmuxd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/us/usbmuxd/package.nix b/pkgs/by-name/us/usbmuxd/package.nix
-index e9d9d019415f..285df3350856 100644
---- a/pkgs/by-name/us/usbmuxd/package.nix
-+++ b/pkgs/by-name/us/usbmuxd/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "usbmuxd";
--  version = "1.1.1+date=2023-05-05";
-+  version = "1.1.1+date=2025-12-06";
- 
-   src = fetchFromGitHub {
-     owner = "libimobiledevice";
-     repo = "usbmuxd";
--    rev = "01c94c77f59404924f1c46d99c4e5e0c7817281b";
--    hash = "sha256-WqbobkzlJ9g5fb9S2QPi3qdpCLx3pxtNlT7qDI63Zp4=";
-+    rev = "3ded00c9985a5108cfc7591a309f9a23d57a8cba";
-+    hash = "sha256-0ZxEdU6LAUT0XfRk/PnRGl+r2ofttpffI8MiQljukVA=";
-   };
- 
-   nativeBuildInputs = [
+Supersedes and closes #527121. These packages are tightly coupled and must be updated together to build successfully.
