@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] watchlog: 1.259.0 -> 1.261.0
-Date: Tue, 09 Jun 2026 16:12:14 +0000
-Message-ID: <529994.patch.e4875cd8407d@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] flood: pnpm_9 -> pnpm_10
+Date: Tue, 09 Jun 2026 16:12:15 +0000
+Message-ID: <529994.patch.d272ee5c8d00@nixpkgs.nixlore.dev>
 In-Reply-To: <529994@nixpkgs.nixlore.dev>
 References: <529994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/e4875cd8407d8a79226f8ad0e0b2bcbee999bf51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/d272ee5c8d00ea0f308feadff3f6ad7c6e7732c3
 X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/watchlog/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fl/flood/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/wa/watchlog/package.nix b/pkgs/by-name/wa/watchlog/package.nix
-index 7f385a5b9c74..297e92dfbe3c 100644
---- a/pkgs/by-name/wa/watchlog/package.nix
-+++ b/pkgs/by-name/wa/watchlog/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "watchlog";
--  version = "1.259.0";
-+  version = "1.261.0";
- 
-   src = fetchFromGitLab {
-     owner = "kevincox";
-     repo = "watchlog";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-MjuQ1k38ZS1d6kJitEH9DTCUWzvUNhm3mto/QAWxE5k=";
-+    hash = "sha256-Nv7J7/hg4t2f8ZBK7RCur6mbd+2Vn52QIz53ZFck96I=";
+diff --git a/pkgs/by-name/fl/flood/package.nix b/pkgs/by-name/fl/flood/package.nix
+index 5ece7f302559..519b00b12135 100644
+--- a/pkgs/by-name/fl/flood/package.nix
++++ b/pkgs/by-name/fl/flood/package.nix
+@@ -3,7 +3,7 @@
+   buildNpmPackage,
+   fetchFromGitHub,
+   nixosTests,
+-  pnpm_9,
++  pnpm_10,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   nix-update-script,
+@@ -19,7 +19,7 @@ buildNpmPackage (finalAttrs: {
+     hash = "sha256-gSjkpAGkvgRRh8WDpL/F7fS8KDxHRJUuWVqHGcFEGAc=";
    };
  
--  cargoHash = "sha256-Mukw9DLIaPI0/CQws7AQwHmGmX/T4KuoX/2KTAUZXx4=";
-+  cargoHash = "sha256-672wSQ/bnwpT5USFtg4P7kZyn8ONOrHbZ4eRkNc6KBA=";
+-  nativeBuildInputs = [ pnpm_9 ];
++  nativeBuildInputs = [ pnpm_10 ];
+   npmConfigHook = pnpmConfigHook;
+   npmDeps = finalAttrs.pnpmDeps;
+   dontNpmPrune = true;
+@@ -29,9 +29,9 @@ buildNpmPackage (finalAttrs: {
+       version
+       src
+       ;
+-    pnpm = pnpm_9;
+-    fetcherVersion = 3;
+-    hash = "sha256-Los6faQJ4it0fVqtRvPvYmyANK4qBcwHxmZBacR7Q6E=";
++    pnpm = pnpm_10;
++    fetcherVersion = 4;
++    hash = "sha256-yNRC5sCBn002gxUfHMUvh3DZeVYOokfz4MTvqXR2MzI=";
+   };
  
-   meta = {
-     description = "Easier monitoring of live logs";
+   passthru = {
