@@ -1,23 +1,48 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups: Adopt package and modernize --replace usage
-Date: Tue, 09 Jun 2026 15:43:44 +0000
-Message-ID: <529745.r4460227736@nixpkgs.nixlore.dev>
-In-Reply-To: <529745@nixpkgs.nixlore.dev>
-References: <529745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matterbridge: 1.26.0-unstable-2024-08-27 -> unstable-2026-06-05-5000072
+Date: Tue, 09 Jun 2026 15:43:59 +0000
+Message-ID: <529985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529745#pullrequestreview-4460227736
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529985
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Things done
 
-Thanks for adopting `cups`!
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Looks good to me.  Particularly, the `--replace-quiet` in the for loop seems justified.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I tested a bit, after cherry-picking [the commit](https://github.com/NixOS/nixpkgs/pull/529745/commits/ceb2edc075b534083c8ed7fe2c534fcbfb2d233f) onto [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/a799d3e3886da994fa307f817a6bc705ae538eeb): printing works: cups calls printer filters and backends as expected. (I didn't print on real printer hardware, but verified that backends are invoked and data is delivered to them.)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-[*Commit conventions* ask to "Create one commit for each logical unit"](https://github.com/NixOS/nixpkgs/blob/a799d3e3886da994fa307f817a6bc705ae538eeb/CONTRIBUTING.md#commit-conventions), so I suggest to split the pull request into two commits: one for package adoption, one to modernize `--replace` usage.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529985
+base-commit: 6ecdcd5b32105b8d0eecdba3cd6907b187863d84
