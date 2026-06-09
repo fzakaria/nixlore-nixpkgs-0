@@ -1,25 +1,34 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci: update pinned; ci/update-pinned.sh: 2 misc improvements
-Date: Tue, 09 Jun 2026 01:56:38 +0000
-Message-ID: <529691.rc3377371283@nixpkgs.nixlore.dev>
-In-Reply-To: <529691.rc3377014156@nixpkgs.nixlore.dev>
-References: <529691@nixpkgs.nixlore.dev> <529691.rc3377014156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] krita: add gapps wrapper
+Date: Tue, 09 Jun 2026 02:02:32 +0000
+Message-ID: <529716.c4655326979@nixpkgs.nixlore.dev>
+In-Reply-To: <529716@nixpkgs.nixlore.dev>
+References: <529716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529691#discussion_r3377371283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529716#issuecomment-4655326979
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/pinned.json b/ci/pinned.json
-> @@ -9,9 +9,9 @@
->        },
->        "branch": "nixpkgs-unstable",
->        "submodules": false,
-> -      "revision": "02f3fa0374fa13707d42d55d58ecc76b091f223c",
-> -      "url": "https://github.com/NixOS/nixpkgs/archive/02f3fa0374fa13707d42d55d58ecc76b091f223c.tar.gz",
-> -      "hash": "0z8d33c5g0gk9a74ppqq77npisf9xx9c8ai9isxa2hyjx4lv1pki"
-> +      "revision": "cbb5cf358f50aa6acc9efd6113b7bcfbc352cd73",
+## `nixpkgs-review` result
 
-Is that a problem? It also will update nixpkgs-vet, which was what prompted me to do this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529716`
+Commit: `7696dc92432c67dfe9541af11a773be4ed2a5f90`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- krita
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- krita
