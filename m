@@ -1,15 +1,17 @@
-From: "airone01" <airone01@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: Add iproute2 to runtime dependencies
-Date: Tue, 09 Jun 2026 13:20:23 +0000
-Message-ID: <529475.c4660140718@nixpkgs.nixlore.dev>
-In-Reply-To: <529475@nixpkgs.nixlore.dev>
-References: <529475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant-desktop: 0.3.7 -> 0.3.9
+Date: Tue, 09 Jun 2026 13:24:17 +0000
+Message-ID: <529407.r4458984697@nixpkgs.nixlore.dev>
+In-Reply-To: <529407@nixpkgs.nixlore.dev>
+References: <529407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529475#issuecomment-4660140718
-X-GitHub-Login: airone01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529407#pullrequestreview-4458984697
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
