@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: 2.29.7 -> 2026.6.0
-Date: Tue, 09 Jun 2026 18:52:57 +0000
-Message-ID: <529959.c4663014104@nixpkgs.nixlore.dev>
-In-Reply-To: <529959@nixpkgs.nixlore.dev>
-References: <529959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: fix missing systemd-udev-settle dependency
+Date: Tue, 09 Jun 2026 18:53:44 +0000
+Message-ID: <529602.c4663020512@nixpkgs.nixlore.dev>
+In-Reply-To: <529602@nixpkgs.nixlore.dev>
+References: <529602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529959#issuecomment-4663014104
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529602#issuecomment-4663020512
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange, why are you PRing a change that was committed by @spk?
+The section in the wiki with disabling `systemd.services.zfs-mount.enable = false;` was new to me, but seems to be a valid solution. This just never occurred to be an issue to be, because the udev-settle dependency up until 26.05 somehow made this issue not surface to me.
