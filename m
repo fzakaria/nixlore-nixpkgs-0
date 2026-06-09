@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cakeforcat" <cakeforcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ds4u: Init at 0.1.1
-Date: Tue, 09 Jun 2026 21:07:50 +0000
-Message-ID: <514236.rc3383856042@nixpkgs.nixlore.dev>
-In-Reply-To: <514236.patch.7fd1d452c6be@nixpkgs.nixlore.dev>
-References: <514236@nixpkgs.nixlore.dev> <514236.patch.7fd1d452c6be@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 22:40:11 +0000
+Message-ID: <514236.rc3384286435@nixpkgs.nixlore.dev>
+In-Reply-To: <514236.rc3383856042@nixpkgs.nixlore.dev>
+References: <514236@nixpkgs.nixlore.dev> <514236.rc3383856042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514236#discussion_r3383856042
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514236#discussion_r3384286435
+X-GitHub-Login: cakeforcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    patchelf --add-rpath "${lib.makeLibraryPath rpathLibs}" $out/bin/ds4u
 
-This is an anti pattern, please only add the libraries required here.
+switched to using the autoPatchelfHook. All the libs from the build inputs need to be added anyway as the auto patcher doesnt find all of them through opendl
