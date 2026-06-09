@@ -1,57 +1,50 @@
-From: "Alex Spaulding" <aspauldingcode@gmail.com>
+From: "ARizzo35" <ARizzo35@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] macos-instantview: 3.22R0002 -> 3.24R0004
-Date: Tue, 09 Jun 2026 19:27:32 +0000
-Message-ID: <530053.patch.878b1d372036@nixpkgs.nixlore.dev>
-In-Reply-To: <530053@nixpkgs.nixlore.dev>
-References: <530053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.zenohd: fix test flakiness by adding QoS1 to mqtt pub
+Date: Tue, 09 Jun 2026 19:33:24 +0000
+Message-ID: <530054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530053/commits/878b1d372036a6d16287e4693f0e07f5f1ec8b1e
-X-GitHub-Login: aspauldingcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530054
+X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to the latest Silicon Motion release for macOS 13–26 Tahoe.
-Fix install to copy only the app bundle and skip fixup so bundled
-helper scripts keep their original shebangs.
----
- pkgs/by-name/ma/macos-instantview/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Fixes flakiness with nixosTests.zenohd by adding QoS1 to the `mosquitto_pub` command, and also migrates test to use containers so it runs faster.
 
-diff --git a/pkgs/by-name/ma/macos-instantview/package.nix b/pkgs/by-name/ma/macos-instantview/package.nix
-index 94a8178cb23c..ca3d2dac099f 100644
---- a/pkgs/by-name/ma/macos-instantview/package.nix
-+++ b/pkgs/by-name/ma/macos-instantview/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "instantview";
--  version = "3.22R0002";
-+  version = "3.24R0004";
- 
-   src = fetchurl {
-     url = "https://www.siliconmotion.com/downloads/macOS_InstantView_V${finalAttrs.version}.dmg";
--    hash = "sha256-PdgX9zCrVYtNbuOCYKVo9cegCG/VY7QXetivVsUltbg=";
-+    hash = "sha256-lozVykKK1edUQlwxNKy/GyMKjsQaXeR9XVoau72Bwhg=";
-   };
- 
-   nativeBuildInputs = [ _7zz ];
-@@ -19,6 +19,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   dontUnpack = true;
-   dontConfigure = true;
-   dontBuild = true;
-+  dontFixup = true;
- 
-   installPhase = ''
-     runHook preInstall
-@@ -27,8 +28,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     # Extract the DMG using 7zip
-     7zz x "$src" -oextracted -y
- 
--    # Move the extracted contents to $out
--    cp -r extracted/* "$out/Applications/"
-+    cp -r extracted/*.app "$out/Applications/"
- 
-     runHook postInstall
-   '';
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530054
+base-commit: e1592f880b5a08cf04a6fb98cc8980d16ae0c649
