@@ -1,96 +1,74 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python314Packages.pyacoustid: 1.3.0 -> 1.3.1, cleanup, modernise
-Date: Tue, 09 Jun 2026 16:11:35 +0000
-Message-ID: <529994.patch.6b6c73f946ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] deno: 2.8.0 -> 2.8.2
+Date: Tue, 09 Jun 2026 16:11:36 +0000
+Message-ID: <529994.patch.387d7f40cc6f@nixpkgs.nixlore.dev>
 In-Reply-To: <529994@nixpkgs.nixlore.dev>
 References: <529994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/6b6c73f946caace6e7c61e6f17a2028ffdf40b96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/387d7f40cc6fd6d89eba4ae56504984fe9a07c92
 X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyacoustid/default.nix     | 53 +++++++++++--------
- 1 file changed, 31 insertions(+), 22 deletions(-)
+ pkgs/by-name/de/deno/package.nix          | 6 +++---
+ pkgs/by-name/de/deno/rusty-v8/default.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyacoustid/default.nix b/pkgs/development/python-modules/pyacoustid/default.nix
-index 80a06edc804e..aa9455e70c2b 100644
---- a/pkgs/development/python-modules/pyacoustid/default.nix
-+++ b/pkgs/development/python-modules/pyacoustid/default.nix
-@@ -1,42 +1,51 @@
- {
-   lib,
--  buildPythonPackage,
--  fetchPypi,
--  requests,
-   audioread,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-   pkgs,
-+  poetry-core,
-+  pytestCheckHook,
-+  requests,
-+  stdenv,
- }:
+diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
+index a87145cb0ca0..094428943ecc 100644
+--- a/pkgs/by-name/de/deno/package.nix
++++ b/pkgs/by-name/de/deno/package.nix
+@@ -32,17 +32,17 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "deno";
+-  version = "2.8.0";
++  version = "2.8.2";
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyacoustid";
--  version = "1.3.0";
--  format = "setuptools";
-+  version = "1.3.1";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-X09IcZHBnruQgnCxt7UpfxMtozKxVouWqRRXTAee0Xc=";
-+  src = fetchFromGitHub {
-+    owner = "beetbox";
-+    repo = "pyacoustid";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7bL1g7Zvzc+Re0zSjsEqFsNzgkgwh+onoS4sQk0t55o=";
+   src = fetchFromGitHub {
+     owner = "denoland";
+     repo = "deno";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true; # required for tests
+-    hash = "sha256-gcDQ2nkiLtnOJCneiHAWwvYxHUwQ/2n2lsmWAMgf/yc=";
++    hash = "sha256-WtACDLrC1c7KxkoQgYrNavykkm8+tZmF46UU1YrLwVs=";
    };
  
--  propagatedBuildInputs = [
--    requests
--    audioread
--  ];
--
-   postPatch = ''
--    sed -i \
--        -e '/^FPCALC_COMMAND *=/s|=.*|= "${pkgs.chromaprint}/bin/fpcalc"|' \
--        acoustid.py
-+    substituteInPlace chromaprint.py \
-+      --replace "ctypes.CDLL(name" 'ctypes.CDLL("${lib.getLib pkgs.chromaprint}/lib/libchromaprint${stdenv.hostPlatform.extensions.sharedLibrary}"'
-   '';
+-  cargoHash = "sha256-1vHgkLWqwTt3tO4qSkfqwCj5KMfKCT3kscChf2FrkH8=";
++  cargoHash = "sha256-Og+owcfHfdFJ08Xtiye2IEvKWd2Q/7f7QzQ/898IOcQ=";
  
--  # package has no tests
--  doCheck = false;
-+  build-system = [
-+    poetry-core
-+  ];
-+
-+  dependencies = [
-+    audioread
-+    requests
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
+   patches = [
+     ./patches/0002-tests-replace-hardcoded-paths.patch
+diff --git a/pkgs/by-name/de/deno/rusty-v8/default.nix b/pkgs/by-name/de/deno/rusty-v8/default.nix
+index ab09655bac5f..b9865c673fa4 100644
+--- a/pkgs/by-name/de/deno/rusty-v8/default.nix
++++ b/pkgs/by-name/de/deno/rusty-v8/default.nix
+@@ -70,14 +70,14 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rusty-v8";
+-  version = "149.0.0";
++  version = "149.2.0";
  
-   pythonImportsCheck = [ "acoustid" ];
- 
-   meta = {
--    description = "Bindings for Chromaprint acoustic fingerprinting";
--    homepage = "https://github.com/sampsyo/pyacoustid";
-+    description = "Bindings for Chromaprint acoustic fingerprinting and the Acoustid Web service";
-+    homepage = "https://github.com/beetbox/pyacoustid";
-     license = lib.licenses.mit;
-     maintainers = [ ];
+   src = fetchFromGitHub {
+     owner = "denoland";
+     repo = "rusty_v8";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-OdVz8d8hkBhXZnX9vKV51rlHAYN2PbVycmqrDWNLV5M=";
++    hash = "sha256-OAwfrSU1bu80+qcseUHtScVLZCTe9mY3NEfq0+hmVMg=";
    };
--}
-+})
+ 
+   patches = [
+@@ -89,7 +89,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ./librusty_v8-darwin-fix-__rust_no_alloc_shim_is_unstable_v2.patch
+   ];
+ 
+-  cargoHash = "sha256-uj1B3lkgbZG5emJgfsilJXdHbqg0JNAywaSVLe/LbWk=";
++  cargoHash = "sha256-dkuvWJaDPmsU25f3UGifWl2GvYku6+7Htk9tm5JVpLU=";
+ 
+   nativeBuildInputs = [
+     llvmPackages.clang
