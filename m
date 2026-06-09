@@ -1,29 +1,27 @@
-From: "ldesgoui" <ldesgoui@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/murmur: Gracefully reload the ACME certificates
-Date: Tue, 09 Jun 2026 23:13:24 +0000
-Message-ID: <529919.rc3384424165@nixpkgs.nixlore.dev>
-In-Reply-To: <529919.rc3384326004@nixpkgs.nixlore.dev>
-References: <529919@nixpkgs.nixlore.dev> <529919.rc3384326004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] immudb: 1.10.0 -> 1.11.0, adopt
+Date: Tue, 09 Jun 2026 23:17:45 +0000
+Message-ID: <529570.c4664961635@nixpkgs.nixlore.dev>
+In-Reply-To: <529570@nixpkgs.nixlore.dev>
+References: <529570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529919#discussion_r3384424165
-X-GitHub-Login: ldesgoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529570#issuecomment-4664961635
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
-> @@ -474,5 +478,8 @@ in
->      '';
->    };
->  
-> -  meta.maintainers = with lib.maintainers; [ felixsinger ];
-> +  meta.maintainers = with lib.maintainers; [
-> +    felixsinger
-> +    ldesgoui
+## `nixpkgs-review` result
 
-With all respect, it's not your decision to make
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> How to become a maintainer
-> We encourage people who care about a package to assign themselves as a maintainer.
-https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+Command: `nixpkgs-review pr 529570`
+Commit: `3982b13c0d01eb589ee2661fffed60753a697f32`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- immudb
