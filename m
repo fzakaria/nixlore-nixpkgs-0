@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro: 0.12.263 -> 0.12.301
-Date: Tue, 09 Jun 2026 17:11:43 +0000
-Message-ID: <529288.c4662153563@nixpkgs.nixlore.dev>
-In-Reply-To: <529288@nixpkgs.nixlore.dev>
-References: <529288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.croniter: 6.0.0 -> 6.2.4
+Date: Tue, 09 Jun 2026 17:11:44 +0000
+Message-ID: <529086.rc3382510871@nixpkgs.nixlore.dev>
+In-Reply-To: <529086.rc3382178929@nixpkgs.nixlore.dev>
+References: <529086@nixpkgs.nixlore.dev> <529086.rc3382178929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529288#issuecomment-4662153563
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529086#discussion_r3382510871
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Vuks69 wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/croniter/default.nix b/pkgs/development/python-modules/croniter/default.nix
+> @@ -1,43 +1,73 @@
+> [...]
+> +    versionCheckHook
+> +    which
+> +  ];
+> +
+> +  versionCheckProgramArg = "${placeholder "out"}/${python.sitePackages}";
+> +
+> +  preInstallCheck = ''
+> +    versionCheckProgram="$(which ls)"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Vuks69 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Vuks69 is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+It's a trick to make `site-packages/<package name>-<version>.dist-info` appear in the output.
