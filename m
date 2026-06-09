@@ -1,93 +1,64 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leetgpu: init at 1.2.0
+Subject: [PATCH 091/100] python3Packages.hdf5plugin: enable BZip2 filter via system bzip2
 Date: Tue, 09 Jun 2026 00:30:55 +0000
-Message-ID: <529713.c4654830640@nixpkgs.nixlore.dev>
-In-Reply-To: <529713@nixpkgs.nixlore.dev>
-References: <529713@nixpkgs.nixlore.dev>
+Message-ID: <529715.patch.930b274c3fe9@nixpkgs.nixlore.dev>
+In-Reply-To: <529715@nixpkgs.nixlore.dev>
+References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529713#issuecomment-4654830640
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/930b274c3fe9594b3dbedefbecae734fb6a29f2c
+X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The build probes pkg-config for module `bz2`/`libbz2`, but nixpkgs'
+bzip2 ships it as `bzip2.pc`. Alias it so the system lib is used
+instead of the unmaintained bzip2_1_1 snapshot.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 529713`
-Commit: [`cec3ba95805b08b751043f91deac1a8ee985977e`](https://github.com/NixOS/nixpkgs/commit/cec3ba95805b08b751043f91deac1a8ee985977e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cec3ba95805b08b751043f91deac1a8ee985977e..pull/529713/head))
-Merge: [`51e25ba7eab2277092ea2608529fd6a9887fe84a`](https://github.com/NixOS/nixpkgs/commit/51e25ba7eab2277092ea2608529fd6a9887fe84a)
-
-Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/27175729801
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-529713-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/s4dqnixbnrpag4v715fz8fymbylkwyk0-leetgpu-1.2.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-529713-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/j1l0jmbyx2652lr45pvd6lngc64qd1di-leetgpu-1.2.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-529713-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/mx6ml1nn82jr20c0jd6yxizpyzn2fyaz-leetgpu-1.2.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-529713-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/xpj1w6y145xdz03hkqlqyx76b2s8ssqc-leetgpu-1.2.0
-```
+Assisted-by: claude-code with claude-opus-4-8[1m]-high
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/hdf5plugin/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- leetgpu
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- leetgpu
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- leetgpu
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- leetgpu
+diff --git a/pkgs/development/python-modules/hdf5plugin/default.nix b/pkgs/development/python-modules/hdf5plugin/default.nix
+index 3a50bb57e6eb..5a769d1cf607 100644
+--- a/pkgs/development/python-modules/hdf5plugin/default.nix
++++ b/pkgs/development/python-modules/hdf5plugin/default.nix
+@@ -7,6 +7,7 @@
+   h5py,
+   pkgconfig,
+   c-blosc2,
++  bzip2,
+   charls,
+   lz4,
+   zlib,
+@@ -41,7 +42,7 @@ buildPythonPackage (finalAttrs: {
+   buildInputs = [
+     #c-blosc
+     c-blosc2
+-    # bzip2_1_1
++    bzip2
+     charls
+     lz4
+     # snappy
+@@ -54,7 +55,7 @@ buildPythonPackage (finalAttrs: {
+   env.HDF5PLUGIN_SYSTEM_LIBRARIES = lib.concatStringsSep "," [
+     #"blosc" # AssertionError: 4000 not less than 4000
+     "blosc2"
+-    # "bz2" # only works with bzip2_1_1
++    "bz2"
+     "charls"
+     "lz4"
+     # "snappy" # snappy tests fail
+@@ -82,6 +83,10 @@ buildPythonPackage (finalAttrs: {
+ 
+   preBuild = ''
+     mkdir src/hdf5plugin/plugins
++
++    mkdir -p pkg-config-bz2
++    ln -s ${lib.getDev bzip2}/lib/pkgconfig/bzip2.pc pkg-config-bz2/bz2.pc
++    export PKG_CONFIG_PATH="$PWD/pkg-config-bz2''${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+   '';
+ 
+   meta = {
