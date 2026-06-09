@@ -1,17 +1,29 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cook-cli: 0.30.0 -> 0.31.0
-Date: Tue, 09 Jun 2026 18:57:41 +0000
-Message-ID: <529940.c4663053984@nixpkgs.nixlore.dev>
-In-Reply-To: <529940@nixpkgs.nixlore.dev>
-References: <529940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texstudio: 4.9.3 -> 4.9.5
+Date: Tue, 09 Jun 2026 18:58:58 +0000
+Message-ID: <529979.c4663066051@nixpkgs.nixlore.dev>
+In-Reply-To: <529979@nixpkgs.nixlore.dev>
+References: <529979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529940#issuecomment-4663053984
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529979#issuecomment-4663066051
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if it would've been better if we waited a little more for @r-ryantm in order to get it merged faster due to not needing someone with an commit bit?
+@Chaddai wants to merge this PR.
 
-Or would it have failed to update the package anyway? My current understanding is that the bot only fails if the npm hash has changed.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Chaddai is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Chaddai is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
