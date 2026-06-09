@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mochi: 1.21.11 -> 1.21.14
-Date: Tue, 09 Jun 2026 06:14:09 +0000
-Message-ID: <528911.c4656681346@nixpkgs.nixlore.dev>
-In-Reply-To: <528911@nixpkgs.nixlore.dev>
-References: <528911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] isl{,_0_2{0,3,7}}, libffi{,Real,_3_3}, darwin.libffi: using `nixpkgs.hostPlatform.gcc.arch` as the value of config `--with-gcc-arch`
+Date: Tue, 09 Jun 2026 06:37:33 +0000
+Message-ID: <528642.c4656819153@nixpkgs.nixlore.dev>
+In-Reply-To: <528642@nixpkgs.nixlore.dev>
+References: <528642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528911#issuecomment-4656681346
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528642#issuecomment-4656819153
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #529779
+Okay. And can you show me what extra flags are passed before to `${lib.getExe stdenv.cc.cc}`?
