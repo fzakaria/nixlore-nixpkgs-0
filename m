@@ -1,38 +1,39 @@
 From: "Ch4s3r" <patrick.lampe.dittmer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] headroom-ai: patch wrap.py to use headroom wrapper for proxy subprocess
-Date: Tue, 09 Jun 2026 14:27:16 +0000
-Message-ID: <529964.patch.f5ff8ee6d3b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] headroom-ai: add h2 dep for httpx http2 support
+Date: Tue, 09 Jun 2026 14:27:17 +0000
+Message-ID: <529964.patch.844e888f7784@nixpkgs.nixlore.dev>
 In-Reply-To: <529964@nixpkgs.nixlore.dev>
 References: <529964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529964/commits/f5ff8ee6d3b993c9749e50723bc325ab29a9b30a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529964/commits/844e888f7784b288c2411c53113f217cfcc8e267
 X-GitHub-Login: Ch4s3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sys.executable in nix is the bare Python interpreter without site-packages,
-causing ModuleNotFoundError when spawning the proxy subprocess via
-`python3 -m headroom.cli proxy`. Call the wrapper script directly instead.
-
 Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 ---
- pkgs/development/python-modules/headroom/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/headroom/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/headroom/default.nix b/pkgs/development/python-modules/headroom/default.nix
-index 339d036c9e2c..f15354ef8d50 100644
+index f15354ef8d50..3cb239a51cab 100644
 --- a/pkgs/development/python-modules/headroom/default.nix
 +++ b/pkgs/development/python-modules/headroom/default.nix
-@@ -46,6 +46,10 @@ buildPythonPackage (finalAttrs: {
-   postPatch = ''
-     substituteInPlace crates/headroom-core/Cargo.toml \
-       --replace-fail '"ort-download-binaries-rustls-tls"' '"ort-load-dynamic"'
-+    substituteInPlace headroom/cli/wrap.py \
-+      --replace-fail \
-+        '[sys.executable, "-m", "headroom.cli", "proxy",' \
-+        '["headroom", "proxy",'
-   '';
- 
-   nativeBuildInputs = [
+@@ -13,6 +13,7 @@
+   # dependencies
+   click,
+   fastapi,
++  h2,
+   httpx,
+   litellm,
+   opentelemetry-api,
+@@ -70,6 +71,7 @@ buildPythonPackage (finalAttrs: {
+     ast-grep-cli
+     click
+     fastapi
++    h2
+     httpx
+     litellm
+     opentelemetry-api
