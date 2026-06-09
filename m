@@ -1,8 +1,8 @@
 From: "twassman" <twassman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox-beta-unwrapped: 151.0b9 -> 152.0b10
-Date: Tue, 09 Jun 2026 05:45:51 +0000
-Message-ID: <523181.closed.1780983951@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 05:46:56 +0000
+Message-ID: <523181.reopened.1780984016@nixpkgs.nixlore.dev>
 In-Reply-To: <523181@nixpkgs.nixlore.dev>
 References: <523181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
