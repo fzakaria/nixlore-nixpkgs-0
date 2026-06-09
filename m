@@ -1,33 +1,33 @@
-From: "Cryolitia PukNgae" <Cryolitia@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] geekbench6: add riscv64-linux
-Date: Tue, 09 Jun 2026 00:30:10 +0000
-Message-ID: <529715.patch.dd46cb52fcc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] vscode-extensions.divyanshuagrawal.competitive-programming-helper: 2026.5.1779885478 -> 2026.6.1780508121
+Date: Tue, 09 Jun 2026 00:30:11 +0000
+Message-ID: <529715.patch.e12999448458@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/dd46cb52fcc6ef96b25121abb44b9cbd58a8dabe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/e129994484589fd5af71a602ff020e14aec7488c
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ge/geekbench/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ge/geekbench/package.nix b/pkgs/by-name/ge/geekbench/package.nix
-index becd43e94d3c..e351e85219e2 100644
---- a/pkgs/by-name/ge/geekbench/package.nix
-+++ b/pkgs/by-name/ge/geekbench/package.nix
-@@ -21,6 +21,10 @@ let
-       url = "https://cdn.geekbench.com/Geekbench-${version}-LinuxARMPreview.tar.gz";
-       hash = "sha256-blmsuD5t6jZx4uKVNl/DfED90oDNvd1QrPJIkQ4UoOM=";
-     };
-+    "riscv64-linux" = {
-+      url = "https://cdn.geekbench.com/Geekbench-${version}-LinuxRISCVPreview.tar.gz";
-+      hash = "sha256-TByNeLqqHrnrLcX/meXNy6Evvebf0/xWnUohd/TwiAk=";
-+    };
-   };
-   geekbench_avx2 = lib.optionalString stdenv.hostPlatform.isx86_64 "geekbench_avx2";
- in
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 5c071a9759ee..40747f49e967 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1375,8 +1375,8 @@ let
+         mktplcRef = {
+           name = "competitive-programming-helper";
+           publisher = "DivyanshuAgrawal";
+-          version = "2026.5.1779885478";
+-          hash = "sha256-8RU6JWHeYOAxof2TXpeXlXSVD9+0e0E46X85A11l4Pk=";
++          version = "2026.6.1780508121";
++          hash = "sha256-4kb7Nk+gctECMQM/cko+q1Bta1EKPXPEqyCQLBMkbEo=";
+         };
+         meta = {
+           changelog = "https://marketplace.visualstudio.com/items/DivyanshuAgrawal.competitive-programming-helper/changelog";
