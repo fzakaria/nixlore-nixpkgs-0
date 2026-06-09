@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipcl: 4 -> 7
-Date: Tue, 09 Jun 2026 17:50:35 +0000
-Message-ID: <528986.r4461133213@nixpkgs.nixlore.dev>
-In-Reply-To: <528986@nixpkgs.nixlore.dev>
-References: <528986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 29.5.2 -> 29.5.3
+Date: Tue, 09 Jun 2026 18:32:20 +0000
+Message-ID: <528980.r4461396510@nixpkgs.nixlore.dev>
+In-Reply-To: <528980@nixpkgs.nixlore.dev>
+References: <528980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528986#pullrequestreview-4461133213
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528980#pullrequestreview-4461396510
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
