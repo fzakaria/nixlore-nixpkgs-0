@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] stalwart: remove euxane from maintainers
-Date: Tue, 09 Jun 2026 10:00:43 +0000
-Message-ID: <529861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stalwart: remove euxane from maintainers
+Date: Tue, 09 Jun 2026 10:00:44 +0000
+Message-ID: <529861.patch.28e0f77e4dcc@nixpkgs.nixlore.dev>
+In-Reply-To: <529861@nixpkgs.nixlore.dev>
+References: <529861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529861/commits/28e0f77e4dcca99d8068b0f235c1b900edd469db
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529772.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4966604cc89c96cab27c8ec7f43336fab912f769)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529861
-base-commit: 623b14e8f00ffc3660a21b10e459eae720d5b6fe
+ nixos/modules/services/mail/stalwart.nix | 1 -
+ nixos/tests/stalwart/stalwart.nix        | 1 -
+ 2 files changed, 2 deletions(-)
+
+diff --git a/nixos/modules/services/mail/stalwart.nix b/nixos/modules/services/mail/stalwart.nix
+index f64f334ee9d4..4e596ad3e572 100644
+--- a/nixos/modules/services/mail/stalwart.nix
++++ b/nixos/modules/services/mail/stalwart.nix
+@@ -304,7 +304,6 @@ in
+   meta = {
+     maintainers = with lib.maintainers; [
+       happysalada
+-      euxane
+       onny
+       norpol
+     ];
+diff --git a/nixos/tests/stalwart/stalwart.nix b/nixos/tests/stalwart/stalwart.nix
+index 2fa61e0e74fe..dd47543eea90 100644
+--- a/nixos/tests/stalwart/stalwart.nix
++++ b/nixos/tests/stalwart/stalwart.nix
+@@ -79,7 +79,6 @@ in
+   meta = {
+     maintainers = with lib.maintainers; [
+       happysalada
+-      euxane
+       onny
+     ];
+   };
