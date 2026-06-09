@@ -1,59 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.qh3: use finalAttrs
-Date: Tue, 09 Jun 2026 03:02:32 +0000
-Message-ID: <529748.patch.11eaab5aa880@nixpkgs.nixlore.dev>
-In-Reply-To: <529748@nixpkgs.nixlore.dev>
-References: <529748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] navidromePlugins.discord-rich-presence: 1.0.0 -> 2.0.0
+Date: Tue, 09 Jun 2026 03:04:26 +0000
+Message-ID: <529749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529748/commits/11eaab5aa88018f01eb4195eeb442074efd7d2c2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529749
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qh3/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+changelog: https://github.com/navidrome/discord-rich-presence-plugin/releases/tag/v2.0.0
 
-diff --git a/pkgs/development/python-modules/qh3/default.nix b/pkgs/development/python-modules/qh3/default.nix
-index c606623e5d57..972e74318f10 100644
---- a/pkgs/development/python-modules/qh3/default.nix
-+++ b/pkgs/development/python-modules/qh3/default.nix
-@@ -12,7 +12,7 @@
-   stdenv,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "qh3";
-   version = "1.9.2";
-   pyproject = true;
-@@ -20,12 +20,12 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "qh3";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-B1bCh4/KKXMbGb89XTiMaNqabeIdJ2hbDObzuNEj4NE=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname version src;
-+    inherit (finalAttrs) pname version src;
-     hash = "sha256-9Bx8K9UwjEN/25+rePzm7ZNZ4nkNOCnwPjlooIA+Cuk=";
-   };
- 
-@@ -69,10 +69,10 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/jawah/qh3/blob/${src.tag}/CHANGELOG.rst";
-+    changelog = "https://github.com/jawah/qh3/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-     description = "Lightweight QUIC and HTTP/3 implementation in Python";
-     homepage = "https://github.com/jawah/qh3";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529749
+base-commit: 4ea89ff69f570c228c6d5f0d18eae61ea5a27ef5
