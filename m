@@ -1,19 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] duperemove: modernize
-Date: Tue, 09 Jun 2026 18:55:07 +0000
-Message-ID: <529955.r4461544997@nixpkgs.nixlore.dev>
-In-Reply-To: <529955@nixpkgs.nixlore.dev>
-References: <529955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: fix missing systemd-udev-settle dependency
+Date: Tue, 09 Jun 2026 18:57:11 +0000
+Message-ID: <529602.closed.1781031431@nixpkgs.nixlore.dev>
+In-Reply-To: <529602@nixpkgs.nixlore.dev>
+References: <529602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529955#pullrequestreview-4461544997
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529602
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-👍 LGTM
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Closed without merging.
