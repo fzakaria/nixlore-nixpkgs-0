@@ -1,32 +1,24 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lauti: fix type on services.lauti.secrets
-Date: Tue, 09 Jun 2026 13:10:23 +0000
-Message-ID: <529931.patch.1daadb6e879d@nixpkgs.nixlore.dev>
-In-Reply-To: <529931@nixpkgs.nixlore.dev>
-References: <529931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] oxidized: 0.36.0 -> 0.37.0
+Date: Tue, 09 Jun 2026 13:10:58 +0000
+Message-ID: <529932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529931/commits/1daadb6e879d916a201df2b62e4a97149b4ab25e
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529932
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This made it impossible to set multiple secret files
----
- nixos/modules/services/web-apps/lauti.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #522181.
 
-diff --git a/nixos/modules/services/web-apps/lauti.nix b/nixos/modules/services/web-apps/lauti.nix
-index 1da419604b5e..f1d424e7fa05 100644
---- a/nixos/modules/services/web-apps/lauti.nix
-+++ b/nixos/modules/services/web-apps/lauti.nix
-@@ -72,7 +72,7 @@ in
-         ExecStart = lib.getExe pkgs.lauti;
-         WorkingDirectory = cfg.dataDir;
-         StateDirectory = default;
--        EnvironmentFile = [ cfg.secrets ];
-+        EnvironmentFile = cfg.secrets;
- 
-         # hardening
-         AmbientCapabilities = "";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529932
+base-commit: 4a0f49ebb27d49eb7af86286b8fc7d093436766d
