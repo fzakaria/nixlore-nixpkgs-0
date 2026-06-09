@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport staging-nixos-25.11] kernel updates for 2026-06-09
-Date: Tue, 09 Jun 2026 12:02:29 +0000
-Message-ID: <529904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] linux_testing: 7.1-rc6 -> 7.1-rc7
+Date: Tue, 09 Jun 2026 12:02:30 +0000
+Message-ID: <529904.patch.a29f10c7ef84@nixpkgs.nixlore.dev>
+In-Reply-To: <529904@nixpkgs.nixlore.dev>
+References: <529904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529904/commits/a29f10c7ef84cbc9677307c7bc5c34bc00f8d0cc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-25.11`, triggered by a label in #529878.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b027095b14fc863104b8c9d2a5440a44fe087d84)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529904
-base-commit: 3573f99256890e1c4edbde27e352a061df342680
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index f2e87f79b99c..d9d0a2f7d291 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "7.1-rc6",
+-        "hash": "sha256:1fmbsjhdrkzim6vzqc40raikv1szfw28q0lbvap8a1g77an0qi58",
++        "version": "7.1-rc7",
++        "hash": "sha256:1jncfqvbiwsvvhiqs23paiy7xvsbmqcpxj02jwvy0albp16kfxd7",
+         "lts": false
+     },
+     "6.1": {
