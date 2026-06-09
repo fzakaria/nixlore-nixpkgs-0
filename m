@@ -1,27 +1,27 @@
-From: "fliiiix" <fliiiix@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cppcheck: 2.18.3 -> 2.21.0
-Date: Tue, 09 Jun 2026 14:16:44 +0000
-Message-ID: <529946.rc3381342934@nixpkgs.nixlore.dev>
-In-Reply-To: <529946.rc3381175384@nixpkgs.nixlore.dev>
-References: <529946@nixpkgs.nixlore.dev> <529946.rc3381175384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] various: migrate to by-name
+Date: Tue, 09 Jun 2026 14:17:05 +0000
+Message-ID: <529731.rc3381345827@nixpkgs.nixlore.dev>
+In-Reply-To: <529731.rc3381075722@nixpkgs.nixlore.dev>
+References: <529731@nixpkgs.nixlore.dev> <529731.rc3381075722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529946#discussion_r3381342934
-X-GitHub-Login: fliiiix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529731#discussion_r3381345827
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ay/ayatana-indicator-display/package.nix b/pkgs/by-name/ay/ayatana-indicator-display/package.nix
-> @@ -39,6 +40,14 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/kn/knock/package.nix b/pkgs/by-name/kn/knock/package.nix
+> @@ -5,14 +5,16 @@
 > [...]
->    };
+>  }:
 >  
-> +  patches = [
-> +    # This should be dropped once the issue is fixed upstream.
-> +    (fetchpatch {
-> +      url = "https://github.com/AyatanaIndicators/ayatana-indicator-display/pull/108.patch";
-> +      sha256 = "sha256-OnfZCsAdpZFMTHlHRRLawWrmxiFdpkVqWkXZ6id+HYs=";
-> +    })
+> -buildGoModule rec {
+> +buildGoModule (finalAttrs: {
+>    pname = "knock";
+>    version = "0.0.2";
+>  
+> +  __structuredAttrs = true;
 
-done :+1: thanks for the quick review
+Yep (otherwise nixpkgs-vet would error here)
