@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pfetch: 1.10.0 -> 1.11.0
-Date: Tue, 09 Jun 2026 09:20:56 +0000
-Message-ID: <529844.patch.23490a11705f@nixpkgs.nixlore.dev>
-In-Reply-To: <529844@nixpkgs.nixlore.dev>
-References: <529844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.safetensors: 0.7.0 -> 0.8.0
+Date: Tue, 09 Jun 2026 09:21:59 +0000
+Message-ID: <529838.c4658320184@nixpkgs.nixlore.dev>
+In-Reply-To: <529838@nixpkgs.nixlore.dev>
+References: <529838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529844/commits/23490a11705fb74a4b0f49a6dba091bc87efaa8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529838#issuecomment-4658320184
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pf/pfetch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pf/pfetch/package.nix b/pkgs/by-name/pf/pfetch/package.nix
-index 08c0d263e878..9be219f4eb87 100644
---- a/pkgs/by-name/pf/pfetch/package.nix
-+++ b/pkgs/by-name/pf/pfetch/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "pfetch";
--  version = "1.10.0";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "Un1q32";
-     repo = "pfetch";
-     tag = version;
--    hash = "sha256-0EI5D33lVm/lJ0m47wDBE5fGmx/7tDRAC/AE58nJ2ao=";
-+    hash = "sha256-QxHbk27A45awUqLGS/HZmOLOi0sQ1DVfwCFhyOlSCKk=";
-   };
- 
-   dontBuild = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529838 --package python3Packages.safetensors --package python314Packages.safetensors`
+Commit: `a3f14f36cd64214cce6591fab3bdc35c764faee4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.safetensors
+- python3Packages.safetensors
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.safetensors
+- python3Packages.safetensors
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.safetensors
+- python3Packages.safetensors
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.safetensors
+- python3Packages.safetensors
