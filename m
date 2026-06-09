@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: migrate to fuse3
-Date: Tue, 09 Jun 2026 21:06:52 +0000
-Message-ID: <526278.merged.1781039212@nixpkgs.nixlore.dev>
-In-Reply-To: <526278@nixpkgs.nixlore.dev>
-References: <526278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gtk-server: 2.4.6 -> 2.4.7, use GTK4, modernize
+Date: Tue, 09 Jun 2026 23:59:56 +0000
+Message-ID: <526095.r4463409841@nixpkgs.nixlore.dev>
+In-Reply-To: <526095@nixpkgs.nixlore.dev>
+References: <526095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526278
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526095#pullrequestreview-4463409841
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 461c391b5dbb3c2be9f84ce0f27158be65f41f0d.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
