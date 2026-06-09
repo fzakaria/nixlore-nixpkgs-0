@@ -1,31 +1,51 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.cmarkgfm: fix meta.homepage URL
-Date: Tue, 09 Jun 2026 02:09:58 +0000
-Message-ID: <529736.patch.0193ada771af@nixpkgs.nixlore.dev>
-In-Reply-To: <529736@nixpkgs.nixlore.dev>
-References: <529736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cmigemo: migrate to pyproject
+Date: Tue, 09 Jun 2026 02:14:13 +0000
+Message-ID: <529735.c4655382281@nixpkgs.nixlore.dev>
+In-Reply-To: <529735@nixpkgs.nixlore.dev>
+References: <529735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529736/commits/0193ada771af31dede385fab1aaa8a95c08191c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529735#issuecomment-4655382281
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cmarkgfm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cmarkgfm/default.nix b/pkgs/development/python-modules/cmarkgfm/default.nix
-index e3b1b8f5e4b8..926679c699b3 100644
---- a/pkgs/development/python-modules/cmarkgfm/default.nix
-+++ b/pkgs/development/python-modules/cmarkgfm/default.nix
-@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
- 
-   meta = {
-     description = "Minimal bindings to GitHub's fork of cmark";
--    homepage = "https://github.com/jonparrott/cmarkgfm";
-+    homepage = "https://github.com/theacodes/cmarkgfm";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 529735`
+Commit: [`56144da78f4a6361cb456033cde58cb9e82e3976`](https://github.com/NixOS/nixpkgs/commit/56144da78f4a6361cb456033cde58cb9e82e3976) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56144da78f4a6361cb456033cde58cb9e82e3976..pull/529735/head))
+Merge: [`2119d461f4b5864929fec4e7c61348fa01fa9721`](https://github.com/NixOS/nixpkgs/commit/2119d461f4b5864929fec4e7c61348fa01fa9721)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27179388216
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.cmigemo
+- python313Packages.cmigemo.dist
+- python314Packages.cmigemo
+- python314Packages.cmigemo.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.cmigemo
+- python313Packages.cmigemo.dist
+- python314Packages.cmigemo
+- python314Packages.cmigemo.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
