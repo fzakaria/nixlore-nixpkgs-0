@@ -1,72 +1,41 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dateutils: fix build errors
-Date: Tue, 09 Jun 2026 19:24:28 +0000
-Message-ID: <530052.patch.1c4f53010b16@nixpkgs.nixlore.dev>
-In-Reply-To: <530052@nixpkgs.nixlore.dev>
-References: <530052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] macos-instantview: 3.22R0002 -> 3.24R0004
+Date: Tue, 09 Jun 2026 19:27:31 +0000
+Message-ID: <530053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530052/commits/1c4f53010b1652065094a4b0661467f9b50194a6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530053
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eaa3b1d4d5095a8821a0969981c4f029c52435fe)
----
- pkgs/by-name/da/dateutils/package.nix | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+Update macos-instantview to V3.24 R04, the current recommended Silicon Motion release for macOS 13 Ventura through macOS 26 Tahoe.
 
-diff --git a/pkgs/by-name/da/dateutils/package.nix b/pkgs/by-name/da/dateutils/package.nix
-index 41fac34b3d23..a73c984fe2e1 100644
---- a/pkgs/by-name/da/dateutils/package.nix
-+++ b/pkgs/by-name/da/dateutils/package.nix
-@@ -2,8 +2,11 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   autoreconfHook,
-   tzdata,
-+  bison,
-+  flex,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -12,20 +15,33 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://bitbucket.org/hroptatyr/dateutils/downloads/dateutils-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-uP6gsJcUu63yArmzQ0zOa1nCgueGkmjQwIuFiA/btEY=";
-+    hash = "sha256-uP6gsJcUu63yArmzQ0zOa1nCgueGkmjQwIuFiA/btEY=";
-   };
- 
-+  patches = [
-+    # TODO: Remove when updating to the next release.
-+    (fetchpatch {
-+      url = "https://github.com/hroptatyr/dateutils/commit/b30902c2f46288b570c7fa8de06e17cc7dfd6a37.patch";
-+      hash = "sha256-38LBUv4FLpK3TTIXXvIGr0qE0CSqF2IqCbZY5RGyi6Q=";
-+    })
-+  ];
-+
-   # https://github.com/hroptatyr/dateutils/issues/148
-   postPatch = "rm test/dzone.008.ctst";
- 
--  nativeBuildInputs = [ autoreconfHook ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    flex
-+    bison
-+  ];
-   buildInputs = [ tzdata ]; # needed for datezone
-+
-   enableParallelBuilding = true;
- 
-   doCheck = true;
- 
-   meta = {
--    description = "Bunch of tools that revolve around fiddling with dates and times in the command line";
-+    description = "Command-line utilities for date and time calculations and conversions";
-     homepage = "http://www.fresse.org/dateutils/";
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.unix;
+Also fixes two install issues in the initial packaging:
+- Copy only `*.app` from the extracted DMG (the old `cp -r extracted/*` left a broken `Applications` symlink in the store path)
+- Set `dontFixup = true` so bundled helper scripts keep `#!/bin/sh` instead of being rewritten to a nix-store bash
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - Built with `nix build --impure .#macos-instantview` (unfree)
+  - Launched `macOS InstantView.app`; process started and code signature verified (Developer ID, notarized)
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`.
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+Made with [Cursor](https://cursor.com)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530053
+base-commit: 1cc5ff682cff32cc97d90fce9bc262b5bff3b019
