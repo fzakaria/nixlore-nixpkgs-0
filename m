@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/73] Merge master into staging-nixos
+Subject: [PATCH 15/15] [Backport staging-nixos-25.11] kernel updates for 2026-06-09 (#529904)
 Date: Tue, 09 Jun 2026 11:03:49 +0000
-Message-ID: <529881.patch.1735c5d0c3e2@nixpkgs.nixlore.dev>
-In-Reply-To: <529881@nixpkgs.nixlore.dev>
-References: <529881@nixpkgs.nixlore.dev>
+Message-ID: <529883.patch.4f7ce6042887@nixpkgs.nixlore.dev>
+In-Reply-To: <529883@nixpkgs.nixlore.dev>
+References: <529883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529881/commits/1735c5d0c3e2db63cdb3149cc2456359eb8e09c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529883/commits/4f7ce6042887ee98ca4fc18c43c1c14636c56b11
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1735c5d0c3e2db63cdb3149cc2456359eb8e09c2 is a merge and has no patch of its own.]
+[nixlore: commit 4f7ce6042887ee98ca4fc18c43c1c14636c56b11 is a merge and has no patch of its own.]
