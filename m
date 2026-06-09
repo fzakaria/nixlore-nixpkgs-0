@@ -1,141 +1,95 @@
 From: "mowmdown" <mowmdown@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pkg-name: add gpu-screen-recorder-ui
-Date: Tue, 09 Jun 2026 17:30:04 +0000
-Message-ID: <530018.patch.1240c9a31021@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pkg-name: add gpu-screen-recorder-notification
+Date: Tue, 09 Jun 2026 17:30:05 +0000
+Message-ID: <530018.patch.06268d81ca7c@nixpkgs.nixlore.dev>
 In-Reply-To: <530018@nixpkgs.nixlore.dev>
 References: <530018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530018/commits/1240c9a3102137606b47242d7e86c9db51e0fee7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530018/commits/06268d81ca7cd3bf96030ba634c739c6949e9a0b
 X-GitHub-Login: MowMdown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gp/gpu-screen-recorder-ui/package.nix     | 119 ++++++++++++++++++
- 1 file changed, 119 insertions(+)
- create mode 100644 pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
+ .../package.nix                               | 73 +++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
 
-diff --git a/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
+diff --git a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
 new file mode 100644
-index 000000000000..8da62549ead9
+index 000000000000..a807953300c2
 --- /dev/null
-+++ b/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
-@@ -0,0 +1,119 @@
++++ b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
+@@ -0,0 +1,73 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchgit,
 +  pkg-config,
-+  makeWrapper,
 +  meson,
 +  ninja,
 +  wayland-scanner,
++  libglvnd,
 +  libx11,
++  libxkbcommon,
 +  libxrandr,
 +  libxrender,
-+  libxcomposite,
-+  libxfixes,
 +  libxext,
-+  libxi,
-+  libxcursor,
-+  dbus,
-+  desktop-file-utils,
-+  libglvnd,
-+  libpulseaudio,
-+  libdrm,
-+  libxkbcommon,
 +  wayland,
 +  pango,
 +  freetype,
-+  glib,
-+  addDriverRunpath,
-+  gpu-screen-recorder,
-+  gpu-screen-recorder-notification,
-+  wrapperDir ? "/run/wrappers/bin",
 +  gitUpdater,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "gpu-screen-recorder-ui";
-+  version = "1.12.5";
++  pname = "gpu-screen-recorder-notification";
++  version = "1.3.3";
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +  src = fetchgit {
-+    url = "https://repo.dec05eba.com/gpu-screen-recorder-ui";
++    url = "https://repo.dec05eba.com/gpu-screen-recorder-notification";
 +    tag = finalAttrs.version;
-+    hash = "sha256-7e73QImlFwZHJOyt8tY3Qs0XHHCRkP3Jy1FeAsTVt44=";
++    hash = "sha256-ejAdrqmZYncTxACJNrP3vSx83KygaV3HdR4kAM5wfN0=";
 +  };
++
 +  nativeBuildInputs = [
 +    pkg-config
-+    makeWrapper
 +    meson
 +    ninja
 +    wayland-scanner
-+    desktop-file-utils
 +  ];
++
 +  buildInputs = [
++    libglvnd
 +    libx11
++    libxkbcommon
 +    libxrandr
 +    libxrender
-+    libxcomposite
-+    libxfixes
 +    libxext
-+    libxi
-+    libxcursor
-+    dbus
-+    libglvnd
-+    libpulseaudio
-+    libdrm
-+    libxkbcommon
 +    wayland
 +    pango
 +    freetype
-+    glib
 +  ];
 +
 +  postPatch = ''
-+        find . -name "meson.build" | xargs grep -l "wayland-scanner" | while read f; do
-+          substituteInPlace "$f" \
-+            --replace-fail \
-+              "wayland_scanner = dependency('wayland-scanner', native: true)
++      find . -name "meson.build" | xargs grep -l "wayland-scanner" | while read f; do
++        substituteInPlace "$f" \
++          --replace-fail \
++            "wayland_scanner = dependency('wayland-scanner', native: true)
 +    wayland_scanner_path = wayland_scanner.get_variable(pkgconfig: 'wayland_scanner')
 +    wayland_scanner_prog = find_program(wayland_scanner_path, native: true)" \
-+              "wayland_scanner_prog = find_program('wayland-scanner', native: true)"
-+        done
++            "wayland_scanner_prog = find_program('wayland-scanner', native: true)"
++      done
 +  '';
 +
-+  postInstall =
-+    let
-+      gpu-screen-recorder-wrapped = gpu-screen-recorder.override {
-+        inherit wrapperDir;
-+      };
-+    in
-+    ''
-+      wrapProgram $out/bin/gsr-ui \
-+        --prefix PATH : ${wrapperDir} \
-+        --suffix PATH : ${
-+          lib.makeBinPath [
-+            gpu-screen-recorder-wrapped
-+            gpu-screen-recorder-notification
-+          ]
-+        } \
-+        --prefix LD_LIBRARY_PATH : ${
-+          lib.makeLibraryPath [
-+            libglvnd
-+            addDriverRunpath.driverLink
-+          ]
-+        }
-+    '';
-+  passthru = {
-+    updateScript = gitUpdater { };
-+    globalHotkeys = "${placeholder "out"}/bin/gsr-global-hotkeys";
-+  };
++  passthru.updateScript = gitUpdater { };
++
 +  meta = {
-+    description = "Fullscreen overlay UI for GPU Screen Recorder in the style of ShadowPlay";
-+    homepage = "https://git.dec05eba.com/gpu-screen-recorder-ui/about/";
++    description = "Notification in the style of ShadowPlay for GPU Screen Recorder";
++    homepage = "https://git.dec05eba.com/gpu-screen-recorder-notification/about/";
 +    license = lib.licenses.gpl3Only;
-+    mainProgram = "gpu-screen-recorder-ui";
++    mainProgram = "gpu-screen-recorder-notification";
 +    maintainers = with lib.maintainers; [
 +      mowmdown
 +    ];
