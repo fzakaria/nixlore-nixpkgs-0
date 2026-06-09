@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] losange: init at 0.10.1
-Date: Tue, 09 Jun 2026 20:19:39 +0000
-Message-ID: <526191.merged.1781036379@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 20:20:21 +0000
+Message-ID: <526191.c4663671507@nixpkgs.nixlore.dev>
 In-Reply-To: <526191@nixpkgs.nixlore.dev>
 References: <526191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526191
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526191#issuecomment-4663671507
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baf957171ebf2ac32fdaa3aea9b8de6430bf4d14.
+Successfully created backport PR for `release-26.05`:
+- #530068
