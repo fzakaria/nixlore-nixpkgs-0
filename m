@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpy-utils: drop fusepy, modernize derivation and unbreak on darwin
-Date: Tue, 09 Jun 2026 17:24:28 +0000
-Message-ID: <522549.c4662260892@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 17:30:37 +0000
+Message-ID: <522549.merged.1781026237@nixpkgs.nixlore.dev>
 In-Reply-To: <522549@nixpkgs.nixlore.dev>
 References: <522549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522549#issuecomment-4662260892
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522549
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 522549`
-Commit: `cd63cf95627c9c0e602d8dd31a48439952c76aa5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mpy-utils
+Merged into master as 622f1a4cb45c330820e93ced72414a426bfef369.
