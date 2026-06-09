@@ -1,140 +1,236 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] alps: 2022-10-18 -> 1
-Date: Tue, 09 Jun 2026 09:52:04 +0000
-Message-ID: <529858.patch.4f33a4cf63ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/alps: update
+Date: Tue, 09 Jun 2026 09:52:05 +0000
+Message-ID: <529858.patch.b0f64c492879@nixpkgs.nixlore.dev>
 In-Reply-To: <529858@nixpkgs.nixlore.dev>
 References: <529858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529858/commits/4f33a4cf63ef7e08f80824fb387d297f98679fc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529858/commits/b0f64c4928795cdfd3184ba9f90c3d0e6f12c8b0
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alps/package.nix | 87 ++++++++++++++++++++------------
- 1 file changed, 56 insertions(+), 31 deletions(-)
+ nixos/modules/services/web-apps/alps.nix | 167 +++++++++--------------
+ 1 file changed, 62 insertions(+), 105 deletions(-)
 
-diff --git a/pkgs/by-name/al/alps/package.nix b/pkgs/by-name/al/alps/package.nix
-index bdefa56e2e5b..5506537156bb 100644
---- a/pkgs/by-name/al/alps/package.nix
-+++ b/pkgs/by-name/al/alps/package.nix
-@@ -1,61 +1,86 @@
+diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
+index 0a0925856e71..8359809fa010 100644
+--- a/nixos/modules/services/web-apps/alps.nix
++++ b/nixos/modules/services/web-apps/alps.nix
+@@ -1,151 +1,108 @@
  {
++  config,
    lib,
-   buildGoModule,
--  fetchFromSourcehut,
--  fetchpatch,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-   nixosTests,
-+  util-linux,
-+  versionCheckHook,
+   pkgs,
+-  config,
++  utils,
+   ...
  }:
 -
--buildGoModule {
-+buildGoModule (finalAttrs: {
-   pname = "alps";
--  version = "2022-10-18";
-+  version = "1";
-+  __structuredAttrs = true;
+-with lib;
+-
+ let
+   cfg = config.services.alps;
+ in
+ {
+-  options.services.alps = {
+-    enable = mkEnableOption "alps";
++  imports = [
++    (lib.mkRemovedOptionModule [ "services" "alps" "port" ] ''
++      Use `services.alps.settings.server.addr` instead.
++    '')
++    (lib.mkRemovedOptionModule [ "services" "alps" "bindIP" ] ''
++      Use `services.alps.settings.server.addr` instead.
++    '')
++    (lib.mkRemovedOptionModule [ "services" "alps" "theme" ] ''
++      Themes are no longer customizable.
++    '')
++    (lib.mkRemovedOptionModule [ "services" "alps" "imaps" "port" ] ''
++      Use `services.alps.settings.provider.imap.server` instead.
++    '')
++    (lib.mkRemovedOptionModule [ "services" "alps" "imaps" "host" ] ''
++      Use `services.alps.settings.provider.imap.server` instead.
++    '')
++    (lib.mkRemovedOptionModule [ "services" "alps" "smtps" "port" ] ''
++      Use `services.alps.settings.smtp.server` instead.
++    '')
++    (lib.mkRemovedOptionModule [ "services" "alps" "smtps" "host" ] ''
++      Use `services.alps.settings.smtp.server` instead.
++    '')
++    (lib.mkRemovedOptionModule [ "services" "alps" "args" ] ''
++      Use `services.alps.settings` instead.
++    '')
++  ];
  
--  src = fetchFromSourcehut {
--    owner = "~migadu";
-+  src = fetchFromGitHub {
-+    owner = "migadu";
-     repo = "alps";
--    rev = "f01fbcbc48db5e65d69a0ebd9d7cb0deb378cf13";
--    hash = "sha256-RSug3YSiqYLGs05Bee4NoaoCyPvUZ7IqlKWI1hmxbiA=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-uzr0N50qKpIoOr7YFfuhnJ/CTaMvcP7TZujM5YpklMs=";
+-    port = mkOption {
+-      type = types.port;
+-      default = 1323;
+-      description = ''
+-        TCP port the service should listen on.
+-      '';
+-    };
++  options.services.alps = {
++    enable = lib.mkEnableOption "alps";
++    package = lib.mkPackageOption pkgs "alps" { };
+ 
+-    bindIP = mkOption {
+-      default = "[::]";
+-      type = types.str;
++    settings = lib.mkOption {
+       description = ''
+-        The IP the service should listen on.
+-      '';
+-    };
++        The ALPS configuration, see <https://github.com/migadu/alps/blob/main/docs/CONFIGURATION.md> for documentation.
+ 
+-    theme = mkOption {
+-      type = types.enum [
+-        "alps"
+-        "sourcehut"
+-      ];
+-      default = "sourcehut";
+-      description = ''
+-        The frontend's theme to use.
++        Options containing secret data should be set to an attribute set
++        containing the attribute `_secret` - a string pointing to a file
++        containing the value the option should be set to.
+       '';
+-    };
+-
+-    imaps = {
+-      port = mkOption {
+-        type = types.port;
+-        default = 993;
+-        description = ''
+-          The IMAPS server port.
+-        '';
+-      };
+-
+-      host = mkOption {
+-        type = types.str;
+-        default = "[::1]";
+-        example = "mail.example.org";
+-        description = ''
+-          The IMAPS server address.
+-        '';
+-      };
+-    };
+-
+-    smtps = {
+-      port = mkOption {
+-        type = types.port;
+-        default = 465;
+-        description = ''
+-          The SMTPS server port.
+-        '';
+-      };
+-
+-      host = mkOption {
+-        type = types.str;
+-        default = cfg.imaps.host;
+-        defaultText = "services.alps.imaps.host";
+-        example = "mail.example.org";
+-        description = ''
+-          The SMTPS server address.
+-        '';
++      default = { };
++      type = lib.types.submodule {
++        freeformType = lib.types.toml;
++        options = { };
+       };
+     };
+-
+-    package = mkOption {
+-      internal = true;
+-      type = types.package;
+-      default = pkgs.alps;
+-    };
+-
+-    args = mkOption {
+-      internal = true;
+-      type = types.listOf types.str;
+-      default = [
+-        "-addr"
+-        "${cfg.bindIP}:${toString cfg.port}"
+-        "-theme"
+-        "${cfg.theme}"
+-        "imaps://${cfg.imaps.host}:${toString cfg.imaps.port}"
+-        "smtps://${cfg.smtps.host}:${toString cfg.smtps.port}"
+-      ];
+-    };
    };
  
--  vendorHash = "sha256-QsGfINktk+rBj4b5h+NBVS6XV1SVz+9fDL1vtUqcKEU=";
-+  postPatch = ''
-+    substituteInPlace dist/alps.service \
-+      --replace-fail /usr/local/bin "$out/bin" \
-+      --replace-fail /bin/kill "${lib.getExe' util-linux "kill"}"
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
++    systemd.packages = [ cfg.package ];
 +
-+    rm -r frontend/dist
-+    cp -r ${finalAttrs.passthru.frontend} frontend/dist
-+  '';
-+
-+  vendorHash = "sha256-Nm9TC0j/PSraO1AtxUJmFQWdhdLzeLP0CXY0FZZ6pV8=";
-+
-+  subPackages = [ "cmd/alps" ];
+     systemd.services.alps = {
+-      description = "alps is a simple and extensible webmail.";
+-      documentation = [ "https://git.sr.ht/~migadu/alps" ];
+       wantedBy = [ "multi-user.target" ];
+-      wants = [ "network-online.target" ];
+-      after = [
+-        "network.target"
+-        "network-online.target"
+-      ];
  
-   ldflags = [
-     "-s"
--    "-w"
--    "-X main.themesPath=${placeholder "out"}/share/alps/themes"
--    "-X git.sr.ht/~migadu/alps.PluginDir=${placeholder "out"}/share/alps/plugins"
--  ];
--
--  patches = [
--    (fetchpatch {
--      name = "Issue-160-Alps-theme-has-a-enormous-move-to-list-sel";
--      url = "https://lists.sr.ht/~migadu/alps-devel/patches/30096/mbox";
--      hash = "sha256-Sz/SCkrrXZWrmJzjfPXi+UfCcbwsy6QiA7m34iiEFX0=";
--    })
-+    "-X main.version=${finalAttrs.version}"
-   ];
- 
--  postPatch = ''
--    substituteInPlace plugin.go --replace "const PluginDir" "var PluginDir"
--  '';
--
-   postInstall = ''
--    mkdir -p "$out/share/alps"
--    cp -r themes plugins "$out/share/alps/"
-+    install -Dm644 -t "$out/lib/systemd/system/" dist/alps.service
-   '';
- 
--  proxyVendor = true;
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "-version";
+       serviceConfig = {
+-        ExecStart = "${cfg.package}/bin/alps ${escapeShellArgs cfg.args}";
+-        AmbientCapabilities = "";
+-        CapabilityBoundingSet = "";
+         DynamicUser = true;
++        RuntimeDirectory = "alps";
++        ExecStartPre =
++          let
++            script = pkgs.writeShellScript "alps-pre-start" ''
++              ${utils.genJqSecretsReplacementSnippet cfg.settings "/run/alps/config.json"}
++              ${lib.getExe pkgs.remarshal} -f json -t toml /run/alps/config.json /run/alps/config.toml
++              chown --reference=/run/alps /run/alps/config.json /run/alps/config.toml
++            '';
++          in
++          "+${script}";
++        ExecStart = [
++          ""
++          "${lib.getExe cfg.package} -config \${RUNTIME_DIRECTORY}/config.toml"
++        ];
 +
-+  passthru = {
-+    frontend = buildNpmPackage (finalAttrs': {
-+      pname = "${finalAttrs.pname}-frontend";
-+      inherit (finalAttrs) version src;
-+      sourceRoot = "${finalAttrs'.src.name}/frontend";
-+
-+      npmDepsHash = "sha256-gR9leLQSPo/qBNf6Yy1b2klawwuhKIvofCSPYkHOJKk=";
- 
--  passthru.tests = { inherit (nixosTests) alps; };
-+      postPatch = ''
-+        rm -r dist
-+      '';
-+
-+      installPhase = ''
-+        runHook preInstall
-+
-+        mkdir -p "$out"
-+        cp -r dist/. "$out"
-+
-+        runHook postInstall
-+      '';
-+    });
-+    tests = { inherit (nixosTests) alps; };
-+  };
- 
-   meta = {
-     description = "Simple and extensible webmail";
--    homepage = "https://git.sr.ht/~migadu/alps";
-+    homepage = "https://github.com/migadu/alps";
-+    downloadPage = "https://github.com/migadu/alps/releases";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       booklearner
-       madonius
-       hmenke
-+      prince213
-     ];
-+    teams = with lib.teams; [ ngi ];
-     mainProgram = "alps";
-   };
--}
-+})
+         LockPersonality = true;
+         MemoryDenyWriteExecute = true;
+-        NoNewPrivileges = true;
+         PrivateDevices = true;
+         PrivateIPC = true;
+-        PrivateTmp = true;
+         PrivateUsers = true;
++        ProcSubset = "pid";
+         ProtectClock = true;
+         ProtectControlGroups = true;
+-        ProtectHome = true;
+         ProtectHostname = true;
+         ProtectKernelLogs = true;
+         ProtectKernelModules = true;
+         ProtectKernelTunables = true;
+         ProtectProc = "invisible";
+-        ProtectSystem = "strict";
+-        RemoveIPC = true;
+         RestrictAddressFamilies = [
+           "AF_INET"
+           "AF_INET6"
+         ];
+         RestrictNamespaces = true;
+         RestrictRealtime = true;
+-        RestrictSUIDSGID = true;
+-        SocketBindAllow = cfg.port;
+-        SocketBindDeny = "any";
+-        SystemCallArchitectures = "native";
++        SystemCallArchitectures = [ "native" ];
+         SystemCallFilter = [
+           "@system-service"
+-          "~@privileged @obsolete"
++          "~@privileged"
++          "~@resources"
+         ];
+       };
+     };
