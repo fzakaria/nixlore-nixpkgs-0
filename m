@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "ARizzo35" <ARizzo35@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bird2: 2.19.0 -> 2.19.1; bird3: 3.3.0 -> 3.3.1
-Date: Tue, 09 Jun 2026 19:48:18 +0000
-Message-ID: <530055.c4663443756@nixpkgs.nixlore.dev>
-In-Reply-To: <530055@nixpkgs.nixlore.dev>
-References: <530055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.zenohd: fix test flakiness by adding QoS1 to mqtt pub
+Date: Tue, 09 Jun 2026 19:48:55 +0000
+Message-ID: <530054.c4663447932@nixpkgs.nixlore.dev>
+In-Reply-To: <530054@nixpkgs.nixlore.dev>
+References: <530054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530055#issuecomment-4663443756
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530054#issuecomment-4663447932
+X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2 issues i reported is in this release ;)
+@markuskowa
