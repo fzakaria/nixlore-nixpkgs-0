@@ -1,74 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] deno: 2.8.0 -> 2.8.2
-Date: Tue, 09 Jun 2026 16:11:36 +0000
-Message-ID: <529994.patch.387d7f40cc6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.base36: migrate to pyproject
+Date: Tue, 09 Jun 2026 16:11:37 +0000
+Message-ID: <529994.patch.6f64e7b1aa9a@nixpkgs.nixlore.dev>
 In-Reply-To: <529994@nixpkgs.nixlore.dev>
 References: <529994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/387d7f40cc6fd6d89eba4ae56504984fe9a07c92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/6f64e7b1aa9a5a7fd1f61b7dfeed508c1b71b741
 X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/deno/package.nix          | 6 +++---
- pkgs/by-name/de/deno/rusty-v8/default.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/base36/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index a87145cb0ca0..094428943ecc 100644
---- a/pkgs/by-name/de/deno/package.nix
-+++ b/pkgs/by-name/de/deno/package.nix
-@@ -32,17 +32,17 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "deno";
--  version = "2.8.0";
-+  version = "2.8.2";
+diff --git a/pkgs/development/python-modules/base36/default.nix b/pkgs/development/python-modules/base36/default.nix
+index e1fd894a2922..ff9d22aa24ea 100644
+--- a/pkgs/development/python-modules/base36/default.nix
++++ b/pkgs/development/python-modules/base36/default.nix
+@@ -2,13 +2,14 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  setuptools,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "base36";
+   version = "0.1.1";
+-  format = "setuptools";
++  pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "denoland";
-     repo = "deno";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true; # required for tests
--    hash = "sha256-gcDQ2nkiLtnOJCneiHAWwvYxHUwQ/2n2lsmWAMgf/yc=";
-+    hash = "sha256-WtACDLrC1c7KxkoQgYrNavykkm8+tZmF46UU1YrLwVs=";
+     owner = "tonyseek";
+@@ -17,6 +18,8 @@ buildPythonPackage rec {
+     sha256 = "076nmk9s0zkmgs2zqzkaqij5cmzhf4mrhivbb9n6cvz52i1mppr5";
    };
  
--  cargoHash = "sha256-1vHgkLWqwTt3tO4qSkfqwCj5KMfKCT3kscChf2FrkH8=";
-+  cargoHash = "sha256-Og+owcfHfdFJ08Xtiye2IEvKWd2Q/7f7QzQ/898IOcQ=";
- 
-   patches = [
-     ./patches/0002-tests-replace-hardcoded-paths.patch
-diff --git a/pkgs/by-name/de/deno/rusty-v8/default.nix b/pkgs/by-name/de/deno/rusty-v8/default.nix
-index ab09655bac5f..b9865c673fa4 100644
---- a/pkgs/by-name/de/deno/rusty-v8/default.nix
-+++ b/pkgs/by-name/de/deno/rusty-v8/default.nix
-@@ -70,14 +70,14 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rusty-v8";
--  version = "149.0.0";
-+  version = "149.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = "rusty_v8";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-OdVz8d8hkBhXZnX9vKV51rlHAYN2PbVycmqrDWNLV5M=";
-+    hash = "sha256-OAwfrSU1bu80+qcseUHtScVLZCTe9mY3NEfq0+hmVMg=";
-   };
- 
-   patches = [
-@@ -89,7 +89,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./librusty_v8-darwin-fix-__rust_no_alloc_shim_is_unstable_v2.patch
-   ];
- 
--  cargoHash = "sha256-uj1B3lkgbZG5emJgfsilJXdHbqg0JNAywaSVLe/LbWk=";
-+  cargoHash = "sha256-dkuvWJaDPmsU25f3UGifWl2GvYku6+7Htk9tm5JVpLU=";
- 
-   nativeBuildInputs = [
-     llvmPackages.clang
++  build-system = [ setuptools ];
++
+   postPatch = ''
+     substituteInPlace setup.cfg \
+       --replace "[pytest]" "[tool:pytest]" \
