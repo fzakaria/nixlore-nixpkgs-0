@@ -1,31 +1,130 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "en-tangle" <en-tangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/doc: release note for /etc/machine-id on immutable /etc
-Date: Tue, 09 Jun 2026 13:55:07 +0000
-Message-ID: <529950.patch.f438cd8d5625@nixpkgs.nixlore.dev>
-In-Reply-To: <529950@nixpkgs.nixlore.dev>
-References: <529950@nixpkgs.nixlore.dev>
+Subject: fluidsynth: Fails to find libasound_module_pcm_pipewire.so
+Date: Tue, 09 Jun 2026 13:55:09 +0000
+Message-ID: <529951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529950/commits/f438cd8d562564dfa62520b63964d90893f7b1ef
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529951
+X-GitHub-Login: en-tangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+### Nixpkgs version
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 6ccf062fd0c6..6600a0cb9479 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -67,6 +67,8 @@
- 
- - `security.run0.enableSudoAlias` now uses the `run0-sudo-shim` instead of a shell-script to improve compatibility.
- 
-+- With `system.etc.overlay.mutable = false`, NixOS now ships an empty `/etc/machine-id` in the image. Previously the file was absent and systemd logged `System cannot boot: Missing /etc/machine-id and /etc/ is read-only` while `ConditionFirstBoot` fired on every boot. With this change, systemd now overlays a transient ID from `/run/machine-id` for the session, and `systemd-machine-id-commit.service` has `ConditionFirstBoot` so it writes the machine-id through to a persistent backing file when one is bind-mounted over `/etc/machine-id`. To persist the machine-id across reboots, bind-mount a writable file containing `uninitialized` over `/etc/machine-id` from the initrd, or set `systemd.machine_id=` on the kernel command line (use `systemd.machine_id=firmware` to derive a stable ID on hardware that supports it).
-+
- - `security.run0.persistentAuth` options have been added to support persistent Authentication of session. Timeout configurable via `security.polkit.settings.Polkitd.ExpirationSeconds`.
- 
- - `boot.loader.systemd-boot` gained support for [Automatic Boot Assessment](https://systemd.io/AUTOMATIC_BOOT_ASSESSMENT/) via the new [`boot.loader.systemd-boot.bootCounting`](#opt-boot.loader.systemd-boot.bootCounting.enable) options, allowing automatic detection of and recovery from bad NixOS generations. As part of this change, boot loader entries on the ESP/XBOOTLDR partition are now named `nixos-<content-hash>.conf` instead of `nixos-generation-<n>.conf`; existing entries are migrated automatically on the next `nixos-rebuild boot`/`switch`.
+- Unstable (26.11)
+
+### Describe the bug
+
+Running fluidsynth from CLI will render the following error:
+
+```
+fluidsynth: warning: Failed to set thread to high priority
+ALSA lib dlmisc.c:339:(snd_dlobj_cache_get0) [error.core] Cannot open shared library libasound_module_pcm_pipewire.so (/nix/store/3zqm4hxrxarx85cxd03gj5yvxkzialqj-alsa-lib-1.2.15.3/lib/alsa-lib/libasound_module_pcm_pipewire.so: cannot open shared object file: No such file or directory)
+fluidsynth: error: Failed to open the "default" audio device
+Failed to create the audio driver. Giving up.
+```
+
+Then tree in that alsa-lib dir:
+```
+tree /nix/store/3zqm4hxrxarx85cxd03gj5yvxkzialqj-alsa-lib-1.2.15.3/lib/
+/nix/store/3zqm4hxrxarx85cxd03gj5yvxkzialqj-alsa-lib-1.2.15.3/lib/
+├── libasound.la
+├── libasound.so -> libasound.so.2.0.0
+├── libasound.so.2 -> libasound.so.2.0.0
+├── libasound.so.2.0.0
+├── libatopology.la
+├── libatopology.so -> libatopology.so.2.0.0
+├── libatopology.so.2 -> libatopology.so.2.0.0
+└── libatopology.so.2.0.0
+```
+
+Occurances in nix-store:
+
+```
+❯ find . -name libasound_module_pcm_pipewire.so
+./nn129jwsznqv7k888wb05m5whpyndqrf-pipewire-1.6.2/lib/alsa-lib/libasound_module_pcm_pipewire.so
+./m2kqwy3rb25dy5zi5sjl4f6raryb67y9-pipewire-1.6.5/lib/alsa-lib/libasound_module_pcm_pipewire.so
+./5y8nd1yf7aq968g7671v7q0qwvq15j58-home-manager-path/lib/alsa-lib/libasound_module_pcm_pipewire.so
+./8qdax0qly3vd3h12cmd1aa6jrh6hf55j-home-manager-path/lib/alsa-lib/libasound_module_pcm_pipewire.so
+```
+
+I'm installing using home-manager.
+
+
+### Steps to reproduce
+
+
+```
+nix-shell -p fluidsynth
+> fluidsynth 
+FluidSynth runtime version 2.5.3
+Copyright (C) 2000-2026 Peter Hanappe and others.
+Distributed under the LGPL license.
+SoundFont(R) is a registered trademark of Creative Technology Ltd.
+
+fluidsynth: warning: Failed to set thread to high priority
+ALSA lib dlmisc.c:339:(snd_dlobj_cache_get0) [error.core] Cannot open shared library libasound_module_pcm_pipewire.so (/nix/store/3zqm4hxrxarx85cxd03gj5yvxkzialqj-alsa-lib-1.2.15.3/lib/alsa-lib/libasound_module_pcm_pipewire.so: cannot open shared object file: No such file or directory)
+fluidsynth: error: Failed to open the "default" audio device
+Failed to create the audio driver. Giving up.
+```
+
+
+### Expected behaviour
+
+fluidsynth starts and can play midi files for me
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+❯ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (1.7 KiB download, 4.2 KiB unpacked):
+  /nix/store/jfbvwc251h73r1jdkmp2a1xylj6901x9-nix-info
+copying path '/nix/store/jfbvwc251h73r1jdkmp2a1xylj6901x9-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.14.0-27-generic, Ubuntu, 24.04.4 LTS (Noble Numbat), nobuild`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.34.7`
+ - nixpkgs: `/nix/store/swk53wi1ic6jsrd3fqh7k8g152490c90-nixpkgs/nixpkgs`
+```
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/529951
