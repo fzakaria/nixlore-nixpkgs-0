@@ -1,43 +1,24 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bird3: 3.3.0 -> 3.3.1
-Date: Tue, 09 Jun 2026 20:02:42 +0000
-Message-ID: <530063.patch.b9c27e793dd4@nixpkgs.nixlore.dev>
-In-Reply-To: <530063@nixpkgs.nixlore.dev>
-References: <530063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] bird2: 2.19.0 -> 2.19.1; bird3: 3.3.0 -> 3.3.1
+Date: Tue, 09 Jun 2026 20:03:12 +0000
+Message-ID: <530064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530063/commits/b9c27e793dd4caf0a0429b1183e617a8ef3abf7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530064
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.nic.cz/labs/bird/-/compare/v3.3.0...v3.3.1
+Bot-based backport to `release-26.05`, triggered by a label in #530055.
 
-Changelog: https://gitlab.nic.cz/labs/bird/-/blob/v3.3.1/NEWS
-(cherry picked from commit 5b742fe85a61f757b3771fee4c653598f779340f)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/bi/bird3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bi/bird3/package.nix b/pkgs/by-name/bi/bird3/package.nix
-index 4f8272b481bf..4ca4633c9efd 100644
---- a/pkgs/by-name/bi/bird3/package.nix
-+++ b/pkgs/by-name/bi/bird3/package.nix
-@@ -12,14 +12,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bird";
--  version = "3.3.0";
-+  version = "3.3.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.nic.cz";
-     owner = "labs";
-     repo = "bird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mH9CM9Emie2B9c5PeW4DKUQUzvgxTExPBGG06YbWqGo=";
-+    hash = "sha256-aJo6Ut/ULBDGoekSXgN1WvmFmonTzNA3TES1FHqCiOM=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/530064
+base-commit: 4f154ddf24feab58eb4294015bfcf011ba68984b
