@@ -1,28 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] taler-wallet-core: update pnpm & fetcher versions
-Date: Tue, 09 Jun 2026 18:09:34 +0000
-Message-ID: <530015.c4662620868@nixpkgs.nixlore.dev>
-In-Reply-To: <530015@nixpkgs.nixlore.dev>
-References: <530015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] Firefox: 151.0.3 -> 151.0.4
+Date: Tue, 09 Jun 2026 18:12:07 +0000
+Message-ID: <529944.merged.1781028727@nixpkgs.nixlore.dev>
+In-Reply-To: <529944@nixpkgs.nixlore.dev>
+References: <529944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530015#issuecomment-4662620868
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529944
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ### `x86_64-linux`
-> ❌ 5 packages failed to build:
-> 
->     * taler-challenger
-> 
->     * taler-mdb
-> 
->     * taler-merchant
-> 
->     * taler-sync
-> 
->     * taler-wallet-core
-
-This is odd. These packages build fine for me, locally.
+Merged into release-26.05 as 24203d21b2645ccb20a85de2769451ebbbde04d1.
