@@ -1,44 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shellhub-agent: 0.24.2 -> 0.25.0
-Date: Tue, 09 Jun 2026 11:45:59 +0000
-Message-ID: <529897.patch.f8c609f28869@nixpkgs.nixlore.dev>
-In-Reply-To: <529897@nixpkgs.nixlore.dev>
-References: <529897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-money: 3.6.0 -> 3.6.1
+Date: Tue, 09 Jun 2026 11:48:47 +0000
+Message-ID: <529867.c4659408905@nixpkgs.nixlore.dev>
+In-Reply-To: <529867@nixpkgs.nixlore.dev>
+References: <529867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529897/commits/f8c609f2886911874a030330786313ed71dce36d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529867#issuecomment-4659408905
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shellhub-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@kurogeek wants to merge this PR.
 
-diff --git a/pkgs/by-name/sh/shellhub-agent/package.nix b/pkgs/by-name/sh/shellhub-agent/package.nix
-index 388f0cc40b66..0e1b9dcfcf73 100644
---- a/pkgs/by-name/sh/shellhub-agent/package.nix
-+++ b/pkgs/by-name/sh/shellhub-agent/package.nix
-@@ -12,18 +12,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "shellhub-agent";
--  version = "0.24.2";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-5lQSiN6XnZmtpIVU/FbsCzoAKGbDEe1stCiEOcUfI08=";
-+    hash = "sha256-9hA3Sxz0SwkpyYJsIrnT/7B2S1px6f+GgT6yvM3VZ8Q=";
-   };
- 
-   modRoot = "./agent";
- 
--  vendorHash = "sha256-hGUTF2USDxzb1VYVGX+BcOxFC2hSbpBJsWebjPD80Yc=";
-+  vendorHash = "sha256-Cm/xApEJR94qtXFD5ASU8oPG/VwWbeq91B7Znn/dQdY=";
- 
-   ldflags = [
-     "-s"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kurogeek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
