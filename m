@@ -1,71 +1,76 @@
 From: "Jeffrey C. Ollie" <jeff@ocjtech.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/23] netbox_4_6.plugins.netbox-documents: init at 0.8.5
-Date: Tue, 09 Jun 2026 18:00:52 +0000
-Message-ID: <530025.patch.a91115b28715@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/23] netbox_4_6.plugins.netbox-floorplan-plugin: init at 0.9.2
+Date: Tue, 09 Jun 2026 18:00:53 +0000
+Message-ID: <530025.patch.18ed2cfc6201@nixpkgs.nixlore.dev>
 In-Reply-To: <530025@nixpkgs.nixlore.dev>
 References: <530025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025/commits/a91115b28715939bd0706219fbced2924f1fe372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025/commits/18ed2cfc62010d84b9d67c373019f3853b6e8fcd
 X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/netbox-documents/package.nix      | 46 +++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/ne/netbox_4_6/plugins/netbox-documents/package.nix
+ .../netbox-floorplan-plugin/package.nix       | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netbox_4_6/plugins/netbox-floorplan-plugin/package.nix
 
-diff --git a/pkgs/by-name/ne/netbox_4_6/plugins/netbox-documents/package.nix b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-documents/package.nix
+diff --git a/pkgs/by-name/ne/netbox_4_6/plugins/netbox-floorplan-plugin/package.nix b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-floorplan-plugin/package.nix
 new file mode 100644
-index 000000000000..c57ff4dcaaa6
+index 000000000000..ee15b3fe9501
 --- /dev/null
-+++ b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-documents/package.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-floorplan-plugin/package.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  drf-extra-fields,
-+  python,
 +  netbox,
++  django,
++  netaddr,
++  python,
 +}:
 +buildPythonPackage (finalAttrs: {
 +  __structuredAttrs = true;
 +
-+  pname = "netbox-documents";
-+  version = "0.8.5";
++  pname = "netbox-floorplan-plugin";
++  version = "0.9.2";
 +  pyproject = true;
 +
++  disabled = python.pythonVersion != netbox.python.pythonVersion;
++
 +  src = fetchFromGitHub {
-+    owner = "jasonyates";
-+    repo = "netbox-documents";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hupJ5gbRj/70oslEosob4gT2y2le5vOrq30t3NWl0nQ=";
++    owner = "netbox-community";
++    repo = "netbox-floorplan-plugin";
++    tag = finalAttrs.version;
++    hash = "sha256-I7cz0IONU+RESCA8C57Yxg5ieheryZ31ed9N9OxSeLA=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ drf-extra-fields ];
-+
-+  nativeCheckInputs = [ netbox ];
++  nativeCheckInputs = [
++    netbox
++    django
++    netaddr
++  ];
 +
 +  preFixup = ''
 +    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
 +  '';
 +
 +  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
-+  pythonImportsCheck = [ "netbox_documents" ];
++  pythonImportsCheck = [ "netbox_floorplan" ];
 +
-+  passthru.pluginName = "netbox_documents";
++  passthru.pluginName = "netbox_floorplan";
 +
 +  meta = {
-+    description = "Plugin designed to faciliate the storage of site, circuit, device type and device specific documents within NetBox";
-+    homepage = "https://github.com/jasonyates/netbox-documents";
-+    changelog = "https://github.com/jasonyates/netbox-documents/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ felbinger ];
++    description = "Netbox plugin providing floorplan mapping capability for locations and sites";
++    homepage = "https://github.com/netbox-community/netbox-floorplan-plugin";
++    changelog = "https://github.com/netbox-community/netbox-floorplan-plugin/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.lgpl3;
++    maintainers = with lib.maintainers; [ cobalt ];
 +  };
 +})
