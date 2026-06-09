@@ -1,49 +1,21 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] t3code: 0.0.25 -> 0.0.27
-Date: Tue, 09 Jun 2026 01:45:04 +0000
-Message-ID: <529733.patch.f2a0bb87dac8@nixpkgs.nixlore.dev>
-In-Reply-To: <529733@nixpkgs.nixlore.dev>
-References: <529733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci: update pinned; ci/update-pinned.sh: 2 misc improvements
+Date: Tue, 09 Jun 2026 01:50:33 +0000
+Message-ID: <529691.rc3377354258@nixpkgs.nixlore.dev>
+In-Reply-To: <529691.rc3376976565@nixpkgs.nixlore.dev>
+References: <529691@nixpkgs.nixlore.dev> <529691.rc3376976565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529733/commits/f2a0bb87dac8c5c5dc87c6786fc69e13b9701a2e
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529691#discussion_r3377354258
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/t3/t3code/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/ci/update-pinned.sh b/ci/update-pinned.sh
+> @@ -1,8 +1,9 @@
+>  #!/usr/bin/env nix-shell
+> -#!nix-shell -i bash -p npins
+> +#!nix-shell -i bash -p npins -I nixpkgs=../
 
-diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
-index 87629cde758b..166256dbb0c4 100644
---- a/pkgs/by-name/t3/t3code/package.nix
-+++ b/pkgs/by-name/t3/t3code/package.nix
-@@ -80,7 +80,7 @@ stdenv.mkDerivation (
-   in
-   {
-     pname = "t3code";
--    version = "0.0.25";
-+    version = "0.0.27";
-     strictDeps = true;
-     __structuredAttrs = true;
- 
-@@ -88,7 +88,7 @@ stdenv.mkDerivation (
-       owner = "pingdotgg";
-       repo = "t3code";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-R9FTqKT67POU9dED/EdPJVsu/rSEQ2C4WoNUwgkL0e8=";
-+      hash = "sha256-KwiF6A7pTlkzr43FJ9XM+oEXBOEtw3vrazVOjBaD5lU=";
-     };
- 
-     postPatch = ''
-@@ -136,7 +136,7 @@ stdenv.mkDerivation (
-         ;
- 
-       fetcherVersion = 4;
--      hash = "sha256-gctAlOtQMAbw4xWH9QyyVae6f0fk+o+EkLW+4rpmF9c=";
-+      hash = "sha256-vpL0kjDAtxnBpm+izcJ06KXuzX888yxmzrcEc9yKtm0=";
-     };
- 
-     # This workaround turns the `pnpmWorkspaces` array into a space-separated
+I think we would want to build npins from master, though, so that the schema is up-to-date with the npins version that will become pinned?
