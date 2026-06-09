@@ -1,19 +1,21 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: fuse3
-Date: Tue, 09 Jun 2026 08:36:02 +0000
-Message-ID: <529717.r4456786930@nixpkgs.nixlore.dev>
-In-Reply-To: <529717@nixpkgs.nixlore.dev>
-References: <529717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] misskey: fix pnpm EROFS error
+Date: Tue, 09 Jun 2026 08:36:18 +0000
+Message-ID: <529787.r4456789621@nixpkgs.nixlore.dev>
+In-Reply-To: <529787@nixpkgs.nixlore.dev>
+References: <529787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529717#pullrequestreview-4456786930
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529787#pullrequestreview-4456789621
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Works for me. I'm independently working on an improved Ceph NixOS VM test that exercises multi-node bluestore + ceph kernel + fuse mounts, to get more confidence on such changes, but that isn't fully done yet and shouldn't block this PR.
+`nixosTests.misskey` is passed locally. The diff is LGTM.
 
-Reviewed-by: nh2 <nh2@users.noreply.github.com>
+`nixosTests.misskey` was passed on my original pr branch, but failed on master. Is it caused by changes of pnpm?
+
+Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
