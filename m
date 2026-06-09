@@ -1,53 +1,25 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flood: pnpm_9 -> pnpm_10
-Date: Tue, 09 Jun 2026 12:53:28 +0000
-Message-ID: <529922.patch.d272ee5c8d00@nixpkgs.nixlore.dev>
-In-Reply-To: <529922@nixpkgs.nixlore.dev>
-References: <529922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.137.0 -> 0.139.0
+Date: Tue, 09 Jun 2026 12:54:46 +0000
+Message-ID: <529828.rc3380743807@nixpkgs.nixlore.dev>
+In-Reply-To: <529828.patch.b502e8ddbf5e@nixpkgs.nixlore.dev>
+References: <529828@nixpkgs.nixlore.dev> <529828.patch.b502e8ddbf5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529922/commits/d272ee5c8d00ea0f308feadff3f6ad7c6e7732c3
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529828#discussion_r3380743807
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flood/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+> @@ -69,6 +70,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      installShellFiles
+>      makeBinaryWrapper
+>      pkg-config
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +    lld
+>    ];
 
-diff --git a/pkgs/by-name/fl/flood/package.nix b/pkgs/by-name/fl/flood/package.nix
-index 5ece7f302559..519b00b12135 100644
---- a/pkgs/by-name/fl/flood/package.nix
-+++ b/pkgs/by-name/fl/flood/package.nix
-@@ -3,7 +3,7 @@
-   buildNpmPackage,
-   fetchFromGitHub,
-   nixosTests,
--  pnpm_9,
-+  pnpm_10,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   nix-update-script,
-@@ -19,7 +19,7 @@ buildNpmPackage (finalAttrs: {
-     hash = "sha256-gSjkpAGkvgRRh8WDpL/F7fS8KDxHRJUuWVqHGcFEGAc=";
-   };
- 
--  nativeBuildInputs = [ pnpm_9 ];
-+  nativeBuildInputs = [ pnpm_10 ];
-   npmConfigHook = pnpmConfigHook;
-   npmDeps = finalAttrs.pnpmDeps;
-   dontNpmPrune = true;
-@@ -29,9 +29,9 @@ buildNpmPackage (finalAttrs: {
-       version
-       src
-       ;
--    pnpm = pnpm_9;
--    fetcherVersion = 3;
--    hash = "sha256-Los6faQJ4it0fVqtRvPvYmyANK4qBcwHxmZBacR7Q6E=";
-+    pnpm = pnpm_10;
-+    fetcherVersion = 4;
-+    hash = "sha256-yNRC5sCBn002gxUfHMUvh3DZeVYOokfz4MTvqXR2MzI=";
-   };
- 
-   passthru = {
+Are you sure we need this? Further down you reference the linker directly.
