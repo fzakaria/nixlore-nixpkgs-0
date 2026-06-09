@@ -1,23 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/etc: clear stale opaque markers from mutable overlay upperdir
-Date: Mon, 08 Jun 2026 02:11:19 +0000
-Message-ID: <507963.c4644903794@nixpkgs.nixlore.dev>
-In-Reply-To: <507963@nixpkgs.nixlore.dev>
-References: <507963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Modelio: init at 5.4.1
+Date: Tue, 09 Jun 2026 11:56:20 +0000
+Message-ID: <508042.rc3380371690@nixpkgs.nixlore.dev>
+In-Reply-To: <508042.patch.56e1b6425ae2@nixpkgs.nixlore.dev>
+References: <508042@nixpkgs.nixlore.dev> <508042.patch.56e1b6425ae2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507963#issuecomment-4644903794
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508042#discussion_r3380371690
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately this did not solve my issue. While updating my desktop today I: 
+> diff --git a/pkgs/by-name/mo/modelio/package.nix b/pkgs/by-name/mo/modelio/package.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://www.modelio.org/";
+> +    changelog = "https://github.com/ModelioOpenSource/Modelio/releases/tag/v${finalAttrs.version}";
+> +    description = "Open-source UML, BPMN, ArchiMate and SysML modeling environment";
+> +    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+> +    license = lib.licenses.agpl3Only;
 
-1. Deleted the symlink at `/etc/nixos/nixpkgs`
-2. nixos -rebuild boot
-3. reboot
-
-`ls -al /etc/nixos`
-
-no symlink was there.
+If this project is AGPL, why are we packaging a binary instead of building from source?
