@@ -1,19 +1,28 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: apply CVE-2026-11487.patch
-Date: Tue, 09 Jun 2026 10:32:12 +0000
-Message-ID: <529865.r4457728700@nixpkgs.nixlore.dev>
-In-Reply-To: <529865@nixpkgs.nixlore.dev>
-References: <529865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.137.0 -> 0.139.0
+Date: Tue, 09 Jun 2026 10:34:18 +0000
+Message-ID: <529828.c4658891890@nixpkgs.nixlore.dev>
+In-Reply-To: <529828@nixpkgs.nixlore.dev>
+References: <529828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529865#pullrequestreview-4457728700
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529828#issuecomment-4658891890
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Command: `nixpkgs-review pr 529828`
+Commit: `aa1fe7d814670410ab1882459a247d4b5caa3958`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- codex
+- t3code
