@@ -1,151 +1,50 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-lua: switch to finalAttrs, hardcode pname, move lua5_3 out of top-level
-Date: Tue, 09 Jun 2026 14:22:26 +0000
-Message-ID: <529962.patch.a552f494b9da@nixpkgs.nixlore.dev>
-In-Reply-To: <529962@nixpkgs.nixlore.dev>
-References: <529962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes-helm: 3.20.2 -> 4.2.0
+Date: Tue, 09 Jun 2026 14:22:52 +0000
+Message-ID: <529963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529962/commits/a552f494b9da0111983de9aa2185678e2bf223b3
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529963
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Cursor Composer 2.5
+Continuation of #461007
 
-fcitx5-lua: migrate to by-name
+## Things done
 
-Assisted-by: Cursor Composer 2.5
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/fc/fcitx5-lua/package.nix        | 53 +++++++++++++++++++
- pkgs/tools/inputmethods/fcitx5/fcitx5-lua.nix | 46 ----------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 53 insertions(+), 48 deletions(-)
- create mode 100644 pkgs/by-name/fc/fcitx5-lua/package.nix
- delete mode 100644 pkgs/tools/inputmethods/fcitx5/fcitx5-lua.nix
-
-diff --git a/pkgs/by-name/fc/fcitx5-lua/package.nix b/pkgs/by-name/fc/fcitx5-lua/package.nix
-new file mode 100644
-index 000000000000..9b3ffe06eff8
---- /dev/null
-+++ b/pkgs/by-name/fc/fcitx5-lua/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  kdePackages,
-+  fcitx5,
-+  lua5_3,
-+  gettext,
-+}:
-+
-+let
-+  lua = lua5_3;
-+in
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "fcitx5-lua";
-+  version = "5.0.16";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "fcitx";
-+    repo = "fcitx5-lua";
-+    tag = finalAttrs.version;
-+    hash = "sha256-df0BjORGT+zx/8kg/nGPDa9MBAXpPtdfx8S5O+E31wE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    kdePackages.extra-cmake-modules
-+    gettext
-+  ];
-+
-+  buildInputs = [
-+    fcitx5
-+    lua
-+  ];
-+
-+  passthru = {
-+    extraLdLibraries = [ lua ];
-+  };
-+
-+  meta = {
-+    description = "Lua support for Fcitx 5";
-+    homepage = "https://github.com/fcitx/fcitx5-lua";
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = with lib.maintainers; [ poscat ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-lua.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-lua.nix
-deleted file mode 100644
-index 884d77a7005d..000000000000
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-lua.nix
-+++ /dev/null
-@@ -1,46 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--  pkg-config,
--  kdePackages,
--  fcitx5,
--  lua,
--  gettext,
--}:
--stdenv.mkDerivation rec {
--  pname = "fcitx5-lua";
--  version = "5.0.16";
--
--  src = fetchFromGitHub {
--    owner = "fcitx";
--    repo = pname;
--    rev = version;
--    hash = "sha256-df0BjORGT+zx/8kg/nGPDa9MBAXpPtdfx8S5O+E31wE=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    kdePackages.extra-cmake-modules
--    gettext
--  ];
--
--  buildInputs = [
--    fcitx5
--    lua
--  ];
--
--  passthru = {
--    extraLdLibraries = [ lua ];
--  };
--
--  meta = {
--    description = "Lua support for Fcitx 5";
--    homepage = "https://github.com/fcitx/fcitx5-lua";
--    license = lib.licenses.lgpl21Plus;
--    maintainers = with lib.maintainers; [ poscat ];
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 30674f248999..de79450156a3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2159,8 +2159,6 @@ with pkgs;
- 
-   Fabric = with python3Packages; toPythonApplication fabric;
- 
--  fcitx5-lua = callPackage ../tools/inputmethods/fcitx5/fcitx5-lua.nix { lua = lua5_3; };
--
-   flatpak-builder = callPackage ../development/tools/flatpak-builder {
-     binutils = binutils-unwrapped;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/529963
+base-commit: 034168e8ff7e07f82f31d273eb48ad8f64c447e9
