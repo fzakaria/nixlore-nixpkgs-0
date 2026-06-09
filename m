@@ -1,41 +1,32 @@
 From: "Ian Mitchell" <mitchell.ian.2001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] supercolliderPlugins: fix FFTW3F-INCLUDE-DIR build error
-Date: Tue, 09 Jun 2026 16:40:54 +0000
-Message-ID: <530004.patch.b0824644e880@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] supercollider: add compiler optimization flag
+Date: Tue, 09 Jun 2026 16:40:55 +0000
+Message-ID: <530004.patch.1408a20fa604@nixpkgs.nixlore.dev>
 In-Reply-To: <530004@nixpkgs.nixlore.dev>
 References: <530004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530004/commits/b0824644e8805ae6f1d6c724e0f5cd677adcac3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530004/commits/1408a20fa6041512f89ae9a5061da73056cca016
 X-GitHub-Login: pretentiousUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sc3-plugins requires the `fftw3F` (or `fftw3Float`) package, due to its
-UGens utilizing the library. Without including `fftw3Float` in the
-`buildInput` variable, sc3-plugins will not compile.
+Added a compiler optimization flag to the SuperCollider build, since it
+is not enabled by default and allows for optimizations on all platforms.
 ---
- .../interpreters/supercollider/plugins/sc3-plugins.nix          | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/interpreters/supercollider/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix b/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
-index a3203e87bc06..67614996cef1 100644
---- a/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
-+++ b/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
-@@ -6,6 +6,7 @@
-   cmake,
-   supercollider,
-   fftw,
-+  fftwFloat,
-   gitUpdater,
- }:
- 
-@@ -25,6 +26,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     supercollider
-     fftw
-+    fftwFloat  # builds without this will return an error message about no FFTW3F-INCLUDE-DIR
-   ];
+diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
+index f7689a7b25a5..bb01a4393c25 100644
+--- a/pkgs/development/interpreters/supercollider/default.nix
++++ b/pkgs/development/interpreters/supercollider/default.nix
+@@ -74,6 +74,7 @@ stdenv.mkDerivation rec {
  
    cmakeFlags = [
+     "-DSC_WII=OFF"
++    "-DCMAKE_BUILD_TYPE=Release"
+     "-DSC_EL=${if useSCEL then "ON" else "OFF"}"
+     (lib.cmakeBool "SC_USE_QTWEBENGINE" true)
+   ];
