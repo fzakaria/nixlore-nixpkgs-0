@@ -1,39 +1,31 @@
-From: =?utf-8?q?Tim_H=C3=A4ring?= <tim.haering@gmail.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] AriaNg: fix build failure
-Date: Tue, 09 Jun 2026 16:20:32 +0000
-Message-ID: <529998.patch.3ab2bae30630@nixpkgs.nixlore.dev>
-In-Reply-To: <529998@nixpkgs.nixlore.dev>
-References: <529998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 3.20.2 -> 4.2.0
+Date: Tue, 09 Jun 2026 16:23:12 +0000
+Message-ID: <529963.c4661783091@nixpkgs.nixlore.dev>
+In-Reply-To: <529963@nixpkgs.nixlore.dev>
+References: <529963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529998/commits/3ab2bae306302376b3d49f6bb9feb0bcde3bb9a7
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529963#issuecomment-4661783091
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/ariang/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/ariang/package.nix b/pkgs/by-name/ar/ariang/package.nix
-index 45ec0b597869..5979df1dd350 100644
---- a/pkgs/by-name/ar/ariang/package.nix
-+++ b/pkgs/by-name/ar/ariang/package.nix
-@@ -6,6 +6,7 @@
-   imagemagick,
-   xdg-utils,
-   makeDesktopItem,
-+  nodejs_22,
- }:
- 
- buildNpmPackage rec {
-@@ -28,6 +29,8 @@ buildNpmPackage rec {
-     imagemagick
-   ];
- 
-+  nodejs = nodejs_22;
-+
-   installPhase = ''
-     runHook preInstall
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529963`
+Commit: `f5fc776cc48c3920500f47758a1cb5cd3140c62d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- airlift
+- chart-testing
+- fluvio
+- holos
+- kubernetes-helm
