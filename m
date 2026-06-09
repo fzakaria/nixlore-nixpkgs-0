@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/clash-verge: relax `checkReversePath` in TUN mode
-Date: Mon, 08 Jun 2026 22:16:21 +0000
-Message-ID: <517118.r4453802453@nixpkgs.nixlore.dev>
-In-Reply-To: <517118@nixpkgs.nixlore.dev>
-References: <517118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.redis-om: 0.3.5 -> 1.1.0
+Date: Tue, 09 Jun 2026 00:46:34 +0000
+Message-ID: <517341.rc3377171249@nixpkgs.nixlore.dev>
+In-Reply-To: <517341.rc3374036524@nixpkgs.nixlore.dev>
+References: <517341@nixpkgs.nixlore.dev> <517341.rc3374036524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517118#pullrequestreview-4453802453
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517341#discussion_r3377171249
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/redis-om/dont-use-ruff.patch b/pkgs/development/python-modules/redis-om/dont-use-ruff.patch
+> @@ -0,0 +1,16 @@
+> [...]
+> ++++ b/make_sync.py
+> +@@ -150,11 +150,6 @@ def main():
+> +         with open(redisvl_file, "w") as f:
+> +             f.write(content)
+> + 
+> +-    # Ensure generated sync code is formatter-clean for CI lint checks.
+> +-    subprocess.run(
+> +-        ["ruff", "format", str(redis_om_dir), str(tests_sync_dir)],
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+But won't require touching up on the patch every other release.
