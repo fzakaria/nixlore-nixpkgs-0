@@ -1,27 +1,27 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prototools: init at 0.2.0
-Date: Tue, 09 Jun 2026 05:30:10 +0000
-Message-ID: <525997.rc3378135127@nixpkgs.nixlore.dev>
-In-Reply-To: <525997.rc3378078746@nixpkgs.nixlore.dev>
-References: <525997@nixpkgs.nixlore.dev> <525997.rc3378078746@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 05:36:18 +0000
+Message-ID: <525997.rc3378155716@nixpkgs.nixlore.dev>
+In-Reply-To: <525997.r4455571446@nixpkgs.nixlore.dev>
+References: <525997@nixpkgs.nixlore.dev> <525997.r4455571446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3378135127
-X-GitHub-Login: douzebis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3378155716
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/prototext-codec/default.nix b/pkgs/development/python-modules/prototext-codec/default.nix
-> @@ -0,0 +1,95 @@
+> diff --git a/pkgs/by-name/pr/prototools/make-dist-info.nix b/pkgs/by-name/pr/prototools/make-dist-info.nix
+> @@ -0,0 +1,14 @@
 > [...]
-> +       "$site/prototext_codec_lib/"
-> +    cp prototext-pyo3/prototext_codec_lib/__init__.py \
-> +       "$site/prototext_codec_lib/"
+> +  version,
+> +}:
 > +
-> +    # Install minimal .dist-info so importlib.metadata can find the package.
-> +    distinfo="$site/prototext_codec_lib-${version}.dist-info"
-> +    mkdir -p "$distinfo"
-> +    cp ${distInfoMetadata} "$distinfo/METADATA"
+> +writeText "${pname}-METADATA" ''
+> +  Metadata-Version: 2.1
+> +  Name: ${pname}
+> +  Version: ${version}
+> +''
 
-Fixed.
+The METADATA content lines are indented, which makes them start with leading whitespace. In core metadata (RFC822-like) format, leading whitespace indicates a continuation line; this can make the file invalid/unparseable by tooling like importlib.metadata. Remove the leading spaces so headers begin in column 0.
