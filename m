@@ -1,54 +1,30 @@
-From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
+From: "Zain Kergaye" <zain@zkergaye.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] syncthing: 2.0.15 -> 2.1.0
-Date: Tue, 09 Jun 2026 02:23:06 +0000
-Message-ID: <529739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] syncthing: add zainkergaye as maintainer
+Date: Tue, 09 Jun 2026 02:23:07 +0000
+Message-ID: <529739.patch.0c1890a8006f@nixpkgs.nixlore.dev>
+In-Reply-To: <529739@nixpkgs.nixlore.dev>
+References: <529739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529739/commits/0c1890a8006f3cd0346112399603eb769b866fcf
 X-GitHub-Login: ZainKergaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #524689
-
-[Changelog](https://github.com/syncthing/syncthing/releases/tag/v2.1.0)
-
-Tested and no build errors
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529739
-base-commit: 6fc80f3eb7f1b098192fad71cfd83b24aa914b53
+ pkgs/by-name/sy/syncthing/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/sy/syncthing/package.nix b/pkgs/by-name/sy/syncthing/package.nix
+index de32f29866a9..307b47bdb918 100644
+--- a/pkgs/by-name/sy/syncthing/package.nix
++++ b/pkgs/by-name/sy/syncthing/package.nix
+@@ -119,6 +119,7 @@ buildGoModule (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       joko
+       peterhoeg
++      zainkergaye
+     ];
+     mainProgram = target;
+     platforms = lib.platforms.unix;
