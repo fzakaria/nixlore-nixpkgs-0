@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] usbmuxd: 1.1.1+date=2023-05-05 -> 1.1.1+date=2025-12-06
-Date: Tue, 09 Jun 2026 17:51:59 +0000
-Message-ID: <468076.c4662490040@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 17:52:14 +0000
+Message-ID: <468076.c4662492348@nixpkgs.nixlore.dev>
 In-Reply-To: <468076@nixpkgs.nixlore.dev>
 References: <468076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468076#issuecomment-4662490040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468076#issuecomment-4662492348
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
