@@ -1,51 +1,15 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] xen: patch with XSA-494
-Date: Tue, 09 Jun 2026 12:58:56 +0000
-Message-ID: <529926.patch.c8ec62ac3940@nixpkgs.nixlore.dev>
-In-Reply-To: <529926@nixpkgs.nixlore.dev>
-References: <529926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 26.5.1.882-stable -> 26.5.2.39-stable
+Date: Tue, 09 Jun 2026 12:59:29 +0000
+Message-ID: <529726.merged.1781009969@nixpkgs.nixlore.dev>
+In-Reply-To: <529726@nixpkgs.nixlore.dev>
+References: <529726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529926/commits/c8ec62ac39407e46ff9c97a28983455dce1837ad
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529726
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-            Xen Security Advisory CVE-2026-42488 / XSA-494
-                               version 3
-
-                   x86: mismatched mapcache metadata
-
-Some shadow paging errors paths will switch the page-tables without
-updating the currently running vCPU reference.  This causes a mismatch
-between the loaded page-tables and the mapcache metadata which can lead
-to corruption of the mapcache.
-
-Privilege escalation, Denial of Service (DoS) affecting the entire host,
-and information leaks.
-
-https://xenbits.xen.org/xsa/advisory-494.html
-
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
----
- pkgs/by-name/xe/xen/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index 7dff5b98e7a7..ed25d4d3e2df 100644
---- a/pkgs/by-name/xe/xen/package.nix
-+++ b/pkgs/by-name/xe/xen/package.nix
-@@ -318,6 +318,12 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-6pGjjPjalw6TY0n9TInE3nCXNmt6BUxwy1r1xf55U7k=";
-     })
- 
-+    # XSA #494
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa494-4.20.patch";
-+      hash = "sha256-ns0s++J2adUD/HWuMiYad/g3MITs+twlMnkpFnP7T0w=";
-+    })
-+
-     # patch `libxl` to search for `qemu-system-i386` properly. (Before 4.21)
-     (fetchpatch {
-       url = "https://github.com/xen-project/xen/commit/f6281291704aa356489f4bd927cc7348a920bd01.diff?full_index=1";
+Merged into master as a6d914805c364052e52531c2c6a80b270710a507.
