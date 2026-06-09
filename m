@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.losant-rest: 2.1.4 -> 2.2.0
-Date: Tue, 09 Jun 2026 20:29:53 +0000
-Message-ID: <529841.merged.1781036993@nixpkgs.nixlore.dev>
-In-Reply-To: <529841@nixpkgs.nixlore.dev>
-References: <529841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] netboxPlugins: migrate to finalAttrs
+Date: Tue, 09 Jun 2026 20:30:01 +0000
+Message-ID: <529981.r4462226095@nixpkgs.nixlore.dev>
+In-Reply-To: <529981@nixpkgs.nixlore.dev>
+References: <529981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529841
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529981#pullrequestreview-4462226095
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce147d013fd36598d981bfe4281abef4d7599035.
+Approved.
+
+Reviewed-by: Chaostheorie <Chaostheorie@users.noreply.github.com>
