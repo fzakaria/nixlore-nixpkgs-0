@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin-unwrapped: 151.0.3 -> 151.0.4
-Date: Tue, 09 Jun 2026 18:06:46 +0000
-Message-ID: <529797.closed.1781028406@nixpkgs.nixlore.dev>
-In-Reply-To: <529797@nixpkgs.nixlore.dev>
-References: <529797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cppcheck: 2.18.3 -> 2.21.0
+Date: Tue, 09 Jun 2026 18:07:09 +0000
+Message-ID: <529946.merged.1781028429@nixpkgs.nixlore.dev>
+In-Reply-To: <529946@nixpkgs.nixlore.dev>
+References: <529946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529797
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529946
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 371002e3d23bdd3594016011f835e71fcfcce463.
