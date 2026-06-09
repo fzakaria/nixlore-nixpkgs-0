@@ -1,41 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] gitlab-ci-ls: 1.3.2 -> 1.3.3
-Date: Tue, 09 Jun 2026 00:30:27 +0000
-Message-ID: <529715.patch.701b0dc0af18@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] apko: 1.2.15 -> 1.2.16
+Date: Tue, 09 Jun 2026 00:30:28 +0000
+Message-ID: <529715.patch.74af247618ca@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/701b0dc0af1858aeadb4e0a16fc998bbe79c2707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/74af247618ca5a73b973c279d73b654015839f41
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gitlab-ci-ls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ap/apko/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitlab-ci-ls/package.nix b/pkgs/by-name/gi/gitlab-ci-ls/package.nix
-index ac939c38bc36..98fb458854af 100644
---- a/pkgs/by-name/gi/gitlab-ci-ls/package.nix
-+++ b/pkgs/by-name/gi/gitlab-ci-ls/package.nix
-@@ -8,15 +8,15 @@
+diff --git a/pkgs/by-name/ap/apko/package.nix b/pkgs/by-name/ap/apko/package.nix
+index 978c9f35a0ee..ba7921c90dc8 100644
+--- a/pkgs/by-name/ap/apko/package.nix
++++ b/pkgs/by-name/ap/apko/package.nix
+@@ -11,13 +11,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gitlab-ci-ls";
--  version = "1.3.2";
-+  version = "1.3.3";
+ buildGoModule (finalAttrs: {
+   pname = "apko";
+-  version = "1.2.15";
++  version = "1.2.16";
+ 
    src = fetchFromGitHub {
-     owner = "alesbrelih";
-     repo = "gitlab-ci-ls";
-     rev = "${finalAttrs.version}";
--    hash = "sha256-b//Yi+7jOQv+pHyeS/t3OSBMCZZ34sP8xXCNivlShYQ=";
-+    hash = "sha256-VA1y24JObxUcY8BPq9xtbajBrFlcq5H1wi8j7jQtsY4=";
-   };
- 
--  cargoHash = "sha256-BCV5LU8cVf40vCQCN56dlWiyvfvwF4nPUcLb+mOfsok=";
-+  cargoHash = "sha256-SNc2mgfUaKYGsIDnpigMciO/l8EavlCbE8gCUSdj7aA=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ];
+     owner = "chainguard-dev";
+     repo = "apko";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/Y5JqCCqbP+5Of4K6+Bdag9lLKiY/SJiz6x3W6gQnDE=";
++    hash = "sha256-RsUoolJ2WOs3wpQilAs6RfpR3YzOhzTvDaxuweErIKs=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
