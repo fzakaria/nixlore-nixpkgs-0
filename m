@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] ananicy-rules-cachyos: 0-unstable-2026-05-28 -> 0-unstable-2026-06-03
-Date: Tue, 09 Jun 2026 00:30:24 +0000
-Message-ID: <529715.patch.5ad53b75634f@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] click: modernize
+Date: Tue, 09 Jun 2026 00:30:25 +0000
+Message-ID: <529715.patch.0912db200d9b@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/5ad53b75634fbc0c8d01f1334c9bc339ceccde8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/0912db200d9b8127cc79af3fb39bdcb76a696dde
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/an/ananicy-rules-cachyos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/cl/click/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-index adc7bfa4b3ef..b3d263bd6fc8 100644
---- a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-+++ b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/cl/click/package.nix b/pkgs/by-name/cl/click/package.nix
+index 8002635fc937..15f231edc31f 100644
+--- a/pkgs/by-name/cl/click/package.nix
++++ b/pkgs/by-name/cl/click/package.nix
+@@ -5,16 +5,19 @@
+   stdenv,
+   pkg-config,
+   openssl,
++  versionCheckHook,
+ }:
  
- stdenvNoCC.mkDerivation {
-   pname = "ananicy-rules-cachyos";
--  version = "0-unstable-2026-05-28";
-+  version = "0-unstable-2026-06-03";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "click";
+   version = "0.6.3";
  
++  __structuredAttrs = true;
++
    src = fetchFromGitHub {
-     owner = "CachyOS";
-     repo = "ananicy-rules";
--    rev = "b556fc67b4a648000d0b11092115dd83a3023254";
--    hash = "sha256-cNOY3yqZKYwPkz3EiybuW3e8AomO/pD+SJVFHhUGoSI=";
-+    rev = "422e807d3376dc9d07e7acfa82b62b5d62275486";
-+    hash = "sha256-wDlAbb9O0I7WXsvQ+xLBPRt+haKJjvCJR56TGRC9auA=";
+     owner = "databricks";
+     repo = "click";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-tYSbyDipZg6Qj/CWk1QVUT5AG8ncTt+5V1+ekpmsKXA=";
    };
  
-   dontConfigure = true;
+@@ -24,15 +27,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   meta = {
+     description = "Command Line Interactive Controller for Kubernetes";
+     homepage = "https://github.com/databricks/click";
+     license = [ lib.licenses.asl20 ];
+     maintainers = [ lib.maintainers.mbode ];
+-    platforms = [
+-      "x86_64-linux"
+-      "x86_64-darwin"
+-    ];
+     mainProgram = "click";
+   };
+ })
