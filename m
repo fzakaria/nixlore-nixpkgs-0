@@ -1,55 +1,15 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newsflash: add missing glycin dependencies
-Date: Tue, 09 Jun 2026 22:13:48 +0000
-Message-ID: <530114.patch.873d65af3632@nixpkgs.nixlore.dev>
-In-Reply-To: <530114@nixpkgs.nixlore.dev>
-References: <530114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] ci: update pinned; ci/update-pinned.sh: 2 misc improvements
+Date: Tue, 09 Jun 2026 22:14:25 +0000
+Message-ID: <530101.merged.1781043265@nixpkgs.nixlore.dev>
+In-Reply-To: <530101@nixpkgs.nixlore.dev>
+References: <530101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530114/commits/873d65af3632bd2f97798b7003c3fe7aa742efe0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530101
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0b5777bfcbd93b5d162406277499547a46daff66)
----
- pkgs/by-name/ne/newsflash/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/ne/newsflash/package.nix b/pkgs/by-name/ne/newsflash/package.nix
-index 8cc89ada545e..0398d5db457f 100644
---- a/pkgs/by-name/ne/newsflash/package.nix
-+++ b/pkgs/by-name/ne/newsflash/package.nix
-@@ -13,9 +13,11 @@
-   wrapGAppsHook4,
-   gdk-pixbuf,
-   clapper-unwrapped,
-+  glycin-loaders,
-   gtk4,
-   gtksourceview5,
-   libadwaita,
-+  libglycin,
-   libseccomp,
-   libxml2,
-   openssl,
-@@ -57,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-     blueprint-compiler
-     cargo
-     desktop-file-utils
-+    libglycin.patchVendorHook
-     meson
-     ninja
-     pkg-config
-@@ -71,9 +74,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     clapper-unwrapped
-+    glycin-loaders
-     gtk4
-     gtksourceview5
-     libadwaita
-+    libglycin
-     libseccomp
-     libxml2
-     openssl
+Merged into release-25.11 as 600b1d93dc6a55060c2d3ac4afad034d29b095aa.
