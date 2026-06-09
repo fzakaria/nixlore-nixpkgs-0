@@ -1,15 +1,19 @@
-From: "Chaddai" <Chaddai@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texstudio: 4.9.3 -> 4.9.5
-Date: Tue, 09 Jun 2026 18:20:10 +0000
-Message-ID: <529979.c4662715218@nixpkgs.nixlore.dev>
-In-Reply-To: <529979@nixpkgs.nixlore.dev>
-References: <529979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meshtastic: 2.7.8 -> 2.7.9
+Date: Tue, 09 Jun 2026 18:21:42 +0000
+Message-ID: <529917.r4461334774@nixpkgs.nixlore.dev>
+In-Reply-To: <529917@nixpkgs.nixlore.dev>
+References: <529917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529979#issuecomment-4662715218
-X-GitHub-Login: Chaddai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529917#pullrequestreview-4461334774
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
