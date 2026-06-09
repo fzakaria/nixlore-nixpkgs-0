@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] hwinfo: 25.3 -> 25.4
-Date: Tue, 09 Jun 2026 00:30:19 +0000
-Message-ID: <529715.patch.25b84054862b@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] mas: modernize
+Date: Tue, 09 Jun 2026 00:30:20 +0000
+Message-ID: <529715.patch.f08af271bcce@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/25b84054862b88d0cc8a2aa4e9cca5fe7dbab9a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/f08af271bcce93714f01c4f737cfcec5f7de2c61
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/hw/hwinfo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ma/mas/package.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/hw/hwinfo/package.nix b/pkgs/by-name/hw/hwinfo/package.nix
-index 832ff5c985ec..9402505a2df6 100644
---- a/pkgs/by-name/hw/hwinfo/package.nix
-+++ b/pkgs/by-name/hw/hwinfo/package.nix
-@@ -20,13 +20,13 @@
+diff --git a/pkgs/by-name/ma/mas/package.nix b/pkgs/by-name/ma/mas/package.nix
+index cd9a73a192be..b9014aa454c1 100644
+--- a/pkgs/by-name/ma/mas/package.nix
++++ b/pkgs/by-name/ma/mas/package.nix
+@@ -5,13 +5,14 @@
+   installShellFiles,
+   libarchive,
+   p7zip,
+-  testers,
+-  mas,
++  versionCheckHook,
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "mas";
+   version = "6.0.1";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hwinfo";
--  version = "25.3";
-+  version = "25.4";
++  __structuredAttrs = true;
++
+   src =
+     let
+       # nix store prefetch-file https://github.com/mas-cli/mas/releases/download/v$VERSION/mas-$VERSION-$ARCH.pkg
+@@ -65,12 +66,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
-   src = fetchFromGitHub {
-     owner = "opensuse";
-     repo = "hwinfo";
-     rev = finalAttrs.version;
--    hash = "sha256-lc+x81aPbfoAV8YXH77r+BBERUFbv4stSPq3U36HXAI=";
-+    hash = "sha256-XFb87IuFXYmFnlrjinz7Q+FhoRtpdToW9tos3pFzQYE=";
-   };
+-  passthru.tests = {
+-    version = testers.testVersion {
+-      package = mas;
+-      command = "mas version";
+-    };
+-  };
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
  
-   nativeBuildInputs = [
+   meta = {
+     description = "Mac App Store command line interface";
