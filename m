@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dannyfaris" <dannyfaris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-26.05 iteration 1 - 2026-06-06
-Date: Tue, 09 Jun 2026 01:54:45 +0000
-Message-ID: <528906.c4655289159@nixpkgs.nixlore.dev>
-In-Reply-To: <528906@nixpkgs.nixlore.dev>
-References: <528906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] clipse: 1.1.0 -> 1.2.1, add maintainer magicquark, modernise
+Date: Tue, 09 Jun 2026 05:22:58 +0000
+Message-ID: <528630.c4656399442@nixpkgs.nixlore.dev>
+In-Reply-To: <528630@nixpkgs.nixlore.dev>
+References: <528630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528906#issuecomment-4655289159
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528630#issuecomment-4656399442
+X-GitHub-Login: dannyfaris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+fwiw tested on x86_64-linux (NixOS). Ran `nixpkgs-review pr 528630` - both packages built cleanly.
 
-https://discourse.nixos.org/t/security-fixes-should-bypass-staging-unbound-cve-batch-as-a-case-study/78147/1
+I also ran the resulting binaries:
+1. **clipse (wayland default)** - CGO-free static binary; `clipse -v` → v1.2.1; `--help` lists the expected flags
+2. **clipse-x11** - upstream `go test ./...` passes during build; `clipse -v` → v1.2.1; dynamically links `libX11`/`libXtst`/`libXi`, confirming the robotgo path works
