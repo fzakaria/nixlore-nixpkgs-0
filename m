@@ -1,34 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] linux_6_18: 6.18.34 -> 6.18.35
-Date: Tue, 09 Jun 2026 12:01:43 +0000
-Message-ID: <529902.patch.7d2253212027@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] linux_6_12: 6.12.92 -> 6.12.93
+Date: Tue, 09 Jun 2026 12:01:44 +0000
+Message-ID: <529902.patch.30097c53f5ca@nixpkgs.nixlore.dev>
 In-Reply-To: <529902@nixpkgs.nixlore.dev>
 References: <529902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529902/commits/7d2253212027d99f306432a31d126f90960e6a9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529902/commits/30097c53f5ca2b5f2ad0cbc4e3ff6125e374a3fd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4e8d7d7406b6870487a607098edf53714a31773f)
+(cherry picked from commit 0088fcded687d698e958628a979f93914ad65944)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 0113d950448b..7830ae610cdd 100644
+index 7830ae610cdd..a44bc74bacac 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -30,8 +30,8 @@
+@@ -25,8 +25,8 @@
+         "lts": true
+     },
+     "6.12": {
+-        "version": "6.12.92",
+-        "hash": "sha256:0gly5wld3x8l0f3zk9pspsw1q2d7zbjbx4c2ndb49b1wvfvpdqqg",
++        "version": "6.12.93",
++        "hash": "sha256:18sg154hqw8l98pfim2hjm1y604h5dwn9gj3gyncas8bgjl4h9j9",
          "lts": true
      },
      "6.18": {
--        "version": "6.18.34",
--        "hash": "sha256:0q6palsvwx0gnisjr658hlngfpvyzv0k5q4pvdk23122zcr4f334",
-+        "version": "6.18.35",
-+        "hash": "sha256:0dpjprjzc4w44kw49jcgx1ffrm6gxn2gsnsz3hhmw4hr4a9h51pp",
-         "lts": true
-     },
-     "7.0": {
