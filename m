@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bootspec: remove enable option
-Date: Tue, 09 Jun 2026 20:44:01 +0000
-Message-ID: <530066.c4663847374@nixpkgs.nixlore.dev>
-In-Reply-To: <530066@nixpkgs.nixlore.dev>
-References: <530066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termscp: 1.0.0 -> 1.1.1
+Date: Tue, 09 Jun 2026 20:45:56 +0000
+Message-ID: <530069.merged.1781037956@nixpkgs.nixlore.dev>
+In-Reply-To: <530069@nixpkgs.nixlore.dev>
+References: <530069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530066#issuecomment-4663847374
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530069
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Woohoo!!
+Merged into master as dc2cebee1eb25f1bed8dd4170ce6cd5d8ec82ef6.
