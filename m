@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent-enhanced-nox: 5.1.3.10 -> 5.2.1.10
-Date: Tue, 09 Jun 2026 15:55:17 +0000
-Message-ID: <526472.c4661565865@nixpkgs.nixlore.dev>
-In-Reply-To: <526472@nixpkgs.nixlore.dev>
-References: <526472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dateutils: fix build errors
+Date: Tue, 09 Jun 2026 18:28:25 +0000
+Message-ID: <526257.r4461373032@nixpkgs.nixlore.dev>
+In-Reply-To: <526257@nixpkgs.nixlore.dev>
+References: <526257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526472#issuecomment-4661565865
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526257#pullrequestreview-4461373032
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7048
+Thank you for working with upstream to patch this!
+
+Reviewed-by: paperdigits <paperdigits@users.noreply.github.com>
