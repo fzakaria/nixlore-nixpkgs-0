@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flake-checker: 0.2.11 -> 0.2.13
-Date: Tue, 09 Jun 2026 10:10:35 +0000
-Message-ID: <525396.c4658705966@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 10:10:37 +0000
+Message-ID: <525396.c4658706236@nixpkgs.nixlore.dev>
 In-Reply-To: <525396@nixpkgs.nixlore.dev>
 References: <525396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525396#issuecomment-4658705966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525396#issuecomment-4658706236
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
