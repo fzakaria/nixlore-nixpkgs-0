@@ -1,27 +1,25 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clamav: 1.4.3 -> 1.5.2
-Date: Tue, 09 Jun 2026 21:25:40 +0000
-Message-ID: <525764.rc3383948451@nixpkgs.nixlore.dev>
-In-Reply-To: <525764.patch.cc7a42a1f7b8@nixpkgs.nixlore.dev>
-References: <525764@nixpkgs.nixlore.dev> <525764.patch.cc7a42a1f7b8@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 21:27:19 +0000
+Message-ID: <525764.r4462573851@nixpkgs.nixlore.dev>
+In-Reply-To: <525764@nixpkgs.nixlore.dev>
+References: <525764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525764#discussion_r3383948451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525764#pullrequestreview-4462573851
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clamav/package.nix b/pkgs/by-name/cl/clamav/package.nix
-> @@ -67,11 +67,11 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    "-DCVD_CERTS_DIRECTORY=${placeholder "out"}/share/clamav/certs"
->    ];
->  
-> -  # Seems to only fail on x86_64-darwin with sandboxing
-> -  doCheck = !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64);
-> -  __darwinAllowLocalNetworking = true;
-> +  # Fails on darwin with sandboxing
-> +  doCheck = !(stdenv.hostPlatform.isDarwin);
+Approved.
 
-Darwin isn't built sandboxed on the builders so keeping tests on should be fine.
+blog: https://blog.clamav.net/
+changelog: https://github.com/Cisco-Talos/clamav/releases/tag/clamav-1.5.2
+diff: https://github.com/Cisco-Talos/clamav/compare/clamav-1.4.3...clamav-1.5.2
+
+Changes LGTM.
+
+Presumably fixes https://www.cve.org/CVERecord?id=CVE-2026-20031? We should probably backport `1.4.4` for `25.11`.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
