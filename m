@@ -1,55 +1,40 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] meshtastic-web: pnpm_9 -> pnpm_10
-Date: Tue, 09 Jun 2026 16:11:55 +0000
-Message-ID: <529994.patch.9984cc19a123@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] offlineimap: 8.0.2 -> 8.0.3
+Date: Tue, 09 Jun 2026 16:11:56 +0000
+Message-ID: <529994.patch.938ee4c22d55@nixpkgs.nixlore.dev>
 In-Reply-To: <529994@nixpkgs.nixlore.dev>
 References: <529994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/9984cc19a123cc5c750c133227466b313a4bc776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/938ee4c22d5569f8f710a07b090a4eeafc99e68a
 X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/OfflineIMAP/offlineimap3/blob/v8.0.3/Changelog.md#offlineimap-v803-2026-06-08
 ---
- pkgs/by-name/me/meshtastic-web/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/of/offlineimap/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/me/meshtastic-web/package.nix b/pkgs/by-name/me/meshtastic-web/package.nix
-index 7d956162ec67..e9a2cfed3289 100644
---- a/pkgs/by-name/me/meshtastic-web/package.nix
-+++ b/pkgs/by-name/me/meshtastic-web/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  pnpm_9,
-+  pnpm_10,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   nodejs,
-@@ -29,19 +29,19 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmWorkspaces = [ "*" ];
-   pnpmRoot = "packages/web";
-   pnpmDeps = fetchPnpmDeps {
--    pnpm = pnpm_9;
-+    pnpm = pnpm_10;
-+    fetcherVersion = 4;
-     inherit (finalAttrs)
-       pname
-       version
-       src
-       pnpmWorkspaces
-       ;
--    fetcherVersion = 3;
--    hash = "sha256-yUdPrZAnCsxIiF++SxTm1VuVAEKIzTsp2qd/WcCPOcQ=";
-+    hash = "sha256-0o/g5FVzSGX9xtQ8DZGjakwOnPXvlA95tdD/VNymB1M=";
+diff --git a/pkgs/by-name/of/offlineimap/package.nix b/pkgs/by-name/of/offlineimap/package.nix
+index 313391fd1a14..8b4cb8634bf3 100644
+--- a/pkgs/by-name/of/offlineimap/package.nix
++++ b/pkgs/by-name/of/offlineimap/package.nix
+@@ -14,14 +14,14 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "offlineimap";
+-  version = "8.0.2";
++  version = "8.0.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "OfflineIMAP";
+     repo = "offlineimap3";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-mysvqltO4x2dD8V+FAGOnDw5lQ8bgDwXFK9n15fbUdI=";
++    hash = "sha256-JWWv3zpiKzQmG8FRFb9h+TnCyR+f7LY3SBgYlcZA+1A=";
    };
  
-   nativeBuildInputs = [
--    pnpm_9
-+    pnpm_10
-     pnpmConfigHook
-     nodejs
-   ];
+   postPatch = ''
