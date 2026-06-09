@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rmfakecloud: 0.0.29 -> 0.0.31
-Date: Tue, 09 Jun 2026 06:28:21 +0000
-Message-ID: <524309.c4656764030@nixpkgs.nixlore.dev>
-In-Reply-To: <524309@nixpkgs.nixlore.dev>
-References: <524309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-26.05] several: unify electron-builder logic
+Date: Tue, 09 Jun 2026 17:58:57 +0000
+Message-ID: <524438.r4461191415@nixpkgs.nixlore.dev>
+In-Reply-To: <524438@nixpkgs.nixlore.dev>
+References: <524438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524309#issuecomment-4656764030
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524438#pullrequestreview-4461191415
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3075
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
