@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] material-symbols: 4.0.0-unstable-2026-05-08 -> 4.0.0-unstable-2026-06-05
-Date: Tue, 09 Jun 2026 00:26:19 +0000
-Message-ID: <522325.merged.1780964779@nixpkgs.nixlore.dev>
-In-Reply-To: <522325@nixpkgs.nixlore.dev>
-References: <522325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-stage-control-headless: init at 1.30.3
+Date: Tue, 09 Jun 2026 01:05:48 +0000
+Message-ID: <522225.c4655020042@nixpkgs.nixlore.dev>
+In-Reply-To: <522225@nixpkgs.nixlore.dev>
+References: <522225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522325
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522225#issuecomment-4655020042
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05842fc53ac37054910b258963463981516a525d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7047
