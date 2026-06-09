@@ -1,15 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unityhub: Add missing dependencies for the old 2017 and 2018 releases of Unity
-Date: Tue, 09 Jun 2026 21:12:41 +0000
-Message-ID: <524422.c4664083918@nixpkgs.nixlore.dev>
-In-Reply-To: <524422@nixpkgs.nixlore.dev>
-References: <524422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs-lib/formats: Use .attrs.json where possible
+Date: Tue, 09 Jun 2026 21:33:32 +0000
+Message-ID: <524404.c4664269013@nixpkgs.nixlore.dev>
+In-Reply-To: <524404@nixpkgs.nixlore.dev>
+References: <524404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524422#issuecomment-4664083918
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524404#issuecomment-4664269013
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am pretty sure that some people will not be happy if I would merge this.
+This somehow broke my Grafana provisioning setup:
+```
+tructuredAttrs is enabled
+Traceback (most recent call last):
+  File "/nix/store/rwprw0xp9ss8r2mzd630w5kkdlqzzhyf-remarshal-0.17.1/bin/.json2yaml-wrapped", line 9, in <modul>
+    sys.exit(main())
+             ~~~~^^
+  File "/nix/store/rwprw0xp9ss8r2mzd630w5kkdlqzzhyf-remarshal-0.17.1/lib/python3.13/site-packages/remarshal.py">
+    run(sys.argv)
+    ~~~^^^^^^^^^^
+  File "/nix/store/rwprw0xp9ss8r2mzd630w5kkdlqzzhyf-remarshal-0.17.1/lib/python3.13/site-packages/remarshal.py">
+    remarshal(
+    ~~~~~~~~~^
+        args.input,
+        ^^^^^^^^^^^
+    ...<9 lines>...
+        yaml_options=args.yaml_options,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/nix/store/rwprw0xp9ss8r2mzd630w5kkdlqzzhyf-remarshal-0.17.1/lib/python3.13/site-packages/remarshal.py">
+    parsed = parsed[unwrap]
+             ~~~~~~^^^^^^^^
+KeyError: 'value'
+```
