@@ -1,50 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdeltachat: 2.51.0 -> 2.52.0
-Date: Tue, 09 Jun 2026 20:03:27 +0000
-Message-ID: <530065.patch.895b0b78999f@nixpkgs.nixlore.dev>
-In-Reply-To: <530065@nixpkgs.nixlore.dev>
-References: <530065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-workhorse: migrate to by-name
+Date: Tue, 09 Jun 2026 20:09:58 +0000
+Message-ID: <530062.c4663597891@nixpkgs.nixlore.dev>
+In-Reply-To: <530062@nixpkgs.nixlore.dev>
+References: <530062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530065/commits/895b0b78999f782e8588c70493df438c93522873
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530062#issuecomment-4663597891
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chatmail/core/compare/v2.51.0...v2.52.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/chatmail/core/blob/v2.52.0/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
+
+Command: `nixpkgs-review pr 530062`
+Commit: [`f1598ee68cc46d62024242a4da26943487ec672a`](https://github.com/NixOS/nixpkgs/commit/f1598ee68cc46d62024242a4da26943487ec672a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f1598ee68cc46d62024242a4da26943487ec672a..pull/530062/head))
+Merge: [`debf63a87720c12a6d43052db4ee5ed66cda96be`](https://github.com/NixOS/nixpkgs/commit/debf63a87720c12a6d43052db4ee5ed66cda96be)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/27232357274
+
 ---
- pkgs/by-name/li/libdeltachat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
-index 4b3149fd07c1..5357638c0418 100644
---- a/pkgs/by-name/li/libdeltachat/package.nix
-+++ b/pkgs/by-name/li/libdeltachat/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libdeltachat";
--  version = "2.51.0";
-+  version = "2.52.0";
- 
-   src = fetchFromGitHub {
-     owner = "chatmail";
-     repo = "core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OXazjp3w4NxbcTUNsyeU46erbdj27n1I7dvt+Io/AZ0=";
-+    hash = "sha256-AQo27qnHPCK6q/3+Umk6ueqkOIVBA8n4q9S5iEZ7TkM=";
-   };
- 
-   patches = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     pname = "chatmail-core";
-     inherit (finalAttrs) version src;
--    hash = "sha256-gt//65v9PF2nnX/zkZGU9hm73lfzOTmw36rbkWu9VX0=";
-+    hash = "sha256-ni8iaVPHXWhxfiBvtVzGRyPcxkbV0HiqcQCHGmAqk7s=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 1 package built:
+
+- gitlab-workhorse
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitlab-workhorse
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
