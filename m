@@ -1,15 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ollama: 0.30.5 -> 0.30.6
-Date: Tue, 09 Jun 2026 11:13:39 +0000
-Message-ID: <529880.merged.1781003619@nixpkgs.nixlore.dev>
-In-Reply-To: <529880@nixpkgs.nixlore.dev>
-References: <529880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.clintermission: migrate to pyproject
+Date: Tue, 09 Jun 2026 11:14:07 +0000
+Message-ID: <529775.r4458010102@nixpkgs.nixlore.dev>
+In-Reply-To: <529775@nixpkgs.nixlore.dev>
+References: <529775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529880
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529775#pullrequestreview-4458010102
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 76de5a98328a515ff3e38a8d515533dc732db9c4.
+Approved.
+
+Diff lgtm
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
