@@ -1,49 +1,46 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.co2signal: migrate to pyproject
-Date: Tue, 09 Jun 2026 02:08:36 +0000
-Message-ID: <529734.patch.6adc99a7af74@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.co2signal: modernize
+Date: Tue, 09 Jun 2026 02:08:37 +0000
+Message-ID: <529734.patch.1aa1d55ba512@nixpkgs.nixlore.dev>
 In-Reply-To: <529734@nixpkgs.nixlore.dev>
 References: <529734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529734/commits/6adc99a7af74812fec4ffb4faacb6b403506a316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529734/commits/1aa1d55ba512a5bba8c707f9b7f982d84822394a
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/co2signal/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/co2signal/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/co2signal/default.nix b/pkgs/development/python-modules/co2signal/default.nix
-index 147e9c6e6de8..0859b59eb820 100644
+index 0859b59eb820..3c2e674ab5ee 100644
 --- a/pkgs/development/python-modules/co2signal/default.nix
 +++ b/pkgs/development/python-modules/co2signal/default.nix
-@@ -2,13 +2,14 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
+@@ -6,13 +6,15 @@
    requests,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "co2signal";
    version = "0.4.2";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit version;
-@@ -16,7 +17,9 @@ buildPythonPackage rec {
+-    inherit version;
++    inherit (finalAttrs) version;
+     pname = "CO2Signal";
      hash = "sha256-8YdYbknLICRrZloGUZuscv5e1LIDZBcCPKZs6EMaNuo=";
    };
- 
--  propagatedBuildInputs = [ requests ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ requests ];
-   # Modules has no tests
-   doCheck = false;
- 
+@@ -31,4 +33,4 @@ buildPythonPackage rec {
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ plabadens ];
+   };
+-}
++})
