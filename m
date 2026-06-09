@@ -1,39 +1,65 @@
-From: "Ch4s3r" <patrick.lampe.dittmer@gmail.com>
+From: "oliverpool" <oliverpool@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] headroom-ai: add h2 dep for httpx http2 support
-Date: Tue, 09 Jun 2026 14:27:17 +0000
-Message-ID: <529964.patch.844e888f7784@nixpkgs.nixlore.dev>
-In-Reply-To: <529964@nixpkgs.nixlore.dev>
-References: <529964@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_vwifi_6.3-unstable-2025-02-04_=E2=86=92_7.1?=
+Date: Tue, 09 Jun 2026 14:28:20 +0000
+Message-ID: <529965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529964/commits/844e888f7784b288c2411c53113f217cfcc8e267
-X-GitHub-Login: Ch4s3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529965
+X-GitHub-Login: oliverpool
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
----
- pkgs/development/python-modules/headroom/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/headroom/default.nix b/pkgs/development/python-modules/headroom/default.nix
-index f15354ef8d50..3cb239a51cab 100644
---- a/pkgs/development/python-modules/headroom/default.nix
-+++ b/pkgs/development/python-modules/headroom/default.nix
-@@ -13,6 +13,7 @@
-   # dependencies
-   click,
-   fastapi,
-+  h2,
-   httpx,
-   litellm,
-   opentelemetry-api,
-@@ -70,6 +71,7 @@ buildPythonPackage (finalAttrs: {
-     ast-grep-cli
-     click
-     fastapi
-+    h2
-     httpx
-     litellm
-     opentelemetry-api
+- Unstable (26.11)
+
+### Package name
+
+vwifi
+
+### Upstream version
+
+7.1
+
+### Nixpkgs version
+
+6.3-unstable-2025-02-04
+
+### Changelog
+
+https://github.com/Raizo62/vwifi/releases
+
+### Additional context
+
+v7.0 dropped the Makefile, so I think:
+- the `patches` can be dropped
+- more tools are needed for building: `nativeBuildInputs = [ pkg-config cmake gnumake ]`
+
+Tested locally, it seems to work fine with the changes made above.
+
+### Notify maintainers
+
+@asappia
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/529965
