@@ -1,15 +1,17 @@
-From: "behrangsa" <behrangsa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: J: fails to launch on x64
-Date: Tue, 09 Jun 2026 00:09:56 +0000
-Message-ID: <527824.c4654688045@nixpkgs.nixlore.dev>
-In-Reply-To: <527824@nixpkgs.nixlore.dev>
-References: <527824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nebula-de-esser: init at 3.2.0
+Date: Tue, 09 Jun 2026 01:05:46 +0000
+Message-ID: <527579.c4655019948@nixpkgs.nixlore.dev>
+In-Reply-To: <527579@nixpkgs.nixlore.dev>
+References: <527579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527824#issuecomment-4654688045
-X-GitHub-Login: behrangsa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527579#issuecomment-4655019948
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I saw both paths in the source code. If one doesn't exist, it falls back to the next one.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7047
