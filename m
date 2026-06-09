@@ -1,42 +1,30 @@
 From: "euxane" <euxane.trangirard@euxane.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rmfakecloud: remove euxane from maintainers
-Date: Tue, 09 Jun 2026 05:10:19 +0000
-Message-ID: <529771.patch.17118eb1d513@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/rmfakecloud: add martinetd as maintainer
+Date: Tue, 09 Jun 2026 05:10:20 +0000
+Message-ID: <529771.patch.d1faf06ac270@nixpkgs.nixlore.dev>
 In-Reply-To: <529771@nixpkgs.nixlore.dev>
 References: <529771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529771/commits/17118eb1d51324110802ff6dd489e32290f80979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529771/commits/d1faf06ac27095da913eb7271cf84ab23dfa23a7
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+From: https://github.com/NixOS/nixpkgs/pull/529771#discussion_r3378389488
 ---
  nixos/modules/services/misc/rmfakecloud.nix | 2 +-
- pkgs/by-name/rm/rmfakecloud/package.nix     | 1 -
- 2 files changed, 1 insertion(+), 2 deletions(-)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/misc/rmfakecloud.nix b/nixos/modules/services/misc/rmfakecloud.nix
-index 674309ddbf45..f04fcc35de6b 100644
+index f04fcc35de6b..6cfe5693cc82 100644
 --- a/nixos/modules/services/misc/rmfakecloud.nix
 +++ b/nixos/modules/services/misc/rmfakecloud.nix
 @@ -146,5 +146,5 @@ in
      };
    };
  
--  meta.maintainers = with lib.maintainers; [ euxane ];
-+  meta.maintainers = with lib.maintainers; [ ];
+-  meta.maintainers = with lib.maintainers; [ ];
++  meta.maintainers = with lib.maintainers; [ martinetd ];
  }
-diff --git a/pkgs/by-name/rm/rmfakecloud/package.nix b/pkgs/by-name/rm/rmfakecloud/package.nix
-index 821484bbd4fc..ed0a7f21170c 100644
---- a/pkgs/by-name/rm/rmfakecloud/package.nix
-+++ b/pkgs/by-name/rm/rmfakecloud/package.nix
-@@ -70,7 +70,6 @@ buildGoModule rec {
-     homepage = "https://ddvk.github.io/rmfakecloud/";
-     license = lib.licenses.agpl3Only;
-     maintainers = with lib.maintainers; [
--      euxane
-       martinetd
-     ];
-     mainProgram = "rmfakecloud";
