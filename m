@@ -1,32 +1,23 @@
-From: "Ephemeral" <ephemeral.those316@slmails.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charm-freeze: exclude test/input package
-Date: Tue, 09 Jun 2026 15:42:29 +0000
-Message-ID: <529984.patch.4b6bedb169e5@nixpkgs.nixlore.dev>
-In-Reply-To: <529984@nixpkgs.nixlore.dev>
-References: <529984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cups: Adopt package and modernize --replace usage
+Date: Tue, 09 Jun 2026 15:43:44 +0000
+Message-ID: <529745.r4460227736@nixpkgs.nixlore.dev>
+In-Reply-To: <529745@nixpkgs.nixlore.dev>
+References: <529745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529984/commits/4b6bedb169e578c89f73cbdf4d7a8cadf42d4733
-X-GitHub-Login: Nadim147c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529745#pullrequestreview-4460227736
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prevent the test `input` binary from being added to $out/bin
----
- pkgs/by-name/ch/charm-freeze/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/by-name/ch/charm-freeze/package.nix b/pkgs/by-name/ch/charm-freeze/package.nix
-index 5ce7e0d1a319..e9ff10c34681 100644
---- a/pkgs/by-name/ch/charm-freeze/package.nix
-+++ b/pkgs/by-name/ch/charm-freeze/package.nix
-@@ -23,6 +23,8 @@ buildGoModule (finalAttrs: {
-     "-X=main.Version=${finalAttrs.version}"
-   ];
- 
-+  excludedPackages = [ "test/input" ];
-+
-   meta = {
-     description = "Tool to generate images of code and terminal output";
-     mainProgram = "freeze";
+Thanks for adopting `cups`!
+
+Looks good to me.  Particularly, the `--replace-quiet` in the for loop seems justified.
+
+I tested a bit, after cherry-picking [the commit](https://github.com/NixOS/nixpkgs/pull/529745/commits/ceb2edc075b534083c8ed7fe2c534fcbfb2d233f) onto [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/a799d3e3886da994fa307f817a6bc705ae538eeb): printing works: cups calls printer filters and backends as expected. (I didn't print on real printer hardware, but verified that backends are invoked and data is delivered to them.)
+
+[*Commit conventions* ask to "Create one commit for each logical unit"](https://github.com/NixOS/nixpkgs/blob/a799d3e3886da994fa307f817a6bc705ae538eeb/CONTRIBUTING.md#commit-conventions), so I suggest to split the pull request into two commits: one for package adoption, one to modernize `--replace` usage.
