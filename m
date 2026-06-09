@@ -1,15 +1,16 @@
-From: "BerriJ" <BerriJ@users.noreply.github.com>
+From: "ewok" <ewok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/beszel.agent: fix GPU monitoring, expose SKIP_GPU and GPU_COLLECTOR
-Date: Tue, 09 Jun 2026 16:58:26 +0000
-Message-ID: <508090.c4662043614@nixpkgs.nixlore.dev>
-In-Reply-To: <508090@nixpkgs.nixlore.dev>
-References: <508090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] enpass: Updater fix.
+Date: Tue, 09 Jun 2026 17:34:14 +0000
+Message-ID: <508183.c4662343172@nixpkgs.nixlore.dev>
+In-Reply-To: <508183@nixpkgs.nixlore.dev>
+References: <508183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508090#issuecomment-4662043614
-X-GitHub-Login: BerriJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508183#issuecomment-4662343172
+X-GitHub-Login: ewok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news here? Would be nice if we could get this merged.
+Hi! I apologize for the delay. I had trouble finding an x86 PC.
+I was able to build the package successfully from the PR, and the app is running.
