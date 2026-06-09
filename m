@@ -1,29 +1,48 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ha-garmin: 0.1.25 -> 0.1.26
-Date: Tue, 09 Jun 2026 21:25:12 +0000
-Message-ID: <529672.rc3383946317@nixpkgs.nixlore.dev>
-In-Reply-To: <529672.rc3378559157@nixpkgs.nixlore.dev>
-References: <529672@nixpkgs.nixlore.dev> <529672.rc3378559157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] flake-checker: 0.2.11 -> 0.2.13
+Date: Tue, 09 Jun 2026 21:30:10 +0000
+Message-ID: <529864.c4664237853@nixpkgs.nixlore.dev>
+In-Reply-To: <529864@nixpkgs.nixlore.dev>
+References: <529864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529672#discussion_r3383946317
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529864#issuecomment-4664237853
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/garmin_connect/package.nix b/pkgs/servers/home-assistant/custom-components/garmin_connect/package.nix
-> @@ -21,6 +21,8 @@ buildHomeAssistantComponent rec {
->      ha-garmin
->    ];
->  
-> +  ignoreVersionRequirement = [ "ha-garmin" ];
-> +
->    meta = {
+## `nixpkgs-review` result
 
-Added a comment:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```nix
-# home-assistant-garmin_connect pins an exact version of ha-garmin, but we
-# want to allow newer, compatible versions to be used.
-```
+Command: `nixpkgs-review pr 529864`
+Commit: `b1f1e442840698946c3c748d299d2ec505a4d810`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flake-checker
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flake-checker
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- flake-checker
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- flake-checker
