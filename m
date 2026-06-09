@@ -1,24 +1,59 @@
-From: "ohemelaar-dinum" <ohemelaar-dinum@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Graphical glitches after migrating from 25.11 to 26.05
-Date: Tue, 09 Jun 2026 07:13:57 +0000
-Message-ID: <529794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.161 -> 2.1.169
+Date: Tue, 09 Jun 2026 07:18:02 +0000
+Message-ID: <529792.c4657196816@nixpkgs.nixlore.dev>
+In-Reply-To: <529792@nixpkgs.nixlore.dev>
+References: <529792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529794
-X-GitHub-Login: ohemelaar-dinum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529792#issuecomment-4657196816
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see these glitches since I updated.
+## `nixpkgs-review` result
 
-https://github.com/user-attachments/assets/f23cf47b-07a1-4d47-9ace-b07d76716875
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
 
-I tried reverting back to the major kernel version used by 25.11 but it didn't help. The version in my last 25.11 config was `6.12.84`, under 26.05 I installed `6.12.92` like so:
-```nix
-  boot.kernelPackages = pkgs.linuxPackages_6_12;
-```
-What else can I test to find what causes this issue ?
+Command: `nixpkgs-review pr 529792`
+Commit: [`de38827b4c3edf5af53869a9fdc49b1a8b187bee`](https://github.com/NixOS/nixpkgs/commit/de38827b4c3edf5af53869a9fdc49b1a8b187bee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de38827b4c3edf5af53869a9fdc49b1a8b187bee..pull/529792/head))
+Merge: [`645f7bc1758d25c0ab6a3e005529e46440327788`](https://github.com/NixOS/nixpkgs/commit/645f7bc1758d25c0ab6a3e005529e46440327788)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/27189972733
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/529794
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
