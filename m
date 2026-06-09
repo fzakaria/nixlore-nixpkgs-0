@@ -1,123 +1,93 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] xen: patch with XSA-492
-Date: Tue, 09 Jun 2026 12:58:54 +0000
-Message-ID: <529926.patch.3d1d9bee1616@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] xen: patch with XSA-493
+Date: Tue, 09 Jun 2026 12:58:55 +0000
+Message-ID: <529926.patch.542f4fed39d0@nixpkgs.nixlore.dev>
 In-Reply-To: <529926@nixpkgs.nixlore.dev>
 References: <529926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529926/commits/3d1d9bee1616544fa90f30edecaa15d57eaede11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529926/commits/542f4fed39d01d6eca4bfac3b024c322308ef21d
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-     Xen Security Advisory CVE-2026-42489,CVE-2026-42490 / XSA-492
-                               version 3
+ARM-only issue. Despite us not supporting Aarch64 Xen on NixOS, it costs us
+nothing to add the patches.
 
-                       domctl lock open to abuse
+              Xen Security Advisory CVE-2025-10263 / XSA-493
+                                 version 2
 
-To create and manage guests, domctl operations are used by the control
-domain, a possible Xenstore domain, or by a domain controlling a
-particular guest.  Some of these operations may not be executed in
-parallel, so a system-wide lock is used.  The way that lock is acquired
-is, however, not providing any fairness.  This is CVE-2026-42489.
+ Arm: Completion of memory accesses not guaranteed by completion of a TLBI
 
-Furthermore, with XSM/Flask in use, the lock acquire will, for some
-operations, occur ahead of any permission checking.  This is
-CVE-2026-42490.
+A hardware issue has been identified in certain Arm CPU designs.  A
+broadcast TLBI on one PE may complete before affected memory accesses
+on another PE are globally observed.  This may permit bypass of Stage 1
+translation, Stage 2 translation, or GPT protection.
 
-A less privileged entity may stall an equally or more privileged entity,
-potentially leading to a Denial od Service (DoS) of up to the entire
-host.
+The erratum occurs when all of the following conditions are met:
 
-https://xenbits.xen.org/xsa/advisory-492.html
+ - A PE (PEx) executes a store.
+ - Another PE (PEy) executes a TLBI instruction which applies to
+   Stage 1 only information, Stage 1 and 2 information, or GPT
+   information (but not Stage 2 only information), applies to the
+   Inner Shareable or Outer Shareable domain containing PEx, and
+   affects at least one of the bytes accessed by PEx's store.
+ - PEy executes a DSB instruction which is sufficient to complete the
+   TLBI instruction.
+ - Complex micro-architectural conditions occur.
+
+When all conditions are met, PEy's DSB may complete before the global
+observation of a portion of PEx's store which was affected by the TLB
+invalidation.  This store may complete at a later time, after memory
+accesses which are ordered after the DSB.
+
+The relevant TLB entries are invalidated correctly before the
+completion of the DSB.  This erratum does not affect reads.
+
+For more details, please refer to the Arm Security Center:
+  https://developer.arm.com/Arm%20Security%20Center
+
+A malicious guest may be able to write to memory it no longer has
+permission to write to, after Xen has modified Stage 2 translation to
+forbid writes to that location.  This could allow a guest to escalate
+its privileges to that of the hypervisor.
+
+https://xenbits.xen.org/xsa/advisory-493.html
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/by-name/xe/xen/package.nix | 74 +++++++++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
+ pkgs/by-name/xe/xen/package.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
 diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index b6a8ba918951..4c44eddedc39 100644
+index 4c44eddedc39..7dff5b98e7a7 100644
 --- a/pkgs/by-name/xe/xen/package.nix
 +++ b/pkgs/by-name/xe/xen/package.nix
-@@ -222,6 +222,80 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-I21YIcaK1v7BfBJi/aiVACgR3QyN+/gXnB4YMprT4zA=";
+@@ -296,6 +296,28 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-qNWe3iw+bYDtvBZ2KVfcy4VKu/waOyhoKZ0L8bqLdNc=";
      })
  
-+    # XSA #492
++    # XSA #493
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-01.patch";
-+      hash = "sha256-U3nE7jgTKh2HmS9tMVQG+TIGvgU5B1aikC3NSER0CaY=";
++      url = "https://xenbits.xenproject.org/xsa/xsa493/xsa493-4.20-01.patch";
++      hash = "sha256-SvAj+9CIyedpFENCB/lQTJUB4kpVkGh+z+NNk82lQqM=";
 +    })
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-02.patch";
-+      hash = "sha256-Y3k9ICThfnIcu59F2pFDbFWD5DL6siPJmINmC7nT2uY=";
++      url = "https://xenbits.xenproject.org/xsa/xsa493/xsa493-4.20-02.patch";
++      hash = "sha256-4fajBBBKMnMTy7mvFSUghwkRbYo833s3jATeGfiOrjc=";
 +    })
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-03.patch";
-+      hash = "sha256-k4nPft59/MQwYKcdrzj5d80+LDhp05e86iJWzabjkQc=";
++      url = "https://xenbits.xenproject.org/xsa/xsa493/xsa493-4.20-03.patch";
++      hash = "sha256-/AI9gtd60UWf89NNd7+Zx1g+KyAIM2wCih/07LN5zt4=";
 +    })
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-04.patch";
-+      hash = "sha256-Mn+8q9zsstXbmrS/rkDdtwWEiD3EGNlmpa+eB1wESA4=";
++      url = "https://xenbits.xenproject.org/xsa/xsa493/xsa493-4.20-04.patch";
++      hash = "sha256-qvXQG9VZkgca/za3bx1zTDkmRz5lFT3JPkbdI1mlBGY=";
 +    })
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-05.patch";
-+      hash = "sha256-csf9nf6cz3skhq1ph8HIs2AEVgBkw29hP39zwqy2vwM=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-06.patch";
-+      hash = "sha256-urY9bjqqzKSGqGqEhDnagLUrzDsKkARMERT7vmukeUU=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-07.patch";
-+      hash = "sha256-OyUC9bJevxiMuJuyJO9Z3ScXebe7lZM95HkK5YxGino=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-08.patch";
-+      hash = "sha256-g3zV+r9LKjuMbkl4gprhWqClOgDU/Kbesr39LQiM+Aw=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-09.patch";
-+      hash = "sha256-Wuc5dqwm+zwlYOzDXpRgyQH584sKwETi+xcE7HASHyI=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-10.patch";
-+      hash = "sha256-ggln1O+epVOErBSUhIxX7xhwBy808vnQtcae3KYoQdo=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-11.patch";
-+      hash = "sha256-/Yb1i/ms8MaVsEa/nK84CTFclOKcJoWMjjQJQab7l40=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-12.patch";
-+      hash = "sha256-IpUeM+t7AZ8IVlzake+PiFAe0FCeFzChy+eaN9MAiSM=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-13.patch";
-+      hash = "sha256-3vZj9VrDcFtlKrlMy1OD//F+6O252m23jJ0BRShQ6wA=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-14.patch";
-+      hash = "sha256-LiBavW+FTfXdELs8Fm79KeOvskRqDXytv/e7eYRgSvY=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-15.patch";
-+      hash = "sha256-0eK2hIFPNDIfv2W0ivkGL8Z3F+NpN4p2X0JVKjeBYWE=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-16.patch";
-+      hash = "sha256-iEEkPC9mIuSF6Swt3/myUizsc8DubSPEkLkf1zm0/NE=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-17.patch";
-+      hash = "sha256-YNo1wr+fRKk8+78Jf/zqJ7q9ugbzg7gyiyJ3zU+nB60=";
-+    })
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa492/xsa492-4.20-18.patch";
-+      hash = "sha256-qNWe3iw+bYDtvBZ2KVfcy4VKu/waOyhoKZ0L8bqLdNc=";
++      url = "https://xenbits.xenproject.org/xsa/xsa493/xsa493-4.20-05.patch";
++      hash = "sha256-6pGjjPjalw6TY0n9TInE3nCXNmt6BUxwy1r1xf55U7k=";
 +    })
 +
      # patch `libxl` to search for `qemu-system-i386` properly. (Before 4.21)
