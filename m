@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 149.0.7827.53 -> 149.0.7827.102
-Date: Tue, 09 Jun 2026 21:39:41 +0000
-Message-ID: <530086.c4664312367@nixpkgs.nixlore.dev>
-In-Reply-To: <530086@nixpkgs.nixlore.dev>
-References: <530086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.atopile: disable more tests prone to time out
+Date: Tue, 09 Jun 2026 21:41:03 +0000
+Message-ID: <530091.r4462663284@nixpkgs.nixlore.dev>
+In-Reply-To: <530091@nixpkgs.nixlore.dev>
+References: <530091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530086#issuecomment-4664312367
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530091#pullrequestreview-4462663284
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #530099
+Approved.
+
+Fair. There is still more than 1300 tests enabled anyway
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
