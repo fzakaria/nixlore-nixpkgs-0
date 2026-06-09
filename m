@@ -1,79 +1,88 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/etc-overlay: ship empty /etc/machine-id placeholder on immutable /etc
-Date: Tue, 09 Jun 2026 13:55:04 +0000
-Message-ID: <529950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/etc-overlay: ship empty /etc/machine-id on immutable /etc
+Date: Tue, 09 Jun 2026 13:55:05 +0000
+Message-ID: <529950.patch.3eaafe4d48e3@nixpkgs.nixlore.dev>
+In-Reply-To: <529950@nixpkgs.nixlore.dev>
+References: <529950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529950/commits/3eaafe4d48e3b338ff6bd8d988c370dbe05c479a
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#523894 made `/etc/machine-id` a symlink to `/var/lib/nixos/machine-id` and
-created the target with content `uninitialized`.
-Unfortunately the generated id is never committed, because:
+The symlink to /var/lib/nixos/machine-id never persists the ID,
+systemd-machine-id-commit.service requires a writable /etc, and
+machine_id_commit() does not follow symlinks for its mountpoint check.
+So the backing file stays "uninitialized", every boot is
+ConditionFirstBoot=yes, and the machine-id is random per boot.
 
-* `systemd-machine-id-commit.service` has `ConditionPathIsReadWrite=/etc`,
-  which is always false on the read-only overlay, so the unit is skipped.
-* Even with that condition cleared, `machine_id_commit()` checks whether
-  `/etc/machine-id` itself is a mountpoint (no symlink following), finds the
-  symlink isn't, and exits without writing.
+Ship an empty regular file instead, systemd then overlays /run/machine-id
+for the session, ConditionFirstBoot is correctly "no", commit is
+cleanly condition-skipped, and the file is a usable bind target for
+users that want persistence.
 
-So `/var/lib/nixos/machine-id` stays `uninitialized` forever, every boot is
-`ConditionFirstBoot=yes`, and the machine-id is random on every boot.
-
-I think it's more correct to have an empty regular file in the etc image so that:
-
-* systemd bind-mounts `/run/machine-id` over it for the session.
-* `ConditionFirstBoot` is `no`, which is the only logical default for a file
-  that can never change. The previous behaviour fired first-boot units on every boot.
-* `systemd-machine-id-commit` is cleanly condition-skipped, no failed unit.
-* Users who want persistence can bind a writable backing file onto the file
-  and have commit write through it, which does not work with a symlink.
-
-The whole attrset is `mkDefault`, so any user definition of
-`environment.etc.machine-id` overrides it.
-
-For users who need a persistent ID, there are two main options:
-* bind-mount a writable backing file from initrd (and clear the commit condition)
-* pass `systemd.machine_id=` / `systemd.machine_id=firmware` on the kernel command line.
-
-cc @anglesideangle @rebmit @nikstur
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes #523878
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529950
-base-commit: 410a3a0797f45e9306d8b7b6c4491ab09973afbe
+ nixos/modules/system/etc/etc-activation.nix   | 22 ++++++++++---------
+ .../activation/etc-overlay-immutable.nix      | 13 +++++++++++
+ 2 files changed, 25 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/system/etc/etc-activation.nix b/nixos/modules/system/etc/etc-activation.nix
+index 31842fc9c0c6..873a53fdae6c 100644
+--- a/nixos/modules/system/etc/etc-activation.nix
++++ b/nixos/modules/system/etc/etc-activation.nix
+@@ -182,16 +182,18 @@
+     })
+ 
+     (lib.mkIf (config.system.etc.overlay.enable && !config.system.etc.overlay.mutable) {
+-      # Systemd requires /etc/machine-id exists or can be initialized on first
+-      # boot. This file should not be part of an image or system config because
+-      # it is unique to the machine, so it is initialized at first boot and
+-      # persisted in the system state directory, /var/lib/nixos.
+-      environment.etc."machine-id".source = lib.mkDefault "/var/lib/nixos/machine-id";
+-      boot.initrd.systemd.tmpfiles.settings.machine-id."/sysroot/var/lib/nixos/machine-id".f =
+-        lib.mkDefault
+-          {
+-            argument = "uninitialized";
+-          };
++      # An empty regular file means systemd will bind mount /run/machine-id
++      # on top, and ConditionFirstBoot will be false (the file will never
++      # change, so this makes sense). See machine-id(5) "First Boot
++      # Semantics". It also serves as a target to bind mount an actually
++      # persistent machine-id onto. A symlink doesn't work here since
++      # systemd-machine-id-commit checks /etc/machine-id itself for being a
++      # mountpoint without following symlinks, so it would never commit
++      # through a symlink.
++      environment.etc.machine-id = lib.mkDefault {
++        text = "";
++        mode = "0444";
++      };
+     })
+ 
+   ];
+diff --git a/nixos/tests/activation/etc-overlay-immutable.nix b/nixos/tests/activation/etc-overlay-immutable.nix
+index 0f529161e58a..febac2e016f2 100644
+--- a/nixos/tests/activation/etc-overlay-immutable.nix
++++ b/nixos/tests/activation/etc-overlay-immutable.nix
+@@ -76,6 +76,19 @@
+       with subtest("/etc is mounted as an overlay"):
+         machine.succeed("findmnt --kernel --type overlay /etc")
+ 
++      with subtest("machine-id is set up without first-boot looping"):
++        # The baked-in placeholder is an empty regular file; systemd overlays
++        # /run/machine-id on top so the session has a valid ID while the
++        # commit service is condition-skipped (no writable /etc to commit to).
++        machine.succeed("stat --format '%F' /etc/machine-id | tee /dev/stderr | grep -q 'regular'")
++        machine.succeed("grep -qE '^[0-9a-f]{32}$' /etc/machine-id")
++        machine.fail("journalctl -b | grep -F 'System cannot boot: Missing /etc/machine-id'")
++        machine.fail("journalctl -b | grep -F 'Detected first boot'")
++        machine.fail("systemctl is-failed --quiet systemd-machine-id-commit.service")
++        assert machine.succeed(
++            "systemctl show -P ConditionResult systemd-machine-id-commit.service"
++        ).strip() == "no"
++
+       with subtest("modes work correctly"):
+         machine.succeed("stat --format '%F' /etc/modetest | tee /dev/stderr | grep -q 'regular file'")
+         machine.succeed("stat --format '%F' /etc/modetest2 | tee /dev/stderr | grep -q 'regular file'")
