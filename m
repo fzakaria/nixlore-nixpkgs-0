@@ -1,17 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib/formats: Use .attrs.json where possible
-Date: Tue, 09 Jun 2026 21:36:47 +0000
-Message-ID: <524404.c4664292483@nixpkgs.nixlore.dev>
-In-Reply-To: <524404@nixpkgs.nixlore.dev>
-References: <524404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsvg: 2.62.1 -> 2.62.3
+Date: Tue, 09 Jun 2026 22:02:36 +0000
+Message-ID: <524318.merged.1781042556@nixpkgs.nixlore.dev>
+In-Reply-To: <524318@nixpkgs.nixlore.dev>
+References: <524318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524404#issuecomment-4664292483
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524318
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, here's how: `nix-build --expr 'let pkgs = import ./. {}; in (pkgs.formats.yaml {}).generate "oops.yaml" null'`
-
-This should definitely at least be an assertion.
+Merged into staging as 010e6dff0dac21f833d76644047066959d97be5f.
