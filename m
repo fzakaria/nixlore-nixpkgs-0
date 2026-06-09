@@ -1,19 +1,31 @@
-From: "Yannick Schneider" <ym@ymarkus.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matterbridge: 1.26.0-unstable-2024-08-27 -> unstable-2026-06-05-5000072
-Date: Tue, 09 Jun 2026 15:44:00 +0000
-Message-ID: <529985.patch.2f2955048267@nixpkgs.nixlore.dev>
-In-Reply-To: <529985@nixpkgs.nixlore.dev>
-References: <529985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] adscan: init at 9.1.0, python3Packages.credsweeper: init at 1.16.0, python3Packages.pybase62: init at 0.5.0
+Date: Tue, 09 Jun 2026 15:48:28 +0000
+Message-ID: <529868.c4661507878@nixpkgs.nixlore.dev>
+In-Reply-To: <529868@nixpkgs.nixlore.dev>
+References: <529868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529985/commits/2f2955048267969108e9d733173e9d479b4c3e88
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529868#issuecomment-4661507878
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529868`
+Commit: `490d1c83c940af710aa2c966e2e43654dae0414d`
 
 ---
-[nixlore: this commit changes 52807 files, too many to show as a patch.]
+### `x86_64-linux`
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/2f2955048267969108e9d733173e9d479b4c3e88.patch
+  :white_check_mark: 5 packages built:
+
+- adscan
+- credsweeper (python313Packages.credsweeper)
+- python313Packages.pybase62
+- python314Packages.credsweeper
+- python314Packages.pybase62
