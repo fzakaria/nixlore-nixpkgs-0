@@ -1,28 +1,28 @@
 From: "Jeffrey C. Ollie" <jeff@ocjtech.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] netbox_4_6.plugins.netbox-secrets: init at 3.1.1
-Date: Tue, 09 Jun 2026 18:01:03 +0000
-Message-ID: <530025.patch.c1528f47f710@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] netbox_4_6.plugins.netbox-security: init at 1.5.10
+Date: Tue, 09 Jun 2026 18:01:04 +0000
+Message-ID: <530025.patch.8d1b9fe793b7@nixpkgs.nixlore.dev>
 In-Reply-To: <530025@nixpkgs.nixlore.dev>
 References: <530025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025/commits/c1528f47f71067019cbc849a24ed341005a10e74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025/commits/8d1b9fe793b7b75d0ef3df751b29b7889526abc0
 X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/netbox-secrets/package.nix        | 47 +++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/ne/netbox_4_6/plugins/netbox-secrets/package.nix
+ .../plugins/netbox-security/package.nix       | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netbox_4_6/plugins/netbox-security/package.nix
 
-diff --git a/pkgs/by-name/ne/netbox_4_6/plugins/netbox-secrets/package.nix b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-secrets/package.nix
+diff --git a/pkgs/by-name/ne/netbox_4_6/plugins/netbox-security/package.nix b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-security/package.nix
 new file mode 100644
-index 000000000000..afcc328a0efe
+index 000000000000..ea2c490b0c57
 --- /dev/null
-+++ b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-secrets/package.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-security/package.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -30,26 +30,22 @@ index 000000000000..afcc328a0efe
 +  setuptools,
 +  netbox,
 +  python,
-+  pycryptodome,
 +}:
-+
 +buildPythonPackage (finalAttrs: {
 +  __structuredAttrs = true;
 +
-+  pname = "netbox-secrets";
-+  version = "3.1.1";
++  pname = "netbox-security";
++  version = "1.5.10";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Onemind-Services-LLC";
-+    repo = "netbox-secrets";
++    owner = "andy-shady-org";
++    repo = "netbox-security";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-XB4upeu2C2ok0jmLX47tOjrjV4b/WXCpgtlRz9+MgAs=";
++    hash = "sha256-DOutzFIF/ey2o9M3sb15rmbGJyzsTXfiwC5Rqks8vxc=";
 +  };
 +
 +  build-system = [ setuptools ];
-+
-+  dependencies = [ pycryptodome ];
 +
 +  nativeCheckInputs = [ netbox ];
 +
@@ -58,15 +54,15 @@ index 000000000000..afcc328a0efe
 +  '';
 +
 +  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
-+  pythonImportsCheck = [ "netbox_secrets" ];
++  pythonImportsCheck = [ "netbox_security" ];
 +
-+  passthru.pluginName = "netbox_secrets";
++  passthru.pluginName = "netbox_security";
 +
 +  meta = {
-+    description = "NetBox plugin to enhance secret management with encrypted storage and flexible, user-friendly features";
-+    homepage = "https://github.com/Onemind-Services-LLC/netbox-secrets";
-+    changelog = "https://github.com/Onemind-Services-LLC/netbox-secrets/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
++    description = "NetBox plugin covering various security and NAT related models";
++    homepage = "https://github.com/andy-shady-org/netbox-security";
++    changelog = "https://github.com/andy-shady-org/netbox-security/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ felbinger ];
 +  };
 +})
