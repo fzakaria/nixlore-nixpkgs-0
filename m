@@ -1,98 +1,99 @@
-From: "mowmdown" <mowmdown@protonmail.com>
+From: "mowmdown" <mowmdown@git.plexraid.stream>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pkg-name: add gpu-screen-recorder-notification
-Date: Tue, 09 Jun 2026 17:30:05 +0000
-Message-ID: <530018.patch.06268d81ca7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] module: update gpu-screen-recorder.nix to support gsr-ui
+Date: Tue, 09 Jun 2026 17:30:06 +0000
+Message-ID: <530018.patch.2c9bfd0725ea@nixpkgs.nixlore.dev>
 In-Reply-To: <530018@nixpkgs.nixlore.dev>
 References: <530018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530018/commits/06268d81ca7cd3bf96030ba634c739c6949e9a0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530018/commits/2c9bfd0725ea61a20f3eece256af13cd936f390a
 X-GitHub-Login: MowMdown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../package.nix                               | 73 +++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
+ .../modules/programs/gpu-screen-recorder.nix  | 53 ++++++++++++++-----
+ 1 file changed, 39 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
-new file mode 100644
-index 000000000000..a807953300c2
---- /dev/null
-+++ b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
-@@ -0,0 +1,73 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchgit,
-+  pkg-config,
-+  meson,
-+  ninja,
-+  wayland-scanner,
-+  libglvnd,
-+  libx11,
-+  libxkbcommon,
-+  libxrandr,
-+  libxrender,
-+  libxext,
-+  wayland,
-+  pango,
-+  freetype,
-+  gitUpdater,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gpu-screen-recorder-notification";
-+  version = "1.3.3";
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+  src = fetchgit {
-+    url = "https://repo.dec05eba.com/gpu-screen-recorder-notification";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ejAdrqmZYncTxACJNrP3vSx83KygaV3HdR4kAM5wfN0=";
+diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
+index 21ecabdc7dfa..815e10e57f26 100644
+--- a/nixos/modules/programs/gpu-screen-recorder.nix
++++ b/nixos/modules/programs/gpu-screen-recorder.nix
+@@ -4,18 +4,20 @@
+   pkgs,
+   ...
+ }:
+-
+ let
+   cfg = config.programs.gpu-screen-recorder;
++  uiCfg = config.programs.gpu-screen-recorder-ui;
+   package = cfg.package.override {
+     inherit (config.security) wrapperDir;
+   };
++  uiPackage = uiCfg.package.override {
++    inherit (config.security) wrapperDir;
 +  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    meson
-+    ninja
-+    wayland-scanner
+ in
+ {
+   options = {
+     programs.gpu-screen-recorder = {
+       package = lib.mkPackageOption pkgs "gpu-screen-recorder" { };
+-
+       enable = lib.mkOption {
+         type = lib.types.bool;
+         default = false;
+@@ -25,18 +27,41 @@ in
+         '';
+       };
+     };
+-  };
+-
+-  config = lib.mkIf cfg.enable {
+-    environment.systemPackages = [ cfg.package ];
+-
+-    security.wrappers."gsr-kms-server" = {
+-      owner = "root";
+-      group = "root";
+-      capabilities = "cap_sys_admin+ep";
+-      source = lib.getExe' package "gsr-kms-server";
++    programs.gpu-screen-recorder-ui = {
++      package = lib.mkPackageOption pkgs "gpu-screen-recorder-ui" { };
++      enable = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = ''
++          Whether to install gpu-screen-recorder-ui and generate setcap
++          wrappers for global hotkeys. Enabling this also installs
++          gpu-screen-recorder and its wrappers automatically.
++        '';
++      };
+     };
+   };
+-
+-  meta.maintainers = with lib.maintainers; [ timschumi ];
++  config = lib.mkMerge [
++    (lib.mkIf (cfg.enable || uiCfg.enable) {
++      environment.systemPackages = [ cfg.package ];
++      security.wrappers."gsr-kms-server" = {
++        owner = "root";
++        group = "root";
++        capabilities = "cap_sys_admin+ep";
++        source = lib.getExe' package "gsr-kms-server";
++      };
++    })
++    (lib.mkIf uiCfg.enable {
++      environment.systemPackages = [ uiPackage ];
++      security.wrappers."gsr-global-hotkeys" = {
++        owner = "root";
++        group = "root";
++        capabilities = "cap_setuid+ep";
++        source = lib.getExe' uiPackage "gsr-global-hotkeys";
++      };
++    })
 +  ];
-+
-+  buildInputs = [
-+    libglvnd
-+    libx11
-+    libxkbcommon
-+    libxrandr
-+    libxrender
-+    libxext
-+    wayland
-+    pango
-+    freetype
++  meta.maintainers = with lib.maintainers; [
++    timschumi
++    mowmdown
 +  ];
-+
-+  postPatch = ''
-+      find . -name "meson.build" | xargs grep -l "wayland-scanner" | while read f; do
-+        substituteInPlace "$f" \
-+          --replace-fail \
-+            "wayland_scanner = dependency('wayland-scanner', native: true)
-+    wayland_scanner_path = wayland_scanner.get_variable(pkgconfig: 'wayland_scanner')
-+    wayland_scanner_prog = find_program(wayland_scanner_path, native: true)" \
-+            "wayland_scanner_prog = find_program('wayland-scanner', native: true)"
-+      done
-+  '';
-+
-+  passthru.updateScript = gitUpdater { };
-+
-+  meta = {
-+    description = "Notification in the style of ShadowPlay for GPU Screen Recorder";
-+    homepage = "https://git.dec05eba.com/gpu-screen-recorder-notification/about/";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "gpu-screen-recorder-notification";
-+    maintainers = with lib.maintainers; [
-+      mowmdown
-+    ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+ }
