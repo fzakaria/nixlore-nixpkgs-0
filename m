@@ -1,15 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_OfflineIMAP_before_8.0.3_trusts_the_server_with_their_START?= =?utf-8?q?TLS_capability_=E2=80=A6?=
-Date: Tue, 09 Jun 2026 14:05:53 +0000
-Message-ID: <529811.closed.1781013953@nixpkgs.nixlore.dev>
-In-Reply-To: <529811@nixpkgs.nixlore.dev>
-References: <529811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] offlineimap: 8.0.2 -> 8.0.3
+Date: Tue, 09 Jun 2026 14:06:33 +0000
+Message-ID: <529957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529811
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529957
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-26.05`, triggered by a label in #529601.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529957
+base-commit: 501889a744e2adb4b747d445a0ec6d3a1c255aed
