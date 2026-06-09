@@ -1,15 +1,15 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: fix missing systemd-udev-settle dependency
-Date: Tue, 09 Jun 2026 18:53:44 +0000
-Message-ID: <529602.c4663020512@nixpkgs.nixlore.dev>
-In-Reply-To: <529602@nixpkgs.nixlore.dev>
-References: <529602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/etc-overlay: ship empty /etc/machine-id placeholder on immutable /etc
+Date: Tue, 09 Jun 2026 18:53:51 +0000
+Message-ID: <529950.c4663021519@nixpkgs.nixlore.dev>
+In-Reply-To: <529950@nixpkgs.nixlore.dev>
+References: <529950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529602#issuecomment-4663020512
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529950#issuecomment-4663021519
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The section in the wiki with disabling `systemd.services.zfs-mount.enable = false;` was new to me, but seems to be a valid solution. This just never occurred to be an issue to be, because the udev-settle dependency up until 26.05 somehow made this issue not surface to me.
+@WilliButz might be able to give more context on how this used to work with symlinks and why now it doesn't.
