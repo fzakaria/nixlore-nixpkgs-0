@@ -1,17 +1,19 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.xone: 0.5.7 -> 0.5.8
-Date: Mon, 08 Jun 2026 12:33:55 +0000
-Message-ID: <500726.r4449490009@nixpkgs.nixlore.dev>
-In-Reply-To: <500726@nixpkgs.nixlore.dev>
-References: <500726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-25.11] python3Packages.gradio: mark insecure
+Date: Tue, 09 Jun 2026 09:55:35 +0000
+Message-ID: <500876.c4658590307@nixpkgs.nixlore.dev>
+In-Reply-To: <500876@nixpkgs.nixlore.dev>
+References: <500876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500726#pullrequestreview-4449490009
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500876#issuecomment-4658590307
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Why not backport patches from [gradio-app/gradio@`gradio@6.6.0` (release)](https://github.com/gradio-app/gradio/releases/tag/gradio@6.6.0)?
 
-Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>
+I tried `fetchpatch`'ing the relevant commits, but they don't apply. Gradio is a rapidly moving target.
+
+_(apologies or the late response, i forgot to post here after testing)_
