@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20260531040030 -> 20260609060640
-Date: Tue, 09 Jun 2026 11:28:09 +0000
-Message-ID: <529877.r4458094246@nixpkgs.nixlore.dev>
-In-Reply-To: <529877@nixpkgs.nixlore.dev>
-References: <529877@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Proxmox-LXC container fails to activate
+Date: Tue, 09 Jun 2026 11:29:08 +0000
+Message-ID: <529888.c4659273098@nixpkgs.nixlore.dev>
+In-Reply-To: <529888@nixpkgs.nixlore.dev>
+References: <529888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529877#pullrequestreview-4458094246
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529888#issuecomment-4659273098
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Activation happens in the initrd now instead of after the initrd. I assume this breaks things as containers do not have an initrd.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+iirc nixos-init can fix this? cc @nikstur
