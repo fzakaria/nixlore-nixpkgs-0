@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpscan: 3.8.28 -> 4.0.0
-Date: Tue, 09 Jun 2026 20:35:59 +0000
-Message-ID: <528458.merged.1781037359@nixpkgs.nixlore.dev>
-In-Reply-To: <528458@nixpkgs.nixlore.dev>
-References: <528458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.babelgladeextractor: migrate to pyproject
+Date: Tue, 09 Jun 2026 20:40:47 +0000
+Message-ID: <528518.merged.1781037647@nixpkgs.nixlore.dev>
+In-Reply-To: <528518@nixpkgs.nixlore.dev>
+References: <528518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528458
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528518
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 798cb9b36862bbdfaeb7f603c9d875c312aaf8ad.
+Merged into master as cc6ea7b47157f4547bab34f62c381b579982a68f.
