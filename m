@@ -1,47 +1,36 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] musescore: make it find ffmpeg automatically (video export)
-Date: Tue, 09 Jun 2026 16:12:06 +0000
-Message-ID: <529994.patch.ea541685e86f@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] firefox-unwrapped: 151.0.3 -> 151.0.4
+Date: Tue, 09 Jun 2026 16:12:07 +0000
+Message-ID: <529994.patch.2b00300f14a7@nixpkgs.nixlore.dev>
 In-Reply-To: <529994@nixpkgs.nixlore.dev>
 References: <529994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/ea541685e86fd4ac462f4c114d323f1370354c0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/2b00300f14a7138f06f4dd3d8995f23c518f1879
 X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #529852.
+https://www.firefox.com/en-US/firefox/151.0.4/releasenotes/
 ---
- pkgs/by-name/mu/musescore/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mu/musescore/package.nix b/pkgs/by-name/mu/musescore/package.nix
-index 0deadb2f1cfe..8bf887c07d20 100644
---- a/pkgs/by-name/mu/musescore/package.nix
-+++ b/pkgs/by-name/mu/musescore/package.nix
-@@ -13,6 +13,7 @@
-   # buildInputs
-   alsa-lib,
-   alsa-plugins,
-+  ffmpeg,
-   flac,
-   freetype,
-   kdePackages,
-@@ -181,6 +182,15 @@ stdenv.mkDerivation (finalAttrs: {
-     kdePackages'.qtwayland
-   ];
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+index 1a91ea09423c..c24ed2dd9b13 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+@@ -9,10 +9,10 @@
  
-+  # Put the default, `$prefix/lib` directory to look for ffmpeg shared objects,
-+  # Nixpkgs' provided ffmpeg, for both MacOS & Linux. Note that upstream uses
-+  # the /usr/lib/x86_64-linux-gnu location for any Linux (e.g aarch64 too).
-+  preConfigure = ''
-+    substituteInPlace src/framework/media/internal/ffmpegutils.cpp \
-+      --replace-fail "/usr/lib/x86_64-linux-gnu" "${lib.getLib ffmpeg}/lib" \
-+      --replace-fail "/opt/homebrew/lib" "${lib.getLib ffmpeg}/lib" \
-+  '';
-+
-   strictDeps = true;
-   __structuredAttrs = true;
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "151.0.3";
++  version = "151.0.4";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "511723e5cf042abb66cbeda89b78d42de8d1b53544565670173f3e69c2a7ceefc76468c90576221418bfc9b122151ec117978caa4823cfb9b80797f3064bd895";
++    sha512 = "7df6099411843764321e1480b058530193bf134f590b97aadf053603c356c34599f42d6b83d739c2d6440a78cd81dd0b19fd2ddc2a59746d6bbe7e39f00b7e04";
+   };
  
+   meta = {
