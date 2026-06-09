@@ -1,28 +1,28 @@
 From: "Jeffrey C. Ollie" <jeff@ocjtech.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/23] netbox_4_6.plugins.netbox-reorder-rack: init at 1.1.4
-Date: Tue, 09 Jun 2026 18:01:01 +0000
-Message-ID: <530025.patch.295803b9275e@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] netbox_4_6.plugins.netbox-routing: init at 0.4.3
+Date: Tue, 09 Jun 2026 18:01:02 +0000
+Message-ID: <530025.patch.018c7c7270cc@nixpkgs.nixlore.dev>
 In-Reply-To: <530025@nixpkgs.nixlore.dev>
 References: <530025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025/commits/295803b9275e9cdbef69e4d2933a8826ec08b05e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025/commits/018c7c7270ccda9b38561f274f10f8ca8e9890ca
 X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/netbox-reorder-rack/package.nix   | 44 +++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/ne/netbox_4_6/plugins/netbox-reorder-rack/package.nix
+ .../plugins/netbox-routing/package.nix        | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netbox_4_6/plugins/netbox-routing/package.nix
 
-diff --git a/pkgs/by-name/ne/netbox_4_6/plugins/netbox-reorder-rack/package.nix b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-reorder-rack/package.nix
+diff --git a/pkgs/by-name/ne/netbox_4_6/plugins/netbox-routing/package.nix b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-routing/package.nix
 new file mode 100644
-index 000000000000..a4d25dfc1fc4
+index 000000000000..76f3da9f2291
 --- /dev/null
-+++ b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-reorder-rack/package.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-routing/package.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -30,40 +30,42 @@ index 000000000000..a4d25dfc1fc4
 +  setuptools,
 +  netbox,
 +  python,
++  django-polymorphic,
 +}:
 +buildPythonPackage (finalAttrs: {
 +  __structuredAttrs = true;
 +
-+  pname = "netbox-reorder-rack";
-+  version = "1.1.4";
++  pname = "netbox-routing";
++  version = "0.4.3";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "netbox-community";
-+    repo = "netbox-reorder-rack";
++    owner = "DanSheps";
++    repo = "netbox-routing";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-lWC+Br66POJe3M8L+Pt5D1pWBr9qSpRLn2TcVMXKje4=";
++    hash = "sha256-3biANhaAi3uRtaXnAw4i6nWnHkARkkBVqyBHLXIMOdA=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+  ];
++  build-system = [ setuptools ];
 +
-+  checkInputs = [ netbox ];
++  nativeCheckInputs = [ netbox ];
 +
 +  preFixup = ''
 +    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
 +  '';
 +
 +  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
-+  pythonImportsCheck = [ "netbox_reorder_rack" ];
++  pythonImportsCheck = [ "netbox_routing" ];
 +
-+  passthru.pluginName = "netbox_reorder_rack";
++  dependencies = [ django-polymorphic ];
++
++  passthru.pluginName = "netbox_routing";
 +
 +  meta = {
-+    description = "NetBox plugin to allow users to reorder devices within a rack using a drag and drop UI";
-+    homepage = "https://github.com/netbox-community/netbox-reorder-rack";
++    description = "NetBox plugin for tracking all kinds of routing information";
++    homepage = "https://github.com/DanSheps/netbox-routing";
++    changelog = "https://github.com/DanSheps/netbox-routing/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ minijackson ];
++    maintainers = with lib.maintainers; [ benley ];
 +  };
 +})
