@@ -1,15 +1,16 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] misskey: 2025.12.2 -> 2026.5.4
-Date: Tue, 09 Jun 2026 05:59:07 +0000
-Message-ID: <529531.c4656584633@nixpkgs.nixlore.dev>
-In-Reply-To: <529531@nixpkgs.nixlore.dev>
-References: <529531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: 0.24.0 -> 0.24.1
+Date: Tue, 09 Jun 2026 06:38:42 +0000
+Message-ID: <529524.c4656826149@nixpkgs.nixlore.dev>
+In-Reply-To: <529524@nixpkgs.nixlore.dev>
+References: <529524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529531#issuecomment-4656584633
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529524#issuecomment-4656826149
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on a fix. Will open a PR to both master and 26.05 soon.
+Successfully created backport PR for `release-26.05`:
+- #529782
