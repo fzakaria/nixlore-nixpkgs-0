@@ -1,15 +1,52 @@
-From: "tom-xs" <tom-xs@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] appium: init at 3.3.0
-Date: Tue, 09 Jun 2026 10:14:55 +0000
-Message-ID: <499472.c4658744491@nixpkgs.nixlore.dev>
-In-Reply-To: <499472@nixpkgs.nixlore.dev>
-References: <499472@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.12-3.12.13-doc
+Date: Tue, 09 Jun 2026 14:55:02 +0000
+Message-ID: <499166.c4661037743@nixpkgs.nixlore.dev>
+In-Reply-To: <499166@nixpkgs.nixlore.dev>
+References: <499166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499472#issuecomment-4658744491
-X-GitHub-Login: tom-xs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499166#issuecomment-4661037743
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @eyJhb! Sorry for the wait on this. Overall i feel like appium is a very weird package to use with nix, but I've been experimenting with the commit and having fun playing around so far. My background is mostly using Java/UIAutomator, so I'm still figuring out the Appium framework. I'm sorry that my feedback isn't much to work on but overall I'm very content with what this commit does so far. The only things I feel like would be worth adding/changing is a (as you mentioned) rebase with the latest nixpkgs repository, version bump (since it seems that the current version is 3.5), and maybe some more extensions to play with. I'll keep using this to get more accustomed to it and let you know if something new comes up. If there's anything else I can help with feel free to let me know
+A few months ago I dug down into what was causing this, but I never saw this (GitHub) issue till now. If someone wants to untangle this mess and bring a fix over the finish line, by all means:
+```diff
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 62a699d024..a7ef324312 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -837,7 +837,28 @@
+         mv $out/share/doc/* $out/share/doc/python${pythonVersion}-${version}
+       '';
+ 
+-      nativeBuildInputs = with pkgsBuildBuild.python3.pkgs; [
++      nativeBuildInputs = let
++        silly = pkgsBuildBuild.python3.override {
++          self = silly;
++          packageOverrides = self: super: {
++            docutils = super.docutils.overrideAttrs (old: rec {
++              version = "0.21.2";
++              src = fetchurl {
++                url = "mirror://sourceforge/docutils/docutils-${version}.tar.gz";
++                hash = "sha256-OmsYcy7fGC2qPNEndbuzOM9WkUaPke7rEJ3v9uv6mG8=";
++              };
++            });
++            sphinx = super.sphinx.overrideAttrs (old: rec {
++              version = "8.2.3";
++              src = old.src.overrideAttrs { tag = "v${version}"; hash = "sha256-FoyCpDGDKNN2GMhE7gDpJLmWRWhbMCYlcVEaBTfXSEw="; };
++              postPatch = (old.postPatch or "") + ''
++                substituteInPlace pyproject.toml --replace-fail "roman-numerals-py" "roman-numerals"
++              '';
++              doCheck = false;
++            });
++          };
++        };
++        in with silly.pkgs; [
+         sphinxHook
+         python-docs-theme
+       ];
+
+```
