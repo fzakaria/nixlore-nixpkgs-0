@@ -1,15 +1,18 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rauthy: init module
-Date: Mon, 08 Jun 2026 08:36:52 +0000
-Message-ID: <513768.c4646825864@nixpkgs.nixlore.dev>
-In-Reply-To: <513768@nixpkgs.nixlore.dev>
-References: <513768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: fix on darwin aarch64
+Date: Tue, 09 Jun 2026 01:54:57 +0000
+Message-ID: <513735.r4454637310@nixpkgs.nixlore.dev>
+In-Reply-To: <513735@nixpkgs.nixlore.dev>
+References: <513735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513768#issuecomment-4646825864
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513735#pullrequestreview-4454637310
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on your PR, i created a rauthy NixOS module that provides a way of using the built-in bootstrapping of rauthy via a link farm and renamed the postgresql options (it seems that postgresql.createLocally is often used in other nixos modules). In addition, I added three additional hardening args to the systemd service (at the end of serviceConfig). I've been using this for a few weeks now and it works as expected: https://github.com/dfki-ebls/raise-infra/blob/main/nixos/options/rauthy.nix
+The PR's base branch is set to `master`, and this PR causes 617 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
