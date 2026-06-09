@@ -1,21 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci: update pinned; ci/update-pinned.sh: 2 misc improvements
-Date: Tue, 09 Jun 2026 01:50:33 +0000
-Message-ID: <529691.rc3377354258@nixpkgs.nixlore.dev>
-In-Reply-To: <529691.rc3376976565@nixpkgs.nixlore.dev>
-References: <529691@nixpkgs.nixlore.dev> <529691.rc3376976565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] t3code: 0.0.25 -> 0.0.27, add optional Cursor CLI and OpenCode integrations
+Date: Tue, 09 Jun 2026 01:51:35 +0000
+Message-ID: <529733.r4454625898@nixpkgs.nixlore.dev>
+In-Reply-To: <529733@nixpkgs.nixlore.dev>
+References: <529733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529691#discussion_r3377354258
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529733#pullrequestreview-4454625898
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/update-pinned.sh b/ci/update-pinned.sh
-> @@ -1,8 +1,9 @@
->  #!/usr/bin/env nix-shell
-> -#!nix-shell -i bash -p npins
-> +#!nix-shell -i bash -p npins -I nixpkgs=../
+Approved.
 
-I think we would want to build npins from master, though, so that the schema is up-to-date with the npins version that will become pinned?
+Reviewed-by: qweered <qweered@users.noreply.github.com>
