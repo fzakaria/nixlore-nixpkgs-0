@@ -1,48 +1,39 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] upx: 5.1.1 -> 5.2.0
-Date: Tue, 09 Jun 2026 08:53:59 +0000
-Message-ID: <529833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upx: 5.1.1 -> 5.2.0
+Date: Tue, 09 Jun 2026 08:54:00 +0000
+Message-ID: <529833.patch.124317ad25cd@nixpkgs.nixlore.dev>
+In-Reply-To: <529833@nixpkgs.nixlore.dev>
+References: <529833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529833/commits/124317ad25cd677a767cca632976ffdcc1360e73
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529833
-base-commit: 1bcd1aca7304cc6c12ce3b6c8a80e9670ce54f98
+ pkgs/by-name/up/upx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/up/upx/package.nix b/pkgs/by-name/up/upx/package.nix
+index a77410b743e4..b5d602ca9f83 100644
+--- a/pkgs/by-name/up/upx/package.nix
++++ b/pkgs/by-name/up/upx/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "upx";
+-  version = "5.1.1";
++  version = "5.2.0";
+   src = fetchFromGitHub {
+     owner = "upx";
+     repo = "upx";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-+ugYimeeBFAUGdBUtwasYSOZzBqQEC00N6R+GNSp9uI=";
++    hash = "sha256-6LTDz4gMak0V7KiZOeuQgm+RubKRp3zhF6T6SZzZ5Dk=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
