@@ -1,15 +1,15 @@
-From: "spk" <spk@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: 2.29.7 -> 2026.6.0
-Date: Tue, 09 Jun 2026 14:40:46 +0000
-Message-ID: <529941.closed.1781016046@nixpkgs.nixlore.dev>
-In-Reply-To: <529941@nixpkgs.nixlore.dev>
-References: <529941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] neovim-unwrapped: apply CVE-2026-11487.patch
+Date: Tue, 09 Jun 2026 14:41:21 +0000
+Message-ID: <529890.merged.1781016081@nixpkgs.nixlore.dev>
+In-Reply-To: <529890@nixpkgs.nixlore.dev>
+References: <529890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529941
-X-GitHub-Login: spk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529890
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-26.05 as 67a47c0a1560ecde3ea8f8c7ad9c802cda7620b9.
