@@ -1,32 +1,38 @@
 From: "Ian Mitchell" <mitchell.ian.2001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] supercollider: add compiler optimization flag
-Date: Tue, 09 Jun 2026 16:40:55 +0000
-Message-ID: <530004.patch.1408a20fa604@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] sc3-plugins: add compiler optimization flag
+Date: Tue, 09 Jun 2026 16:40:56 +0000
+Message-ID: <530004.patch.e250f86e32fa@nixpkgs.nixlore.dev>
 In-Reply-To: <530004@nixpkgs.nixlore.dev>
 References: <530004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530004/commits/1408a20fa6041512f89ae9a5061da73056cca016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530004/commits/e250f86e32fae409532bf278cffa21a990ac8acf
 X-GitHub-Login: pretentiousUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a compiler optimization flag to the SuperCollider build, since it
-is not enabled by default and allows for optimizations on all platforms.
+I also fixed the formatting in the file for this commit, since I've
+gotten a bit too used to PEP8 standards.
 ---
- pkgs/development/interpreters/supercollider/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../interpreters/supercollider/plugins/sc3-plugins.nix         | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
-index f7689a7b25a5..bb01a4393c25 100644
---- a/pkgs/development/interpreters/supercollider/default.nix
-+++ b/pkgs/development/interpreters/supercollider/default.nix
-@@ -74,6 +74,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix b/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
+index 67614996cef1..bdb264fc6d27 100644
+--- a/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
++++ b/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
+@@ -26,11 +26,12 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     supercollider
+     fftw
+-    fftwFloat  # builds without this will return an error message about no FFTW3F-INCLUDE-DIR
++    fftwFloat # builds without this will return an error message about no FFTW3F-INCLUDE-DIR
+   ];
  
    cmakeFlags = [
-     "-DSC_WII=OFF"
+     "-DSC_PATH=${supercollider}/include/SuperCollider"
 +    "-DCMAKE_BUILD_TYPE=Release"
-     "-DSC_EL=${if useSCEL then "ON" else "OFF"}"
-     (lib.cmakeBool "SC_USE_QTWEBENGINE" true)
+     "-DSUPERNOVA=ON"
    ];
+ 
