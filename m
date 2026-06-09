@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dateutils: fix build errors
-Date: Tue, 09 Jun 2026 11:53:24 +0000
-Message-ID: <526257.c4659443758@nixpkgs.nixlore.dev>
-In-Reply-To: <526257@nixpkgs.nixlore.dev>
-References: <526257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] update nixos/hardware.fw-fanctrl + package fw-fanctrl
+Date: Tue, 09 Jun 2026 13:21:52 +0000
+Message-ID: <526318.r4458959544@nixpkgs.nixlore.dev>
+In-Reply-To: <526318@nixpkgs.nixlore.dev>
+References: <526318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526257#issuecomment-4659443758
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526318#pullrequestreview-4458959544
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Friendly ping to @SuperSandro2000 and @paperdigits on this 🙂
+Approved.
+
+Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
