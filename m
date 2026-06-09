@@ -1,15 +1,24 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] python3Packages: uefi-firmware-parser: 1.13 -> 1.16 and updateScript
-Date: Tue, 09 Jun 2026 21:08:52 +0000
-Message-ID: <530077.merged.1781039332@nixpkgs.nixlore.dev>
-In-Reply-To: <530077@nixpkgs.nixlore.dev>
-References: <530077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] outline: 1.7.1 -> 1.8.1
+Date: Tue, 09 Jun 2026 21:11:05 +0000
+Message-ID: <530082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530077
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530082
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as ae83ae790b4b67c02a98f81074b2da7c2f9b7611.
+Bot-based backport to `release-26.05`, triggered by a label in #529101.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530082
+base-commit: ae83ae790b4b67c02a98f81074b2da7c2f9b7611
