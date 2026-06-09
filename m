@@ -1,15 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] licomp-toolkit: init at 0.5.20
-Date: Tue, 09 Jun 2026 14:23:23 +0000
-Message-ID: <529429.c4660747926@nixpkgs.nixlore.dev>
-In-Reply-To: <529429@nixpkgs.nixlore.dev>
-References: <529429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-tui: 1.4.2 -> 1.5.0
+Date: Tue, 09 Jun 2026 14:27:58 +0000
+Message-ID: <529460.c4660789030@nixpkgs.nixlore.dev>
+In-Reply-To: <529460@nixpkgs.nixlore.dev>
+References: <529460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429#issuecomment-4660747926
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529460#issuecomment-4660789030
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabled Darwin for `licomp-toolkit` and `licomp-oslc-handbook`, for now. We can re-enable them in a followup when the conflict issue is resolved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3076
