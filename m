@@ -1,46 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver-bin: 26.0.5 -> 26.1.0
-Date: Tue, 09 Jun 2026 07:58:38 +0000
-Message-ID: <529807.patch.2d4b379f8c7d@nixpkgs.nixlore.dev>
-In-Reply-To: <529807@nixpkgs.nixlore.dev>
-References: <529807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt.withConfig: add `check` function
+Date: Tue, 09 Jun 2026 07:59:53 +0000
+Message-ID: <529783.merged.1780991993@nixpkgs.nixlore.dev>
+In-Reply-To: <529783@nixpkgs.nixlore.dev>
+References: <529783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529807/commits/2d4b379f8c7d1e6b440057244b7625c4a1d2b7e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529783
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbeaver-bin/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
-index ed324e5b3dbe..c68ca12af343 100644
---- a/pkgs/by-name/db/dbeaver-bin/package.nix
-+++ b/pkgs/by-name/db/dbeaver-bin/package.nix
-@@ -19,7 +19,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "dbeaver-bin";
--  version = "26.0.5";
-+  version = "26.1.0";
- 
-   src =
-     let
-@@ -32,10 +32,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         aarch64-darwin = "macos-aarch64.dmg";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-urgvGZNM7V5zmts+3Zv7nDtyBuyyAHjc9HDUP2CXx50=";
--        aarch64-linux = "sha256-Ye6NH8tBmSbDS3sJjTzvc9C+qyU3DA0HL0csFUzD1pc=";
--        x86_64-darwin = "sha256-iMyHZUNHzSpc2DrKSsduMx13hUY1SdHQTANR3Yj256A=";
--        aarch64-darwin = "sha256-F60zrgx2cS6HCmSznUapSgmuIxLI1Ma8WHrmawDzEUk=";
-+        x86_64-linux = "sha256-zAkHddh5xm9SHMV6OcJpl2A3+lS4GMJDbZ/+zg/5PzE=";
-+        aarch64-linux = "sha256-0Tv45N+nZ2lRgn/Lo5HpPjuGigI0X2CJIIV96UO0bs8=";
-+        x86_64-darwin = "sha256-INfXvR9FJZcruC8KeRtc0SIHUUHc0p3jjDNk4eBk7Lo=";
-+        aarch64-darwin = "sha256-s+NQ5hp3NiQpJ/b3mp7Fdjh5rEmf1UnSz/Ai5Z43qEg=";
-       };
-     in
-     fetchurl {
+Merged into master as f76c0fbc6d76ee88dbf239f893ba3d08c0db89df.
