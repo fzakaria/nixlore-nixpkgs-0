@@ -1,15 +1,34 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/73] Merge master into staging-nixos
+Subject: [PATCH 12/15] linux_7_0: 7.0.11 -> 7.0.12
 Date: Tue, 09 Jun 2026 11:03:46 +0000
-Message-ID: <529881.patch.820c4fb191bb@nixpkgs.nixlore.dev>
-In-Reply-To: <529881@nixpkgs.nixlore.dev>
-References: <529881@nixpkgs.nixlore.dev>
+Message-ID: <529883.patch.a7121bb43882@nixpkgs.nixlore.dev>
+In-Reply-To: <529883@nixpkgs.nixlore.dev>
+References: <529883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529881/commits/820c4fb191bb24cdc56ed2766ef3f9a19a3dcff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529883/commits/a7121bb43882e70f03166f995ba7ee8b6e8e30e6
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 820c4fb191bb24cdc56ed2766ef3f9a19a3dcff9 is a merge and has no patch of its own.]
+(cherry picked from commit a53339212cd0c317b9d2281ad7b54d45d2cdbdd6)
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index d9d0a2f7d291..0113d950448b 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -35,8 +35,8 @@
+         "lts": true
+     },
+     "7.0": {
+-        "version": "7.0.11",
+-        "hash": "sha256:012307ni1v555a1rgzsxsg99pj8fplrghvhw0jk3c4d0vmb86v75",
++        "version": "7.0.12",
++        "hash": "sha256:1nk5lans9qg1avmmcwyadfps43d3hyjz9a5gjyvsc77w3sjckvap",
+         "lts": false
+     }
+ }
