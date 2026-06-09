@@ -1,82 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] nixos/throne: opt into pkexec
-Date: Tue, 09 Jun 2026 22:00:59 +0000
-Message-ID: <530106.patch.581de9713ce0@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] nixos/xfce: opt into pkexec
+Date: Tue, 09 Jun 2026 22:01:00 +0000
+Message-ID: <530106.patch.85af19563a85@nixpkgs.nixlore.dev>
 In-Reply-To: <530106@nixpkgs.nixlore.dev>
 References: <530106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106/commits/581de9713ce0a5736a5680721222d31583d058ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106/commits/85af19563a855c79870a03df8607ee998422bfff
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/throneproj/Throne/blob/4.3.7/src/ui/mainwindow.cpp#L843-L847
+https://github.com/search?q=org%3Axfce-mirror%20pkexec&type=code
 ---
- nixos/modules/programs/throne.nix | 48 +++++++++++++++++--------------
- 1 file changed, 26 insertions(+), 22 deletions(-)
+ nixos/modules/services/x11/desktop-managers/xfce.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/programs/throne.nix b/nixos/modules/programs/throne.nix
-index 2023055892dd..a64178c77757 100644
---- a/nixos/modules/programs/throne.nix
-+++ b/nixos/modules/programs/throne.nix
-@@ -64,32 +64,36 @@ in
-     # 3. Put ThroneCore into a systemd service, and let polkit check service name.
-     #    This is the most secure and convenient way but requires heavy modification
-     #    to Throne source code. Would be good to let upstream support that eventually.
--    security.polkit.extraConfig =
--      lib.mkIf (cfg.tunMode.enable && (!cfg.tunMode.setuid) && config.services.resolved.enable)
--        ''
--          polkit.addRule(function(action, subject) {
--            const allowedActionIds = [
--              "org.freedesktop.resolve1.revert",
--              "org.freedesktop.resolve1.set-domains",
--              "org.freedesktop.resolve1.set-default-route",
--              "org.freedesktop.resolve1.set-dns-servers"
--            ];
+diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
+index 2d53eb58f287..3dcc5431e7c8 100644
+--- a/nixos/modules/services/x11/desktop-managers/xfce.nix
++++ b/nixos/modules/services/x11/desktop-managers/xfce.nix
+@@ -220,7 +220,10 @@ in
+ 
+     # Enable helpful DBus services.
+     services.udisks2.enable = true;
+-    security.polkit.enable = true;
 +    security.polkit = {
 +      enable = true;
 +      enablePkexecWrapper = lib.mkDefault true;
-+      extraConfig =
-+        lib.mkIf (cfg.tunMode.enable && (!cfg.tunMode.setuid) && config.services.resolved.enable)
-+          ''
-+            polkit.addRule(function(action, subject) {
-+              const allowedActionIds = [
-+                "org.freedesktop.resolve1.revert",
-+                "org.freedesktop.resolve1.set-domains",
-+                "org.freedesktop.resolve1.set-default-route",
-+                "org.freedesktop.resolve1.set-dns-servers"
-+              ];
- 
--            if (allowedActionIds.indexOf(action.id) !== -1) {
--              try {
--                var parentPid = polkit.spawn(["${lib.getExe' pkgs.procps "ps"}", "-o", "ppid=", subject.pid]).trim();
--                var parentCap = polkit.spawn(["${lib.getExe' pkgs.libcap "getpcaps"}", parentPid]).trim();
--                if (parentCap.includes("cap_net_admin") && parentCap.includes("cap_net_raw")) {
--                  return polkit.Result.YES;
--                } else {
-+              if (allowedActionIds.indexOf(action.id) !== -1) {
-+                try {
-+                  var parentPid = polkit.spawn(["${lib.getExe' pkgs.procps "ps"}", "-o", "ppid=", subject.pid]).trim();
-+                  var parentCap = polkit.spawn(["${lib.getExe' pkgs.libcap "getpcaps"}", parentPid]).trim();
-+                  if (parentCap.includes("cap_net_admin") && parentCap.includes("cap_net_raw")) {
-+                    return polkit.Result.YES;
-+                  } else {
-+                    return polkit.Result.NOT_HANDLED;
-+                  }
-+                } catch (e) {
-                   return polkit.Result.NOT_HANDLED;
-                 }
--              } catch (e) {
--                return polkit.Result.NOT_HANDLED;
-               }
--            }
--          })
--        '';
-+            })
-+          '';
 +    };
-   };
- 
-   meta.maintainers = with lib.maintainers; [ aleksana ];
+     services.accounts-daemon.enable = true;
+     services.upower.enable = config.powerManagement.enable;
+     services.gnome.glib-networking.enable = true;
