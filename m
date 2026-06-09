@@ -1,24 +1,96 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Volker Diels-Grabsch" <v@njh.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] jasterix: init at 0.1.4
-Date: Tue, 09 Jun 2026 19:10:13 +0000
-Message-ID: <530045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jasterix: init at 0.1.4
+Date: Tue, 09 Jun 2026 19:10:14 +0000
+Message-ID: <530045.patch.e20c1ad427c7@nixpkgs.nixlore.dev>
+In-Reply-To: <530045@nixpkgs.nixlore.dev>
+References: <530045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530045/commits/e20c1ad427c75eefaef95ea20df4496c0d417cf8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #528477.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 10ea2a71e20c9aea08c2e2c332a0eabcdf3d8c75)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530045
-base-commit: fb4eb89fa6a4cb5c7bf9c47fb54b77a3c44efd88
+ pkgs/by-name/ja/jasterix/package.nix | 70 ++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/ja/jasterix/package.nix
+
+diff --git a/pkgs/by-name/ja/jasterix/package.nix b/pkgs/by-name/ja/jasterix/package.nix
+new file mode 100644
+index 000000000000..77dfdaf99f07
+--- /dev/null
++++ b/pkgs/by-name/ja/jasterix/package.nix
+@@ -0,0 +1,70 @@
++{
++  applyPatches,
++  boost,
++  catch2_3,
++  cmake,
++  fetchFromGitHub,
++  lib,
++  libarchive,
++  libpcap,
++  log4cpp,
++  onetbb,
++  openssl,
++  stdenv,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "jasterix";
++  version = "0.1.4";
++
++  src = fetchFromGitHub {
++    owner = "OpenATSGmbH";
++    repo = "jASTERIX";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-df5tByZwtQLdV0UlSo1WkgyoF3hReU/mN74V2WL6zoI=";
++  };
++
++  # Disable boost-stacktrace_backtrace, which is an optional dependency and not yet available in Nix.
++  postPatch = ''
++    sed -i 's/\(find_package .*\) stacktrace_backtrace/\1/' CMakeLists.txt
++    sed -i 's/BOOST_STACKTRACE_USE_BACKTRACE/#BOOST_STACKTRACE_USE_BACKTRACE/' CMakeLists.txt
++    sed -i 's/BOOST_STACKTRACE_LINK/#BOOST_STACKTRACE_LINK/' CMakeLists.txt
++  '';
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  nativeBuildInputs = [ cmake ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_SHARED" (!stdenv.hostPlatform.isStatic))
++    (lib.cmakeBool "BUILD_STATIC" stdenv.hostPlatform.isStatic)
++    (lib.cmakeBool "WITH_UNIT_TESTS" finalAttrs.doCheck)
++  ];
++
++  buildInputs = [
++    boost.dev
++    catch2_3
++    libarchive.dev
++    libpcap
++    log4cpp
++    onetbb.dev
++    openssl.dev
++  ];
++
++  doCheck = false; # The tests require ASTERIX files that are not publicly provided
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    description = "C++ Library for EUROCONTROL's ASTERIX to JSON conversion";
++    homepage = "https://github.com/OpenATSGmbH/jASTERIX";
++    changelog = "https://github.com/OpenATSGmbH/jASTERIX/releases/tag/v${finalAttrs.src.tag}";
++    maintainers = [ lib.maintainers.vog ];
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.all;
++  };
++})
