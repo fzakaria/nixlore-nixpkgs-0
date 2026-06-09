@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woeusb-ng: add ntfs3g dependency
-Date: Tue, 09 Jun 2026 21:49:37 +0000
-Message-ID: <529597.merged.1781041777@nixpkgs.nixlore.dev>
-In-Reply-To: <529597@nixpkgs.nixlore.dev>
-References: <529597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2026-05-28 -> 0-unstable-2026-06-07
+Date: Tue, 09 Jun 2026 21:50:05 +0000
+Message-ID: <529898.r4462707806@nixpkgs.nixlore.dev>
+In-Reply-To: <529898@nixpkgs.nixlore.dev>
+References: <529898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529597
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529898#pullrequestreview-4462707806
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6cb7996fa2001f49586b40a19968033b9150d00.
+Approved.
+
+Reviewed-by: qubitnano <qubitnano@users.noreply.github.com>
