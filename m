@@ -1,77 +1,80 @@
 From: "Jeffrey C. Ollie" <jeff@ocjtech.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] netbox_4_6.plugins.netbox-napalm-plugin: init at 0.3.5
-Date: Tue, 09 Jun 2026 18:00:58 +0000
-Message-ID: <530025.patch.c78d8dd4c429@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] netbox_4_6.plugins.netbox-plugin-prometheus-sd: init at 2.0.0
+Date: Tue, 09 Jun 2026 18:00:59 +0000
+Message-ID: <530025.patch.91a42a817c31@nixpkgs.nixlore.dev>
 In-Reply-To: <530025@nixpkgs.nixlore.dev>
 References: <530025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025/commits/c78d8dd4c429fdfb26d60ce6207bba6e95bb9feb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025/commits/91a42a817c3131f272021953968feead51354e1f
 X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/netbox-napalm-plugin/package.nix  | 52 +++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/ne/netbox_4_6/plugins/netbox-napalm-plugin/package.nix
+ .../netbox-plugin-prometheus-sd/package.nix   | 55 +++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netbox_4_6/plugins/netbox-plugin-prometheus-sd/package.nix
 
-diff --git a/pkgs/by-name/ne/netbox_4_6/plugins/netbox-napalm-plugin/package.nix b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-napalm-plugin/package.nix
+diff --git a/pkgs/by-name/ne/netbox_4_6/plugins/netbox-plugin-prometheus-sd/package.nix b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-plugin-prometheus-sd/package.nix
 new file mode 100644
-index 000000000000..ab2b70078627
+index 000000000000..3480a252638c
 --- /dev/null
-+++ b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-napalm-plugin/package.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-plugin-prometheus-sd/package.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  netbox,
-+  python,
-+  napalm,
++
++  # build-system
++  poetry-core,
++
++  # dependencies
 +  django,
++  netaddr,
++  netbox,
++  psycopg,
 +}:
++
 +buildPythonPackage (finalAttrs: {
 +  __structuredAttrs = true;
 +
-+  pname = "netbox-napalm-plugin";
-+  version = "0.3.5";
++  pname = "netbox-plugin-prometheus-sd";
++  version = "2.0.0";
 +  pyproject = true;
 +
-+  disabled = python.pythonVersion != netbox.python.pythonVersion;
-+
 +  src = fetchFromGitHub {
-+    owner = "netbox-community";
-+    repo = "netbox-napalm-plugin";
++    owner = "FlxPeters";
++    repo = "netbox-plugin-prometheus-sd";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-dtoiA6gvWL6aGBHmHTwqK8L0qRyA83GcUCGAmg9Xo8w=";
++    hash = "sha256-/TvpRRtyCNPmAuFk+wmcJldDniHEkV1t4Vvwa9Sl5eg=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
-+  dependencies = [ napalm ];
-+
-+  nativeCheckInputs = [
-+    netbox
++  dependencies = [
 +    django
++    netaddr
++    psycopg # not specified in pyproject.toml, but required at import time
 +  ];
++
++  nativeCheckInputs = [ netbox ];
 +
 +  preFixup = ''
 +    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
 +  '';
 +
-+  pythonImportsCheck = [ "netbox_napalm_plugin" ];
++  pythonImportsCheck = [ "netbox_prometheus_sd" ];
 +
-+  passthru.pluginName = "netbox_napalm_plugin";
++  passthru.pluginName = "netbox_prometheus_sd";
 +
 +  meta = {
-+    description = "Netbox plugin for Napalm integration";
-+    homepage = "https://github.com/netbox-community/netbox-napalm-plugin";
-+    changelog = "https://github.com/netbox-community/netbox-napalm-plugin/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ felbinger ];
++    description = "Netbox plugin to provide Netbox entires to Prometheus HTTP service discovery";
++    homepage = "https://github.com/FlxPeters/netbox-plugin-prometheus-sd";
++    changelog = "https://github.com/FlxPeters/netbox-plugin-prometheus-sd/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ xanderio ];
 +  };
 +})
