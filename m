@@ -1,43 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scanservjs: 3.0.4 -> 3.1.0
-Date: Tue, 09 Jun 2026 18:08:51 +0000
-Message-ID: <530027.patch.d9356277d807@nixpkgs.nixlore.dev>
-In-Reply-To: <530027@nixpkgs.nixlore.dev>
-References: <530027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] senpai: 0.4.1 -> 0.5.0
+Date: Tue, 09 Jun 2026 18:10:18 +0000
+Message-ID: <530026.c4662626065@nixpkgs.nixlore.dev>
+In-Reply-To: <530026@nixpkgs.nixlore.dev>
+References: <530026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530027/commits/d9356277d807c60f856857143e1c31fe92020ffd
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530026#issuecomment-4662626065
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cb998250f23b91901189c66d74a8551536e8d0f9)
----
- pkgs/by-name/sc/scanservjs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sc/scanservjs/package.nix b/pkgs/by-name/sc/scanservjs/package.nix
-index 76a0c39909f1..7682146340d9 100644
---- a/pkgs/by-name/sc/scanservjs/package.nix
-+++ b/pkgs/by-name/sc/scanservjs/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "scanservjs";
--  version = "3.0.4";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "sbs20";
-     repo = "scanservjs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qCJyQO/hSDF4NOupV7sepwvpNyjSElnqT71LJuIKe+A=";
-+    hash = "sha256-VfFahIyn2MIW4E0sMCpqdduP7F0U7t4a5c1fwpQl7Dc=";
-   };
- 
--  npmDepsHash = "sha256-HIWT09G8gqSFt9CIjsjJaDRnj2GO0G6JOGeI0p4/1vw=";
-+  npmDepsHash = "sha256-VB4z7PCOUzhSbSbxLj/47oppMdTvd2lT7WZKDqd+jfo=";
- 
-   patches = [
-     ./nix-compatibility.patch
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530026`
+Commit: `497484600844e6dd7887da2b75a05f5dda1f7fe9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- senpai
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- senpai
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- senpai
