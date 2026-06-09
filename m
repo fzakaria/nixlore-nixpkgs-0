@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-vcache: 2.1.1 -> 2.2.0
-Date: Tue, 09 Jun 2026 13:54:10 +0000
-Message-ID: <529934.merged.1781013250@nixpkgs.nixlore.dev>
-In-Reply-To: <529934@nixpkgs.nixlore.dev>
-References: <529934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rura: 1.3.0 -> 1.5.0
+Date: Tue, 09 Jun 2026 13:54:48 +0000
+Message-ID: <529687.merged.1781013288@nixpkgs.nixlore.dev>
+In-Reply-To: <529687@nixpkgs.nixlore.dev>
+References: <529687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529934
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529687
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 879c5ed954809216e4377b1b2a36a50175904a35.
+Merged into master as c5789a6d74e7f2d4aab2899857b636913333a2d8.
