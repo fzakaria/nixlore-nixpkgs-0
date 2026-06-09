@@ -1,17 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfs-ganesha: 9.14 -> 9.15
-Date: Tue, 09 Jun 2026 08:12:19 +0000
-Message-ID: <529658.r4456573409@nixpkgs.nixlore.dev>
-In-Reply-To: <529658@nixpkgs.nixlore.dev>
-References: <529658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyscf: 2.13.0 -> 2.13.1
+Date: Tue, 09 Jun 2026 08:12:55 +0000
+Message-ID: <529581.r4456578210@nixpkgs.nixlore.dev>
+In-Reply-To: <529581@nixpkgs.nixlore.dev>
+References: <529581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529658#pullrequestreview-4456573409
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529581#pullrequestreview-4456578210
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Requires a ntirpc update. Waiting for new ntirpc instead of going to ntirpc unstable.
+Thank you, looks good.
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
