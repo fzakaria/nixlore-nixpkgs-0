@@ -1,20 +1,35 @@
-From: "giggio" <giggio@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rpi-imager: Startup failure on 26.05, x86_64-linux
-Date: Tue, 09 Jun 2026 17:55:54 +0000
-Message-ID: <529793.c4662522172@nixpkgs.nixlore.dev>
-In-Reply-To: <529793@nixpkgs.nixlore.dev>
-References: <529793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cppcheck: 2.18.3 -> 2.21.0
+Date: Tue, 09 Jun 2026 17:58:24 +0000
+Message-ID: <529946.c4662540514@nixpkgs.nixlore.dev>
+In-Reply-To: <529946@nixpkgs.nixlore.dev>
+References: <529946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529793#issuecomment-4662522172
-X-GitHub-Login: giggio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529946#issuecomment-4662540514
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error also happens on the stable 26.05 branch.
-Workaround for now, run it on 25.11:
+## `nixpkgs-review` result
 
-```bash
-nix-shell -p rpi-imager -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/nixos-25.11.tar.gz
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529946`
+Commit: `8c9434beea65d216ac05852f17c62626ad1c0e27`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- ayatana-indicator-display
+- cppcheck
+- cppcheck.man
+- gz-cmake
+- gz-utils
+- gz-utils.doc
+- knobkraft-orm
+- libcangjie
+- open-adventure
