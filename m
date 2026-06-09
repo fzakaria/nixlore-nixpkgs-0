@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Vuks69" <Vuks69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-tui: 1.4.2 -> 1.5.0
-Date: Tue, 09 Jun 2026 16:58:18 +0000
-Message-ID: <529460.merged.1781024298@nixpkgs.nixlore.dev>
-In-Reply-To: <529460@nixpkgs.nixlore.dev>
-References: <529460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro: 0.12.263 -> 0.12.301
+Date: Tue, 09 Jun 2026 16:59:24 +0000
+Message-ID: <529288.r4460759436@nixpkgs.nixlore.dev>
+In-Reply-To: <529288@nixpkgs.nixlore.dev>
+References: <529288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529460
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529288#pullrequestreview-4460759436
+X-GitHub-Login: Vuks69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 450a22c38230a4e0f5869e4b85b4d5484c868190.
+Approved.
+
+Reviewed-by: Vuks69 <Vuks69@users.noreply.github.com>
