@@ -1,40 +1,43 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] offlineimap: 8.0.2 -> 8.0.3
-Date: Tue, 09 Jun 2026 16:11:56 +0000
-Message-ID: <529994.patch.938ee4c22d55@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] rura: 1.3.0 -> 1.5.0
+Date: Tue, 09 Jun 2026 16:11:57 +0000
+Message-ID: <529994.patch.03441e004fb4@nixpkgs.nixlore.dev>
 In-Reply-To: <529994@nixpkgs.nixlore.dev>
 References: <529994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/938ee4c22d5569f8f710a07b090a4eeafc99e68a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/03441e004fb4ff6452487db44d67492343d773bf
 X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/OfflineIMAP/offlineimap3/blob/v8.0.3/Changelog.md#offlineimap-v803-2026-06-08
 ---
- pkgs/by-name/of/offlineimap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ru/rura/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/of/offlineimap/package.nix b/pkgs/by-name/of/offlineimap/package.nix
-index 313391fd1a14..8b4cb8634bf3 100644
---- a/pkgs/by-name/of/offlineimap/package.nix
-+++ b/pkgs/by-name/of/offlineimap/package.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/by-name/ru/rura/package.nix b/pkgs/by-name/ru/rura/package.nix
+index 793aef7442a1..0b23a2941339 100644
+--- a/pkgs/by-name/ru/rura/package.nix
++++ b/pkgs/by-name/ru/rura/package.nix
+@@ -8,17 +8,17 @@
  
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "offlineimap";
--  version = "8.0.2";
-+  version = "8.0.3";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rura";
+-  version = "1.3.0";
++  version = "1.5.0";
+   __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "OfflineIMAP";
-     repo = "offlineimap3";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-mysvqltO4x2dD8V+FAGOnDw5lQ8bgDwXFK9n15fbUdI=";
-+    hash = "sha256-JWWv3zpiKzQmG8FRFb9h+TnCyR+f7LY3SBgYlcZA+1A=";
+     owner = "tlipinski";
+     repo = "rura";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cwL3Dw1qPYcKFzy0CV/XI7jZWHZZoZumdbB2kK+9jdc=";
++    hash = "sha256-AL8qrO6QlHD+cLMEjgfH/4cLqxsRapp9nxJ/eMe0uic=";
    };
  
-   postPatch = ''
+-  cargoHash = "sha256-T/7v1WxTfsilw5i592EoRWxpkaL4bnluXmCModO1WQg=";
++  cargoHash = "sha256-t/ylPVTi0AAumiixU5oaFgldtKkwYvuETjaxCwzveDk=";
+ 
+   passthru = {
+     updateScript = nix-update-script { };
