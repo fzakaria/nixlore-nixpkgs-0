@@ -1,55 +1,47 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] zfp: add bitStreamWordSize option
-Date: Tue, 09 Jun 2026 00:30:53 +0000
-Message-ID: <529715.patch.4e173311cfdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.hdf5plugin: use finalAttrs
+Date: Tue, 09 Jun 2026 00:30:54 +0000
+Message-ID: <529715.patch.8cbfa42cd6b2@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/4e173311cfdbd993173cc69a83067847a7349510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/8cbfa42cd6b2d7768cd8948170ef1a9c63317ffd
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opt-in (default 64) bitstream word size. Only injects the cmake flag
-when non-default, so existing consumers are unaffected; the uint64-only
-regression test is excluded for smaller word sizes.
-
 Assisted-by: claude-code with claude-opus-4-8[1m]-high
 ---
- pkgs/by-name/zf/zfp/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/hdf5plugin/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/zf/zfp/package.nix b/pkgs/by-name/zf/zfp/package.nix
-index 12a0ce57d6b9..2a25bb109ffa 100644
---- a/pkgs/by-name/zf/zfp/package.nix
-+++ b/pkgs/by-name/zf/zfp/package.nix
-@@ -10,6 +10,7 @@
-   stdenv,
-   config,
-   testers,
-+  bitStreamWordSize ? 64,
-   enableCfp ? true,
-   enableCuda ? config.cudaSupport,
-   enableFortran ? builtins.elem stdenv.hostPlatform.system gfortran.meta.platforms,
-@@ -70,6 +71,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/python-modules/hdf5plugin/default.nix b/pkgs/development/python-modules/hdf5plugin/default.nix
+index ff3364379dfd..3a50bb57e6eb 100644
+--- a/pkgs/development/python-modules/hdf5plugin/default.nix
++++ b/pkgs/development/python-modules/hdf5plugin/default.nix
+@@ -18,7 +18,7 @@
+   avx512Support ? stdenv.hostPlatform.avx512Support,
+ }:
  
-   cmakeFlags = [
-   ]
-+  ++ lib.optional (bitStreamWordSize != 64) "-DZFP_BIT_STREAM_WORD_SIZE=${toString bitStreamWordSize}"
-   ++ lib.optional enableCfp "-DBUILD_CFP=ON"
-   ++ lib.optional enableCuda "-DZFP_WITH_CUDA=ON"
-   ++ lib.optional enableFortran "-DBUILD_ZFORP=ON"
-@@ -79,6 +81,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "hdf5plugin";
+   version = "6.0.0";
+   pyproject = true;
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "silx-kit";
+     repo = "hdf5plugin";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-LW6rY+zLta4hENBbTll+1amf9TYJiuAumwzgpk1LZ3M=";
+   };
  
-   doCheck = true;
- 
-+  # the testzfp regression test only supports the default 64-bit bitstream word
-+  preCheck = lib.optionalString (bitStreamWordSize != 64) ''
-+    checkFlagsArray+=(ARGS="--exclude-regex testzfp")
-+  '';
-+
-   passthru.tests = {
-     cmake-config = testers.hasCmakeConfigModules {
-       moduleNames = [ "zfp" ];
+@@ -94,4 +94,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ pbsds ];
+   };
+-}
++})
