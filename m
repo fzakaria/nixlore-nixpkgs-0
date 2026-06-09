@@ -1,236 +1,152 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/alps: update
-Date: Tue, 09 Jun 2026 09:52:05 +0000
-Message-ID: <529858.patch.b0f64c492879@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixosTests.alps: update
+Date: Tue, 09 Jun 2026 09:52:06 +0000
+Message-ID: <529858.patch.c6679e3b1085@nixpkgs.nixlore.dev>
 In-Reply-To: <529858@nixpkgs.nixlore.dev>
 References: <529858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529858/commits/b0f64c4928795cdfd3184ba9f90c3d0e6f12c8b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529858/commits/c6679e3b1085b0445a21ba796d3bbed55032e02b
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/alps.nix | 167 +++++++++--------------
- 1 file changed, 62 insertions(+), 105 deletions(-)
+ nixos/tests/alps.nix | 78 ++++++++++++++++++++++++++------------------
+ 1 file changed, 46 insertions(+), 32 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
-index 0a0925856e71..8359809fa010 100644
---- a/nixos/modules/services/web-apps/alps.nix
-+++ b/nixos/modules/services/web-apps/alps.nix
-@@ -1,151 +1,108 @@
- {
-+  config,
-   lib,
-   pkgs,
--  config,
-+  utils,
-   ...
- }:
--
--with lib;
--
+diff --git a/nixos/tests/alps.nix b/nixos/tests/alps.nix
+index 3e5d516271bc..b33428378bc2 100644
+--- a/nixos/tests/alps.nix
++++ b/nixos/tests/alps.nix
+@@ -1,12 +1,16 @@
++{ lib, ... }:
  let
-   cfg = config.services.alps;
+   certs = import ./common/acme/server/snakeoil-certs.nix;
+   domain = certs.domain;
++  port = 1323;
  in
+-{ pkgs, ... }:
  {
--  options.services.alps = {
--    enable = mkEnableOption "alps";
-+  imports = [
-+    (lib.mkRemovedOptionModule [ "services" "alps" "port" ] ''
-+      Use `services.alps.settings.server.addr` instead.
-+    '')
-+    (lib.mkRemovedOptionModule [ "services" "alps" "bindIP" ] ''
-+      Use `services.alps.settings.server.addr` instead.
-+    '')
-+    (lib.mkRemovedOptionModule [ "services" "alps" "theme" ] ''
-+      Themes are no longer customizable.
-+    '')
-+    (lib.mkRemovedOptionModule [ "services" "alps" "imaps" "port" ] ''
-+      Use `services.alps.settings.provider.imap.server` instead.
-+    '')
-+    (lib.mkRemovedOptionModule [ "services" "alps" "imaps" "host" ] ''
-+      Use `services.alps.settings.provider.imap.server` instead.
-+    '')
-+    (lib.mkRemovedOptionModule [ "services" "alps" "smtps" "port" ] ''
-+      Use `services.alps.settings.smtp.server` instead.
-+    '')
-+    (lib.mkRemovedOptionModule [ "services" "alps" "smtps" "host" ] ''
-+      Use `services.alps.settings.smtp.server` instead.
-+    '')
-+    (lib.mkRemovedOptionModule [ "services" "alps" "args" ] ''
-+      Use `services.alps.settings` instead.
-+    '')
-+  ];
- 
--    port = mkOption {
--      type = types.port;
--      default = 1323;
--      description = ''
--        TCP port the service should listen on.
--      '';
--    };
-+  options.services.alps = {
-+    enable = lib.mkEnableOption "alps";
-+    package = lib.mkPackageOption pkgs "alps" { };
- 
--    bindIP = mkOption {
--      default = "[::]";
--      type = types.str;
-+    settings = lib.mkOption {
-       description = ''
--        The IP the service should listen on.
--      '';
--    };
-+        The ALPS configuration, see <https://github.com/migadu/alps/blob/main/docs/CONFIGURATION.md> for documentation.
- 
--    theme = mkOption {
--      type = types.enum [
--        "alps"
--        "sourcehut"
--      ];
--      default = "sourcehut";
--      description = ''
--        The frontend's theme to use.
-+        Options containing secret data should be set to an attribute set
-+        containing the attribute `_secret` - a string pointing to a file
-+        containing the value the option should be set to.
-       '';
--    };
--
--    imaps = {
--      port = mkOption {
--        type = types.port;
--        default = 993;
--        description = ''
--          The IMAPS server port.
--        '';
--      };
--
--      host = mkOption {
--        type = types.str;
--        default = "[::1]";
--        example = "mail.example.org";
--        description = ''
--          The IMAPS server address.
--        '';
--      };
--    };
--
--    smtps = {
--      port = mkOption {
--        type = types.port;
--        default = 465;
--        description = ''
--          The SMTPS server port.
--        '';
--      };
--
--      host = mkOption {
--        type = types.str;
--        default = cfg.imaps.host;
--        defaultText = "services.alps.imaps.host";
--        example = "mail.example.org";
--        description = ''
--          The SMTPS server address.
--        '';
-+      default = { };
-+      type = lib.types.submodule {
-+        freeformType = lib.types.toml;
-+        options = { };
-       };
-     };
--
--    package = mkOption {
--      internal = true;
--      type = types.package;
--      default = pkgs.alps;
--    };
--
--    args = mkOption {
--      internal = true;
--      type = types.listOf types.str;
--      default = [
--        "-addr"
--        "${cfg.bindIP}:${toString cfg.port}"
--        "-theme"
--        "${cfg.theme}"
--        "imaps://${cfg.imaps.host}:${toString cfg.imaps.port}"
--        "smtps://${cfg.smtps.host}:${toString cfg.smtps.port}"
--      ];
--    };
+   name = "alps";
+-  meta = with pkgs.lib.maintainers; {
+-    maintainers = [ hmenke ];
++  meta = {
++    maintainers = with lib.maintainers; [
++      hmenke
++      prince213
++    ];
    };
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-+    systemd.packages = [ cfg.package ];
-+
-     systemd.services.alps = {
--      description = "alps is a simple and extensible webmail.";
--      documentation = [ "https://git.sr.ht/~migadu/alps" ];
-       wantedBy = [ "multi-user.target" ];
--      wants = [ "network-online.target" ];
--      after = [
--        "network.target"
--        "network-online.target"
--      ];
- 
-       serviceConfig = {
--        ExecStart = "${cfg.package}/bin/alps ${escapeShellArgs cfg.args}";
--        AmbientCapabilities = "";
--        CapabilityBoundingSet = "";
-         DynamicUser = true;
-+        RuntimeDirectory = "alps";
-+        ExecStartPre =
-+          let
-+            script = pkgs.writeShellScript "alps-pre-start" ''
-+              ${utils.genJqSecretsReplacementSnippet cfg.settings "/run/alps/config.json"}
-+              ${lib.getExe pkgs.remarshal} -f json -t toml /run/alps/config.json /run/alps/config.toml
-+              chown --reference=/run/alps /run/alps/config.json /run/alps/config.toml
-+            '';
-+          in
-+          "+${script}";
-+        ExecStart = [
-+          ""
-+          "${lib.getExe cfg.package} -config \${RUNTIME_DIRECTORY}/config.toml"
-+        ];
-+
-         LockPersonality = true;
-         MemoryDenyWriteExecute = true;
--        NoNewPrivileges = true;
-         PrivateDevices = true;
-         PrivateIPC = true;
--        PrivateTmp = true;
-         PrivateUsers = true;
-+        ProcSubset = "pid";
-         ProtectClock = true;
-         ProtectControlGroups = true;
--        ProtectHome = true;
-         ProtectHostname = true;
-         ProtectKernelLogs = true;
-         ProtectKernelModules = true;
-         ProtectKernelTunables = true;
-         ProtectProc = "invisible";
--        ProtectSystem = "strict";
--        RemoveIPC = true;
-         RestrictAddressFamilies = [
-           "AF_INET"
-           "AF_INET6"
-         ];
-         RestrictNamespaces = true;
-         RestrictRealtime = true;
--        RestrictSUIDSGID = true;
--        SocketBindAllow = cfg.port;
--        SocketBindDeny = "any";
--        SystemCallArchitectures = "native";
-+        SystemCallArchitectures = [ "native" ];
-         SystemCallFilter = [
-           "@system-service"
--          "~@privileged @obsolete"
-+          "~@privileged"
-+          "~@resources"
-         ];
+   nodes = {
+@@ -53,9 +57,8 @@ in
+           };
+         };
        };
-     };
+-
+     client =
+-      { nodes, config, ... }:
++      { nodes, pkgs, ... }:
+       {
+         security.pki.certificateFiles = [
+           certs.ca.cert
+@@ -65,31 +68,44 @@ in
+         '';
+         services.alps = {
+           enable = true;
+-          theme = "alps";
+-          imaps = {
+-            host = domain;
+-            port = 993;
+-          };
+-          smtps = {
+-            host = domain;
+-            port = 465;
++          settings = {
++            server = {
++              addr = ":${toString port}";
++            };
++            provider = {
++              type = "imap";
++              imap = {
++                server = "imaps://${domain}:993";
++              };
++            };
++            smtp = {
++              server = "smtps://${domain}:465";
++            };
+           };
+         };
+         environment.systemPackages = [
+           (pkgs.writers.writePython3Bin "test-alps-login" { } ''
+             from urllib.request import build_opener, HTTPCookieProcessor, Request
+-            from urllib.parse import urlencode, urljoin
++            from urllib.parse import urljoin
+             from http.cookiejar import CookieJar
++            import json
+ 
+-            baseurl = "http://localhost:${toString config.services.alps.port}"
++            baseurl = "http://localhost:${toString port}"
+             username = "alice"
+             password = "${nodes.server.users.users.alice.password}"
+             cookiejar = CookieJar()
+             cookieprocessor = HTTPCookieProcessor(cookiejar)
+             opener = build_opener(cookieprocessor)
+ 
+-            data = urlencode({"username": username, "password": password}).encode()
+-            req = Request(urljoin(baseurl, "login"), data=data, method="POST")
++            data = json.dumps(
++                {"username": username, "password": password, "remember-me": ""}
++            ).encode()
++            req = Request(
++                urljoin(baseurl, "session"),
++                data=data,
++                headers={"Content-Type": "application/json"},
++                method="POST",
++            )
+             with opener.open(req) as ret:
+                 # Check that the alps_session cookie is set
+                 print(cookiejar)
+@@ -102,9 +118,9 @@ in
+                 assert any(cookie.name == "alps_session" for cookie in cookiejar)
+                 # ...and that we have not been redirected back to the login page
+                 print(ret.url)
+-                assert ret.url == urljoin(baseurl, "mailbox/INBOX")
++                assert ret.url != urljoin(baseurl, "#/login")
+ 
+-            req = Request(urljoin(baseurl, "logout"))
++            req = Request(urljoin(baseurl, "session"), method="DELETE")
+             with opener.open(req) as ret:
+                 # Check that the alps_session cookie is now gone
+                 print(cookiejar)
+@@ -114,18 +130,16 @@ in
+       };
+   };
+ 
+-  testScript =
+-    { nodes, ... }:
+-    ''
+-      server.start()
+-      server.wait_for_unit("postfix.service")
+-      server.wait_for_unit("dovecot.service")
+-      server.wait_for_open_port(465)
+-      server.wait_for_open_port(993)
++  testScript = ''
++    server.start()
++    server.wait_for_unit("postfix.service")
++    server.wait_for_unit("dovecot.service")
++    server.wait_for_open_port(465)
++    server.wait_for_open_port(993)
+ 
+-      client.start()
+-      client.wait_for_unit("alps.service")
+-      client.wait_for_open_port(${toString nodes.client.services.alps.port})
+-      client.succeed("test-alps-login")
+-    '';
++    client.start()
++    client.wait_for_unit("alps.service")
++    client.wait_for_open_port(${toString port})
++    client.succeed("test-alps-login")
++  '';
+ }
