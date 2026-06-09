@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: 149.0.7827.53 -> 149.0.7827.102
-Date: Tue, 09 Jun 2026 22:09:13 +0000
-Message-ID: <530098.merged.1781042953@nixpkgs.nixlore.dev>
-In-Reply-To: <530098@nixpkgs.nixlore.dev>
-References: <530098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandhole: 0.9.5 -> 0.10.0
+Date: Tue, 09 Jun 2026 22:09:36 +0000
+Message-ID: <530107.c4664531836@nixpkgs.nixlore.dev>
+In-Reply-To: <530107@nixpkgs.nixlore.dev>
+References: <530107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530098
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530107#issuecomment-4664531836
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as ee024f2f5c677c9e73d789a48f684336d4bd50aa.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530107`
+Commit: `4eafbbd1c52a405c502611aa5c870a4c98456088`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sandhole
