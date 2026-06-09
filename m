@@ -1,50 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lammps: cleanup
-Date: Tue, 09 Jun 2026 22:02:53 +0000
-Message-ID: <530108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lammps: cleanup
+Date: Tue, 09 Jun 2026 22:02:54 +0000
+Message-ID: <530108.patch.b2d648ff9b21@nixpkgs.nixlore.dev>
+In-Reply-To: <530108@nixpkgs.nixlore.dev>
+References: <530108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530108/commits/b2d648ff9b219981860ec1baf4df76a98cc4a001
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @costrouc @doronbehar
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530108
-base-commit: dcb3acf1d897b921ddeac4ca892bdb1dffd301e8
+ pkgs/by-name/la/lammps/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/la/lammps/package.nix b/pkgs/by-name/la/lammps/package.nix
+index 66715d1eeaf5..40ed6f08f348 100644
+--- a/pkgs/by-name/la/lammps/package.nix
++++ b/pkgs/by-name/la/lammps/package.nix
+@@ -52,10 +52,13 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "22Jul2025_update4";
+   pname = "lammps";
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   src = fetchFromGitHub {
+     owner = "lammps";
+     repo = "lammps";
+-    rev = "stable_${finalAttrs.version}";
++    tag = "stable_${finalAttrs.version}";
+     hash = "sha256-QH63nh7J3NjfdfpN7J96Q+9ZGqj8cA0YwEmgTuBbGmg=";
+   };
+   preConfigure = ''
+@@ -67,7 +70,8 @@ stdenv.mkDerivation (finalAttrs: {
+     # Although not always needed, it is needed if cmakeFlags include
+     # GPU_API=cuda, and it doesn't users that don't enable the GPU package.
+     autoAddDriverRunpath
+-  ];
++  ]
++  ++ lib.optionals packages.PYTHON [ python3 ];
+ 
+   passthru = {
+     inherit packages;
