@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Elliot Berman" <eberman@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] python3Packages: uefi-firmware-parser: 1.13 -> 1.16 and updateScript
-Date: Tue, 09 Jun 2026 20:52:22 +0000
-Message-ID: <530077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add elliotberman
+Date: Tue, 09 Jun 2026 20:52:23 +0000
+Message-ID: <530077.patch.c3a318719b7d@nixpkgs.nixlore.dev>
+In-Reply-To: <530077@nixpkgs.nixlore.dev>
+References: <530077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530077/commits/c3a318719b7dbedc78f1f44f311225cae6aca66f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #527830.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a5af39d45df6b56858289a58fdee1235695bc3c2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530077
-base-commit: e7c7c24488645e0e4016c3e1a35e80c62be55870
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0ffb3f3bd9ae..3e997fda83f5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7919,6 +7919,11 @@
+     githubId = 18375468;
+     name = "Elliot Xu";
+   };
++  elliotberman = {
++    name = "Elliot Berman";
++    github = "elliotberman";
++    githubId = 210410075;
++  };
+   elliottslaughter = {
+     name = "Elliott Slaughter";
+     email = "elliottslaughter@gmail.com";
