@@ -1,19 +1,24 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] unbound: 1.25.0 -> 1.25.1
-Date: Tue, 09 Jun 2026 00:34:32 +0000
-Message-ID: <529715.r4454374957@nixpkgs.nixlore.dev>
-In-Reply-To: <529715@nixpkgs.nixlore.dev>
-References: <529715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] krita: add gapps wrapper
+Date: Tue, 09 Jun 2026 00:34:53 +0000
+Message-ID: <529716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715#pullrequestreview-4454374957
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529716
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-26.05`, triggered by a label in #523450.
 
-The PR's base branch is set to `master`, but this PR causes 34698 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529716
+base-commit: 9c92db6010fb025455c6835a660b1fa8f24eed92
