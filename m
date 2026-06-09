@@ -1,82 +1,68 @@
 From: "Jeffrey C. Ollie" <jeff@ocjtech.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] netbox_4_6.plugins.netbox-contract: init at 2.4.6
-Date: Tue, 09 Jun 2026 18:00:48 +0000
-Message-ID: <530025.patch.196e3670b4c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] netbox_4_6.plugins.netbox-custom-objects: init at 0.6.0
+Date: Tue, 09 Jun 2026 18:00:49 +0000
+Message-ID: <530025.patch.67a4328c837e@nixpkgs.nixlore.dev>
 In-Reply-To: <530025@nixpkgs.nixlore.dev>
 References: <530025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025/commits/196e3670b4c121f00747e70d2bdc69a7adf3a11e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025/commits/67a4328c837e67ec88f719760d401dec691d0b2f
 X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/netbox-contract/package.nix       | 57 +++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/ne/netbox_4_6/plugins/netbox-contract/package.nix
+ .../plugins/netbox-custom-objects/package.nix | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netbox_4_6/plugins/netbox-custom-objects/package.nix
 
-diff --git a/pkgs/by-name/ne/netbox_4_6/plugins/netbox-contract/package.nix b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-contract/package.nix
+diff --git a/pkgs/by-name/ne/netbox_4_6/plugins/netbox-custom-objects/package.nix b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-custom-objects/package.nix
 new file mode 100644
-index 000000000000..62ab7b4be746
+index 000000000000..2ecfd630ce93
 --- /dev/null
-+++ b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-contract/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-custom-objects/package.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  python,
 +  fetchFromGitHub,
 +  setuptools,
-+  python-dateutil,
-+  drf-yasg,
 +  netbox,
-+  netaddr,
++  python,
 +}:
 +buildPythonPackage (finalAttrs: {
 +  __structuredAttrs = true;
 +
-+  pname = "netbox-contract";
-+  version = "2.4.6";
++  pname = "netbox-custom-objects";
++  version = "0.6.0";
 +  pyproject = true;
 +
-+  disabled = python.pythonVersion != netbox.python.pythonVersion;
-+
 +  src = fetchFromGitHub {
-+    owner = "mlebreuil";
-+    repo = "netbox-contract";
++    owner = "netboxlabs";
++    repo = "netbox-custom-objects";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-e8DYjU2UtlWu044e4b5eJWOA/fXDRKLl5AVtaepG0sg=";
++    hash = "sha256-HnA2CJL0EOJctQpsu/G+9fULBIa8rrrYNiT0aaDw/rI=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [
-+    python-dateutil
-+    drf-yasg
-+  ];
-+
-+  # running tests requires initialized django project
-+  nativeCheckInputs = [
-+    netbox
-+    netaddr
-+  ];
++  nativeCheckInputs = [ netbox ];
 +
 +  preFixup = ''
 +    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
 +  '';
 +
-+  pythonImportsCheck = [ "netbox_contract" ];
-+
-+  passthru.pluginName = "netbox_contract";
++  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
++  dontCheckPythonMetadata = true;
++  pythonImportsCheck = [ "netbox_custom_objects" ];
++  passthru.pluginName = "netbox_custom_objects";
 +
 +  meta = {
-+    description = "Contract plugin for netbox";
-+    homepage = "https://github.com/mlebreuil/netbox-contract";
-+    changelog = "https://github.com/mlebreuil/netbox-contract/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
++    description = "NetBox plugin to create new object types";
++    homepage = "https://github.com/netboxlabs/netbox-custom-objects";
++    changelog = "https://github.com/netboxlabs/netbox-custom-objects/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.netboxLimitedUse;
 +    maintainers = with lib.maintainers; [ felbinger ];
 +  };
 +})
