@@ -1,19 +1,15 @@
-From: "Boelensman1" <Boelensman1@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchPnpmDeps: pnpm 11 build spams logs on darwin and gets SIGKILL on GHA runners
-Date: Tue, 09 Jun 2026 15:05:08 +0000
-Message-ID: <525627.c4661128908@nixpkgs.nixlore.dev>
-In-Reply-To: <525627@nixpkgs.nixlore.dev>
-References: <525627@nixpkgs.nixlore.dev>
+Subject: Re: stevenblack-blocklist: entry "fe80::1%lo0 localhost" crashes dnsmasq, breaking DHCP on libvirt networks
+Date: Tue, 09 Jun 2026 15:10:44 +0000
+Message-ID: <525573.c4661176399@nixpkgs.nixlore.dev>
+In-Reply-To: <525573@nixpkgs.nixlore.dev>
+References: <525573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525627#issuecomment-4661128908
-X-GitHub-Login: Boelensman1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525573#issuecomment-4661176399
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing the same warnings, but am running just a regular pnpm i.
-
-nix 2.34.7+1
-pnpm 11.5.2
-node v24.15.0
+dnsmasq 2.93 via https://github.com/NixOS/nixpkgs/pull/528905
