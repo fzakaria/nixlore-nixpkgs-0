@@ -1,33 +1,24 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.sqlite-lua: skip bookmarks example check
-Date: Tue, 09 Jun 2026 02:24:10 +0000
-Message-ID: <529740.patch.d885f2e092bb@nixpkgs.nixlore.dev>
-In-Reply-To: <529740@nixpkgs.nixlore.dev>
-References: <529740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] charls: 2.4.3 -> 2.4.4
+Date: Tue, 09 Jun 2026 02:25:53 +0000
+Message-ID: <529741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529740/commits/d885f2e092bbd0cf5f40c458973bcd6892a09afd
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529741
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed in recent PR but example is non deterministic and not safe on
-darwin.
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #529455.
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 42278849f698..eacd2a8686e2 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -4154,6 +4154,8 @@ assertNoAdditions {
-       };
- 
-       nvimSkipModules = [
-+        # Example seeds and edits a database during require.
-+        "sqlite.examples.bookmarks"
-         # Require "sql.utils" ?
-         "sqlite.tbl.cache"
-       ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529741
+base-commit: 89555b887a442185497d91d0493263c749e5dcc2
