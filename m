@@ -1,38 +1,48 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] texlive.withPackages: treat texsource containers as regular outputs
-Date: Tue, 09 Jun 2026 07:39:35 +0000
-Message-ID: <529618.r4456329815@nixpkgs.nixlore.dev>
-In-Reply-To: <529618@nixpkgs.nixlore.dev>
-References: <529618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.guh-nvim: init at 2026-06-09
+Date: Tue, 09 Jun 2026 07:44:12 +0000
+Message-ID: <529754.c4657383243@nixpkgs.nixlore.dev>
+In-Reply-To: <529754@nixpkgs.nixlore.dev>
+References: <529754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529618#pullrequestreview-4456329815
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529754#issuecomment-4657383243
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-```shellsession
-$ tree $(nix-build --no-build-output --quiet --no-out-link --expr '(import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/7b1eafc41ec72f2d7c73b01619cd9b75b4876b12.tar.gz") {}).texliveMinimal.overrideAttrs { withSources = true; }')/share/texmf/source
-/nix/store/g3ggd4dp2181ikcdac0y1rcic5as16zx-texlive-2025-r78234-final-env/share/texmf/source  [error opening dir]
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-0 directories, 0 files
+Command: `nixpkgs-review pr 529754 --package vimPlugins.guh-nvim`
+Commit: `ed6daf6a1ebfbaa8fd1d47615aad206ad86a79b4`
 
-$ tree $(nix-build --no-build-output --quiet --no-out-link --expr '(import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/64057fb07e6f8f49a62701c4ad741ddd71a2fbec.tar.gz") {}).texliveMinimal.overrideAttrs { withSources = true; }')/share/texmf/source
-/nix/store/0bv0hbvxqmbw31aq1vxljnzzfxaka0ch-texlive-2025-r78234-final-env/share/texmf/source
-├── generic
-│   ├── hyphenex -> /nix/store/xr36mvsd275pnp7xw2p8fprm1vfb1hmr-hyphenex-57387-texsource/source/generic/hyphenex
-│   └── hyph-utf8 -> /nix/store/d5ln38zmvvjcqs4bzd9ybcrrgld1fskh-hyph-utf8-74823-texsource/source/generic/hyph-utf8
-├── latex
-│   ├── amsfonts -> /nix/store/5zdwfmsnzyd9zi95xsgvcbzgzifnlwdz-amsfonts-3.04-texsource/source/latex/amsfonts
-│   ├── ifplatform -> /nix/store/da0qs6hz0lvi8rr6imapdk4hrqz0h5bm-ifplatform-0.4a-texsource/source/latex/ifplatform
-│   └── mflogo -> /nix/store/i8y1crjgc25lk6csvvs78d1ix097vriz-mflogo-2.0-texsource/source/latex/mflogo
-└── luatex -> /nix/store/d5ln38zmvvjcqs4bzd9ybcrrgld1fskh-hyph-utf8-74823-texsource/source/luatex
+---
+### `x86_64-linux`
 
-9 directories, 0 files
+  :white_check_mark: 1 package built:
 
-```
+- vimPlugins.guh-nvim
 
-Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.guh-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.guh-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.guh-nvim
