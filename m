@@ -1,47 +1,33 @@
 From: "Adam Rizkalla" <ajarizzo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] python3Packages.zenoh: 1.6.2 -> 1.9.0
-Date: Tue, 09 Jun 2026 19:43:15 +0000
-Message-ID: <530057.patch.115ca9cfab51@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] nixosTests.zenohd: fix test flakiness by adding QoS1 to mqtt pub
+Date: Tue, 09 Jun 2026 19:43:16 +0000
+Message-ID: <530057.patch.834f739fc543@nixpkgs.nixlore.dev>
 In-Reply-To: <530057@nixpkgs.nixlore.dev>
 References: <530057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530057/commits/115ca9cfab513058331b2b0d51f9325966a577a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530057/commits/834f739fc5437e8a227be6e651a2b12ae72f31b8
 X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Adam Rizkalla <ajarizzo@gmail.com>
-(cherry picked from commit 36a8393049930cadd50ae55e8b908b06a5e6de25)
+(cherry picked from commit 7aec9083481b64ea64fb7cd66d208ab142efacc2)
 ---
- pkgs/development/python-modules/zenoh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/zenohd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/zenoh/default.nix b/pkgs/development/python-modules/zenoh/default.nix
-index 8946bcc4b3ea..c74b906ce3a5 100644
---- a/pkgs/development/python-modules/zenoh/default.nix
-+++ b/pkgs/development/python-modules/zenoh/default.nix
-@@ -9,19 +9,19 @@
+diff --git a/nixos/tests/zenohd.nix b/nixos/tests/zenohd.nix
+index ee1959e86c48..04f423057899 100644
+--- a/nixos/tests/zenohd.nix
++++ b/nixos/tests/zenohd.nix
+@@ -84,7 +84,7 @@
+     client.wait_for_unit("multi-user.target")
  
- buildPythonPackage rec {
-   pname = "zenoh";
--  version = "1.6.2"; # nixpkgs-update: no auto update
-+  version = "1.9.0"; # nixpkgs-update: no auto update
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "eclipse-zenoh";
-     repo = "zenoh-python";
-     rev = version;
--    hash = "sha256-GGqZGtHSCaPeO6wFFBxPjdjhsIdcgI1RJ4mZbGq4uzc=";
-+    hash = "sha256-rKWbJti5bgwAfc8LpQFsU6KhhcWyWAwOX+SF1UAGRbk=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src pname version;
--    hash = "sha256-2Hieow0+GzcNQmvqsJd+5bpE9RWUDbaBR9jah+O4GtI=";
-+    hash = "sha256-g7Om2QvlbwVmB0wGcbuafUELh53IJ2uM+miHyzBKQQI=";
-   };
- 
-   build-system = [
+     for be in ["fs", "rocksdb", "mem" ]:
+-      client.succeed(f"mosquitto_pub -h router -t {be}/test -m hello")
++      client.succeed(f"mosquitto_pub -q 1 -h router -t {be}/test -m hello")
+       client.succeed(f"curl router:8000/{be}/test | grep hello")
+   '';
+ }
