@@ -1,15 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.161 -> 2.1.169
-Date: Tue, 09 Jun 2026 19:45:46 +0000
-Message-ID: <529792.closed.1781034346@nixpkgs.nixlore.dev>
-In-Reply-To: <529792@nixpkgs.nixlore.dev>
-References: <529792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bindery: init at 1.17.0
+Date: Tue, 09 Jun 2026 19:45:49 +0000
+Message-ID: <529669.r4461885349@nixpkgs.nixlore.dev>
+In-Reply-To: <529669@nixpkgs.nixlore.dev>
+References: <529669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529792
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529669#pullrequestreview-4461885349
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+😎 👍
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
