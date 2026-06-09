@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] isl{,_0_2{0,3,7}}, libffi{,Real,_3_3}, darwin.libffi: using `nixpkgs.hostPlatform.gcc.arch` as the value of config `--with-gcc-arch`
-Date: Tue, 09 Jun 2026 06:37:33 +0000
-Message-ID: <528642.c4656819153@nixpkgs.nixlore.dev>
-In-Reply-To: <528642@nixpkgs.nixlore.dev>
-References: <528642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dix: 2.0.0 -> 2.0.1
+Date: Tue, 09 Jun 2026 07:20:37 +0000
+Message-ID: <528621.r4456186780@nixpkgs.nixlore.dev>
+In-Reply-To: <528621@nixpkgs.nixlore.dev>
+References: <528621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528642#issuecomment-4656819153
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528621#pullrequestreview-4456186780
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay. And can you show me what extra flags are passed before to `${lib.getExe stdenv.cc.cc}`?
+Approved.
+
+Whoops, I was literally drafting the PR right now. Glad I checked before submitting it. 😄
+
+I've added proper CI tests for all architectures to dix, so this will not be happening anymore in the future.
+
+Reviewed-by: faukah <faukah@users.noreply.github.com>
