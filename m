@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oauth2-proxy: 7.15.2 -> 7.15.3
-Date: Tue, 09 Jun 2026 14:00:07 +0000
-Message-ID: <529954.patch.18c11a7f3899@nixpkgs.nixlore.dev>
-In-Reply-To: <529954@nixpkgs.nixlore.dev>
-References: <529954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar-app-font: migrate to pnpm_11
+Date: Tue, 09 Jun 2026 14:00:29 +0000
+Message-ID: <529622.c4660538152@nixpkgs.nixlore.dev>
+In-Reply-To: <529622@nixpkgs.nixlore.dev>
+References: <529622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529954/commits/18c11a7f3899ae11a89ee2f4bd02fbcb99d41b3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529622#issuecomment-4660538152
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oa/oauth2-proxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/oa/oauth2-proxy/package.nix b/pkgs/by-name/oa/oauth2-proxy/package.nix
-index 4aff6c05f7ea..8542c14bf37c 100644
---- a/pkgs/by-name/oa/oauth2-proxy/package.nix
-+++ b/pkgs/by-name/oa/oauth2-proxy/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "oauth2-proxy";
--  version = "7.15.2";
-+  version = "7.15.3";
- 
-   src = fetchFromGitHub {
-     repo = "oauth2-proxy";
-     owner = "oauth2-proxy";
--    sha256 = "sha256-qhWU6i57WS8TWJ5ggzwmeoIv0osQjA9wdwqnvxMddrc=";
-+    sha256 = "sha256-HpWmIOqyE3L0JYAQh+bd30Gr2dDpTGH8DwFJo5XwflY=";
-     rev = "v${version}";
-   };
- 
--  vendorHash = "sha256-Iu1dm0f3eYJpr9eR8RL7wAV8UGwpOway0aP8r5wci0M=";
-+  vendorHash = "sha256-o4JWhqLbfHmlIY1XhaupIhYLfXJNguFueH+SpAe9xaw=";
- 
-   # Taken from https://github.com/oauth2-proxy/oauth2-proxy/blob/master/Makefile
-   ldflags = [ "-X github.com/oauth2-proxy/oauth2-proxy/v7/pkg/version.VERSION=v${version}" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529622`
+Commit: `620e770acf0f35915d3ee219fb6f31ff13d254a5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sketchybar-app-font
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sketchybar-app-font
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sketchybar-app-font
