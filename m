@@ -1,38 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] mendeley: 2.144.0 -> 2.145.0
-Date: Tue, 09 Jun 2026 00:29:51 +0000
-Message-ID: <529715.patch.bc196722692b@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] i7z: refactor
+Date: Tue, 09 Jun 2026 00:29:52 +0000
+Message-ID: <529715.patch.0b22ca219dd1@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/bc196722692be6b80d2a67fc10e80acd8694c6c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/0b22ca219dd1a66fe33724bc6fadba8146704b2f
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/mendeley/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Switch to finalAttrs, tag fetch, SRI hashes, strictDeps, and structuredAttrs.
 
-diff --git a/pkgs/applications/office/mendeley/default.nix b/pkgs/applications/office/mendeley/default.nix
-index 8d17cec5f610..08a2a91e9ad8 100644
---- a/pkgs/applications/office/mendeley/default.nix
-+++ b/pkgs/applications/office/mendeley/default.nix
-@@ -7,13 +7,13 @@
+Assisted-by: Cursor Composer 2.5
+---
+ pkgs/by-name/i7/i7z/package.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/i7/i7z/package.nix b/pkgs/by-name/i7/i7z/package.nix
+index 305fd0c689b7..fd270f7c7bc8 100644
+--- a/pkgs/by-name/i7/i7z/package.nix
++++ b/pkgs/by-name/i7/i7z/package.nix
+@@ -8,15 +8,18 @@
+   libsForQt5,
+ }:
  
- let
-   pname = "mendeley";
--  version = "2.144.0";
-+  version = "2.145.0";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "i7z";
+   version = "0.27.4";
  
-   executableName = "${pname}-reference-manager";
- 
-   src = fetchurl {
-     url = "https://static.mendeley.com/bin/desktop/mendeley-reference-manager-${version}-x86_64.AppImage";
--    hash = "sha256-27cUm1ChdzG9Qxo0ntUAVZMA685YFZ3nbsLkZfxR3pk=";
-+    hash = "sha256-yuoNGAV6JuPfm5GagzD4R2ojBRpKo9aZ8K92jC63MQE=";
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "DimitryAndric";
+     repo = "i7z";
+-    rev = "v${version}";
+-    sha256 = "00c4ng30ry88hcya4g1i9dngiqmz3cs31x7qh1a10nalxn1829xy";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-vieBgu1UWRBUgPj0MDQbv+L4bEsxPKI8gwj5DMazhAE=";
    };
  
-   appimageContents = appimageTools.extractType2 {
+   buildInputs = [ ncurses ] ++ lib.optional withGui libsForQt5.qtbase;
+@@ -24,15 +27,15 @@ stdenv.mkDerivation rec {
+   patches = [
+     (fetchpatch {
+       url = "https://salsa.debian.org/debian/i7z/raw/ad1359764ee7a860a02e0c972f40339058fa9369/debian/patches/fix-insecure-tempfile.patch";
+-      sha256 = "0ifg06xjw14y4fnzzgkhqm4sv9mcdzgi8m2wffq9z8b1r0znya3s";
++      hash = "sha256-eihvP8hhoZ+wc1xUFN9vrKatScVwvv+tI54ELrsBz0U=";
+     })
+     (fetchpatch {
+       url = "https://salsa.debian.org/debian/i7z/raw/ad1359764ee7a860a02e0c972f40339058fa9369/debian/patches/nehalem.patch";
+-      sha256 = "1ys6sgm01jkqb6d4y7qc3h89dzph8jjjcfya5c5jcm7dkxlzjq8a";
++      hash = "sha256-CmH5aZ/tVCYLK8o7JqVE8P6WEBwMH0+aWXjKAOrTRvs=";
+     })
+     (fetchpatch {
+       url = "https://salsa.debian.org/debian/i7z/raw/ad1359764ee7a860a02e0c972f40339058fa9369/debian/patches/hyphen-used-as-minus-sign.patch";
+-      sha256 = "1ji2qvdyq0594cpqz0dlsfggvw3rm63sygh0jxvwjgxpnhykhg1p";
++      hash = "sha256-Nzw4PbS3P8l3lwA+r4epefD9ntO0gY8vI6kA7NvGIso=";
+     })
+     ./qt5.patch
+   ];
+@@ -61,4 +64,4 @@ stdenv.mkDerivation rec {
+     # broken on ARM
+     platforms = [ "x86_64-linux" ];
+   };
+-}
++})
