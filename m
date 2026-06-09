@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] freetube: 0.24.0 -> 0.24.1
-Date: Tue, 09 Jun 2026 09:03:20 +0000
-Message-ID: <529834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freetube: 0.24.0 -> 0.24.1
+Date: Tue, 09 Jun 2026 09:03:21 +0000
+Message-ID: <529834.patch.3e78f573f9c3@nixpkgs.nixlore.dev>
+In-Reply-To: <529834@nixpkgs.nixlore.dev>
+References: <529834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529834/commits/3e78f573f9c333445cb94c504123339be4eb1b1f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #529524.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog:
+https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.24.1-beta
+Diff:
+https://github.com/FreeTubeApp/FreeTube/compare/v0.24.0-beta...v0.24.1-beta
+(cherry picked from commit 3cbd1a97c2d6f57a2c6b73bd47502b7d45a9b85d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529834
-base-commit: e820eb4a444b46a19b2e03e8dfd2359439ff30fe
+ pkgs/by-name/fr/freetube/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
+index f88b92188535..69ea47c8a10b 100644
+--- a/pkgs/by-name/fr/freetube/package.nix
++++ b/pkgs/by-name/fr/freetube/package.nix
+@@ -20,13 +20,13 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "freetube";
+-  version = "0.24.0";
++  version = "0.24.1";
+ 
+   src = fetchFromGitHub {
+     owner = "FreeTubeApp";
+     repo = "FreeTube";
+     tag = "v${finalAttrs.version}-beta";
+-    hash = "sha256-4XyN7ENsDwLNB/dt7pp8z0sbdmHSNIyVEHlp5GXIues=";
++    hash = "sha256-oo5ozdP3d82jY8OOYrt568MoSfPmwBoitdtgESiRMlE=";
+   };
+ 
+   # Darwin requires writable Electron dist
