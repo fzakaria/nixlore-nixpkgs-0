@@ -1,31 +1,44 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] texlyre: init at 0.9.0
-Date: Tue, 09 Jun 2026 09:05:35 +0000
-Message-ID: <527886.rc3379329931@nixpkgs.nixlore.dev>
-In-Reply-To: <527886.patch.116e5bbb44f5@nixpkgs.nixlore.dev>
-References: <527886@nixpkgs.nixlore.dev> <527886.patch.116e5bbb44f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-upgrades: init at 3.1.0
+Date: Tue, 09 Jun 2026 10:33:58 +0000
+Message-ID: <527574.c4658889276@nixpkgs.nixlore.dev>
+In-Reply-To: <527574@nixpkgs.nixlore.dev>
+References: <527574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527886#discussion_r3379329931
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527574#issuecomment-4658889276
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/texlyre/package.nix b/pkgs/by-name/te/texlyre/package.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +    npm run generate:configs
-> +    npm run generate:userdata-interfaces
-> +
-> +    # writes to languages.config.json
-> +    npm run i18n:coverage
-> +
-> +    # writes version from package.json to sw.js (the service worker script)
-> +    node scripts/pm.cjs tsx scripts/update-sw-version.js
+## `nixpkgs-review` result
 
-These are already part of the [prod-build script](https://github.com/TeXlyre/texlyre/blob/6b6011d007401c58d1ee3f87c6032ff62890411a/package.json#L23), although I still had to run `generate:configs` for the interface to show up
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
 
-```suggestion
-    npm run generate:configs
-```
+Command: `nixpkgs-review pr 527574`
+Commit: [`579fdbf6952a39c43515fa6cb5cf5d3bde4ba5c8`](https://github.com/NixOS/nixpkgs/commit/579fdbf6952a39c43515fa6cb5cf5d3bde4ba5c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/579fdbf6952a39c43515fa6cb5cf5d3bde4ba5c8..pull/527574/head))
+Merge: [`f22bfb19b078061611a81a01749d35af47af6d58`](https://github.com/NixOS/nixpkgs/commit/f22bfb19b078061611a81a01749d35af47af6d58)
+
+Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/27200033250
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-upgrades
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-upgrades
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cargo-upgrades
