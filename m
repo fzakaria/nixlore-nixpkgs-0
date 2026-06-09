@@ -1,43 +1,52 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/etc-overlay: ship empty /etc/machine-id placeholder on immutable /etc
-Date: Tue, 09 Jun 2026 15:09:30 +0000
-Message-ID: <529950.c4661166317@nixpkgs.nixlore.dev>
-In-Reply-To: <529950@nixpkgs.nixlore.dev>
-References: <529950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipewalker: init at 1.1-unstable-2026-03-09
+Date: Tue, 09 Jun 2026 15:09:41 +0000
+Message-ID: <529976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529950#issuecomment-4661166317
-X-GitHub-Login: rebmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529976
+X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the generated id is never committed
+Add a package of [pipewalker](https://github.com/artemsen/pipewalker/tree/master) which is a puzzle game.
 
-You're right, I missed that in the previous PR. The symlink setup requires modifying `systemd-machine-id-commit.service` like this to work, which guarantees proper first-boot semantics as long as `/var/lib/nixos` is persisted.
+Note: Was able to run on my wayland machine when I set SDL_VIDEODRIVER env var to x11, wayland rendering is failing and only x11 is working.
 
-```nix
-  environment.etc."machine-id" = {
-    source = "/var/lib/nixos/etc/machine-id";
-    mode = "direct-symlink";
-  };
+## Things done
 
-  boot.initrd.systemd.tmpfiles.settings.machine-id."/sysroot/var/lib/nixos/etc/machine-id".f = {
-    argument = "uninitialized";
-  };
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-  systemd.services.systemd-machine-id-commit = {
-    unitConfig.ConditionPathIsMountPoint = [
-      ""
-      "/var/lib/nixos/etc/machine-id"
-    ];
-    serviceConfig.ExecStart = [
-      ""
-      "systemd-machine-id-setup --commit --root /var/lib/nixos"
-    ];
-  };
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-> I think it's more correct to have an empty regular file in the etc image
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-That makes sense. Though personally, I still slightly prefer the symlink approach for consistency with how we handle `userborn` / `sysusers`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529976
+base-commit: 2a305d8dd1b7ad59440f3c2751fd76a35355f72c
