@@ -1,53 +1,15 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "MBanucu" <MBanucu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] flood: pnpm_9 -> pnpm_10
-Date: Tue, 09 Jun 2026 16:12:15 +0000
-Message-ID: <529994.patch.d272ee5c8d00@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] oxidized: 0.36.0 -> 0.37.0 (#522181)
+Date: Tue, 09 Jun 2026 16:12:16 +0000
+Message-ID: <529994.patch.e8b4c555b7d9@nixpkgs.nixlore.dev>
 In-Reply-To: <529994@nixpkgs.nixlore.dev>
 References: <529994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/d272ee5c8d00ea0f308feadff3f6ad7c6e7732c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/e8b4c555b7d9e3523d0a1b9dff60a477e9d67291
 X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flood/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/fl/flood/package.nix b/pkgs/by-name/fl/flood/package.nix
-index 5ece7f302559..519b00b12135 100644
---- a/pkgs/by-name/fl/flood/package.nix
-+++ b/pkgs/by-name/fl/flood/package.nix
-@@ -3,7 +3,7 @@
-   buildNpmPackage,
-   fetchFromGitHub,
-   nixosTests,
--  pnpm_9,
-+  pnpm_10,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   nix-update-script,
-@@ -19,7 +19,7 @@ buildNpmPackage (finalAttrs: {
-     hash = "sha256-gSjkpAGkvgRRh8WDpL/F7fS8KDxHRJUuWVqHGcFEGAc=";
-   };
- 
--  nativeBuildInputs = [ pnpm_9 ];
-+  nativeBuildInputs = [ pnpm_10 ];
-   npmConfigHook = pnpmConfigHook;
-   npmDeps = finalAttrs.pnpmDeps;
-   dontNpmPrune = true;
-@@ -29,9 +29,9 @@ buildNpmPackage (finalAttrs: {
-       version
-       src
-       ;
--    pnpm = pnpm_9;
--    fetcherVersion = 3;
--    hash = "sha256-Los6faQJ4it0fVqtRvPvYmyANK4qBcwHxmZBacR7Q6E=";
-+    pnpm = pnpm_10;
-+    fetcherVersion = 4;
-+    hash = "sha256-yNRC5sCBn002gxUfHMUvh3DZeVYOokfz4MTvqXR2MzI=";
-   };
- 
-   passthru = {
+[nixlore: commit e8b4c555b7d9e3523d0a1b9dff60a477e9d67291 is a merge and has no patch of its own.]
