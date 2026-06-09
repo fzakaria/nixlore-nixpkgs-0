@@ -1,60 +1,49 @@
-From: "Michael Schneider" <michael@m1-s.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.yesod-middleware-csp: 1.2.0 -> 1.3.0
-Date: Tue, 09 Jun 2026 09:53:30 +0000
-Message-ID: <529859.patch.ef5a2561e30d@nixpkgs.nixlore.dev>
-In-Reply-To: <529859@nixpkgs.nixlore.dev>
-References: <529859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.137.0 -> 0.139.0
+Date: Tue, 09 Jun 2026 09:53:33 +0000
+Message-ID: <529828.c4658575114@nixpkgs.nixlore.dev>
+In-Reply-To: <529828@nixpkgs.nixlore.dev>
+References: <529828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529859/commits/ef5a2561e30dfe2d0f1ff3ce1cdfb8ff2e9b89c0
-X-GitHub-Login: m1-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529828#issuecomment-4658575114
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix         | 2 --
- 3 files changed, 4 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 0e169350a829..cd1c991afa3e 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1165,6 +1165,10 @@ with haskellLib;
-     hz3
-     ;
- 
-+  # 2026-06-10: Too strict bounds on template-haskell <2.23 and time <1.13
-+  # https://github.com/SupercedeTech/yesod-middleware-csp/issues/13
-+  yesod-middleware-csp = doJailbreak super.yesod-middleware-csp;
-+
-   # test suite requires git and does a bunch of git operations
-   restless-git = dontCheck super.restless-git;
- 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 503062a83f4c..ab4f18b84fc7 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -7438,7 +7438,6 @@ broken-packages:
-   - yesod-links # failure in job https://hydra.nixos.org/build/233257763 at 2023-09-02
-   - yesod-lucid # failure in job https://hydra.nixos.org/build/233231687 at 2023-09-02
-   - yesod-media-simple # failure in job https://hydra.nixos.org/build/307611606 at 2025-09-19
--  - yesod-middleware-csp # failure in job https://hydra.nixos.org/build/295098382 at 2025-04-22
-   - yesod-paginate # failure in job https://hydra.nixos.org/build/233218563 at 2023-09-02
-   - yesod-pagination # failure in job https://hydra.nixos.org/build/233204022 at 2023-09-02
-   - yesod-pnotify # failure in job https://hydra.nixos.org/build/233258047 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index ad171e576f8b..137a6f13382b 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -770632,8 +770632,6 @@ self: {
-       ];
-       description = "A middleware for building CSP headers on the fly";
-       license = lib.meta.getLicenseFromSpdxId "MIT";
--      hydraPlatforms = lib.platforms.none;
--      broken = true;
-     }
-   ) { };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529828`
+Commit: `41fbc3fe5b76116bcab1d007f85fab031c5bba93`
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- codex
+- t3code
+
+---
+
+codex
+<pre>  = note: clang: error: invalid linker name in argument &#x27;-fuse-ld=lld&#x27;
+
+error: linking with `/nix/store/l32bv33wqwkj2l1y8dp5x6h9r3q9im77-clang-wrapper-21.1.8/bin/cc` failed: exit status: 1
+  |
+  = note:  &quot;/nix/store/l32bv33wqwkj2l1y8dp5x6h9r3q9im77-clang-wrapper-21.1.8/bin/cc&quot; &quot;/nix/var/nix/builds/nix-74246-359346952/source/codex-rs/target/release/build/parking_lot_core-6debc9ab99701fcc/rustcbSldCs/symbols.o&quot; &quot;&lt;2 object files omitted&gt;&quot; &quot;&lt;sysroot&gt;/lib/rustlib/aarch64-apple-darwin/lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib&quot; &quot;-lSystem&quot; &quot;-lc&quot; &quot;-lm&quot; &quot;-arch&quot; &quot;arm64&quot; &quot;-mmacosx-version-min=14.0.0&quot; &quot;-o&quot; &quot;/nix/var/nix/builds/nix-74246-359346952/source/codex-rs/target/release/build/parking_lot_core-6debc9ab99701fcc/build_script_build-6debc9ab99701fcc&quot; &quot;-Wl,-dead_strip&quot; &quot;-nodefaultlibs&quot;
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: clang: error: invalid linker name in argument &#x27;-fuse-ld=lld&#x27;
+
+error: could not compile `libc` (build script) due to 1 previous error
+error: could not compile `parking_lot_core` (build script) due to 1 previous error
+error: linking with `/nix/store/l32bv33wqwkj2l1y8dp5x6h9r3q9im77-clang-wrapper-21.1.8/bin/cc` failed: exit status: 1
+  |
+  = note:  &quot;/nix/store/l32bv33wqwkj2l1y8dp5x6h9r3q9im77-clang-wrapper-21.1.8/bin/cc&quot; &quot;/nix/var/nix/builds/nix-74246-359346952/source/codex-rs/target/release/build/portable-atomic-7b7dd5883c219fb8/rustcAK7auY/symbols.o&quot; &quot;&lt;6 object files omitted&gt;&quot; &quot;&lt;sysroot&gt;/lib/rustlib/aarch64-apple-darwin/lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib&quot; &quot;-lSystem&quot; &quot;-lc&quot; &quot;-lm&quot; &quot;-arch&quot; &quot;arm64&quot; &quot;-mmacosx-version-min=14.0.0&quot; &quot;-o&quot; &quot;/nix/var/nix/builds/nix-74246-359346952/source/codex-rs/target/release/build/portable-atomic-7b7dd5883c219fb8/build_script_build-7b7dd5883c219fb8&quot; &quot;-Wl,-dead_strip&quot; &quot;-nodefaultlibs&quot;
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: clang: error: invalid linker name in argument &#x27;-fuse-ld=lld&#x27;
+
+error: could not compile `portable-atomic` (build script) due to 1 previous error</pre>
