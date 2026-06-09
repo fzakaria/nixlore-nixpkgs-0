@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.38 -> Nightly 2026-09-13; ghc: 9.10.3 -> 9.12.5-rc3
-Date: Tue, 09 Jun 2026 12:17:04 +0000
-Message-ID: <521260.c4659619000@nixpkgs.nixlore.dev>
-In-Reply-To: <521260@nixpkgs.nixlore.dev>
-References: <521260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: build and bundle lrclib-solver
+Date: Tue, 09 Jun 2026 16:53:10 +0000
+Message-ID: <521432.c4662003991@nixpkgs.nixlore.dev>
+In-Reply-To: <521432@nixpkgs.nixlore.dev>
+References: <521432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260#issuecomment-4659619000
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521432#issuecomment-4662003991
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you think it's good to pin `validation` to 1.1? I checked all [upstream dependencies](https://hackage.haskell.org/package/validation-1.2.2) listed on Hackage and none of them required >= 1.2. (at least on the surface, `webauthn` works with either version's API)
-
-Sure that sounds like a solution.
+Thanks for rebasing @SuperSandro2000 (am a little busy rn), the rebase looks good to me.
