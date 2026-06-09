@@ -1,63 +1,29 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.co2signal: migrate to pyproject
-Date: Tue, 09 Jun 2026 02:15:25 +0000
-Message-ID: <529734.c4655388088@nixpkgs.nixlore.dev>
-In-Reply-To: <529734@nixpkgs.nixlore.dev>
-References: <529734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] lprint: 1.3.1 -> 1.4.0
+Date: Tue, 09 Jun 2026 02:16:03 +0000
+Message-ID: <529705.c4655391034@nixpkgs.nixlore.dev>
+In-Reply-To: <529705@nixpkgs.nixlore.dev>
+References: <529705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529734#issuecomment-4655388088
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529705#issuecomment-4655391034
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Pandapip1 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Pandapip1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Pandapip1 is a maintainer of all touched packages on the release-26.05 branch.
 
-Command: `nixpkgs-review pr 529734`
-Commit: [`1aa1d55ba512a5bba8c707f9b7f982d84822394a`](https://github.com/NixOS/nixpkgs/commit/1aa1d55ba512a5bba8c707f9b7f982d84822394a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1aa1d55ba512a5bba8c707f9b7f982d84822394a..pull/529734/head))
-Merge: [`7334f897a44789bcbd2406a0c70c75ec71caaf12`](https://github.com/NixOS/nixpkgs/commit/7334f897a44789bcbd2406a0c70c75ec71caaf12)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27179375487
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.co2signal
-- python313Packages.co2signal.dist
-- python314Packages.co2signal
-- python314Packages.co2signal.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.co2signal
-- python313Packages.co2signal.dist
-- python314Packages.co2signal
-- python314Packages.co2signal.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.co2signal
-- python313Packages.co2signal.dist
-- python314Packages.co2signal
-- python314Packages.co2signal.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.co2signal
-- python313Packages.co2signal.dist
-- python314Packages.co2signal
-- python314Packages.co2signal.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
