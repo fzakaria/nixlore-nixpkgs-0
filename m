@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] terraform-ls: 0.38.6 -> 0.38.7
-Date: Tue, 09 Jun 2026 00:30:37 +0000
-Message-ID: <529715.patch.3e04be0a876f@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.colorspacious: migrate to pyproject
+Date: Tue, 09 Jun 2026 00:30:38 +0000
+Message-ID: <529715.patch.dc29ac838ec1@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/3e04be0a876ff706dcc6794246b59f87d8db2fbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/dc29ac838ec188c55cd3745793481230fb3c499b
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/terraform-ls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/colorspacious/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/te/terraform-ls/package.nix b/pkgs/by-name/te/terraform-ls/package.nix
-index 77aba54cace8..b819fb19f9cb 100644
---- a/pkgs/by-name/te/terraform-ls/package.nix
-+++ b/pkgs/by-name/te/terraform-ls/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/python-modules/colorspacious/default.nix b/pkgs/development/python-modules/colorspacious/default.nix
+index 34f2221ef225..c55dd2cb432a 100644
+--- a/pkgs/development/python-modules/colorspacious/default.nix
++++ b/pkgs/development/python-modules/colorspacious/default.nix
+@@ -2,20 +2,23 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   numpy,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "terraform-ls";
--  version = "0.38.6";
-+  version = "0.38.7";
+ buildPythonPackage rec {
+   pname = "colorspacious";
+   version = "1.1.2";
+-  format = "setuptools";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "terraform-ls";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-pIZoTAWl6J2z/BHxrpyVjhyA54v9vM8r1Q1eCmBvUZs=";
-+    hash = "sha256-uxdQHfjqthvNqqLjuuQsIPbjSx7STpH4Pmtw1Z2Npy4=";
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "065n24zbm9ymy2gvf03vx5cggk1258vcjdaw8jn9v26arpl7542y";
    };
  
--  vendorHash = "sha256-MMmL/1yHMzNZSXmMVGawrhIi4fIluBgozWFMuiFEoBs=";
-+  vendorHash = "sha256-GVToa/RfXZaKIPWRkCu6rLN8qU3sI6zmgn4kjeNW6iI=";
+-  propagatedBuildInputs = [ numpy ];
++  build-system = [ setuptools ];
++
++  dependencies = [ numpy ];
  
-   ldflags = [
-     "-s"
+   meta = {
+     homepage = "https://github.com/njsmith/colorspacious";
