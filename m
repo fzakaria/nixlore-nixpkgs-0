@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ISSUE_TEMPLATE: fix documentation proposal field
-Date: Tue, 09 Jun 2026 13:31:06 +0000
-Message-ID: <529933.c4660249941@nixpkgs.nixlore.dev>
-In-Reply-To: <529933@nixpkgs.nixlore.dev>
-References: <529933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jetbrains.ruby-mine: 2026.1.2 -> 2026.1.3
+Date: Tue, 09 Jun 2026 13:33:11 +0000
+Message-ID: <529609.merged.1781011991@nixpkgs.nixlore.dev>
+In-Reply-To: <529609@nixpkgs.nixlore.dev>
+References: <529609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529933#issuecomment-4660249941
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529609
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've seen your recent issue regarding plasma-login. The right thing to do there is to fix the doc output of that package, not add a new manual chapter, so the right template for that is the generic package bug report.
+Merged into release-26.05 as 8d5eaf4192c7ce9dcb748a0e40e75fe482c6154b.
