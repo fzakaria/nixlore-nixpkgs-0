@@ -1,33 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.fstarlang.fstar-vscode-assistant: 0.25.0 -> 0.25.4
-Date: Tue, 09 Jun 2026 11:44:29 +0000
-Message-ID: <529895.patch.cd580da6fb5f@nixpkgs.nixlore.dev>
-In-Reply-To: <529895@nixpkgs.nixlore.dev>
-References: <529895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] anytype: 0.54.11 -> 0.55.5
+Date: Tue, 09 Jun 2026 11:44:33 +0000
+Message-ID: <529896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529895/commits/cd580da6fb5f978aac7653cc87d39faea41e3dd8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529896
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/fstarlang.fstar-vscode-assistant/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #520906.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/fstarlang.fstar-vscode-assistant/default.nix b/pkgs/applications/editors/vscode/extensions/fstarlang.fstar-vscode-assistant/default.nix
-index 55f7767f06b4..2c7b9fef6eb7 100644
---- a/pkgs/applications/editors/vscode/extensions/fstarlang.fstar-vscode-assistant/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/fstarlang.fstar-vscode-assistant/default.nix
-@@ -4,8 +4,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "fstar-vscode-assistant";
-     publisher = "FStarLang";
--    version = "0.25.0";
--    hash = "sha256-sya3P9Kn3DM/z5p8xF6TLEUPgrCs5+jgD89Y1KSJAgY=";
-+    version = "0.25.4";
-+    hash = "sha256-9gPM/T3Kbwt40V2ZuzN/OkQVNATsp4AYK9HuOu/Ui+0=";
-   };
-   meta = {
-     description = "Interactive editing mode VS Code extension for F*";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529896
+base-commit: 76de5a98328a515ff3e38a8d515533dc732db9c4
