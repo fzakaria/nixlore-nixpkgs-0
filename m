@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ashell: 0.8.0 -> 0.9.0, added nix-update-script
-Date: Tue, 09 Jun 2026 00:04:35 +0000
-Message-ID: <529541.merged.1780963475@nixpkgs.nixlore.dev>
-In-Reply-To: <529541@nixpkgs.nixlore.dev>
-References: <529541@nixpkgs.nixlore.dev>
+Subject: Re: zig: zig 0.16 stdenv can't build anything
+Date: Tue, 09 Jun 2026 02:15:30 +0000
+Message-ID: <529540.c4655388448@nixpkgs.nixlore.dev>
+In-Reply-To: <529540@nixpkgs.nixlore.dev>
+References: <529540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529541
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529540#issuecomment-4655388448
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53fc3329410bda210408680156054b16ac9dfd58.
+I don't think so, you probably can work around it by using `pkgsStatic` on top. There's no promise of stability with `pkgsZig` because Zig is not 1.0.
