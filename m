@@ -1,19 +1,34 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml-server: 1.2026.5 -> 1.2026.6
-Date: Tue, 09 Jun 2026 09:03:00 +0000
-Message-ID: <529743.c4658163752@nixpkgs.nixlore.dev>
-In-Reply-To: <529743@nixpkgs.nixlore.dev>
-References: <529743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: 26.0.5 -> 26.1.0
+Date: Tue, 09 Jun 2026 09:03:08 +0000
+Message-ID: <529807.c4658164863@nixpkgs.nixlore.dev>
+In-Reply-To: <529807@nixpkgs.nixlore.dev>
+References: <529807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529743#issuecomment-4658163752
-X-GitHub-Login: truh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529807#issuecomment-4658164863
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is broken, please don't merge without actually checking whether the nixos module works. I assume the previous PR was broken too since it also had the failed nixos test.
+## `nixpkgs-review` result
 
-I'm on stable so if I don't catch this during the PRs it takes a pretty long time until I catch on to some update breaking stuff.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I know I'm not always the fastest at reviewing those update PRs but I actually deploy the updates on a NixOS system and check wether they work,  which I think it more important than getting the updates merged a few days faster.
+Command: `nixpkgs-review pr 529807`
+Commit: `2d4b379f8c7d1e6b440057244b7625c4a1d2b7e6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dbeaver-bin
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dbeaver-bin
