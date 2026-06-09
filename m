@@ -1,40 +1,44 @@
 From: "Adam Rizkalla" <ajarizzo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] zenoh-cpp: 1.4.0 -> 1.9.0
-Date: Tue, 09 Jun 2026 19:43:07 +0000
-Message-ID: <530057.patch.e4e4e4e5900c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] zenoh-backend-filesystem: 1.4.0 -> 1.9.0
+Date: Tue, 09 Jun 2026 19:43:08 +0000
+Message-ID: <530057.patch.a58546a24e9b@nixpkgs.nixlore.dev>
 In-Reply-To: <530057@nixpkgs.nixlore.dev>
 References: <530057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530057/commits/e4e4e4e5900c2ae33ee2abd0f502ac4d47e8b23d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530057/commits/a58546a24e9b740a9d335f666fe09f76a3d63469
 X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Adam Rizkalla <ajarizzo@gmail.com>
-(cherry picked from commit 8b3316f9fb0a86db2c71d6ba43a5eb2c207ed6be)
+(cherry picked from commit 047435bfd06cca4d686c375aedbed940b6a67e34)
 ---
- pkgs/by-name/ze/zenoh-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ze/zenoh-backend-filesystem/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zenoh-cpp/package.nix b/pkgs/by-name/ze/zenoh-cpp/package.nix
-index fcfd64f6f13b..5dd17a57ae9a 100644
---- a/pkgs/by-name/ze/zenoh-cpp/package.nix
-+++ b/pkgs/by-name/ze/zenoh-cpp/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/ze/zenoh-backend-filesystem/package.nix b/pkgs/by-name/ze/zenoh-backend-filesystem/package.nix
+index ba3cba96ee13..6836c6da1727 100644
+--- a/pkgs/by-name/ze/zenoh-backend-filesystem/package.nix
++++ b/pkgs/by-name/ze/zenoh-backend-filesystem/package.nix
+@@ -10,16 +10,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zenoh-cpp";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zenoh-backend-filesystem";
 -  version = "1.4.0"; # nixpkgs-update: no auto update
 +  version = "1.9.0"; # nixpkgs-update: no auto update
  
    src = fetchFromGitHub {
      owner = "eclipse-zenoh";
-     repo = "zenoh-cpp";
+     repo = "zenoh-backend-filesystem";
      tag = finalAttrs.version;
--    hash = "sha256-rznvif87UZbYzZB4yHG4R850qm6Z3beJ1NSG4wrf58M=";
-+    hash = "sha256-MwQKTxrQqfoASCRk+vBeS9EHvmh6sqrpqygQVrdGkWw=";
+-    hash = "sha256-aMIVBs3K9h2aVPuaU5DzOjm3xzpHJn8MnjxdCDCANCw=";
++    hash = "sha256-xyGRL8cSTiObuFDZN+c7e9Sggfn5jx9555PU0JSPh6o=";
    };
  
-   cmakeFlags = [
+-  cargoHash = "sha256-d7LgxaZHcMpqx0/+qmcHlAn1pAjBrGqjeTsiqZEJ+1Q=";
++  cargoHash = "sha256-kbMOAL/CvmbOjKVpnZrZlRsl0sibTBwvqCq5GzXjGx8=";
+ 
+   nativeBuildInputs = [
+     pkg-config
