@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lg-rs232-tv: init at 1.2.0
-Date: Tue, 09 Jun 2026 16:09:22 +0000
-Message-ID: <529014.merged.1781021362@nixpkgs.nixlore.dev>
-In-Reply-To: <529014@nixpkgs.nixlore.dev>
-References: <529014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioptdevices: init at 2026.7.1
+Date: Tue, 09 Jun 2026 16:09:56 +0000
+Message-ID: <529027.rc3382141152@nixpkgs.nixlore.dev>
+In-Reply-To: <529027.rc3382127781@nixpkgs.nixlore.dev>
+References: <529027@nixpkgs.nixlore.dev> <529027.rc3382127781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529014
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529027#discussion_r3382141152
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 458d28e29651c8d22652d0c2df2aff8c1e462d44.
+> diff --git a/pkgs/development/python-modules/aioptdevices/default.nix b/pkgs/development/python-modules/aioptdevices/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  pname = "aioptdevices";
+> +  version = "2026.3.2";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ParemTech-Inc";
+> +    repo = "aioptdevices";
+> +    tag = "v2026.03.2";
+
+Unfortunately, they're different. The version is `2026.3.2`, but it's tagged in git as `2026.03.2`
