@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quicksand: use installFonts
-Date: Tue, 09 Jun 2026 19:37:03 +0000
-Message-ID: <527777.merged.1781033823@nixpkgs.nixlore.dev>
-In-Reply-To: <527777@nixpkgs.nixlore.dev>
-References: <527777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages: uefi-firmware-parser: 1.13 -> 1.16 and updateScript
+Date: Tue, 09 Jun 2026 20:51:47 +0000
+Message-ID: <527830.merged.1781038307@nixpkgs.nixlore.dev>
+In-Reply-To: <527830@nixpkgs.nixlore.dev>
+References: <527830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527777
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527830
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a42b80a5634e247f864f82a3ab8286c86ff1e021.
+Merged into master as 3bf4c5003d769ebcf0b96c9d83bb826a666e7536.
