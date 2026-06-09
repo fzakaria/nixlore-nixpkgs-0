@@ -1,57 +1,69 @@
 From: "Cheng Shao" <terrorjack@type.dance>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libkrun: 1.17.4 -> 1.18.1
-Date: Tue, 09 Jun 2026 10:24:34 +0000
-Message-ID: <529866.patch.a5214d1f9abe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] krunvm: 0.2.4 -> 0.2.6
+Date: Tue, 09 Jun 2026 10:24:35 +0000
+Message-ID: <529866.patch.fbf91fa045ee@nixpkgs.nixlore.dev>
 In-Reply-To: <529866@nixpkgs.nixlore.dev>
 References: <529866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529866/commits/a5214d1f9abe3053c8dc08a796b251d9d38a40a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529866/commits/fbf91fa045ee238175f5985dd2c5c75e9f4591d2
 X-GitHub-Login: TerrorJack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libkrun/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../applications/virtualization/krunvm/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/li/libkrun/package.nix b/pkgs/by-name/li/libkrun/package.nix
-index aecdc47cb31f..fb413d835be4 100644
---- a/pkgs/by-name/li/libkrun/package.nix
-+++ b/pkgs/by-name/li/libkrun/package.nix
-@@ -34,13 +34,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libkrun" + lib.optionalString (variant != null) "-${variant}";
--  version = "1.17.4";
-+  version = "1.18.1";
+diff --git a/pkgs/applications/virtualization/krunvm/default.nix b/pkgs/applications/virtualization/krunvm/default.nix
+index cfc28c1e8bc0..8dd4fc569e42 100644
+--- a/pkgs/applications/virtualization/krunvm/default.nix
++++ b/pkgs/applications/virtualization/krunvm/default.nix
+@@ -16,18 +16,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "krunvm";
+-  version = "0.2.4";
++  version = "0.2.6";
  
    src = fetchFromGitHub {
 -    owner = "containers";
 +    owner = "libkrun";
-     repo = "libkrun";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Th4vCg3xHb6lbo26IDZES7tLOUAJTebQK2+h3xSYX7U=";
-+    hash = "sha256-JXbCDByrWhmcEqwREX/kgVAtS4K8blfpjknTdJwQCLo=";
+     repo = "krunvm";
+     rev = "v${version}";
+-    hash = "sha256-YbK4DKw0nh9IO1F7QsJcbOMlHekEdeUBbDHwuQ2x1Ww=";
++    hash = "sha256-peOaPivQKOwioh5skPNFiA3ptHv9pSsnjpy43cms8O8=";
    };
- 
-   outputs = [
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-0xpAyNe1jF1OMtc7FXMsejqIv0xKc1ktEvm3rj/mVFU=";
-+    hash = "sha256-dfIe2pl957MRcY1hIv6wPPX/4He+ou+eCZLbylVeGAE=";
+     inherit src;
+-    hash = "sha256-TMV9xCcqBQgPsUSzsTJAi4qsplTOSm3ilaUmtmdaGnE=";
++    hash = "sha256-MRcQ0Vnd3PJqE2q981JpXPjwMUKT4t+RcOvzWptK7PQ=";
    };
  
-   # Make sure libkrunfw can be found by dlopen()
-@@ -106,7 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+@@ -51,12 +51,12 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     # do not pollute etc
+     substituteInPlace src/utils.rs \
+-      --replace "etc/containers" "share/krunvm/containers"
++      --replace-fail "etc/containers" "share/krunvm/containers"
+   '';
+ 
+   postInstall = ''
+     mkdir -p $out/share/krunvm/containers
+-    install -D -m755 ${buildah-unwrapped.src}/docs/samples/registries.conf $out/share/krunvm/containers/registries.conf
++    install -D -m755 ${buildah-unwrapped.src}/tests/registries.conf $out/share/krunvm/containers/registries.conf
+     install -D -m755 ${buildah-unwrapped.src}/tests/policy.json $out/share/krunvm/containers/policy.json
+   '';
+ 
+@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
  
    meta = {
-     description = "Dynamic library providing Virtualization-based process isolation capabilities";
--    homepage = "https://github.com/containers/libkrun";
-+    homepage = "https://github.com/libkrun/libkrun";
+     description = "CLI-based utility for creating microVMs from OCI images";
+-    homepage = "https://github.com/containers/krunvm";
++    homepage = "https://github.com/libkrun/krunvm";
      license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       nickcao
+     maintainers = with lib.maintainers; [ nickcao ];
+     platforms = libkrun.meta.platforms;
