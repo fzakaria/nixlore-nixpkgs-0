@@ -1,24 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] librsvg: 2.62.1 -> 2.62.3
-Date: Tue, 09 Jun 2026 22:03:15 +0000
-Message-ID: <530109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librsvg: 2.62.1 -> 2.62.3
+Date: Tue, 09 Jun 2026 22:03:16 +0000
+Message-ID: <530109.patch.ba7b4984d6e5@nixpkgs.nixlore.dev>
+In-Reply-To: <530109@nixpkgs.nixlore.dev>
+References: <530109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530109/commits/ba7b4984d6e562a6356cc38975de58150aaca820
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #524318.
+Changes:
+- https://gitlab.gnome.org/GNOME/librsvg/-/tags/2.62.2
+- https://gitlab.gnome.org/GNOME/librsvg/-/tags/2.62.3
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Co-authored-by: dotlambda <github@dotlambda.de>
+(cherry picked from commit 37928491dffcfcb7c6a9668a82de2b01edf871d0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530109
-base-commit: 2791d3f0fe7f4f9dcc2a7fd77a5b1f6db37d7829
+ pkgs/by-name/li/librsvg/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/librsvg/package.nix b/pkgs/by-name/li/librsvg/package.nix
+index 333015e1927c..297c1a0eae32 100644
+--- a/pkgs/by-name/li/librsvg/package.nix
++++ b/pkgs/by-name/li/librsvg/package.nix
+@@ -50,7 +50,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "librsvg";
+-  version = "2.62.1";
++  version = "2.62.3";
+ 
+   outputs = [
+     "out"
+@@ -62,13 +62,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/librsvg/${lib.versions.majorMinor finalAttrs.version}/librsvg-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-tByoQgYkL93YJqK/djSNfN9SwQUMv6BguGboGiUhRcM=";
++    hash = "sha256-frRJsnIqdoAhNW9m3+4yAsIptU7U5qcM5AwJDpf/FvI=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+     name = "librsvg-deps-${finalAttrs.version}";
+-    hash = "sha256-Px7H2Z4ShCCuZNskuKj427lE9dvIc6xRo8R1S4fK+ZQ=";
++    hash = "sha256-9ubfIl9R2BdcAWn7i050KBbb4cMdlakvrKdnjpZCQjA=";
+     dontConfigure = true;
+   };
+ 
