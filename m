@@ -1,15 +1,16 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.elixir-ls: 0.30.0 -> 0.31.0
-Date: Tue, 09 Jun 2026 19:01:50 +0000
-Message-ID: <530011.merged.1781031710@nixpkgs.nixlore.dev>
-In-Reply-To: <530011@nixpkgs.nixlore.dev>
-References: <530011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamPackages.elixir_1_20: 1.20.0 -> 1.20.1
+Date: Tue, 09 Jun 2026 19:02:20 +0000
+Message-ID: <530014.c4663095276@nixpkgs.nixlore.dev>
+In-Reply-To: <530014@nixpkgs.nixlore.dev>
+References: <530014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530011
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530014#issuecomment-4663095276
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adcbe8569241fed361f286c203fc95d6b409f5b0.
+Successfully created backport PR for `release-26.05`:
+- #530044
