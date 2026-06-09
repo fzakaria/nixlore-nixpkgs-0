@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerlab: 0.71.0 -> 0.76.0
-Date: Sun, 07 Jun 2026 18:44:37 +0000
-Message-ID: <458496.merged.1780857877@nixpkgs.nixlore.dev>
-In-Reply-To: <458496@nixpkgs.nixlore.dev>
-References: <458496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cdemu: migrate to by-name and refactor definitions
+Date: Tue, 09 Jun 2026 14:48:24 +0000
+Message-ID: <458540.c4660977945@nixpkgs.nixlore.dev>
+In-Reply-To: <458540@nixpkgs.nixlore.dev>
+References: <458540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458496
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458540#issuecomment-4660977945
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cc9fca1109fd0fa6817d79f57dd36718c2eefa4.
+@guylamar2006 Please rebase since https://github.com/NixOS/nixpkgs/pull/499730 was merged.
