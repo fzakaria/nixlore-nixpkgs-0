@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] less: 702 -> 704
-Date: Tue, 09 Jun 2026 12:30:55 +0000
-Message-ID: <529910.closed.1781008255@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 12:30:56 +0000
+Message-ID: <529910.reopened.1781008256@nixpkgs.nixlore.dev>
 In-Reply-To: <529910@nixpkgs.nixlore.dev>
 References: <529910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
