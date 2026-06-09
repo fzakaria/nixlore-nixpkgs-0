@@ -1,55 +1,47 @@
-From: "n3tcat" <webmaster@scd31.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] kitty: 0.47.1 -> 0.47.2
-Date: Tue, 09 Jun 2026 16:11:53 +0000
-Message-ID: <529994.patch.b317380e6169@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] music-assistant-desktop: 0.3.7 -> 0.3.9
+Date: Tue, 09 Jun 2026 16:11:54 +0000
+Message-ID: <529994.patch.c50e750c2d7b@nixpkgs.nixlore.dev>
 In-Reply-To: <529994@nixpkgs.nixlore.dev>
 References: <529994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/b317380e6169e9ae332cbacb3d835bf182b3ba7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/c50e750c2d7bd1d9c7c29b4a215f71ecca1b4f37
 X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ki/kitty/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/mu/music-assistant-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
-index 32d439b36e2a..cd4083b3194d 100644
---- a/pkgs/by-name/ki/kitty/package.nix
-+++ b/pkgs/by-name/ki/kitty/package.nix
-@@ -50,21 +50,21 @@
- with python3Packages;
- buildPythonApplication rec {
-   pname = "kitty";
--  version = "0.47.1";
-+  version = "0.47.2";
-   pyproject = false;
+diff --git a/pkgs/by-name/mu/music-assistant-desktop/package.nix b/pkgs/by-name/mu/music-assistant-desktop/package.nix
+index 77be62afb2a9..77733a10003b 100644
+--- a/pkgs/by-name/mu/music-assistant-desktop/package.nix
++++ b/pkgs/by-name/mu/music-assistant-desktop/package.nix
+@@ -30,13 +30,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "music-assistant-desktop";
+-  version = "0.3.7";
++  version = "0.3.9";
  
    src = fetchFromGitHub {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     tag = "v${version}";
--    hash = "sha256-/FOeJiC9SNE/k7SzXl5nmwdfKiFlKa0C0IuIph4cRxQ=";
-+    hash = "sha256-hRQ/1EMBt04Er1OfLg1W9fIma3NZBHZklW1N4DmFBpM=";
+     owner = "music-assistant";
+     repo = "desktop-app";
+     tag = finalAttrs.version;
+-    hash = "sha256-QhKc5GBUnI1ae6+XK14YRWEpWuVtL6s90sSuWKLwNpk=";
++    hash = "sha256-fogNPPdbU8ikTxxaGDYsqR6GCcAsc2fS4qapVDkesAQ=";
    };
  
-   goModules =
-     (buildGo126Module {
-       pname = "kitty-go-modules";
-       inherit src version;
--      vendorHash = "sha256-SuLcY8M+F9HijinaNr6jmsGlJ00o5LJN+Y04cfjyQ/c=";
-+      vendorHash = "sha256-zZZDrWzl2q/o4f52diE0YDV/MdYfsdKWWjQ0ej2bBTM=";
-     }).goModules;
+   # hide update feature
+@@ -53,7 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoRoot = "src-tauri";
+   buildAndTestSubdir = finalAttrs.cargoRoot;
  
-   buildInputs = [
-@@ -152,6 +152,7 @@ buildPythonApplication rec {
-   env = {
-     CGO_ENABLED = 0;
-     GOFLAGS = "-trimpath";
-+    GOTOOLCHAIN = "local";
-   };
+-  cargoHash = "sha256-rd0kvUTAi4fOh3hxCY1cmkkLWsxNPxVmPVzB9uEv/8c=";
++  cargoHash = "sha256-xi6Clo8iHg3YFVcWNMFrN2422MZm2BhB9m/etFlyb/4=";
  
-   configurePhase = ''
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = finalAttrs.src + "/yarn.lock";
