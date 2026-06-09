@@ -1,27 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Green-Sky" <Green-Sky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] texlyre: init at 0.9.0
-Date: Tue, 09 Jun 2026 14:00:12 +0000
-Message-ID: <527886.rc3381216026@nixpkgs.nixlore.dev>
-In-Reply-To: <527886.rc3378755657@nixpkgs.nixlore.dev>
-References: <527886@nixpkgs.nixlore.dev> <527886.rc3378755657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtoxcore: 0.2.22 -> 0.2.23
+Date: Tue, 09 Jun 2026 14:43:56 +0000
+Message-ID: <527803.c4660934863@nixpkgs.nixlore.dev>
+In-Reply-To: <527803@nixpkgs.nixlore.dev>
+References: <527803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527886#discussion_r3381216026
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527803#issuecomment-4660934863
+X-GitHub-Login: Green-Sky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/texlyre/package.nix b/pkgs/by-name/te/texlyre/package.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out
-> +    cp -r dist/. $out
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru = {
-
-Added
+@peterhoeg @mourogurt sorry for ping, but this is a security update.
