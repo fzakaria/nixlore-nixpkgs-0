@@ -1,49 +1,50 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] napari: add requests module as dependency
-Date: Tue, 09 Jun 2026 00:21:46 +0000
-Message-ID: <529711.c4654755498@nixpkgs.nixlore.dev>
-In-Reply-To: <529711@nixpkgs.nixlore.dev>
-References: <529711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] leetgpu: init at 1.2.0
+Date: Tue, 09 Jun 2026 00:24:13 +0000
+Message-ID: <529713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529711#issuecomment-4654755498
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529713
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Homepage: https://leetgpu.com/cli
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 529711`
-Commit: [`27096a58408f5a641855ed9ac759362f521be7d1`](https://github.com/NixOS/nixpkgs/commit/27096a58408f5a641855ed9ac759362f521be7d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27096a58408f5a641855ed9ac759362f521be7d1..pull/529711/head))
-Merge: [`01061f384c58103b04081f06c74aad8c7afbcbca`](https://github.com/NixOS/nixpkgs/commit/01061f384c58103b04081f06c74aad8c7afbcbca)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/27175401902
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- napari
-- python313Packages.napari
-- python314Packages.napari
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- napari
-- python313Packages.napari
-- python314Packages.napari
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/529713
+base-commit: 9603cf0f6d04862dd1efe0688c56a9139eba56f6
