@@ -1,45 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hcxtools: modernize
-Date: Tue, 09 Jun 2026 10:34:43 +0000
-Message-ID: <529869.patch.a9e2ef301c6b@nixpkgs.nixlore.dev>
-In-Reply-To: <529869@nixpkgs.nixlore.dev>
-References: <529869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msedit: 1.2.1 -> 2.0.0
+Date: Tue, 09 Jun 2026 10:34:52 +0000
+Message-ID: <529863.rc3379907002@nixpkgs.nixlore.dev>
+In-Reply-To: <529863.patch.0da502fd0210@nixpkgs.nixlore.dev>
+References: <529863@nixpkgs.nixlore.dev> <529863.patch.0da502fd0210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529869/commits/a9e2ef301c6bb4913f80d1948add4f87af753a6e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529863#discussion_r3379907002
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hc/hcxtools/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ms/msedit/package.nix b/pkgs/by-name/ms/msedit/package.nix
+> @@ -9,20 +9,25 @@
+> [...]
+>  
+> -  cargoHash = "sha256-U8U70nzTmpY6r8J661EJ4CGjx6vWrGovu5m25dvz5sY=";
+> +  cargoHash = "sha256-r7AR6Mf13UUeooPV5/8gyp7HvmOeSaOJNotWWqU10SQ=";
+>  
+>    # Requires nightly features
+>    env = {
+>      RUSTC_BOOTSTRAP = 1;
+> +    # https://github.com/microsoft/edit/releases/tag/v2.0.0
 
-diff --git a/pkgs/by-name/hc/hcxtools/package.nix b/pkgs/by-name/hc/hcxtools/package.nix
-index 302c75079269..3770152566b3 100644
---- a/pkgs/by-name/hc/hcxtools/package.nix
-+++ b/pkgs/by-name/hc/hcxtools/package.nix
-@@ -15,11 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "ZerBea";
-     repo = "hcxtools";
--    rev = finalAttrs.version;
--    sha256 = "sha256-v33RpDKA4OeUU4YXXWhHpdlqQvxk4HIWQKCPskdTSTU=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-v33RpDKA4OeUU4YXXWhHpdlqQvxk4HIWQKCPskdTSTU=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-+
-   buildInputs = [
-     curl
-     openssl
-@@ -33,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Tools for capturing wlan traffic and conversion to hashcat and John the Ripper formats";
-     homepage = "https://github.com/ZerBea/hcxtools";
-+    changelog = "https://github.com/ZerBea/hcxtools/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ dywedir ];
+seems these for Linux only, verified on macOS with following change
+```
+// lib.optionalAttrs stdenv.hostPlatform.isLinux {
+    EDIT_CFG_ICUUC_SONAME = "${lib.getLib icu}/lib/libicuuc.so.76";
+    EDIT_CFG_ICUI18N_SONAME = "${lib.getLib icu}/lib/libicui18n.so.76";
+    EDIT_CFG_ICU_RENAMING_VERSION = 76;
+};
+```
