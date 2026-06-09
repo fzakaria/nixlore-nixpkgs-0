@@ -1,40 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazaar: 0.8.1 -> 0.8.3
-Date: Tue, 09 Jun 2026 05:30:18 +0000
-Message-ID: <529777.patch.f9ffc8139bbd@nixpkgs.nixlore.dev>
-In-Reply-To: <529777@nixpkgs.nixlore.dev>
-References: <529777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.clintermission: migrate to pyproject
+Date: Tue, 09 Jun 2026 05:32:45 +0000
+Message-ID: <529775.c4656447300@nixpkgs.nixlore.dev>
+In-Reply-To: <529775@nixpkgs.nixlore.dev>
+References: <529775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529777/commits/f9ffc8139bbdda44fff76e46f255701c69de2e3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529775#issuecomment-4656447300
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bazaar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/bazaar/package.nix b/pkgs/by-name/ba/bazaar/package.nix
-index 0768b6623617..5ef3c44b4f71 100644
---- a/pkgs/by-name/ba/bazaar/package.nix
-+++ b/pkgs/by-name/ba/bazaar/package.nix
-@@ -34,7 +34,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bazaar";
--  version = "0.8.1";
-+  version = "0.8.3";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "bazaar-org";
-     repo = "bazaar";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ni2WfZu4LpCIXueGJYnZ2c7sCQ9VJAeI9zVNNrh7BLE=";
-+    hash = "sha256-s0l548kuVD+eNAxA3BnbpuMHD1alq0/xGBIkXb7WpC0=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 529775`
+Commit: [`95422c53d400d2bff967bc5b5a92135550138661`](https://github.com/NixOS/nixpkgs/commit/95422c53d400d2bff967bc5b5a92135550138661) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/95422c53d400d2bff967bc5b5a92135550138661..pull/529775/head))
+Merge: [`002ae5050b1ec0608765472ea2cfa3c4b6460168`](https://github.com/NixOS/nixpkgs/commit/002ae5050b1ec0608765472ea2cfa3c4b6460168)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27185819985
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.clintermission
+- python313Packages.clintermission.dist
+- python314Packages.clintermission
+- python314Packages.clintermission.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.clintermission
+- python313Packages.clintermission.dist
+- python314Packages.clintermission
+- python314Packages.clintermission.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.clintermission
+- python313Packages.clintermission.dist
+- python314Packages.clintermission
+- python314Packages.clintermission.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.clintermission
+- python313Packages.clintermission.dist
+- python314Packages.clintermission
+- python314Packages.clintermission.dist
