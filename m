@@ -1,67 +1,17 @@
-From: "Elliot Berman" <eberman@anduril.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages: uefi-firmware-parser: 1.13 -> 1.16, updateScript, and maintainer
-Date: Tue, 09 Jun 2026 20:52:24 +0000
-Message-ID: <530077.patch.8cfc80fe4966@nixpkgs.nixlore.dev>
-In-Reply-To: <530077@nixpkgs.nixlore.dev>
-References: <530077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update treesitter org and org-nvim grammars to maintained fork
+Date: Tue, 09 Jun 2026 20:56:03 +0000
+Message-ID: <530059.c4663944544@nixpkgs.nixlore.dev>
+In-Reply-To: <530059@nixpkgs.nixlore.dev>
+References: <530059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530077/commits/8cfc80fe49663fc03e2927f44d938edf41ad6a93
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530059#issuecomment-4663944544
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uprev uefi-firmware-parser to 1.16, add automatic updateScript, and
-myself as maintainer.
+> It looks like this will finish out the list in #415851 once and for all as well? I think we should be able to remove support for that now. [nvim-orgmode/tree-sitter-org@64cfbc2](https://github.com/nvim-orgmode/tree-sitter-org/commit/64cfbc213f5a83da17632c95382a5a0a2f3357c1)
 
-(cherry picked from commit 2854ca9ce029fd7d3a7113ea740e2a78f9746ff2)
----
- .../python-modules/uefi-firmware-parser/default.nix      | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/uefi-firmware-parser/default.nix b/pkgs/development/python-modules/uefi-firmware-parser/default.nix
-index ed7946baf952..031880430d35 100644
---- a/pkgs/development/python-modules/uefi-firmware-parser/default.nix
-+++ b/pkgs/development/python-modules/uefi-firmware-parser/default.nix
-@@ -2,20 +2,21 @@
-   fetchFromGitHub,
-   lib,
-   buildPythonPackage,
-+  nix-update-script,
-   setuptools,
-   wheel,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "uefi-firmware-parser";
--  version = "1.13";
-+  version = "1.16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "theopolis";
-     repo = "uefi-firmware-parser";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Yiw9idmvSpx4CcVrXHznR8vK/xl7DTL+L7k4Nvql2B8=";
-+    hash = "sha256-2vYTOC7cOiQXPMhYM+hqmFyCJeXCkx6RSxgaTIZqbds=";
-   };
- 
-   build-system = [
-@@ -27,13 +28,15 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "uefi_firmware" ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Tool for parsing, extracting, and recreating UEFI firmware volumes";
-     homepage = "https://github.com/theopolis/uefi-firmware-parser";
-     changelog = "https://github.com/theopolis/uefi-firmware-parser/releases/tag/${finalAttrs.src.rev}";
-     license = lib.licenses.mit;
-     mainProgram = "uefi-firmware-parser";
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.elliotberman ];
-     platforms = lib.platforms.unix;
-   };
- })
+This grammer isn't the same as https://github.com/nvim-neorg/tree-sitter-norg. The norg one is specifically for [Neorg](https://github.com/nvim-neorg/neorg), not [orgmode.nvim](https://github.com/nvim-orgmode/orgmode/)
