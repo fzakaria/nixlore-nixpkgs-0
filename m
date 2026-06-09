@@ -1,28 +1,33 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyg-lib: init at 0.7.0
-Date: Tue, 09 Jun 2026 22:05:44 +0000
-Message-ID: <530022.c4664490234@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 22:06:12 +0000
+Message-ID: <530022.c4664495699@nixpkgs.nixlore.dev>
 In-Reply-To: <530022@nixpkgs.nixlore.dev>
 References: <530022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530022#issuecomment-4664490234
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530022#issuecomment-4664495699
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 530022`
-Commit: `4347f5d54b9bc16dffbfd79218ed3b0ec77ec9a7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.pyg-lib
-- python314Packages.pyg-lib
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86_64-linux
+- [x] executables tested on x86_64-linux
+    * ldd is happy
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] `meta.mainProgram` is set, if applicable.
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched from an official or trusted location
+- [x] source is fetched using the appropriate function
+- [x] the motives for any special packaging choices are documented
+- [x] the list of `phases` is not overridden
+- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored
