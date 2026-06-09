@@ -1,26 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.guh-nvim: init at 2026-06-09
-Date: Tue, 09 Jun 2026 06:23:56 +0000
-Message-ID: <529754.rc3378357074@nixpkgs.nixlore.dev>
-In-Reply-To: <529754.patch.ed6daf6a1ebf@nixpkgs.nixlore.dev>
-References: <529754@nixpkgs.nixlore.dev> <529754.patch.ed6daf6a1ebf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-authenticator: 1.1.5 -> 1.1.6
+Date: Tue, 09 Jun 2026 06:24:27 +0000
+Message-ID: <529730.c4656740713@nixpkgs.nixlore.dev>
+In-Reply-To: <529730@nixpkgs.nixlore.dev>
+References: <529730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529754#discussion_r3378357074
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529730#issuecomment-4656740713
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-> @@ -504,6 +504,7 @@ https://github.com/ellisonleao/gruvbox.nvim/,,
->  https://github.com/nvimdev/guard-collection/,,
->  https://github.com/nvimdev/guard.nvim/,,
->  https://github.com/nmac427/guess-indent.nvim/,,
-> +https://github.com/justinmk/guh.nvim/,,
+## `nixpkgs-review` result
 
-The tag is extremely outdated, we should use the latest commit
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-https://github.com/justinmk/guh.nvim/,main,
-```
+Command: `nixpkgs-review pr 529730`
+Commit: `17826ec06a07ec370765d18eb187e556252f012a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proton-authenticator
