@@ -1,15 +1,28 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.clip: migrate to pyproject
-Date: Tue, 09 Jun 2026 20:30:56 +0000
-Message-ID: <529774.merged.1781037056@nixpkgs.nixlore.dev>
-In-Reply-To: <529774@nixpkgs.nixlore.dev>
-References: <529774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.137.0 -> 0.139.0
+Date: Tue, 09 Jun 2026 20:32:51 +0000
+Message-ID: <529828.c4663766362@nixpkgs.nixlore.dev>
+In-Reply-To: <529828@nixpkgs.nixlore.dev>
+References: <529828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529774
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529828#issuecomment-4663766362
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6f23fe0f5ab7ad8c4b3a62af7f8b8f235d0a248.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529828`
+Commit: `baf5021df4b9774d56459dff4362e793c2fbfca5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- codex
+- t3code
