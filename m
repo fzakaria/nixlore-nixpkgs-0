@@ -1,66 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MowMdown" <MowMdown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.boost-histogram: disable crashing tests on darwin
-Date: Tue, 09 Jun 2026 17:29:28 +0000
-Message-ID: <530012.c4662302747@nixpkgs.nixlore.dev>
-In-Reply-To: <530012@nixpkgs.nixlore.dev>
-References: <530012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Publish gpu-screen-recorder-ui & gpu-screen-recorder-notification
+Date: Tue, 09 Jun 2026 17:30:02 +0000
+Message-ID: <530018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530012#issuecomment-4662302747
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530018
+X-GitHub-Login: MowMdown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+ gpu-screen-recorder-ui: Fullscreen overlay UI for GPU Screen Recorder in the style of ShadowPlay
+gpu-screen-recorder-notification: Notification in the style of ShadowPlay for GPU Screen Recorder
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 530012`
-Commit: `4a1054fc6eb9800a680d5aa01e7b886a4f047d63`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 6 packages built:
-
-- python313Packages.boost-histogram
-- python313Packages.hist
-- python313Packages.mplhep
-- python314Packages.boost-histogram
-- python314Packages.hist
-- python314Packages.mplhep
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.boost-histogram
-- python313Packages.hist
-- python313Packages.mplhep
-- python314Packages.boost-histogram
-- python314Packages.hist
-- python314Packages.mplhep
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.boost-histogram
-- python313Packages.hist
-- python314Packages.boost-histogram
-- python314Packages.hist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.boost-histogram
-- python313Packages.hist
-- python313Packages.mplhep
-- python314Packages.boost-histogram
-- python314Packages.hist
-- python314Packages.mplhep
+GitHub: https://github.com/NixOS/nixpkgs/pull/530018
+base-commit: e1592f880b5a08cf04a6fb98cc8980d16ae0c649
