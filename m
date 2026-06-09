@@ -1,42 +1,15 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bird3: 3.3.0 -> 3.3.1
-Date: Tue, 09 Jun 2026 19:37:29 +0000
-Message-ID: <530055.patch.5b742fe85a61@nixpkgs.nixlore.dev>
-In-Reply-To: <530055@nixpkgs.nixlore.dev>
-References: <530055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.21.3 -> 0.21.6
+Date: Tue, 09 Jun 2026 19:43:41 +0000
+Message-ID: <530041.r4461865775@nixpkgs.nixlore.dev>
+In-Reply-To: <530041@nixpkgs.nixlore.dev>
+References: <530041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530055/commits/5b742fe85a61f757b3771fee4c653598f779340f
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530041#pullrequestreview-4461865775
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.nic.cz/labs/bird/-/compare/v3.3.0...v3.3.1
-
-Changelog: https://gitlab.nic.cz/labs/bird/-/blob/v3.3.1/NEWS
----
- pkgs/by-name/bi/bird3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bi/bird3/package.nix b/pkgs/by-name/bi/bird3/package.nix
-index 4f8272b481bf..4ca4633c9efd 100644
---- a/pkgs/by-name/bi/bird3/package.nix
-+++ b/pkgs/by-name/bi/bird3/package.nix
-@@ -12,14 +12,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bird";
--  version = "3.3.0";
-+  version = "3.3.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.nic.cz";
-     owner = "labs";
-     repo = "bird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mH9CM9Emie2B9c5PeW4DKUQUzvgxTExPBGG06YbWqGo=";
-+    hash = "sha256-aJo6Ut/ULBDGoekSXgN1WvmFmonTzNA3TES1FHqCiOM=";
-   };
- 
-   nativeBuildInputs = [
+built for aarch64-linux and x86_64-linux and tested on x86_64-linux. seems fine.
