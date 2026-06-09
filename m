@@ -1,41 +1,48 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/networkmanager: create the correct configured keyfile.path
-Date: Tue, 09 Jun 2026 16:52:06 +0000
-Message-ID: <530008.patch.9c5f40193601@nixpkgs.nixlore.dev>
-In-Reply-To: <530008@nixpkgs.nixlore.dev>
-References: <530008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rquickshare: pin pnpm to v10
+Date: Tue, 09 Jun 2026 16:52:57 +0000
+Message-ID: <529997.c4662002587@nixpkgs.nixlore.dev>
+In-Reply-To: <529997@nixpkgs.nixlore.dev>
+References: <529997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530008/commits/9c5f40193601f46055753a931d17654a9df593ba
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529997#issuecomment-4662002587
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/networkmanager.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-index a5e95338820d..06052496d6e4 100644
---- a/nixos/modules/services/networking/networkmanager.nix
-+++ b/nixos/modules/services/networking/networkmanager.nix
-@@ -24,6 +24,9 @@ let
-       rc-manager = if config.networking.resolvconf.enable then "resolvconf" else "unmanaged";
-     };
-     keyfile = {
-+      # NM's compiled-in default; made explicit so the tmpfiles rule below
-+      # can follow it when the user redirects the keyfile store elsewhere.
-+      path = "/etc/NetworkManager/system-connections";
-       unmanaged-devices = if cfg.unmanaged == [ ] then null else lib.concatStringsSep ";" cfg.unmanaged;
-     };
-     logging = {
-@@ -602,7 +605,7 @@ in
-     systemd.packages = packages;
- 
-     systemd.tmpfiles.settings.networkmanager = {
--      "/etc/NetworkManager/system-connections".d = {
-+      ${configAttrs.keyfile.path}.d = {
-         mode = "0700";
-         user = "root";
-         group = "root";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529997`
+Commit: `7598498565392792584df8c4ef9f5ff50ed14c34`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rquickshare
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rquickshare
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rquickshare
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rquickshare
