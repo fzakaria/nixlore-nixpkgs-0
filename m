@@ -1,45 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-vcache: 2.1.1 -> 2.2.0
-Date: Tue, 09 Jun 2026 13:16:53 +0000
-Message-ID: <529934.patch.cc3020092912@nixpkgs.nixlore.dev>
-In-Reply-To: <529934@nixpkgs.nixlore.dev>
-References: <529934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: 26.0.5 -> 26.1.0
+Date: Tue, 09 Jun 2026 13:18:25 +0000
+Message-ID: <529807.merged.1781011105@nixpkgs.nixlore.dev>
+In-Reply-To: <529807@nixpkgs.nixlore.dev>
+References: <529807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529934/commits/cc3020092912d763c2dd248845eb294a5fc75be4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529807
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-vcache/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django-vcache/default.nix b/pkgs/development/python-modules/django-vcache/default.nix
-index 403aec4563d8..7f1d9ff265e4 100644
---- a/pkgs/development/python-modules/django-vcache/default.nix
-+++ b/pkgs/development/python-modules/django-vcache/default.nix
-@@ -12,19 +12,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "django-vcache";
--  version = "2.1.1";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "glitchtip";
-     repo = "django-vcache";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EUTZ7dUpjwZ7cU4Hgud40PKfryX5gNyAgaRBGEdy9WE=";
-+    hash = "sha256-7KeSnOJQOb766kYFh6+qeL3csPNuhk63C6NBsoS1dvc=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-fj0Ukfo9+Aq8D+spqB5OzL8QkPqpHqr2AaCgYqDCjzw=";
-+    hash = "sha256-rQ5nCzWw6AUU9KimNJX3pdnRE4kg86kDTZq0TCBEp8s=";
-   };
- 
-   build-system = [ hatchling ];
+Merged into master as a325f303afac4701d3ee259716dfa798d9351b02.
