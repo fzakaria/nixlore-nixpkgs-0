@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gr-dect2: init at 0-unstable-2025-03-16
-Date: Mon, 08 Jun 2026 17:34:01 +0000
-Message-ID: <499864.merged.1780940041@nixpkgs.nixlore.dev>
-In-Reply-To: <499864@nixpkgs.nixlore.dev>
-References: <499864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-websearch: init at 1.2.7
+Date: Tue, 09 Jun 2026 00:50:20 +0000
+Message-ID: <499687.merged.1780966220@nixpkgs.nixlore.dev>
+In-Reply-To: <499687@nixpkgs.nixlore.dev>
+References: <499687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499864
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499687
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc9c70122abbd0199757ab0c69072721346e7127.
+Merged into master as b758e47d60cd2bfd34da8e30275e50a6fac70fb6.
