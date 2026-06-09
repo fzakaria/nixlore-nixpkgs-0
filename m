@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl_4_0: add option to use custom EC curves again
-Date: Tue, 09 Jun 2026 12:02:25 +0000
-Message-ID: <513096.rc3380406038@nixpkgs.nixlore.dev>
-In-Reply-To: <513096.patch.5501701fda18@nixpkgs.nixlore.dev>
-References: <513096@nixpkgs.nixlore.dev> <513096.patch.5501701fda18@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 12:55:14 +0000
+Message-ID: <513096.rc3380747190@nixpkgs.nixlore.dev>
+In-Reply-To: <513096.rc3380406038@nixpkgs.nixlore.dev>
+References: <513096@nixpkgs.nixlore.dev> <513096.rc3380406038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513096#discussion_r3380406038
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513096#discussion_r3380747190
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  # (first disabled in 4.0.0 by default)
 > +  enableExplicitCurves ? false,
 
-wrapping after 49 chars seems excessive.
+https://github.com/NixOS/nixpkgs/blob/f88a9da36033019aff6a42323370da8886235b2b/CONTRIBUTING.md?plain=1#L686-L690
