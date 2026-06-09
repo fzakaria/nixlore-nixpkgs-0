@@ -1,72 +1,42 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] i7z: refactor
-Date: Tue, 09 Jun 2026 00:29:52 +0000
-Message-ID: <529715.patch.0b22ca219dd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] packer: 1.15.3 -> 1.15.4
+Date: Tue, 09 Jun 2026 00:29:53 +0000
+Message-ID: <529715.patch.096bfe9330eb@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/0b22ca219dd1a66fe33724bc6fadba8146704b2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/096bfe9330ebd3ca7c1eba1eb3a02d79b251a3b5
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch to finalAttrs, tag fetch, SRI hashes, strictDeps, and structuredAttrs.
-
-Assisted-by: Cursor Composer 2.5
 ---
- pkgs/by-name/i7/i7z/package.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/by-name/pa/packer/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/i7/i7z/package.nix b/pkgs/by-name/i7/i7z/package.nix
-index 305fd0c689b7..fd270f7c7bc8 100644
---- a/pkgs/by-name/i7/i7z/package.nix
-+++ b/pkgs/by-name/i7/i7z/package.nix
-@@ -8,15 +8,18 @@
-   libsForQt5,
- }:
+diff --git a/pkgs/by-name/pa/packer/package.nix b/pkgs/by-name/pa/packer/package.nix
+index 70f90ce82637..6d59320d504f 100644
+--- a/pkgs/by-name/pa/packer/package.nix
++++ b/pkgs/by-name/pa/packer/package.nix
+@@ -7,16 +7,16 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "i7z";
-   version = "0.27.4";
+ buildGoModule rec {
+   pname = "packer";
+-  version = "1.15.3";
++  version = "1.15.4";
  
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
    src = fetchFromGitHub {
-     owner = "DimitryAndric";
-     repo = "i7z";
--    rev = "v${version}";
--    sha256 = "00c4ng30ry88hcya4g1i9dngiqmz3cs31x7qh1a10nalxn1829xy";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-vieBgu1UWRBUgPj0MDQbv+L4bEsxPKI8gwj5DMazhAE=";
+     owner = "hashicorp";
+     repo = "packer";
+     rev = "v${version}";
+-    hash = "sha256-5B/PUVJMpc/9JEk1O6rYTswRuIXweeF2xMVCA/W6Md8=";
++    hash = "sha256-mhHES+/FCvVBBQm1qDQeH6WY2c9hIV7N3iFBCqJqJLw=";
    };
  
-   buildInputs = [ ncurses ] ++ lib.optional withGui libsForQt5.qtbase;
-@@ -24,15 +27,15 @@ stdenv.mkDerivation rec {
-   patches = [
-     (fetchpatch {
-       url = "https://salsa.debian.org/debian/i7z/raw/ad1359764ee7a860a02e0c972f40339058fa9369/debian/patches/fix-insecure-tempfile.patch";
--      sha256 = "0ifg06xjw14y4fnzzgkhqm4sv9mcdzgi8m2wffq9z8b1r0znya3s";
-+      hash = "sha256-eihvP8hhoZ+wc1xUFN9vrKatScVwvv+tI54ELrsBz0U=";
-     })
-     (fetchpatch {
-       url = "https://salsa.debian.org/debian/i7z/raw/ad1359764ee7a860a02e0c972f40339058fa9369/debian/patches/nehalem.patch";
--      sha256 = "1ys6sgm01jkqb6d4y7qc3h89dzph8jjjcfya5c5jcm7dkxlzjq8a";
-+      hash = "sha256-CmH5aZ/tVCYLK8o7JqVE8P6WEBwMH0+aWXjKAOrTRvs=";
-     })
-     (fetchpatch {
-       url = "https://salsa.debian.org/debian/i7z/raw/ad1359764ee7a860a02e0c972f40339058fa9369/debian/patches/hyphen-used-as-minus-sign.patch";
--      sha256 = "1ji2qvdyq0594cpqz0dlsfggvw3rm63sygh0jxvwjgxpnhykhg1p";
-+      hash = "sha256-Nzw4PbS3P8l3lwA+r4epefD9ntO0gY8vI6kA7NvGIso=";
-     })
-     ./qt5.patch
-   ];
-@@ -61,4 +64,4 @@ stdenv.mkDerivation rec {
-     # broken on ARM
-     platforms = [ "x86_64-linux" ];
-   };
--}
-+})
+-  vendorHash = "sha256-9aba6LnTjVmY3UgF9YyI9GoleCglTCU83QmHNPI3T2U=";
++  vendorHash = "sha256-HMaT1TZ2lHcKiKpZLZdRkmePb6SWV+z6QbS2q2rR/cY=";
+ 
+   subPackages = [ "." ];
+ 
