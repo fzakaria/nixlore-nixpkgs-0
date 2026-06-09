@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nebula-de-esser: init at 3.2.0
+Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: init
 Date: Tue, 09 Jun 2026 01:05:46 +0000
-Message-ID: <527579.c4655019948@nixpkgs.nixlore.dev>
-In-Reply-To: <527579@nixpkgs.nixlore.dev>
-References: <527579@nixpkgs.nixlore.dev>
+Message-ID: <527621.c4655019901@nixpkgs.nixlore.dev>
+In-Reply-To: <527621@nixpkgs.nixlore.dev>
+References: <527621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527579#issuecomment-4655019948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527621#issuecomment-4655019901
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
