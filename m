@@ -1,38 +1,96 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python314Packages.mocket: align dependencies with upstream
-Date: Tue, 09 Jun 2026 16:11:34 +0000
-Message-ID: <529994.patch.b8e7c176d2e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python314Packages.pyacoustid: 1.3.0 -> 1.3.1, cleanup, modernise
+Date: Tue, 09 Jun 2026 16:11:35 +0000
+Message-ID: <529994.patch.6b6c73f946ca@nixpkgs.nixlore.dev>
 In-Reply-To: <529994@nixpkgs.nixlore.dev>
 References: <529994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/b8e7c176d2e392405a1973388b63673d67e2dbc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/6b6c73f946caace6e7c61e6f17a2028ffdf40b96
 X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mocket/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/pyacoustid/default.nix     | 53 +++++++++++--------
+ 1 file changed, 31 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
-index 48cec8423dfa..44a129ee6c9e 100644
---- a/pkgs/development/python-modules/mocket/default.nix
-+++ b/pkgs/development/python-modules/mocket/default.nix
-@@ -11,6 +11,7 @@
-   decorator,
-   h11,
-   puremagic,
-+  typing-extensions,
-   urllib3,
+diff --git a/pkgs/development/python-modules/pyacoustid/default.nix b/pkgs/development/python-modules/pyacoustid/default.nix
+index 80a06edc804e..aa9455e70c2b 100644
+--- a/pkgs/development/python-modules/pyacoustid/default.nix
++++ b/pkgs/development/python-modules/pyacoustid/default.nix
+@@ -1,42 +1,51 @@
+ {
+   lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  requests,
+   audioread,
++  buildPythonPackage,
++  fetchFromGitHub,
+   pkgs,
++  poetry-core,
++  pytestCheckHook,
++  requests,
++  stdenv,
+ }:
  
-   # optional-dependencies
-@@ -50,6 +51,7 @@ buildPythonPackage rec {
-     decorator
-     h11
-     puremagic
-+    typing-extensions
-     urllib3
-   ];
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pyacoustid";
+-  version = "1.3.0";
+-  format = "setuptools";
++  version = "1.3.1";
++  pyproject = true;
  
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-X09IcZHBnruQgnCxt7UpfxMtozKxVouWqRRXTAee0Xc=";
++  src = fetchFromGitHub {
++    owner = "beetbox";
++    repo = "pyacoustid";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-7bL1g7Zvzc+Re0zSjsEqFsNzgkgwh+onoS4sQk0t55o=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    requests
+-    audioread
+-  ];
+-
+   postPatch = ''
+-    sed -i \
+-        -e '/^FPCALC_COMMAND *=/s|=.*|= "${pkgs.chromaprint}/bin/fpcalc"|' \
+-        acoustid.py
++    substituteInPlace chromaprint.py \
++      --replace "ctypes.CDLL(name" 'ctypes.CDLL("${lib.getLib pkgs.chromaprint}/lib/libchromaprint${stdenv.hostPlatform.extensions.sharedLibrary}"'
+   '';
+ 
+-  # package has no tests
+-  doCheck = false;
++  build-system = [
++    poetry-core
++  ];
++
++  dependencies = [
++    audioread
++    requests
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "acoustid" ];
+ 
+   meta = {
+-    description = "Bindings for Chromaprint acoustic fingerprinting";
+-    homepage = "https://github.com/sampsyo/pyacoustid";
++    description = "Bindings for Chromaprint acoustic fingerprinting and the Acoustid Web service";
++    homepage = "https://github.com/beetbox/pyacoustid";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
