@@ -1,15 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsoncons: 1.7.0 -> 1.8.0
-Date: Tue, 09 Jun 2026 06:59:58 +0000
-Message-ID: <529738.merged.1780988398@nixpkgs.nixlore.dev>
-In-Reply-To: <529738@nixpkgs.nixlore.dev>
-References: <529738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] misskey: 2025.12.2 -> 2026.5.4
+Date: Tue, 09 Jun 2026 07:01:41 +0000
+Message-ID: <529788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529738
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529788
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a9d046b5027d3f9f3823fcce77ef06342e75675.
+- replaces & closes https://github.com/NixOS/nixpkgs/pull/529531
+- Backport of
+  - https://github.com/NixOS/nixpkgs/pull/527568
+  - https://github.com/NixOS/nixpkgs/pull/529787
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529788
+base-commit: d99124f96434906a1b13451e825ee2033b8cf9d7
