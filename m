@@ -1,17 +1,16 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neocmakelsp: 0.10.1 -> 0.10.3
-Date: Tue, 09 Jun 2026 01:33:39 +0000
-Message-ID: <529483.r4454566498@nixpkgs.nixlore.dev>
-In-Reply-To: <529483@nixpkgs.nixlore.dev>
-References: <529483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charls: 2.4.3 -> 2.4.4
+Date: Tue, 09 Jun 2026 01:35:13 +0000
+Message-ID: <529455.c4655160188@nixpkgs.nixlore.dev>
+In-Reply-To: <529455@nixpkgs.nixlore.dev>
+References: <529455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529483#pullrequestreview-4454566498
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529455#issuecomment-4655160188
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+[release notes](https://github.com/team-charls/charls/releases/tag/2.4.4)
+[diff](https://github.com/team-charls/charls/compare/2.4.3...2.4.4)
