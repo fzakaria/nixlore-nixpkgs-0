@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.django-money: 3.6.0 -> 3.6.1
-Date: Tue, 09 Jun 2026 16:12:05 +0000
-Message-ID: <529994.patch.84e07753d3d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] musescore: make it find ffmpeg automatically (video export)
+Date: Tue, 09 Jun 2026 16:12:06 +0000
+Message-ID: <529994.patch.ea541685e86f@nixpkgs.nixlore.dev>
 In-Reply-To: <529994@nixpkgs.nixlore.dev>
 References: <529994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/84e07753d3d564ea064b6544aa7a310cdf508921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/ea541685e86fd4ac462f4c114d323f1370354c0d
 X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #529852.
 ---
- pkgs/development/python-modules/django-money/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mu/musescore/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/django-money/default.nix b/pkgs/development/python-modules/django-money/default.nix
-index f34d7fc17c14..f94179d9d322 100644
---- a/pkgs/development/python-modules/django-money/default.nix
-+++ b/pkgs/development/python-modules/django-money/default.nix
-@@ -12,14 +12,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "django-money";
--  version = "3.6.0";
-+  version = "3.6.1";
-   pyproject = true;
+diff --git a/pkgs/by-name/mu/musescore/package.nix b/pkgs/by-name/mu/musescore/package.nix
+index 0deadb2f1cfe..8bf887c07d20 100644
+--- a/pkgs/by-name/mu/musescore/package.nix
++++ b/pkgs/by-name/mu/musescore/package.nix
+@@ -13,6 +13,7 @@
+   # buildInputs
+   alsa-lib,
+   alsa-plugins,
++  ffmpeg,
+   flac,
+   freetype,
+   kdePackages,
+@@ -181,6 +182,15 @@ stdenv.mkDerivation (finalAttrs: {
+     kdePackages'.qtwayland
+   ];
  
-   src = fetchFromGitHub {
-     owner = "django-money";
-     repo = "django-money";
-     tag = finalAttrs.version;
--    hash = "sha256-VxAKTtrbDMRhiLxqjVYt7pLGl0sy9F1iwswP/hxQ01k=";
-+    hash = "sha256-UHqtKav/tot+fSA5ey2R4WdheUWuDBXdOXDgFDXgjLM=";
-   };
++  # Put the default, `$prefix/lib` directory to look for ffmpeg shared objects,
++  # Nixpkgs' provided ffmpeg, for both MacOS & Linux. Note that upstream uses
++  # the /usr/lib/x86_64-linux-gnu location for any Linux (e.g aarch64 too).
++  preConfigure = ''
++    substituteInPlace src/framework/media/internal/ffmpegutils.cpp \
++      --replace-fail "/usr/lib/x86_64-linux-gnu" "${lib.getLib ffmpeg}/lib" \
++      --replace-fail "/opt/homebrew/lib" "${lib.getLib ffmpeg}/lib" \
++  '';
++
+   strictDeps = true;
+   __structuredAttrs = true;
  
-   build-system = [ setuptools ];
