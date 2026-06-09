@@ -1,27 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lpulley" <lpulley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] scanservjs: 3.0.4 -> 3.1.0
-Date: Tue, 09 Jun 2026 18:44:56 +0000
-Message-ID: <530027.c4662948011@nixpkgs.nixlore.dev>
-In-Reply-To: <530027@nixpkgs.nixlore.dev>
-References: <530027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.18.1 -> 0.19.0
+Date: Tue, 09 Jun 2026 18:48:05 +0000
+Message-ID: <530032.c4662974469@nixpkgs.nixlore.dev>
+In-Reply-To: <530032@nixpkgs.nixlore.dev>
+References: <530032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530027#issuecomment-4662948011
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530032#issuecomment-4662974469
+X-GitHub-Login: lpulley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I believe https://github.com/restic/restic/issues/5767 / https://github.com/restic/restic/pull/21797 is breaking `restic.passthru.tests.restic`:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 530027`
-Commit: `d9356277d807c60f856857143e1c31fe92020ffd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scanservjs
+```
+restic: must succeed: diff -ru /nix/store/990pvjghibgcj4zyblcxzza8id4cq7yg-test-files-to-backup /tmp/restore-2/opt
+restic: output: Only in /tmp/restore-2/opt: excluded_file_1
+Only in /tmp/restore-2/opt: excluded_file_2
+```
