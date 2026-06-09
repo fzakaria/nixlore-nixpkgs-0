@@ -1,27 +1,30 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-core-unwrapped: refactor, add strictDeps, structuredAttrs
-Date: Tue, 09 Jun 2026 13:57:26 +0000
-Message-ID: <528139.rc3381193083@nixpkgs.nixlore.dev>
-In-Reply-To: <528139.rc3359075517@nixpkgs.nixlore.dev>
-References: <528139@nixpkgs.nixlore.dev> <528139.rc3359075517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/fuse: disable by default
+Date: Tue, 09 Jun 2026 14:20:52 +0000
+Message-ID: <528369.rc3381375629@nixpkgs.nixlore.dev>
+In-Reply-To: <528369.patch.bd44b6318872@nixpkgs.nixlore.dev>
+References: <528369@nixpkgs.nixlore.dev> <528369.patch.bd44b6318872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528139#discussion_r3381193083
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528369#discussion_r3381375629
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arduino-core-unwrapped/package.nix b/pkgs/by-name/ar/arduino-core-unwrapped/package.nix
-> @@ -39,263 +39,265 @@
-> [...]
-> +
-> +      ${lib.optionalString withTeensyduino ''
-> +        # Patch the Teensy loader binary
-> +        patchelf --debug \
-> +          --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-> +          --set-rpath "${teensy_libpath}" \
-> +          $out/share/arduino/hardware/tools/teensy{,_ports,_reboot,_restart,_serialmon}
-> +      ''}
+> diff --git a/nixos/modules/services/network-filesystems/kubo.nix b/nixos/modules/services/network-filesystems/kubo.nix
+> @@ -332,8 +332,9 @@ in
+>      boot.kernel.sysctl."net.core.rmem_max" = lib.mkDefault 7500000;
+>      boot.kernel.sysctl."net.core.wmem_max" = lib.mkDefault 7500000;
+>  
+> -    programs.fuse = lib.mkIf (cfg.autoMount && cfg.settings.Mounts.FuseAllowOther) {
+> -      userAllowOther = true;
+> +    programs.fuse = {
+> +      enable = cfg.autoMount;
+> +      userAllowOther = cfg.settings.Mounts.fuseAllowOther;
 
-We actually can't use autoPatchelfHook here because it aggressively scans and attempts to patch all ELF files. Since Arduino bundles pre-compiled microcontroller firmware and bootloaders (AVR, ARM, etc.) in its hardware directories, autoPatchelfHook will try to patch those embedded target files with the host's dynamic linker, which completely corrupts them. Because of this, we have to rely on dontPatchELF = true; and selectively run patchelf only on the host executables.
+```suggestion
+      enable = lib.mkIf cfg.autoMount true;
+      userAllowOther = lib.mkIf cfg.settings.Mounts.fuseAllowOther true;
+```
+or as an alternative to @Luflosi
