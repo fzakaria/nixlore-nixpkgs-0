@@ -1,62 +1,50 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uammd: init at 3.1.0
-Date: Tue, 09 Jun 2026 21:34:12 +0000
-Message-ID: <530093.patch.3086f9f0040c@nixpkgs.nixlore.dev>
-In-Reply-To: <530093@nixpkgs.nixlore.dev>
-References: <530093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.91.168 -> 1.91.171
+Date: Tue, 09 Jun 2026 21:35:06 +0000
+Message-ID: <530094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530093/commits/3086f9f0040c474950a196f62254e2a7c7f28833
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530094
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ua/uammd/package.nix | 37 +++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/ua/uammd/package.nix
+Release notes: https://community.brave.app/t/release-channel-1-91-171/654061
 
-diff --git a/pkgs/by-name/ua/uammd/package.nix b/pkgs/by-name/ua/uammd/package.nix
-new file mode 100644
-index 000000000000..0f73a8f1d5ed
---- /dev/null
-+++ b/pkgs/by-name/ua/uammd/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "uammd";
-+  version = "3.1.0";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "RaulPPelaez";
-+    repo = "UAMMD";
-+    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-TgGtjERxor/82ueWbl4zW712MyoI7N7f6qloJg+mXRM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "C++14+ header-only fast generic multiscale CUDA Molecular Dynamics framework";
-+    homepage = "https://github.com/RaulPPelaez/UAMMD";
-+    changelog = "https://github.com/RaulPPelaez/UAMMD/blob/${finalAttrs.src.tag}/CHANGELOG.txt";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530094
+base-commit: 2369b2c67c66f5086380dc1991fae9d94e53fd4d
