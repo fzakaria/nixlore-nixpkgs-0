@@ -1,27 +1,23 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wrapGAppsHook: only wrap out/$outputBin by default
-Date: Mon, 08 Jun 2026 22:02:55 +0000
-Message-ID: <526688.rc3376617246@nixpkgs.nixlore.dev>
-In-Reply-To: <526688.patch.e858e80fb18c@nixpkgs.nixlore.dev>
-References: <526688@nixpkgs.nixlore.dev> <526688.patch.e858e80fb18c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fence: update upstream repo url
+Date: Tue, 09 Jun 2026 00:46:23 +0000
+Message-ID: <526767.rc3377170742@nixpkgs.nixlore.dev>
+In-Reply-To: <526767.patch.c94da05fe469@nixpkgs.nixlore.dev>
+References: <526767@nixpkgs.nixlore.dev> <526767.patch.c94da05fe469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526688#discussion_r3376617246
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526767#discussion_r3377170742
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
-> @@ -42,15 +42,34 @@ wrapGApp() {
-> [...]
-> +        local -a allowedOutputs
-> +        concatTo allowedOutputs wrapGAppsInOutputs
-> +        for allowedOutput in "${allowedOutputs[@]}"; do
-> +            [ "$allowedOutput" = "$output" ] && return 0
-> +        done
-> +    else
-> +        # If we have multiple outputs, $outputBin is set, otherwise use the only possible output 'out'
-> +        [ "${outputBin:-out}" = "$output" ] && return 0
+> diff --git a/pkgs/by-name/fe/fence/package.nix b/pkgs/by-name/fe/fence/package.nix
+> @@ -17,7 +17,7 @@ buildGoModule (finalAttrs: {
+>    version = "0.1.58";
+>  
+>    src = fetchFromGitHub {
+> -    owner = "jy-tan";
+> +    owner = "fencesandbox";
 
-`outputBin` is always set regardless of the number of outputs.
+meta.homepage should also be updated
