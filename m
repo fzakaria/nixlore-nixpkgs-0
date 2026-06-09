@@ -1,47 +1,25 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettier: use pnpm_10
-Date: Tue, 09 Jun 2026 14:13:38 +0000
-Message-ID: <529344.c4660661194@nixpkgs.nixlore.dev>
-In-Reply-To: <529344@nixpkgs.nixlore.dev>
-References: <529344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lx-music-desktop: force X11 backend by default
+Date: Tue, 09 Jun 2026 14:21:09 +0000
+Message-ID: <529068.c4660728378@nixpkgs.nixlore.dev>
+In-Reply-To: <529068@nixpkgs.nixlore.dev>
+References: <529068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529344#issuecomment-4660661194
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529068#issuecomment-4660728378
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> My expectation was that nixpkgs should prefer a working default package
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Nixpkgs already does so.  `NIXOS_OZONE_WL` is not set by default on NixOS so this package does work by default.
 
-Command: `nixpkgs-review pr 529344`
-Commit: `94b4fde482a48b8eeae984f8cfc0e9550f4c45da`
+Our [doc][] also mentions that enabling `NIXOS_OZONE_WL` can cause issues.
 
----
-### `x86_64-linux`
+> If you are using Wayland you can choose to use the Ozone Wayland support in Chrome and several Electron apps by setting the environment variable `NIXOS_OZONE_WL=1` (for example via `environment.sessionVariables.NIXOS_OZONE_WL = "1"`). This is not enabled by default because Ozone Wayland is still under heavy development and behavior is not always flawless.
 
-  :white_check_mark: 3 packages built:
+(I do not use Electron apps on my system so take my words with a grain of salt.)
 
-- prettier
-- bat-extras.prettybat
-- jxscout
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- jxscout
-- bat-extras.prettybat
-- prettier
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- bat-extras.prettybat
-- prettier
-- jxscout
+[doc]: https://github.com/NixOS/nixpkgs/blob/9e87a3a3555970f6279bb6e8d862d662173ef6d5/nixos/doc/manual/release-notes/rl-2205.section.md?plain=1#L804-L809
