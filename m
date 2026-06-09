@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluesky-pds: 0.4.219 -> 0.4.5001
-Date: Tue, 09 Jun 2026 09:23:57 +0000
-Message-ID: <529481.c4658336025@nixpkgs.nixlore.dev>
-In-Reply-To: <529481@nixpkgs.nixlore.dev>
-References: <529481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.keystone-engine: migrate to pyproject, enable __structuredAttrs, use finalAttrs
+Date: Tue, 09 Jun 2026 09:59:57 +0000
+Message-ID: <529264.r4457502063@nixpkgs.nixlore.dev>
+In-Reply-To: <529264@nixpkgs.nixlore.dev>
+References: <529264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529481#issuecomment-4658336025
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529264#pullrequestreview-4457502063
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #529847
+Approved.
+
+LGTM
+
+Reviewed-by: jollheef <jollheef@users.noreply.github.com>
