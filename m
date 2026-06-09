@@ -1,19 +1,28 @@
-From: "capsudo" <capsudo@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Beeper - fix launcher badge
-Date: Tue, 09 Jun 2026 19:52:08 +0000
-Message-ID: <529945.c4663469410@nixpkgs.nixlore.dev>
-In-Reply-To: <529945@nixpkgs.nixlore.dev>
-References: <529945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.144.0 -> 1.145.0
+Date: Tue, 09 Jun 2026 19:53:00 +0000
+Message-ID: <529634.c4663475310@nixpkgs.nixlore.dev>
+In-Reply-To: <529634@nixpkgs.nixlore.dev>
+References: <529634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529945#issuecomment-4663469410
-X-GitHub-Login: capsudo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529634#issuecomment-4663475310
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This PR description reads very LLM written considering the verbosity and the broken formatting. Please take note of the AI usage guidelines.
+## `nixpkgs-review` result
 
-written 100% myself 🫡 I actually thought of passing it through my chatbot for clarity, maybe I should have 😅
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-gosh the world we live in
+Command: `nixpkgs-review pr 529634`
+Commit: `a8a0117d4a5f0eb77a68d400bf2df7388831d5ac`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- victoriametrics
+- vmagent
