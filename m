@@ -1,54 +1,198 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.fireworks-ai: 0.19.20 -> 1.2.0.alpha.71
-Date: Tue, 09 Jun 2026 23:44:47 +0000
-Message-ID: <530131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.fireworks-ai: 0.19.20 -> 1.2.0.alpha.71
+Date: Tue, 09 Jun 2026 23:44:48 +0000
+Message-ID: <530131.patch.050857a4ce0e@nixpkgs.nixlore.dev>
+In-Reply-To: <530131@nixpkgs.nixlore.dev>
+References: <530131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530131/commits/050857a4ce0e5c3ed41729859e7fe17b68bdc6f2
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Moved from PyPi source to GitHub source and brought up to date
-2. Dropped two no-longer-needed forks: `asyncstdlib-fw` and `betterproto-fw`
-3. Updated `python3Packages.langchain-fireworks` to match
-
-P.S. No AI used. Any mistakes are 100% mine.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Moved from PyPi source to GitHub source.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530131
-base-commit: 5f9801223f88f17f2b2e43bdf02b35f2c2e9f861
+ .../python-modules/fireworks-ai/default.nix   | 132 +++++++++---------
+ 1 file changed, 67 insertions(+), 65 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fireworks-ai/default.nix b/pkgs/development/python-modules/fireworks-ai/default.nix
+index 9fcd5105dfe8..d6df722bb5b7 100644
+--- a/pkgs/development/python-modules/fireworks-ai/default.nix
++++ b/pkgs/development/python-modules/fireworks-ai/default.nix
+@@ -1,107 +1,109 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+ 
+   # build-system
+-  pdm-backend,
++  hatchling,
++  hatch-fancy-pypi-readme,
+ 
+   # dependencies
+-  asyncstdlib-fw,
+-  betterproto-fw,
+-  googleapis-common-protos,
+-  grpcio,
+-  grpclib,
+-  httpx-sse,
+-  httpx-ws,
+   httpx,
+-  mmh3,
+-  openai,
+-  pillow,
+-  protobuf,
+   pydantic,
+-  python-dateutil,
+-  rich,
+-  toml,
+   typing-extensions,
++  anyio,
++  distro,
++  sniffio,
++  aiohttp,
++  httpx-aiohttp,
+ 
+   # optional dependencies
+-  fastapi,
+-  gitignore-parser,
+-  openapi-spec-validator,
+-  prance,
+-  safetensors,
+-  tabulate,
++  datasets,
++  numpy,
++  requests,
++  tiktoken,
++  # tinker -- not packaged yet
+   torch,
+-  tqdm,
++  transformers,
++  wandb,
++
++  # tests
++  dirty-equals,
++  pytest-asyncio,
++  pytestCheckHook,
++  respx,
++  time-machine,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "fireworks-ai";
+-  version = "0.19.20";
++  version = "1.2.0-alpha.71";
+   pyproject = true;
++  __structuredAttrs = true;
++  strictDeps = true;
+ 
+-  # no source available
+-  src = fetchPypi {
+-    pname = "fireworks_ai";
+-    inherit version;
+-    hash = "sha256-zK8lO+vFnMEPPl79QGfqPdemZT7kQdCqAPiCrcXdqYQ=";
++  src = fetchFromGitHub {
++    owner = "fw-ai-external";
++    repo = "python-sdk";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-N5JjcYa3dRh1JTRjOIDpC8wykYzdj1rrMcU49UvWF7w=";
+   };
+ 
+-  build-system = [
+-    pdm-backend
+-  ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "hatchling==1.26.3" "hatchling>=1.26.3"
++  '';
+ 
+-  pythonRelaxDeps = [
+-    "attrs"
+-    "protobuf"
++  build-system = [
++    hatchling
++    hatch-fancy-pypi-readme
+   ];
+ 
+   dependencies = [
+-    asyncstdlib-fw
+-    betterproto-fw
+-    googleapis-common-protos
+-    grpcio
+-    grpclib
++    aiohttp
++    anyio
++    distro
+     httpx
+-    httpx
+-    httpx-sse
+-    httpx-ws
+-    mmh3
+-    openai
+-    pillow
+-    protobuf
++    httpx-aiohttp
+     pydantic
+-    python-dateutil
+-    rich
+-    toml
++    sniffio
+     typing-extensions
+   ];
+ 
+   optional-dependencies = {
+-    flumina = [
+-      fastapi
+-      gitignore-parser
+-      openapi-spec-validator
+-      prance
+-      safetensors
+-      tabulate
+-      torch
+-      tqdm
++    training-sdk = [
++      # tinker is not available in nixpkgs
++      requests
+     ];
++    training = [
++      datasets
++      numpy
++      tiktoken
++      torch
++      transformers
++      wandb
++    ]
++    ++ finalAttrs.passthru.optional-dependencies.training-sdk;
+   };
+ 
+-  # no tests available
+-  doCheck = false;
++  nativeCheckInputs = [
++    dirty-equals
++    pytest-asyncio
++    pytestCheckHook
++    respx
++    time-machine
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   pythonImportsCheck = [
+     "fireworks"
+   ];
+ 
+   meta = {
+-    description = "Client library for the Fireworks.ai platform";
+-    homepage = "https://pypi.org/project/fireworks-ai/";
++    description = "Client library for Fireworks.ai";
++    homepage = "https://github.com/fw-ai-external/python-sdk";
++    changelog = "https://github.com/fw-ai-external/python-sdk/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ sarahec ];
+   };
+-}
++})
