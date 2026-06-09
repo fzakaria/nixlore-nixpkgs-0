@@ -1,17 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.144.0 -> 1.145.0
-Date: Tue, 09 Jun 2026 20:07:53 +0000
-Message-ID: <529634.r4462051996@nixpkgs.nixlore.dev>
-In-Reply-To: <529634@nixpkgs.nixlore.dev>
-References: <529634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yfklog: init at 0.7.0
+Date: Tue, 09 Jun 2026 20:09:13 +0000
+Message-ID: <529899.rc3383539392@nixpkgs.nixlore.dev>
+In-Reply-To: <529899.patch.53fbbec10942@nixpkgs.nixlore.dev>
+References: <529899@nixpkgs.nixlore.dev> <529899.patch.53fbbec10942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529634#pullrequestreview-4462051996
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529899#discussion_r3383539392
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/yf/yfklog/package.nix b/pkgs/by-name/yf/yfklog/package.nix
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+AFAICT these aren't even required as it is written rn
