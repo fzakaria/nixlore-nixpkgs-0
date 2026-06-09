@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] cloudflared: 2026.5.0 -> 2026.5.2
-Date: Tue, 09 Jun 2026 01:19:44 +0000
-Message-ID: <529729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudflared: 2026.5.0 -> 2026.5.2
+Date: Tue, 09 Jun 2026 01:19:45 +0000
+Message-ID: <529729.patch.4964c2b510ec@nixpkgs.nixlore.dev>
+In-Reply-To: <529729@nixpkgs.nixlore.dev>
+References: <529729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529729/commits/4964c2b510ecc3ae65fc7bcc9e7eca90849b63be
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525048.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://github.com/cloudflare/cloudflared/releases/tag/2026.5.2
+Diff: https://github.com/cloudflare/cloudflared/compare/2026.5.0...2026.5.2
+(cherry picked from commit 84768b3f75ca5164aa131e08890c05e296f32200)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529729
-base-commit: 3ad8aa5e8bf8009733165a8851decd042d710294
+ pkgs/by-name/cl/cloudflared/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cl/cloudflared/package.nix b/pkgs/by-name/cl/cloudflared/package.nix
+index a8b305857789..421ddd40ae67 100644
+--- a/pkgs/by-name/cl/cloudflared/package.nix
++++ b/pkgs/by-name/cl/cloudflared/package.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "cloudflared";
+-  version = "2026.5.0";
++  version = "2026.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = "cloudflared";
+     tag = finalAttrs.version;
+-    hash = "sha256-3Znww+QsG7voek6XfwXVUmHCG+dIrMif2rMZXpZyNn0=";
++    hash = "sha256-3rMA+DsyC1/ycscL4VfSCS8fZcJzMdDUw8zgmmUhRyQ=";
+   };
+ 
+   vendorHash = null;
