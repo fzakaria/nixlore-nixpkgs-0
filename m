@@ -2,26 +2,26 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prototools: init at 0.2.0
 Date: Tue, 09 Jun 2026 05:16:23 +0000
-Message-ID: <525997.rc3378087050@nixpkgs.nixlore.dev>
-In-Reply-To: <525997.r4455495735@nixpkgs.nixlore.dev>
-References: <525997@nixpkgs.nixlore.dev> <525997.r4455495735@nixpkgs.nixlore.dev>
+Message-ID: <525997.rc3378087084@nixpkgs.nixlore.dev>
+In-Reply-To: <525997.patch.d5a18920720a@nixpkgs.nixlore.dev>
+References: <525997@nixpkgs.nixlore.dev> <525997.patch.d5a18920720a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3378087050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3378087084
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prototools/src.nix b/pkgs/by-name/pr/prototools/src.nix
-> @@ -0,0 +1,10 @@
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5533,6 +5533,14 @@ self: super: with self; {
 > [...]
-> +}:
-> +
-> +fetchFromGitHub {
-> +  owner = "ThalesGroup";
-> +  repo = "prototools";
-> +  tag = "prototext-v0.2.0";
-> +  hash = "sha256-atZa25hjH9YE2nkEdZxleH4i+/ETE476TLOvQsm2wos=";
-> +}
+>  
+> +  fdp-scan = callPackage ../development/python-modules/fdp-scan {
+> +    src = pkgs.callPackage ../by-name/pr/prototools/src.nix { };
+> +    distInfoMetadata = pkgs.callPackage ../by-name/pr/prototools/make-dist-info.nix {
+> +      pname = "fdp-scan";
+> +      version = "0.2.0";
+> +    };
+> +  };
 
-`fetchFromGitHub` in nixpkgs typically expects `rev` (often set to a tag string or `refs/tags/<tag>`), not a `tag` attribute. Using `tag = ...` is likely to fail evaluation with an unexpected argument error. Replace `tag` with `rev` (e.g. `rev = \"refs/tags/prototext-v0.2.0\";`), keeping the same hash.
+The version is duplicated here (as a string) and again inside the package derivation (`default.nix` sets `version = \"0.2.0\"`). This creates a concrete footgun where a future version bump can update one place but not the other, silently generating mismatched `METADATA`. Consider making `version` an argument to the module derivations (or deriving `distInfoMetadata` inside the module from the same `version`) so a single source of truth is used.
