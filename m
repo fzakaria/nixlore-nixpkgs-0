@@ -1,49 +1,53 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.clintermission: migrate to pyproject
-Date: Tue, 09 Jun 2026 05:26:41 +0000
-Message-ID: <529775.patch.1829df66e856@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.clintermission: modernize
+Date: Tue, 09 Jun 2026 05:26:42 +0000
+Message-ID: <529775.patch.95422c53d400@nixpkgs.nixlore.dev>
 In-Reply-To: <529775@nixpkgs.nixlore.dev>
 References: <529775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529775/commits/1829df66e85615212c6552fb9a346eb96aebd95e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529775/commits/95422c53d400d2bff967bc5b5a92135550138661
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/clintermission/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/clintermission/default.nix          | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/clintermission/default.nix b/pkgs/development/python-modules/clintermission/default.nix
-index dbe1387a9ee8..e10ab8ff67ce 100644
+index e10ab8ff67ce..1223836774d0 100644
 --- a/pkgs/development/python-modules/clintermission/default.nix
 +++ b/pkgs/development/python-modules/clintermission/default.nix
-@@ -2,13 +2,14 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
+@@ -6,15 +6,17 @@
    prompt-toolkit,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "clintermission";
    version = "0.3.1";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchFromGitHub {
      owner = "sebageek";
-@@ -17,7 +18,9 @@ buildPythonPackage rec {
+     repo = "clintermission";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
      hash = "sha256-e7C9IDr+mhVSfU8lMywjX1BYwFo/qegPNzabak7UPcY=";
    };
  
--  propagatedBuildInputs = [ prompt-toolkit ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ prompt-toolkit ];
- 
-   # repo contains no tests
-   doCheck = false;
+@@ -30,8 +32,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Non-fullscreen command-line selection menu";
+     homepage = "https://github.com/sebageek/clintermission";
+-    changelog = "https://github.com/sebageek/clintermission/releases/tag/v${version}";
++    changelog = "https://github.com/sebageek/clintermission/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+   };
+-}
++})
