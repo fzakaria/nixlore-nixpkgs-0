@@ -1,21 +1,29 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages: uefi-firmware-parser: 1.13 -> 1.16 and updateScript
-Date: Tue, 09 Jun 2026 03:29:18 +0000
-Message-ID: <527830.r4455026376@nixpkgs.nixlore.dev>
-In-Reply-To: <527830@nixpkgs.nixlore.dev>
-References: <527830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebridge: 2.0.2 -> 2.1.0
+Date: Tue, 09 Jun 2026 03:33:34 +0000
+Message-ID: <527928.c4655807186@nixpkgs.nixlore.dev>
+In-Reply-To: <527928@nixpkgs.nixlore.dev>
+References: <527928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527830#pullrequestreview-4455026376
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527928#issuecomment-4655807186
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@fmoda3 wants to merge this PR.
 
-Changelog: https://github.com/theopolis/uefi-firmware-parser/releases
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: fmoda3 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: fmoda3 is a maintainer of all touched packages on the master branch.
 
-Diff: https://github.com/theopolis/uefi-firmware-parser/compare/v1.13...v1.16
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
