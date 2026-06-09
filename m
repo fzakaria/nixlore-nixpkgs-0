@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virtualbox: fix short-path-literals
-Date: Mon, 08 Jun 2026 23:47:31 +0000
-Message-ID: <522696.merged.1780962451@nixpkgs.nixlore.dev>
-In-Reply-To: <522696@nixpkgs.nixlore.dev>
-References: <522696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scalecodec: 1.2.12 -> 2.0.0a2
+Date: Tue, 09 Jun 2026 00:23:28 +0000
+Message-ID: <522649.r4454336666@nixpkgs.nixlore.dev>
+In-Reply-To: <522649@nixpkgs.nixlore.dev>
+References: <522649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522696
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522649#pullrequestreview-4454336666
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cccd32a9fb5de726fa5755fcc5e2e1de53ab27c7.
+Changes requested.
+
+Wait, isn't this an alpha?
