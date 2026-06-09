@@ -1,79 +1,51 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.dev>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libssh: Add optional support for gssapi
-Date: Tue, 09 Jun 2026 16:58:15 +0000
-Message-ID: <530010.patch.bf6855be79dc@nixpkgs.nixlore.dev>
-In-Reply-To: <530010@nixpkgs.nixlore.dev>
-References: <530010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pfetch: 1.10.0 -> 1.11.0
+Date: Tue, 09 Jun 2026 16:59:30 +0000
+Message-ID: <530001.c4662051603@nixpkgs.nixlore.dev>
+In-Reply-To: <530001@nixpkgs.nixlore.dev>
+References: <530001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530010/commits/bf6855be79dcf742403084ab8851121e03261949
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530001#issuecomment-4662051603
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to the openssh package, I am introducing a new package,
-libsshWithGssapi, which enables the gssapi flag
----
- pkgs/by-name/li/libssh/package.nix           | 20 ++++++++++++++++----
- pkgs/by-name/li/libsshWithGssapi/package.nix |  3 +++
- 2 files changed, 19 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/li/libsshWithGssapi/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libssh/package.nix b/pkgs/by-name/li/libssh/package.nix
-index 93876d1b72d8..2c786b504b1a 100644
---- a/pkgs/by-name/li/libssh/package.nix
-+++ b/pkgs/by-name/li/libssh/package.nix
-@@ -8,6 +8,9 @@
-   openssl,
-   libsodium,
- 
-+  withGssapi ? false,
-+  krb5,
-+
-   # for passthru.tests
-   ffmpeg,
-   sshping,
-@@ -28,20 +31,29 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
- 
-+  strictDeps = true;
-+
-+  __structuredAttrs = true;
-+
-   postPatch = ''
-     # Fix headers to use libsodium instead of NaCl
-     sed -i 's,nacl/,sodium/,g' ./include/libssh/curve25519.h src/curve25519.c
-   '';
- 
--  # Don’t build examples, which are not installed and require additional dependencies not
--  # included in `buildInputs` such as libx11.
--  cmakeFlags = [ "-DWITH_EXAMPLES=OFF" ];
-+  cmakeFlags = [
-+    # Don’t build examples, which are not installed and require additional dependencies not
-+    # included in `buildInputs` such as libx11.
-+    "-DWITH_EXAMPLES=OFF"
-+
-+    (lib.cmakeBool "USE_GSSAPI" withGssapi)
-+  ];
- 
-   buildInputs = [
-     zlib
-     openssl
-     libsodium
--  ];
-+  ]
-+  ++ lib.optional withGssapi krb5;
- 
-   nativeBuildInputs = [
-     cmake
-diff --git a/pkgs/by-name/li/libsshWithGssapi/package.nix b/pkgs/by-name/li/libsshWithGssapi/package.nix
-new file mode 100644
-index 000000000000..73876b693484
---- /dev/null
-+++ b/pkgs/by-name/li/libsshWithGssapi/package.nix
-@@ -0,0 +1,3 @@
-+{ libssh }:
-+
-+libssh.override { withGssapi = true; }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 530001`
+Commit: [`e31d52447efb26a14974e7eda4ffba8c86e595e5`](https://github.com/NixOS/nixpkgs/commit/e31d52447efb26a14974e7eda4ffba8c86e595e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e31d52447efb26a14974e7eda4ffba8c86e595e5..pull/530001/head))
+Merge: [`d5bf0a4b54e63c7a2ea55e0a23f92618a2cd05a0`](https://github.com/NixOS/nixpkgs/commit/d5bf0a4b54e63c7a2ea55e0a23f92618a2cd05a0)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/27221593970
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pfetch
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pfetch
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pfetch
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pfetch
