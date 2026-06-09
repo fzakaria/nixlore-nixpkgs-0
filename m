@@ -1,53 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onionshare: 2.6.3 -> 2.6.4
-Date: Tue, 09 Jun 2026 19:01:20 +0000
-Message-ID: <530043.patch.aeaabce790c1@nixpkgs.nixlore.dev>
-In-Reply-To: <530043@nixpkgs.nixlore.dev>
-References: <530043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] beamPackages.elixir_1_20: 1.20.0 -> 1.20.1
+Date: Tue, 09 Jun 2026 19:02:17 +0000
+Message-ID: <530044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530043/commits/aeaabce790c1219d1a28cbb7ed20212bd28adc19
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530044
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/onionshare/onionshare/compare/v2.6.3...v2.6.4
+Bot-based backport to `release-26.05`, triggered by a label in #530014.
 
-Changelog: https://github.com/onionshare/onionshare/releases/tag/v2.6.4
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/on/onionshare/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/on/onionshare/package.nix b/pkgs/by-name/on/onionshare/package.nix
-index 56603f187137..6358a382c86a 100644
---- a/pkgs/by-name/on/onionshare/package.nix
-+++ b/pkgs/by-name/on/onionshare/package.nix
-@@ -18,14 +18,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "onionshare-cli";
--  version = "2.6.3";
-+  version = "2.6.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "onionshare";
-     repo = "onionshare";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DY5rSHkmiqLIa49gcbq7VfcMM1AMFTJ5FPQtS2kR2Zs=";
-+    hash = "sha256-VkfS9coUIejRAcu+/e6jjh+eknd56fA3NpFwikd5n9c=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/cli";
-@@ -49,6 +49,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   pythonRelaxDeps = true;
- 
-+  pythonRemoveDeps = [
-+    "pkgconfig"
-+  ];
-+
-   dependencies =
-     with python3Packages;
-     [
+GitHub: https://github.com/NixOS/nixpkgs/pull/530044
+base-commit: bba125549a1eebfe5ceeec131a7b683c23e4a701
