@@ -1,15 +1,15 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sunshine: 2025.924.154138 -> 2026.516.143833
-Date: Tue, 09 Jun 2026 08:37:19 +0000
-Message-ID: <521906.c4657930983@nixpkgs.nixlore.dev>
-In-Reply-To: <521906@nixpkgs.nixlore.dev>
-References: <521906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.troposphere: 4.10.1 -> 4.10.2
+Date: Tue, 09 Jun 2026 09:33:23 +0000
+Message-ID: <521808.c4658415708@nixpkgs.nixlore.dev>
+In-Reply-To: <521808@nixpkgs.nixlore.dev>
+References: <521808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521906#issuecomment-4657930983
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521808#issuecomment-4658415708
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@devusb Thanks for appreciating it :-)
+@NixOS/nixpkgs-merge-bot merge
