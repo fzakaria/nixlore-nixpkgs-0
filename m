@@ -1,54 +1,98 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.qcengine: 0.50.0rc2 -> 0.50.0
-Date: Tue, 09 Jun 2026 12:25:46 +0000
-Message-ID: <529911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.qcengine: 0.50.0rc2 -> 0.50.0
+Date: Tue, 09 Jun 2026 12:25:47 +0000
+Message-ID: <529911.patch.73413d12d062@nixpkgs.nixlore.dev>
+In-Reply-To: <529911@nixpkgs.nixlore.dev>
+References: <529911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529911/commits/73413d12d062b70badd1a594359e782396c8a6cf
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #508058
-
-Changelog: https://github.com/MolSSI/QCEngine/blob/master/docs/source/changelog.rst#v0500--2026-05-25
-
-Removes now superfluous optional dependencies.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529911
-base-commit: 8acd72a724dce01750d7fee98ffd5a1783521fbe
+ .../python-modules/qcengine/default.nix       | 46 ++++++-------------
+ 1 file changed, 14 insertions(+), 32 deletions(-)
+
+diff --git a/pkgs/development/python-modules/qcengine/default.nix b/pkgs/development/python-modules/qcengine/default.nix
+index 87496c5f6476..338a4364bd7b 100644
+--- a/pkgs/development/python-modules/qcengine/default.nix
++++ b/pkgs/development/python-modules/qcengine/default.nix
+@@ -2,32 +2,26 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  pythonAtLeast,
+-  ipykernel,
+-  msgpack,
+-  networkx,
+-  nglview,
+-  numpy,
+-  psutil,
+-  py-cpuinfo,
+-  pydantic,
+-  pytestCheckHook,
+-  pyyaml,
+-  qcelemental,
+-  scipy,
+   setuptools,
+   setuptools-scm,
++  pyyaml,
++  py-cpuinfo,
++  psutil,
++  qcelemental,
++  pydantic,
+   pydantic-settings,
++  packaging,
++  pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "qcengine";
+-  version = "0.50.0rc2";
++  version = "0.50.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-XIxHFemTXXsqCLAHizzrEt0tVdfp6vY0Pl4CHv+EzDM=";
++    hash = "sha256-x218Sq4QOoqTpcSM9TzQydhIn9LthflCuNh/P0stZmU=";
+   };
+ 
+   build-system = [
+@@ -36,28 +30,16 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
+-    msgpack
+-    numpy
+-    psutil
+-    py-cpuinfo
+-    pydantic
+     pyyaml
++    py-cpuinfo
++    psutil
+     qcelemental
++    pydantic
+     pydantic-settings
++    packaging
+   ];
+ 
+-  optional-dependencies = {
+-    align = [
+-      networkx
+-      scipy
+-    ];
+-    viz = [
+-      ipykernel
+-      nglview
+-    ];
+-  };
+-
+-  nativeCheckInputs = [ pytestCheckHook ] ++ lib.concatAttrValues optional-dependencies;
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "qcengine" ];
+ 
