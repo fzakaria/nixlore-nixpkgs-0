@@ -1,27 +1,27 @@
 From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prototools: init at 0.2.0
-Date: Tue, 09 Jun 2026 05:29:29 +0000
-Message-ID: <525997.rc3378132957@nixpkgs.nixlore.dev>
-In-Reply-To: <525997.rc3378078715@nixpkgs.nixlore.dev>
-References: <525997@nixpkgs.nixlore.dev> <525997.rc3378078715@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 05:29:55 +0000
+Message-ID: <525997.rc3378134325@nixpkgs.nixlore.dev>
+In-Reply-To: <525997.rc3378078731@nixpkgs.nixlore.dev>
+References: <525997@nixpkgs.nixlore.dev> <525997.rc3378078731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3378132957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3378134325
 X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prototools/src.nix b/pkgs/by-name/pr/prototools/src.nix
-> @@ -0,0 +1,10 @@
+> diff --git a/pkgs/development/python-modules/fdp-scan/default.nix b/pkgs/development/python-modules/fdp-scan/default.nix
+> @@ -0,0 +1,88 @@
 > [...]
-> +}:
+> +       "$site/fdp_scan_lib/"
+> +    cp fdp-scan-pyo3/fdp_scan_lib/__init__.py \
+> +       "$site/fdp_scan_lib/"
 > +
-> +fetchFromGitHub {
-> +  owner = "ThalesGroup";
-> +  repo = "prototools";
-> +  tag = "prototext-v0.2.0";
-> +  hash = "sha256-atZa25hjH9YE2nkEdZxleH4i+/ETE476TLOvQsm2wos=";
-> +}
+> +    # Install minimal .dist-info so importlib.metadata can find the package.
+> +    distinfo="$site/fdp_scan_lib-${version}.dist-info"
+> +    mkdir -p "$distinfo"
+> +    cp ${distInfoMetadata} "$distinfo/METADATA"
 
-This comment is wrong.
+Fixed
