@@ -1,42 +1,35 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] packer: 1.15.3 -> 1.15.4
-Date: Tue, 09 Jun 2026 00:29:53 +0000
-Message-ID: <529715.patch.096bfe9330eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] fflogs: 9.3.61 -> 9.3.65
+Date: Tue, 09 Jun 2026 00:29:54 +0000
+Message-ID: <529715.patch.3b255f1c2f2f@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/096bfe9330ebd3ca7c1eba1eb3a02d79b251a3b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/3b255f1c2f2f5bf02bbb65b7a7cd4eec67e1146d
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/packer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ff/fflogs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pa/packer/package.nix b/pkgs/by-name/pa/packer/package.nix
-index 70f90ce82637..6d59320d504f 100644
---- a/pkgs/by-name/pa/packer/package.nix
-+++ b/pkgs/by-name/pa/packer/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/ff/fflogs/package.nix b/pkgs/by-name/ff/fflogs/package.nix
+index bc3ca4bbae15..2de7dfe9bf3c 100644
+--- a/pkgs/by-name/ff/fflogs/package.nix
++++ b/pkgs/by-name/ff/fflogs/package.nix
+@@ -6,10 +6,10 @@
  
- buildGoModule rec {
-   pname = "packer";
--  version = "1.15.3";
-+  version = "1.15.4";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "packer";
-     rev = "v${version}";
--    hash = "sha256-5B/PUVJMpc/9JEk1O6rYTswRuIXweeF2xMVCA/W6Md8=";
-+    hash = "sha256-mhHES+/FCvVBBQm1qDQeH6WY2c9hIV7N3iFBCqJqJLw=";
+ let
+   pname = "fflogs";
+-  version = "9.3.61";
++  version = "9.3.65";
+   src = fetchurl {
+     url = "https://github.com/RPGLogs/Uploaders-fflogs/releases/download/v${version}/fflogs-v${version}.AppImage";
+-    hash = "sha256-QBiZR8wjhMsLguzBaM21mADlR1hKHdBuK66DcSzyVtQ=";
++    hash = "sha256-HsanoX1iJpLC8p64H4enlo20X6LOBNAxkubwPBp5juA=";
    };
- 
--  vendorHash = "sha256-9aba6LnTjVmY3UgF9YyI9GoleCglTCU83QmHNPI3T2U=";
-+  vendorHash = "sha256-HMaT1TZ2lHcKiKpZLZdRkmePb6SWV+z6QbS2q2rR/cY=";
- 
-   subPackages = [ "." ];
- 
+   extracted = appimageTools.extractType2 { inherit pname version src; };
+ in
