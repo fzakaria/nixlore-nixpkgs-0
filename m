@@ -1,146 +1,57 @@
-From: "W1Z44RD" <W1Z44RD@users.noreply.github.com>
+From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] maintainers/github-teams.json: Automated sync
-Date: Tue, 09 Jun 2026 00:30:47 +0000
-Message-ID: <529715.patch.fe4a05f84a06@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] phpPackages.composer: 2.10.0 -> 2.10.1
+Date: Tue, 09 Jun 2026 00:30:48 +0000
+Message-ID: <529715.patch.7bf8120eb98a@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/fe4a05f84a0617d7f2c1eec61ab229409c99d771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/7bf8120eb98afdf9bb26dbf9be1d493e7ac489e0
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/github-teams.json | 37 +++++++++++++++++------------------
- 1 file changed, 18 insertions(+), 19 deletions(-)
+ pkgs/development/php-packages/composer/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index baa4550e5f8a..9a9fc155a52c 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -2,10 +2,11 @@
-   "acme": {
-     "description": "Maintain ACME-related packages and modules.",
-     "id": 3806126,
--    "maintainers": {},
-+    "maintainers": {
-+      "emilazy": 18535642
-+    },
-     "members": {
-       "arianvp": 628387,
--      "emilazy": 18535642,
-       "m1cr0man": 3044438
-     },
-     "name": "ACME"
-@@ -71,11 +72,10 @@
-     "description": "coordinates efforts towards bootstrappable builds (see https://bootstrappable.org/)",
-     "id": 9141350,
-     "maintainers": {
-+      "philiptaron": 43863,
-       "zeuner": 2545850
-     },
--    "members": {
--      "philiptaron": 43863
--    },
-+    "members": {},
-     "name": "bootstrapping"
-   },
-   "categorization": {
-@@ -176,6 +176,7 @@
-     "description": "Improve Darwin-support across Nixpkgs and help maintainers without access to Darwin hardware. Apply to join through https://github.com/NixOS/nixpkgs/issues/323144 to keep the process transparent.",
-     "id": 2385202,
-     "maintainers": {
-+      "emilazy": 18535642,
-       "toonn": 1486805
-     },
-     "members": {
-@@ -205,7 +206,6 @@
-       "donn": 12652988,
-       "dwt": 57199,
-       "eclairevoyant": 848000,
--      "emilazy": 18535642,
-       "ethancedwards8": 60861925,
-       "fiddlerwoaroof": 808745,
-       "fulsomenko": 14945057,
-@@ -410,9 +410,7 @@
-       "jtojnar": 705123
-     },
-     "members": {
--      "bobby285271": 20080233,
--      "dasj19": 7589338,
--      "hedning": 71978
-+      "bobby285271": 20080233
-     },
-     "name": "GNOME"
-   },
-@@ -556,11 +554,12 @@
-     "id": 9955829,
-     "maintainers": {
-       "RossComputerGuy": 19699320,
--      "alyssais": 2768870
-+      "alyssais": 2768870,
-+      "emilazy": 18535642
-     },
-     "members": {
-       "Ericson2314": 1055245,
--      "emilazy": 18535642,
-+      "peterwaller-arm": 52030119,
-       "rrbutani": 7833358,
-       "sternenseemann": 3154475
-     },
-@@ -695,8 +694,7 @@
-     "description": "",
-     "id": 174820,
-     "maintainers": {
--      "Ericson2314": 1055245,
--      "tomberek": 178444
-+      "Ericson2314": 1055245
-     },
-     "members": {
-       "Mic92": 96200,
-@@ -704,6 +702,7 @@
-       "edolstra": 1148549,
-       "lisanna-dettwyler": 72424138,
-       "lovesegfault": 7243783,
-+      "tomberek": 178444,
-       "xokdvium": 145775305
-     },
-     "name": "Nix team"
-@@ -852,15 +851,15 @@
-     "description": "Team that is interested in reproducible builds",
-     "id": 7625643,
-     "maintainers": {
--      "raboof": 131856,
--      "zimbatm": 3248
-+      "raboof": 131856
-     },
-     "members": {
-       "Artturin": 56650223,
-       "Atemu": 18599032,
-       "RaitoBezarius": 314564,
-       "davidak": 91113,
--      "mschwaig": 3856390
-+      "mschwaig": 3856390,
-+      "zimbatm": 3248
-     },
-     "name": "reproducible"
-   },
-@@ -964,13 +963,13 @@
-     "description": "Maintain the standard environment and its surrounding logic.",
-     "id": 11265412,
-     "maintainers": {
--      "RossComputerGuy": 19699320
-+      "RossComputerGuy": 19699320,
-+      "emilazy": 18535642,
-+      "philiptaron": 43863
-     },
-     "members": {
-       "Artturin": 56650223,
-       "Ericson2314": 1055245,
--      "emilazy": 18535642,
--      "philiptaron": 43863,
-       "reckenrode": 7413633
-     },
-     "name": "stdenv"
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index ea1349feb366..152da49f3037 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -13,14 +13,14 @@
+ }:
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "composer";
+-  version = "2.10.0";
++  version = "2.10.1";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "composer";
+     repo = "composer";
+     tag = finalAttrs.version;
+-    hash = "sha256-DMwkArGYtrfWGCNjkD3hzRLXAV24KlntyydduZxKc/0=";
++    hash = "sha256-0EeELI4jCSgG6S5sR6tQbwgcqdhe0JTcObvE5x49v1A=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -34,7 +34,7 @@ php.buildComposerProject2 (finalAttrs: {
+     inherit (finalAttrs.passthru) pharHash;
+   };
+ 
+-  vendorHash = "sha256-LlhB1Qo/tp2YcNAqwl3OS2QCN/SoZpeVYHMct5LsmXM=";
++  vendorHash = "sha256-58l07Gt0j4g412rJfsRNSIAQ6Yd3ADpiQ9LXN+pHKNg=";
+ 
+   postInstall = ''
+     wrapProgram $out/bin/composer \
+@@ -56,7 +56,7 @@ php.buildComposerProject2 (finalAttrs: {
+   # use together with the version from this package to keep the
+   # bootstrap phar file up-to-date together with the end user composer
+   # package.
+-  passthru.pharHash = "sha256-o0ZTiFGYjq0RHRHjy9fTcu66RKvQr0EuCYkNPCHqbDE=";
++  passthru.pharHash = "sha256-NFucapjaXDDcvUsNmfyHEL8K6Yo4mO6hj3sq2d7JPwY=";
+ 
+   meta = {
+     changelog = "https://github.com/composer/composer/releases/tag/${finalAttrs.version}";
