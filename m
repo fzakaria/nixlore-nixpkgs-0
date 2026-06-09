@@ -1,32 +1,41 @@
 From: "ProxyVT" <tikit.us@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] usbmuxd: add ProxyVT as maintainer
-Date: Tue, 09 Jun 2026 18:28:01 +0000
-Message-ID: <530035.patch.be4af1a85875@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] usbmuxd: 1.1.1+date=2023-05-05 -> 1.1.1+date=2025-12-06
+Date: Tue, 09 Jun 2026 18:28:02 +0000
+Message-ID: <530035.patch.8049cc7937ec@nixpkgs.nixlore.dev>
 In-Reply-To: <530035@nixpkgs.nixlore.dev>
 References: <530035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530035/commits/be4af1a858750144185ab127fb81b74d2e350061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530035/commits/8049cc7937ec7d803c040ab98041b9055bb7eb09
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aaf2bd4a4d8b0eee6c2be0a486c0d6699f3881df)
+Diff: https://github.com/libimobiledevice/usbmuxd/compare/01c94c7...3ded00c
+(cherry picked from commit 6c49efdbdc39e9c5cd5fbc7f43df184660e91ed6)
 ---
- pkgs/by-name/us/usbmuxd/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/us/usbmuxd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/us/usbmuxd/package.nix b/pkgs/by-name/us/usbmuxd/package.nix
-index 7708e5f5cc60..e9d9d019415f 100644
+index e9d9d019415f..285df3350856 100644
 --- a/pkgs/by-name/us/usbmuxd/package.nix
 +++ b/pkgs/by-name/us/usbmuxd/package.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.unix;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ ProxyVT ];
-     mainProgram = "usbmuxd";
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "usbmuxd";
+-  version = "1.1.1+date=2023-05-05";
++  version = "1.1.1+date=2025-12-06";
+ 
+   src = fetchFromGitHub {
+     owner = "libimobiledevice";
+     repo = "usbmuxd";
+-    rev = "01c94c77f59404924f1c46d99c4e5e0c7817281b";
+-    hash = "sha256-WqbobkzlJ9g5fb9S2QPi3qdpCLx3pxtNlT7qDI63Zp4=";
++    rev = "3ded00c9985a5108cfc7591a309f9a23d57a8cba";
++    hash = "sha256-0ZxEdU6LAUT0XfRk/PnRGl+r2ofttpffI8MiQljukVA=";
    };
- })
+ 
+   nativeBuildInputs = [
