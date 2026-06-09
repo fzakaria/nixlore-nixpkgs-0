@@ -1,77 +1,42 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offlineimap: 8.0.2 -> 8.0.3
+Subject: [PATCH 1/1] oauth2-proxy: 7.15.2 -> 7.15.3
 Date: Tue, 09 Jun 2026 14:00:07 +0000
-Message-ID: <529601.c4660534766@nixpkgs.nixlore.dev>
-In-Reply-To: <529601@nixpkgs.nixlore.dev>
-References: <529601@nixpkgs.nixlore.dev>
+Message-ID: <529954.patch.18c11a7f3899@nixpkgs.nixlore.dev>
+In-Reply-To: <529954@nixpkgs.nixlore.dev>
+References: <529954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529601#issuecomment-4660534766
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529954/commits/18c11a7f3899ae11a89ee2f4bd02fbcb99d41b3f
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c0eee72`](https://github.com/Defelo/nixpkgs-review-gha/commit/c0eee721f8fe0d42d8c4b6b2c358ade168f0c250))
-
-Command: `nixpkgs-review pr 529601`
-Commit: [`938ee4c22d5569f8f710a07b090a4eeafc99e68a`](https://github.com/NixOS/nixpkgs/commit/938ee4c22d5569f8f710a07b090a4eeafc99e68a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/938ee4c22d5569f8f710a07b090a4eeafc99e68a..pull/529601/head))
-Merge: [`df5419c992f98d60b6ae3a40c56b76eb4f217293`](https://github.com/NixOS/nixpkgs/commit/df5419c992f98d60b6ae3a40c56b76eb4f217293)
-
-Triggered by @Defelo (41747605)
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/27211135337
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/0x7rkwdhx4z4azdkbvygbb0h5f1phzik-offlineimap-8.0.3-dist \
-  /nix/store/n0sx464s9i45s2vhzkd6nggx6dh6icfc-offlineimap-8.0.3
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/b2a8rlbvaizw4rc3b85r1rhmddq27z52-offlineimap-8.0.3-dist \
-  /nix/store/2kpiyz1zv5k658dg6y9z21yf25i42gv3-offlineimap-8.0.3
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/g3b7nc97pwcl7vgq41sdlmhgxrlrw93v-offlineimap-8.0.3 \
-  /nix/store/g9gsynpqpppnkns25145vbr0k4bzyvaw-offlineimap-8.0.3-dist
-```
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+ pkgs/by-name/oa/oauth2-proxy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-- offlineimap
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- offlineimap
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- offlineimap
+diff --git a/pkgs/by-name/oa/oauth2-proxy/package.nix b/pkgs/by-name/oa/oauth2-proxy/package.nix
+index 4aff6c05f7ea..8542c14bf37c 100644
+--- a/pkgs/by-name/oa/oauth2-proxy/package.nix
++++ b/pkgs/by-name/oa/oauth2-proxy/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGoModule rec {
+   pname = "oauth2-proxy";
+-  version = "7.15.2";
++  version = "7.15.3";
+ 
+   src = fetchFromGitHub {
+     repo = "oauth2-proxy";
+     owner = "oauth2-proxy";
+-    sha256 = "sha256-qhWU6i57WS8TWJ5ggzwmeoIv0osQjA9wdwqnvxMddrc=";
++    sha256 = "sha256-HpWmIOqyE3L0JYAQh+bd30Gr2dDpTGH8DwFJo5XwflY=";
+     rev = "v${version}";
+   };
+ 
+-  vendorHash = "sha256-Iu1dm0f3eYJpr9eR8RL7wAV8UGwpOway0aP8r5wci0M=";
++  vendorHash = "sha256-o4JWhqLbfHmlIY1XhaupIhYLfXJNguFueH+SpAe9xaw=";
+ 
+   # Taken from https://github.com/oauth2-proxy/oauth2-proxy/blob/master/Makefile
+   ldflags = [ "-X github.com/oauth2-proxy/oauth2-proxy/v7/pkg/version.VERSION=v${version}" ];
