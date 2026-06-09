@@ -1,15 +1,17 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/nvidia: simplify udev rules, cleanup, refactor
-Date: Tue, 09 Jun 2026 06:18:37 +0000
-Message-ID: <525475.reopened.1780985917@nixpkgs.nixlore.dev>
-In-Reply-To: <525475@nixpkgs.nixlore.dev>
-References: <525475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmify: init at 0.4.20
+Date: Tue, 09 Jun 2026 09:19:30 +0000
+Message-ID: <525507.r4457179092@nixpkgs.nixlore.dev>
+In-Reply-To: <525507@nixpkgs.nixlore.dev>
+References: <525507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525475
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525507#pullrequestreview-4457179092
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
