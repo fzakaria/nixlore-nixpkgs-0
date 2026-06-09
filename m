@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: add code-cursor runtime option
-Date: Tue, 09 Jun 2026 00:01:36 +0000
-Message-ID: <529406.r4454240441@nixpkgs.nixlore.dev>
-In-Reply-To: <529406@nixpkgs.nixlore.dev>
-References: <529406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.pcsx2: 0-unstable-2026-05-30 -> 0-unstable-2026-06-01
+Date: Tue, 09 Jun 2026 00:07:53 +0000
+Message-ID: <529424.merged.1780963673@nixpkgs.nixlore.dev>
+In-Reply-To: <529424@nixpkgs.nixlore.dev>
+References: <529424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529406#pullrequestreview-4454240441
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529424
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as 4cc66126cd0dda20ba44f7ea745d5561c6e78896.
