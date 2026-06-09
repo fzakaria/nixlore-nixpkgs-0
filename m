@@ -1,61 +1,24 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devin-cli: cleanup derivation
-Date: Tue, 09 Jun 2026 00:09:48 +0000
-Message-ID: <529709.patch.c1aabb026d7e@nixpkgs.nixlore.dev>
-In-Reply-To: <529709@nixpkgs.nixlore.dev>
-References: <529709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] prometheus-qbittorrent-exporter: 1.13.0 -> 2.0.1
+Date: Tue, 09 Jun 2026 00:13:58 +0000
+Message-ID: <529710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529709/commits/c1aabb026d7e1dc6bd4209ab26fa2193a47a7057
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529710
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/de/devin-cli/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #526016.
 
-diff --git a/pkgs/by-name/de/devin-cli/package.nix b/pkgs/by-name/de/devin-cli/package.nix
-index d5e6f1a1381d..22151ed7036b 100644
---- a/pkgs/by-name/de/devin-cli/package.nix
-+++ b/pkgs/by-name/de/devin-cli/package.nix
-@@ -32,8 +32,6 @@ let
-       hash = "sha256-HtB5iCT3d3AprPM+1uNkPkX0v4wSerTJlEu5F4P6pp0=";
-     };
-   };
--
--  src = srcs.${stdenvNoCC.hostPlatform.system} or throwSystem;
- in
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -49,18 +47,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   strictDeps = true;
-   __structuredAttrs = true;
- 
--  inherit src;
-+  src = srcs.${stdenvNoCC.hostPlatform.system} or throwSystem;
- 
-   sourceRoot = ".";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-   dontConfigure = true;
--  dontStrip = true;
-   dontBuild = true;
- 
--  doCheck = true;
--
-   installPhase = ''
-     runHook preInstall
- 
-@@ -83,7 +78,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Cognition's Devin Agent CLI";
-     homepage = "https://devin.ai/";
-     license = lib.licenses.unfree;
--    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-     maintainers = with lib.maintainers; [
-       ethancedwards8
-       nhshah15
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529710
+base-commit: 9c92db6010fb025455c6835a660b1fa8f24eed92
