@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alvr: use ffmpeg_6 with patches from alvr source
-Date: Tue, 09 Jun 2026 09:23:53 +0000
-Message-ID: <508407.c4658335345@nixpkgs.nixlore.dev>
-In-Reply-To: <508407@nixpkgs.nixlore.dev>
-References: <508407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qcengine: 0.50.0rc2 -> 0.50.0
+Date: Tue, 09 Jun 2026 12:26:28 +0000
+Message-ID: <508058.c4659689094@nixpkgs.nixlore.dev>
+In-Reply-To: <508058@nixpkgs.nixlore.dev>
+References: <508058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508407#issuecomment-4658335345
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508058#issuecomment-4659689094
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #529846
+You are correct, the optional dependencies are not longer present and some others have been removed. Cleaned up branch/PR is here https://github.com/NixOS/nixpkgs/pull/529911
