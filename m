@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] castsponsorskip: init at 0.8.3, nixos/castsponsorskip: init
-Date: Tue, 09 Jun 2026 21:11:29 +0000
-Message-ID: <527757.rc3383875738@nixpkgs.nixlore.dev>
-In-Reply-To: <527757.patch.2f78c99890b2@nixpkgs.nixlore.dev>
-References: <527757@nixpkgs.nixlore.dev> <527757.patch.2f78c99890b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-token: init at unstable-2025-12-04
+Date: Tue, 09 Jun 2026 21:33:13 +0000
+Message-ID: <528055.rc3383984920@nixpkgs.nixlore.dev>
+In-Reply-To: <528055.rc3383099164@nixpkgs.nixlore.dev>
+References: <528055@nixpkgs.nixlore.dev> <528055.rc3383099164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527757#discussion_r3383875738
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528055#discussion_r3383984920
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/castsponsorskip/package.nix b/pkgs/by-name/ca/castsponsorskip/package.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/by-name/cc/cc-token/package.nix b/pkgs/by-name/cc/cc-token/package.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +      skippedTests = [
-> +        "Test_completeCategories" # Requires network access
-> +      ];
-> +    in
-> +    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+> +    installShellFiles
+> +  ];
 > +
-> +  meta = {
-> +    description = "Skip YouTube sponsorships (and sometimes ads) on all local Google Cast devices.";
+> +  vendorHash = "sha256-isnQwGIFPon1STxHY/X87SYRMz8VqpBOJ0aeUF9hf9o=";
+> +
+> +  postInstall = ''
+> +    export ANTHROPIC_API_KEY=placeholder
+> +    installShellCompletion --cmd cc-token \
 
-```suggestion
-    description = "Skip YouTube sponsorships (and sometimes ads) on all local Google Cast devices";
-```
+Yeah, at least for some subcommands (I don't think `--help` requires it). Very goofy.
