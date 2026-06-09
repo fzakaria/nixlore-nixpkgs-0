@@ -1,15 +1,15 @@
-From: "lukadev-0" <lukadev-0@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astro-language-server: 2.16.7 -> 2.16.10
-Date: Tue, 09 Jun 2026 15:03:19 +0000
-Message-ID: <526796.closed.1781017399@nixpkgs.nixlore.dev>
-In-Reply-To: <526796@nixpkgs.nixlore.dev>
-References: <526796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman-desktop: disable pnpm auto-bump & derive `.desktop` entry
+Date: Tue, 09 Jun 2026 15:20:57 +0000
+Message-ID: <527041.c4661266844@nixpkgs.nixlore.dev>
+In-Reply-To: <527041@nixpkgs.nixlore.dev>
+References: <527041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526796
-X-GitHub-Login: lukadev-0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527041#issuecomment-4661266844
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@booxter you should call the bot when you get the time, I forgot that I was removed as a maintainer on this one 😂
