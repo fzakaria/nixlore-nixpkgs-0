@@ -1,52 +1,43 @@
-From: "benjamb" <benjamb@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ouch-rar: 0.7.1 -> 0.8.0
-Date: Tue, 09 Jun 2026 17:22:16 +0000
-Message-ID: <530016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ouch-rar: 0.7.1 -> 0.8.0
+Date: Tue, 09 Jun 2026 17:22:17 +0000
+Message-ID: <530016.patch.2b907b8d379c@nixpkgs.nixlore.dev>
+In-Reply-To: <530016@nixpkgs.nixlore.dev>
+References: <530016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530016/commits/2b907b8d379c6c18103a4abaf1bc7d1587bff1f7
 X-GitHub-Login: benjamb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a6f6b12b25e2e92ebe3b5730cc9c2fa87bc7ac1)-
-
-Backport of #524368 to release-26.05.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 7a6f6b12b25e2e92ebe3b5730cc9c2fa87bc7ac1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530016
-base-commit: 8e1443cc616172d9aab54f087838c40b31efef5b
+ pkgs/by-name/ou/ouch/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ou/ouch/package.nix b/pkgs/by-name/ou/ouch/package.nix
+index 67c683c7fe99..10458eae1768 100644
+--- a/pkgs/by-name/ou/ouch/package.nix
++++ b/pkgs/by-name/ou/ouch/package.nix
+@@ -19,16 +19,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ouch";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ouch-org";
+     repo = "ouch";
+     rev = finalAttrs.version;
+-    hash = "sha256-XT2CWYZiY5UskTmHKl9EVWBIJoOiR9rOCQUoN8U9o40=";
++    hash = "sha256-yQt+FeEUgC6JurFwOU1Yd++OYT75TmGO7/qchng/BUA=";
+   };
+ 
+-  cargoHash = "sha256-ckqzptKk6aituDMTA5JGzMWoXiVuOoK3N29KNUJnmgw=";
++  cargoHash = "sha256-3/uO5WLcGXWryJSQ8UhJGecpAD2vQVE2c19vYAHtT/4=";
+ 
+   nativeBuildInputs = [
+     cmake
