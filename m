@@ -1,61 +1,38 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] appstream-glib: migrate to finalAttrs
-Date: Tue, 09 Jun 2026 00:30:04 +0000
-Message-ID: <529715.patch.1338caf13c9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] strongswan: 6.0.6 -> 6.0.7
+Date: Tue, 09 Jun 2026 00:30:05 +0000
+Message-ID: <529715.patch.84d83c8632ff@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/1338caf13c9d221c7230d9f92c745386fc81975d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/84d83c8632ffef1a95e06d3d95254975bfa21054
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Cursor Composer 2.5
 ---
- pkgs/by-name/ap/appstream-glib/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/by-name/st/strongswan/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ap/appstream-glib/package.nix b/pkgs/by-name/ap/appstream-glib/package.nix
-index 0fa34f27c4fe..cd38a4762c8f 100644
---- a/pkgs/by-name/ap/appstream-glib/package.nix
-+++ b/pkgs/by-name/ap/appstream-glib/package.nix
-@@ -24,10 +24,13 @@
-   pkg-config,
-   pngquant,
- }:
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "appstream-glib";
-   version = "0.8.3";
+diff --git a/pkgs/by-name/st/strongswan/package.nix b/pkgs/by-name/st/strongswan/package.nix
+index fd285dc213f3..f0bd7aed2c00 100644
+--- a/pkgs/by-name/st/strongswan/package.nix
++++ b/pkgs/by-name/st/strongswan/package.nix
+@@ -122,13 +122,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "strongswan";
+-  version = "6.0.6"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
++  version = "6.0.7"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
  
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   outputs = [
-     "out"
-     "dev"
-@@ -39,7 +42,7 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
-     owner = "hughsie";
-     repo = "appstream-glib";
--    tag = "appstream_glib_${lib.replaceStrings [ "." ] [ "_" ] version}";
-+    tag = "appstream_glib_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
-     hash = "sha256-GjXrYV+EBduhG88LaxQWICKuUDJeeotcZgqgaG0/dqo=";
+     owner = "strongswan";
+     repo = "strongswan";
+     tag = finalAttrs.version;
+-    hash = "sha256-Ojb+aAb9Ame4E9qzKcP9HZ+1AmP4XuxZO89nKca9Vl8=";
++    hash = "sha256-OgLvCrAwFJA2t78pu+p+3DrsD53QizVotQqTiNoY1dk=";
    };
  
-@@ -91,11 +94,11 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
--    changelog = "https://github.com/hughsie/appstream-glib/blob/${src.tag}/NEWS";
-+    changelog = "https://github.com/hughsie/appstream-glib/blob/${finalAttrs.src.tag}/NEWS";
-     description = "Objects and helper methods to read and write AppStream metadata";
-     homepage = "https://people.freedesktop.org/~hughsient/appstream-glib/";
-     license = lib.licenses.lgpl2Plus;
-     platforms = lib.platforms.unix;
-     maintainers = [ ];
-   };
--}
-+})
+   patches = [
