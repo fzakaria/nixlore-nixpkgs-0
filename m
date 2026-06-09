@@ -1,20 +1,20 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Snipe-IT: Bulk editing users allowed `ldap_import` and `activated_in` bulk editing users
-Date: Tue, 09 Jun 2026 08:09:20 +0000
-Message-ID: <529813@nixpkgs.nixlore.dev>
+Subject: Headplane: Path Traversal + RBAC Bypass in renameNode allows authenticated OIDC users to expire or rename any node/user
+Date: Tue, 09 Jun 2026 08:09:23 +0000
+Message-ID: <529814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529814
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1886)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1887)
 
-## [CVE-2026-48507](https://nvd.nist.gov/vuln/detail/CVE-2026-48507)
+## [CVE-2026-46484](https://nvd.nist.gov/vuln/detail/CVE-2026-46484)
 
-**7.1 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:H
+**8.1 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
@@ -22,7 +22,7 @@ Content-Transfer-Encoding: 8bit
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): None (N)
-- Integrity (I): Low (L)
+- Integrity (I): High (H)
 - Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
@@ -30,23 +30,24 @@ Content-Transfer-Encoding: 8bit
 - Modified User Interaction (MUI): None (N)
 - Modified Confidentiality (MC): None (N)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): Low (L)
+- Modified Integrity (MI): High (H)
 - Modified Availability (MA): High (H)
 
-**Snipe-IT: Bulk editing users allowed `ldap_import` and `activated_in` bulk editing users**
-Snipe-IT is an IT asset/license management system. A vulnerability in versions prior to 8.6.0 allows a non-admin user holding only the granular `users.edit` permission to lock every admin out of the instance  by editing the `activated` flag (which determines whether or not a user can login) and the `ldap_import` flag, which determines whether or not the user can request a password reset. Version 8.6.0 contains a patch.
+**Headplane: Path Traversal + RBAC Bypass in renameNode allows authenticated OIDC users to expire or rename any node/user**
+Headplane is a feature-complete Web UI for Headscale. Prior to versions 0.6.3 and 0.7.0-beta.3, Headplane was vulnerable to a path traversal / authorization bypass in the Headscale API client used by node and user rename operations. This issue has been patched in versions 0.6.3 and 0.7.0-beta.3.
 
 ### References
 
-- [https://github.com/grokability/snipe-it/security/advisories/GHSA-6f75-x745-xcpr](https://github.com/grokability/snipe-it/security/advisories/GHSA-6f75-x745-xcpr) (`x_refsource_CONFIRM`)
-- [https://github.com/grokability/snipe-it/commit/403f9c848b05274642f64450696bdcdc242a352a](https://github.com/grokability/snipe-it/commit/403f9c848b05274642f64450696bdcdc242a352a) (`x_refsource_MISC`)
+- [https://github.com/tale/headplane/security/advisories/GHSA-vgj6-hcf2-fqf6](https://github.com/tale/headplane/security/advisories/GHSA-vgj6-hcf2-fqf6) (`x_refsource_CONFIRM`)
+- [https://github.com/tale/headplane/releases/tag/v0.6.3](https://github.com/tale/headplane/releases/tag/v0.6.3) (`x_refsource_MISC`)
+- [https://github.com/tale/headplane/releases/tag/v0.7.0-beta.3](https://github.com/tale/headplane/releases/tag/v0.7.0-beta.3) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `snipe-it` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+snipe-it+in%3Atitle+-%3E+in%3Atitle))
-  - 8.4.1@nixos-26.05
-  - 8.4.1@nixos-unstable
-Affected package maintainers: cc @yayayayaka
+- `headplane` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+headplane+in%3Atitle+-%3E+in%3Atitle))
+  - 0.6.2@nixos-26.05
+  - 0.6.2@nixos-unstable
+Affected package maintainers: cc @igor-ramazanov, @StealthBadger747
 
 # Next steps
 
@@ -54,4 +55,4 @@ Affected package maintainers: cc @yayayayaka
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/529813
+GitHub: https://github.com/NixOS/nixpkgs/issues/529814
