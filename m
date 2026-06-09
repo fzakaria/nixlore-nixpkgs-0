@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: fix missing systemd-udev-settle dependency
-Date: Tue, 09 Jun 2026 17:36:04 +0000
-Message-ID: <529602.c4662359124@nixpkgs.nixlore.dev>
-In-Reply-To: <529602@nixpkgs.nixlore.dev>
-References: <529602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openocd-adi: 0.12.0-1.3.1-1 -> 0.12.0-1.3.1-2
+Date: Tue, 09 Jun 2026 17:42:05 +0000
+Message-ID: <529942.c4662411093@nixpkgs.nixlore.dev>
+In-Reply-To: <529942@nixpkgs.nixlore.dev>
+References: <529942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529602#issuecomment-4662359124
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529942#issuecomment-4662411093
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd forgotten about it, but there's an open PR around the zfs generator: https://github.com/NixOS/nixpkgs/pull/517731
+Addressed suggestions in #530020, which supersedes this PR.
