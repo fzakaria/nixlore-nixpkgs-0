@@ -1,51 +1,50 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] flake-checker: 0.2.11 -> 0.2.13
-Date: Tue, 09 Jun 2026 10:44:36 +0000
-Message-ID: <529864.r4457813865@nixpkgs.nixlore.dev>
-In-Reply-To: <529864@nixpkgs.nixlore.dev>
-References: <529864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frida-tools: add eyjhb as maintainer
+Date: Tue, 09 Jun 2026 10:44:37 +0000
+Message-ID: <529872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529864#pullrequestreview-4457813865
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529872
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Adds myself as maintainer
 
-> **Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+## Things done
 
-At the moment, [the “Changes acceptable for releases” section of `CONTRIBUTING.md` says:](https://github.com/NixOS/nixpkgs/blob/872eb0174d0d5a1bc37388ff84eea2bca44b1065/CONTRIBUTING.md#changes-acceptable-for-releases)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-> The release branches should generally only receive backwards-compatible changes, both for the Nix expressions and derivations.
-> Here are some examples of changes that are okay to backport:
-> - ✔️ New packages, modules and functions
-> - ✔️ Security fixes
-> - ✔️ Package version updates
->   - ✔️ Patch versions with fixes
->   - ✔️ Minor versions with new functionality, but no breaking changes
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Looking through the changelogs [for version 0.2.12](https://github.com/DeterminateSystems/flake-checker/releases/tag/v0.2.12) and [for version 0.2.13](https://github.com/DeterminateSystems/flake-checker/releases/tag/v0.2.13) of Nix Flake Checker, it looks like most of the changes are backwards-compatible internal changes. Other than backwards-compatible internal changes, the changelogs for both versions talk about `ref-statuses.json` being updated. Updates to `ref-statuses.json` are backwards-compatible changes.
-
-In other words, it looks like all of the changes from this pull request are acceptable for releases.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-I tested the version of `flake-checker` from this pull request with multiple different `flake.lock` files. It gave errors when I expected it to give errors, and it did not give errors when I expected it to not give errors.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 529864`
-Commit: `b1f1e442840698946c3c748d299d2ec505a4d810`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- flake-checker
-
-Reviewed-by: Jayman2000 <Jayman2000@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/529872
+base-commit: c2b27dc8bc5210f32f813b7952772851c0288cd9
