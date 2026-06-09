@@ -1,105 +1,51 @@
-From: "Kasifrasi" <ardit.abrashi03@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readest: 0.11.1 -> 0.11.4
-Date: Tue, 09 Jun 2026 15:29:30 +0000
-Message-ID: <529982.patch.890c3e0ba087@nixpkgs.nixlore.dev>
-In-Reply-To: <529982@nixpkgs.nixlore.dev>
-References: <529982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tile38: 1.37.0 -> 1.38.0
+Date: Tue, 09 Jun 2026 15:31:52 +0000
+Message-ID: <529751.c4661368178@nixpkgs.nixlore.dev>
+In-Reply-To: <529751@nixpkgs.nixlore.dev>
+References: <529751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529982/commits/890c3e0ba087cb499042da39d48ef78c631a8c58
-X-GitHub-Login: Kasifrasi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529751#issuecomment-4661368178
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Upgrade pnpm dependency from pnpm_10 to pnpm_11
-- Add jq step to update package.json version during build
----
- pkgs/by-name/re/readest/package.nix | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-index f470a6f0b4c8..6c5ce29cd413 100644
---- a/pkgs/by-name/re/readest/package.nix
-+++ b/pkgs/by-name/re/readest/package.nix
-@@ -1,7 +1,7 @@
- {
-   stdenv,
-   rustPlatform,
--  pnpm_10,
-+  pnpm_11,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   cargo-tauri,
-@@ -23,13 +23,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "readest";
--  version = "0.11.1";
-+  version = "0.11.4";
- 
-   src = fetchFromGitHub {
-     owner = "readest";
-     repo = "readest";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VS1YpSy9dw0Z6hOZRKhq/3Yl2+x+jxQf7VWXeDs2HIg=";
-+    hash = "sha256-tudx4LLRZXjA5wgfnA7+pBgBIUv1ZOYl2DZbsx7sWr0=";
-     fetchSubmodules = true;
-   };
- 
-@@ -44,13 +44,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pnpmRoot = "../..";
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
--    pnpm = pnpm_10;
-+    pnpm = pnpm_11;
-     fetcherVersion = 3;
--    hash = "sha256-AnCxGeYaA5pY3tXA8e03fAXvU/mj4mBP0ZA3MUkodNo=";
-+    hash = "sha256-K6KQfXKBopTFJ4LKbFYSe0wVtwWkkhj40nMzYosBeGw=";
-   };
- 
-   cargoRoot = "../..";
--  cargoHash = "sha256-BGI1C8SSDjkqhkBhos1GVXMaIUpYmSmPgb6lTuZJSQs=";
-+  cargoHash = "sha256-HQ7nQvxpfGTudOTGVaXRPqaxFrAOA2HnIcgFpmJsgDI=";
- 
-   buildAndTestSubdir = "src-tauri";
- 
-@@ -63,6 +63,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail "autoCheckUpdates: true" "autoCheckUpdates: false" \
-       --replace-fail "telemetryEnabled: true" "telemetryEnabled: false"
- 
-+    jq '.version = "${finalAttrs.version}"' package.json | sponge package.json
-+
-     mkdir -p src-tauri/plugins/tauri-plugin-turso/dist-js
-     cp -r ${finalAttrs.passthru.tursoPlugin} src-tauri/plugins/tauri-plugin-turso/dist-js
-     jq '.scripts.build = "true"' \
-@@ -74,7 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     cargo-tauri.hook
-     nodejs
-     pnpmConfigHook
--    pnpm_10
-+    pnpm_11
-     pkg-config
-     wrapGAppsHook3
-     autoPatchelfHook
-@@ -115,9 +117,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     pname = "tauri-plugin-turso";
-     version = finalAttrs.version;
-     src = "${finalAttrs.src}/apps/readest-app/src-tauri/plugins/tauri-plugin-turso";
--    pnpm = pnpm_10;
-+    pnpm = pnpm_11;
-     fetcherVersion = 3;
--    hash = "sha256-Jf/UaEaLUg/v9ZRInBCEfkDY4d6nwyAIegCMKZe0iAQ=";
-+    hash = "sha256-NEnZYXN83zYkkIJ5ZjzPqaaee+GE5jYGNGcaxzY9ae8=";
-   };
- 
-   passthru.tursoPlugin = stdenv.mkDerivation {
-@@ -126,7 +128,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     src = "${finalAttrs.src}/apps/readest-app/src-tauri/plugins/tauri-plugin-turso";
- 
-     nativeBuildInputs = [
--      pnpm_10
-+      pnpm_11
-       pnpmConfigHook
-       nodejs
-     ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 529751`
+Commit: [`c0d0bbd7b1197a9b82e1d62cf38933de2ad5fa39`](https://github.com/NixOS/nixpkgs/commit/c0d0bbd7b1197a9b82e1d62cf38933de2ad5fa39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c0d0bbd7b1197a9b82e1d62cf38933de2ad5fa39..pull/529751/head))
+Merge: [`3fd9423ff33733ed130046cc8c28832be946a73f`](https://github.com/NixOS/nixpkgs/commit/3fd9423ff33733ed130046cc8c28832be946a73f)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/27216443577
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tile38
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tile38
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tile38
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tile38
