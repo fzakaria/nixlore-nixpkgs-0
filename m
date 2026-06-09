@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gonic: 0.21.0 -> 0.22.0
-Date: Tue, 09 Jun 2026 06:31:19 +0000
-Message-ID: <529662.c4656782780@nixpkgs.nixlore.dev>
-In-Reply-To: <529662@nixpkgs.nixlore.dev>
-References: <529662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-authenticator: 1.1.5 -> 1.1.6
+Date: Tue, 09 Jun 2026 06:31:20 +0000
+Message-ID: <529730.c4656782883@nixpkgs.nixlore.dev>
+In-Reply-To: <529730@nixpkgs.nixlore.dev>
+References: <529730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529662#issuecomment-4656782780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529730#issuecomment-4656782883
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@autrimpo wants to merge this PR.
+@pbek wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: autrimpo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: autrimpo is a maintainer of all touched packages on the master branch.
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pbek is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
