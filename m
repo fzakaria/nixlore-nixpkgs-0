@@ -1,19 +1,30 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/modules/system/boot/systemd.nix: `systemd.mounts`: Unit names not properly derived
-Date: Mon, 08 Jun 2026 20:44:04 +0000
-Message-ID: <515270.c4653365965@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 03:06:17 +0000
+Message-ID: <515270.c4655643846@nixpkgs.nixlore.dev>
 In-Reply-To: <515270@nixpkgs.nixlore.dev>
 References: <515270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515270#issuecomment-4653365965
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515270#issuecomment-4655643846
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `systemd-escape` and reading it back in into the evaluator is IFD, so it cannot work on nixpkgs.
+Note:
 
-`escapeSystemdPath` already calls `normalizePath` internally, but that doesn't do canonicalization - so `.` path segments are not removed, and `..` don't pop the parent.
+```
+$ systemd-escape '/foo/./bar'
+-foo-.-bar
 
-There seems to be no `canonicalizePath` yet.
+[will@jace:~]
+$ systemd-escape --path '/foo/./bar'
+foo-bar
+
+[will@jace:~]
+$ systemd-escape --path '/foo/../bar'
+Input '/foo/../bar' is not a normalized file system path, failed to escape.
+```
+
+We should ideally match what `systemd-escape` does *exactly*, including rejecting `..`, and preserving `.` if we were to add a non-path variant.
