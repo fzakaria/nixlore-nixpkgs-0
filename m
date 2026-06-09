@@ -1,132 +1,502 @@
-From: "airone01" <airone01@proton.me>
+From: "dbeley" <6568955+dbeley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] psrecord: move to pkgs/by-name
-Date: Tue, 09 Jun 2026 00:30:07 +0000
-Message-ID: <529715.patch.fa2f2151368c@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] geekbench: move to by-name
+Date: Tue, 09 Jun 2026 00:30:08 +0000
+Message-ID: <529715.patch.1121eefb09b2@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/fa2f2151368c7882bac41c3cdac99ad5ef868357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/1121eefb09b26ae2d9da5fcffe3f0c5c59e542b7
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Sonnet 4.6
 ---
- pkgs/by-name/ps/psrecord/package.nix | 43 ++++++++++++++++++++++++++++
- pkgs/tools/misc/psrecord/default.nix | 41 --------------------------
- pkgs/top-level/all-packages.nix      |  2 --
- 3 files changed, 43 insertions(+), 43 deletions(-)
- create mode 100644 pkgs/by-name/ps/psrecord/package.nix
- delete mode 100644 pkgs/tools/misc/psrecord/default.nix
+ pkgs/by-name/ge/geekbench/4.nix       | 59 ++++++++++++++++++++
+ pkgs/by-name/ge/geekbench/5.nix       | 73 +++++++++++++++++++++++++
+ pkgs/by-name/ge/geekbench/package.nix | 77 +++++++++++++++++++++++++++
+ pkgs/tools/misc/geekbench/4.nix       | 59 --------------------
+ pkgs/tools/misc/geekbench/5.nix       | 73 -------------------------
+ pkgs/tools/misc/geekbench/6.nix       | 77 ---------------------------
+ pkgs/top-level/all-packages.nix       |  7 ++-
+ 7 files changed, 212 insertions(+), 213 deletions(-)
+ create mode 100644 pkgs/by-name/ge/geekbench/4.nix
+ create mode 100644 pkgs/by-name/ge/geekbench/5.nix
+ create mode 100644 pkgs/by-name/ge/geekbench/package.nix
+ delete mode 100644 pkgs/tools/misc/geekbench/4.nix
+ delete mode 100644 pkgs/tools/misc/geekbench/5.nix
+ delete mode 100644 pkgs/tools/misc/geekbench/6.nix
 
-diff --git a/pkgs/by-name/ps/psrecord/package.nix b/pkgs/by-name/ps/psrecord/package.nix
+diff --git a/pkgs/by-name/ge/geekbench/4.nix b/pkgs/by-name/ge/geekbench/4.nix
 new file mode 100644
-index 000000000000..ed33f2b67153
+index 000000000000..a47a10ca4927
 --- /dev/null
-+++ b/pkgs/by-name/ps/psrecord/package.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/ge/geekbench/4.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
-+  fetchPypi,
-+  python3Packages,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++  addDriverRunpath,
++  makeWrapper,
++  ocl-icd,
++  vulkan-loader,
 +}:
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "psrecord";
-+  version = "1.4";
-+  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    sha256 = "sha256-WXcYVIi1ZwI5xziVGcqEy5BN3fEQH/825EWJjYcUVLE=";
++stdenv.mkDerivation rec {
++  pname = "geekbench";
++  version = "4.4.4";
++
++  src = fetchurl {
++    url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
++    sha256 = "sha256-KVsBE0ueWewmoVY/vzxX2sKhRTzityPNR+wmTwZBWiI=";
 +  };
 +
-+  build-system = with python3Packages; [
-+    setuptools
-+    setuptools-scm
-+  ];
++  dontConfigure = true;
++  dontBuild = true;
 +
-+  propagatedBuildInputs = with python3Packages; [
-+    psutil
-+    matplotlib
++  nativeBuildInputs = [
++    autoPatchelfHook
++    makeWrapper
 +  ];
++  buildInputs = [ stdenv.cc.cc ];
 +
-+  nativeCheckInputs = with python3Packages; [
-+    pytest
-+  ];
++  installPhase = ''
++    runHook preInstall
 +
-+  checkPhase = ''
-+    runHook preCheck
-+    pytest psrecord
-+    runHook postCheck
++    mkdir -p $out/bin
++    cp -r geekbench.plar geekbench4 geekbench_x86_64 $out/bin
++
++    for f in geekbench4 geekbench_x86_64 ; do
++      wrapProgram $out/bin/$f \
++        --prefix LD_LIBRARY_PATH : "${
++          lib.makeLibraryPath [
++            addDriverRunpath.driverLink
++            ocl-icd
++            vulkan-loader
++          ]
++        }"
++    done
++
++    runHook postInstall
 +  '';
 +
 +  meta = {
-+    description = "Record the CPU and memory activity of a process";
-+    homepage = "https://github.com/astrofrog/psrecord";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ johnazoidberg ];
-+    mainProgram = "psrecord";
++    description = "Cross-platform benchmark";
++    homepage = "https://geekbench.com/";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = [ lib.maintainers.michalrus ];
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "geekbench4";
 +  };
-+})
-diff --git a/pkgs/tools/misc/psrecord/default.nix b/pkgs/tools/misc/psrecord/default.nix
++}
+diff --git a/pkgs/by-name/ge/geekbench/5.nix b/pkgs/by-name/ge/geekbench/5.nix
+new file mode 100644
+index 000000000000..bed5a5c6c745
+--- /dev/null
++++ b/pkgs/by-name/ge/geekbench/5.nix
+@@ -0,0 +1,73 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++  addDriverRunpath,
++  makeWrapper,
++  ocl-icd,
++  vulkan-loader,
++}:
++
++let
++  inherit (stdenv.hostPlatform.uname) processor;
++  version = "5.5.1";
++  sources = {
++    "x86_64-linux" = {
++      url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
++      hash = "sha256-MgN+VcPcjzYP4Wt/uxiNMTh+p1mA5I2M8CgzDjI5xAQ=";
++    };
++    "aarch64-linux" = {
++      url = "https://cdn.geekbench.com/Geekbench-${version}-LinuxARMPreview.tar.gz";
++      hash = "sha256-nrPKnsMqvw6+HGQAKxkQi/6lPEEca1VrDCaJUUuMvW8=";
++    };
++  };
++in
++stdenv.mkDerivation {
++  inherit version;
++  pname = "geekbench";
++
++  src = fetchurl (
++    sources.${stdenv.system} or (throw "unsupported system ${stdenv.hostPlatform.system}")
++  );
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    makeWrapper
++  ];
++
++  buildInputs = [ (lib.getLib stdenv.cc.cc) ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp -r geekbench.plar geekbench5 geekbench_${processor} $out/bin
++
++    for f in geekbench5 geekbench_${processor} ; do
++      wrapProgram $out/bin/$f \
++        --prefix LD_LIBRARY_PATH : "${
++          lib.makeLibraryPath [
++            addDriverRunpath.driverLink
++            ocl-icd
++            vulkan-loader
++          ]
++        }"
++    done
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Cross-platform benchmark";
++    homepage = "https://geekbench.com/";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = [ lib.maintainers.michalrus ];
++    platforms = builtins.attrNames sources;
++    mainProgram = "geekbench5";
++  };
++}
+diff --git a/pkgs/by-name/ge/geekbench/package.nix b/pkgs/by-name/ge/geekbench/package.nix
+new file mode 100644
+index 000000000000..41ff65ced4e0
+--- /dev/null
++++ b/pkgs/by-name/ge/geekbench/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++  addDriverRunpath,
++  makeWrapper,
++  ocl-icd,
++  vulkan-loader,
++}:
++
++let
++  inherit (stdenv.hostPlatform.uname) processor;
++  version = "6.4.0";
++  sources = {
++    "x86_64-linux" = {
++      url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
++      hash = "sha256-Q4MwU3dIFheKKSMxzCBZI8XoForaN41BuRGVMhJaUKw=";
++    };
++    "aarch64-linux" = {
++      url = "https://cdn.geekbench.com/Geekbench-${version}-LinuxARMPreview.tar.gz";
++      hash = "sha256-PZ95w2X4sqTLZGZ5wygt7WjSK4Gfgtdh/UCPo+8Ysc8=";
++    };
++  };
++  geekbench_avx2 = lib.optionalString stdenv.hostPlatform.isx86_64 "geekbench_avx2";
++in
++stdenv.mkDerivation {
++  inherit version;
++  pname = "geekbench";
++
++  src = fetchurl (
++    sources.${stdenv.system} or (throw "unsupported system ${stdenv.hostPlatform.system}")
++  );
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    makeWrapper
++  ];
++
++  buildInputs = [ (lib.getLib stdenv.cc.cc) ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp -r geekbench.plar geekbench-workload.plar geekbench6 geekbench_${processor} ${geekbench_avx2} $out/bin
++
++    for f in geekbench6 geekbench_${processor} ${geekbench_avx2} ; do
++      wrapProgram $out/bin/$f \
++        --prefix LD_LIBRARY_PATH : "${
++          lib.makeLibraryPath [
++            addDriverRunpath.driverLink
++            ocl-icd
++            vulkan-loader
++          ]
++        }"
++    done
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Cross-platform benchmark";
++    homepage = "https://geekbench.com/";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [
++      michalrus
++      asininemonkey
++    ];
++    platforms = builtins.attrNames sources;
++    mainProgram = "geekbench6";
++  };
++}
+diff --git a/pkgs/tools/misc/geekbench/4.nix b/pkgs/tools/misc/geekbench/4.nix
 deleted file mode 100644
-index 53a14136e88d..000000000000
---- a/pkgs/tools/misc/psrecord/default.nix
+index a47a10ca4927..000000000000
+--- a/pkgs/tools/misc/geekbench/4.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,59 +0,0 @@
 -{
 -  lib,
--  buildPythonApplication,
--  fetchPypi,
--  psutil,
--  matplotlib,
--  pytest,
+-  stdenv,
+-  fetchurl,
+-  autoPatchelfHook,
+-  addDriverRunpath,
+-  makeWrapper,
+-  ocl-icd,
+-  vulkan-loader,
 -}:
--buildPythonApplication rec {
--  pname = "psrecord";
--  version = "1.4";
--  format = "setuptools";
 -
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-WXcYVIi1ZwI5xziVGcqEy5BN3fEQH/825EWJjYcUVLE=";
+-stdenv.mkDerivation rec {
+-  pname = "geekbench";
+-  version = "4.4.4";
+-
+-  src = fetchurl {
+-    url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
+-    sha256 = "sha256-KVsBE0ueWewmoVY/vzxX2sKhRTzityPNR+wmTwZBWiI=";
 -  };
 -
--  propagatedBuildInputs = [
--    psutil
--    matplotlib
--  ];
+-  dontConfigure = true;
+-  dontBuild = true;
 -
--  nativeCheckInputs = [
--    pytest
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-    makeWrapper
 -  ];
+-  buildInputs = [ stdenv.cc.cc ];
 -
--  checkPhase = ''
--    runHook preCheck
--    pytest psrecord
--    runHook postCheck
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-    cp -r geekbench.plar geekbench4 geekbench_x86_64 $out/bin
+-
+-    for f in geekbench4 geekbench_x86_64 ; do
+-      wrapProgram $out/bin/$f \
+-        --prefix LD_LIBRARY_PATH : "${
+-          lib.makeLibraryPath [
+-            addDriverRunpath.driverLink
+-            ocl-icd
+-            vulkan-loader
+-          ]
+-        }"
+-    done
+-
+-    runHook postInstall
 -  '';
 -
 -  meta = {
--    description = "Record the CPU and memory activity of a process";
--    homepage = "https://github.com/astrofrog/psrecord";
--    license = lib.licenses.bsd2;
--    maintainers = with lib.maintainers; [ johnazoidberg ];
--    mainProgram = "psrecord";
+-    description = "Cross-platform benchmark";
+-    homepage = "https://geekbench.com/";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = lib.licenses.unfree;
+-    maintainers = [ lib.maintainers.michalrus ];
+-    platforms = [ "x86_64-linux" ];
+-    mainProgram = "geekbench4";
+-  };
+-}
+diff --git a/pkgs/tools/misc/geekbench/5.nix b/pkgs/tools/misc/geekbench/5.nix
+deleted file mode 100644
+index bed5a5c6c745..000000000000
+--- a/pkgs/tools/misc/geekbench/5.nix
++++ /dev/null
+@@ -1,73 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  autoPatchelfHook,
+-  addDriverRunpath,
+-  makeWrapper,
+-  ocl-icd,
+-  vulkan-loader,
+-}:
+-
+-let
+-  inherit (stdenv.hostPlatform.uname) processor;
+-  version = "5.5.1";
+-  sources = {
+-    "x86_64-linux" = {
+-      url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
+-      hash = "sha256-MgN+VcPcjzYP4Wt/uxiNMTh+p1mA5I2M8CgzDjI5xAQ=";
+-    };
+-    "aarch64-linux" = {
+-      url = "https://cdn.geekbench.com/Geekbench-${version}-LinuxARMPreview.tar.gz";
+-      hash = "sha256-nrPKnsMqvw6+HGQAKxkQi/6lPEEca1VrDCaJUUuMvW8=";
+-    };
+-  };
+-in
+-stdenv.mkDerivation {
+-  inherit version;
+-  pname = "geekbench";
+-
+-  src = fetchurl (
+-    sources.${stdenv.system} or (throw "unsupported system ${stdenv.hostPlatform.system}")
+-  );
+-
+-  dontConfigure = true;
+-  dontBuild = true;
+-
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-    makeWrapper
+-  ];
+-
+-  buildInputs = [ (lib.getLib stdenv.cc.cc) ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-    cp -r geekbench.plar geekbench5 geekbench_${processor} $out/bin
+-
+-    for f in geekbench5 geekbench_${processor} ; do
+-      wrapProgram $out/bin/$f \
+-        --prefix LD_LIBRARY_PATH : "${
+-          lib.makeLibraryPath [
+-            addDriverRunpath.driverLink
+-            ocl-icd
+-            vulkan-loader
+-          ]
+-        }"
+-    done
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "Cross-platform benchmark";
+-    homepage = "https://geekbench.com/";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = lib.licenses.unfree;
+-    maintainers = [ lib.maintainers.michalrus ];
+-    platforms = builtins.attrNames sources;
+-    mainProgram = "geekbench5";
+-  };
+-}
+diff --git a/pkgs/tools/misc/geekbench/6.nix b/pkgs/tools/misc/geekbench/6.nix
+deleted file mode 100644
+index 41ff65ced4e0..000000000000
+--- a/pkgs/tools/misc/geekbench/6.nix
++++ /dev/null
+@@ -1,77 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  autoPatchelfHook,
+-  addDriverRunpath,
+-  makeWrapper,
+-  ocl-icd,
+-  vulkan-loader,
+-}:
+-
+-let
+-  inherit (stdenv.hostPlatform.uname) processor;
+-  version = "6.4.0";
+-  sources = {
+-    "x86_64-linux" = {
+-      url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
+-      hash = "sha256-Q4MwU3dIFheKKSMxzCBZI8XoForaN41BuRGVMhJaUKw=";
+-    };
+-    "aarch64-linux" = {
+-      url = "https://cdn.geekbench.com/Geekbench-${version}-LinuxARMPreview.tar.gz";
+-      hash = "sha256-PZ95w2X4sqTLZGZ5wygt7WjSK4Gfgtdh/UCPo+8Ysc8=";
+-    };
+-  };
+-  geekbench_avx2 = lib.optionalString stdenv.hostPlatform.isx86_64 "geekbench_avx2";
+-in
+-stdenv.mkDerivation {
+-  inherit version;
+-  pname = "geekbench";
+-
+-  src = fetchurl (
+-    sources.${stdenv.system} or (throw "unsupported system ${stdenv.hostPlatform.system}")
+-  );
+-
+-  dontConfigure = true;
+-  dontBuild = true;
+-
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-    makeWrapper
+-  ];
+-
+-  buildInputs = [ (lib.getLib stdenv.cc.cc) ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-    cp -r geekbench.plar geekbench-workload.plar geekbench6 geekbench_${processor} ${geekbench_avx2} $out/bin
+-
+-    for f in geekbench6 geekbench_${processor} ${geekbench_avx2} ; do
+-      wrapProgram $out/bin/$f \
+-        --prefix LD_LIBRARY_PATH : "${
+-          lib.makeLibraryPath [
+-            addDriverRunpath.driverLink
+-            ocl-icd
+-            vulkan-loader
+-          ]
+-        }"
+-    done
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "Cross-platform benchmark";
+-    homepage = "https://geekbench.com/";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = lib.licenses.unfree;
+-    maintainers = with lib.maintainers; [
+-      michalrus
+-      asininemonkey
+-    ];
+-    platforms = builtins.attrNames sources;
+-    mainProgram = "geekbench6";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bfbf974ece2d..838e6fcf07ac 100644
+index 838e6fcf07ac..f589c59e3480 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1836,8 +1836,6 @@ with pkgs;
+@@ -1728,10 +1728,9 @@ with pkgs;
  
-   pixcat = with python3Packages; toPythonApplication pixcat;
+   inherit (go-containerregistry) crane gcrane;
  
--  psrecord = python3Packages.callPackage ../tools/misc/psrecord { };
--
-   remarkable-mouse = python3Packages.callPackage ../applications/misc/remarkable/remarkable-mouse { };
+-  geekbench_4 = callPackage ../tools/misc/geekbench/4.nix { };
+-  geekbench_5 = callPackage ../tools/misc/geekbench/5.nix { };
+-  geekbench_6 = callPackage ../tools/misc/geekbench/6.nix { };
+-  geekbench = geekbench_6;
++  geekbench_4 = callPackage ../by-name/ge/geekbench/4.nix { };
++  geekbench_5 = callPackage ../by-name/ge/geekbench/5.nix { };
++  geekbench_6 = geekbench;
  
-   ropgadget = with python3Packages; toPythonApplication ropgadget;
+   ghidra = callPackage ../tools/security/ghidra/build.nix {
+     protobuf = protobuf_21;
