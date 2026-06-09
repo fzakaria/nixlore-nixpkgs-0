@@ -1,33 +1,15 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "MBanucu" <MBanucu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] vimPlugins.sqlite-lua: skip bookmarks example check
-Date: Tue, 09 Jun 2026 16:12:38 +0000
-Message-ID: <529994.patch.d885f2e092bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] offlineimap: 8.0.2 -> 8.0.3 (#529601)
+Date: Tue, 09 Jun 2026 16:12:39 +0000
+Message-ID: <529994.patch.f6e896bc1dc8@nixpkgs.nixlore.dev>
 In-Reply-To: <529994@nixpkgs.nixlore.dev>
 References: <529994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/d885f2e092bbd0cf5f40c458973bcd6892a09afd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529994/commits/f6e896bc1dc80ccb646c7170589508745cbd1a53
 X-GitHub-Login: MBanucu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed in recent PR but example is non deterministic and not safe on
-darwin.
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 42278849f698..eacd2a8686e2 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -4154,6 +4154,8 @@ assertNoAdditions {
-       };
- 
-       nvimSkipModules = [
-+        # Example seeds and edits a database during require.
-+        "sqlite.examples.bookmarks"
-         # Require "sql.utils" ?
-         "sqlite.tbl.cache"
-       ];
+[nixlore: commit f6e896bc1dc80ccb646c7170589508745cbd1a53 is a merge and has no patch of its own.]
