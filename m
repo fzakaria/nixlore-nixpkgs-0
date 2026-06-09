@@ -1,29 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemdgenie: 0.99.0-unstable-2026-05-03 -> 0.99.0-unstable-2026-06-04
-Date: Tue, 09 Jun 2026 18:59:07 +0000
-Message-ID: <529850.c4663067634@nixpkgs.nixlore.dev>
-In-Reply-To: <529850@nixpkgs.nixlore.dev>
-References: <529850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ona-cli: init at 20260522.11804.0
+Date: Tue, 09 Jun 2026 18:59:35 +0000
+Message-ID: <529948.rc3383126867@nixpkgs.nixlore.dev>
+In-Reply-To: <529948.patch.576f1b4a257e@nixpkgs.nixlore.dev>
+References: <529948@nixpkgs.nixlore.dev> <529948.patch.576f1b4a257e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529850#issuecomment-4663067634
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529948#discussion_r3383126867
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pasqui23 wants to merge this PR.
+> diff --git a/pkgs/by-name/on/ona-cli/package.nix b/pkgs/by-name/on/ona-cli/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm755 $src $out/bin/ona
+> +
+> +    runHook postInstall
+> +  '';
+> +
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: pasqui23 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: pasqui23 is a maintainer of all touched packages on the master branch.
+Do you have Nix installed? This almost certainly does not work as written, and is not an idiomatic derivation. 
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+AI contributions without a human in the loop verifying changes are not allowed in Nixpkgs, please keep that in mind.
