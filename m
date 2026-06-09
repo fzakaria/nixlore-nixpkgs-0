@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.assertpy: migrate to pyproject
-Date: Tue, 09 Jun 2026 15:58:35 +0000
-Message-ID: <527597.merged.1781020715@nixpkgs.nixlore.dev>
-In-Reply-To: <527597@nixpkgs.nixlore.dev>
-References: <527597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 18.5.0 -> 18.12.0
+Date: Tue, 09 Jun 2026 16:04:39 +0000
+Message-ID: <527809.c4661639616@nixpkgs.nixlore.dev>
+In-Reply-To: <527809@nixpkgs.nixlore.dev>
+References: <527809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527597
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527809#issuecomment-4661639616
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbaa7b6a0e2356691361fc1053d3f5611b3d1e77.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527809`
+Commit: `437b054c0808a887aac27997f8c1f472cc988e5a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- super-productivity
