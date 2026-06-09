@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates] haskellPackages: stackage Nightly 2026-05-27 -> Nightly 2026-06-07
-Date: Tue, 09 Jun 2026 16:40:26 +0000
-Message-ID: <529097.merged.1781023226@nixpkgs.nixlore.dev>
-In-Reply-To: <529097@nixpkgs.nixlore.dev>
-References: <529097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] licomp-toolkit: init at 0.5.20
+Date: Tue, 09 Jun 2026 16:41:35 +0000
+Message-ID: <529429.r4460639194@nixpkgs.nixlore.dev>
+In-Reply-To: <529429@nixpkgs.nixlore.dev>
+References: <529429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529097
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429#pullrequestreview-4460639194
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as cbe86ed8155af63efede0c8fce80cb7ef6990b06.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
