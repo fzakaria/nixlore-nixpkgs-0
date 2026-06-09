@@ -1,58 +1,51 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/73] nixos-rebuild-ng: disable flake auto-detection when --file or --attr is used
-Date: Tue, 09 Jun 2026 11:03:28 +0000
-Message-ID: <529881.patch.2e1d60e197e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/73] ty: 0.0.40 -> 0.0.42
+Date: Tue, 09 Jun 2026 11:03:29 +0000
+Message-ID: <529881.patch.5f567ce58ece@nixpkgs.nixlore.dev>
 In-Reply-To: <529881@nixpkgs.nixlore.dev>
 References: <529881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529881/commits/2e1d60e197e2c5f5724424e2a24b58cca2631953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529881/commits/5f567ce58ece474229a4d21e5e9d7133bb94a991
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When --file or --attr is explicitly passed, flake auto-detection should
-not override the user's intent to use a non-flake configuration.
+Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.42
+Diff: https://github.com/astral-sh/ty/compare/0.0.40...0.0.42
 ---
- pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd         | 5 ++++-
- .../ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py        | 4 ++++
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/ty/ty/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd b/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
-index 7ec6def5ca21..48a0fb8312d1 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
-@@ -314,13 +314,16 @@ It must be one of the following:
- 	be made using _nixos_ function in nixpkgs or importing and calling
- 	nixos/lib/eval-config.nix from nixpkgs. If specified without *--attr*
- 	option, builds the configuration from the top-level attribute set of the
--	file.
-+	file. Using this option disables automatic flake detection, same as
-+	*--no-flake*.
+diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+index 8b1c65bf1be6..29f1b3196dc0 100644
+--- a/pkgs/by-name/ty/ty/package.nix
++++ b/pkgs/by-name/ty/ty/package.nix
+@@ -17,7 +17,7 @@
  
- *--attr* _attrPath_, *-A* _attrPath_
- 	Build the NixOS system from a nix file and use the specified
- 	attribute path from the file specified by the *--file* option.
- 	If specified without *--file* option, uses _system.nix_ in current directory,
- 	the system-wide _<nixos-system>_ file, or finally, /etc/nixos/system.nix.
-+	Using this option disables automatic flake detection, same as
-+	*--no-flake*.
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ty";
+-  version = "0.0.40";
++  version = "0.0.42";
+   __structuredAttrs = true;
  
- *--flake* _flake-uri[#name]_, *-F* _flake-uri[#name]_
- 	Build the NixOS system from the specified flake. It defaults to the
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-index c1ad2bde3d00..db0fe7a4ec5c 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-@@ -329,6 +329,10 @@ def parse_args(
-     if args.flake and (args.file or args.attr):
-         parser.error("--flake cannot be used with --file or --attr")
+   src = fetchFromGitHub {
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "ty";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-kdfPnyQXYtf3BDrYCFGfX0bMoPGjRpyH3aUeRZBiUKY=";
++    hash = "sha256-PTyxx618J08eB1eH8vdmv+R9yU4/LMP9xfk3hvze0/M=";
+   };
  
-+    if (args.file or args.attr) and args.flake is None:
-+        # Disable flake auto-detection when --file or --attr is used
-+        args.flake = False
-+
-     if args.store_path:
-         if args.rollback:
-             parser.error("--store-path and --rollback are mutually exclusive")
+   # For Darwin platforms, remove the integration test for file notifications,
+@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoBuildFlags = [ "--package=ty" ];
+ 
+-  cargoHash = "sha256-yUbHTzUGNdpm3b1s/SkcpFGdp7WjN+xO+CVrPPwrh6A=";
++  cargoHash = "sha256-dYCt0GP4b5qL/acfNe8ufdqF24yTpm5MTsjplMMKClg=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = [ rust-jemalloc-sys ];
