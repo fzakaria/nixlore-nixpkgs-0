@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Muhammad Talal Anwar" <noreply@talal.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] losange: init at 0.10.1
-Date: Tue, 09 Jun 2026 20:20:19 +0000
-Message-ID: <530068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add talal
+Date: Tue, 09 Jun 2026 20:20:20 +0000
+Message-ID: <530068.patch.347f8eb6755a@nixpkgs.nixlore.dev>
+In-Reply-To: <530068@nixpkgs.nixlore.dev>
+References: <530068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530068/commits/347f8eb6755a8c0cebe3bb955e87f5000d6e1b97
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526191.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 15b716bd57c6b8ce448531c07eabda7a88827a69)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530068
-base-commit: deb3882cc64dc6c4d364def6db56e34674407c9c
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0ffb3f3bd9ae..e6de81577fe2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26956,6 +26956,12 @@
+     githubId = 6064962;
+     name = "TakWolf";
+   };
++  talal = {
++    email = "noreply@talal.ch";
++    github = "talal";
++    githubId = 3526562;
++    name = "Muhammad Talal Anwar";
++  };
+   talhaHavadar = {
+     email = "havadartalha@gmail.com";
+     github = "talhaHavadar";
