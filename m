@@ -1,27 +1,16 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "ToxicMushroom" <ToxicMushroom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] various: migrate to by-name
-Date: Tue, 09 Jun 2026 14:36:45 +0000
-Message-ID: <529731.rc3381494124@nixpkgs.nixlore.dev>
-In-Reply-To: <529731.rc3381333123@nixpkgs.nixlore.dev>
-References: <529731@nixpkgs.nixlore.dev> <529731.rc3381333123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pipewire: 1.6.5 -> 1.6.6
+Date: Tue, 09 Jun 2026 14:37:01 +0000
+Message-ID: <529947.c4660870655@nixpkgs.nixlore.dev>
+In-Reply-To: <529947@nixpkgs.nixlore.dev>
+References: <529947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529731#discussion_r3381494124
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529947#issuecomment-4660870655
+X-GitHub-Login: ToxicMushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rm/rmlint/package.nix b/pkgs/by-name/rm/rmlint/package.nix
-> @@ -15,23 +15,22 @@
-> [...]
->    version = "2.10.2";
->  
->    src = fetchFromGitHub {
->      owner = "sahib";
->      repo = "rmlint";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-pOo1YfeqHUU6xyBRFbcj2lX1MHJ+a5Hi31BMC1nYZGo=";
-> +    rev = "v${finalAttrs.version}";
-
-It does? Doesn't the fixed hash prevent that?
+I fixed the commit to be a cherry-picked instead of an applied patch. 
+Now pointing towards staging.
