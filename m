@@ -1,67 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jellyfin-ffmpeg: 7.1.2-2 -> 7.1.4-1
-Date: Tue, 09 Jun 2026 07:52:27 +0000
-Message-ID: <529801.patch.543528f29492@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jellyfin-ffmpeg: 7.1.4-1 -> 7.1.4-3
+Date: Tue, 09 Jun 2026 07:52:28 +0000
+Message-ID: <529801.patch.ac97ad7381c7@nixpkgs.nixlore.dev>
 In-Reply-To: <529801@nixpkgs.nixlore.dev>
 References: <529801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529801/commits/543528f294922118672a7e70446da4373dd6ce50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529801/commits/ac97ad7381c7dd21015accbc019a0458100c2053
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jellyfin/jellyfin-ffmpeg/compare/v7.1.2-2...v7.1.4-1
-
-Changelog: https://github.com/jellyfin/jellyfin-ffmpeg/releases/tag/v7.1.4-1
-(cherry picked from commit 437fc6716443c8a7b73744e5c5aded5939abc3cc)
+(cherry picked from commit dd8a591b2d7230b14fb46621305cb1f527805dc5)
 ---
- pkgs/by-name/je/jellyfin-ffmpeg/package.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ pkgs/by-name/je/jellyfin-ffmpeg/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-index d6beab13bd0a..4100158669c9 100644
+index 4100158669c9..0b5e59a90e85 100644
 --- a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
 +++ b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-@@ -1,12 +1,11 @@
- {
-   ffmpeg_7-full,
-   fetchFromGitHub,
--  fetchpatch2,
-   lib,
+@@ -5,7 +5,7 @@
  }:
  
  let
--  version = "7.1.2-2";
-+  version = "7.1.4-1";
+-  version = "7.1.4-1";
++  version = "7.1.4-3";
  in
  
  (ffmpeg_7-full.override {
-@@ -14,8 +13,8 @@ in
-   source = fetchFromGitHub {
+@@ -14,7 +14,7 @@ in
      owner = "jellyfin";
      repo = "jellyfin-ffmpeg";
--    rev = "v${version}";
--    hash = "sha256-0dUQ/3843wWpb10XZl3ddCbjjbFGWh3eoNH4EuWSQiQ=";
-+    tag = "v${version}";
-+    hash = "sha256-VijSSbtcaeQNf1UwpPKTIfzAHHp2BHvBdhXeigTQEbI=";
+     tag = "v${version}";
+-    hash = "sha256-VijSSbtcaeQNf1UwpPKTIfzAHHp2BHvBdhXeigTQEbI=";
++    hash = "sha256-3aPiR4BJrR/5UFKRbrK8IbyW6HN9wC6oTSYKH4Ak4EU=";
    };
  }).overrideAttrs
    (old: {
-@@ -26,15 +25,6 @@ in
-       "--disable-ptx-compression" # https://github.com/jellyfin/jellyfin/issues/7944#issuecomment-1156880067
-     ];
- 
--    # Clobber upstream patches as they don't apply to the Jellyfin fork
--    patches = [
--      (fetchpatch2 {
--        name = "lcevcdec-4.0.0-compat.patch";
--        url = "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/fa23202cc7baab899894e8d22d82851a84967848.patch";
--        hash = "sha256-Ixkf1xzuDGk5t8J/apXKtghY0X9cfqSj/q987zrUuLQ=";
--      })
--    ];
--
-     postPatch = ''
-       for file in $(cat debian/patches/series); do
-         patch -p1 < debian/patches/$file
