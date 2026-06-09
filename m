@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemdgenie: 0.99.0-unstable-2026-05-03 -> 0.99.0-unstable-2026-06-04
-Date: Tue, 09 Jun 2026 09:28:15 +0000
-Message-ID: <529850.patch.d96bce98f2a1@nixpkgs.nixlore.dev>
-In-Reply-To: <529850@nixpkgs.nixlore.dev>
-References: <529850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oidcwarden: init at 2026.4.2-1
+Date: Tue, 09 Jun 2026 09:28:24 +0000
+Message-ID: <529851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529850/commits/d96bce98f2a1dd9002da72d65cb4b97890db4913
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529851
+X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/systemdgenie/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sy/systemdgenie/package.nix b/pkgs/by-name/sy/systemdgenie/package.nix
-index 9e8fd6904b8a..131854eaa09c 100644
---- a/pkgs/by-name/sy/systemdgenie/package.nix
-+++ b/pkgs/by-name/sy/systemdgenie/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation {
-   pname = "systemdgenie";
--  version = "0.99.0-unstable-2026-05-03";
-+  version = "0.99.0-unstable-2026-06-04";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     repo = "SystemdGenie";
-     owner = "system";
--    rev = "4b669ff4c51f42f3104d43097f584cbb5d99581a";
--    hash = "sha256-qrow4QCkVri+WbOZSe0tYn/oBdVB4n0SQmGuCYX1j8o=";
-+    rev = "4c83c2d0babdc4168b07a90a5ed0accd6c8f9e9c";
-+    hash = "sha256-quaJRTF2ERw0hDNViphnPHrlbz98MHW9KX7hD6Apfwo=";
-   };
- 
-   strictDeps = true;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+OIDCWarden is a Drop-in Replacement for Vaultwarden with the added bonus on supporting OpenID.
+It can be used for `services.vaultwarden.package = pkgs.oidcwarden`.
+ If I forgot anything im happy do add it :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529851
+base-commit: 69b7a8b3e89c03bbfb6888fea2d3c9d983c2bcd2
