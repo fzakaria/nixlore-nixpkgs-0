@@ -1,76 +1,68 @@
 From: "Jeffrey C. Ollie" <jeff@ocjtech.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] netbox_4_6.plugins.netbox-attachments: init at 11.2.3
-Date: Tue, 09 Jun 2026 18:00:44 +0000
-Message-ID: <530025.patch.45a405d235e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] netbox_4_6.plugins.netbox-bgp: init at 0.19.0
+Date: Tue, 09 Jun 2026 18:00:45 +0000
+Message-ID: <530025.patch.8b74c451d615@nixpkgs.nixlore.dev>
 In-Reply-To: <530025@nixpkgs.nixlore.dev>
 References: <530025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025/commits/45a405d235e5ebf25d1f225db0be376526a96c31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025/commits/8b74c451d6154833784e19a99c2b0316a247da9f
 X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/netbox-attachments/package.nix    | 51 +++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/ne/netbox_4_6/plugins/netbox-attachments/package.nix
+ .../netbox_4_6/plugins/netbox-bgp/package.nix | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netbox_4_6/plugins/netbox-bgp/package.nix
 
-diff --git a/pkgs/by-name/ne/netbox_4_6/plugins/netbox-attachments/package.nix b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-attachments/package.nix
+diff --git a/pkgs/by-name/ne/netbox_4_6/plugins/netbox-bgp/package.nix b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-bgp/package.nix
 new file mode 100644
-index 000000000000..eff058bf72cc
+index 000000000000..0e79cf2632fb
 --- /dev/null
-+++ b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-attachments/package.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/by-name/ne/netbox_4_6/plugins/netbox-bgp/package.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  python,
 +  netbox,
-+  django,
-+  netaddr,
++  python,
 +}:
 +buildPythonPackage (finalAttrs: {
 +  __structuredAttrs = true;
 +
-+  pname = "netbox-attachments";
-+  version = "11.2.3";
++  pname = "netbox-bgp";
++  version = "0.19.0";
 +  pyproject = true;
 +
-+  disabled = python.pythonVersion != netbox.python.pythonVersion;
-+
 +  src = fetchFromGitHub {
-+    owner = "Kani999";
-+    repo = "netbox-attachments";
++    owner = "netbox-community";
++    repo = "netbox-bgp";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-zuRwUKYywiyIm7qvOUmbxYfct+ZR+GmaQ4oxf3gMVY4=";
++    hash = "sha256-6LZLsUPC9L9L19KeXJilJvmZYcl6YwqysGO8nFAUmcI=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  nativeCheckInputs = [
-+    netbox
-+    django
-+    netaddr
-+  ];
++  nativeCheckInputs = [ netbox ];
 +
 +  preFixup = ''
 +    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
 +  '';
 +
-+  pythonImportsCheck = [ "netbox_attachments" ];
++  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
++  pythonImportsCheck = [ "netbox_bgp" ];
 +
-+  passthru.pluginName = "netbox_attachments";
++  passthru.pluginName = "netbox_bgp";
 +
 +  meta = {
-+    description = "Plugin to manage attachments for any model";
-+    homepage = "https://github.com/Kani999/netbox-attachments";
-+    changelog = "https://github.com/Kani999/netbox-attachments/releases/tag/${finalAttrs.src.tag}";
++    description = "NetBox plugin for BGP related objects documentation";
++    homepage = "https://github.com/netbox-community/netbox-bgp";
++    changelog = "https://github.com/netbox-community/netbox-bgp/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
-+    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [ felbinger ];
 +  };
 +})
