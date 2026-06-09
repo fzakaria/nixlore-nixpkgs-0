@@ -1,39 +1,52 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_remind:_06.02.06_=E2=86=92_06.02.07?=
-Date: Tue, 09 Jun 2026 19:00:25 +0000
-Message-ID: <530042.patch.652675a4f893@nixpkgs.nixlore.dev>
-In-Reply-To: <530042@nixpkgs.nixlore.dev>
-References: <530042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onionshare: 2.6.3 -> 2.6.4
+Date: Tue, 09 Jun 2026 19:01:19 +0000
+Message-ID: <530043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530042/commits/652675a4f893663c3cc952b6bb516feb156f6626
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530043
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/remind/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/onionshare/onionshare/compare/v2.6.3...v2.6.4
 
-diff --git a/pkgs/by-name/re/remind/package.nix b/pkgs/by-name/re/remind/package.nix
-index 486c6f8d24a1..1c331eaef24a 100644
---- a/pkgs/by-name/re/remind/package.nix
-+++ b/pkgs/by-name/re/remind/package.nix
-@@ -16,14 +16,14 @@
- 
- tcl.mkTclDerivation rec {
-   pname = "remind";
--  version = "06.02.06";
-+  version = "06.02.07";
- 
-   src = fetchFromGitea {
-     domain = "git.skoll.ca";
-     owner = "Skollsoft-Public";
-     repo = "Remind";
-     rev = version;
--    hash = "sha256-Bsrl9WZXb59rznoZEBa/7S6F1QR4S+y1xolfDwJN3kk=";
-+    hash = "sha256-5Cg7UdftyzjQg7pdewc7z8SfA3jtXQdPboXs9V/vDDo=";
-   };
- 
-   propagatedBuildInputs = lib.optionals withGui [
+Changelog: https://github.com/onionshare/onionshare/releases/tag/v2.6.4
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530043
+base-commit: 7741d1292cde843be178b1d178232d3f0a89beac
