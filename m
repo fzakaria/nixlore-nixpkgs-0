@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack-cli-official: init at 4.2.0
-Date: Tue, 09 Jun 2026 22:55:08 +0000
-Message-ID: <529438.r4463069614@nixpkgs.nixlore.dev>
-In-Reply-To: <529438@nixpkgs.nixlore.dev>
-References: <529438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.easydict: migrate to pyproject, enable __structuredAttrs, add changelog, use finalAttrs
+Date: Tue, 09 Jun 2026 23:37:07 +0000
+Message-ID: <529174.merged.1781048227@nixpkgs.nixlore.dev>
+In-Reply-To: <529174@nixpkgs.nixlore.dev>
+References: <529174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529438#pullrequestreview-4463069614
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529174
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 8a44871372ccd4ee14f097a3b640c24edf6f008d.
