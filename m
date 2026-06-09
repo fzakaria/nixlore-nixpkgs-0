@@ -1,54 +1,81 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] adscan: init at 9.1.0, python3Packages.credsweeper: init at 1.16.0, python3Packages.pybase62: init at 0.5.0
-Date: Tue, 09 Jun 2026 10:30:06 +0000
-Message-ID: <529868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pybase62: init at 0.5.0
+Date: Tue, 09 Jun 2026 10:30:07 +0000
+Message-ID: <529868.patch.19c5f7bd7c31@nixpkgs.nixlore.dev>
+In-Reply-To: <529868@nixpkgs.nixlore.dev>
+References: <529868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529868/commits/19c5f7bd7c31966d28dbd39182806d005845e4f4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Active Directory pentesting tool for Linux: https://github.com/ADScanPro/adscan
-- Tool to detect credentials in any directories or files: https://github.com/Samsung/CredSweeper
-- Module for base62 encoding: https://github.com/suminb/base62
+Module for base62 encoding
 
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/suminb/base62
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529868
-base-commit: 91be81031cd15e5d95c7430ad5eacbb3899a9f5b
+ .../python-modules/pybase62/default.nix       | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pybase62/default.nix
+
+diff --git a/pkgs/development/python-modules/pybase62/default.nix b/pkgs/development/python-modules/pybase62/default.nix
+new file mode 100644
+index 000000000000..eb0128481761
+--- /dev/null
++++ b/pkgs/development/python-modules/pybase62/default.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  nix-update-script,
++  pytestCheckHook,
++  setuptools,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "pybase62";
++  version = "0.5.0";
++  pyproject = true;
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "suminb";
++    repo = "base62";
++    tag = finalAttrs.version;
++    hash = "sha256-/H16MT3mKCdXItoeOn1LWTHlgWmtwJdQHUaCp18eMz0=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "base62" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Module for base62 encoding";
++    homepage = "https://github.com/suminb/base62";
++    changelog = "https://github.com/suminb/base62/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.bsd2WithViews;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9940f1ae2498..2cdd34dba034 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13617,6 +13617,8 @@ self: super: with self; {
+ 
+   pybars3 = callPackage ../development/python-modules/pybars3 { };
+ 
++  pybase62 = callPackage ../development/python-modules/pybase62 { };
++
+   pybase64 = callPackage ../development/python-modules/pybase64 { };
+ 
+   pybbox = callPackage ../development/python-modules/pybbox { };
