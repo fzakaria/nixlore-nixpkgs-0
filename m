@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] context-mode: init at 1.0.143
-Date: Mon, 08 Jun 2026 16:44:12 +0000
-Message-ID: <524065.rc3374896329@nixpkgs.nixlore.dev>
-In-Reply-To: <524065.patch.a4702f0b5a03@nixpkgs.nixlore.dev>
-References: <524065@nixpkgs.nixlore.dev> <524065.patch.a4702f0b5a03@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rmfakecloud: 0.0.29 -> 0.0.31
+Date: Tue, 09 Jun 2026 04:03:30 +0000
+Message-ID: <524309.c4655972857@nixpkgs.nixlore.dev>
+In-Reply-To: <524309@nixpkgs.nixlore.dev>
+References: <524309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524065#discussion_r3374896329
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524309#issuecomment-4655972857
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/context-mode/package.nix b/pkgs/by-name/co/context-mode/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +
-> +  src = fetchurl {
-> +    url = "https://registry.npmjs.org/context-mode/-/context-mode-${finalAttrs.version}.tgz";
-> +    hash = "sha256-Qh91ZkeLN11ACg4y1lUpeDbSkTWF8QkY/oWKiHR/+og=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    bun
+Since no committer has had time to look at this yet, could you grab this commit in your branch if you have time?
 
-```suggestion
-```
-I don't think we use that.
+https://github.com/martinetd/nixpkgs/commits/rmfakecloud_pnpm [rmfakecloud: use pnpm 11](https://github.com/martinetd/nixpkgs/commit/18beb74f2393c99dd4388e7f796de0407cc4056a) ?
+
+I've checked the UI works as expected manually with new pnpm version
