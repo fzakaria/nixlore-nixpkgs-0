@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "lukadev-0" <lukadev-0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] podman-desktop: disable pnpm auto-bump & derive `.desktop` entry
-Date: Tue, 09 Jun 2026 14:43:11 +0000
-Message-ID: <527041.r4459717834@nixpkgs.nixlore.dev>
-In-Reply-To: <527041@nixpkgs.nixlore.dev>
-References: <527041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astro-language-server: 2.16.7 -> 2.16.10
+Date: Tue, 09 Jun 2026 15:03:19 +0000
+Message-ID: <526796.c4661111956@nixpkgs.nixlore.dev>
+In-Reply-To: <526796@nixpkgs.nixlore.dev>
+References: <526796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527041#pullrequestreview-4459717834
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526796#issuecomment-4661111956
+X-GitHub-Login: lukadev-0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+See #529157
