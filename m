@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fast-float: 8.2.5 -> 8.2.6
-Date: Tue, 09 Jun 2026 07:11:33 +0000
-Message-ID: <526969.closed.1780989093@nixpkgs.nixlore.dev>
-In-Reply-To: <526969@nixpkgs.nixlore.dev>
-References: <526969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scanservjs: 3.0.4 -> 3.1.0
+Date: Tue, 09 Jun 2026 07:21:04 +0000
+Message-ID: <526729.r4456190246@nixpkgs.nixlore.dev>
+In-Reply-To: <526729@nixpkgs.nixlore.dev>
+References: <526729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526969
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526729#pullrequestreview-4456190246
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+* `nix-build -A scanservjs.tests` passes.
+* Fixes a security vulnerability: https://github.com/sbs20/scanservjs/releases/tag/v3.1.0
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
