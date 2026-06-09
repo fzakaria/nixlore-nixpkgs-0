@@ -1,15 +1,36 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telemt: 3.4.13 -> 3.4.15
-Date: Tue, 09 Jun 2026 11:24:54 +0000
-Message-ID: <529855.c4659244358@nixpkgs.nixlore.dev>
-In-Reply-To: <529855@nixpkgs.nixlore.dev>
-References: <529855@nixpkgs.nixlore.dev>
+Subject: Re: nixos/wpa_supplicant: does not work with multiple explicit interfaces
+Date: Tue, 09 Jun 2026 11:25:07 +0000
+Message-ID: <529889.c4659245775@nixpkgs.nixlore.dev>
+In-Reply-To: <529889@nixpkgs.nixlore.dev>
+References: <529889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529855#issuecomment-4659244358
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529889#issuecomment-4659245775
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I think the current config has the wrong model. instead of 
+
+```nix
+networking.wireless = {
+  interfaces = [ ... ]; 
+  # config options as siblings
+};
+```
+
+it should be 
+
+```nix
+networking.wireless = {
+  interfaces.wlan0 = {
+    # configs
+  };
+  interfaces.wlan1 = {
+    # other configs
+  };
+  # global configs
+};
+```
