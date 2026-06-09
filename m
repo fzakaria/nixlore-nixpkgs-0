@@ -1,33 +1,15 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] duperemove: a few finishing touches
-Date: Tue, 09 Jun 2026 14:03:04 +0000
-Message-ID: <529955.patch.f1faebd11060@nixpkgs.nixlore.dev>
-In-Reply-To: <529955@nixpkgs.nixlore.dev>
-References: <529955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnsh: init at 0.1.7
+Date: Tue, 09 Jun 2026 14:04:18 +0000
+Message-ID: <529937.c4660572104@nixpkgs.nixlore.dev>
+In-Reply-To: <529937@nixpkgs.nixlore.dev>
+References: <529937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529955/commits/f1faebd1106087ffcdb495430b66255aac50ece0
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529937#issuecomment-4660572104
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/duperemove/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/du/duperemove/package.nix b/pkgs/by-name/du/duperemove/package.nix
-index 43eab6538b76..ff9b2b7623c6 100644
---- a/pkgs/by-name/du/duperemove/package.nix
-+++ b/pkgs/by-name/du/duperemove/package.nix
-@@ -31,8 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   postPatch = ''
--    substituteInPlace util.c --replace \
--      "lscpu" "${lib.getBin util-linux}/bin/lscpu"
-+    substituteInPlace util.c --replace-fail \
-+      "lscpu" "${lib.getExe' util-linux "lscpu"}"
-   '';
- 
-   __structuredAttrs = true;
+@qbit Do you want to be maintainer of this ?
