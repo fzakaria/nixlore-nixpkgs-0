@@ -1,15 +1,16 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "emilioziniades" <emilioziniades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-wakatime-ls: init at 0.1.10
-Date: Mon, 08 Jun 2026 17:18:44 +0000
-Message-ID: <512098.r4451751660@nixpkgs.nixlore.dev>
-In-Reply-To: <512098@nixpkgs.nixlore.dev>
-References: <512098@nixpkgs.nixlore.dev>
+Subject: Re: teams-for-linux: Appears as electron after launch
+Date: Tue, 09 Jun 2026 07:12:33 +0000
+Message-ID: <512444.c4657157142@nixpkgs.nixlore.dev>
+In-Reply-To: <512444@nixpkgs.nixlore.dev>
+References: <512444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512098#pullrequestreview-4451751660
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512444#issuecomment-4657157142
+X-GitHub-Login: emilioziniades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Confirmed that on latest unstable nixpkgs, Teams For Linux, which has electron 41.7.1, appears correctly:
+https://github.com/emilioziniades/dotfiles/commit/30f2f0fa563be4fa09f5c9de58be37b469fc8190
