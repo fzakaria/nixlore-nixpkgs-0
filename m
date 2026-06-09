@@ -1,15 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] digikam: 9.0.0 -> 9.1.0
-Date: Tue, 09 Jun 2026 23:26:21 +0000
-Message-ID: <529615.merged.1781047581@nixpkgs.nixlore.dev>
-In-Reply-To: <529615@nixpkgs.nixlore.dev>
-References: <529615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.137.0 -> 0.139.0
+Date: Tue, 09 Jun 2026 23:26:50 +0000
+Message-ID: <529828.c4665008548@nixpkgs.nixlore.dev>
+In-Reply-To: <529828@nixpkgs.nixlore.dev>
+References: <529828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529615
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529828#issuecomment-4665008548
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6eb4055d39ea1f6b61d25ef9ad243b28fc45d1ea.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529828`
+Commit: `b502e8ddbf5e53714afbfa8041020786e9815ad0`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- codex
+- t3code
