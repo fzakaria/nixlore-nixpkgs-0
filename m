@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "brianmcgee" <brianmcgee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwloc: 2.13.0 -> 2.14.0
-Date: Tue, 09 Jun 2026 07:47:22 +0000
-Message-ID: <529721.merged.1780991242@nixpkgs.nixlore.dev>
-In-Reply-To: <529721@nixpkgs.nixlore.dev>
-References: <529721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt.withConfig: add `check` function
+Date: Tue, 09 Jun 2026 07:47:35 +0000
+Message-ID: <529783.r4456388675@nixpkgs.nixlore.dev>
+In-Reply-To: <529783@nixpkgs.nixlore.dev>
+References: <529783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529721
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529783#pullrequestreview-4456388675
+X-GitHub-Login: brianmcgee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f1a729ae6e2e8a79a92a14cfa7855c8ac9b8a966.
+Approved.
+
+LGTM
+
+Reviewed-by: brianmcgee <brianmcgee@users.noreply.github.com>
