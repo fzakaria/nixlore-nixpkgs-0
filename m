@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tile38: 1.37.0 -> 1.38.0
-Date: Tue, 09 Jun 2026 03:08:04 +0000
-Message-ID: <529751.patch.c0d0bbd7b119@nixpkgs.nixlore.dev>
-In-Reply-To: <529751@nixpkgs.nixlore.dev>
-References: <529751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/utils: fix escapeSystemdPath for paths with "." segments
+Date: Tue, 09 Jun 2026 03:18:06 +0000
+Message-ID: <529688.rc3377651239@nixpkgs.nixlore.dev>
+In-Reply-To: <529688.patch.8f68c76d48e7@nixpkgs.nixlore.dev>
+References: <529688@nixpkgs.nixlore.dev> <529688.patch.8f68c76d48e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529751/commits/c0d0bbd7b1197a9b82e1d62cf38933de2ad5fa39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529688#discussion_r3377651239
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tile38/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
+> @@ -98,26 +98,38 @@ let
+> [...]
+> +        simplifiedPath =
+> +          if components != [ ] then
+> +            concatStringsSep "/" components
+> +          # An absolute path that reduces to nothing is the root directory.
+> +          else if hasPrefix "/" s then
+> +            "/"
+> +          else
+> +            "";
 
-diff --git a/pkgs/by-name/ti/tile38/package.nix b/pkgs/by-name/ti/tile38/package.nix
-index 68f04fbcb934..7d165e68a0bd 100644
---- a/pkgs/by-name/ti/tile38/package.nix
-+++ b/pkgs/by-name/ti/tile38/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tile38";
--  version = "1.37.0";
-+  version = "1.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "tidwall";
-     repo = "tile38";
-     tag = finalAttrs.version;
--    hash = "sha256-5dnLeXqEo89m2LFAbDw/NelSJpxGFYWQlIcw8PY2/RA=";
-+    hash = "sha256-jmUvsSOA16tGp1nAam8ae3cqHU6K2Lfiukfj16N3Hy0=";
-   };
- 
--  vendorHash = "sha256-mi4Cz3nb/5qbC9sp2o5FptBDh2AdxTOk3hWBpVr9K3s=";
-+  vendorHash = "sha256-zSH5/AQFS73YJpy7kVxHXTF4kPuaxVl4aNdKUq1aqDM=";
- 
-   subPackages = [
-     "cmd/tile38-cli"
+Are there any valid scenarios where this can happen? Or should this be an error?
