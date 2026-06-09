@@ -1,20 +1,24 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] throne: update to 1.1.6
-Date: Tue, 09 Jun 2026 13:44:09 +0000
-Message-ID: <529887.c4660385264@nixpkgs.nixlore.dev>
-In-Reply-To: <529887@nixpkgs.nixlore.dev>
-References: <529887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] Firefox: 151.0.3 -> 151.0.4
+Date: Tue, 09 Jun 2026 13:44:26 +0000
+Message-ID: <529943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529887#issuecomment-4660385264
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529943
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello there, thank you for taking your time to contribute to nixpkgs.
-I do not want to let you down, but I already have a PR open, and I was going to update it to bump to `1.1.6` when I got home.
+Bot-based backport to `release-25.11`, triggered by a label in #529873.
 
-As the primary maintainer of this package I will handle this version bump myself. If you have any feedback and/or ideas on what could be improved, please, leave some feedback on my PR, but just blindly taking my PR changes and opening a new PR is unnecessary.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I'll update my own PR in a few minutes.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529943
+base-commit: 13b7c3975497b9b85bf30d354dbea31468a7df33
