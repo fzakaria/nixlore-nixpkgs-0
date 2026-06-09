@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] charls: 2.4.3 -> 2.4.4
-Date: Tue, 09 Jun 2026 02:23:49 +0000
-Message-ID: <529455.merged.1780971829@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 02:25:06 +0000
+Message-ID: <529455.c4655436677@nixpkgs.nixlore.dev>
 In-Reply-To: <529455@nixpkgs.nixlore.dev>
 References: <529455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529455#issuecomment-4655436677
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ea89ff69f570c228c6d5f0d18eae61ea5a27ef5.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-529455-to-release-25.11 origin/release-25.11
+cd .worktree/backport-529455-to-release-25.11
+git switch --create backport-529455-to-release-25.11
+git cherry-pick -x efa08470fb9d905ffac13ef22164ae67b4d2287d
+```
