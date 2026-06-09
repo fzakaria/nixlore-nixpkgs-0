@@ -1,17 +1,15 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.39.0 -> 0.39.3
-Date: Tue, 09 Jun 2026 12:05:22 +0000
-Message-ID: <529905.r4458335912@nixpkgs.nixlore.dev>
-In-Reply-To: <529905@nixpkgs.nixlore.dev>
-References: <529905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtop: 0.7.6 -> 0.7.7
+Date: Tue, 09 Jun 2026 12:05:31 +0000
+Message-ID: <529719.c4659529558@nixpkgs.nixlore.dev>
+In-Reply-To: <529719@nixpkgs.nixlore.dev>
+References: <529719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529905#pullrequestreview-4458335912
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529719#issuecomment-4659529558
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
