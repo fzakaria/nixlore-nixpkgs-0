@@ -1,247 +1,121 @@
 From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] openconnect{,_openssl}: migrate to by-name
-Date: Tue, 09 Jun 2026 01:25:04 +0000
-Message-ID: <529731.patch.1aa08524d628@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] apc-temp-fetch: migrate to by-name
+Date: Tue, 09 Jun 2026 01:25:05 +0000
+Message-ID: <529731.patch.2d839f48efe0@nixpkgs.nixlore.dev>
 In-Reply-To: <529731@nixpkgs.nixlore.dev>
 References: <529731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529731/commits/1aa08524d6282b64ffcef7e1aaa9b15aac748cb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529731/commits/2d839f48efe00f8a42b2b99a42e4c1378caa238a
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openconnect/package.nix       | 77 +++++++++++++++++++
- .../op/openconnect_openssl/package.nix        |  7 ++
- pkgs/tools/networking/openconnect/common.nix  | 74 ------------------
- pkgs/tools/networking/openconnect/default.nix | 22 ------
- pkgs/top-level/all-packages.nix               |  6 +-
- 5 files changed, 87 insertions(+), 99 deletions(-)
- create mode 100644 pkgs/by-name/op/openconnect/package.nix
- create mode 100644 pkgs/by-name/op/openconnect_openssl/package.nix
- delete mode 100644 pkgs/tools/networking/openconnect/common.nix
- delete mode 100644 pkgs/tools/networking/openconnect/default.nix
+ pkgs/by-name/ap/apc-temp-fetch/package.nix    | 36 ++++++++++++++++++
+ .../networking/apc-temp-fetch/default.nix     | 38 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 36 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/by-name/ap/apc-temp-fetch/package.nix
+ delete mode 100644 pkgs/tools/networking/apc-temp-fetch/default.nix
 
-diff --git a/pkgs/by-name/op/openconnect/package.nix b/pkgs/by-name/op/openconnect/package.nix
+diff --git a/pkgs/by-name/ap/apc-temp-fetch/package.nix b/pkgs/by-name/ap/apc-temp-fetch/package.nix
 new file mode 100644
-index 000000000000..ff4056cfc531
+index 000000000000..a1b4d2a48e5d
 --- /dev/null
-+++ b/pkgs/by-name/op/openconnect/package.nix
-@@ -0,0 +1,77 @@
++++ b/pkgs/by-name/ap/apc-temp-fetch/package.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  pkg-config,
-+  gnutls,
-+  p11-kit,
-+  openssl,
-+  useOpenSSL ? false,
-+  gmp,
-+  libxml2,
-+  stoken,
-+  zlib,
-+  pcsclite,
-+  vpnc-scripts,
-+  useDefaultExternalBrowser ?
-+    stdenv.hostPlatform.isLinux && stdenv.buildPlatform == stdenv.hostPlatform, # xdg-utils doesn't cross-compile
-+  xdg-utils,
-+  autoreconfHook,
++  python3Packages,
++  fetchPypi,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "openconnect";
-+  version = "9.12-unstable-2025-11-03";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "apc-temp-fetch";
++  version = "0.0.2";
++  pyproject = true;
 +
-+  src = fetchFromGitLab {
-+    owner = "openconnect";
-+    repo = "openconnect";
-+    rev = "0dcdff87db65daf692dc323732831391d595d98d";
-+    hash = "sha256-AvowUEDkXvR+QkhJbZU759fZjIqj/mO8HjP2Ka3lH1U=";
++  src = fetchPypi {
++    pname = "APC-Temp-fetch";
++    inherit (finalAttrs) version;
++    hash = "sha256-lXGj/xrOkdMMYvuyVVSCojjQlzISFUT14VTn//iOARo=";
 +  };
 +
-+  outputs = [
-+    "out"
-+    "dev"
++  build-system = with python3Packages; [
++    setuptools
 +  ];
 +
-+  configureFlags = [
-+    "--with-vpnc-script=${vpnc-scripts}/bin/vpnc-script"
-+    "--disable-nls"
-+    "--without-openssl-version-check"
++  dependencies = with python3Packages; [
++    requests
 +  ];
 +
-+  # Not finding iconv on Darwin
-+  env = {
-+    am_cv_func_iconv_works = "yes";
-+  };
-+
-+  buildInputs = [
-+    gmp
-+    libxml2
-+    stoken
-+    zlib
-+    (if useOpenSSL then openssl else gnutls)
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    p11-kit
-+    pcsclite
-+  ]
-+  ++ lib.optional useDefaultExternalBrowser xdg-utils;
-+  nativeBuildInputs = [
-+    pkg-config
-+    autoreconfHook
++  pythonImportsCheck = [
++    "APC_Temp_fetch"
 +  ];
 +
 +  meta = {
-+    description = "VPN Client for Cisco's AnyConnect SSL VPN";
-+    homepage = "https://www.infradead.org/openconnect/";
-+    license = lib.licenses.lgpl21Only;
-+    maintainers = with lib.maintainers; [
-+      tricktron
-+      pentane
-+    ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "openconnect";
++    description = "Unified temperature fetcher interface to several UPS network adapters";
++    homepage = "https://github.com/YZITE/APC_Temp_fetch";
++    license = lib.licenses.asl20;
++    maintainers = [ ];
 +  };
-+}
-diff --git a/pkgs/by-name/op/openconnect_openssl/package.nix b/pkgs/by-name/op/openconnect_openssl/package.nix
-new file mode 100644
-index 000000000000..42b85ff0fb1c
---- /dev/null
-+++ b/pkgs/by-name/op/openconnect_openssl/package.nix
-@@ -0,0 +1,7 @@
-+{
-+  openconnect,
-+}:
-+
-+openconnect.override {
-+  useOpenSSL = true;
-+}
-diff --git a/pkgs/tools/networking/openconnect/common.nix b/pkgs/tools/networking/openconnect/common.nix
++})
+diff --git a/pkgs/tools/networking/apc-temp-fetch/default.nix b/pkgs/tools/networking/apc-temp-fetch/default.nix
 deleted file mode 100644
-index b9ff4d68382e..000000000000
---- a/pkgs/tools/networking/openconnect/common.nix
+index 887421233df2..000000000000
+--- a/pkgs/tools/networking/apc-temp-fetch/default.nix
 +++ /dev/null
-@@ -1,74 +0,0 @@
--{
--  version,
--  src,
--}:
--
+@@ -1,38 +0,0 @@
 -{
 -  lib,
--  stdenv,
--  pkg-config,
--  gnutls,
--  p11-kit,
--  openssl,
--  useOpenSSL ? false,
--  gmp,
--  libxml2,
--  stoken,
--  zlib,
--  pcsclite,
--  vpnc-scripts,
--  useDefaultExternalBrowser ?
--    stdenv.hostPlatform.isLinux && stdenv.buildPlatform == stdenv.hostPlatform, # xdg-utils doesn't cross-compile
--  xdg-utils,
--  autoreconfHook,
+-  buildPythonApplication,
+-  fetchPypi,
+-  requests,
+-  setuptools,
 -}:
 -
--stdenv.mkDerivation {
--  pname = "openconnect";
--  inherit version src;
+-buildPythonApplication rec {
+-  pname = "apc-temp-fetch";
+-  version = "0.0.2";
+-  pyproject = true;
 -
--  outputs = [
--    "out"
--    "dev"
--  ];
--
--  configureFlags = [
--    "--with-vpnc-script=${vpnc-scripts}/bin/vpnc-script"
--    "--disable-nls"
--    "--without-openssl-version-check"
--  ];
--
--  # Not finding iconv on Darwin
--  env = {
--    am_cv_func_iconv_works = "yes";
+-  src = fetchPypi {
+-    pname = "APC-Temp-fetch";
+-    inherit version;
+-    hash = "sha256-lXGj/xrOkdMMYvuyVVSCojjQlzISFUT14VTn//iOARo=";
 -  };
 -
--  buildInputs = [
--    gmp
--    libxml2
--    stoken
--    zlib
--    (if useOpenSSL then openssl else gnutls)
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    p11-kit
--    pcsclite
--  ]
--  ++ lib.optional useDefaultExternalBrowser xdg-utils;
--  nativeBuildInputs = [
--    pkg-config
--    autoreconfHook
+-  build-system = [
+-    setuptools
+-  ];
+-
+-  dependencies = [
+-    requests
+-  ];
+-
+-  pythonImportsCheck = [
+-    "APC_Temp_fetch"
 -  ];
 -
 -  meta = {
--    description = "VPN Client for Cisco's AnyConnect SSL VPN";
--    homepage = "https://www.infradead.org/openconnect/";
--    license = lib.licenses.lgpl21Only;
--    maintainers = with lib.maintainers; [
--      tricktron
--      pentane
--    ];
--    platforms = lib.platforms.unix;
--    mainProgram = "openconnect";
--  };
--}
-diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
-deleted file mode 100644
-index 80409477f9bf..000000000000
---- a/pkgs/tools/networking/openconnect/default.nix
-+++ /dev/null
-@@ -1,22 +0,0 @@
--{
--  callPackage,
--  fetchFromGitLab,
--}:
--let
--  common = opts: callPackage (import ./common.nix opts) { };
--in
--rec {
--  openconnect = common {
--    version = "9.12-unstable-2025-11-03";
--    src = fetchFromGitLab {
--      owner = "openconnect";
--      repo = "openconnect";
--      rev = "0dcdff87db65daf692dc323732831391d595d98d";
--      hash = "sha256-AvowUEDkXvR+QkhJbZU759fZjIqj/mO8HjP2Ka3lH1U=";
--    };
--  };
--
--  openconnect_openssl = openconnect.override {
--    useOpenSSL = true;
+-    description = "Unified temperature fetcher interface to several UPS network adapters";
+-    homepage = "https://github.com/YZITE/APC_Temp_fetch";
+-    license = lib.licenses.asl20;
+-    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a1698fcfed5a..56834e3bd07d 100644
+index 56834e3bd07d..6c0c1ace4016 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3114,9 +3114,9 @@ with pkgs;
-   voxtype-vulkan = callPackage ../by-name/vo/voxtype/package.nix { vulkanSupport = true; };
-   voxtype-onnx = callPackage ../by-name/vo/voxtype/package.nix { onnxSupport = true; };
+@@ -1810,8 +1810,6 @@ with pkgs;
+     util-linux = util-linuxMinimal;
+   };
  
--  openconnectPackages = callPackage ../tools/networking/openconnect { };
+-  apc-temp-fetch = with python3.pkgs; callPackage ../tools/networking/apc-temp-fetch { };
 -
--  inherit (openconnectPackages) openconnect openconnect_openssl;
-+  openconnectPackages = {
-+    inherit openconnect openconnect_openssl;
-+  };
- 
-   buildWasmBindgenCli = callPackage ../build-support/wasm-bindgen-cli { };
- 
+   asciidoc-full = asciidoc.override {
+     enableStandardFeatures = true;
+   };
