@@ -1,17 +1,17 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gdbgui: modernize and migrate to pyproject
-Date: Tue, 09 Jun 2026 10:09:09 +0000
-Message-ID: <526789.r4457577899@nixpkgs.nixlore.dev>
-In-Reply-To: <526789@nixpkgs.nixlore.dev>
-References: <526789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-source: remove unused patches
+Date: Tue, 09 Jun 2026 11:21:46 +0000
+Message-ID: <526888.r4458056539@nixpkgs.nixlore.dev>
+In-Reply-To: <526888@nixpkgs.nixlore.dev>
+References: <526888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526789#pullrequestreview-4457577899
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526888#pullrequestreview-4458056539
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jollheef <jollheef@users.noreply.github.com>
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
