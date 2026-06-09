@@ -1,41 +1,17 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flake-checker: 0.2.11 -> 0.2.13
-Date: Tue, 09 Jun 2026 00:59:57 +0000
-Message-ID: <525396.c4654986933@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jun 2026 00:59:58 +0000
+Message-ID: <525396.r4454454307@nixpkgs.nixlore.dev>
 In-Reply-To: <525396@nixpkgs.nixlore.dev>
 References: <525396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525396#issuecomment-4654986933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525396#pullrequestreview-4454454307
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 525396`
-Commit: `de136dee27cc7730076bd08179caf6faadd76b3a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- flake-checker
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- flake-checker
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- flake-checker
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
