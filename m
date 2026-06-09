@@ -1,109 +1,105 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beamPackages.elixir-ls: 0.30.0 -> 0.31.0
-Date: Tue, 09 Jun 2026 17:13:53 +0000
-Message-ID: <530011.patch.beeb8159dc4f@nixpkgs.nixlore.dev>
-In-Reply-To: <530011@nixpkgs.nixlore.dev>
-References: <530011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openocd-adi: 0.12.0-1.3.1-1 -> 0.12.0-1.3.1-2
+Date: Tue, 09 Jun 2026 17:14:02 +0000
+Message-ID: <529942.rc3382526988@nixpkgs.nixlore.dev>
+In-Reply-To: <529942.rc3382303907@nixpkgs.nixlore.dev>
+References: <529942@nixpkgs.nixlore.dev> <529942.rc3382303907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530011/commits/beeb8159dc4f4750262ef52cd25af08cc9c86cb2
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529942#discussion_r3382526988
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/elixir-lsp/elixir-ls/releases/tag/v0.31.0
----
- .../beam-modules/elixir-ls/default.nix        |  4 +--
- .../beam-modules/elixir-ls/launch.sh.patch    | 25 +++++++++++--------
- 2 files changed, 17 insertions(+), 12 deletions(-)
+> diff --git a/pkgs/by-name/op/openocd-adi/package.nix b/pkgs/by-name/op/openocd-adi/package.nix
+> @@ -7,12 +7,12 @@
+> [...]
+> -  version = "0.12.0-1.3.1-1";
+> +  version = "0.12.0-1.3.1-2";
+>    src = fetchFromGitHub {
+>      owner = "analogdevicesinc";
+>      repo = "openocd";
+> -    tag = "0.12.0-1.3.1-1";
+> -    hash = "sha256-e25mAxUmbF/hZC+aWRMt9HdwKY0FClNrZXwP3888Z9A=";
+> +    tag = "0.12.0-1.3.1-2";
 
-diff --git a/pkgs/development/beam-modules/elixir-ls/default.nix b/pkgs/development/beam-modules/elixir-ls/default.nix
-index 067c907e31cc..0a1c6b294dfc 100644
---- a/pkgs/development/beam-modules/elixir-ls/default.nix
-+++ b/pkgs/development/beam-modules/elixir-ls/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elixir-ls";
--  version = "0.30.0";
-+  version = "0.31.0";
- 
+Here's my console :)
+
+```console
+$ git diff
+diff --git a/pkgs/by-name/op/openocd-adi/package.nix b/pkgs/by-name/op/openocd-adi/package.nix
+index 018d9552e39c..4d6fc9500db6 100644
+--- a/pkgs/by-name/op/openocd-adi/package.nix
++++ b/pkgs/by-name/op/openocd-adi/package.nix
+@@ -11,8 +11,8 @@ openocd.overrideAttrs (old: {
    src = fetchFromGitHub {
-     owner = "elixir-lsp";
-     repo = "elixir-ls";
-     rev = "v${version}";
--    hash = "sha256-GtkFuof60cOTlHuhcwCnIVtGx6KlHrcazTa/UjAIGAQ=";
-+    hash = "sha256-AKJJyQUCZSsFpqVPtwL7+arCOzDC0251MwooEM8JFM4=";
-   };
- 
-   patches = [
-diff --git a/pkgs/development/beam-modules/elixir-ls/launch.sh.patch b/pkgs/development/beam-modules/elixir-ls/launch.sh.patch
-index 59f12bbccbf7..b1dbb3356764 100644
---- a/pkgs/development/beam-modules/elixir-ls/launch.sh.patch
-+++ b/pkgs/development/beam-modules/elixir-ls/launch.sh.patch
-@@ -1,8 +1,8 @@
- diff --git c/scripts/launch.sh w/scripts/launch.sh
--index 524f2294..bbea062d 100755
-+index d5247535..bbea062d 100755
- --- c/scripts/launch.sh
- +++ w/scripts/launch.sh
--@@ -1,114 +1,4 @@
-+@@ -1,119 +1,4 @@
- -#!/bin/sh
- -# Actual launcher. This does the hard work of figuring out the best way
- -# to launch the language server or the debug adapter.
-@@ -98,7 +98,12 @@ index 524f2294..bbea062d 100755
- -        # Look for mise executable
- -        if command -v mise >/dev/null 2>&1; then
- -            >&2 echo "mise executable found at $(command -v mise), activating"
---            eval "$($(command -v mise) env -s "$preferred_shell")"
-+-            # mise env does not support all shells (e.g. nushell); fall back to bash
-+-            case "$preferred_shell" in
-+-              bash|zsh|fish|elvish|xonsh|pwsh) mise_shell="$preferred_shell" ;;
-+-              *) mise_shell="bash" ;;
-+-            esac
-+-            eval "$($(command -v mise) env -s "$mise_shell")"
- -            export_stdlib_path "mise which elixir"
- -        else
- -            >&2 echo "mise not found"
-@@ -115,13 +120,13 @@ index 524f2294..bbea062d 100755
- -    fi
- -fi
- +#!/usr/bin/env bash
-- 
-+
-  # In case that people want to tweak the path, which Elixir to use, or
-  # whatever prior to launching the language server or the debug adapter, we
--@@ -127,12 +17,8 @@ fi
-+@@ -132,12 +17,8 @@ fi
-  # script so we can correctly configure the Erlang library path to
-  # include the local .ez files, and then do what we were asked to do.
-- 
-+
- -if [ -z "${ELS_INSTALL_PREFIX}" ]; then
- -  SCRIPT=$(readlink_f "$0")
- -  SCRIPTPATH=$(dirname "$SCRIPT")
-@@ -130,18 +135,18 @@ index 524f2294..bbea062d 100755
- -fi
- +SCRIPT=$(readlink -f "$0")
- +SCRIPTPATH=$(dirname "$SCRIPT")/../scripts
-- 
-+
-  # Unset MIX_OS_DEPS_COMPILE_PARTITION_COUNT as it pollutes stdout
-  # breaking LSP protocol. See https://github.com/elixir-lsp/elixir-ls/issues/1195
--@@ -141,19 +27,16 @@ unset MIX_OS_DEPS_COMPILE_PARTITION_COUNT
-+@@ -146,19 +27,16 @@ unset MIX_OS_DEPS_COMPILE_PARTITION_COUNT
-  export MIX_ENV=prod
-  # Mix.install prints to stdout and reads from stdin
-  # we need to make sure it doesn't interfere with LSP/DAP
- -echo "" | elixir "$SCRIPTPATH/quiet_install.exs" >/dev/null || exit 1
- +echo "" | @elixir@/bin/elixir "$SCRIPTPATH/quiet_install.exs" >/dev/null || exit 1
-- 
-+
-  default_erl_opts="-kernel standard_io_encoding latin1 +sbwt none +sbwtdcpu none +sbwtdio none"
-- 
-+
- -if [ "$preferred_shell" = "bash" ]; then
- -  . "$dirname/exec.bash"
- -elif [ "$preferred_shell" = "zsh" ]; then
+     owner = "analogdevicesinc";
+     repo = "openocd";
+-    tag = "0.12.0-1.3.1-1";
+-    hash = "sha256-e25mAxUmbF/hZC+aWRMt9HdwKY0FClNrZXwP3888Z9A=";
++    tag = openocd.version;
++    hash = "sha256-MqpVZN6+kcu1bspwcCDOnydQ5tC+MtO4D35KmQFRm1o=";
+```
+
+```console
+$ nix-build --attr pkgs.openocd-adi
+these 2 derivations will be built:
+  /nix/store/pknjk0azy4j975k6rani02zvh5jip8z9-source.drv
+  /nix/store/mqns3vw3chdw732q2lhhhndzip1r07jx-openocd-adi-0.12.0-1.3.1-1.drv
+building '/nix/store/pknjk0azy4j975k6rani02zvh5jip8z9-source.drv'...
+structuredAttrs is enabled
+
+trying https://github.com/analogdevicesinc/openocd/archive/refs/tags/0.12.0.tar.gz
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+curl: (22) The requested URL returned error: 404
+Warning: Problem (retrying all errors). Retrying in 1 second. 3 retries left.
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+curl: (22) The requested URL returned error: 404
+Warning: Problem (retrying all errors). Retrying in 2 seconds. 2 retries left.
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+curl: (22) The requested URL returned error: 404
+Warning: Problem (retrying all errors). Retrying in 4 seconds. 1 retry left.
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+curl: (22) The requested URL returned error: 404
+error: cannot download source from any mirror
+error: Cannot build '/nix/store/pknjk0azy4j975k6rani02zvh5jip8z9-source.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/6znh1x2ajwmqg0b8hv2h2ps2rr1h8qiv-source
+       Last 21 log lines:
+       > structuredAttrs is enabled
+       >
+       > trying https://github.com/analogdevicesinc/openocd/archive/refs/tags/0.12.0.tar.gz
+       >   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+       >                                  Dload  Upload  Total   Spent   Left   Speed
+       >   0      0   0      0   0      0      0      0                              0
+       >   0      0   0      0   0      0      0      0                              0
+       > curl: (22) The requested URL returned error: 404
+       > Warning: Problem (retrying all errors). Retrying in 1 second. 3 retries left.
+       >   0      0   0      0   0      0      0      0                              0
+       >   0      0   0      0   0      0      0      0                              0
+       > curl: (22) The requested URL returned error: 404
+       > Warning: Problem (retrying all errors). Retrying in 2 seconds. 2 retries left.
+       >   0      0   0      0   0      0      0      0                              0
+       >   0      0   0      0   0      0      0      0                              0
+       > curl: (22) The requested URL returned error: 404
+       > Warning: Problem (retrying all errors). Retrying in 4 seconds. 1 retry left.
+       >   0      0   0      0   0      0      0      0                              0
+       >   0      0   0      0   0      0      0      0                              0
+       > curl: (22) The requested URL returned error: 404
+       > error: cannot download source from any mirror
+       For full logs, run:
+         nix-store -l /nix/store/pknjk0azy4j975k6rani02zvh5jip8z9-source.drv
+error: Cannot build '/nix/store/mqns3vw3chdw732q2lhhhndzip1r07jx-openocd-adi-0.12.0-1.3.1-1.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/v1k4l0xngiphqk0n4gr69vag3ipa7wyk-openocd-adi-0.12.0-1.3.1-1
+error: Build failed due to failed dependency
+```
