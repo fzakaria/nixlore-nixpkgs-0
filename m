@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ratatouille-lv2: init at 0.9.11
-Date: Tue, 09 Jun 2026 01:05:47 +0000
-Message-ID: <526514.c4655019989@nixpkgs.nixlore.dev>
-In-Reply-To: <526514@nixpkgs.nixlore.dev>
-References: <526514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] update nixos/hardware.fw-fanctrl + package fw-fanctrl
+Date: Tue, 09 Jun 2026 01:11:57 +0000
+Message-ID: <526318.c4655051258@nixpkgs.nixlore.dev>
+In-Reply-To: <526318@nixpkgs.nixlore.dev>
+References: <526318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526514#issuecomment-4655019989
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526318#issuecomment-4655051258
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7047
+```
+┃ 
+┃        error: A definition for option `systemd.services.fw-fanctrl-sleep.after' is not of type `list of string matching the pattern [a-zA-Z0-9@%:_.\\-]+[.](service|socket|device|m…
+┃        - In `/nix/store/n0fzlnx9f8mw6xddkf3yvviz95hz499y-nixpkgs-patched/nixos/modules/hardware/fw-fanctrl.nix': "fw-fanctrl.service"
+```
