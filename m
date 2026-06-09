@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pimvh" <pimvh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flightgear: 2024.1.6-rc1 -> 2024.1.6
-Date: Tue, 09 Jun 2026 12:36:16 +0000
-Message-ID: <529914.patch.b6d7e7527869@nixpkgs.nixlore.dev>
-In-Reply-To: <529914@nixpkgs.nixlore.dev>
-References: <529914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix: remove allowAliases from python interpreter
+Date: Tue, 09 Jun 2026 12:37:58 +0000
+Message-ID: <529915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529914/commits/b6d7e7527869ef45a3eceaa2f6be535a57fe4658
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529915
+X-GitHub-Login: pimvh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flightgear/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When attempting to build the latest unstable I am hitting:
+```
+ error: attribute 'allowAliases' missing
+ at «https://releases.nixos.org/nixos/unstable/nixos-26.11pre1011622.a799d3e3886d/nixexprs.tar.xz?narHash=sha256-G5B1h4sOH4DN/RZ85xYi6zPm2MHdOrNMeUmMslZ28Qs%3D»/pkgs/development/interpreters/python/default.nix:213:24:
+```
+Reviewing the docs at [nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#opt-allowAliases), it says:
 
-diff --git a/pkgs/by-name/fl/flightgear/package.nix b/pkgs/by-name/fl/flightgear/package.nix
-index cec1a8b4e162..54b5589bb7dc 100644
---- a/pkgs/by-name/fl/flightgear/package.nix
-+++ b/pkgs/by-name/fl/flightgear/package.nix
-@@ -39,13 +39,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flightgear";
--  version = "2024.1.6-rc1";
-+  version = "2024.1.6";
- 
-   src = fetchFromGitLab {
-     owner = "flightgear";
-     repo = "flightgear";
-     tag = finalAttrs.version;
--    hash = "sha256-YYWDLCZ+2g4sWrSZJ+EvFCPH/IIYWD0wKzcslqw9VSs=";
-+    hash = "sha256-unYP8q7IvNwjLHTmm/38gauCPxr3+ZFcsD5rY6BEzno=";
-   };
- 
-   nativeBuildInputs = [
+Nixpkgs should not depend on aliases in its internal code
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529915
+base-commit: 8acd72a724dce01750d7fee98ffd5a1783521fbe
