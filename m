@@ -1,114 +1,48 @@
-From: "tuhana" <tuhana.cat+git@gmail.com>
+From: "ARizzo35" <ARizzo35@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] impactor: init at 2.5.0
-Date: Tue, 09 Jun 2026 19:38:40 +0000
-Message-ID: <530056.patch.c7431c14ae15@nixpkgs.nixlore.dev>
-In-Reply-To: <530056@nixpkgs.nixlore.dev>
-References: <530056@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] [Backport release-26.05] zenoh: 1.4.0 -> 1.9.0
+Date: Tue, 09 Jun 2026 19:43:04 +0000
+Message-ID: <530057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530056/commits/c7431c14ae15d1aef9e1c337bdb8dce2fada1107
-X-GitHub-Login: catuhana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530057
+X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 4.8)
----
- pkgs/by-name/im/impactor/package.nix | 88 ++++++++++++++++++++++++++++
- 1 file changed, 88 insertions(+)
- create mode 100644 pkgs/by-name/im/impactor/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/im/impactor/package.nix b/pkgs/by-name/im/impactor/package.nix
-new file mode 100644
-index 000000000000..d1e1763a3300
---- /dev/null
-+++ b/pkgs/by-name/im/impactor/package.nix
-@@ -0,0 +1,88 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  copyDesktopItems,
-+  gtk3,
-+  libayatana-appindicator,
-+  libxkbcommon,
-+  vulkan-loader,
-+  wayland,
-+  libx11,
-+  libxcursor,
-+  libxi,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "impactor";
-+  version = "2.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "claration";
-+    repo = "Impactor";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-yFdLgUyh5qEEV+m0sNTgmevVMzaNbgYU/v5YdXZePk4=";
-+  };
-+
-+  __structuredAttrs = true;
-+
-+  cargoHash = "sha256-cLq1W8yqwKvyUksOlI8Gkt36zu1i7MYJzLcxXvyAjsU=";
-+  cargoBuildFlags = [
-+    "--package=plumeimpactor"
-+    "--package=plumesign"
-+  ];
-+
-+  # The only tests in the workspace live in the vendored forks under
-+  # `3rdparty/` and require network access.
-+  doCheck = false;
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    gtk3
-+
-+    libx11
-+    libxcursor
-+    libxi
-+  ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    copyDesktopItems
-+  ];
-+
-+  desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
-+    "${finalAttrs.src}/package/linux/dev.khcrysalis.PlumeImpactor.desktop"
-+  ];
-+
-+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    mkdir -p $out/share
-+    cp -r package/linux/icons $out/share/
-+  '';
-+
-+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    patchelf $out/bin/plumeimpactor \
-+      --add-rpath ${
-+        lib.makeLibraryPath [
-+          vulkan-loader
-+          wayland
-+          libxkbcommon
-+          libayatana-appindicator
-+        ]
-+      }
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Feature-rich iOS/tvOS sideloading application";
-+    homepage = "https://impactor.claration.dev";
-+    changelog = "https://github.com/claration/Impactor/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      mit
-+      bsd3
-+    ];
-+    maintainers = with lib.maintainers; [ tuhana ];
-+    mainProgram = "plumeimpactor";
-+  };
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530057
+base-commit: 374fa933f59284f3f0f68c60aee7ec94ecf3a67e
