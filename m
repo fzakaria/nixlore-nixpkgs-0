@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] rime-ice: 2026.03.26 -> 2026.06.03
-Date: Tue, 09 Jun 2026 05:07:05 +0000
-Message-ID: <529770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rime-ice: 2026.03.26 -> 2026.06.03
+Date: Tue, 09 Jun 2026 05:07:06 +0000
+Message-ID: <529770.patch.9da37b015728@nixpkgs.nixlore.dev>
+In-Reply-To: <529770@nixpkgs.nixlore.dev>
+References: <529770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529770/commits/9da37b015728b5e72c6d0a52d66cfbe0f9156e8c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529350.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 285848d98f11196a2269790543424b26eef63165)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529770
-base-commit: 90a9171e0bffbcaefd345f5ccb3a40868f470d07
+ pkgs/by-name/ri/rime-ice/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ri/rime-ice/package.nix b/pkgs/by-name/ri/rime-ice/package.nix
+index f8f0238da9e9..f49f25998a33 100644
+--- a/pkgs/by-name/ri/rime-ice/package.nix
++++ b/pkgs/by-name/ri/rime-ice/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "rime-ice";
+-  version = "2026.03.26";
++  version = "2026.06.03";
+ 
+   src = fetchFromGitHub {
+     owner = "iDvel";
+     repo = "rime-ice";
+     tag = finalAttrs.version;
+-    hash = "sha256-hRtA1cYAQm7M+dPSThedqKogr8YMkP9WQFEZw5pdCbU=";
++    hash = "sha256-MHPvFGdCnmHtgPqLkV+JJ3LHjcDeIs5yqexmHnWgRIc=";
+   };
+ 
+   installPhase = ''
