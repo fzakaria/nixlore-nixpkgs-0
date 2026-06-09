@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] losange: init at 0.10.1
-Date: Tue, 09 Jun 2026 20:20:21 +0000
-Message-ID: <526191.c4663671507@nixpkgs.nixlore.dev>
-In-Reply-To: <526191@nixpkgs.nixlore.dev>
-References: <526191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dovecot: place globals first in rendered config
+Date: Tue, 09 Jun 2026 20:58:41 +0000
+Message-ID: <526068.c4663963427@nixpkgs.nixlore.dev>
+In-Reply-To: <526068@nixpkgs.nixlore.dev>
+References: <526068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526191#issuecomment-4663671507
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526068#issuecomment-4663963427
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #530068
+ok that one was easier... btw, what's your opinion on backporting this to 26.05 @dblsaiko? imo this is a fix to the nix-to-doveconf parser and would be nice to backport it
