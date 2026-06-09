@@ -1,27 +1,19 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] various: migrate to by-name
-Date: Tue, 09 Jun 2026 14:37:29 +0000
-Message-ID: <529731.rc3381500025@nixpkgs.nixlore.dev>
-In-Reply-To: <529731.rc3381075722@nixpkgs.nixlore.dev>
-References: <529731@nixpkgs.nixlore.dev> <529731.rc3381075722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cmigemo: migrate to pyproject
+Date: Tue, 09 Jun 2026 14:37:40 +0000
+Message-ID: <529735.r4459670851@nixpkgs.nixlore.dev>
+In-Reply-To: <529735@nixpkgs.nixlore.dev>
+References: <529735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529731#discussion_r3381500025
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529735#pullrequestreview-4459670851
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kn/knock/package.nix b/pkgs/by-name/kn/knock/package.nix
-> @@ -5,14 +5,16 @@
-> [...]
->  }:
->  
-> -buildGoModule rec {
-> +buildGoModule (finalAttrs: {
->    pname = "knock";
->    version = "0.0.2";
->  
-> +  __structuredAttrs = true;
+Approved.
 
-Ah, makes sense
+LGTM
+
+Reviewed-by: illustris <illustris@users.noreply.github.com>
