@@ -1,35 +1,67 @@
 From: "Elliot Berman" <eberman@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add elliotberman
-Date: Tue, 09 Jun 2026 20:52:23 +0000
-Message-ID: <530077.patch.c3a318719b7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages: uefi-firmware-parser: 1.13 -> 1.16, updateScript, and maintainer
+Date: Tue, 09 Jun 2026 20:52:24 +0000
+Message-ID: <530077.patch.8cfc80fe4966@nixpkgs.nixlore.dev>
 In-Reply-To: <530077@nixpkgs.nixlore.dev>
 References: <530077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530077/commits/c3a318719b7dbedc78f1f44f311225cae6aca66f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530077/commits/8cfc80fe49663fc03e2927f44d938edf41ad6a93
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5af39d45df6b56858289a58fdee1235695bc3c2)
----
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Uprev uefi-firmware-parser to 1.16, add automatic updateScript, and
+myself as maintainer.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0ffb3f3bd9ae..3e997fda83f5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7919,6 +7919,11 @@
-     githubId = 18375468;
-     name = "Elliot Xu";
+(cherry picked from commit 2854ca9ce029fd7d3a7113ea740e2a78f9746ff2)
+---
+ .../python-modules/uefi-firmware-parser/default.nix      | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uefi-firmware-parser/default.nix b/pkgs/development/python-modules/uefi-firmware-parser/default.nix
+index ed7946baf952..031880430d35 100644
+--- a/pkgs/development/python-modules/uefi-firmware-parser/default.nix
++++ b/pkgs/development/python-modules/uefi-firmware-parser/default.nix
+@@ -2,20 +2,21 @@
+   fetchFromGitHub,
+   lib,
+   buildPythonPackage,
++  nix-update-script,
+   setuptools,
+   wheel,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "uefi-firmware-parser";
+-  version = "1.13";
++  version = "1.16";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "theopolis";
+     repo = "uefi-firmware-parser";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Yiw9idmvSpx4CcVrXHznR8vK/xl7DTL+L7k4Nvql2B8=";
++    hash = "sha256-2vYTOC7cOiQXPMhYM+hqmFyCJeXCkx6RSxgaTIZqbds=";
    };
-+  elliotberman = {
-+    name = "Elliot Berman";
-+    github = "elliotberman";
-+    githubId = 210410075;
-+  };
-   elliottslaughter = {
-     name = "Elliott Slaughter";
-     email = "elliottslaughter@gmail.com";
+ 
+   build-system = [
+@@ -27,13 +28,15 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "uefi_firmware" ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Tool for parsing, extracting, and recreating UEFI firmware volumes";
+     homepage = "https://github.com/theopolis/uefi-firmware-parser";
+     changelog = "https://github.com/theopolis/uefi-firmware-parser/releases/tag/${finalAttrs.src.rev}";
+     license = lib.licenses.mit;
+     mainProgram = "uefi-firmware-parser";
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.elliotberman ];
+     platforms = lib.platforms.unix;
+   };
+ })
