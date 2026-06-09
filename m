@@ -1,15 +1,29 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] podman-desktop: disable pnpm auto-bump & derive `.desktop` entry
-Date: Tue, 09 Jun 2026 15:20:57 +0000
-Message-ID: <527041.c4661266844@nixpkgs.nixlore.dev>
-In-Reply-To: <527041@nixpkgs.nixlore.dev>
-References: <527041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nmap: fix static build
+Date: Tue, 09 Jun 2026 16:25:04 +0000
+Message-ID: <526970.rc3382234598@nixpkgs.nixlore.dev>
+In-Reply-To: <526970.patch.8b41c4f05570@nixpkgs.nixlore.dev>
+References: <526970@nixpkgs.nixlore.dev> <526970.patch.8b41c4f05570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527041#issuecomment-4661266844
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526970#discussion_r3382234598
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@booxter you should call the bot when you get the time, I forgot that I was removed as a maintainer on this one 😂
+> diff --git a/pkgs/by-name/nm/nmap/package.nix b/pkgs/by-name/nm/nmap/package.nix
+> @@ -53,11 +54,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      pcre2
+> -    liblinear
+>      libssh2
+>      libpcap
+>      openssl
+>      zlib
+> +  ]
+> +  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform liblinear) [
+
+```suggestion
+  ++ lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
+```
