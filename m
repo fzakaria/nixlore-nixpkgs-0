@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-duco-connectivity: init at 0.5.0
-Date: Tue, 09 Jun 2026 11:12:28 +0000
-Message-ID: <529012.merged.1781003548@nixpkgs.nixlore.dev>
-In-Reply-To: <529012@nixpkgs.nixlore.dev>
-References: <529012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 29.5.2 -> 29.5.3
+Date: Tue, 09 Jun 2026 14:08:26 +0000
+Message-ID: <528980.c4660612063@nixpkgs.nixlore.dev>
+In-Reply-To: <528980@nixpkgs.nixlore.dev>
+References: <528980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529012
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528980#issuecomment-4660612063
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc6ffd79e343351138cf9351987e15a4b9e45488.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528980 --package nixosTests.docker`
+Commit: `7e63a2e0093abd596c1033585533a1cba6c49b56`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.docker
