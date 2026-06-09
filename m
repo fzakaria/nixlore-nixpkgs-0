@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] anytype: 0.54.11 -> 0.55.5
-Date: Tue, 09 Jun 2026 11:56:00 +0000
-Message-ID: <529896.merged.1781006160@nixpkgs.nixlore.dev>
-In-Reply-To: <529896@nixpkgs.nixlore.dev>
-References: <529896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rns: 1.3.4 -> 1.3.5
+Date: Tue, 09 Jun 2026 11:57:00 +0000
+Message-ID: <529845.c4659469174@nixpkgs.nixlore.dev>
+In-Reply-To: <529845@nixpkgs.nixlore.dev>
+References: <529845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529896
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529845#issuecomment-4659469174
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e2b7c43fc9f7af5d6bc4f7bcc18684e90f3404f7.
+Maintain away. The author of RNS has stated that the github releases won't be happening for much longer, so sticking with pip is probably the way to go, alternatively I have a http mirror that pulls from rns: deftly.net/dist - it has the signatures so files can be verified (this is what we use in openbsd's ports).
