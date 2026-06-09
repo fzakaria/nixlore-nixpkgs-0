@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.11] nixos/swap: please shellcheck
-Date: Mon, 08 Jun 2026 22:08:46 +0000
-Message-ID: <521734.c4653977273@nixpkgs.nixlore.dev>
-In-Reply-To: <521734@nixpkgs.nixlore.dev>
-References: <521734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunshine: 2025.924.154138 -> 2026.516.143833
+Date: Tue, 09 Jun 2026 08:37:19 +0000
+Message-ID: <521906.c4657930983@nixpkgs.nixlore.dev>
+In-Reply-To: <521906@nixpkgs.nixlore.dev>
+References: <521906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521734#issuecomment-4653977273
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521906#issuecomment-4657930983
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7045
+@devusb Thanks for appreciating it :-)
