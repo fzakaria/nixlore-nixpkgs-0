@@ -1,54 +1,38 @@
-From: "Amir-Hossein-Azimi" <Amir-Hossein-Azimi@users.noreply.github.com>
+From: "Amir-Hossein-Azimi" <amhoaz111@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] throne: update to 1.1.6
-Date: Tue, 09 Jun 2026 11:16:36 +0000
-Message-ID: <529887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] throne: 1.1.2 -> 1.1.6
+Date: Tue, 09 Jun 2026 11:16:37 +0000
+Message-ID: <529887.patch.781dca4772fb@nixpkgs.nixlore.dev>
+In-Reply-To: <529887@nixpkgs.nixlore.dev>
+References: <529887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529887/commits/781dca4772fbe4e3261802a3302bbb3e2725281c
 X-GitHub-Login: Amir-Hossein-Azimi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream moved the location of `srslist.h` to an external branch (`rule-set`), which caused the previous derivation to fail during compilation. 
-
-This PR:
-- Updates `throne` to version 1.1.6.
-- Updates the `throne-srslist` source URL and fixed-output hash to point to the correct upstream location.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-  - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/529887
-base-commit: 39f17b98c75ca36c2c89e5373b605cb502a7e23a
+ pkgs/by-name/th/throne/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/th/throne/package.nix b/pkgs/by-name/th/throne/package.nix
+index d0266acdfa56..7ae7926b8f06 100644
+--- a/pkgs/by-name/th/throne/package.nix
++++ b/pkgs/by-name/th/throne/package.nix
+@@ -26,13 +26,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "throne";
+-  version = "1.1.2";
++  version = "1.1.6";
+ 
+   src = fetchFromGitHub {
+     owner = "throneproj";
+     repo = "Throne";
+     tag = finalAttrs.version;
+-    hash = "sha256-gtbGKyEOTq+1IP7v4ZhVVohGQFlDtP7NbbhyFD2rCnA=";
++    hash = "sha256-qzQWUG4pAnNAtF/FmboNvj/XULCn+ww2ImG/d5DbR5w=";
+   };
+ 
+   strictDeps = true;
