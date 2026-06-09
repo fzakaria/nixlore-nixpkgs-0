@@ -1,49 +1,52 @@
-From: "singhc7" <singhc7@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] filezilla: 3.70.5 -> 3.70.6, fzssh: 1.2.1 -> 1.3.0, libfilezilla: 0.55.5 -> 0.56.1
-Date: Tue, 09 Jun 2026 18:32:59 +0000
-Message-ID: <530033.c4662829093@nixpkgs.nixlore.dev>
-In-Reply-To: <530033@nixpkgs.nixlore.dev>
-References: <530033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyg-lib: init at 0.7.0
+Date: Tue, 09 Jun 2026 18:33:54 +0000
+Message-ID: <530022.c4662838124@nixpkgs.nixlore.dev>
+In-Reply-To: <530022@nixpkgs.nixlore.dev>
+References: <530022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530033#issuecomment-4662829093
-X-GitHub-Login: singhc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530022#issuecomment-4662838124
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 530033`
-Commit: [`814742ec13aad8673c9d6894302e13471ea859d1`](https://github.com/NixOS/nixpkgs/commit/814742ec13aad8673c9d6894302e13471ea859d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/814742ec13aad8673c9d6894302e13471ea859d1..pull/530033/head))
-Merge: [`aec3e7f6f770b05d495c20aa181bc54db40dddc3`](https://github.com/NixOS/nixpkgs/commit/aec3e7f6f770b05d495c20aa181bc54db40dddc3)
-
-Logs: https://github.com/singhc7/nixpkgs-review-gha/actions/runs/27226844248
+Command: `nixpkgs-review pr 530022`
+Commit: `4347f5d54b9bc16dffbfd79218ed3b0ec77ec9a7`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- filezilla
-- fzssh
-- libfilezilla
+- python313Packages.pyg-lib
+- python314Packages.pyg-lib
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- filezilla
-- fzssh
-- libfilezilla
+- python313Packages.pyg-lib
+- python314Packages.pyg-lib
 
 ---
 ### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pyg-lib
+- python314Packages.pyg-lib
 
 ---
 ### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pyg-lib
+- python314Packages.pyg-lib
