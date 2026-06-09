@@ -1,12 +1,12 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] mldonkey: switch to finalAttrs, use structuredAttrs, move attribute out of top-level
-Date: Tue, 09 Jun 2026 00:30:16 +0000
-Message-ID: <529715.patch.6cde0df730fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] mldonkey: migrate to by-name
+Date: Tue, 09 Jun 2026 00:30:17 +0000
+Message-ID: <529715.patch.fc9396cd548e@nixpkgs.nixlore.dev>
 In-Reply-To: <529715@nixpkgs.nixlore.dev>
 References: <529715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/6cde0df730fc8e89f261617263b07726076d4c24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529715/commits/fc9396cd548ead282dcd4d5596ebbbf6eec5c236
 X-GitHub-Login: W1Z44RD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,66 +14,233 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Cursor Composer 2.5
 ---
- .../applications/networking/p2p/mldonkey/default.nix | 12 ++++++++----
- pkgs/top-level/all-packages.nix                      |  4 +---
- 2 files changed, 9 insertions(+), 7 deletions(-)
+ .../networking/p2p/mldonkey/default.nix       | 77 -------------------
+ .../p2p/mldonkey/gettext-0.25.patch           | 14 ----
+ pkgs/by-name/ml/mldonkey/gettext-0.25.patch   | 14 ++++
+ pkgs/by-name/ml/mldonkey/package.nix          | 77 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 91 insertions(+), 93 deletions(-)
+ delete mode 100644 pkgs/applications/networking/p2p/mldonkey/default.nix
+ delete mode 100644 pkgs/applications/networking/p2p/mldonkey/gettext-0.25.patch
+ create mode 100644 pkgs/by-name/ml/mldonkey/gettext-0.25.patch
+ create mode 100644 pkgs/by-name/ml/mldonkey/package.nix
 
 diff --git a/pkgs/applications/networking/p2p/mldonkey/default.nix b/pkgs/applications/networking/p2p/mldonkey/default.nix
-index d32465afcf4a..310f4ff1c874 100644
+deleted file mode 100644
+index 310f4ff1c874..000000000000
 --- a/pkgs/applications/networking/p2p/mldonkey/default.nix
-+++ b/pkgs/applications/networking/p2p/mldonkey/default.nix
-@@ -4,19 +4,22 @@
-   fetchFromGitHub,
-   autoreconfHook,
-   autoconf-archive,
--  ocamlPackages,
++++ /dev/null
+@@ -1,77 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  autoreconfHook,
+-  autoconf-archive,
+-  ocaml-ng,
+-  pkg-config,
+-  zlib,
+-}:
+-
+-let
+-ocamlPackages = ocaml-ng.ocamlPackages_4_14;
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "mldonkey";
+-  version = "3.2.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "ygrek";
+-    repo = "mldonkey";
+-    tag = "release-${lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version}";
+-    hash = "sha256-Dbb7163CdqHY7/FJY2yWBFRudT+hTFT6fO4sFgt6C/A=";
+-  };
+-
+-  patches = [
+-    ./gettext-0.25.patch
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace config/Makefile.in \
+-      --replace-fail '+camlp4' '${ocamlPackages.camlp4}/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib/camlp4'
+-  '';
+-
+-  strictDeps = true;
+-  __structuredAttrs = true;
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    autoconf-archive
+-    ocamlPackages.camlp4
+-    ocamlPackages.findlib
+-    ocamlPackages.ocaml
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    ocamlPackages.num
+-    zlib
+-  ];
+-
+-  preAutoreconf = ''
+-    cd config
+-  '';
+-
+-  postAutoreconf = ''
+-    cd ..
+-  '';
+-
+-  env = {
+-    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration -Wno-error=implicit-int -Wno-error=incompatible-pointer-types -DPROTOTYPES=1";
+-  }
+-  # https://github.com/ygrek/mldonkey/issues/117
+-  // lib.optionalAttrs stdenv.cc.isClang {
+-    CXXFLAGS = "-std=c++98";
+-  }
+-  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-    NIX_LDFLAGS = "-liconv";
+-  };
+-
+-  meta = {
+-    description = "Client for many p2p networks, with multiple frontends";
+-    homepage = "https://github.com/ygrek/mldonkey";
+-    license = lib.licenses.gpl2Only;
+-    platforms = lib.platforms.unix;
+-  };
+-})
+diff --git a/pkgs/applications/networking/p2p/mldonkey/gettext-0.25.patch b/pkgs/applications/networking/p2p/mldonkey/gettext-0.25.patch
+deleted file mode 100644
+index 1c4e6381ed54..000000000000
+--- a/pkgs/applications/networking/p2p/mldonkey/gettext-0.25.patch
++++ /dev/null
+@@ -1,14 +0,0 @@
+-diff --git a/config/configure.in b/config/configure.in
+-index f2dd838b..e1b5ed47 100644
+---- a/config/configure.in
+-+++ b/config/configure.in
+-@@ -10,6 +10,9 @@ AC_CONFIG_SRCDIR([Makefile.config.in])
+- AC_CONFIG_HEADER(config.h)
+- AC_CONFIG_MACRO_DIR([m4])
+- 
+-+AM_GNU_GETTEXT_VERSION([0.25])
+-+AM_GNU_GETTEXT([external])
+-+
+- CONFIGURE_RUN=yes
+- CONFIGURE_ARGUMENTS=$ac_configure_args
+- echo "Arguments to configure: $CONFIGURE_ARGUMENTS"
+diff --git a/pkgs/by-name/ml/mldonkey/gettext-0.25.patch b/pkgs/by-name/ml/mldonkey/gettext-0.25.patch
+new file mode 100644
+index 000000000000..1c4e6381ed54
+--- /dev/null
++++ b/pkgs/by-name/ml/mldonkey/gettext-0.25.patch
+@@ -0,0 +1,14 @@
++diff --git a/config/configure.in b/config/configure.in
++index f2dd838b..e1b5ed47 100644
++--- a/config/configure.in
+++++ b/config/configure.in
++@@ -10,6 +10,9 @@ AC_CONFIG_SRCDIR([Makefile.config.in])
++ AC_CONFIG_HEADER(config.h)
++ AC_CONFIG_MACRO_DIR([m4])
++ 
+++AM_GNU_GETTEXT_VERSION([0.25])
+++AM_GNU_GETTEXT([external])
+++
++ CONFIGURE_RUN=yes
++ CONFIGURE_ARGUMENTS=$ac_configure_args
++ echo "Arguments to configure: $CONFIGURE_ARGUMENTS"
+diff --git a/pkgs/by-name/ml/mldonkey/package.nix b/pkgs/by-name/ml/mldonkey/package.nix
+new file mode 100644
+index 000000000000..29a7cfb6a507
+--- /dev/null
++++ b/pkgs/by-name/ml/mldonkey/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  autoconf-archive,
 +  ocaml-ng,
-   pkg-config,
-   zlib,
- }:
- 
--stdenv.mkDerivation rec {
++  pkg-config,
++  zlib,
++}:
++
 +let
-+ocamlPackages = ocaml-ng.ocamlPackages_4_14;
++  ocamlPackages = ocaml-ng.ocamlPackages_4_14;
 +in
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "mldonkey";
-   version = "3.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "ygrek";
-     repo = "mldonkey";
--    tag = "release-${lib.replaceStrings [ "." ] [ "-" ] version}";
++  pname = "mldonkey";
++  version = "3.2.1";
++
++  src = fetchFromGitHub {
++    owner = "ygrek";
++    repo = "mldonkey";
 +    tag = "release-${lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version}";
-     hash = "sha256-Dbb7163CdqHY7/FJY2yWBFRudT+hTFT6fO4sFgt6C/A=";
-   };
- 
-@@ -30,6 +33,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   strictDeps = true;
++    hash = "sha256-Dbb7163CdqHY7/FJY2yWBFRudT+hTFT6fO4sFgt6C/A=";
++  };
++
++  patches = [
++    ./gettext-0.25.patch
++  ];
++
++  postPatch = ''
++    substituteInPlace config/Makefile.in \
++      --replace-fail '+camlp4' '${ocamlPackages.camlp4}/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib/camlp4'
++  '';
++
++  strictDeps = true;
 +  __structuredAttrs = true;
- 
-   nativeBuildInputs = [
-     autoreconfHook
-@@ -70,4 +74,4 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.unix;
-   };
--}
++
++  nativeBuildInputs = [
++    autoreconfHook
++    autoconf-archive
++    ocamlPackages.camlp4
++    ocamlPackages.findlib
++    ocamlPackages.ocaml
++    pkg-config
++  ];
++
++  buildInputs = [
++    ocamlPackages.num
++    zlib
++  ];
++
++  preAutoreconf = ''
++    cd config
++  '';
++
++  postAutoreconf = ''
++    cd ..
++  '';
++
++  env = {
++    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration -Wno-error=implicit-int -Wno-error=incompatible-pointer-types -DPROTOTYPES=1";
++  }
++  # https://github.com/ygrek/mldonkey/issues/117
++  // lib.optionalAttrs stdenv.cc.isClang {
++    CXXFLAGS = "-std=c++98";
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    NIX_LDFLAGS = "-liconv";
++  };
++
++  meta = {
++    description = "Client for many p2p networks, with multiple frontends";
++    homepage = "https://github.com/ygrek/mldonkey";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.unix;
++  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d1ec03dae34b..f2fa0061d953 100644
+index f2fa0061d953..c3026db718bb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9375,9 +9375,7 @@ with pkgs;
+@@ -9375,8 +9375,6 @@ with pkgs;
  
    mercurialFull = mercurial.override { fullBuild = true; };
  
--  mldonkey = callPackage ../applications/networking/p2p/mldonkey {
--    ocamlPackages = ocaml-ng.ocamlPackages_4_14;
--  };
-+  mldonkey = callPackage ../applications/networking/p2p/mldonkey { };
- 
+-  mldonkey = callPackage ../applications/networking/p2p/mldonkey { };
+-
    monotone = callPackage ../applications/version-management/monotone {
      lua = lua5;
+   };
