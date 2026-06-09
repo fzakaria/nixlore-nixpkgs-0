@@ -1,15 +1,24 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neovim View Branch secure.lua M.read command injection
-Date: Tue, 09 Jun 2026 11:23:46 +0000
-Message-ID: <529817.closed.1781004226@nixpkgs.nixlore.dev>
-In-Reply-To: <529817@nixpkgs.nixlore.dev>
-References: <529817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] neovim-unwrapped: apply CVE-2026-11487.patch
+Date: Tue, 09 Jun 2026 11:24:21 +0000
+Message-ID: <529890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529817
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529890
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-26.05`, triggered by a label in #529865.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/529890
+base-commit: 76de5a98328a515ff3e38a8d515533dc732db9c4
