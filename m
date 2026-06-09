@@ -1,15 +1,48 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "frantathefranta" <frantathefranta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pipewire: 1.6.5 -> 1.6.6
-Date: Tue, 09 Jun 2026 14:50:10 +0000
-Message-ID: <529947.merged.1781016610@nixpkgs.nixlore.dev>
-In-Reply-To: <529947@nixpkgs.nixlore.dev>
-References: <529947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viaduct: init at 0.0.3
+Date: Tue, 09 Jun 2026 14:53:08 +0000
+Message-ID: <529971.c4661019994@nixpkgs.nixlore.dev>
+In-Reply-To: <529971@nixpkgs.nixlore.dev>
+References: <529971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529947
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529971#issuecomment-4661019994
+X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 2791d3f0fe7f4f9dcc2a7fd77a5b1f6db37d7829.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529971`
+Commit: `fdb35c3ab811c165b83268b7540f4badcb8fc2b1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- viaduct
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- viaduct
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- viaduct
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- viaduct
