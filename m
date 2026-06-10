@@ -1,50 +1,48 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] formats.javaProperties: use structuredAttrs instead of passAsFile
-Date: Wed, 10 Jun 2026 13:20:15 +0000
-Message-ID: <530355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] formats.javaProperties: use structuredAttrs instead of passAsFile
+Date: Wed, 10 Jun 2026 13:20:16 +0000
+Message-ID: <530355.patch.dfde99fd7005@nixpkgs.nixlore.dev>
+In-Reply-To: <530355@nixpkgs.nixlore.dev>
+References: <530355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530355/commits/dfde99fd70050d75307eae7e30bc0cd249c9f2a7
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Tested via `nix-build -A tests.pkgs-lib.java-properties`
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530355
-base-commit: 04e50ee2f673c69b3968286b6aae4ce3c28e6294
+ pkgs/pkgs-lib/formats/java-properties/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/pkgs-lib/formats/java-properties/default.nix b/pkgs/pkgs-lib/formats/java-properties/default.nix
+index f94663a9b386..27ecdfec0dfe 100644
+--- a/pkgs/pkgs-lib/formats/java-properties/default.nix
++++ b/pkgs/pkgs-lib/formats/java-properties/default.nix
+@@ -106,13 +106,14 @@ in
+               #    general.
+ 
+               preferLocalBuild = true;
+-              passAsFile = [ "value" ];
+               value = builtins.toJSON value;
+               nativeBuildInputs = [
+                 jq
+                 libiconvReal
+               ];
+ 
++              __structuredAttrs = true;
++
+               jqCode =
+                 let
+                   main = ''
+@@ -151,7 +152,7 @@ in
+               (
+                 echo "$comment" | while read -r ln; do echo "# $ln"; done
+                 echo
+-                jq -r --arg hash '#' "$jqCode" "$valuePath" \
++                printf "%s" "$value" | jq -r --arg hash '#' "$jqCode" \
+                   | iconv --from-code "$inputEncoding" --to-code JAVA \
+               ) > "$out"
+             ''
