@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Security review team
-Date: Wed, 10 Jun 2026 19:45:42 +0000
-Message-ID: <494349.c4673834916@nixpkgs.nixlore.dev>
-In-Reply-To: <494349@nixpkgs.nixlore.dev>
-References: <494349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-socketio: 5.6.0 -> 5.6.1
+Date: Wed, 10 Jun 2026 21:56:31 +0000
+Message-ID: <494535.closed.1781128591@nixpkgs.nixlore.dev>
+In-Reply-To: <494535@nixpkgs.nixlore.dev>
+References: <494535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494349#issuecomment-4673834916
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494535
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shall we close this issue as the team is well-established? We can obviously keep the membership discussion going in a closed issue.
+Closed without merging.
