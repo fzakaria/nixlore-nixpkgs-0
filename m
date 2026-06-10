@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.mypy-boto3-ec2: 1.43.20 -> 1.43.26
-Date: Wed, 10 Jun 2026 18:15:33 +0000
-Message-ID: <530454.patch.790ad05ea21f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.mypy-boto3-outposts: 1.43.0 -> 1.43.26
+Date: Wed, 10 Jun 2026 18:15:34 +0000
+Message-ID: <530454.patch.1f3811cc325a@nixpkgs.nixlore.dev>
 In-Reply-To: <530454@nixpkgs.nixlore.dev>
 References: <530454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530454/commits/790ad05ea21fa10a4a6ede8728b443f2323f7979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530454/commits/1f3811cc325ab88d119411bbc07ad0296be13798
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index bda81b224c87..5851c58570c8 100644
+index 5851c58570c8..7eeb58980c45 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -443,8 +443,8 @@ in
-       "sha256-dXNkOcMonYrBh4yzeubd+v3mW42s9XpmpfvgbtgoJgY=";
+@@ -990,8 +990,8 @@ in
+       "sha256-0rAEnU+3VsESGKlu8OTnY//rzwRqvROhRFga+vnwd1k=";
  
-   mypy-boto3-ec2 =
--    buildMypyBoto3Package "ec2" "1.43.20"
--      "sha256-OGxCwLfDYlx43+HEuVHsrC59c67yTJ37ttOu4TWw3U0=";
-+    buildMypyBoto3Package "ec2" "1.43.26"
-+      "sha256-IGl4y8hDpdsqKcky6UgukfDlnSjbyYsa69sPiYZYcN4=";
+   mypy-boto3-outposts =
+-    buildMypyBoto3Package "outposts" "1.43.0"
+-      "sha256-fVKNAX3cx9jeCndcQYyxp9lgqHL91yFOg6dX/kNv27Q=";
++    buildMypyBoto3Package "outposts" "1.43.26"
++      "sha256-GWsZ1RZyTt8A04O9s1HeakDhUpOmdGRSGjXy2lIXxKo=";
  
-   mypy-boto3-ec2-instance-connect =
-     buildMypyBoto3Package "ec2-instance-connect" "1.43.0"
+   mypy-boto3-panorama =
+     buildMypyBoto3Package "panorama" "1.43.0"
