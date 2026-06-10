@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.grapecity.gc-excelviewer: 4.2.65 -> 4.2.66
-Date: Wed, 10 Jun 2026 20:20:28 +0000
-Message-ID: <530225.merged.1781122828@nixpkgs.nixlore.dev>
-In-Reply-To: <530225@nixpkgs.nixlore.dev>
-References: <530225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/treefmt: move settings to a separate file
+Date: Wed, 10 Jun 2026 20:22:00 +0000
+Message-ID: <530490.c4674111505@nixpkgs.nixlore.dev>
+In-Reply-To: <530490@nixpkgs.nixlore.dev>
+References: <530490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530225
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530490#issuecomment-4674111505
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40effd95121dfb85d3f50dba393d66007e9d9353.
+> sounds good, will try tomorrow morning
+> 
+> or would it better fit a separate PR?
+
+I think this PR is good as-is, and a move to `treefmt.withConfig` could be a separate change. I only mentioned it as it seemed topical.
+
+We'd need to wait for `(treefmt.withConfig ...).check` to make it to a nixpkgs-unstable build and bump the ci-pinned nixpkgs first anyway. And check for buy-in from the rest of the CI team.
