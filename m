@@ -1,10 +1,12 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.11] percona-server_8_0: 8.0.45-36 -> 8.0.46-37
-Date: Wed, 10 Jun 2026 19:23:16 +0000
-Message-ID: <530483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] percona-server_8_0: 8.0.45-36 -> 8.0.46-37
+Date: Wed, 10 Jun 2026 19:23:17 +0000
+Message-ID: <530483.patch.1d0cc382d9a5@nixpkgs.nixlore.dev>
+In-Reply-To: <530483@nixpkgs.nixlore.dev>
+References: <530483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530483/commits/1d0cc382d9a5aa62e4ac2df4bdc0b59078d9c9be
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 https://docs.percona.com/percona-server/8.0/release-notes/8.0.46-37.html
 
-.. and percona-xtrabackup_8_0: 8.0.35-34 -> 8.0.35-36
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: Dropped on 26.05, unstable already
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530483
-base-commit: c4bd32e88be937ec213c37dcd631be5bbefbdc94
+ pkgs/servers/sql/percona-server/8_0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/percona-server/8_0.nix b/pkgs/servers/sql/percona-server/8_0.nix
+index 2b6ca883e75a..3ace68886132 100644
+--- a/pkgs/servers/sql/percona-server/8_0.nix
++++ b/pkgs/servers/sql/percona-server/8_0.nix
+@@ -43,11 +43,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "percona-server";
+-  version = "8.0.45-36";
++  version = "8.0.46-37";
+ 
+   src = fetchurl {
+     url = "https://downloads.percona.com/downloads/Percona-Server-8.0/Percona-Server-${finalAttrs.version}/source/tarball/percona-server-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-E3zbJKH1uK+9H+84RXuY6tjXPjzHPCKjxvrMlKs4cd4=";
++    hash = "sha256-zt/zwZH/Fg38DOHFdEQBZfPyv+emIWmRcK300dxVZhc=";
+   };
+ 
+   nativeBuildInputs = [
