@@ -1,155 +1,137 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] cpcm-x: init at 1.1.0
-Date: Wed, 10 Jun 2026 15:37:05 +0000
-Message-ID: <530405.patch.76aa5f012936@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] xtb: init at 6.7.1
+Date: Wed, 10 Jun 2026 15:37:06 +0000
+Message-ID: <530405.patch.fdbf749ab66e@nixpkgs.nixlore.dev>
 In-Reply-To: <530405@nixpkgs.nixlore.dev>
 References: <530405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405/commits/76aa5f0129364e5c85ed5c8cdab6b870cedd2966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405/commits/fdbf749ab66e125cda4e0572881f3211374b0c8c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cp/cpcm-x/cmake-config-find-numsa.patch   |  15 +++
- pkgs/by-name/cp/cpcm-x/package.nix            | 107 ++++++++++++++++++
- 2 files changed, 122 insertions(+)
- create mode 100644 pkgs/by-name/cp/cpcm-x/cmake-config-find-numsa.patch
- create mode 100644 pkgs/by-name/cp/cpcm-x/package.nix
+ pkgs/by-name/xt/xtb/package.nix | 112 ++++++++++++++++++++++++++++++++
+ 1 file changed, 112 insertions(+)
+ create mode 100644 pkgs/by-name/xt/xtb/package.nix
 
-diff --git a/pkgs/by-name/cp/cpcm-x/cmake-config-find-numsa.patch b/pkgs/by-name/cp/cpcm-x/cmake-config-find-numsa.patch
+diff --git a/pkgs/by-name/xt/xtb/package.nix b/pkgs/by-name/xt/xtb/package.nix
 new file mode 100644
-index 000000000000..3e54583533ff
+index 000000000000..47f1010308fb
 --- /dev/null
-+++ b/pkgs/by-name/cp/cpcm-x/cmake-config-find-numsa.patch
-@@ -0,0 +1,15 @@
-+diff --git a/config/config.cmake.in b/config/config.cmake.in
-+index e5e4f6b..d41c070 100644
-+--- a/config/config.cmake.in
-++++ b/config/config.cmake.in
-+@@ -23,6 +23,10 @@ if(NOT TARGET "@PROJECT_NAME@::@PROJECT_NAME@")
-+ 
-+   include(CMakeFindDependencyMacro)
-+ 
-++  if(NOT TARGET "numsa::numsa")
-++    find_dependency("numsa" REQUIRED)
-++  endif()
-++
-+   if(NOT TARGET "mctc-lib::mctc-lib")
-+     find_dependency("mctc-lib" REQUIRED)
-+   endif()
-diff --git a/pkgs/by-name/cp/cpcm-x/package.nix b/pkgs/by-name/cp/cpcm-x/package.nix
-new file mode 100644
-index 000000000000..99484edfc1d2
---- /dev/null
-+++ b/pkgs/by-name/cp/cpcm-x/package.nix
-@@ -0,0 +1,107 @@
++++ b/pkgs/by-name/xt/xtb/package.nix
+@@ -0,0 +1,112 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +
-+  buildType ? "meson",
-+
++  # nativeBuildInputs
 +  gfortran,
-+  pkg-config,
-+  python3,
 +  meson,
 +  ninja,
-+  cmake,
++  pkg-config,
 +
 +  # buildInputs
 +  blas,
 +  lapack,
-+  test-drive,
-+
-+  # propagatedBuildInputs
++  cpcm-x,
++  dftd4,
 +  mctc-lib,
++  multicharge,
 +  numsa,
++  simple-dftd3,
++  tblite,
++  test-drive,
 +  toml-f,
 +
++  # passthru
 +  nix-update-script,
 +}:
 +
-+assert (
-+  builtins.elem buildType [
-+    "meson"
-+    "cmake"
-+  ]
-+);
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "cpcm-x";
-+  version = "1.1.0";
++  pname = "xtb";
++  # No tagged release supports the tblite 0.6 / dftd4 4.2 API; the latest tag (6.7.1) targets
++  # tblite 0.3. Track master, which builds against the current grimme-lab stack packaged in nixpkgs
++  version = "6.7.1-unstable-2026-05-16";
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "grimme-lab";
-+    repo = "CPCM-X";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-FyPUECbcqUHoGq1LASvPF4qSUKQ5N/y1itq8e2wGliE=";
++    repo = "xtb";
++    rev = "2b5cd4829290775e575807daee21560f851ff7e1";
++    hash = "sha256-dnpmbjLG6xKSLXEUdwndsA0ADTEyaTY9fJiOSXI7jD4=";
 +  };
 +
-+  patches = [
-+    # The installed CMake package config links numsa::numsa transitively but
-+    # never re-discovers it, so consumers fail with "target numsa::numsa not
-+    # found". Add the missing find_dependency call.
-+    ./cmake-config-find-numsa.patch
-+  ];
-+
++  # The `solve`/`solve4` eigensolvers size the DSYGVD workspace from a `LWORK = -1` query.
++  # OpenBLAS leaves `aux(1)` as a denormal/garbage value on that query, so `int(aux(1))` falls
++  # below DSYGVD's documented minimum and the real call aborts with `DSYGVD parameter number 11 had
++  # an illegal value` (it works against reference LAPACK, which fills the query correctly).
++  # This surfaces as failures in the `gfn0` and `peeq` unit tests. Clamp the workspace sizes to the
++  # LAPACK minima so the query result can only ever grow them.
 +  postPatch = ''
-+    substituteInPlace config/install-mod.py \
-+      --replace-fail "/usr/bin/env python" "${lib.getExe python3}"
++    substituteInPlace src/scc_core.f90 \
++      --replace-fail "lwork=int(aux(1))"  "lwork=max(int(aux(1)),1+6*ndim+2*ndim**2)" \
++      --replace-fail "lwork=int(aux4(1))" "lwork=max(int(aux4(1)),1+6*ndim+2*ndim**2)" \
++      --replace-fail "liwork=iwork(1)"    "liwork=max(iwork(1),3+5*ndim)"
 +  '';
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
 +
 +  nativeBuildInputs = [
 +    gfortran
-+    pkg-config
-+    python3
-+  ]
-+  ++ lib.optionals (buildType == "meson") [
 +    meson
 +    ninja
-+  ]
-+  ++ lib.optionals (buildType == "cmake") [
-+    cmake
++    pkg-config
 +  ];
++
++  mesonFlags = [
++    # Require the optional backends rather than letting the `auto` features
++    # silently disable themselves if a dependency is not found.
++    (lib.mesonEnable "tblite" true)
++    (lib.mesonEnable "cpcmx" true)
++  ];
++
++  # Serialize the build: ninja otherwise compiles xtb's program/library objects before the
++  # library's Fortran modules are generated.
++  # `enableParallel` only controls the explicit -j flag and ninja parallelizes regardless, so the
++  # race has to be killed with an explicit -j1.
++  ninjaFlags = [ "-j1" ];
 +
 +  buildInputs = [
 +    blas
++    cpcm-x
++    dftd4
 +    lapack
-+    # only needed to build the bundled test suite
-+    test-drive
-+  ];
-+
-+  propagatedBuildInputs = [
 +    mctc-lib
++    multicharge
 +    numsa
++    simple-dftd3
++    tblite
++    test-drive
 +    toml-f
 +  ];
 +
 +  doCheck = true;
-+
 +  preCheck = ''
 +    export OMP_NUM_THREADS=2
 +  '';
 +
-+  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
 +
 +  meta = {
-+    description = "Extended conductor-like polarizable continuum solvation model";
-+    homepage = "https://github.com/grimme-lab/CPCM-X";
-+    changelog = "https://github.com/grimme-lab/CPCM-X/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.lgpl3;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+    mainProgram = "cpx";
++    description = "Semiempirical Extended Tight-Binding Program Package";
++    homepage = "https://github.com/grimme-lab/xtb";
++    # changelog = "https://github.com/grimme-lab/xtb/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
++      GaetanLepage
++      sheepforce
++    ];
++    mainProgram = "xtb";
 +    platforms = lib.platforms.linux;
 +  };
 +})
