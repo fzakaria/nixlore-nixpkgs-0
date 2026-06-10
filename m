@@ -1,13 +1,13 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emacs: test and work around upstream bug#81105
-Date: Wed, 10 Jun 2026 18:11:52 +0000
-Message-ID: <528764.rc3390507087@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 18:14:47 +0000
+Message-ID: <528764.rc3390526782@nixpkgs.nixlore.dev>
 In-Reply-To: <528764.rc3390484845@nixpkgs.nixlore.dev>
 References: <528764@nixpkgs.nixlore.dev> <528764.rc3390484845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528764#discussion_r3390507087
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528764#discussion_r3390526782
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  (setenv "INFOPATH"
 > +          (if (string-match-p (concat (regexp-quote path-separator) "\\'") path)
 
-This was stolen from [info.el][1].  I think there must be some reason, which I do not know 😅, making them writing like this.
-
-No strong opinion on this.
-
-[1]: https://github.com/emacs-mirror/emacs/blob/8decb653ffd8b046ffcccb5e9aa2e8a820ce6ab0/lisp/info.el#L769
+Follow your heart, then.
