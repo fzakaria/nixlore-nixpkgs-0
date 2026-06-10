@@ -1,173 +1,102 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/lxmd: init
-Date: Wed, 10 Jun 2026 15:38:32 +0000
-Message-ID: <530406.patch.b85d98ec6a2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/rnsd: init
+Date: Wed, 10 Jun 2026 15:38:33 +0000
+Message-ID: <530406.patch.be36232d8a03@nixpkgs.nixlore.dev>
 In-Reply-To: <530406@nixpkgs.nixlore.dev>
 References: <530406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530406/commits/b85d98ec6a2ef037344b4046a880fcdc56d3d41e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530406/commits/be36232d8a0385457f0e18c9c16356033b75e8a3
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/redirects.json               |  18 ++
+ nixos/doc/manual/redirects.json               |  12 ++
  .../manual/release-notes/rl-2611.section.md   |   2 +
  nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/networking/lxmd.md     | 225 ++++++++++++++++++
- nixos/modules/services/networking/lxmd.nix    | 150 ++++++++++++
- 5 files changed, 396 insertions(+)
- create mode 100644 nixos/modules/services/networking/lxmd.md
- create mode 100644 nixos/modules/services/networking/lxmd.nix
+ nixos/modules/services/networking/rnsd.md     |  87 +++++++++
+ nixos/modules/services/networking/rnsd.nix    | 171 ++++++++++++++++++
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/networking/rnsd.nix               |  47 +++++
+ 7 files changed, 321 insertions(+)
+ create mode 100644 nixos/modules/services/networking/rnsd.md
+ create mode 100644 nixos/modules/services/networking/rnsd.nix
+ create mode 100644 nixos/tests/networking/rnsd.nix
 
 diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-index 27be44d30b25..08e870505705 100644
+index 08e870505705..06582cf0d305 100644
 --- a/nixos/doc/manual/redirects.json
 +++ b/nixos/doc/manual/redirects.json
-@@ -65,6 +65,24 @@
-   "module-services-keycloak-unix-socket": [
-     "index.html#module-services-keycloak-unix-socket"
+@@ -122,6 +122,18 @@
+   "module-services-onedrive": [
+     "index.html#module-services-onedrive"
    ],
-+  "module-services-lxmd": [
-+    "index.html#module-services-lxmd"
++  "module-services-rnsd": [
++    "index.html#module-services-rnsd"
 +  ],
-+  "module-services-lxmd-communication-backbone": [
-+    "index.html#module-services-lxmd-communication-backbone"
++  "module-services-rnsd-hardware-access": [
++    "index.html#module-services-rnsd-hardware-access"
 +  ],
-+  "module-services-lxmd-communication-rpc": [
-+    "index.html#module-services-lxmd-communication-rpc"
++  "module-services-rnsd-health-check": [
++    "index.html#module-services-rnsd-health-check"
 +  ],
-+  "module-services-lxmd-communication-with-rnsd": [
-+    "index.html#module-services-lxmd-communication-with-rnsd"
++  "module-services-rnsd-quickstart": [
++    "index.html#module-services-rnsd-quickstart"
 +  ],
-+  "module-services-lxmd-health-check": [
-+    "index.html#module-services-lxmd-health-check"
-+  ],
-+  "module-services-lxmd-quickstart": [
-+    "index.html#module-services-lxmd-quickstart"
-+  ],
-   "module-services-mautrix-discord": [
-     "index.html#module-services-mautrix-discord"
-   ],
+   "module-services-tandoor-recipes-migrating-media-option-move": [
+     "index.html#module-services-tandoor-recipes-migrating-media-option-move",
+     "index.html#module-services-tandoor-recipes-migrating-media-option-1"
 diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 2b7750602776..829a35682dd5 100644
+index 829a35682dd5..7b21b7be419f 100644
 --- a/nixos/doc/manual/release-notes/rl-2611.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2611.section.md
 @@ -58,6 +58,8 @@
  
  - [NordVPN](https://github.com/NordSecurity/nordvpn-linux), a NordVPN client for linux. Available as [services.nordvpn](options.html#opt-services.nordvpn.enable).
  
-+- [LXMD](https://github.com/markqvist/LXMF), a universal, distributed and secure messaging protocol for Reticulum. Available as [services.lxmd](#opt-services.lxmd.enable).
++- [RNSD](https://reticulum.network/), the Reticulum Network Stack Daemon. It provides a secure and efficient way to communicate over the Reticulum Network. Available as [services.rnsd](#opt-services.rnsd.enable).
 +
- ## Backward Incompatibilities {#sec-release-26.11-incompatibilities}
+ - [LXMD](https://github.com/markqvist/LXMF), a universal, distributed and secure messaging protocol for Reticulum. Available as [services.lxmd](#opt-services.lxmd.enable).
  
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ ## Backward Incompatibilities {#sec-release-26.11-incompatibilities}
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index de6172266d5e..274965fb7f18 100644
+index 274965fb7f18..21cc877945da 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -1290,6 +1290,7 @@
-   ./services/networking/logmein-hamachi.nix
-   ./services/networking/lokinet.nix
-   ./services/networking/lxd-image-server.nix
-+  ./services/networking/lxmd.nix
-   ./services/networking/magic-wormhole-mailbox-server.nix
-   ./services/networking/matterbridge.nix
-   ./services/networking/meshtasticd.nix
-diff --git a/nixos/modules/services/networking/lxmd.md b/nixos/modules/services/networking/lxmd.md
+@@ -1388,6 +1388,7 @@
+   ./services/networking/redsocks.nix
+   ./services/networking/reframe.nix
+   ./services/networking/resilio.nix
++  ./services/networking/rnsd.nix
+   ./services/networking/robustirc-bridge.nix
+   ./services/networking/rosenpass.nix
+   ./services/networking/routedns.nix
+diff --git a/nixos/modules/services/networking/rnsd.md b/nixos/modules/services/networking/rnsd.md
 new file mode 100644
-index 000000000000..08e038fbfdd6
+index 000000000000..5c2e466c3164
 --- /dev/null
-+++ b/nixos/modules/services/networking/lxmd.md
-@@ -0,0 +1,225 @@
-+# LXMD {#module-services-lxmd}
++++ b/nixos/modules/services/networking/rnsd.md
+@@ -0,0 +1,87 @@
++# RNSD {#module-services-rnsd}
 +
-+[LXMF](https://github.com/markqvist/lxmf) daemon (`lxmd`).
++[Reticulum Network Stack](https://reticulum.network/) daemon (`rnsd`).
 +
-+This module runs `lxmd` as a systemd service with `DynamicUser = true` and
-+`StateDirectory = "lxmd"` directives.
++This module manages `rnsd` as a systemd service and stores runtime state under
++`/var/lib/rnsd`.
 +
-+## Quickstart {#module-services-lxmd-quickstart}
++## Quickstart {#module-services-rnsd-quickstart}
 +
 +A minimal setup:
 +
 +```nix
 +{
-+  services.lxmd.enable = true;
++  services.rnsd.enable = true;
 +}
 +```
 +
-+With custom LXMD and RNSD settings:
-+
-+```nix
-+{
-+  services.lxmd = {
-+    enable = true;
-+
-+    identityFile = "<path-to-lxmd-identity-file>";
-+
-+    settings = {
-+      propagation-node = {
-+        autopeer = true;
-+      };
-+    };
-+
-+    rnsd = {
-+      identityFile = "<path-to-rnsd-identity-file>";
-+
-+      settings = {
-+        reticulum = {
-+          require_shared_instance = true;
-+          is_shared_instance = true;
-+          enable_transport = true;
-+          instance_name = "default";
-+          shared_instance_type = "unix";
-+        };
-+      };
-+    };
-+  };
-+}
-+```
-+
-+At startup, settings provided through
-+[`services.lxmd.settings`](#opt-services.lxmd.settings),
-+[`services.lxmd.identityFile`](#opt-services.lxmd.identityFile), and
-+[`services.lxmd.rnsd.settings`](#opt-services.lxmd.rnsd.settings) are copied
-+into the service state directory.
-+
-+## Health Check {#module-services-lxmd-health-check}
-+
-+You can optionally wait for `lxmd` to become responsive during startup using
-+`lxmd --status`:
-+
-+```nix
-+{
-+  services.lxmd = {
-+    enable = true;
-+
-+    healthCheck = {
-+      enable = true;
-+      intervalSeconds = 2;
-+      timeoutSeconds = 120;
-+    };
-+  };
-+}
-+```
-+
-+When enabled, startup fails if `lxmd --status` does not succeed before
-+[`services.lxmd.healthCheck.timeoutSeconds`](#opt-services.lxmd.healthCheck.timeoutSeconds).
-+
-+## Communicating With RNSD {#module-services-lxmd-communication-with-rnsd}
-+
-+Even though both services are hardened (via Systemd's `DynamicUser = true` and
-+`StateDirectory = "lxmd"` directives), `lxmd` can still communicate with `rnsd`
-+in several ways.
-+
-+### Option 1: Shared Instance Over Unix RPC {#module-services-lxmd-communication-rpc}
-+
-+Use a shared Reticulum instance exposed through a local Unix RPC socket:
++With custom settings and a persistent identity:
 +
 +```nix
 +{
@@ -189,130 +118,60 @@ index 000000000000..08e038fbfdd6
 +          enabled = true;
 +        };
 +      };
-+    };
-+  };
-+
-+  services.lxmd = {
-+    enable = true;
-+
-+    identityFile = "<path-to-lxmd-identity-file>";
-+
-+    settings = {
-+      # LXMD settings, run `lxmd --exampleconfig` for details
-+    };
-+
-+    rnsd = {
-+      identityFile = "<path-to-rnsd-identity-file>";
-+
-+      settings = {
-+        reticulum = {
-+          require_shared_instance = true;
-+          is_shared_instance = true;
-+          enable_transport = true;
-+          instance_name = "default";
-+          shared_instance_type = "unix";
-+        };
-+      };
++      openMulticastPorts = true;
 +    };
 +  };
 +}
 +```
 +
-+In this model, `lxmd` points to an RNS configuration that joins the shared
-+instance. Both RNS transport identity files in `rnsd` and `lxmd` must be the
-+same. If you use different transport identity files, then set the same `rpc_key`
-+in both `rnsd` configurations to allow them to communicate securely.
++At startup, settings provided through
++[`services.rnsd.settings`](#opt-services.rnsd.settings) and
++[`services.rnsd.identityFile`](#opt-services.rnsd.identityFile)
++are copied into the service state directory with restrictive permissions.
 +
-+It is also possible to use a shared instance over TCP, please refer to the
-+[Reticulum documentation](https://reticulum.network/manual/) for details.
++## Hardware Access {#module-services-rnsd-hardware-access}
 +
-+### Option 2: Isolated Instances Connected Through BackboneInterface {#module-services-lxmd-communication-backbone}
++If `rnsd` must access serial devices (for example `/dev/ttyACM0`), add the
++service user to additional groups:
 +
-+Reticulum applications (`rnsd`, `lxmd`, and others) can be isolated by running:
++```nix
++{
++  services.rnsd = {
++    enable = true;
++    extraGroups = [ "dialout" ];
++  };
++}
++```
 +
-+- one primary `rnsd` service instance as a non-privileged service account,
-+- one instance per application, each with its own user and configuration,
-+- a `BackboneInterface` between each isolated application instance and the
-+  primary instance.
++See [`services.rnsd.extraGroups`](#opt-services.rnsd.extraGroups) for details.
 +
-+On the primary `rnsd` instance, the `BackboneInterface` is configured to accept
-+connections from the isolated instances, as such:
++## Health Check {#module-services-rnsd-health-check}
++
++You can optionally wait for `rnsd` to become responsive during startup using
++`rnstatus`:
 +
 +```nix
 +{
 +  services.rnsd = {
 +    enable = true;
 +
-+    identityFile = "<path-to-rnsd-identity-file>";
-+
-+    settings = {
-+      reticulum = {
-+        # RNSD settings, run `rnsd --exampleconfig` for details
-+      };
-+      interfaces = {
-+        root = {
-+          type = "BackboneInterface";
-+          enabled = true;
-+          mode = "gateway";
-+          discoverable = true;
-+          listen_ip = "127.0.0.1";
-+          listen_port = 4242;
-+        };
-+      };
++    healthCheck = {
++      enable = true;
++      intervalSeconds = 2;
++      timeoutSeconds = 120;
 +    };
 +  };
 +}
 +```
 +
-+Then, on each isolated application instance, the `BackboneInterface` is
-+configured to connect to the primary instance:
-+
-+```nix
-+{
-+  services.lxmd = {
-+    enable = true;
-+
-+    identityFile = "<path-to-lxmd-identity-file>";
-+
-+    settings = {
-+      # LXMD settings, run `lxmd --exampleconfig` for details
-+    };
-+
-+    rnsd = {
-+      identityFile = "<path-to-rnsd-identity-file>";
-+
-+      settings = {
-+        reticulum = {
-+          # RNSD settings, run `rnsd --exampleconfig` for details
-+        };
-+        interfaces = {
-+          local = {
-+            type = "BackboneInterface";
-+            enabled = true;
-+            target_host = "127.0.0.1";
-+            target_port = 4242;
-+          };
-+        };
-+      };
-+    };
-+  };
-+}
-+```
-+
-+The primary `rnsd` instance serves system-local `BackboneInterface` links for
-+applications and external interfaces for the wider network. Each isolated app
-+uses its own RNS configuration directory (for example with
-+`--rnsconfig <path>`), and that local instance connects to the root instance
-+through `BackboneInterface`.
-+
-+Running multiple instances increases memory usage and adds one extra hop, but
-+the performance impact is generally negligible.
-diff --git a/nixos/modules/services/networking/lxmd.nix b/nixos/modules/services/networking/lxmd.nix
++When enabled, startup fails if `rnstatus` does not succeed before
++[`services.rnsd.healthCheck.timeoutSeconds`](#opt-services.rnsd.healthCheck.timeoutSeconds).
+diff --git a/nixos/modules/services/networking/rnsd.nix b/nixos/modules/services/networking/rnsd.nix
 new file mode 100644
-index 000000000000..017bba146c20
+index 000000000000..113047e79c2e
 --- /dev/null
-+++ b/nixos/modules/services/networking/lxmd.nix
-@@ -0,0 +1,150 @@
++++ b/nixos/modules/services/networking/rnsd.nix
+@@ -0,0 +1,171 @@
 +{
 +  config,
 +  lib,
@@ -320,117 +179,130 @@ index 000000000000..017bba146c20
 +  ...
 +}:
 +let
-+  cfg = config.services.lxmd;
++  cfg = config.services.rnsd;
 +  settingsFormat = pkgs.formats.configobj { };
 +in
 +{
 +  options = {
-+    services.lxmd = {
-+      enable = lib.mkEnableOption "Enable Reticulum Network Lightweight Extensible Message Format Daemon (lxmd)";
++    services.rnsd = {
++      enable = lib.mkEnableOption "Enable Reticulum Network Stack Daemon (rnsd)";
 +
-+      package = lib.mkPackageOption pkgs "lxmf" { };
++      package = lib.mkPackageOption pkgs "rns" { };
 +      packageBinaryName = lib.mkOption {
 +        type = lib.types.str;
-+        default = "lxmd";
++        default = "rnsd";
 +        description = "Name of the program to use. Useful in case of using an alternative implementation.";
 +      };
 +
 +      settings = lib.mkOption {
 +        type = lib.types.nullOr settingsFormat.type;
 +        default = null;
-+        description = "Structured lxmd configuration. The generated file is copied to the state directory on service start. Use `lxmd --exampleconfig` to get an example config file.";
++        description = "Structured rnsd configuration. The generated file is copied to the dataDir on service start. Use `rnsd --exampleconfig` to get an example config file.";
 +      };
 +
 +      identityFile = lib.mkOption {
 +        type = lib.types.nullOr lib.types.str;
 +        default = null;
-+        description = "Path to lxmd identity file. This file will be copied to the state directory on service start.";
++        description = "Path to rnsd identity file. This file will be copied to the dataDir on service start.";
 +      };
 +
-+      rnsd = {
-+        settings = lib.mkOption {
-+          type = lib.types.nullOr settingsFormat.type;
-+          default = null;
-+          description = "Structured rnsd configuration. The generated file is copied to the state directory on service start. Use `rnsd --exampleconfig` to get an example config file.";
-+        };
-+
-+        identityFile = lib.mkOption {
-+          type = lib.types.nullOr lib.types.str;
-+          default = null;
-+          description = "Path to rnsd identity file. This file will be copied to the state directory on service start.";
-+        };
-+
-+        identities = lib.mkOption {
-+          type = lib.types.attrsOf lib.types.str;
-+          default = { };
-+          description = "Map of identity names to paths of identity files.";
-+        };
++      identities = lib.mkOption {
++        type = lib.types.attrsOf lib.types.str;
++        default = { };
++        description = "Map of identity names to paths of identity files. Each identity file will be copied to $STATE_DIRECTORY/storage/identities/{name}.";
 +      };
 +
 +      extraGroups = lib.mkOption {
 +        type = lib.types.listOf lib.types.str;
 +        default = [ ];
-+        description = "Additional groups for the lxmd service user.";
++        description = "Additional groups for the rnsd service user. E.g., add the `dialout` group to allow rnsd to access serial devices (e.g., `/dev/ttyACM0`).";
 +      };
 +
 +      healthCheck = {
-+        enable = lib.mkEnableOption "wait for lxmd to become healthy after startup";
++        enable = lib.mkEnableOption "wait for rnsd to become healthy after startup";
 +
 +        intervalSeconds = lib.mkOption {
 +          type = lib.types.ints.positive;
 +          default = 2;
-+          description = "Delay in seconds between each `lxmd --status` health check attempt.";
++          description = "Delay in seconds between each `rnstatus` health check attempt.";
 +        };
 +
 +        timeoutSeconds = lib.mkOption {
 +          type = lib.types.ints.positive;
 +          default = 120;
-+          description = "Maximum time in seconds to wait for `lxmd --status` to succeed during startup.";
++          description = "Maximum time in seconds to wait for `rnstatus` to succeed during startup.";
 +        };
++      };
++
++      openMulticastPorts = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = ''
++          Whether to open the UDP ports (27916, 42671) used for multicast peer discovery when the AutoInterface is enabled.
++        '';
++      };
++
++      enableUdevRules = lib.mkOption {
++        type = lib.types.bool;
++        default = true;
++        description = "Whether to install udev rules for automatically symlinking RNode devices (e.g., Heltec HT-n5262, RAK4631) to /dev/rnode.";
 +      };
 +    };
 +  };
 +
 +  config = lib.mkIf cfg.enable {
-+    systemd.services.lxmd = {
-+      description = "Reticulum Network Lightweight Extensible Message Format Daemon";
++    services.udev.extraRules = lib.mkIf cfg.enableUdevRules (
++      let
++        devices = [
++          {
++            idVendor = "239a";
++            idProduct = "8071"; # Heltec HT-n5262
++          }
++          {
++            idVendor = "239a";
++            idProduct = "8029"; # RAK4631
++          }
++        ];
++
++        makeRule = dev: ''
++          SUBSYSTEM=="tty", ATTRS{idVendor}=="${dev.idVendor}", ATTRS{idProduct}=="${dev.idProduct}", SYMLINK+="rnode%n", MODE="0660", GROUP="dialout"
++        '';
++      in
++      builtins.concatStringsSep "\n" (map makeRule devices)
++    );
++
++    systemd.services.rnsd = {
++      description = "Reticulum Network Stack Daemon";
 +      wantedBy = [ "multi-user.target" ];
-+      after = lib.optionals config.services.rnsd.enable [ "rnsd.service" ];
-+      wants = lib.optionals config.services.rnsd.enable [ "rnsd.service" ];
++      after = [ "network.target" ];
 +
 +      preStart =
 +        let
 +          copySettings = lib.optionalString (cfg.settings != null) ''
-+            install -Dm600 ${settingsFormat.generate "lxmd.conf" cfg.settings} "$STATE_DIRECTORY"/lxmd/config
++            install -Dm600 ${settingsFormat.generate "rnsd.conf" cfg.settings} "$STATE_DIRECTORY"/config
 +          '';
 +          copyIdentity = lib.optionalString (cfg.identityFile != null) ''
-+            install -Dm600 ${cfg.identityFile} "$STATE_DIRECTORY"/lxmd/identity
++            install -Dm600 ${cfg.identityFile} "$STATE_DIRECTORY"/storage/transport_identity
 +          '';
-+          copyRnsdSettings = lib.optionalString (cfg.rnsd.settings != null) ''
-+            install -Dm600 ${settingsFormat.generate "rnsd.conf" cfg.rnsd.settings} "$STATE_DIRECTORY"/rnsd/config
-+          '';
-+          copyRnsdIdentity = lib.optionalString (cfg.rnsd.identityFile != null) ''
-+            install -Dm600 ${cfg.rnsd.identityFile} "$STATE_DIRECTORY"/rnsd/storage/transport_identity
-+          '';
-+          copyRnsdIdentities = lib.concatStringsSep "\n" (
++          copyIdentities = lib.concatStringsSep "\n" (
 +            lib.mapAttrsToList (name: file: ''
-+              install -Dm600 ${file} "$STATE_DIRECTORY"/rnsd/storage/identities/${name}
-+            '') cfg.rnsd.identities
++              install -Dm600 ${file} "$STATE_DIRECTORY"/storage/identities/${name}
++            '') cfg.identities
 +          );
 +        in
-+        copyRnsdSettings + copyRnsdIdentity + copySettings + copyIdentity + copyRnsdIdentities;
++        copySettings + copyIdentity + copyIdentities;
 +
 +      serviceConfig =
 +        let
 +          waitForHealthy = pkgs.writeShellApplication {
-+            name = "lxmd-wait-for-health";
-+            runtimeInputs = [ pkgs.lxmf ];
++            name = "rnsd-wait-for-health";
++            runtimeInputs = [ pkgs.rns ];
 +            text = ''
 +              deadline=$((SECONDS + ${toString cfg.healthCheck.timeoutSeconds}))
 +
-+              until lxmd --status --config "$STATE_DIRECTORY"/lxmd --rnsconfig "$STATE_DIRECTORY"/rnsd >/dev/null 2>&1; do
++              until rnstatus --config "$STATE_DIRECTORY" >/dev/null 2>&1; do
 +                if [ "$SECONDS" -ge "$deadline" ]; then
-+                  echo "lxmd did not become healthy before timeout (${toString cfg.healthCheck.timeoutSeconds}s)" >&2
++                  echo "rnsd did not become healthy before timeout (${toString cfg.healthCheck.timeoutSeconds}s)" >&2
 +                  exit 1
 +                fi
 +
@@ -441,25 +313,98 @@ index 000000000000..017bba146c20
 +        in
 +        {
 +          DynamicUser = true;
-+          StateDirectory = "lxmd";
++          StateDirectory = "rnsd";
 +          SupplementaryGroups = cfg.extraGroups;
-+          RuntimeDirectory = "lxmd";
-+          CacheDirectory = "lxmd";
++          RuntimeDirectory = "rnsd";
++          CacheDirectory = "rnsd";
 +          ProtectSystem = "strict";
 +
-+          ExecStart = ''
-+            ${lib.getExe' cfg.package cfg.packageBinaryName} --config ''${STATE_DIRECTORY}/lxmd --rnsconfig ''${STATE_DIRECTORY}/rnsd
-+          '';
++          ExecStart = "${lib.getExe' cfg.package cfg.packageBinaryName} --config $STATE_DIRECTORY";
 +        }
 +        // lib.optionalAttrs cfg.healthCheck.enable {
 +          ExecStartPost = lib.getExe waitForHealthy;
 +          TimeoutStartSec = cfg.healthCheck.timeoutSeconds + 5;
 +        };
 +    };
++
++    networking.firewall = lib.mkIf cfg.openMulticastPorts {
++      extraCommands = lib.optionalString (!config.networking.nftables.enable) ''
++        ip46tables -A nixos-fw -p udp -m pkttype --pkt-type multicast -m multiport --dports 27916,42671 -j nixos-fw-accept
++      '';
++
++      extraInputRules = lib.optionalString config.networking.nftables.enable ''
++        meta l4proto udp pkttype multicast udp dport { 27916, 42671 } accept
++      '';
++    };
 +  };
 +
 +  meta = {
-+    doc = ./lxmd.md;
++    doc = ./rnsd.md;
 +    maintainers = with lib.maintainers; [ drupol ];
 +  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f892390cefd5..72954d939aba 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1503,6 +1503,7 @@ in
+   };
+   rkvm = handleTest ./rkvm { };
+   rmfakecloud = runTest ./rmfakecloud.nix;
++  rnsd = runTest ./networking/rnsd.nix;
+   robustirc-bridge = runTest ./robustirc-bridge.nix;
+   rosenpass = runTest ./rosenpass.nix;
+   roundcube = runTest ./roundcube.nix;
+diff --git a/nixos/tests/networking/rnsd.nix b/nixos/tests/networking/rnsd.nix
+new file mode 100644
+index 000000000000..a2931489221c
+--- /dev/null
++++ b/nixos/tests/networking/rnsd.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  ...
++}:
++let
++  mainPort = 4242;
++in
++{
++  name = "rnsd";
++  meta.maintainers = [ lib.maintainers.drupol ];
++
++  nodes.machine = {
++    services.rnsd = {
++      enable = true;
++      settings = {
++        reticulum = {
++          enable_transport = "Yes";
++          share_instance = "Yes";
++          instance_name = "default";
++          discover_interfaces = "No";
++          panic_on_interface_error = "No";
++        };
++        logging = {
++          loglevel = 5;
++        };
++        interfaces = {
++          test = {
++            type = "BackboneInterface";
++            enabled = "yes";
++            discoverable = "yes";
++            listen_ip = "0.0.0.0";
++            listen_port = mainPort;
++            discovery_name = "Apollo RNS";
++          };
++        };
++      };
++    };
++  };
++
++  testScript = ''
++    start_all()
++
++    with subtest("Test rnsd service"):
++      machine.wait_for_unit("rnsd.service")
++      machine.wait_for_open_port(${toString mainPort})
++  '';
 +}
