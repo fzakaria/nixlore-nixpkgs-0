@@ -1,19 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStrict: init
-Date: Tue, 09 Jun 2026 16:16:57 +0000
-Message-ID: <481485.r4460473789@nixpkgs.nixlore.dev>
-In-Reply-To: <481485@nixpkgs.nixlore.dev>
-References: <481485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlpage: 0.41.0 -> 0.43.0
+Date: Wed, 10 Jun 2026 09:39:23 +0000
+Message-ID: <481122.closed.1781084363@nixpkgs.nixlore.dev>
+In-Reply-To: <481122@nixpkgs.nixlore.dev>
+References: <481122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481485#pullrequestreview-4460473789
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481122
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Sounds like a cool idea
-
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Closed without merging.
