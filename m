@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] circt: 1.147.0 -> 1.149.0
-Date: Wed, 10 Jun 2026 02:10:55 +0000
-Message-ID: <530181.patch.c02366d712ff@nixpkgs.nixlore.dev>
-In-Reply-To: <530181@nixpkgs.nixlore.dev>
-References: <530181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localsend: set meta.donationPage
+Date: Wed, 10 Jun 2026 02:12:11 +0000
+Message-ID: <530141.r4463922273@nixpkgs.nixlore.dev>
+In-Reply-To: <530141@nixpkgs.nixlore.dev>
+References: <530141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530181/commits/c02366d712ffbaaa311455e99cdee7e85ccf1519
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530141#pullrequestreview-4463922273
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/circt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ci/circt/package.nix b/pkgs/by-name/ci/circt/package.nix
-index fdfc8496d016..7cf6d08416ee 100644
---- a/pkgs/by-name/ci/circt/package.nix
-+++ b/pkgs/by-name/ci/circt/package.nix
-@@ -27,12 +27,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "circt";
--  version = "1.147.0";
-+  version = "1.149.0";
-   src = fetchFromGitHub {
-     owner = "llvm";
-     repo = "circt";
-     tag = "firtool-${finalAttrs.version}";
--    hash = "sha256-rtnvahI7EzUJXE80X3XPWjjDD/6f9BPmZ7S97Lstuhw=";
-+    hash = "sha256-3YsYxQ/YE8bdnSQ1gMT/fgE9BHfCe4Z+jgA8tIWS5LE=";
-     fetchSubmodules = true;
-   };
- 
+Reviewed-by: linsui <linsui@users.noreply.github.com>
