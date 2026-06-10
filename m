@@ -1,17 +1,27 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocaml-r:_0.6.0_=E2=86=92_0.7.0?=
-Date: Wed, 10 Jun 2026 22:12:44 +0000
-Message-ID: <530217.r4471953325@nixpkgs.nixlore.dev>
-In-Reply-To: <530217@nixpkgs.nixlore.dev>
-References: <530217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
+Date: Wed, 10 Jun 2026 22:12:52 +0000
+Message-ID: <530106.rc3391859932@nixpkgs.nixlore.dev>
+In-Reply-To: <530106.rc3391428146@nixpkgs.nixlore.dev>
+References: <530106@nixpkgs.nixlore.dev> <530106.rc3391428146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530217#pullrequestreview-4471953325
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#discussion_r3391859932
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
+> @@ -58,25 +83,35 @@ in
+> [...]
+>  
+> -    systemd.services.polkit.restartTriggers = [ config.system.path ];
+> -    systemd.services.polkit.reloadTriggers = [
+> -      config.environment.etc."polkit-1/rules.d/10-nixos.rules".source
+> -    ];
+> -    systemd.services.polkit.stopIfChanged = false;
+> +    systemd.services.polkit = {
+> +      restartTriggers = [ config.system.path ];
 
-Compiles fine, patches resolve the issues.
+Yeah sorry, it took me a second to understand the path is there because of joined /share of packages. Can't drop that really.
