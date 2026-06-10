@@ -1,34 +1,50 @@
-From: "Linus Karl" <linus@lotz.li>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.beets-filetote: add returntoreality as maintainer
-Date: Wed, 10 Jun 2026 19:33:58 +0000
-Message-ID: <530492.patch.0f063025b9b8@nixpkgs.nixlore.dev>
-In-Reply-To: <530492@nixpkgs.nixlore.dev>
-References: <530492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightning-loop: 0.33.0 -> 0.33.2
+Date: Wed, 10 Jun 2026 19:35:04 +0000
+Message-ID: <530493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530492/commits/0f063025b9b8a6cc469869afb0e4db9903c68647
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530493
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/beets-filetote/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+https://github.com/lightninglabs/loop/releases
 
-diff --git a/pkgs/development/python-modules/beets-filetote/default.nix b/pkgs/development/python-modules/beets-filetote/default.nix
-index eb18219ff1d7..e64240fd22c1 100644
---- a/pkgs/development/python-modules/beets-filetote/default.nix
-+++ b/pkgs/development/python-modules/beets-filetote/default.nix
-@@ -81,7 +81,10 @@ buildPythonPackage (finalAttrs: {
-     description = "Beets plugin to move non-music files during the import process";
-     homepage = "https://github.com/gtronset/beets-filetote";
-     changelog = "https://github.com/gtronset/beets-filetote/blob/${finalAttrs.src.tag}/CHANGELOG.md";
--    maintainers = with lib.maintainers; [ dansbandit ];
-+    maintainers = with lib.maintainers; [
-+      dansbandit
-+      returntoreality
-+    ];
-     license = lib.licenses.mit;
-     inherit (beets-minimal.meta) platforms;
-   };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530493
+base-commit: 52e18f219e79fccaed62c2e9c19e0a97def16068
