@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lstk: 0.10.0 -> 0.11.0
-Date: Wed, 10 Jun 2026 22:45:42 +0000
-Message-ID: <530535.patch.014cc8b5eee6@nixpkgs.nixlore.dev>
-In-Reply-To: <530535@nixpkgs.nixlore.dev>
-References: <530535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcanberra: fix build failure on musl
+Date: Wed, 10 Jun 2026 22:48:20 +0000
+Message-ID: <530532.r4472193905@nixpkgs.nixlore.dev>
+In-Reply-To: <530532@nixpkgs.nixlore.dev>
+References: <530532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530535/commits/014cc8b5eee6a6d7003d5898ccbf79fa83cc0563
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530532#pullrequestreview-4472193905
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ls/lstk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ls/lstk/package.nix b/pkgs/by-name/ls/lstk/package.nix
-index b9e89be7d2f3..022d2797a46a 100644
---- a/pkgs/by-name/ls/lstk/package.nix
-+++ b/pkgs/by-name/ls/lstk/package.nix
-@@ -7,7 +7,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "lstk";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   __structuredAttrs = true;
- 
-@@ -15,7 +15,7 @@ buildGoModule (finalAttrs: {
-     owner = "localstack";
-     repo = "lstk";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-hypUvZWhYIT1WTd8M/DVCY1Cy4EApSwSnPWLIfc9Nng=";
-+    sha256 = "sha256-2PViyzcJ2AGigfxLwQ5FnULV4zF0FPQIr6nqg5d90S4=";
-   };
- 
-   vendorHash = "sha256-y/QlgdYS4IeU9Xf/2trHRvjB5QOHDbFDrF57y9B6jxI=";
+The PR's base branch is set to `master`, but this PR causes 5030 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
