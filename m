@@ -1,15 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexusmods-app: remove discontinued package
-Date: Wed, 10 Jun 2026 06:05:49 +0000
-Message-ID: <530186.c4667076932@nixpkgs.nixlore.dev>
-In-Reply-To: <530186@nixpkgs.nixlore.dev>
-References: <530186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-06-09
+Date: Wed, 10 Jun 2026 06:06:17 +0000
+Message-ID: <530226.merged.1781071577@nixpkgs.nixlore.dev>
+In-Reply-To: <530226@nixpkgs.nixlore.dev>
+References: <530226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530186#issuecomment-4667076932
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530226
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NMA never got to the point where I was able to use it for games I wanted to mod, so I won't be using it in the future. As such, it's probably not much point in being a collaborator on nma-nix, sorry.
+Merged into release-25.11 as 9562759071467d9219c3c7eed455dbc94f183e0b.
