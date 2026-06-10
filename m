@@ -1,50 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] home-assistant: 2026.6.1 -> 2026.6.2
-Date: Wed, 10 Jun 2026 00:16:25 +0000
-Message-ID: <530148@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] python3Packages.mitsubishi-comfort: 0.3.0 -> 0.3.1
+Date: Wed, 10 Jun 2026 00:16:26 +0000
+Message-ID: <530148.patch.433e3f66624a@nixpkgs.nixlore.dev>
+In-Reply-To: <530148@nixpkgs.nixlore.dev>
+References: <530148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530148/commits/433e3f66624a892634a3ace15150d9a36acd4a71
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2026.6.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/nikolairahimi/mitsubishi-comfort/releases/tag/v0.3.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530148
-base-commit: c29d593cfad7b3a1f95eba407f32cc2b64306a49
+ .../development/python-modules/mitsubishi-comfort/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mitsubishi-comfort/default.nix b/pkgs/development/python-modules/mitsubishi-comfort/default.nix
+index 9aaeab111986..25d0c4055739 100644
+--- a/pkgs/development/python-modules/mitsubishi-comfort/default.nix
++++ b/pkgs/development/python-modules/mitsubishi-comfort/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "mitsubishi-comfort";
+-  version = "0.3.0";
++  version = "0.3.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "nikolairahimi";
+     repo = "mitsubishi-comfort";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-O/HAPb7MYU0/LEVS4ynddQuN6HKZUOUKWFn/CMz2q5E=";
++    hash = "sha256-PyNWGCxO04+/4BCN22qvKoHB1Molp5jLFNHIxRFavNY=";
+   };
+ 
+   build-system = [ setuptools ];
