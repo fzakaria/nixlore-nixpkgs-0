@@ -1,24 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] zigbee2mqtt: use pnpm_10
-Date: Wed, 10 Jun 2026 18:00:18 +0000
-Message-ID: <530444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zigbee2mqtt: use pnpm_10
+Date: Wed, 10 Jun 2026 18:00:19 +0000
+Message-ID: <530444.patch.8de9c7b85c33@nixpkgs.nixlore.dev>
+In-Reply-To: <530444@nixpkgs.nixlore.dev>
+References: <530444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530444/commits/8de9c7b85c33f2265e3ece6d437d93ad6256bee1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529699.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7bed4ad8101ef5cd61f53b7551a9fb988a3ec906)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530444
-base-commit: 0d3b4b32143048faf4d745d9921773d9b44bf905
+ pkgs/by-name/zi/zigbee2mqtt/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/zi/zigbee2mqtt/package.nix b/pkgs/by-name/zi/zigbee2mqtt/package.nix
+index 7991d5a7c972..74bf9850caed 100644
+--- a/pkgs/by-name/zi/zigbee2mqtt/package.nix
++++ b/pkgs/by-name/zi/zigbee2mqtt/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   nodejs,
+   npmHooks,
+-  pnpm_9,
++  pnpm_10,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   systemdMinimal,
+@@ -25,16 +25,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+-    pnpm = pnpm_9;
+-    fetcherVersion = 3;
+-    hash = "sha256-KSPdu9v34WYxyZtcL0NtP58LWmhK0KU0be6Z/VkZjH0=";
++    pnpm = pnpm_10;
++    fetcherVersion = 4;
++    hash = "sha256-0jFNbUOaWJBlkDeq2oU7fkpX0P5rPqR3n03v0dkEr/o=";
+   };
+ 
+   nativeBuildInputs = [
+     nodejs
+     npmHooks.npmInstallHook
+     pnpmConfigHook
+-    pnpm_9
++    pnpm_10
+   ];
+ 
+   buildInputs = lib.optionals withSystemd [
