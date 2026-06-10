@@ -1,52 +1,54 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.nptyping: migrate to pyproject, enable __structuredAttrs, use finalAttrs
-Date: Wed, 10 Jun 2026 14:07:29 +0000
-Message-ID: <530377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.nptyping: use finalAttrs
+Date: Wed, 10 Jun 2026 14:07:30 +0000
+Message-ID: <530377.patch.33ea8aedd14c@nixpkgs.nixlore.dev>
+In-Reply-To: <530377@nixpkgs.nixlore.dev>
+References: <530377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530377/commits/33ea8aedd14c697090c24207331ef561ad5d781d
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/515974
-- use `finalAttrs`
-- enable `__structuredAttrs`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530377
-base-commit: 0c3081111615091c93d162d0e16ea9c646e3b378
+ pkgs/development/python-modules/nptyping/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nptyping/default.nix b/pkgs/development/python-modules/nptyping/default.nix
+index b82f21fb51d9..ad055fa719d0 100644
+--- a/pkgs/development/python-modules/nptyping/default.nix
++++ b/pkgs/development/python-modules/nptyping/default.nix
+@@ -10,7 +10,7 @@
+   feedparser,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "nptyping";
+   version = "2.5.0";
+   format = "setuptools";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "ramonhagenaars";
+     repo = "nptyping";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-hz4YrcvARCAA7TXapmneIwle/F4pzcIYLPSmiFHC0VQ=";
+   };
+ 
+@@ -63,11 +63,11 @@ buildPythonPackage rec {
+   meta = {
+     description = "Type hints for numpy";
+     homepage = "https://github.com/ramonhagenaars/nptyping";
+-    changelog = "https://github.com/ramonhagenaars/nptyping/blob/v${version}/HISTORY.md";
++    changelog = "https://github.com/ramonhagenaars/nptyping/blob/v${finalAttrs.version}/HISTORY.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       bcdarwin
+       pandapip1
+     ];
+   };
+-}
++})
