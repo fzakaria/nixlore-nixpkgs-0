@@ -1,67 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.readme-renderer: migrate to finalAttrs
-Date: Wed, 10 Jun 2026 16:41:20 +0000
-Message-ID: <530423.patch.2de9bdcc6a5e@nixpkgs.nixlore.dev>
-In-Reply-To: <530423@nixpkgs.nixlore.dev>
-References: <530423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysail: init at 0.6.4
+Date: Wed, 10 Jun 2026 16:41:26 +0000
+Message-ID: <530421.rc3389961108@nixpkgs.nixlore.dev>
+In-Reply-To: <530421.patch.e701169bd8a5@nixpkgs.nixlore.dev>
+References: <530421@nixpkgs.nixlore.dev> <530421.patch.e701169bd8a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530423/commits/2de9bdcc6a5e707439de47f0749c35cffb500793
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530421#discussion_r3389961108
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/readme-renderer/default.nix  | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/python-modules/pysail/default.nix b/pkgs/development/python-modules/pysail/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +    tests.version = testers.testVersion {
+> +      package = pysail;
+> +    };
+> +  };
 
-diff --git a/pkgs/development/python-modules/readme-renderer/default.nix b/pkgs/development/python-modules/readme-renderer/default.nix
-index 76d0ad206099..e4ad80da6d54 100644
---- a/pkgs/development/python-modules/readme-renderer/default.nix
-+++ b/pkgs/development/python-modules/readme-renderer/default.nix
-@@ -10,14 +10,14 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "readme-renderer";
-   version = "45.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "readme_renderer";
--    inherit version;
-+    inherit (finalAttrs) version;
-     hash = "sha256-AwqPrHSQT4+6Ea0btpZOP3boltx+XnHxavGQyQVmltE=";
-   };
- 
-@@ -29,9 +29,14 @@ buildPythonPackage rec {
-     pygments
-   ];
- 
--  optional-dependencies.md = [ cmarkgfm ];
-+  optional-dependencies = {
-+    md = [ cmarkgfm ];
-+  };
- 
--  nativeCheckInputs = [ pytestCheckHook ] ++ optional-dependencies.md;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ]
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
- 
-   disabledTests = [
-     "test_rst_fixtures"
-@@ -43,8 +48,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python library for rendering readme descriptions";
-     homepage = "https://github.com/pypa/readme_renderer";
--    changelog = "https://github.com/pypa/readme_renderer/releases/tag/${version}";
-+    changelog = "https://github.com/pypa/readme_renderer/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Using `package = pysail;` inside the `pysail` derivation can trigger self-referential evaluation/infinite recursion in Nixpkgs patterns. Prefer referencing the package being built via `finalAttrs.finalPackage` (or equivalent) to avoid depending on the enclosing attribute name.
