@@ -1,50 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ttp-templates: 0.5.1 -> 0.5.8
-Date: Wed, 10 Jun 2026 18:59:32 +0000
-Message-ID: <530475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ttp-templates: 0.5.1 -> 0.5.8
+Date: Wed, 10 Jun 2026 18:59:33 +0000
+Message-ID: <530475.patch.449ac248c212@nixpkgs.nixlore.dev>
+In-Reply-To: <530475@nixpkgs.nixlore.dev>
+References: <530475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530475/commits/449ac248c212982a9c11230e0dc3fe270087abba
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/dmulyalin/ttp_templates/releases/tag/0.5.8
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530475
-base-commit: 0673be6beba9c85b9e701845c751befb462060ff
+ .../development/python-modules/ttp-templates/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ttp-templates/default.nix b/pkgs/development/python-modules/ttp-templates/default.nix
+index c0eef67aa1a9..e33faacb7975 100644
+--- a/pkgs/development/python-modules/ttp-templates/default.nix
++++ b/pkgs/development/python-modules/ttp-templates/default.nix
+@@ -3,22 +3,27 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   poetry-core,
++  pydantic,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "ttp-templates";
+-  version = "0.5.1";
++  version = "0.5.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "dmulyalin";
+     repo = "ttp_templates";
+     tag = version;
+-    hash = "sha256-lGlg8AgP7VtwZm5xfpEzs1VJSbfBdYns/l4ROP0LtEQ=";
++    hash = "sha256-W6F0/CGm713HhCtgqv+tEDm5mlkx0JJRmnUc9j+Fnvs=";
+   };
+ 
+   nativeBuildInputs = [ poetry-core ];
+ 
++  dependencies = [
++    pydantic
++  ];
++
+   postPatch = ''
+     # Drop circular dependency on ttp
+     sed -i '/ttp =/d' pyproject.toml
