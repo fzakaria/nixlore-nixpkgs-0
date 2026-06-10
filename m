@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_23.0.0-unstable-2026-05-31_?= =?utf-8?q?->_23.0.0-unstable-2026-=E2=80=A6?=
-Date: Wed, 10 Jun 2026 10:22:41 +0000
-Message-ID: <529346.c4669088040@nixpkgs.nixlore.dev>
-In-Reply-To: <529346@nixpkgs.nixlore.dev>
-References: <529346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nvidia-ml-py: 13.595.45 -> 13.610.43
+Date: Wed, 10 Jun 2026 11:26:50 +0000
+Message-ID: <529412.c4669642684@nixpkgs.nixlore.dev>
+In-Reply-To: <529412@nixpkgs.nixlore.dev>
+References: <529412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529346#issuecomment-4669088040
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529412#issuecomment-4669642684
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #530301
+CUDA core jobset ✅ 
+https://hydra.nixos-cuda.org/build/456813#tabs-constituents
