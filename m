@@ -1,15 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sqlpage: 0.41.0 -> 0.44.0, adopt
-Date: Wed, 10 Jun 2026 00:19:26 +0000
-Message-ID: <529563.merged.1781050766@nixpkgs.nixlore.dev>
-In-Reply-To: <529563@nixpkgs.nixlore.dev>
-References: <529563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/murmur: Gracefully reload the ACME certificates
+Date: Wed, 10 Jun 2026 00:23:42 +0000
+Message-ID: <529919.rc3384660682@nixpkgs.nixlore.dev>
+In-Reply-To: <529919.patch.6d544c679c82@nixpkgs.nixlore.dev>
+References: <529919@nixpkgs.nixlore.dev> <529919.patch.6d544c679c82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529563
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529919#discussion_r3384660682
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24c261742b16d55ff47fa9bc215c04d990fc1f95.
+> diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+> @@ -344,7 +344,11 @@ in
+>      };
+>  
+>      security.acme.certs = lib.mkIf (cfg.tls.useACMEHost != null) {
+> -      "${cfg.tls.useACMEHost}".reloadServices = [ "murmur.service" ];
+> +      # Gracefully reload the TLS settings specified in murmur.ini
+> +      # without interrupting service.
+> +      "${cfg.tls.useACMEHost}".postRun = ''
+> +        systemctl kill murmur.service --signal SIGUSR1
+
+Thanks. Though I don't like that postRun is used here. The systemd unit setting `ReloadSignal` might be the better way to do this, but still need to look into it.
+
+https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html#ReloadSignal=
