@@ -1,40 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "max06" <max06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-countries: 8.2.0 -> 9.0.0
-Date: Wed, 10 Jun 2026 15:50:45 +0000
-Message-ID: <530412.patch.f69558933689@nixpkgs.nixlore.dev>
-In-Reply-To: <530412@nixpkgs.nixlore.dev>
-References: <530412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 8.0.4033.42 -> 8.0.4033.46
+Date: Wed, 10 Jun 2026 15:51:15 +0000
+Message-ID: <530402.r4469430727@nixpkgs.nixlore.dev>
+In-Reply-To: <530402@nixpkgs.nixlore.dev>
+References: <530402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530412/commits/f695589336897c7a2ca040e0274a509199a64e0c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530402#pullrequestreview-4469430727
+X-GitHub-Login: max06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/SmileyChris/django-countries/blob/v9.0.0/CHANGES.md
----
- pkgs/development/python-modules/django-countries/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/django-countries/default.nix b/pkgs/development/python-modules/django-countries/default.nix
-index 5836247abd8c..805bd21b401f 100644
---- a/pkgs/development/python-modules/django-countries/default.nix
-+++ b/pkgs/development/python-modules/django-countries/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-countries";
--  version = "8.2.0";
-+  version = "9.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SmileyChris";
-     repo = "django-countries";
-     tag = "v${version}";
--    hash = "sha256-MtRlZFrTlY7t0n08X0aYN5HRGZUGLHkcU1gaZCtj07Q=";
-+    hash = "sha256-Lq2wXnC/0sT96AA0eW1TsrIm6qencXE4/3bHSni9nlQ=";
-   };
- 
-   postPatch = ''
+Reviewed-by: max06 <max06@users.noreply.github.com>
