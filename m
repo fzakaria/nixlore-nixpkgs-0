@@ -1,8 +1,8 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/matrix-appservice-discord: drop
-Date: Wed, 10 Jun 2026 16:46:51 +0000
-Message-ID: <529299.closed.1781110011@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 16:46:54 +0000
+Message-ID: <529299.reopened.1781110014@nixpkgs.nixlore.dev>
 In-Reply-To: <529299@nixpkgs.nixlore.dev>
 References: <529299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
