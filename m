@@ -1,41 +1,44 @@
-From: "Linus Emmerich" <emmerichlinus@gmail.com>
+From: "fliiiix" <hi@l33t.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] gnomeExtensions.forge: 49.3 -> 50.1
-Date: Wed, 10 Jun 2026 15:46:39 +0000
-Message-ID: <530410.patch.02a624e33337@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.colorful: Ignore development versions for automatic updates
+Date: Wed, 10 Jun 2026 15:46:40 +0000
+Message-ID: <530410.patch.ee1a477d416b@nixpkgs.nixlore.dev>
 In-Reply-To: <530410@nixpkgs.nixlore.dev>
 References: <530410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530410/commits/02a624e33337d27409577dc1c70e60fb78215bee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530410/commits/ee1a477d416b5e16ce71a871aca21367015ab6d4
 X-GitHub-Login: linusemr618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make Forge compatible with the current GNOME Shell 50.1 by updating it
-to upstream
 ---
- pkgs/desktops/gnome/extensions/forge/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/colorful/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/desktops/gnome/extensions/forge/default.nix b/pkgs/desktops/gnome/extensions/forge/default.nix
-index eeb41376e369..c146fd868c5c 100644
---- a/pkgs/desktops/gnome/extensions/forge/default.nix
-+++ b/pkgs/desktops/gnome/extensions/forge/default.nix
-@@ -10,13 +10,13 @@ let
- in
- stdenv.mkDerivation {
-   pname = "gnome-shell-extension-forge";
--  version = "49.3-development";
-+  version = "50.1-development";
+diff --git a/pkgs/development/python-modules/colorful/default.nix b/pkgs/development/python-modules/colorful/default.nix
+index cf890a3b95b4..d8be8caeab4b 100644
+--- a/pkgs/development/python-modules/colorful/default.nix
++++ b/pkgs/development/python-modules/colorful/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  gitUpdater,
+   pytestCheckHook,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "forge-ext";
-     repo = "forge";
--    rev = "a2fabeb5102d3b96661cde0e332c288bea21a1a5";
--    hash = "sha256-nk2olkhNX7dIKO9xYR1yWaaKHjxtMv7mPvmUf2sCDD8=";
-+    rev = "0319a7125db1088556b159a69bbec77e111afca7";
-+    hash = "sha256-IyjHjL1RqxZZZgMnRlmavnae3OqZvRT6aSwKouQRopc=";
-   };
+@@ -21,6 +22,13 @@ buildPythonPackage rec {
  
-   nativeBuildInputs = [ glib ];
+   pythonImportsCheck = [ "colorful" ];
+ 
++  passthru.updateScript = gitUpdater {
++    # Drop the "v" tag prefix before version comparison.
++    rev-prefix = "v";
++    # Skip PEP 440 pre-release tags.
++    ignoredVersions = "(a|b|rc)[0-9]+$";
++  };
++
+   meta = {
+     description = "Library for terminal string styling";
+     homepage = "https://github.com/timofurrer/colorful";
