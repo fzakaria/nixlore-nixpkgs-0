@@ -1,38 +1,24 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.splitzip: remove optional-dependencies.dev
-Date: Wed, 10 Jun 2026 18:27:03 +0000
-Message-ID: <530460.patch.dd269f5023fd@nixpkgs.nixlore.dev>
-In-Reply-To: <530460@nixpkgs.nixlore.dev>
-References: <530460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zigbee2mqtt: 2.11.0 -> 2.12.0
+Date: Wed, 10 Jun 2026 18:27:29 +0000
+Message-ID: <530461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530460/commits/dd269f5023fd779461a2b9d38a73295e2fc835c2
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530461
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
----
- pkgs/development/python-modules/splitzip/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #530150.
 
-diff --git a/pkgs/development/python-modules/splitzip/default.nix b/pkgs/development/python-modules/splitzip/default.nix
-index 4361f3a449e2..5b432edd0ac8 100644
---- a/pkgs/development/python-modules/splitzip/default.nix
-+++ b/pkgs/development/python-modules/splitzip/default.nix
-@@ -30,14 +30,6 @@ buildPythonPackage (finalAttrs: {
-     hatchling
-   ];
- 
--  optional-dependencies = {
--    dev = [
--      mypy
--      pytest
--      pytest-cov
--      ruff
--    ];
--  };
- 
-   postPatch = ''
-     # See upstream issue https://github.com/twwat/splitzip/issues/1
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530461
+base-commit: ac70601127b3d37a7069f3116e9f00148bafce42
