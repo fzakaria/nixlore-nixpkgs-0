@@ -1,27 +1,27 @@
-From: "kraftnix" <kraftnix@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] super-productivity: 18.5.0 -> 18.12.0
-Date: Wed, 10 Jun 2026 14:03:21 +0000
-Message-ID: <527809.rc3388948622@nixpkgs.nixlore.dev>
-In-Reply-To: <527809.patch.48333596ce44@nixpkgs.nixlore.dev>
-References: <527809@nixpkgs.nixlore.dev> <527809.patch.48333596ce44@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 14:15:20 +0000
+Message-ID: <527809.c4671183725@nixpkgs.nixlore.dev>
+In-Reply-To: <527809@nixpkgs.nixlore.dev>
+References: <527809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527809#discussion_r3388948622
-X-GitHub-Login: kraftnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527809#issuecomment-4671183725
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-> @@ -121,44 +152,54 @@ buildNpmPackage rec {
-> [...]
-> -  # copied from deb file
-> +  # matches upstream electron-builder.yaml linux.desktop config
->    desktopItems = [
->      (makeDesktopItem {
-> -      name = "super-productivity";
-> -      desktopName = "superProductivity";
-> -      exec = "super-productivity %u";
-> +      name = "superproductivity";
+## `nixpkgs-review` result
 
-What is the reason for renaming the binary and program to `superproductivity` from `super-productivity`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527809`
+Commit: `86f6b797b40b95e12edde314f0b83aa864ca0570`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- super-productivity
