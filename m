@@ -1,83 +1,15 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: openscad
-Date: Wed, 10 Jun 2026 22:21:20 +0000
-Message-ID: <530529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-desktop: fix build on macOS
+Date: Wed, 10 Jun 2026 22:21:57 +0000
+Message-ID: <530348.merged.1781130117@nixpkgs.nixlore.dev>
+In-Reply-To: <530348@nixpkgs.nixlore.dev>
+References: <530348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530529
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530348
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (26.11)
-
-### Steps to reproduce
-
-- add pkgs.openscad to your environment.systemPackages
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/331454774
-
-### Relevant log output
-
-```console
-> g++ -c -pipe -DSTACKSIZE=8388608 -fno-strict-aliasing -O2 -std=c++1y -I/nix/store/rjadd507fdm0mxb5gy8xbygnszg22mg8-cairo-1.18.4-dev/include/cairo -I/nix/store/xxvp72sjvk902yd2z59gw3fmg6z4rcbm-freetype-2.14.2-dev/include/freetype2 -I/nix/store/xxvp72sjvk902yd2z59gw3fmg6z4rcbm-freetype-2.14.2-dev/include -I/nix/store/hi0wwxlyhvwvq039q5djqwavp2a2b0d6-libspnav-1.2/include -I/nix/store/xr7wjljb2m1rk05z8iwhgprp34257djd-libzip-1.11.4-dev/../xr7wjljb2m1rk05z8iwhgprp34257djd-libzip-1.11.4-dev/include -I/nix/store/qjw94pfkcr5dbl1gfx28sviq7dd36x9b-libxml2-2.15.2-dev/include/libxml2 -I/nix/store/193msyy04aykjpwkzfaph7l204x3k5aw-lib3mf-2.5.0-dev/include/lib3mf/Bindings/Cpp -I/nix/store/xxvp72sjvk902yd2z59gw3fmg6z4rcbm-freetype-2.14.2-dev/include/freetype2 -I/nix/store/kbhcqcysbclabk7vwmbn2ffi1xnnxbxi-fontconfig-2.17.1-dev/include -I/nix/store/xxvp72sjvk902yd2z59gw3fmg6z4rcbm-freetype-2.14.2-dev/include/freetype2 -I/nix/store/fkkiw87rdlmw7dzqbnn908gkzp3ix6md-harfbuzz-13.2.1-dev/include/harfbuzz -I/nix/store/q9ksx8c79jfj1cawwwzmpq3qapvpvab7-glib-2.88.1-dev/include/glib-2.0 -I/nix/store/jlyahda14aya375lv7k9fsin2zk90nxz-glib-2.88.1/lib/glib-2.0/include -DEIGEN_DONT_ALIGN -frounding-math -D_REENTRANT -Wall -Wextra -Wno-unused-local-typedefs -fPIC -DOPENSCAD_VERSION=2021.01 -DOPENSCAD_SHORTVERSION=2021.01 -DOPENSCAD_YEAR=2021.0 -DOPENSCAD_MONTH=01.0 -DOPENSCAD_DAY=.0 -DDEBUG -DSTACKSIZE=8388608 -DUSE_QOPENGLWIDGET -DENABLE_DBUS -DENABLE_JOYSTICK -DENABLE_CAIRO -DENABLE_SPNAV -DENABLE_LIBZIP -DLIB3MF_API_2 -DENABLE_LIB3MF -DENABLE_OPENCSG -DENABLE_CGAL -DCGAL_HEADER_ONLY -DUSE_SCINTILLA_EDITOR -DQSCINTILLA_DLL -DQT_NO_DEBUG -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DQT_MULTIMEDIA_LIB -DQT_GUI_LIB -DQT_CONCURRENT_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc -Isrc/ext/libtess2/Include -I/nix/store/abmn28qkla83k4khwyrxxq8b93hvh321-qscintilla-qt5-2.14.1/include -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/include/QtPrintSupport -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/wjdsrsdqi7irmy1c1hpw5kr4gqzps29s-qtmultimedia-5.15.18-dev/include/QtMultimedia -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/include/QtGui -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/include/QtConcurrent -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/include/QtNetwork -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/include/QtDBus -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/include/QtCore -Iobjects -I/nix/store/0jngqd8asdfjk44si8yalhrrzvyk6azh-libglvnd-1.7.0-dev/include -I/nix/store/9rv34bvwzfvvg768jd3lbmvh2l5ickv1-eigen-3.4.1/include/eigen3 -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/mkspecs/linux-g++ -o objects/objects/moc_SpaceNavInputDriver.o objects/moc_SpaceNavInputDriver.cpp
-       > g++ -c -pipe -DSTACKSIZE=8388608 -fno-strict-aliasing -O2 -std=c++1y -I/nix/store/rjadd507fdm0mxb5gy8xbygnszg22mg8-cairo-1.18.4-dev/include/cairo -I/nix/store/xxvp72sjvk902yd2z59gw3fmg6z4rcbm-freetype-2.14.2-dev/include/freetype2 -I/nix/store/xxvp72sjvk902yd2z59gw3fmg6z4rcbm-freetype-2.14.2-dev/include -I/nix/store/hi0wwxlyhvwvq039q5djqwavp2a2b0d6-libspnav-1.2/include -I/nix/store/xr7wjljb2m1rk05z8iwhgprp34257djd-libzip-1.11.4-dev/../xr7wjljb2m1rk05z8iwhgprp34257djd-libzip-1.11.4-dev/include -I/nix/store/qjw94pfkcr5dbl1gfx28sviq7dd36x9b-libxml2-2.15.2-dev/include/libxml2 -I/nix/store/193msyy04aykjpwkzfaph7l204x3k5aw-lib3mf-2.5.0-dev/include/lib3mf/Bindings/Cpp -I/nix/store/xxvp72sjvk902yd2z59gw3fmg6z4rcbm-freetype-2.14.2-dev/include/freetype2 -I/nix/store/kbhcqcysbclabk7vwmbn2ffi1xnnxbxi-fontconfig-2.17.1-dev/include -I/nix/store/xxvp72sjvk902yd2z59gw3fmg6z4rcbm-freetype-2.14.2-dev/include/freetype2 -I/nix/store/fkkiw87rdlmw7dzqbnn908gkzp3ix6md-harfbuzz-13.2.1-dev/include/harfbuzz -I/nix/store/q9ksx8c79jfj1cawwwzmpq3qapvpvab7-glib-2.88.1-dev/include/glib-2.0 -I/nix/store/jlyahda14aya375lv7k9fsin2zk90nxz-glib-2.88.1/lib/glib-2.0/include -DEIGEN_DONT_ALIGN -frounding-math -D_REENTRANT -Wall -Wextra -Wno-unused-local-typedefs -fPIC -DOPENSCAD_VERSION=2021.01 -DOPENSCAD_SHORTVERSION=2021.01 -DOPENSCAD_YEAR=2021.0 -DOPENSCAD_MONTH=01.0 -DOPENSCAD_DAY=.0 -DDEBUG -DSTACKSIZE=8388608 -DUSE_QOPENGLWIDGET -DENABLE_DBUS -DENABLE_JOYSTICK -DENABLE_CAIRO -DENABLE_SPNAV -DENABLE_LIBZIP -DLIB3MF_API_2 -DENABLE_LIB3MF -DENABLE_OPENCSG -DENABLE_CGAL -DCGAL_HEADER_ONLY -DUSE_SCINTILLA_EDITOR -DQSCINTILLA_DLL -DQT_NO_DEBUG -DQT_PRINTSUPPORT_LIB -DQT_WIDGETS_LIB -DQT_MULTIMEDIA_LIB -DQT_GUI_LIB -DQT_CONCURRENT_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc -Isrc/ext/libtess2/Include -I/nix/store/abmn28qkla83k4khwyrxxq8b93hvh321-qscintilla-qt5-2.14.1/include -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/include/QtPrintSupport -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/include/QtWidgets -I/nix/store/wjdsrsdqi7irmy1c1hpw5kr4gqzps29s-qtmultimedia-5.15.18-dev/include/QtMultimedia -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/include/QtGui -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/include/QtConcurrent -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/include/QtNetwork -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/include/QtDBus -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/include/QtCore -Iobjects -I/nix/store/0jngqd8asdfjk44si8yalhrrzvyk6azh-libglvnd-1.7.0-dev/include -I/nix/store/9rv34bvwzfvvg768jd3lbmvh2l5ickv1-eigen-3.4.1/include/eigen3 -I/nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev/mkspecs/linux-g++ -o objects/objects/moc_scintillaeditor.o objects/moc_scintillaeditor.cpp
-       > g++ -Wl,-O1 -Wl,-rpath,/nix/store/ay6xl60h9av5drb3hp8l8c442j112251-qtbase-5.15.18/lib -o openscad objects/src/AST.o objects/src/ModuleInstantiation.o objects/src/Assignment.o objects/src/export_pdf.o objects/src/expr.o objects/src/function.o objects/src/module.o objects/src/UserModule.o objects/src/annotation.o objects/src/libsvg/libsvg.o objects/src/libsvg/circle.o objects/src/libsvg/ellipse.o objects/src/libsvg/line.o objects/src/libsvg/text.o objects/src/libsvg/tspan.o objects/src/libsvg/data.o objects/src/libsvg/polygon.o objects/src/libsvg/polyline.o objects/src/libsvg/rect.o objects/src/libsvg/group.o objects/src/libsvg/svgpage.o objects/src/libsvg/path.o objects/src/libsvg/shape.o objects/src/libsvg/transformation.o objects/src/libsvg/util.o objects/src/version_check.o objects/src/ProgressWidget.o objects/src/linalg.o objects/src/Camera.o objects/src/handle_dep.o objects/src/value.o objects/src/degree_trig.o objects/src/func.o objects/src/localscope.o objects/src/feature.o objects/src/node.o objects/src/context.o objects/src/builtincontext.o objects/src/modcontext.o objects/src/evalcontext.o objects/src/csgnode.o objects/src/CSGTreeNormalizer.o objects/src/CSGTreeEvaluator.o objects/src/Geometry.o objects/src/Polygon2d.o objects/src/clipper-utils.o objects/src/polyset-utils.o objects/src/GeometryUtils.o objects/src/polyset.o objects/src/csgops.o objects/src/transform.o objects/src/color.o objects/src/primitives.o objects/src/projection.o objects/src/cgaladv.o objects/src/surface.o objects/src/control.o objects/src/render.o objects/src/text.o objects/src/dxfdata.o objects/src/dxfdim.o objects/src/offset.o objects/src/linearextrude.o objects/src/rotateextrude.o objects/src/printutils.o objects/src/fileutils.o objects/src/progress.o objects/src/parsersettings.o objects/src/boost-utils.o objects/src/PlatformUtils.o objects/src/LibraryInfo.o objects/src/RenderStatistic.o objects/src/nodedumper.o objects/src/NodeVisitor.o objects/src/GeometryEvaluator.o objects/src/ModuleCache.o objects/src/GeometryCache.o objects/src/Tree.o objects/src/DrawingCallback.o objects/src/FreetypeRenderer.o objects/src/FontCache.o objects/src/settings.o objects/src/rendersettings.o objects/src/initConfig.o objects/src/Preferences.o objects/src/SettingsWriter.o objects/src/OpenCSGWarningDialog.o objects/src/editor.o objects/src/GLView.o objects/src/QGLView.o objects/src/AutoUpdater.o objects/src/hash.o objects/src/GroupModule.o objects/src/FileModule.o objects/src/StatCache.o objects/src/scadapi.o objects/src/builtin.o objects/src/calc.o objects/src/export.o objects/src/export_stl.o objects/src/export_amf.o objects/src/export_3mf.o objects/src/export_off.o objects/src/export_dxf.o objects/src/export_svg.o objects/src/export_nef.o objects/src/export_png.o objects/src/import.o objects/src/import_stl.o objects/src/import_off.o objects/src/import_svg.o objects/src/import_amf.o objects/src/import_3mf.o objects/src/renderer.o objects/src/colormap.o objects/src/ThrownTogetherRenderer.o objects/src/svg.o objects/src/OffscreenView.o objects/src/fbo.o objects/src/system-gl.o objects/src/imageutils.o objects/src/version.o objects/src/openscad.o objects/src/mainwin.o objects/src/tabmanager.o objects/src/tabwidget.o objects/src/OpenSCADApp.o objects/src/WindowManager.o objects/src/UIUtils.o objects/src/Dock.o objects/src/Console.o objects/src/ErrorLog.o objects/src/FontListDialog.o objects/src/FontListTableView.o objects/src/launchingscreen.o objects/src/LibraryInfoDialog.o objects/src/comment.o objects/src/mouseselector.o objects/src/parameter/ParameterWidget.o objects/src/parameter/parameterobject.o objects/src/parameter/parameterextractor.o objects/src/parameter/parameterspinbox.o objects/src/parameter/parametercombobox.o objects/src/parameter/parameterslider.o objects/src/parameter/parametercheckbox.o objects/src/parameter/parametertext.o objects/src/parameter/parametervector.o objects/src/parameter/groupwidget.o objects/src/parameter/parameterset.o objects/src/parameter/parametervirtualwidget.o objects/src/parameter/ignoreWheelWhenNotFocused.o objects/src/QWordSearchField.o objects/src/QSettingsCached.o objects/src/input/InputDriver.o objects/src/input/InputEventMapper.o objects/src/input/InputDriverManager.o objects/src/input/AxisConfigWidget.o objects/src/input/ButtonConfigWidget.o objects/src/input/WheelIgnorer.o objects/src/ext/lodepng/lodepng.o objects/src/ext/polyclipping/clipper.o objects/src/ext/libtess2/Source/bucketalloc.o objects/src/ext/libtess2/Source/dict.o objects/src/ext/libtess2/Source/geom.o objects/src/ext/libtess2/Source/mesh.o objects/src/ext/libtess2/Source/priorityq.o objects/src/ext/libtess2/Source/sweep.o objects/src/ext/libtess2/Source/tess.o objects/src/PrintService.o objects/src/OctoPrint.o objects/src/PrintInitDialog.o objects/src/input/DBusInputDriver.o objects/src/input/JoystickInputDriver.o objects/src/imageutils-lodepng.o objects/src/OffscreenContextGLX.o objects/src/OpenCSGRenderer.o objects/src/cgalutils.o objects/src/cgalutils-applyops.o objects/src/cgalutils-project.o objects/src/cgalutils-tess.o objects/src/cgalutils-polyhedron.o objects/src/CGALCache.o objects/src/CGALRenderer.o objects/src/CGAL_Nef_polyhedron.o objects/src/cgalworker.o objects/src/Polygon2d-CGAL.o objects/src/import_nef.o objects/src/PlatformUtils-posix.o objects/src/input/SpaceNavInputDriver.o objects/src/scintillaeditor.o objects/src/scadlexer.o objects/objects/lexer.o objects/objects/comment_lexer.o objects/objects/parser.o objects/objects/comment_parser.o objects/objects/qrc_openscad.o objects/objects/moc_ProgressWidget.o objects/objects/moc_QGLView.o objects/objects/moc_MainWindow.o objects/objects/moc_tabmanager.o objects/objects/moc_tabwidget.o objects/objects/moc_OpenSCADApp.o objects/objects/moc_WindowManager.o objects/objects/moc_Preferences.o objects/objects/moc_OpenCSGWarningDialog.o objects/objects/moc_AboutDialog.o objects/objects/moc_FontListDialog.o objects/objects/moc_FontListTableView.o objects/objects/moc_scadapi.o objects/objects/moc_editor.o objects/objects/moc_Dock.o objects/objects/moc_Console.o objects/objects/moc_ErrorLog.o objects/objects/moc_AutoUpdater.o objects/objects/moc_launchingscreen.o objects/objects/moc_LibraryInfoDialog.o objects/objects/moc_ParameterWidget.o objects/objects/moc_parametervirtualwidget.o objects/objects/moc_parameterspinbox.o objects/objects/moc_parametercombobox.o objects/objects/moc_parameterslider.o objects/objects/moc_parametercheckbox.o objects/objects/moc_parametertext.o objects/objects/moc_parametervector.o objects/objects/moc_groupwidget.o objects/objects/moc_ignoreWheelWhenNotFocused.o objects/objects/moc_QWordSearchField.o objects/objects/moc_InputEventMapper.o objects/objects/moc_InputDriverManager.o objects/objects/moc_AxisConfigWidget.o objects/objects/moc_ButtonConfigWidget.o objects/objects/moc_WheelIgnorer.o objects/objects/moc_NetworkSignal.o objects/objects/moc_PrintInitDialog.o objects/objects/moc_DBusInputDriver.o objects/objects/moc_cgalworker.o objects/objects/moc_SpaceNavInputDriver.o objects/objects/moc_scintillaeditor.o objects/openscad_interface.o objects/openscad_adaptor.o objects/objects/moc_openscad_interface.o objects/objects/moc_openscad_adaptor.o   -L/nix/store/dpi7sgi4dmnddwjwdi57d8x06sx49vkn-libglvnd-1.7.0/lib -L/nix/store/dydyb18hkw3aqmap8apa3708ws440nxd-cairo-1.18.4/lib -lcairo -ldouble-conversion -L/nix/store/hi0wwxlyhvwvq039q5djqwavp2a2b0d6-libspnav-1.2/lib -lspnav -L/nix/store/h05vjlnh3zmbln8b6zm0y8a5d4aspirv-libzip-1.11.4/lib -lzip -L/nix/store/bck1xkk9m0f60352gnjb512ix0n4x9qm-libxml2-2.15.2/lib -lxml2 -L/nix/store/js4pxckriyxghhqk53wgppkv71ka7xfg-lib3mf-2.5.0/lib -l3mf -L/nix/store/a9n3345hndg2z6iwbi7m59gvkwcd264j-freetype-2.14.2/lib -L/nix/store/48krja1dqwpsa0i3yw9v47hbcxn7agrh-fontconfig-2.17.1-lib/lib -lfontconfig -lfreetype -L/nix/store/bd9nkv00cbnj19zc61rlqyrjvnlmq73j-harfbuzz-13.2.1/lib -lharfbuzz -L/nix/store/jlyahda14aya375lv7k9fsin2zk90nxz-glib-2.88.1/lib -lglib-2.0 -lboost_thread -lboost_program_options -lboost_filesystem -lboost_regex -lGLEW -lopencsg -lmpfr -lgmp -L/nix/store/abmn28qkla83k4khwyrxxq8b93hvh321-qscintilla-qt5-2.14.1/lib -lqscintilla2_qt5 /nix/store/ay6xl60h9av5drb3hp8l8c442j112251-qtbase-5.15.18/lib/libQt5PrintSupport.so /nix/store/ay6xl60h9av5drb3hp8l8c442j112251-qtbase-5.15.18/lib/libQt5Widgets.so /nix/store/0sjl32wszz74c7w2h5mn1h134pr9r98k-qtmultimedia-5.15.18/lib/libQt5Multimedia.so /nix/store/ay6xl60h9av5drb3hp8l8c442j112251-qtbase-5.15.18/lib/libQt5Gui.so /nix/store/ay6xl60h9av5drb3hp8l8c442j112251-qtbase-5.15.18/lib/libQt5Concurrent.so /nix/store/ay6xl60h9av5drb3hp8l8c442j112251-qtbase-5.15.18/lib/libQt5Network.so /nix/store/ay6xl60h9av5drb3hp8l8c442j112251-qtbase-5.15.18/lib/libQt5DBus.so /nix/store/ay6xl60h9av5drb3hp8l8c442j112251-qtbase-5.15.18/lib/libQt5Core.so -lGL -lGLU -lX11 -pthread
-       > /nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: objects/src/GLView.o: in function `GLView::enable_opencsg_shaders()':
-       > GLView.cc:(.text+0x3997): undefined reference to `__GLXEW_SGIX_pbuffer'
-       > /nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: GLView.cc:(.text+0x39a7): undefined reference to `__GLXEW_SGIX_fbconfig'
-       > collect2: error: ld returned 1 exit status
-       > make: *** [Makefile:932: openscad] Error 1
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-My autobuilder failed so I didn't update my system to the affected version.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.0.10, NixOS, 26.05 (Yarara), 26.05.20260523.64c08a7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - nixpkgs: `/nix/store/81sr43harc753claf8bzyv3mrnjzq652-source`
-
-
-### Notify maintainers
-
-@bjornfor 
-@raskin
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important]!
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/530529
+Merged into master as b237c0e21614aed20ca838d9053c78d1fb8e926d.
