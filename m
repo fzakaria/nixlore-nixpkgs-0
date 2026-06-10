@@ -1,47 +1,56 @@
-From: "Timo Gottszky" <timogottszky+git@gmail.com>
+From: "DimseBoms" <DimseBoms@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.interruptingcow: migrate to pyproject
-Date: Wed, 10 Jun 2026 13:17:19 +0000
-Message-ID: <530352.patch.5272c2a61262@nixpkgs.nixlore.dev>
-In-Reply-To: <530352@nixpkgs.nixlore.dev>
-References: <530352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add cable
+Date: Wed, 10 Jun 2026 13:17:27 +0000
+Message-ID: <530353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530352/commits/5272c2a612627e82001e05268a79ec2326017080
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530353
+X-GitHub-Login: DimseBoms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/interruptingcow/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Adds two packages to nixpkgs:
+1. [Cable](https://github.com/magillos/Cable) - GUI application to control pipewire settings at runtime.
+2. [jack-client](https://github.com/spatialaudio/jackclient-python/) - Jack bindings for python. Cable depends on this.
 
-diff --git a/pkgs/development/python-modules/interruptingcow/default.nix b/pkgs/development/python-modules/interruptingcow/default.nix
-index 5aa3891d7a56..4f8cfe01985a 100644
---- a/pkgs/development/python-modules/interruptingcow/default.nix
-+++ b/pkgs/development/python-modules/interruptingcow/default.nix
-@@ -2,11 +2,12 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "interruptingcow";
-   version = "0.8";
--  format = "setuptools";
-+  pyproject = true;
- 
-   __structuredAttrs = true;
- 
-@@ -15,6 +16,10 @@ buildPythonPackage (finalAttrs: {
-     sha256 = "3e8cd5058b651e625702cba53e3b1fb76d7a5ec07ab69c52a167a9f784e3306c";
-   };
- 
-+  build-system = [
-+    setuptools
-+  ];
-+
-   meta = {
-     description = "Watchdog that interrupts long running code";
-     homepage = "https://bitbucket.org/evzijst/interruptingcow";
+Cable is really useful for musicians and I personally use it a lot. It also adds jack-client since I could not find it available in the repos.
+
+Claude has been involved in getting this PR ready as it is my first contribution. The nested dependency handling for the application turned out quite complex since the application spawns more applications that need to inherit the main application's dependencies.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530353
+base-commit: 04e50ee2f673c69b3968286b6aae4ce3c28e6294
