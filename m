@@ -1,48 +1,49 @@
 From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] serve: 14.2.4 -> 14.2.6
-Date: Wed, 10 Jun 2026 11:36:15 +0000
-Message-ID: <530316.patch.641e69c8100d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] serve: bump to pnpm 10
+Date: Wed, 10 Jun 2026 11:36:16 +0000
+Message-ID: <530316.patch.98db5ab60e58@nixpkgs.nixlore.dev>
 In-Reply-To: <530316@nixpkgs.nixlore.dev>
 References: <530316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530316/commits/641e69c8100d9419b39fdaf49308a8687fc12a91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530316/commits/98db5ab60e5845078d4c6061e790f36bb7c3cad3
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+matches what upstream use
 ---
- pkgs/by-name/se/serve/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/se/serve/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/se/serve/package.nix b/pkgs/by-name/se/serve/package.nix
-index 66bc8a559f54..69328c100a54 100644
+index 69328c100a54..361608fe2729 100644
 --- a/pkgs/by-name/se/serve/package.nix
 +++ b/pkgs/by-name/se/serve/package.nix
-@@ -8,13 +8,13 @@
+@@ -2,7 +2,7 @@
+   buildNpmPackage,
+   fetchFromGitHub,
+   lib,
+-  pnpm_9,
++  pnpm_10,
+   fetchPnpmDeps,
+   pnpmConfigHook,
  }:
- buildNpmPackage (finalAttrs: {
-   pname = "serve";
--  version = "14.2.4";
-+  version = "14.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "vercel";
-     repo = "serve";
--    tag = finalAttrs.version;
--    hash = "sha256-QVbau4MrpgEQkwlWx4tU9H93zdM0mSZgIzXpjHRM5mk=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-lM04fuzgcLHz8/Jf4wJVYXveFcO6sFyJ9PQAcpweyjk=";
-   };
- 
+@@ -20,12 +20,12 @@ buildNpmPackage (finalAttrs: {
    npmDeps = null;
-@@ -22,7 +22,7 @@ buildNpmPackage (finalAttrs: {
+   pnpmDeps = fetchPnpmDeps {
      inherit (finalAttrs) pname version src;
-     pnpm = pnpm_9;
-     fetcherVersion = 3;
--    hash = "sha256-N5oasGilHECndJZYdRHZFvAa4aYwmPtOTBZtcty4g/k=";
-+    hash = "sha256-6JcH7ODO78Vu7sd55npJYRnkCLSMKJM/iSv+isBsBdU=";
+-    pnpm = pnpm_9;
+-    fetcherVersion = 3;
+-    hash = "sha256-6JcH7ODO78Vu7sd55npJYRnkCLSMKJM/iSv+isBsBdU=";
++    pnpm = pnpm_10;
++    fetcherVersion = 4;
++    hash = "sha256-9gejKf+GqB8BPAQtQSuZsTb6jFro3X1aL1noVfyKTPg=";
    };
  
-   nativeBuildInputs = [ pnpm_9 ];
+-  nativeBuildInputs = [ pnpm_9 ];
++  nativeBuildInputs = [ pnpm_10 ];
+   npmConfigHook = pnpmConfigHook;
+ 
+   dontNpmBuild = true;
