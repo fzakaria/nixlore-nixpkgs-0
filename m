@@ -1,17 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/treefmt: move settings to a separate file
-Date: Wed, 10 Jun 2026 20:07:09 +0000
-Message-ID: <530490.c4674000064@nixpkgs.nixlore.dev>
-In-Reply-To: <530490@nixpkgs.nixlore.dev>
-References: <530490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.volkovlabs-form-panel: 6.3.4 -> 6.3.5
+Date: Wed, 10 Jun 2026 20:07:23 +0000
+Message-ID: <530280.merged.1781122043@nixpkgs.nixlore.dev>
+In-Reply-To: <530280@nixpkgs.nixlore.dev>
+References: <530280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530490#issuecomment-4674000064
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530280
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sounds good, will try tomorrow morning
-
-or would it better fit a separate PR?
+Merged into master as 543d829911cb755d55495d99472a530aa4b03b2b.
