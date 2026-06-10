@@ -1,34 +1,52 @@
-From: "davidlghellin" <davidlghellin@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysail: init at 0.6.4
+Subject: [PATCH 1/1] grype: 0.113.0 -> 0.114.0
 Date: Wed, 10 Jun 2026 16:54:02 +0000
-Message-ID: <530421.rc3390035766@nixpkgs.nixlore.dev>
-In-Reply-To: <530421.rc3389961108@nixpkgs.nixlore.dev>
-References: <530421@nixpkgs.nixlore.dev> <530421.rc3389961108@nixpkgs.nixlore.dev>
+Message-ID: <530425.patch.43e0362b8ab0@nixpkgs.nixlore.dev>
+In-Reply-To: <530425@nixpkgs.nixlore.dev>
+References: <530425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530421#discussion_r3390035766
-X-GitHub-Login: davidlghellin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530425/commits/43e0362b8ab036f66511bb6b680369a871a7d1de
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysail/default.nix b/pkgs/development/python-modules/pysail/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  passthru = {
-> +    updateScript = nix-update-script { };
-> +    tests.version = testers.testVersion {
-> +      package = pysail;
-> +    };
-> +  };
+Diff: https://github.com/anchore/grype/compare/v0.113.0...v0.114.0
 
-This is the standard idiom for `passthru.tests` across Nixpkgs — e.g. `vdirsyncer`,
-  `molecule` and `apprise` all do `package = <attrname>;`. There's no infinite recursion:
-  `callPackage` injects the attribute and `passthru` is evaluated lazily, outside the
-  derivation hash. The test builds and passes:
-```
-      $ nix-build -A python3Packages.pysail.tests.version
-      /nix/store/...-python3.13-pysail-0.6.4-test-version
-```
+Changelog: https://github.com/anchore/grype/releases/tag/v0.114.0
+---
+ pkgs/by-name/gr/grype/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gr/grype/package.nix b/pkgs/by-name/gr/grype/package.nix
+index 9b679cffe312..184eb03217c6 100644
+--- a/pkgs/by-name/gr/grype/package.nix
++++ b/pkgs/by-name/gr/grype/package.nix
+@@ -12,7 +12,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "grype";
+-  version = "0.113.0";
++  version = "0.114.0";
+ 
+   # required for tests
+   __darwinAllowLocalNetworking = true;
+@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
+     owner = "anchore";
+     repo = "grype";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wNInrYI7cxn/WsPLZp01rEzQm4gUG0xUgvSLlv27WUM=";
++    hash = "sha256-JMcqoFqd7WtU/EKobNbiraOlQO7GdYT8IKzSnR26gXY=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -36,7 +36,7 @@ buildGoModule (finalAttrs: {
+ 
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-VZutEOKZK0aYiS5e9WWXCBOw7epr3xfYJo0xrpSecdk=";
++  vendorHash = "sha256-wAibdRMWscqu2nX08jzoS9rY+OrJEFB2TehYYkDQJ64=";
+ 
+   patches = [
+     # several test golden files have unstable paths based on the platform
