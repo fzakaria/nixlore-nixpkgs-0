@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/immich: add warning for unequal user for immich and postgres
-Date: Wed, 10 Jun 2026 19:21:41 +0000
-Message-ID: <526259.c4673649740@nixpkgs.nixlore.dev>
-In-Reply-To: <526259@nixpkgs.nixlore.dev>
-References: <526259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-public-proxy: 1.15.6 -> 2.4.0
+Date: Wed, 10 Jun 2026 19:32:31 +0000
+Message-ID: <526146.merged.1781119951@nixpkgs.nixlore.dev>
+In-Reply-To: <526146@nixpkgs.nixlore.dev>
+References: <526146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526259#issuecomment-4673649740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526146
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder whether we should just remove the option `services.immich.databse.user`.
+Merged into master as ace8fe34c91c2d2a72ca7bfd016ff50b300895ed.
