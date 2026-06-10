@@ -1,22 +1,29 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gssdp_1_6: 1.6.4 -> 1.6.5, gupnp_1_6: 1.6.9 -> 1.6.10
-Date: Wed, 10 Jun 2026 18:55:23 +0000
-Message-ID: <525344.r4470745779@nixpkgs.nixlore.dev>
-In-Reply-To: <525344@nixpkgs.nixlore.dev>
-References: <525344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gradio: 6.9.0 -> 6.19.0
+Date: Wed, 10 Jun 2026 19:18:40 +0000
+Message-ID: <525155.c4673626076@nixpkgs.nixlore.dev>
+In-Reply-To: <525155@nixpkgs.nixlore.dev>
+References: <525155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525344#pullrequestreview-4470745779
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525155#issuecomment-4673626076
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Building the pieces one at a time (`nix-build` instead of `nixpkgs-review`):
 
-gssdp: https://gitlab.gnome.org/GNOME/gssdp/-/compare/gssdp-1.6.4...gssdp-1.6.5
-gupnp: https://gitlab.gnome.org/GNOME/gupnp/-/compare/gupnp-1.6.9...gupnp-1.6.10
-
-Built `gssdp_1_6` and `gupnp_1_6` on `x86_64-linux`, `aarch64-linux` and `x86_64-darwin`. Built a few dependencies. Changes LGTM.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+       > ERROR: version mismatch with package.json:
+       > version = 2.3.0
+       > +++++ cat gradio_client/package.json
+       > {
+       >      "name": "gradio_client",
+       >       "version": "2.5.0",
+       >    "description": "",
+       >     "python": "true",
+       >      "main_changeset": true,
+       >        "private": true
+       > }
+       For full logs, run:
+          nix log /nix/store/zg315li4r9ny8q5p21cjlscw09wcskzl-python3.13-gradio-client-2.3.0.drv
