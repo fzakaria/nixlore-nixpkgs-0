@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openjdk: segfault in ObjectSynchronizer::inflate
-Date: Wed, 10 Jun 2026 06:29:39 +0000
-Message-ID: <526834.c4667220482@nixpkgs.nixlore.dev>
-In-Reply-To: <526834@nixpkgs.nixlore.dev>
-References: <526834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: set daemon user in register-nix-paths
+Date: Wed, 10 Jun 2026 07:39:57 +0000
+Message-ID: <526816.merged.1781077197@nixpkgs.nixlore.dev>
+In-Reply-To: <526816@nixpkgs.nixlore.dev>
+References: <526816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526834#issuecomment-4667220482
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526816
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue completely reproducible on our prod cluster, but not on staging and was also unable to determine exactly where things have gone wrong. Trying to use temurin-bin now. I too believe something is very fishy with openjdk post 26.05.
+Merged into master as ff5841b780a7c9438b75d3b8fcb6191b2c79119f.
