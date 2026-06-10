@@ -1,17 +1,17 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2fmzq: 0.5.5 -> 0.5.6
-Date: Wed, 10 Jun 2026 20:02:06 +0000
-Message-ID: <530417.r4471188962@nixpkgs.nixlore.dev>
-In-Reply-To: <530417@nixpkgs.nixlore.dev>
-References: <530417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-lokiexplore-app: 2.0.4 -> 2.1.0
+Date: Wed, 10 Jun 2026 20:02:14 +0000
+Message-ID: <530281.r4471189642@nixpkgs.nixlore.dev>
+In-Reply-To: <530281@nixpkgs.nixlore.dev>
+References: <530281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530417#pullrequestreview-4471188962
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530281#pullrequestreview-4471189642
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: hmenke <hmenke@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
