@@ -1,47 +1,24 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.stravaweblib: migrate to pyproject, enable __structuredAttrs, use finalAttrs
-Date: Wed, 10 Jun 2026 15:43:53 +0000
-Message-ID: <530403.c4671908376@nixpkgs.nixlore.dev>
-In-Reply-To: <530403@nixpkgs.nixlore.dev>
-References: <530403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zigbee2mqtt: 2.10.1 -> 2.11.0
+Date: Wed, 10 Jun 2026 15:44:50 +0000
+Message-ID: <530408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530403#issuecomment-4671908376
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530408
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #526890.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 530403`
-Commit: [`0d041b8c24af31d4d1b92c3256e20aa960de051a`](https://github.com/NixOS/nixpkgs/commit/0d041b8c24af31d4d1b92c3256e20aa960de051a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0d041b8c24af31d4d1b92c3256e20aa960de051a..pull/530403/head))
-Merge: [`b813b03cd15927092dac2c480f03d4e30e22ee58`](https://github.com/NixOS/nixpkgs/commit/b813b03cd15927092dac2c480f03d4e30e22ee58)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/27287359689
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.stravaweblib
-- python314Packages.stravaweblib
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.stravaweblib
-- python314Packages.stravaweblib
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.stravaweblib
-- python314Packages.stravaweblib
+GitHub: https://github.com/NixOS/nixpkgs/pull/530408
+base-commit: 374fa933f59284f3f0f68c60aee7ec94ecf3a67e
