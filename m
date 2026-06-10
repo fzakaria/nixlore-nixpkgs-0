@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.nptyping: migrate to pyproject, enable __structuredAttrs, use finalAttrs
-Date: Wed, 10 Jun 2026 19:11:02 +0000
-Message-ID: <530377.c4673567813@nixpkgs.nixlore.dev>
-In-Reply-To: <530377@nixpkgs.nixlore.dev>
-References: <530377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] termtekst: migrate to pyproject; use tag, hash and --replace-fail
+Date: Wed, 10 Jun 2026 19:12:15 +0000
+Message-ID: <530386.rc3390880571@nixpkgs.nixlore.dev>
+In-Reply-To: <530386.rc3390040256@nixpkgs.nixlore.dev>
+References: <530386@nixpkgs.nixlore.dev> <530386.rc3390040256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530377#issuecomment-4673567813
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530386#discussion_r3390880571
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/te/termtekst/package.nix b/pkgs/by-name/te/termtekst/package.nix
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3087
+Done
