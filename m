@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.wgsl-analyzer.wgsl-analyzer: 0.11.262 -> 0.11.318
-Date: Wed, 10 Jun 2026 00:50:25 +0000
-Message-ID: <515579.c4665452108@nixpkgs.nixlore.dev>
-In-Reply-To: <515579@nixpkgs.nixlore.dev>
-References: <515579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ossapi: 5.3.4 -> 5.3.5
+Date: Wed, 10 Jun 2026 00:53:16 +0000
+Message-ID: <515593.c4665464417@nixpkgs.nixlore.dev>
+In-Reply-To: <515593@nixpkgs.nixlore.dev>
+References: <515593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515579#issuecomment-4665452108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515593#issuecomment-4665464417
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,26 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 515579`
-Commit: `a8e71cb4121cbd79f1e26b1b1f345ef924a43eb6`
+Command: `nixpkgs-review pr 515593`
+Commit: `f01108c715dad46eb6c57675860aa7ce2503fd95`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- vscode-extensions.wgsl-analyzer.wgsl-analyzer
+- python313Packages.ossapi
+- python314Packages.ossapi
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- vscode-extensions.wgsl-analyzer.wgsl-analyzer
+- python313Packages.ossapi
+- python314Packages.ossapi
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- vscode-extensions.wgsl-analyzer.wgsl-analyzer
+- python313Packages.ossapi
+- python314Packages.ossapi
