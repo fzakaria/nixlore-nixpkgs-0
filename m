@@ -1,8 +1,8 @@
 From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/nvidia: simplify udev rules, cleanup, refactor
-Date: Wed, 10 Jun 2026 16:04:34 +0000
-Message-ID: <525475.closed.1781107474@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 16:04:44 +0000
+Message-ID: <525475.reopened.1781107484@nixpkgs.nixlore.dev>
 In-Reply-To: <525475@nixpkgs.nixlore.dev>
 References: <525475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
