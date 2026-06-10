@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 2.11.0 -> 2.12.0
-Date: Wed, 10 Jun 2026 18:27:31 +0000
-Message-ID: <530150.c4673197645@nixpkgs.nixlore.dev>
-In-Reply-To: <530150@nixpkgs.nixlore.dev>
-References: <530150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openasar: 0-unstable-2026-05-08 -> 0-unstable-2026-06-04
+Date: Wed, 10 Jun 2026 18:27:58 +0000
+Message-ID: <530290.merged.1781116078@nixpkgs.nixlore.dev>
+In-Reply-To: <530290@nixpkgs.nixlore.dev>
+References: <530290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530150#issuecomment-4673197645
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530290
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #530461
+Merged into master as dd12f9ead9bf898270881f868154cdb235ab33c0.
