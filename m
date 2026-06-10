@@ -1,36 +1,31 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "sterni" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] haskellPackages.hw-prim: drop obsolete jailbreak
-Date: Wed, 10 Jun 2026 09:03:00 +0000
-Message-ID: <530271.patch.117625921fd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] haskellPackages.hakyll-filestore: drop obsolete override
+Date: Wed, 10 Jun 2026 09:03:01 +0000
+Message-ID: <530271.patch.5a13f175d11e@nixpkgs.nixlore.dev>
 In-Reply-To: <530271@nixpkgs.nixlore.dev>
 References: <530271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530271/commits/117625921fd5cda9473796a41135435fa2c3bb1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530271/commits/5a13f175d11e9ab390e4e96eb43ccb1dd50fb339
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 15e685c9e8fa..61fc058fa2c3 100644
+index 61fc058fa2c3..d8e1962b7268 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2126,13 +2126,6 @@ with haskellLib;
-   # https://github.com/haskell-works/hw-string-parse/issues/43
-   hw-string-parse = doJailbreak super.hw-string-parse;
+@@ -457,8 +457,6 @@ with haskellLib;
+   # Too strict upper bound on hakyll (<4.17)
+   # https://gitlab.com/lysxia/hakyll-alectryon/-/work_items/2
+   hakyll-alectryon = doJailbreak super.hakyll-alectryon;
+-  # https://gitlab.com/aergus/hakyll-filestore/-/work_items/1
+-  hakyll-filestore = doJailbreak super.hakyll-filestore;
  
--  # 2026-05-18: allow QuickCheck 2.16
--  # https://github.com/haskell-works/hw-prim/issues/150
--  hw-prim = lib.pipe super.hw-prim [
--    (warnAfterVersion "0.6.3.2")
--    doJailbreak
--  ];
--
-   # 2026-06-10: pin validation to < 1.2 due to breaking API changes affecting geojson
-   validation = super.validation_1_1_5;
- 
+   # 2024-06-23: Hourglass is archived and had its last commit 6 years ago.
+   # Patch is needed to add support for time 1.10, which is only used in the tests
