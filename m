@@ -1,36 +1,135 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [Backport release-26.05] deltachat-desktop: 0.49.1 -> 0.52.0; deltachat-tauri: init at 0.52.0
-Date: Wed, 10 Jun 2026 07:56:08 +0000
-Message-ID: <530255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] deltachat-tauri: init at 2.49.1
+Date: Wed, 10 Jun 2026 07:56:09 +0000
+Message-ID: <530255.patch.f81e9b168083@nixpkgs.nixlore.dev>
+In-Reply-To: <530255@nixpkgs.nixlore.dev>
+References: <530255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530255/commits/f81e9b168083d29528d2110a6297bd93ab9da59a
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports
-
-- 1 commit - https://github.com/NixOS/nixpkgs/pull/398998
-- 2 commits - https://github.com/NixOS/nixpkgs/pull/528115
-- 1 commit from - https://github.com/NixOS/nixpkgs/pull/529334
-- 3 commits - https://github.com/NixOS/nixpkgs/pull/529291
-- 1 commit - https://github.com/NixOS/nixpkgs/pull/529593
-- 1 commit - https://github.com/NixOS/nixpkgs/pull/530229
-
-I found the commits to backport via
-
-```
-git log pkgs/by-name/de/deltachat-desktop/package.nix pkgs/by-name/de/deltachat-tauri/package.nix
-```
-
-And prs using
-
-```
-gh pr list --search "682823e9c3467a69c109410436480eb9680b25fc" --state merged --json url --jq '.[0].url'
-```
-
+(cherry picked from commit 1c4d9720dab7b8a393f2e33de4297a0e59b16707)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530255
-base-commit: 6327792099e50d3ef02ae6cec0b30fa9a70eab3b
+ pkgs/by-name/de/deltachat-tauri/package.nix | 109 ++++++++++++++++++++
+ 1 file changed, 109 insertions(+)
+ create mode 100644 pkgs/by-name/de/deltachat-tauri/package.nix
+
+diff --git a/pkgs/by-name/de/deltachat-tauri/package.nix b/pkgs/by-name/de/deltachat-tauri/package.nix
+new file mode 100644
+index 000000000000..a716a6da1aa5
+--- /dev/null
++++ b/pkgs/by-name/de/deltachat-tauri/package.nix
+@@ -0,0 +1,109 @@
++{
++  apple-sdk_14,
++  cargo-tauri,
++  darwin,
++  fetchFromGitHub,
++  fetchPnpmDeps,
++  gst_all_1,
++  lib,
++  libayatana-appindicator,
++  makeWrapper,
++  nodejs,
++  openssl,
++  perl,
++  pkg-config,
++  pnpm_9,
++  pnpmConfigHook,
++  python3,
++  rustPlatform,
++  stdenv,
++  versionCheckHook,
++  webkitgtk_4_1,
++  wrapGAppsHook4,
++}:
++
++let
++  pnpm = pnpm_9;
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "deltachat-tauri";
++  version = "2.49.1";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "deltachat";
++    repo = "deltachat-desktop";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-JTbhKOTtPNlromdOsdekw6hhuE4gRwm1QB+5qaKy53o=";
++  };
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    inherit pnpm;
++    fetcherVersion = 3;
++    hash = "sha256-UZ6/OTUtIiOA1D5PanY4aS+VCBNj/AIbIGYe1eibGMQ=";
++  };
++
++  cargoHash = "sha256-xxO17cpZ86Pg/zlfoEYLdBkY9MstsgNqoJbPWxTaXrw=";
++
++  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
++    substituteInPlace $cargoDepsCopy/source-registry-0/libappindicator-sys-*/src/lib.rs \
++      --replace-fail libayatana-appindicator3.so.1 '${libayatana-appindicator}/lib/libayatana-appindicator3.so.1'
++  '';
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++    nodejs
++    perl
++    pnpm
++    pnpmConfigHook
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    pkg-config
++    python3
++    wrapGAppsHook4
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.autoSignDarwinBinariesHook
++  ];
++
++  buildInputs =
++    lib.optionals stdenv.hostPlatform.isLinux [
++      gst_all_1.gst-libav
++      gst_all_1.gst-plugins-base
++      gst_all_1.gst-plugins-good
++      gst_all_1.gst-plugins-bad
++      gst_all_1.gst-vaapi
++      gst_all_1.gstreamer
++      libayatana-appindicator
++      openssl
++      webkitgtk_4_1
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      apple-sdk_14
++    ];
++
++  buildAndTestSubdir = "packages/target-tauri";
++
++  env = {
++    VERSION_INFO_GIT_REF = finalAttrs.src.tag;
++  };
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++    install -Dm 444 images/tray/deltachat.svg "$out/share/icons/hicolor/scalable/apps/deltachat-tauri.svg"
++  '';
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  meta = {
++    changelog = "https://github.com/deltachat/deltachat-desktop/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "Email-based instant messaging for Desktop";
++    homepage = "https://github.com/deltachat/deltachat-desktop";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "deltachat-tauri";
++    maintainers = [ lib.maintainers.dotlambda ];
++    platforms = lib.platforms.darwin ++ lib.platforms.linux;
++  };
++})
