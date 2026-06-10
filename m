@@ -1,63 +1,52 @@
-From: "DmitriySafiullin" <dmisaf@posteo.net>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] maintaners: add DimseBoms
-Date: Wed, 10 Jun 2026 13:17:30 +0000
-Message-ID: <530353.patch.2f34fbb6ae2c@nixpkgs.nixlore.dev>
-In-Reply-To: <530353@nixpkgs.nixlore.dev>
-References: <530353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs-lib/hocon: use structuredAttrs instead of passAsFile
+Date: Wed, 10 Jun 2026 13:17:32 +0000
+Message-ID: <530354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530353/commits/2f34fbb6ae2c5d909741e7137eb06ce9532be76a
-X-GitHub-Login: DimseBoms
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530354
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                         | 6 ++++++
- pkgs/by-name/ca/cable/package.nix                       | 2 +-
- pkgs/development/python-modules/jack-client/default.nix | 2 +-
- 3 files changed, 8 insertions(+), 2 deletions(-)
+Also use `finalAttrs` pattern.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8e6e1d2b93ac..970e8634e392 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6957,6 +6957,12 @@
-     github = "DimitarNestorov";
-     githubId = 8790386;
-   };
-+  DimseBoms = {
-+     name = "Dmitriy Safiullin";
-+     github = "DimseBoms";
-+     githubId = 72513291;
-+     email = "dmisaf@posteo.net";
-+   };
-   diniamo = {
-     name = "diniamo";
-     email = "diniamo53@gmail.com";
-diff --git a/pkgs/by-name/ca/cable/package.nix b/pkgs/by-name/ca/cable/package.nix
-index 532a303845ed..3b4ec9883835 100644
---- a/pkgs/by-name/ca/cable/package.nix
-+++ b/pkgs/by-name/ca/cable/package.nix
-@@ -89,7 +89,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     description = "GUI to dynamically modify PipeWire and WirePlumber settings at runtime";
-     homepage = "https://github.com/magillos/Cable";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = with lib.maintainers; [ DimseBoms ];
-     mainProgram = "cable";
-     platforms = lib.platforms.linux;
-   };
-diff --git a/pkgs/development/python-modules/jack-client/default.nix b/pkgs/development/python-modules/jack-client/default.nix
-index f66027860dc0..afe42e1c9999 100644
---- a/pkgs/development/python-modules/jack-client/default.nix
-+++ b/pkgs/development/python-modules/jack-client/default.nix
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     description = "JACK Audio Connection Kit client for Python";
-     homepage = "https://github.com/spatialaudio/jackclient-python";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = with lib.maintainers; [ DimseBoms ];
-     platforms = lib.platforms.linux;
-   };
- }
+Tested via `nix-build -A tests.pkgs-lib.hocon`
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530354
+base-commit: 04e50ee2f673c69b3968286b6aae4ce3c28e6294
