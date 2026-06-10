@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portfolio-filemanager: 1.0.2 -> 1.0.3
-Date: Wed, 10 Jun 2026 09:58:18 +0000
-Message-ID: <530291.patch.909475dfcf5a@nixpkgs.nixlore.dev>
-In-Reply-To: <530291@nixpkgs.nixlore.dev>
-References: <530291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] victoriametrics: 1.144.0 -> 1.145.0
+Date: Wed, 10 Jun 2026 09:59:03 +0000
+Message-ID: <530292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530291/commits/909475dfcf5ae0bc468bc6f6033f36e2316d4cfd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530292
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/portfolio-filemanager/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #529634.
 
-diff --git a/pkgs/by-name/po/portfolio-filemanager/package.nix b/pkgs/by-name/po/portfolio-filemanager/package.nix
-index c95395cb5841..decc6d2ae47f 100644
---- a/pkgs/by-name/po/portfolio-filemanager/package.nix
-+++ b/pkgs/by-name/po/portfolio-filemanager/package.nix
-@@ -18,7 +18,7 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "portfolio";
--  version = "1.0.2";
-+  version = "1.0.3";
- 
-   pyproject = false;
- 
-@@ -26,7 +26,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     owner = "tchx84";
-     repo = "Portfolio";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-v86pQbj5+SqdzsW0Ko5TW/12NsFVNSPyX6g0e+MdzHE=";
-+    hash = "sha256-KlFRgBXEoIF/UqZKSAC/oQ+OQBrl40NIXV+49jBq430=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530292
+base-commit: 95916ffe96894fadba0f7147c9e34580333badf6
