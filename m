@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm-astronaut: missing font configuration
-Date: Wed, 10 Jun 2026 22:52:47 +0000
-Message-ID: <529268.closed.1781131967@nixpkgs.nixlore.dev>
-In-Reply-To: <529268@nixpkgs.nixlore.dev>
-References: <529268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asymptote: 3.11 -> 3.12
+Date: Wed, 10 Jun 2026 22:54:25 +0000
+Message-ID: <529249.closed.1781132065@nixpkgs.nixlore.dev>
+In-Reply-To: <529249@nixpkgs.nixlore.dev>
+References: <529249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529268
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529249
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
