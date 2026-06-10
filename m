@@ -1,17 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowflake: 2.13.1 -> 2.14.1
-Date: Wed, 10 Jun 2026 21:30:02 +0000
-Message-ID: <530153.r4471718582@nixpkgs.nixlore.dev>
-In-Reply-To: <530153@nixpkgs.nixlore.dev>
-References: <530153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-docutils: 0.22.3.20260223 -> 0.22.3.20260518
+Date: Wed, 10 Jun 2026 21:30:32 +0000
+Message-ID: <530509.c4674738526@nixpkgs.nixlore.dev>
+In-Reply-To: <530509@nixpkgs.nixlore.dev>
+References: <530509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530153#pullrequestreview-4471718582
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530509#issuecomment-4674738526
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530509`
+Commit: `8400cadfab2f9c6c8bc95fe51c24595fa0fad5ee`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- docstrfmt
+- python313Packages.types-docutils
+- python314Packages.types-docutils
