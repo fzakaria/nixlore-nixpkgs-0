@@ -1,29 +1,50 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] numsa: init at 0.2.0
-Date: Wed, 10 Jun 2026 15:37:04 +0000
-Message-ID: <530405.patch.0856fdbe3135@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] cpcm-x: init at 1.1.0
+Date: Wed, 10 Jun 2026 15:37:05 +0000
+Message-ID: <530405.patch.76aa5f012936@nixpkgs.nixlore.dev>
 In-Reply-To: <530405@nixpkgs.nixlore.dev>
 References: <530405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405/commits/0856fdbe3135e280c2b70ca20fbbd9eda94a2159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405/commits/76aa5f0129364e5c85ed5c8cdab6b870cedd2966
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nu/numsa/package.nix             | 107 ++++++++++++++++++
- .../nu/numsa/use-external-mstore.patch        |  30 +++++
- 2 files changed, 137 insertions(+)
- create mode 100644 pkgs/by-name/nu/numsa/package.nix
- create mode 100644 pkgs/by-name/nu/numsa/use-external-mstore.patch
+ .../cp/cpcm-x/cmake-config-find-numsa.patch   |  15 +++
+ pkgs/by-name/cp/cpcm-x/package.nix            | 107 ++++++++++++++++++
+ 2 files changed, 122 insertions(+)
+ create mode 100644 pkgs/by-name/cp/cpcm-x/cmake-config-find-numsa.patch
+ create mode 100644 pkgs/by-name/cp/cpcm-x/package.nix
 
-diff --git a/pkgs/by-name/nu/numsa/package.nix b/pkgs/by-name/nu/numsa/package.nix
+diff --git a/pkgs/by-name/cp/cpcm-x/cmake-config-find-numsa.patch b/pkgs/by-name/cp/cpcm-x/cmake-config-find-numsa.patch
 new file mode 100644
-index 000000000000..c823b92a5036
+index 000000000000..3e54583533ff
 --- /dev/null
-+++ b/pkgs/by-name/nu/numsa/package.nix
++++ b/pkgs/by-name/cp/cpcm-x/cmake-config-find-numsa.patch
+@@ -0,0 +1,15 @@
++diff --git a/config/config.cmake.in b/config/config.cmake.in
++index e5e4f6b..d41c070 100644
++--- a/config/config.cmake.in
+++++ b/config/config.cmake.in
++@@ -23,6 +23,10 @@ if(NOT TARGET "@PROJECT_NAME@::@PROJECT_NAME@")
++ 
++   include(CMakeFindDependencyMacro)
++ 
+++  if(NOT TARGET "numsa::numsa")
+++    find_dependency("numsa" REQUIRED)
+++  endif()
+++
++   if(NOT TARGET "mctc-lib::mctc-lib")
++     find_dependency("mctc-lib" REQUIRED)
++   endif()
+diff --git a/pkgs/by-name/cp/cpcm-x/package.nix b/pkgs/by-name/cp/cpcm-x/package.nix
+new file mode 100644
+index 000000000000..99484edfc1d2
+--- /dev/null
++++ b/pkgs/by-name/cp/cpcm-x/package.nix
 @@ -0,0 +1,107 @@
 +{
 +  lib,
@@ -32,27 +53,23 @@ index 000000000000..c823b92a5036
 +
 +  buildType ? "meson",
 +
-+  # nativeBuildInputs
-+  asciidoctor,
 +  gfortran,
 +  pkg-config,
 +  python3,
-+  # meson:
 +  meson,
 +  ninja,
-+  # cmake:
 +  cmake,
 +
 +  # buildInputs
-+  mstore,
-+  test-drive,
 +  blas,
 +  lapack,
++  test-drive,
 +
 +  # propagatedBuildInputs
 +  mctc-lib,
++  numsa,
++  toml-f,
 +
-+  # passthru
 +  nix-update-script,
 +}:
 +
@@ -63,26 +80,23 @@ index 000000000000..c823b92a5036
 +  ]
 +);
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "numsa";
-+  version = "0.2.0";
++  pname = "cpcm-x";
++  version = "1.1.0";
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "grimme-lab";
-+    repo = "numsa";
++    repo = "CPCM-X";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-PAzxeYyg/9P/3YFxKzM4ZFm2xT0AGap6q8/ei8jD/3M=";
++    hash = "sha256-FyPUECbcqUHoGq1LASvPF4qSUKQ5N/y1itq8e2wGliE=";
 +  };
 +
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
 +  patches = [
-+    # Use nixpkgs' mstore instead of building it from source
-+    ./use-external-mstore.patch
++    # The installed CMake package config links numsa::numsa transitively but
++    # never re-discovers it, so consumers fail with "target numsa::numsa not
++    # found". Add the missing find_dependency call.
++    ./cmake-config-find-numsa.patch
 +  ];
 +
 +  postPatch = ''
@@ -90,8 +104,12 @@ index 000000000000..c823b92a5036
 +      --replace-fail "/usr/bin/env python" "${lib.getExe python3}"
 +  '';
 +
++  outputs = [
++    "out"
++    "dev"
++  ];
++
 +  nativeBuildInputs = [
-+    asciidoctor
 +    gfortran
 +    pkg-config
 +    python3
@@ -107,12 +125,14 @@ index 000000000000..c823b92a5036
 +  buildInputs = [
 +    blas
 +    lapack
-+    mstore # only needed to build the bundled test suite
++    # only needed to build the bundled test suite
 +    test-drive
 +  ];
 +
 +  propagatedBuildInputs = [
 +    mctc-lib
++    numsa
++    toml-f
 +  ];
 +
 +  doCheck = true;
@@ -124,47 +144,12 @@ index 000000000000..c823b92a5036
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Solvent accessible surface area calculation";
-+    homepage = "https://github.com/grimme-lab/numsa";
-+    changelog = "https://github.com/grimme-lab/numsa/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
++    description = "Extended conductor-like polarizable continuum solvation model";
++    homepage = "https://github.com/grimme-lab/CPCM-X";
++    changelog = "https://github.com/grimme-lab/CPCM-X/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.lgpl3;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
++    mainProgram = "cpx";
 +    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/by-name/nu/numsa/use-external-mstore.patch b/pkgs/by-name/nu/numsa/use-external-mstore.patch
-new file mode 100644
-index 000000000000..f490884198e1
---- /dev/null
-+++ b/pkgs/by-name/nu/numsa/use-external-mstore.patch
-@@ -0,0 +1,30 @@
-+diff --git a/test/meson.build b/test/meson.build
-+index c60e4a4..7da0216 100644
-+--- a/test/meson.build
-++++ b/test/meson.build
-+@@ -14,20 +14,21 @@
-+ # You should have received a copy of the GNU Lesser General Public License
-+ # along with numsa.  If not, see <https://www.gnu.org/licenses/>.
-+ 
-+-# Create mstore as subproject for testing
-+-mstore_prj = subproject(
-++# Find the molecular structure store, preferring an external installation
-++# (e.g. via pkg-config) and falling back to building it as a subproject
-++mstore_dep = dependency(
-+   'mstore',
-+   version: '>=0.1',
-++  fallback: ['mstore', 'mstore_dep'],
-+   required: not meson.is_subproject(),
-+   default_options: [
-+     'default_library=static',
-+   ],
-+ )
-+ # If we do not find mstore and are a subproject, we just skip testing
-+-if not mstore_prj.found()
-++if not mstore_dep.found()
-+    subdir_done()
-+ endif
-+-mstore_dep = mstore_prj.get_variable('mstore_dep')
-+ 
-+ tests = [
-+   'surface',
