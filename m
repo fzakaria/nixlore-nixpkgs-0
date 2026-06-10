@@ -1,39 +1,43 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/27] cosmic-workspaces-epoch: 1.0.13 -> 1.0.16
-Date: Wed, 10 Jun 2026 17:58:57 +0000
-Message-ID: <530443.patch.92f1bf4ee02e@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/27] xdg-desktop-portal-cosmic: 1.0.13 -> 1.0.16
+Date: Wed, 10 Jun 2026 17:58:58 +0000
+Message-ID: <530443.patch.cbe1f8981a86@nixpkgs.nixlore.dev>
 In-Reply-To: <530443@nixpkgs.nixlore.dev>
 References: <530443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530443/commits/92f1bf4ee02e2030645e156313b0b57c1e66ae45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530443/commits/cbe1f8981a86a1f978946d6ae74a27109842d974
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-workspaces-epoch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-index 2d55b4b3c5ef..24e5785fc668 100644
---- a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-+++ b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+index 78c101b4b370..78c5edf0a4fa 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+@@ -17,17 +17,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-workspaces-epoch";
+   pname = "xdg-desktop-portal-cosmic";
 -  version = "1.0.13";
 +  version = "1.0.16";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-workspaces-epoch";
+     repo = "xdg-desktop-portal-cosmic";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-TdV/HeqUjaQcjAUDf5IP1GVwpc1gJEuOnu3Y0MlZoVs=";
-+    hash = "sha256-u4p22qpxZPdBogzrJXGomqGGxgkpD0hdXf+3YNg2VIo=";
+-    hash = "sha256-/mUSpPdv8cSJ2oAuwIAYXjpy0Zy9ERarWMUrLEKf9a0=";
++    hash = "sha256-LwZqF3Yg4DMis21wtu1XMAoPTjJ39GPrf07K9Yc2YAg=";
    };
  
-   cargoHash = "sha256-Z5dC3W8QoDBZWBjHwRj9MC8EScDjQwUiUcOPTRDToDA=";
+-  cargoHash = "sha256-/7jxEktXW1+4nFK7ZFUO3oJhmLNuKMwErnqwgjBQiao=";
++  cargoHash = "sha256-wSwXzaU872KqcRgAIKRuQFvG9f/q4z0OysysLyYMwdg=";
+ 
+   separateDebugInfo = true;
+ 
