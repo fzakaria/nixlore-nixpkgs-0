@@ -1,33 +1,51 @@
-From: =?utf-8?q?Tom=C3=A1s_Rivera?= <tomas.riveral@icloud.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wikicurses: use tag and hash
-Date: Wed, 10 Jun 2026 14:40:49 +0000
-Message-ID: <530390.patch.16acddf7e9a0@nixpkgs.nixlore.dev>
-In-Reply-To: <530390@nixpkgs.nixlore.dev>
-References: <530390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] termtekst: migrate to pyproject; use tag, hash and --replace-fail
+Date: Wed, 10 Jun 2026 14:44:18 +0000
+Message-ID: <530386.c4671450668@nixpkgs.nixlore.dev>
+In-Reply-To: <530386@nixpkgs.nixlore.dev>
+References: <530386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530390/commits/16acddf7e9a061be778b20a1b8c26ac544f21b89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530386#issuecomment-4671450668
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wikicurses/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wi/wikicurses/package.nix b/pkgs/by-name/wi/wikicurses/package.nix
-index 48ac7762a14f..e0524aa061b8 100644
---- a/pkgs/by-name/wi/wikicurses/package.nix
-+++ b/pkgs/by-name/wi/wikicurses/package.nix
-@@ -15,8 +15,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "ids1024";
-     repo = "wikicurses";
--    rev = "v${finalAttrs.version}";
--    sha256 = "0f14s4qx3q5pr5vn460c34b5mbz2xs62d8ljs3kic8gmdn8x2knm";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-1U7RkW31IRbn0JKiJozu4q9aFhkMGGJ3ybfg0THRJDg=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`19a7901`](https://github.com/Defelo/nixpkgs-review-gha/commit/19a79016d8320d672b290ee46185540067f241e8))
+
+Command: `nixpkgs-review pr 530386`
+Commit: [`9a0fa17750f26f16ca290e344dd0eb494394fd20`](https://github.com/NixOS/nixpkgs/commit/9a0fa17750f26f16ca290e344dd0eb494394fd20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9a0fa17750f26f16ca290e344dd0eb494394fd20..pull/530386/head))
+Merge: [`82eb3ba302f4c5506c1044bf98af55fa6957cee9`](https://github.com/NixOS/nixpkgs/commit/82eb3ba302f4c5506c1044bf98af55fa6957cee9)
+
+Logs: https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/27284114086/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- termtekst
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- termtekst
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- termtekst
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- termtekst
