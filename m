@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inxi: Added Handle to Maintainer Meta
-Date: Wed, 10 Jun 2026 07:58:33 +0000
-Message-ID: <530084.merged.1781078313@nixpkgs.nixlore.dev>
-In-Reply-To: <530084@nixpkgs.nixlore.dev>
-References: <530084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update treesitter org and org-nvim grammars to maintained fork
+Date: Wed, 10 Jun 2026 07:59:16 +0000
+Message-ID: <530059.r4465728862@nixpkgs.nixlore.dev>
+In-Reply-To: <530059@nixpkgs.nixlore.dev>
+References: <530059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530084
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530059#pullrequestreview-4465728862
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb4b30ca46838dcdce34038f1f40cd82a15d9aef.
+Have you considered defining `org-nvim = org` by making the attrset recurisive or something like that? (perhaps making a that big attrset recursive has efficiency implications?)
