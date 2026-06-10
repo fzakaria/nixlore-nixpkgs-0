@@ -1,39 +1,31 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/27] cosmic-greeter: 1.0.13 -> 1.0.16
-Date: Wed, 10 Jun 2026 17:58:38 +0000
-Message-ID: <530443.patch.0222a82ac2ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/27] cosmic-icons: 1.0.13 -> 1.0.16
+Date: Wed, 10 Jun 2026 17:58:39 +0000
+Message-ID: <530443.patch.72f2c6d0abe7@nixpkgs.nixlore.dev>
 In-Reply-To: <530443@nixpkgs.nixlore.dev>
 References: <530443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530443/commits/0222a82ac2ea36cdf97984bc32617ebc162c34e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530443/commits/72f2c6d0abe723bad29388c92406ccde9850fc6a
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-greeter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-icons/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
-index 80296436169a..12e59cf25258 100644
---- a/pkgs/by-name/co/cosmic-greeter/package.nix
-+++ b/pkgs/by-name/co/cosmic-greeter/package.nix
-@@ -19,14 +19,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-greeter";
+diff --git a/pkgs/by-name/co/cosmic-icons/package.nix b/pkgs/by-name/co/cosmic-icons/package.nix
+index dc3855fdfead..6009c0bcfc18 100644
+--- a/pkgs/by-name/co/cosmic-icons/package.nix
++++ b/pkgs/by-name/co/cosmic-icons/package.nix
+@@ -9,7 +9,7 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "cosmic-icons";
 -  version = "1.0.13";
 +  version = "1.0.16";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-greeter";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-+bxBm/IlOW4XKZhJDlr7Bp5h3sGIdVbTz1If5XWXkek=";
-+    hash = "sha256-+6VOv6z61k48hURq4yRRMIFIE8ZrjYGapO5FybWKQTE=";
-   };
- 
-   cargoHash = "sha256-mfY2hsMxBooRjmTB2jgUIKyKHBpGfZ9Qslwv+2aEQyg=";
