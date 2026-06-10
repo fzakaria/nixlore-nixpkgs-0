@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kernel updates for 2026-06-01
-Date: Wed, 10 Jun 2026 04:00:50 +0000
-Message-ID: <526772.c4666346747@nixpkgs.nixlore.dev>
-In-Reply-To: <526772@nixpkgs.nixlore.dev>
-References: <526772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stripe-cli: 1.37.2 -> 1.41.2
+Date: Wed, 10 Jun 2026 06:08:57 +0000
+Message-ID: <526623.r4465021906@nixpkgs.nixlore.dev>
+In-Reply-To: <526623@nixpkgs.nixlore.dev>
+References: <526623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526772#issuecomment-4666346747
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526623#pullrequestreview-4465021906
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, don't confuse `staging-nixos*` with `staging(-26.05)` and `staging-next(-26.05)`.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
