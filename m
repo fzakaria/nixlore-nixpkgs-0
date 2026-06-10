@@ -1,42 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] augustus-go: 0.0.10 -> 0.3.0
-Date: Wed, 10 Jun 2026 11:52:01 +0000
-Message-ID: <530322.patch.627247251808@nixpkgs.nixlore.dev>
-In-Reply-To: <530322@nixpkgs.nixlore.dev>
-References: <530322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] teleport_17: 17.7.23 -> 17.7.24; teleport_18: 18.7.6 -> 18.8.3
+Date: Wed, 10 Jun 2026 11:52:13 +0000
+Message-ID: <530206.c4669863272@nixpkgs.nixlore.dev>
+In-Reply-To: <530206@nixpkgs.nixlore.dev>
+References: <530206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530322/commits/6272472518085571450dc3b5a61cbc9d7758120e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530206#issuecomment-4669863272
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/augustus-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/au/augustus-go/package.nix b/pkgs/by-name/au/augustus-go/package.nix
-index 608bfc8e5f4e..197c5c6c5031 100644
---- a/pkgs/by-name/au/augustus-go/package.nix
-+++ b/pkgs/by-name/au/augustus-go/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "augustus-go";
--  version = "0.0.10";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "augustus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Lh0N2wWTPCsWWaiIcntCqeMIo9ZPGhMEwy0pP42iLzY=";
-+    hash = "sha256-ZQoE8liABfAEceNvtJsHtLyfxECEJIRwK3eKGrMIpIE=";
-   };
- 
--  vendorHash = "sha256-LPBv1i2F5hgJBXBcuZiBwgY0S5OGi0B9Nmy488mbaBQ=";
-+  vendorHash = "sha256-IdfrBD0N9zEreUzwMmT84d/UP6KnGETzvwyUfJVpNXo=";
- 
-   ldflags = [ "-s" ];
- 
+Depends on #527460 to reach release. However, there will not be another staging-25.11 cycle.
+I will open a PR for just bumping teleport_17.
