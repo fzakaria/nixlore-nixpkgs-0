@@ -1,17 +1,15 @@
 From: "dukc" <dukc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: dmd
-Date: Tue, 02 Jun 2026 18:58:52 +0000
-Message-ID: <479037.c4606077395@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 11:53:53 +0000
+Message-ID: <479037.c4669877698@nixpkgs.nixlore.dev>
 In-Reply-To: <479037@nixpkgs.nixlore.dev>
 References: <479037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479037#issuecomment-4606077395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479037#issuecomment-4669877698
 X-GitHub-Login: dukc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Alexis-Fouquet you could use [dlang.nix](https://github.com/PetarKirov/dlang.nix) as a workaround.
-
-Of course, I should be fixing this as I'm a maintainer but I don't have time this week. Maybe on the next one.
+No patch that we're using at dlang.nix and not here looks like it's it. Likely it's something that'll surface when we update our flake there. I'm going to do just that, or at least try, so hopefully I'll uncover the issue blocking #479273 and/or an alternative fix.
