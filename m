@@ -1,52 +1,58 @@
-From: "mkqavi" <mkqavi@users.noreply.github.com>
+From: =?utf-8?q?Marvin_K=C3=B6nig?= <marvin.koenig@bkspartners.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] melos: fix hashing in update script
-Date: Wed, 10 Jun 2026 09:50:36 +0000
-Message-ID: <530284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] melos: fix hashing in update script
+Date: Wed, 10 Jun 2026 09:50:37 +0000
+Message-ID: <530284.patch.175f077ef5ab@nixpkgs.nixlore.dev>
+In-Reply-To: <530284@nixpkgs.nixlore.dev>
+References: <530284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530284/commits/175f077ef5abfde25f19926a1983567a2e27a141
 X-GitHub-Login: mkqavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current update script hashes the archive instead of the contents and therefore fails (see the [nixpkgs-update logs][0]). This changes that behavior to hash the unpacked contents before anything is altered.
+The current update script hashes the archive instead of the contents and
+therefore fails (see the [nixpkgs-update logs][0]). This changes that
+behavior to hash the unpacked contents before anything is altered.
 
 [0]: https://nixpkgs-update-logs.nix-community.org/melos/2026-06-03.log
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530284
-base-commit: dc9d6d3e2a02650046473c603f3297c58db78fa9
+ pkgs/by-name/me/melos/update.sh | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/me/melos/update.sh b/pkgs/by-name/me/melos/update.sh
+index dc0514431d57..b624d730ace3 100755
+--- a/pkgs/by-name/me/melos/update.sh
++++ b/pkgs/by-name/me/melos/update.sh
+@@ -55,6 +55,14 @@ tar -xzf "$archive_path" -C "$tmpdir"
+ extracted_dir=$(tar -tzf "$archive_path" | head -1 | cut -d/ -f1)
+ source_dir="$tmpdir/$extracted_dir"
+ 
++# Compute the hash from the downloaded and unpacked archive
++echo "Computing source hash..." >&2
++new_hash=$(nix-hash --type sha256 --sri "$source_dir")
++if [ -z "$new_hash" ]; then
++  echo "Error: Failed to compute source hash" >&2
++  exit 1
++fi
++
+ echo "Generating pubspec.lock..." >&2
+ cd "$source_dir"
+ dart pub get > /dev/null 2>&1
+@@ -62,15 +70,6 @@ dart pub get > /dev/null 2>&1
+ echo "Converting to JSON..." >&2
+ yq eval --output-format=json --prettyPrint pubspec.lock > "$tmpdir/pubspec.lock.json"
+ 
+-# Compute the hash from the downloaded archive
+-echo "Computing source hash..." >&2
+-nix_hash=$(nix-hash --flat --base32 --type sha256 "$archive_path")
+-if [ -z "$nix_hash" ]; then
+-  echo "Error: Failed to compute source hash" >&2
+-  exit 1
+-fi
+-new_hash="sha256-$(nix-hash --to-sri --type sha256 "$nix_hash")"
+-
+ cp "$tmpdir/pubspec.lock.json" "$script_dir/pubspec.lock.json"
+ echo "Updated pubspec.lock.json" >&2
+ 
