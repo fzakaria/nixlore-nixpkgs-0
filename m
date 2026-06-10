@@ -1,110 +1,103 @@
-From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] teleport_18: 18.7.6 -> 18.8.3
-Date: Wed, 10 Jun 2026 03:45:36 +0000
-Message-ID: <530206.patch.2b01880286df@nixpkgs.nixlore.dev>
-In-Reply-To: <530206@nixpkgs.nixlore.dev>
-References: <530206@nixpkgs.nixlore.dev>
+Subject: home-assistant-custom-lovelace-modules.advanced-camera-card: hash mismatch
+Date: Wed, 10 Jun 2026 03:45:57 +0000
+Message-ID: <530207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530206/commits/2b01880286dffb1a7b7953585982183f87861fb1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530207
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream moved the declaration of default paths into a module, which
-breaks applying a patch.
-Adapting the patch and applying it conditionally based on the version
-mitigates this problem.
+### Nixpkgs version
 
-Changelogs: https://github.com/gravitational/teleport/releases/tag/v18.8.0 https://github.com/gravitational/teleport/releases/tag/v18.8.1 https://github.com/gravitational/teleport/releases/tag/v18.8.2 https://github.com/gravitational/teleport/releases/tag/v18.8.3
-Diff: https://github.com/gravitational/teleport/compare/v18.7.6...v18.8.3
-(cherry picked from commit 34e34f9bf71ce0c68ad3e5d9a72baa1f1fda756e)
+- Unstable (26.11)
+
+### Describe the bug
+
+It specifies `leaveDotGit = true` which I assume makes the source non-reproducible.
+
+### Steps to reproduce
+
+```
+$ nix-build -A home-assistant-custom-lovelace-modules.advanced-camera-card.src --check
+checking outputs of '/nix/store/nkfb33prgyira7i05ylgxar93ryld510-source.drv'...
+structuredAttrs is enabled
+exporting https://github.com/dermotduffy/advanced-camera-card.git (rev refs/tags/v7.27.4) into /nix/store/y44g0n4pyg1wrx7600wn9kmzldr0xdpl-source
+Initialized empty Git repository in /nix/store/y44g0n4pyg1wrx7600wn9kmzldr0xdpl-source/.git/
+remote: Enumerating objects: 1119, done.
+remote: Counting objects: 100% (1119/1119), done.
+remote: Compressing objects: 100% (1010/1010), done.
+remote: Total 1119 (delta 81), reused 872 (delta 73), pack-reused 0 (from 0)
+Receiving objects: 100% (1119/1119), 100.99 MiB | 17.41 MiB/s, done.
+Resolving deltas: 100% (81/81), done.
+From https://github.com/dermotduffy/advanced-camera-card
+ * tag               v7.27.4    -> FETCH_HEAD
+Switched to a new branch 'fetchgit'
+Enumerating objects: 1119, done.
+Counting objects: 100% (1119/1119), done.
+Compressing objects: 100% (1083/1083), done.
+Writing objects: 100% (1119/1119), done.
+Total 1119 (delta 88), reused 1031 (delta 0), pack-reused 0 (from 0)
+Enumerating objects: 1119, done.
+Nothing new to pack.
+error: hash mismatch in fixed-output derivation '/nix/store/nkfb33prgyira7i05ylgxar93ryld510-source.drv':
+           likely URL: (unknown)
+            specified: sha256-GHSyDdKGgPPMbcPIqlQbRA0V8gPd1YsId8gqPF0VgTs=
+                  got: sha256-jI5aEcLGNw8UTdwgwAlbowuqF1DvniW1GR750EYeDec=
+        expected path: /nix/store/y44g0n4pyg1wrx7600wn9kmzldr0xdpl-source
+             got path: /nix/store/4x7pqihc1ljvpcwi62ka0gjpgzcch661-source
+```
+
+### Expected behaviour
+
+No hash mismatch.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.92, NixOS, 26.11 (Zokor), 26.11.20260602.9ad99de`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.94.2
+
+### Notify maintainers
+
+@mweinelt 
+
 ---
- ...-fix-add-nix-path-to-exec-env-reexec.patch | 28 +++++++++++++++++++
- pkgs/build-support/teleport/default.nix       | 15 +++++++---
- pkgs/by-name/te/teleport_18/package.nix       | 10 +++----
- 3 files changed, 44 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/build-support/teleport/0001-fix-add-nix-path-to-exec-env-reexec.patch
 
-diff --git a/pkgs/build-support/teleport/0001-fix-add-nix-path-to-exec-env-reexec.patch b/pkgs/build-support/teleport/0001-fix-add-nix-path-to-exec-env-reexec.patch
-new file mode 100644
-index 000000000000..2ab25db3784a
---- /dev/null
-+++ b/pkgs/build-support/teleport/0001-fix-add-nix-path-to-exec-env-reexec.patch
-@@ -0,0 +1,28 @@
-+From e3651ca79c0edb66c04e0d3381f3b0b6f76d37d2 Mon Sep 17 00:00:00 2001
-+From: 5aaee9 <jiduye@gmail.com>
-+Date: Thu, 24 Mar 2022 17:34:38 +0800
-+Subject: [PATCH] fix: add nix path to exec env
-+# Adapted to new path starting from 18.8
-+
-+---
-+ session/reexec/exec.go | 4 ++--
-+ 1 file changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/session/reexec/exec.go b/session/reexec/exec.go
-+index 253fbafef..815a2e1e0 100644
-+--- a/session/reexec/exec.go
-++++ b/session/reexec/exec.go
-+@@ -30,8 +30,8 @@ import (
-+ )
-+ 
-+ const (
-+-	defaultPath          = "/bin:/usr/bin:/usr/local/bin:/sbin"
-++	defaultPath          = "/run/wrappers/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:/bin:/usr/bin:/usr/local/bin:/sbin"
-+ 	defaultEnvPath       = "PATH=" + defaultPath
-+-	defaultRootPath      = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-++	defaultRootPath      = "/run/wrappers/bin:/etc/profiles/per-user/root/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-+ 	defaultEnvRootPath   = "PATH=" + defaultRootPath
-+ 	defaultLoginDefsPath = "/etc/login.defs"
-+-- 
-+2.32.0 (Apple Git-132)
-+
-diff --git a/pkgs/build-support/teleport/default.nix b/pkgs/build-support/teleport/default.nix
-index fa6f94e177c7..8a4c2db7737e 100644
---- a/pkgs/build-support/teleport/default.nix
-+++ b/pkgs/build-support/teleport/default.nix
-@@ -157,10 +157,17 @@ buildGoModule (finalAttrs: {
-     pkg-config
-   ];
- 
--  patches = extPatches ++ [
--    ./0001-fix-add-nix-path-to-exec-env.patch
--    ./rdpclient.patch
--  ];
-+  patches =
-+    extPatches
-+    ++ [
-+      ./rdpclient.patch
-+    ]
-+    ++ lib.optional (lib.versionOlder version "18.8.0") [
-+      ./0001-fix-add-nix-path-to-exec-env.patch
-+    ]
-+    ++ lib.optional (lib.versionAtLeast version "18.8.0") [
-+      ./0001-fix-add-nix-path-to-exec-env-reexec.patch
-+    ];
- 
-   # Reduce closure size for client machines
-   outputs = [
-diff --git a/pkgs/by-name/te/teleport_18/package.nix b/pkgs/by-name/te/teleport_18/package.nix
-index d93d3874fe32..71fb509ee77e 100644
---- a/pkgs/by-name/te/teleport_18/package.nix
-+++ b/pkgs/by-name/te/teleport_18/package.nix
-@@ -7,11 +7,11 @@
- }:
- 
- buildTeleport {
--  version = "18.7.6";
--  hash = "sha256-p7qwsUr6n6OAl/b20SgropAubfPfwBiVTvbReb2HpO8=";
--  vendorHash = "sha256-/ZY0J0yB/8qMG6vEIta7Nf2Uv3xTZ/WPoMz+Dj5hwZA=";
--  pnpmHash = "sha256-uRsS5m0Q4fAFvJ3Qp6xcEAB8QFriLXbeGtD0o0n46RE=";
--  cargoHash = "sha256-KkFwMSBXsRmDuaPU1n6FPq2P5UQiQnb7+HEDOhhmjd0=";
-+  version = "18.8.3";
-+  hash = "sha256-DHPOWIvzBCOT3GU0YHBtG46ctB0Nh8XwSmpl9vgCET8=";
-+  vendorHash = "sha256-0+fIoprAQyoom9xBpXGiEgmE4dWktcqlZQOzkRXYlKo=";
-+  pnpmHash = "sha256-8FlC9Sm12A5kfS9X0qYDNJOePZjeJU7LDTRlWUIEneA=";
-+  cargoHash = "sha256-IX0HCeCosXCe/oTYa8PImemf9op2AeagSnl44uBnSbM=";
- 
-   wasm-bindgen-cli = wasm-bindgen-cli_0_2_99;
-   buildGoModule = buildGo125Module;
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/530207
