@@ -1,52 +1,19 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] xen: patch with XSA-494
-Date: Wed, 10 Jun 2026 16:35:51 +0000
-Message-ID: <530419.patch.96d850eec3dd@nixpkgs.nixlore.dev>
-In-Reply-To: <530419@nixpkgs.nixlore.dev>
-References: <530419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.fireworks-ai: 0.19.20 -> 1.2.0.alpha.71
+Date: Wed, 10 Jun 2026 16:37:21 +0000
+Message-ID: <530131.c4672290425@nixpkgs.nixlore.dev>
+In-Reply-To: <530131@nixpkgs.nixlore.dev>
+References: <530131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530419/commits/96d850eec3dd82eb955f0da6711dfd389faed916
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530131#issuecomment-4672290425
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-            Xen Security Advisory CVE-2026-42488 / XSA-494
-                               version 3
+> I am not sure Darwin failure, but it is okay on Linux.
 
-                   x86: mismatched mapcache metadata
+That darwin python 3.13 failure is strange. Let me see if I can repro.
 
-Some shadow paging errors paths will switch the page-tables without
-updating the currently running vCPU reference.  This causes a mismatch
-between the loaded page-tables and the mapcache metadata which can lead
-to corruption of the mapcache.
-
-Privilege escalation, Denial of Service (DoS) affecting the entire host,
-and information leaks.
-
-https://xenbits.xen.org/xsa/advisory-494.html
-
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
-(cherry picked from commit c8ec62ac39407e46ff9c97a28983455dce1837ad)
----
- pkgs/by-name/xe/xen/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index 7dff5b98e7a7..ed25d4d3e2df 100644
---- a/pkgs/by-name/xe/xen/package.nix
-+++ b/pkgs/by-name/xe/xen/package.nix
-@@ -318,6 +318,12 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-6pGjjPjalw6TY0n9TInE3nCXNmt6BUxwy1r1xf55U7k=";
-     })
- 
-+    # XSA #494
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa494-4.20.patch";
-+      hash = "sha256-ns0s++J2adUD/HWuMiYad/g3MITs+twlMnkpFnP7T0w=";
-+    })
-+
-     # patch `libxl` to search for `qemu-system-i386` properly. (Before 4.21)
-     (fetchpatch {
-       url = "https://github.com/xen-project/xen/commit/f6281291704aa356489f4bd927cc7348a920bd01.diff?full_index=1";
+UPDATE: Now it's failing in 3.14 with `sandbox=relaxed`. The build logs show the tests pass (or are skipped) without failures, but the build stops in the `pytestRemoveBytecode` phase. About to look at the crash logs.
