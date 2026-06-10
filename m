@@ -1,53 +1,53 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] xen: patch with XSA-490
-Date: Wed, 10 Jun 2026 15:13:22 +0000
-Message-ID: <530399.patch.a15b5ac85ec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] xen: patch with XSA-491
+Date: Wed, 10 Jun 2026 15:13:23 +0000
+Message-ID: <530399.patch.9b27e9583caf@nixpkgs.nixlore.dev>
 In-Reply-To: <530399@nixpkgs.nixlore.dev>
 References: <530399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530399/commits/a15b5ac85ec91f63d7817fd029c1d1c74c847e13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530399/commits/9b27e9583cafd666814593dcb662920226bc3129
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Released a while ago. We had difficulties adding it to Nixpkgs at the time as
-our Xen needed to be updated to the .3 release.
+            Xen Security Advisory CVE-2026-42487 / XSA-491
+                               version 2
 
-            Xen Security Advisory CVE-2025-54518 / XSA-490
+                    x86 HVM I/O port list traversal
 
-                   x86: CPU Opcode Cache corruption
+HVM guest I/O port accesses are subject to either emulation or at least
+translation.  Translations are managed by the device model (via
+XEN_DOMCTL_ioport_mapping), and hence the linked list used may changed
+at any time.  Traversal of those lists (while handling guest I/O port
+accesses) therefore needs synchronizing with updates, which was missing
+so far.
 
-AMD have disclosed a potential vulnerability in certain CPUs which can
-cause instructions to execute at a higher privilege.
+A device model of a HVM guest can cause a hypervisor crash, causing a
+Denial of Service (DoS) of the entire host.  Privilege escalation and
+information leaks cannot be ruled out.
 
-For more information, see:
-  https://www.amd.com/en/resources/product-security/bulletin/amd-sb-7052.html
-
-Code of any privilege could escalate to a higher privilege, including
-userspace to kernel, and guest to host.
-
-https://xenbits.xen.org/xsa/advisory-490.html
+https://xenbits.xen.org/xsa/advisory-491.html
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
-(cherry picked from commit a343770e93674d7fbfb8a342c13bc9fd149103f4)
+(cherry picked from commit 1629ccf012bd98563ee9f4b418ecc0ae490fb3d2)
 ---
  pkgs/by-name/xe/xen/package.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index b3c79212b516..c8a26b965e8e 100644
+index c8a26b965e8e..cab5e46d58c1 100644
 --- a/pkgs/by-name/xe/xen/package.nix
 +++ b/pkgs/by-name/xe/xen/package.nix
-@@ -210,6 +210,12 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-QttKWdmWC6Zn5k2hd6RIMCpLWv71HB/A9mCbDP+i8to=";
+@@ -216,6 +216,12 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-PF4zNeaS8aXHBNKLcgjVBUqmREg+nvdyHyLlhX2YBiw=";
      })
  
-+    # XSA #490
++    # XSA #491
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa490-4.21.patch";
-+      hash = "sha256-PF4zNeaS8aXHBNKLcgjVBUqmREg+nvdyHyLlhX2YBiw=";
++      url = "https://xenbits.xenproject.org/xsa/xsa491-4.21.patch";
++      hash = "sha256-I21YIcaK1v7BfBJi/aiVACgR3QyN+/gXnB4YMprT4zA=";
 +    })
 +
      # patch `libxl` to search for `qemu-system-i386` properly. (Before 4.21)
