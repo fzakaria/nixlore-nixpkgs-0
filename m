@@ -1,58 +1,17 @@
-From: =?utf-8?q?Marvin_K=C3=B6nig?= <marvin.koenig@bkspartners.de>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] melos: fix hashing in update script
-Date: Wed, 10 Jun 2026 09:50:37 +0000
-Message-ID: <530284.patch.175f077ef5ab@nixpkgs.nixlore.dev>
-In-Reply-To: <530284@nixpkgs.nixlore.dev>
-References: <530284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.volkovlabs-form-panel: 6.3.4 -> 6.3.5
+Date: Wed, 10 Jun 2026 09:52:00 +0000
+Message-ID: <530280.r4466571243@nixpkgs.nixlore.dev>
+In-Reply-To: <530280@nixpkgs.nixlore.dev>
+References: <530280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530284/commits/175f077ef5abfde25f19926a1983567a2e27a141
-X-GitHub-Login: mkqavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530280#pullrequestreview-4466571243
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current update script hashes the archive instead of the contents and
-therefore fails (see the [nixpkgs-update logs][0]). This changes that
-behavior to hash the unpacked contents before anything is altered.
+Approved.
 
-[0]: https://nixpkgs-update-logs.nix-community.org/melos/2026-06-03.log
----
- pkgs/by-name/me/melos/update.sh | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/me/melos/update.sh b/pkgs/by-name/me/melos/update.sh
-index dc0514431d57..b624d730ace3 100755
---- a/pkgs/by-name/me/melos/update.sh
-+++ b/pkgs/by-name/me/melos/update.sh
-@@ -55,6 +55,14 @@ tar -xzf "$archive_path" -C "$tmpdir"
- extracted_dir=$(tar -tzf "$archive_path" | head -1 | cut -d/ -f1)
- source_dir="$tmpdir/$extracted_dir"
- 
-+# Compute the hash from the downloaded and unpacked archive
-+echo "Computing source hash..." >&2
-+new_hash=$(nix-hash --type sha256 --sri "$source_dir")
-+if [ -z "$new_hash" ]; then
-+  echo "Error: Failed to compute source hash" >&2
-+  exit 1
-+fi
-+
- echo "Generating pubspec.lock..." >&2
- cd "$source_dir"
- dart pub get > /dev/null 2>&1
-@@ -62,15 +70,6 @@ dart pub get > /dev/null 2>&1
- echo "Converting to JSON..." >&2
- yq eval --output-format=json --prettyPrint pubspec.lock > "$tmpdir/pubspec.lock.json"
- 
--# Compute the hash from the downloaded archive
--echo "Computing source hash..." >&2
--nix_hash=$(nix-hash --flat --base32 --type sha256 "$archive_path")
--if [ -z "$nix_hash" ]; then
--  echo "Error: Failed to compute source hash" >&2
--  exit 1
--fi
--new_hash="sha256-$(nix-hash --to-sri --type sha256 "$nix_hash")"
--
- cp "$tmpdir/pubspec.lock.json" "$script_dir/pubspec.lock.json"
- echo "Updated pubspec.lock.json" >&2
- 
+Reviewed-by: nagisa <nagisa@users.noreply.github.com>
