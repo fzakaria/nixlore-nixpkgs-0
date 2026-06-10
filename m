@@ -1,15 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Misskey lacks proper authorization checks and input validation
-Date: Wed, 10 Jun 2026 05:13:45 +0000
-Message-ID: <498849.closed.1781068425@nixpkgs.nixlore.dev>
-In-Reply-To: <498849@nixpkgs.nixlore.dev>
-References: <498849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] makeScriptWriter: use structuredAttrs instead of passAsFile, enable strictDeps
+Date: Wed, 10 Jun 2026 14:15:19 +0000
+Message-ID: <498938.c4671183512@nixpkgs.nixlore.dev>
+In-Reply-To: <498938@nixpkgs.nixlore.dev>
+References: <498938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498849
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498938#issuecomment-4671183512
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reduced the scope of this PR to only change `makeScriptWriter` - `writeNginxConfig` was already sorted in https://github.com/NixOS/nixpkgs/pull/525952 and I can do `makeBinWriter` in another PR later. Hopefully this makes this a bit easier to review.
+
+I've been able to run `nix-build -A tests.writers` with this PR stacked on master instead of staging. This showed me the need to change the `makeWrapperArgs` bit (guile test would fail otherwise).
+
+`$contentPath` is not used in nixpkgs in the context of `makeScriptWriter` (only `makeBinWriter`), so the addition that handles that could conceivably be left out.
