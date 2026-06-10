@@ -1,19 +1,19 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uefi-firmware-parser: add setuptools-scm to build dependencies
-Date: Wed, 10 Jun 2026 19:50:44 +0000
-Message-ID: <530407.c4673873910@nixpkgs.nixlore.dev>
-In-Reply-To: <530407@nixpkgs.nixlore.dev>
-References: <530407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxelar: 0.4.5 -> 0.4.6
+Date: Wed, 10 Jun 2026 19:51:32 +0000
+Message-ID: <530487.r4471117927@nixpkgs.nixlore.dev>
+In-Reply-To: <530487@nixpkgs.nixlore.dev>
+References: <530487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530407#issuecomment-4673873910
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530487#pullrequestreview-4471117927
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > commit message prefix
-> 
-> .
+Approved.
 
-I matched it to the PR title that you used.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
