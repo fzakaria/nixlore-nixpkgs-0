@@ -1,35 +1,44 @@
 From: "arcayr" <git@arcayr.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add arcayr
-Date: Wed, 10 Jun 2026 01:51:23 +0000
-Message-ID: <530173.patch.5d18c5f6ab73@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] apacheHttpd: 2.4.67 -> 2.4.68
+Date: Wed, 10 Jun 2026 01:51:24 +0000
+Message-ID: <530173.patch.8bae9e015bc7@nixpkgs.nixlore.dev>
 In-Reply-To: <530173@nixpkgs.nixlore.dev>
 References: <530173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530173/commits/5d18c5f6ab73d6a4f6852745e41ef74c088ea459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530173/commits/8bae9e015bc75289968a93d039efd5099a214240
 X-GitHub-Login: arcayr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/servers/http/apache-httpd/2.4.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8e6e1d2b93ac..9eda59fbec30 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2133,6 +2133,12 @@
-     githubId = 56009;
-     name = "Arcadio Rubio García";
+diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+index 81d4ea6199d5..0fbc54e192ac 100644
+--- a/pkgs/servers/http/apache-httpd/2.4.nix
++++ b/pkgs/servers/http/apache-httpd/2.4.nix
+@@ -33,11 +33,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "apache-httpd";
+-  version = "2.4.67";
++  version = "2.4.68";
+ 
+   src = fetchurl {
+     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
+-    hash = "sha256-Zs0gZjew1cRG+n2r51/gNSXaj7VYVYdsRiiM2IsTaqQ=";
++    hash = "sha256-aMdNTfOMJr7U372487rx61MvOHI1e+zBu6XRNva2PAY=";
    };
-+  arcayr = {
-+    email = "nixpkgs@arcayr.online";
-+    github = "arcayr";
-+    githubId = 11192354;
-+    name = "Elliot Speck";
-+  };
-   archer-65 = {
-     email = "mario.liguori.056@gmail.com";
-     github = "archer-65";
+ 
+   patches = [
+@@ -164,6 +164,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://httpd.apache.org/";
+     license = lib.licenses.asl20;
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ arcayr ];
+   };
+ }
