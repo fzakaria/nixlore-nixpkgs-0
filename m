@@ -1,43 +1,47 @@
-From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] teleport_18: 18.8.3 -> 18.9.1
-Date: Wed, 10 Jun 2026 10:21:29 +0000
-Message-ID: <530298.patch.4deabafaf910@nixpkgs.nixlore.dev>
-In-Reply-To: <530298@nixpkgs.nixlore.dev>
-References: <530298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] dusklight: 1.2.0 -> 1.3.1
+Date: Wed, 10 Jun 2026 10:21:44 +0000
+Message-ID: <530294.c4669079952@nixpkgs.nixlore.dev>
+In-Reply-To: <530294@nixpkgs.nixlore.dev>
+References: <530294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530298/commits/4deabafaf9102995cdc3df300c57fa33d12bb77e
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530294#issuecomment-4669079952
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://github.com/gravitational/teleport/releases/tag/v18.9.0
-- https://github.com/gravitational/teleport/releases/tag/v18.9.1
-Diff: https://github.com/gravitational/teleport/compare/v18.8.3...v18.9.1
----
- pkgs/by-name/te/teleport_18/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/teleport_18/package.nix b/pkgs/by-name/te/teleport_18/package.nix
-index 71fb509ee77e..bb5fb0572db2 100644
---- a/pkgs/by-name/te/teleport_18/package.nix
-+++ b/pkgs/by-name/te/teleport_18/package.nix
-@@ -7,11 +7,11 @@
- }:
- 
- buildTeleport {
--  version = "18.8.3";
--  hash = "sha256-DHPOWIvzBCOT3GU0YHBtG46ctB0Nh8XwSmpl9vgCET8=";
--  vendorHash = "sha256-0+fIoprAQyoom9xBpXGiEgmE4dWktcqlZQOzkRXYlKo=";
--  pnpmHash = "sha256-8FlC9Sm12A5kfS9X0qYDNJOePZjeJU7LDTRlWUIEneA=";
--  cargoHash = "sha256-IX0HCeCosXCe/oTYa8PImemf9op2AeagSnl44uBnSbM=";
-+  version = "18.9.1";
-+  hash = "sha256-FIPExc8tMoPXfWc7pQjwQRkxmiQEOxdkYgWS0GejQuk=";
-+  vendorHash = "sha256-BlQhypAoK85ID0pgmXbUboks88qjSg3p5E8qxyTIc9M=";
-+  pnpmHash = "sha256-ZGbuBMPwC3u/2qDTVLH2InOGVc94Vq0i3AKHMsOwq3k=";
-+  cargoHash = "sha256-KbmacTEOElmboHMK6YxWGC0brlDsX7kcvpaOOZmuops=";
- 
-   wasm-bindgen-cli = wasm-bindgen-cli_0_2_99;
-   buildGoModule = buildGo125Module;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`19a7901`](https://github.com/Defelo/nixpkgs-review-gha/commit/19a79016d8320d672b290ee46185540067f241e8))
+
+Command: `nixpkgs-review pr 530294`
+Commit: [`ec4418293003c7dd030a77d4679f54412aa018dc`](https://github.com/NixOS/nixpkgs/commit/ec4418293003c7dd030a77d4679f54412aa018dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec4418293003c7dd030a77d4679f54412aa018dc..pull/530294/head))
+Merge: [`64b4f53652e0d6fec8b1a660561f67890b85ec46`](https://github.com/NixOS/nixpkgs/commit/64b4f53652e0d6fec8b1a660561f67890b85ec46)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/27268628037/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dusklight
+- nodtool
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dusklight
+- nodtool
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
