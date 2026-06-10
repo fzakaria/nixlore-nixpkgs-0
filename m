@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.perplexityai: init at 0.38.0
-Date: Wed, 10 Jun 2026 01:04:19 +0000
-Message-ID: <530163.c4665517890@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 01:04:38 +0000
+Message-ID: <530163.c4665519346@nixpkgs.nixlore.dev>
 In-Reply-To: <530163@nixpkgs.nixlore.dev>
 References: <530163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530163#issuecomment-4665517890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530163#issuecomment-4665519346
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 530163`
 Commit: `ba667b36b065dcad677aa81efd0edff4bf192550`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 4 packages built:
 
