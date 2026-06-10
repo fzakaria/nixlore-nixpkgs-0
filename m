@@ -1,61 +1,53 @@
-From: "Alxandr" <Alxandr@users.noreply.github.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_plezy_2.1.0_=E2=86=92_2.7.1?=
-Date: Wed, 10 Jun 2026 14:50:15 +0000
-Message-ID: <530393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gviz-api: migrate to pyproject, enable __structuredAttrs, use finalAttrs
+Date: Wed, 10 Jun 2026 14:50:42 +0000
+Message-ID: <530391.c4671512122@nixpkgs.nixlore.dev>
+In-Reply-To: <530391@nixpkgs.nixlore.dev>
+References: <530391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530393
-X-GitHub-Login: Alxandr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530391#issuecomment-4671512122
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
 
-### Package name
+Command: `nixpkgs-review pr 530391`
+Commit: [`b4c1054ae81f7b9bad2997ce0b2bc4623f9e6d62`](https://github.com/NixOS/nixpkgs/commit/b4c1054ae81f7b9bad2997ce0b2bc4623f9e6d62) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b4c1054ae81f7b9bad2997ce0b2bc4623f9e6d62..pull/530391/head))
+Merge: [`bf32ddfc12f333ad35ed67d63ef07cbdd5d697ef`](https://github.com/NixOS/nixpkgs/commit/bf32ddfc12f333ad35ed67d63ef07cbdd5d697ef)
 
-plezy
-
-### Upstream version
-
-2.7.1
-
-### Nixpkgs version
-
-2.1.0
-
-### Changelog
-
-https://github.com/edde746/plezy/releases/tag/2.7.1
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@mio-19 @MiniHarinn
+Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/27284462750
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 4 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- python313Packages.gviz-api
+- python313Packages.tensorboard-plugin-profile
+- python314Packages.gviz-api
+- python314Packages.tensorboard-plugin-profile
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/530393
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.gviz-api
+- python313Packages.tensorboard-plugin-profile
+- python314Packages.gviz-api
+- python314Packages.tensorboard-plugin-profile
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.gviz-api
+- python313Packages.tensorboard-plugin-profile
+- python314Packages.gviz-api
+- python314Packages.tensorboard-plugin-profile
