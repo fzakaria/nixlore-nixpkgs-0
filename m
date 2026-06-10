@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Golbinex" <Golbinex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantata: 3.3.1 -> 3.4.0
-Date: Tue, 09 Jun 2026 20:58:17 +0000
-Message-ID: <512788.merged.1781038697@nixpkgs.nixlore.dev>
-In-Reply-To: <512788@nixpkgs.nixlore.dev>
-References: <512788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] heroic{,-unwrapped}: 2.20.1 -> 2.21.0; heroic-unwrapped.legendary: 0.20.42 -> 0.20.43
+Date: Wed, 10 Jun 2026 07:40:47 +0000
+Message-ID: <512865.closed.1781077247@nixpkgs.nixlore.dev>
+In-Reply-To: <512865@nixpkgs.nixlore.dev>
+References: <512865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512788
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512865
+X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 345104cd7c08d4fc661641f64c83c4ddb5c082b8.
+Closed without merging.
