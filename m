@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] teleport_17: 17.7.23 -> 17.7.24; teleport_18: 18.7.6 -> 18.8.3
-Date: Wed, 10 Jun 2026 03:46:03 +0000
-Message-ID: <530208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] teleport_17: 17.7.23 -> 17.7.24
+Date: Wed, 10 Jun 2026 03:46:04 +0000
+Message-ID: <530208.patch.e313aca58d7d@nixpkgs.nixlore.dev>
+In-Reply-To: <530208@nixpkgs.nixlore.dev>
+References: <530208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530208/commits/e313aca58d7d69d7b017962baca1ecdea28c6e11
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529694.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/gravitational/teleport/releases/tag/v17.7.24
+Diff: https://github.com/gravitational/teleport/compare/v17.7.23...v17.7.24
+(cherry picked from commit 15157039dfa2d6d767ee94c1ec95b4b7a42027c4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530208
-base-commit: b6135fcad7b6650805dd9c170aa5b7746475a1bc
+ pkgs/by-name/te/teleport_17/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/te/teleport_17/package.nix b/pkgs/by-name/te/teleport_17/package.nix
+index 6c166deafdc4..e70b5709bfeb 100644
+--- a/pkgs/by-name/te/teleport_17/package.nix
++++ b/pkgs/by-name/te/teleport_17/package.nix
+@@ -7,11 +7,11 @@
+ }:
+ 
+ buildTeleport {
+-  version = "17.7.23";
+-  hash = "sha256-o1aYmNN4yytgJFQ7V1sPjq6r2pDzf4mG/juyYK5IF3A=";
+-  vendorHash = "sha256-cL2U1GOV6PtxSl8N8gjKOHCpj5jhun5D+DbeWBixnxI=";
++  version = "17.7.24";
++  hash = "sha256-45vaxznxRfa4X/V7hZsQKVIWvbVG8F2cEQN19xp4WQg=";
++  vendorHash = "sha256-ERwCdWdp230wkqsRUCnd1hbO4PqXo+gDPsoGbxQqt04=";
+   cargoHash = "sha256-cDcDfptq8z0pwjImuAovv/5XwoaPb/ostyxkyNEbkRM=";
+-  pnpmHash = "sha256-NTH5YnqeZg/jEkjguSXGS3/MI/r8us11By/fZ1m1caQ=";
++  pnpmHash = "sha256-hk9DI3GSBm2XttCYCi5kjhEhUMm5ToRQcbT+RYI+S2Q=";
+ 
+   wasm-bindgen-cli = wasm-bindgen-cli_0_2_95;
+   inherit buildGoModule withRdpClient extPatches;
