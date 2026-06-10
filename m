@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next-26.05] rsync: fix test failure on darwin
-Date: Wed, 10 Jun 2026 09:16:31 +0000
-Message-ID: <530261.c4668519547@nixpkgs.nixlore.dev>
-In-Reply-To: <530261@nixpkgs.nixlore.dev>
-References: <530261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.symex: 0.2 -> 0.3
+Date: Wed, 10 Jun 2026 09:18:29 +0000
+Message-ID: <530215.c4668536074@nixpkgs.nixlore.dev>
+In-Reply-To: <530215@nixpkgs.nixlore.dev>
+References: <530215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530261#issuecomment-4668519547
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530215#issuecomment-4668536074
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:/ it was merged apparently not as a merge, so the commit hash changed (https://github.com/rsyncProject/rsync/pull/902). I'll adapt this shortly
+It requires Owi to be updated, which requires Codex to be packaged and Codex insn't packaged for now. Closing.
