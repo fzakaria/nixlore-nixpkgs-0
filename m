@@ -1,17 +1,19 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] termtekst: migrate to pyproject; use tag, hash and --replace-fail
-Date: Wed, 10 Jun 2026 19:12:15 +0000
-Message-ID: <530386.rc3390880571@nixpkgs.nixlore.dev>
-In-Reply-To: <530386.rc3390040256@nixpkgs.nixlore.dev>
-References: <530386@nixpkgs.nixlore.dev> <530386.rc3390040256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plover_{4,5}: install desktop entry
+Date: Wed, 10 Jun 2026 19:13:14 +0000
+Message-ID: <530368.r4470859352@nixpkgs.nixlore.dev>
+In-Reply-To: <530368@nixpkgs.nixlore.dev>
+References: <530368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530386#discussion_r3390880571
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530368#pullrequestreview-4470859352
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/termtekst/package.nix b/pkgs/by-name/te/termtekst/package.nix
+Approved.
 
-Done
+We might want to consider shipping our own desktop entry file at some point, but using upstream's for now seems good.
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
