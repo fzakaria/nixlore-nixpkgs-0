@@ -1,25 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
-Date: Wed, 10 Jun 2026 20:06:07 +0000
-Message-ID: <530106.rc3391187921@nixpkgs.nixlore.dev>
-In-Reply-To: <530106.rc3390448759@nixpkgs.nixlore.dev>
-References: <530106@nixpkgs.nixlore.dev> <530106.rc3390448759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.weaviate-client: 4.21.2 -> 4.21.3
+Date: Wed, 10 Jun 2026 20:06:31 +0000
+Message-ID: <530135.merged.1781121991@nixpkgs.nixlore.dev>
+In-Reply-To: <530135@nixpkgs.nixlore.dev>
+References: <530135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#discussion_r3391187921
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530135
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
-> @@ -18,7 +24,11 @@ let
->  in
->  {
->    options.security.run0 = {
-> -    wheelNeedsPassword = lib.mkOption {
-> +    enable = mkEnableOption "support for run0" // {
-> +      default = true;
-> +    };
-
-PTAL.
+Merged into master as f35e2573cbd77f5500d490d9801311db13740676.
