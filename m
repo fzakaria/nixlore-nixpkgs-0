@@ -1,39 +1,36 @@
 From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] percona-server_8_0: 8.0.45-36 -> 8.0.46-37
-Date: Wed, 10 Jun 2026 19:23:17 +0000
-Message-ID: <530483.patch.1d0cc382d9a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] percona-xtrabackup_8_0: 8.0.35-34 -> 8.0.35-36
+Date: Wed, 10 Jun 2026 19:23:18 +0000
+Message-ID: <530483.patch.4b8fa6555f66@nixpkgs.nixlore.dev>
 In-Reply-To: <530483@nixpkgs.nixlore.dev>
 References: <530483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530483/commits/1d0cc382d9a5aa62e4ac2df4bdc0b59078d9c9be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530483/commits/4b8fa6555f66ca452a32afe2d238a461632cabaa
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.percona.com/percona-server/8.0/release-notes/8.0.46-37.html
+https://docs.percona.com/percona-xtrabackup/8.0/release-notes/8.0/8.0.35-36.0.html
 
 Not-cherry-picked-because: Dropped on 26.05, unstable already
 ---
- pkgs/servers/sql/percona-server/8_0.nix | 4 ++--
+ pkgs/tools/backup/percona-xtrabackup/8_0.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/percona-server/8_0.nix b/pkgs/servers/sql/percona-server/8_0.nix
-index 2b6ca883e75a..3ace68886132 100644
---- a/pkgs/servers/sql/percona-server/8_0.nix
-+++ b/pkgs/servers/sql/percona-server/8_0.nix
-@@ -43,11 +43,11 @@
+diff --git a/pkgs/tools/backup/percona-xtrabackup/8_0.nix b/pkgs/tools/backup/percona-xtrabackup/8_0.nix
+index 5136aed309df..cc04fc7f5eeb 100644
+--- a/pkgs/tools/backup/percona-xtrabackup/8_0.nix
++++ b/pkgs/tools/backup/percona-xtrabackup/8_0.nix
+@@ -3,8 +3,8 @@
+ callPackage ./generic.nix (
+   args
+   // {
+-    version = "8.0.35-34";
+-    hash = "sha256-DqjDBLSQqlWazWJjdb+n7RwqSe/OMlZI2ca/JNTX2W8=";
++    version = "8.0.35-36";
++    hash = "sha256-5PCIsQMx5xMdI1CwbcaPWZd8HEd1tsFVSKy6+xTWdSI=";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "percona-server";
--  version = "8.0.45-36";
-+  version = "8.0.46-37";
- 
-   src = fetchurl {
-     url = "https://downloads.percona.com/downloads/Percona-Server-8.0/Percona-Server-${finalAttrs.version}/source/tarball/percona-server-${finalAttrs.version}.tar.gz";
--    hash = "sha256-E3zbJKH1uK+9H+84RXuY6tjXPjzHPCKjxvrMlKs4cd4=";
-+    hash = "sha256-zt/zwZH/Fg38DOHFdEQBZfPyv+emIWmRcK300dxVZhc=";
-   };
- 
-   nativeBuildInputs = [
+     # includes https://github.com/Percona-Lab/libkmip.git
+     fetchSubmodules = true;
