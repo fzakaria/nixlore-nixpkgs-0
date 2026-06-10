@@ -1,27 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packer: add withPlugins
-Date: Wed, 10 Jun 2026 16:51:16 +0000
-Message-ID: <529920.rc3390019764@nixpkgs.nixlore.dev>
-In-Reply-To: <529920.rc3383169732@nixpkgs.nixlore.dev>
-References: <529920@nixpkgs.nixlore.dev> <529920.rc3383169732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.qh3: 1.9.1 -> 1.9.2
+Date: Wed, 10 Jun 2026 16:54:19 +0000
+Message-ID: <529748.merged.1781110459@nixpkgs.nixlore.dev>
+In-Reply-To: <529748@nixpkgs.nixlore.dev>
+References: <529748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529920#discussion_r3390019764
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529748
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/packer/extra/mk-packer-plugin.nix b/pkgs/by-name/pa/packer/extra/mk-packer-plugin.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +          or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-> +      binName = "${src.repo}_v${finalAttrs.version}_${apiVersion}_${suffix}";
-> +    in
-> +    {
-> +
-> +      inherit subPackages;
-> +
-> +      __structuredAttrs = true;
-
-`buildGoModule` does that, but better to be explicit about it
+Merged into master as 04efb6a749fcea3bcc6659ef68587d8dd3899f2c.
