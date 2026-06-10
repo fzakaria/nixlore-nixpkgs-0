@@ -1,60 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.5.2 -> 1.5.3
-Date: Wed, 10 Jun 2026 15:45:59 +0000
-Message-ID: <530400.c4671924498@nixpkgs.nixlore.dev>
-In-Reply-To: <530400@nixpkgs.nixlore.dev>
-References: <530400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update treesitter org and org-nvim grammars to maintained fork
+Date: Wed, 10 Jun 2026 15:46:06 +0000
+Message-ID: <530059.c4671925460@nixpkgs.nixlore.dev>
+In-Reply-To: <530059@nixpkgs.nixlore.dev>
+References: <530059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530400#issuecomment-4671924498
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530059#issuecomment-4671925460
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Honestly I had considered just outright dropping off the org-nvim grammer in favor of org since they're basically the same source anyway. 🤷🏾‍♀️
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Feel free to do that! If for some reason something goes wrong building `helix` (other package I maintain and the reason why I also maintain all of these grammars) you can probably fix it playing with [this overlay](https://github.com/NixOS/nixpkgs/blob/2eda5eb0f1b1d01068d087285da556cdcf8498c0/pkgs/by-name/he/helix/package.nix#L11).
 
-Command: `nixpkgs-review pr 530400`
-Commit: `75b24793505668d71ba6307008e57920d6e0046a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- bitbake-language-server
-- oelint-adv
-- python313Packages.oelint-data
-- python314Packages.oelint-data
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- bitbake-language-server
-- oelint-adv
-- python313Packages.oelint-data
-- python314Packages.oelint-data
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- bitbake-language-server
-- oelint-adv
-- python313Packages.oelint-data
-- python314Packages.oelint-data
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- bitbake-language-server
-- oelint-adv
-- python313Packages.oelint-data
-- python314Packages.oelint-data
+Besides helix the other most important consumer would be neovim I guess, but the grammar is not between its dependencies I see, perhaps people are expected to somehow enable it at runtime setting a variable or something like that, I've no idea how tree-sitter is supposed to work in neovim honestly.
