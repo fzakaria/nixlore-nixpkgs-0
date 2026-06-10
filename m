@@ -1,53 +1,52 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corefonts: use installFonts
-Date: Wed, 10 Jun 2026 19:31:42 +0000
-Message-ID: <530489.patch.d0dd8b455543@nixpkgs.nixlore.dev>
-In-Reply-To: <530489@nixpkgs.nixlore.dev>
-References: <530489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci/treefmt: move settings to a separate file
+Date: Wed, 10 Jun 2026 19:32:08 +0000
+Message-ID: <530490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530489/commits/d0dd8b455543fb4a4a9e7ac85f4dbac843dbf791
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530490
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/corefonts/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+treefmt-nix uses `evalModules` under the hood (so the settings are a module), and the settings took about a half of the original file (which was already a bit too large), so in my opinion a modularization would be convenient
 
-diff --git a/pkgs/by-name/co/corefonts/package.nix b/pkgs/by-name/co/corefonts/package.nix
-index bf7dc985b2c4..ce3cb273f7f3 100644
---- a/pkgs/by-name/co/corefonts/package.nix
-+++ b/pkgs/by-name/co/corefonts/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   cabextract,
-+  installFonts,
- }:
- 
- let
-@@ -76,7 +77,10 @@ stdenv.mkDerivation {
-     ) fonts
-   );
- 
--  nativeBuildInputs = [ cabextract ];
-+  nativeBuildInputs = [
-+    cabextract
-+    installFonts
-+  ];
- 
-   buildCommand = ''
-     for i in $exes; do
-@@ -124,7 +128,9 @@ stdenv.mkDerivation {
-     mv webdings.ttf  Webdings.ttf.tmp
-     mv Webdings.ttf.tmp  Webdings.ttf
- 
--    install -m444 -Dt $out/share/fonts/truetype *.ttf
-+    # using buildCommand means no phases are run
-+    # so we run the function ourselves
-+    installFonts
- 
-     # Also put the EULA there to be on the safe side.
-     cp ${eula} $out/share/fonts/truetype/eula.html
+the attrset was copypasted, so nothing was lost in transfer
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530490
+base-commit: a3215ba5a2b0e177868fb70d8d41aa49d5e32d6f
