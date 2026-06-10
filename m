@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server: fix missing DNSSEC DO bit in authoritative response
-Date: Wed, 10 Jun 2026 23:05:14 +0000
-Message-ID: <530334.merged.1781132714@nixpkgs.nixlore.dev>
-In-Reply-To: <530334@nixpkgs.nixlore.dev>
-References: <530334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] technitium-dns-server: fix missing DNSSEC DO bit in authoritative response
+Date: Wed, 10 Jun 2026 23:05:56 +0000
+Message-ID: <530538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530334
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530538
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 628ba711e87ab9fdd369cd9c9b40684b2f881a43.
+Bot-based backport to `release-26.05`, triggered by a label in #530334.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530538
+base-commit: 52b22ecc47bfc6b98aaf639bdffed958131e5e50
