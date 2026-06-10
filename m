@@ -1,48 +1,53 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "genga" <genga898@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pq-cli: 1.0.2-unstable-2025-04-10 -> 1.0.4
-Date: Wed, 10 Jun 2026 16:06:33 +0000
-Message-ID: <530416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pq-cli: 1.0.2-unstable-2025-04-10 -> 1.0.4
+Date: Wed, 10 Jun 2026 16:06:34 +0000
+Message-ID: <530416.patch.d68ab3b18606@nixpkgs.nixlore.dev>
+In-Reply-To: <530416@nixpkgs.nixlore.dev>
+References: <530416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530416/commits/d68ab3b186068d5ede590ee65eb97e6ae0674415
 X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530416
-base-commit: 438cf6877bc1410f8a2ac25b609232c861ce48f5
+ pkgs/by-name/pq/pq-cli/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pq/pq-cli/package.nix b/pkgs/by-name/pq/pq-cli/package.nix
+index 6869efac89ad..df173f7d1684 100644
+--- a/pkgs/by-name/pq/pq-cli/package.nix
++++ b/pkgs/by-name/pq/pq-cli/package.nix
+@@ -7,17 +7,18 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "pq-cli";
+-  version = "1.0.2-unstable-2025-04-10";
++  version = "1.0.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rr-";
+     repo = "pq-cli";
+-    rev = "7790e52a6d3c0f6fbaf45f581f0fb98f78247af6";
+-    hash = "sha256-lRvjSOhEAur8dhrtpGb89BMD3o6/E1aJjyp+G4xZDnQ=";
++    tag = finalAttrs.version;
++    hash = "sha256-QpHNN+rZwhZ45kY4/Czm0iJp/n6yx4ukcjSjpco5yKE=";
+   };
+ 
+   build-system = with python3Packages; [
++    hatchling
+     setuptools
+     poetry-core
+   ];
+@@ -39,7 +40,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   meta = {
+     description = "Progress Quest: the CLI edition";
+     homepage = "https://github.com/rr-/pq-cli";
+-    changelog = "https://github.com/rr-/pq-cli/releases/tag/${finalAttrs.version}";
++    changelog = "https://github.com/rr-/pq-cli/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ genga898 ];
+     mainProgram = "pqcli";
