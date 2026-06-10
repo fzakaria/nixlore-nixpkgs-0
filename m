@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
-Date: Wed, 10 Jun 2026 15:11:14 +0000
-Message-ID: <530106.c4671690256@nixpkgs.nixlore.dev>
-In-Reply-To: <530106@nixpkgs.nixlore.dev>
-References: <530106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyfirefly: 0.1.15 -> 0.1.16
+Date: Wed, 10 Jun 2026 15:12:29 +0000
+Message-ID: <530234.merged.1781104349@nixpkgs.nixlore.dev>
+In-Reply-To: <530234@nixpkgs.nixlore.dev>
+References: <530234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#issuecomment-4671690256
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530234
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Applied.~~
-
-Huh, security.run0 has no enable toggle :eyes:  (it does now)
-
-I hate unguarded module configs. This is technical debt that will have to be repaid in the future.
+Merged into master as d8f7e6021509e04c14f4c7b6c54f3460b387e20b.
