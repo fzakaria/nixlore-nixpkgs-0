@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.symex: 0.2 -> 0.3
-Date: Wed, 10 Jun 2026 04:43:03 +0000
-Message-ID: <530215.patch.65de6ce3e936@nixpkgs.nixlore.dev>
-In-Reply-To: <530215@nixpkgs.nixlore.dev>
-References: <530215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] uv: 0.11.16 -> 0.11.17
+Date: Wed, 10 Jun 2026 04:43:15 +0000
+Message-ID: <530216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530215/commits/65de6ce3e93628fd33135575e108f349ce0d1188
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530216
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/symex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #525656.
 
-diff --git a/pkgs/development/ocaml-modules/symex/default.nix b/pkgs/development/ocaml-modules/symex/default.nix
-index b9ab401cefbb..f909bdb2e46a 100644
---- a/pkgs/development/ocaml-modules/symex/default.nix
-+++ b/pkgs/development/ocaml-modules/symex/default.nix
-@@ -9,13 +9,13 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "symex";
--  version = "0.2";
-+  version = "0.3";
- 
-   src = fetchFromGitHub {
-     owner = "ocamlpro";
-     repo = "symex";
-     tag = finalAttrs.version;
--    hash = "sha256-KX+OHiCsAHEw0kBWLUDVakIcshUNXLYjm2f2le75Mj8=";
-+    hash = "sha256-4p7FnaNP4GPatkpWBwD3OZYFlkKzyNoQFf4Kdc/39wo=";
-   };
- 
-   propagatedBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530216
+base-commit: b6135fcad7b6650805dd9c170aa5b7746475a1bc
