@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ldns: 1.9.0 -> 1.9.2
-Date: Wed, 10 Jun 2026 12:28:05 +0000
-Message-ID: <530337.patch.7a49c1337a52@nixpkgs.nixlore.dev>
-In-Reply-To: <530337@nixpkgs.nixlore.dev>
-References: <530337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] teleport_17: 17.7.23 -> 17.7.24; teleport_18: 18.7.6 -> 18.8.3
+Date: Wed, 10 Jun 2026 12:28:37 +0000
+Message-ID: <530208.c4670178189@nixpkgs.nixlore.dev>
+In-Reply-To: <530208@nixpkgs.nixlore.dev>
+References: <530208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530337/commits/7a49c1337a521afc89d76115826542e230df8dcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530208#issuecomment-4670178189
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ld/ldns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ld/ldns/package.nix b/pkgs/by-name/ld/ldns/package.nix
-index 4078cdfd5372..f40ea684be96 100644
---- a/pkgs/by-name/ld/ldns/package.nix
-+++ b/pkgs/by-name/ld/ldns/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ldns";
--  version = "1.9.0";
-+  version = "1.9.2";
- 
-   src = fetchurl {
-     url = "https://www.nlnetlabs.nl/downloads/ldns/ldns-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-q67tKFj76oSk65gz4Z59IzgMwPPZtlSLlivkInb/3LM=";
-+    sha256 = "sha256-tST6IZlLboNCAM64wn8bhL2lmC/jVwbwWBlsB525TV0=";
-   };
- 
-   postPatch = ''
+@NixOS/nixpkgs-merge-bot merge
