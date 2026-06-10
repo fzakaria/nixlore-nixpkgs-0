@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zstg" <zstg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyclopts: 4.16.1 -> 4.17.0
-Date: Wed, 10 Jun 2026 00:08:07 +0000
-Message-ID: <530049.merged.1781050087@nixpkgs.nixlore.dev>
-In-Reply-To: <530049@nixpkgs.nixlore.dev>
-References: <530049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.21.3 -> 0.21.6
+Date: Wed, 10 Jun 2026 00:12:25 +0000
+Message-ID: <530041.r4463452953@nixpkgs.nixlore.dev>
+In-Reply-To: <530041@nixpkgs.nixlore.dev>
+References: <530041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530049
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530041#pullrequestreview-4463452953
+X-GitHub-Login: zstg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5c0c32cb82746c26de3cbc4ad74bf0de1c57c8c.
+Approved.
+
+Reviewed-by: zstg <zstg@users.noreply.github.com>
