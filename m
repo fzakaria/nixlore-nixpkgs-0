@@ -1,15 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] onionshare: 2.6.3 -> 2.6.4
-Date: Wed, 10 Jun 2026 08:21:36 +0000
-Message-ID: <530168.c4668094789@nixpkgs.nixlore.dev>
-In-Reply-To: <530168@nixpkgs.nixlore.dev>
-References: <530168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lammps: cleanup
+Date: Wed, 10 Jun 2026 08:26:20 +0000
+Message-ID: <530108.merged.1781079980@nixpkgs.nixlore.dev>
+In-Reply-To: <530108@nixpkgs.nixlore.dev>
+References: <530108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530168#issuecomment-4668094789
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530108
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 3141857b1b26cd447ffbb62e2de3246800c7aa30.
