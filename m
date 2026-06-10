@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] preflight: init at 1.2.0
-Date: Wed, 10 Jun 2026 11:11:23 +0000
-Message-ID: <522441.r4467183917@nixpkgs.nixlore.dev>
-In-Reply-To: <522441@nixpkgs.nixlore.dev>
-References: <522441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ethercat: add myself as maintainer, fix license, add kernel modules
+Date: Wed, 10 Jun 2026 12:21:16 +0000
+Message-ID: <522126.merged.1781094076@nixpkgs.nixlore.dev>
+In-Reply-To: <522126@nixpkgs.nixlore.dev>
+References: <522126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522441#pullrequestreview-4467183917
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522126
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 9080 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as bd6aa4e7739f0efe448b21c632e45ed59609082f.
