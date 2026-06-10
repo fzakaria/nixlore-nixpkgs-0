@@ -1,36 +1,47 @@
-From: "Sajith15" <kpsajith2000@gmail.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sd: remove xtask build tool from package output
-Date: Wed, 10 Jun 2026 13:23:09 +0000
-Message-ID: <530358.patch.74f5fb0bc9e4@nixpkgs.nixlore.dev>
-In-Reply-To: <530358@nixpkgs.nixlore.dev>
-References: <530358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.interruptingcow: migrate to pyproject, enable __structuredAttrs, use finalAttrs
+Date: Wed, 10 Jun 2026 13:23:10 +0000
+Message-ID: <530352.c4670669540@nixpkgs.nixlore.dev>
+In-Reply-To: <530352@nixpkgs.nixlore.dev>
+References: <530352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530358/commits/74f5fb0bc9e4c4cee31e436bbde785e600350809
-X-GitHub-Login: Sajith15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530352#issuecomment-4670669540
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sd crate is a Cargo workspace with members sd, sd-cli, and xtask.
-The xtask crate is an internal build utility that serves no purpose at
-runtime. Remove it from the installed output.
+## `nixpkgs-review` result
 
-Fixes #512682
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
+
+Command: `nixpkgs-review pr 530352`
+Commit: [`5272c2a612627e82001e05268a79ec2326017080`](https://github.com/NixOS/nixpkgs/commit/5272c2a612627e82001e05268a79ec2326017080) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5272c2a612627e82001e05268a79ec2326017080..pull/530352/head))
+Merge: [`ed06ed3d520c46f0126d11db4860a5c065e3c10d`](https://github.com/NixOS/nixpkgs/commit/ed06ed3d520c46f0126d11db4860a5c065e3c10d)
+
+Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/27279069253
+
 ---
- pkgs/by-name/sd/sd/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/sd/sd/package.nix b/pkgs/by-name/sd/sd/package.nix
-index 4fa27641f1f0..1181e51e9be6 100644
---- a/pkgs/by-name/sd/sd/package.nix
-+++ b/pkgs/by-name/sd/sd/package.nix
-@@ -21,6 +21,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeBuildInputs = [ installShellFiles ];
- 
-   postInstall = ''
-+    rm $out/bin/xtask
-+
-     installManPage gen/sd.1
- 
-     installShellCompletion gen/completions/sd.{bash,fish}
+  :white_check_mark: 2 packages built:
+
+- python313Packages.interruptingcow
+- python314Packages.interruptingcow
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.interruptingcow
+- python314Packages.interruptingcow
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.interruptingcow
+- python314Packages.interruptingcow
