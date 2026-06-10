@@ -1,15 +1,178 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] digikam: 9.0.0 -> 9.1.0
-Date: Wed, 10 Jun 2026 16:30:41 +0000
-Message-ID: <530128.c4672234837@nixpkgs.nixlore.dev>
-In-Reply-To: <530128@nixpkgs.nixlore.dev>
-References: <530128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.serialx: 1.8.0 -> 1.8.1
+Date: Wed, 10 Jun 2026 16:32:09 +0000
+Message-ID: <530389.c4672247965@nixpkgs.nixlore.dev>
+In-Reply-To: <530389@nixpkgs.nixlore.dev>
+References: <530389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530128#issuecomment-4672234837
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530389#issuecomment-4672247965
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530389`
+Commit: `23325efa0f4e0c51a53832c799218691c27bb95a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 152 packages built:
+
+- home-assistant-custom-components.xiaomi_gateway3
+- python313Packages.aiorussound
+- python313Packages.bellows
+- python313Packages.denon-rs232
+- python313Packages.dsmr-parser
+- python313Packages.lg-rs232-tv
+- python313Packages.pysml
+- python313Packages.serialx
+- python313Packages.ultraheat-api
+- python313Packages.universal-silabs-flasher
+- python313Packages.upb-lib
+- python313Packages.velbus-aio
+- python313Packages.zha
+- python313Packages.zha-quirks
+- python313Packages.zigpy
+- python313Packages.zigpy-cc
+- python313Packages.zigpy-deconz
+- python313Packages.zigpy-xbee
+- python313Packages.zigpy-zboss
+- python313Packages.zigpy-zigate
+- python313Packages.zigpy-znp
+- python314Packages.aiorussound
+- python314Packages.bellows
+- python314Packages.denon-rs232
+- python314Packages.dsmr-parser
+- python314Packages.lg-rs232-tv
+- python314Packages.pysml
+- python314Packages.serialx
+- python314Packages.ultraheat-api
+- python314Packages.universal-silabs-flasher
+- python314Packages.upb-lib
+- python314Packages.velbus-aio
+- python314Packages.zha
+- python314Packages.zha-quirks
+- python314Packages.zigpy
+- python314Packages.zigpy-cc
+- python314Packages.zigpy-deconz
+- python314Packages.zigpy-xbee
+- python314Packages.zigpy-zboss
+- python314Packages.zigpy-zigate
+- python314Packages.zigpy-znp
+- tests.home-assistant-components.acaia
+- tests.home-assistant-components.airthings_ble
+- tests.home-assistant-components.alexa
+- tests.home-assistant-components.aranet
+- tests.home-assistant-components.aurora_abb_powerone
+- tests.home-assistant-components.automation
+- tests.home-assistant-components.avea
+- tests.home-assistant-components.bluemaestro
+- tests.home-assistant-components.bluetooth
+- tests.home-assistant-components.bluetooth_adapters
+- tests.home-assistant-components.bluetooth_le_tracker
+- tests.home-assistant-components.bthome
+- tests.home-assistant-components.casper_glow
+- tests.home-assistant-components.cast
+- tests.home-assistant-components.cloud
+- tests.home-assistant-components.crownstone
+- tests.home-assistant-components.default_config
+- tests.home-assistant-components.denon_rs232
+- tests.home-assistant-components.dormakaba_dkey
+- tests.home-assistant-components.dsmr
+- tests.home-assistant-components.edl21
+- tests.home-assistant-components.enocean
+- tests.home-assistant-components.eq3btsmart
+- tests.home-assistant-components.esphome
+- tests.home-assistant-components.eufylife_ble
+- tests.home-assistant-components.eurotronic_cometblue
+- tests.home-assistant-components.fjaraskupan
+- tests.home-assistant-components.gardena_bluetooth
+- tests.home-assistant-components.google_assistant
+- tests.home-assistant-components.govee_ble
+- tests.home-assistant-components.hassio
+- tests.home-assistant-components.homeassistant_connect_zbt2
+- tests.home-assistant-components.homeassistant_green
+- tests.home-assistant-components.homeassistant_hardware
+- tests.home-assistant-components.homeassistant_sky_connect
+- tests.home-assistant-components.homeassistant_yellow
+- tests.home-assistant-components.homekit_controller
+- tests.home-assistant-components.http
+- tests.home-assistant-components.hue_ble
+- tests.home-assistant-components.husqvarna_automower_ble
+- tests.home-assistant-components.ibeacon
+- tests.home-assistant-components.idasen_desk
+- tests.home-assistant-components.improv_ble
+- tests.home-assistant-components.inkbird
+- tests.home-assistant-components.insteon
+- tests.home-assistant-components.iron_os
+- tests.home-assistant-components.kegtron
+- tests.home-assistant-components.keymitt_ble
+- tests.home-assistant-components.kulersky
+- tests.home-assistant-components.lamarzocco
+- tests.home-assistant-components.landisgyr_heat_meter
+- tests.home-assistant-components.ld2410_ble
+- tests.home-assistant-components.leaone
+- tests.home-assistant-components.led_ble
+- tests.home-assistant-components.lg_tv_rs232
+- tests.home-assistant-components.loqed
+- tests.home-assistant-components.matter
+- tests.home-assistant-components.medcom_ble
+- tests.home-assistant-components.melnor
+- tests.home-assistant-components.miele
+- tests.home-assistant-components.moat
+- tests.home-assistant-components.mobile_app
+- tests.home-assistant-components.modem_callerid
+- tests.home-assistant-components.mopeka
+- tests.home-assistant-components.motionblinds_ble
+- tests.home-assistant-components.netatmo
+- tests.home-assistant-components.onedrive
+- tests.home-assistant-components.onedrive_for_business
+- tests.home-assistant-components.opendisplay
+- tests.home-assistant-components.oralb
+- tests.home-assistant-components.otbr
+- tests.home-assistant-components.overseerr
+- tests.home-assistant-components.owntracks
+- tests.home-assistant-components.plaato
+- tests.home-assistant-components.private_ble_device
+- tests.home-assistant-components.probe_plus
+- tests.home-assistant-components.qingping
+- tests.home-assistant-components.rachio
+- tests.home-assistant-components.rainforest_raven
+- tests.home-assistant-components.rapt_ble
+- tests.home-assistant-components.rfxtrx
+- tests.home-assistant-components.route_b_smart_meter
+- tests.home-assistant-components.russound_rio
+- tests.home-assistant-components.ruuvi_gateway
+- tests.home-assistant-components.ruuvitag_ble
+- tests.home-assistant-components.script
+- tests.home-assistant-components.sensirion_ble
+- tests.home-assistant-components.sensorpro
+- tests.home-assistant-components.sensorpush
+- tests.home-assistant-components.shelly
+- tests.home-assistant-components.snooz
+- tests.home-assistant-components.switchbot
+- tests.home-assistant-components.teleinfo
+- tests.home-assistant-components.thermobeacon
+- tests.home-assistant-components.thermopro
+- tests.home-assistant-components.tilt_ble
+- tests.home-assistant-components.togrill
+- tests.home-assistant-components.toon
+- tests.home-assistant-components.upb
+- tests.home-assistant-components.usb
+- tests.home-assistant-components.velbus
+- tests.home-assistant-components.victron_ble
+- tests.home-assistant-components.watts
+- tests.home-assistant-components.withings
+- tests.home-assistant-components.xiaomi_ble
+- tests.home-assistant-components.yalexs_ble
+- tests.home-assistant-components.yolink
+- tests.home-assistant-components.zeroconf
+- tests.home-assistant-components.zha
+- tests.home-assistant-components.zwave_js
+- zigpy-cli
