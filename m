@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audacious: 4.6 -> 4.6.1
-Date: Wed, 10 Jun 2026 00:13:16 +0000
-Message-ID: <530146.patch.96149a836dee@nixpkgs.nixlore.dev>
-In-Reply-To: <530146@nixpkgs.nixlore.dev>
-References: <530146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gridcoin-research: 5.5.0.0 -> 5.5.1.0
+Date: Wed, 10 Jun 2026 00:16:05 +0000
+Message-ID: <530147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530146/commits/96149a836deea1922e551cb8defd616d505c85b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530147
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/audacious-bare/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #529521.
 
-diff --git a/pkgs/by-name/au/audacious-bare/package.nix b/pkgs/by-name/au/audacious-bare/package.nix
-index d2584c1af00e..5d7a2a6d7d77 100644
---- a/pkgs/by-name/au/audacious-bare/package.nix
-+++ b/pkgs/by-name/au/audacious-bare/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "audacious";
--  version = "4.6";
-+  version = "4.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "audacious-media-player";
-     repo = "audacious";
-     rev = "${pname}-${version}";
--    hash = "sha256-TKzsAroCbeTI2dJdAWJYI/0ocroc1L8CC8ciepfEVMc=";
-+    hash = "sha256-f1ugxM57dYDDq/G+16bXs6++KXnaLwT+mcPY0R371tY=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530147
+base-commit: 63edff594fba64e735ce974f8da64b3582013b63
