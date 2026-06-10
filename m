@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.frigidaire: 0.18.45 -> 0.18.46
-Date: Wed, 10 Jun 2026 21:28:46 +0000
-Message-ID: <530510.c4674721160@nixpkgs.nixlore.dev>
-In-Reply-To: <530510@nixpkgs.nixlore.dev>
-References: <530510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.checkdmarc: 5.16.2 -> 5.17.0
+Date: Wed, 10 Jun 2026 21:29:37 +0000
+Message-ID: <530511.c4674729618@nixpkgs.nixlore.dev>
+In-Reply-To: <530511@nixpkgs.nixlore.dev>
+References: <530511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530510#issuecomment-4674721160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530511#issuecomment-4674729618
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 530510`
-Commit: `39726133be753175001e208d575823223dcec4ba`
+Command: `nixpkgs-review pr 530511`
+Commit: `61115f2e348eab1e56b017c1fbbdbc9ad144923b`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- home-assistant-custom-components.frigidaire
-- python313Packages.frigidaire
-- python314Packages.frigidaire
+- python313Packages.checkdmarc
+- python314Packages.checkdmarc
