@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] actual-server: 25.5.2 -> 26.6.0
-Date: Wed, 10 Jun 2026 01:46:03 +0000
-Message-ID: <527050.c4665700785@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 01:46:04 +0000
+Message-ID: <527050.c4665700906@nixpkgs.nixlore.dev>
 In-Reply-To: <527050@nixpkgs.nixlore.dev>
 References: <527050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527050#issuecomment-4665700785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527050#issuecomment-4665700906
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
