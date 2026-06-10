@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "m1-s" <m1-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.yesod-middleware-csp: jailbreak & unbreak
-Date: Wed, 10 Jun 2026 07:21:48 +0000
-Message-ID: <529859.reopened.1781076108@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 07:26:40 +0000
+Message-ID: <529859.c4667678666@nixpkgs.nixlore.dev>
 In-Reply-To: <529859@nixpkgs.nixlore.dev>
 References: <529859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529859
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529859#issuecomment-4667678666
+X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@sternenseemann I have updated this PR. Its now targeting the `haskell-updates` branch. Let me know if anything else is required.
