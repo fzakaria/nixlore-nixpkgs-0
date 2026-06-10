@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FlashOnFire_" <flashonfire.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] python3Packages.mypy: fix cross compilation
-Date: Wed, 10 Jun 2026 00:00:28 +0000
-Message-ID: <530139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mypy: fix cross compilation
+Date: Wed, 10 Jun 2026 00:00:29 +0000
+Message-ID: <530139.patch.0c7176073c0e@nixpkgs.nixlore.dev>
+In-Reply-To: <530139@nixpkgs.nixlore.dev>
+References: <530139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530139/commits/0c7176073c0e01a291b1406e41cb5be8438b2484
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #523354.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 11aa871c2290aa6407227e255da0820a575d2109)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530139
-base-commit: 2791d3f0fe7f4f9dcc2a7fd77a5b1f6db37d7829
+ pkgs/development/python-modules/mypy/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+index bbbbb99d5e96..9040eab9ebf8 100644
+--- a/pkgs/development/python-modules/mypy/default.nix
++++ b/pkgs/development/python-modules/mypy/default.nix
+@@ -13,8 +13,10 @@
+   types-psutil,
+   types-setuptools,
+ 
+-  # propagates
++  # nativeBuildInputs + propagates
+   librt,
++
++  # propagates
+   mypy-extensions,
+   tomli,
+   typing-extensions,
+@@ -50,6 +52,10 @@ buildPythonPackage rec {
+     rev-prefix = "v";
+   };
+ 
++  nativeBuildInputs = [
++    librt
++  ];
++
+   build-system = [
+     mypy-extensions
+     pathspec
