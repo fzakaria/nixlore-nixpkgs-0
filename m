@@ -1,28 +1,27 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ratatouille-lv2: init at 0.9.11
-Date: Wed, 10 Jun 2026 01:42:46 +0000
-Message-ID: <526514.rc3384920531@nixpkgs.nixlore.dev>
-In-Reply-To: <526514.rc3384755577@nixpkgs.nixlore.dev>
-References: <526514@nixpkgs.nixlore.dev> <526514.rc3384755577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] redisearch: int at 8.8.0
+Date: Wed, 10 Jun 2026 14:02:52 +0000
+Message-ID: <526088.rc3388944875@nixpkgs.nixlore.dev>
+In-Reply-To: <526088.rc3339969499@nixpkgs.nixlore.dev>
+References: <526088@nixpkgs.nixlore.dev> <526088.rc3339969499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526514#discussion_r3384920531
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526088#discussion_r3388944875
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/ratatouille-lv2/package.nix b/pkgs/by-name/ra/ratatouille-lv2/package.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/by-name/re/redisearch/package.nix b/pkgs/by-name/re/redisearch/package.nix
+> @@ -0,0 +1,121 @@
 > [...]
-> +    "STRIP=:"
+> +    gbenchmark
+> +    gtest
+> +    libxcrypt
+> +    openssl
+> +    robin-map
+> +    spdlog
+> +    tomlplusplus'
 > +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace Ratatouille/makefile \
-> +      --replace-fail "-flto=auto" ""
-> +
-> +    substituteInPlace Ratatouille/standalone/xpa.h \
 
-Yes, probably I'll try to upstream this.
-This was a quick fix because the app does not start in standalone mode otherwise.
+Resolved with 0e72a8d86e02be9aeb14ac7bade7ad03b496df16.
