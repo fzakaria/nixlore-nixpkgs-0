@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GiggleSquid" <jack.connors@gigglesquid.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gridcoin-research: 5.5.0.0 -> 5.5.1.0
-Date: Wed, 10 Jun 2026 00:16:05 +0000
-Message-ID: <530147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gridcoin-research: 5.5.0.0 -> 5.5.1.0
+Date: Wed, 10 Jun 2026 00:16:06 +0000
+Message-ID: <530147.patch.50dfe8a32ef6@nixpkgs.nixlore.dev>
+In-Reply-To: <530147@nixpkgs.nixlore.dev>
+References: <530147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530147/commits/50dfe8a32ef6913e4a48e0f26a8accbb089ef0b1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529521.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 28465b628faafabf9ed5c7005c85eeb8b918636e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530147
-base-commit: 63edff594fba64e735ce974f8da64b3582013b63
+ pkgs/by-name/gr/gridcoin-research/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gr/gridcoin-research/package.nix b/pkgs/by-name/gr/gridcoin-research/package.nix
+index a8df0e918ff6..0b64bee32afc 100644
+--- a/pkgs/by-name/gr/gridcoin-research/package.nix
++++ b/pkgs/by-name/gr/gridcoin-research/package.nix
+@@ -26,13 +26,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = if withGui then "gridcoin-research" else "gridcoin-researchd";
+-  version = "5.5.0.0";
++  version = "5.5.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gridcoin-community";
+     repo = "Gridcoin-Research";
+     tag = "${finalAttrs.version}";
+-    hash = "sha256-PN0yDVHlty+4CcRfMWe4LG6wHXaTOyLo7lxtrVCSLHA=";
++    hash = "sha256-J9/RigGEjd5lAJeWTOFlOE50Ak0/YS/I3Agd3XNA3uw=";
+   };
+ 
+   strictDeps = true;
