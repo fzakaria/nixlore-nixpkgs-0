@@ -1,27 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 3.8.0 -> 3.9.0
+Subject: Re: [PATCH 0/1] gnomeExtensions.forge: 49.3 -> 50.1
 Date: Wed, 10 Jun 2026 17:01:11 +0000
-Message-ID: <530427.c4672481162@nixpkgs.nixlore.dev>
-In-Reply-To: <530427@nixpkgs.nixlore.dev>
-References: <530427@nixpkgs.nixlore.dev>
+Message-ID: <530429.r4469909082@nixpkgs.nixlore.dev>
+In-Reply-To: <530429@nixpkgs.nixlore.dev>
+References: <530429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530427#issuecomment-4672481162
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530429#pullrequestreview-4469909082
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Pull request overview
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> [!NOTE]
+> Copilot was unable to run its full agentic suite in this review.
 
-Command: `nixpkgs-review pr 530427`
-Commit: `1faa1e2002758462e41b37306393e6968c4ebeeb`
+Updates the Nix derivation for the Forge GNOME Shell extension to a newer upstream snapshot.
+
+**Changes:**
+- Bumped `version` from `49.3-development` to `50.1-development`
+- Updated `fetchFromGitHub` `rev` and corresponding `sha256` hash
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
-
-- nuclei
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
