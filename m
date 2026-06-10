@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyfirefly: 0.1.15 -> 0.1.16
+Subject: Re: [PATCH 0/1] python3Packages.pyportainer: 1.0.40 -> 1.0.41
 Date: Wed, 10 Jun 2026 15:12:29 +0000
-Message-ID: <530234.merged.1781104349@nixpkgs.nixlore.dev>
-In-Reply-To: <530234@nixpkgs.nixlore.dev>
-References: <530234@nixpkgs.nixlore.dev>
+Message-ID: <530268.merged.1781104349@nixpkgs.nixlore.dev>
+In-Reply-To: <530268@nixpkgs.nixlore.dev>
+References: <530268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530268
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8f7e6021509e04c14f4c7b6c54f3460b387e20b.
+Merged into master as 0c0bc4c5566a70a3c378c6c5d204cb872039bb26.
