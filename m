@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coc-clangd: 0-unstable-2026-05-11 -> 0-unstable-2026-06-02
-Date: Wed, 10 Jun 2026 20:03:49 +0000
-Message-ID: <530125.merged.1781121829@nixpkgs.nixlore.dev>
-In-Reply-To: <530125@nixpkgs.nixlore.dev>
-References: <530125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osm2pgsql: 2.2.0 -> 2.3.0
+Date: Wed, 10 Jun 2026 20:04:00 +0000
+Message-ID: <530495.r4471200512@nixpkgs.nixlore.dev>
+In-Reply-To: <530495@nixpkgs.nixlore.dev>
+References: <530495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530125
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530495#pullrequestreview-4471200512
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 386be074c989862781a484e62afe04bf9ccb23d6.
+Approved.
+
+smoke test of the new command:
+`/nix/store/907ys9x9vhzb4lqsbf0k73mil9n2fgx5-osm2pgsql-2.3.0/bin/osm2pgsql-expire --version` outputs:
+```
+osm2pgsql-expire version 2.3.0
+Build: Release
+Compiled using the following library versions:
+Libosmium 2.23.1
+Proj 9.8.1
+nlohmann JSON 3.12.0
+Lua 5.2.4
+```
+
+Reviewed-by: das-g <das-g@users.noreply.github.com>
