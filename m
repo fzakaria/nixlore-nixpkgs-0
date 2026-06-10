@@ -1,23 +1,37 @@
-From: "r14c" <r14c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/yggdrasil: refactor
-Date: Sun, 31 May 2026 20:49:02 +0000
-Message-ID: <444604.c4588046477@nixpkgs.nixlore.dev>
-In-Reply-To: <444604@nixpkgs.nixlore.dev>
-References: <444604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fittrackee: 0.11.2 -> 1.3.3
+Date: Wed, 10 Jun 2026 21:29:56 +0000
+Message-ID: <444673.c4674732866@nixpkgs.nixlore.dev>
+In-Reply-To: <444673@nixpkgs.nixlore.dev>
+References: <444673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444604#issuecomment-4588046477
-X-GitHub-Login: r14c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444673#issuecomment-4674732866
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not in a position to set standards, but what's the benefit of making this a breaking change? I think there are good ideas here, but everyone who is using encrypted config files now just has a broken setup.
+## `nixpkgs-review` result
 
-> - reintroducing the configFile NixOS option
-> - adding assertions to make sure it's mutually exclusive with config
-> - extend the yggdrasil test to ensure we cover this and it won't regress
-> - update the release notes to reflect these changes
-> - use this escape hatch to set it to the path of your imperatively copied config file including secrets
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-While I'm not a huge fan of maintaining a sops template for my entire yggdrasil config, I can accept that as a trade for providing my own encrypted config file. I need this escape hatch to upgrade my systems to 26.05 so I'll hit you up @flokli when I get a min to look at this.
+Command: `nixpkgs-review pr 444673`
+Commit: `7c87a2428894ac73bb7962273e13b515f9fc328d`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 7 packages built:
+
+- canaille
+- fittrackee
+- nixpkgs-manual
+- python313Packages.flask-dramatiq
+- python313Packages.periodiq
+- python314Packages.flask-dramatiq
+- python314Packages.periodiq
