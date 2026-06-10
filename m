@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] asymptote: 3.11 -> 3.12
-Date: Wed, 10 Jun 2026 22:54:25 +0000
-Message-ID: <529249.closed.1781132065@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 22:54:26 +0000
+Message-ID: <529249.reopened.1781132066@nixpkgs.nixlore.dev>
 In-Reply-To: <529249@nixpkgs.nixlore.dev>
 References: <529249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
