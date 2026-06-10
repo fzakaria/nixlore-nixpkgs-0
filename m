@@ -1,17 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.137.0 -> 0.139.0
-Date: Wed, 10 Jun 2026 09:01:36 +0000
-Message-ID: <529828.r4466175789@nixpkgs.nixlore.dev>
-In-Reply-To: <529828@nixpkgs.nixlore.dev>
-References: <529828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lauti: fix type on services.lauti.secrets
+Date: Wed, 10 Jun 2026 09:03:05 +0000
+Message-ID: <529931.c4668409870@nixpkgs.nixlore.dev>
+In-Reply-To: <529931@nixpkgs.nixlore.dev>
+References: <529931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529828#pullrequestreview-4466175789
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529931#issuecomment-4668409870
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: delafthi <delafthi@users.noreply.github.com>
+Thank you :)
