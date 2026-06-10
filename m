@@ -1,48 +1,30 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] maintainers/scripts: add coverage script
-Date: Wed, 10 Jun 2026 01:02:28 +0000
-Message-ID: <530162.c4665509498@nixpkgs.nixlore.dev>
-In-Reply-To: <530162@nixpkgs.nixlore.dev>
-References: <530162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.perplexityai: init at 0.38.0
+Date: Wed, 10 Jun 2026 01:04:19 +0000
+Message-ID: <530163.c4665517890@nixpkgs.nixlore.dev>
+In-Reply-To: <530163@nixpkgs.nixlore.dev>
+References: <530163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530162#issuecomment-4665509498
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530163#issuecomment-4665517890
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a small snippet of what the output looks like for me:
-```json
-[
-...
-  {
-    "__structuredAttrs": false,
-    "name": "vscode-extension-teamtype-teamtype-0.8.2",
-    "pname": "vscode-extension-teamtype-teamtype",
-    "strictDeps": false,
-    "version": "0.8.2"
-  },
-  {
-    "__structuredAttrs": false,
-    "name": "wasm-language-tools-0.10.7",
-    "pname": "wasm-language-tools",
-    "strictDeps": true,
-    "version": "0.10.7"
-  },
-  {
-    "__structuredAttrs": false,
-    "name": "wavelog-2.5",
-    "pname": "wavelog",
-    "strictDeps": false,
-    "version": "2.5"
-  },
-  {
-    "__structuredAttrs": false,
-    "name": "zvm-0.8.22",
-    "pname": "zvm",
-    "strictDeps": true,
-    "version": "0.8.22"
-  }
-]
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530163`
+Commit: `ba667b36b065dcad677aa81efd0edff4bf192550`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.langchain-perplexity
+- python313Packages.perplexityai
+- python314Packages.langchain-perplexity
+- python314Packages.perplexityai
