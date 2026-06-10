@@ -1,18 +1,27 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.8.0 -> 2.8.2
-Date: Wed, 10 Jun 2026 12:14:25 +0000
-Message-ID: <528526.c4670056255@nixpkgs.nixlore.dev>
-In-Reply-To: <528526@nixpkgs.nixlore.dev>
-References: <528526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] librechat: 0.8.5 -> 0.8.6
+Date: Wed, 10 Jun 2026 12:39:16 +0000
+Message-ID: <528465.c4670271053@nixpkgs.nixlore.dev>
+In-Reply-To: <528465@nixpkgs.nixlore.dev>
+References: <528465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528526#issuecomment-4670056255
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528465#issuecomment-4670271053
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, the timing coincided that 26.05 has the last 2.7 (2.7.14) version, while unstable is on 2.8. That's why the backport failed.
+## `nixpkgs-review` result
 
-However, Deno has [no extended support](https://docs.deno.com/runtime/fundamentals/stability_and_releases/) for old releases. Afaik the updates between 2.7.14 and 2.8.2 contain no major security fix. But when that happens, we either have to backport security patches or the updates to the latest release.
-So we are IMO fine for now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528465 --package librechat.passthru.tests`
+Commit: `c72eb9ee58dd2117b7c6c898913c344b020f6903`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- librechat.passthru.tests.librechat
