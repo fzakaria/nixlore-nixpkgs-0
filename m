@@ -1,12 +1,12 @@
 From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emacs: test and work around upstream bug#81105
-Date: Wed, 10 Jun 2026 18:25:13 +0000
-Message-ID: <528764.rc3390597380@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 18:34:45 +0000
+Message-ID: <528764.rc3390661603@nixpkgs.nixlore.dev>
 In-Reply-To: <528764.rc3390484845@nixpkgs.nixlore.dev>
 References: <528764@nixpkgs.nixlore.dev> <528764.rc3390484845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528764#discussion_r3390597380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528764#discussion_r3390661603
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  (setenv "INFOPATH"
 > +          (if (string-match-p (concat (regexp-quote path-separator) "\\'") path)
 
-According to the Emacs documentation, `string-suffix-p` was added to Emacs 24.4, released on [2014](https://github.com/NixOS/nixpkgs/pull/528764/changes#r3390484845), two years later.
+Sorry, @jian-lin, my suggested change is missing the surrounding `if` ~~and `path`~~ 😢 .
