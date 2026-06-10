@@ -1,29 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
-Date: Wed, 10 Jun 2026 19:02:30 +0000
-Message-ID: <530106.rc3390829387@nixpkgs.nixlore.dev>
-In-Reply-To: <530106.rc3390448759@nixpkgs.nixlore.dev>
-References: <530106@nixpkgs.nixlore.dev> <530106.rc3390448759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] apacheHttpd: 2.4.67 -> 2.4.68
+Date: Wed, 10 Jun 2026 19:02:31 +0000
+Message-ID: <530476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#discussion_r3390829387
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530476
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
-> @@ -18,7 +24,11 @@ let
->  in
->  {
->    options.security.run0 = {
-> -    wheelNeedsPassword = lib.mkOption {
-> +    enable = mkEnableOption "support for run0" // {
-> +      default = true;
-> +    };
+Bot-based backport to `release-26.05`, triggered by a label in #530173.
 
->  Making it opt-in is a breaking change for users coming from 26.05.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I don't think this is true really. The module did not itself set `security.polkit.enable`, meaning we are not required to default-enable polkit now. What the module did do is offer a shim, and offer passwordless wheel. I would suggest adding assertions for passwordless wheel or shim to throw if run0 module is not enabled, and make the run0 module default disabled. Lack of polkit is not an issue (run0 users needed to enable polkit explicitly themselves before), and the other two options actually doing anything would throw.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-The module did not have a global guard, but by default it did straight nothing. So we can't take functionality away either if we make it opt-in.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530476
+base-commit: 64d91be6c239d89ff482b84b2dd2b957d99efc65
