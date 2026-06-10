@@ -1,27 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] redisearch: int at 8.8.0
-Date: Wed, 10 Jun 2026 14:05:18 +0000
-Message-ID: <526088.rc3388964033@nixpkgs.nixlore.dev>
-In-Reply-To: <526088.rc3339994938@nixpkgs.nixlore.dev>
-References: <526088@nixpkgs.nixlore.dev> <526088.rc3339994938@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Migrate from fuse (2.x) to fuse3 (3.x)
+Date: Wed, 10 Jun 2026 14:36:18 +0000
+Message-ID: <526161.c4671374590@nixpkgs.nixlore.dev>
+In-Reply-To: <526161@nixpkgs.nixlore.dev>
+References: <526161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526088#discussion_r3388964033
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526161#issuecomment-4671374590
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/redisearch/package.nix b/pkgs/by-name/re/redisearch/package.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +  boost,
-> +  cargo,
-> +  cctools,
-> +  cmake,
-> +  cpu_features,
-> +  eve,
-> +  fetchFromGitHub,
-> +  fmt,
-
-Package is now separate with 0e72a8d86e02be9aeb14ac7bade7ad03b496df16.
+I didn't write anything in the release notes for the Ceph change since it looked like there were no user-facing changes.
+However just in case there's anything relevant for users of edge cases (I dunno, maybe some fuse-related environment variables were slightly changed), could we maybe get a summary entry in the release notes for the general migration?
+Sort of a "hey, if you use any FUSE filesystems you might now be able to use `FUSE_KERN_DEVICE` or some other libfuse 3.x stuff" for the 4 people who do fancy stuff with FUSE but aren't subscribed to this issue yet.
