@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "apgrucza" <apgrucza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.rns: add `drupol` as maintainer
-Date: Wed, 10 Jun 2026 06:16:39 +0000
-Message-ID: <529908.c4667142501@nixpkgs.nixlore.dev>
-In-Reply-To: <529908@nixpkgs.nixlore.dev>
-References: <529908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonar-scanner-cli-minimal: add required modules
+Date: Wed, 10 Jun 2026 06:28:34 +0000
+Message-ID: <529785.c4667214636@nixpkgs.nixlore.dev>
+In-Reply-To: <529785@nixpkgs.nixlore.dev>
+References: <529785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529908#issuecomment-4667142501
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529785#issuecomment-4667214636
+X-GitHub-Login: apgrucza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not? You will be requested for review in the backport prs of these packages from now on.
+Tested successfully on scans covering Shell, Python, JavaScript and Terraform
