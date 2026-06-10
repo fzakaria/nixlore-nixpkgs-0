@@ -1,48 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsshub: 0-unstable-2026-05-31 -> 0-unstable-2026-06-09
-Date: Wed, 10 Jun 2026 03:21:03 +0000
-Message-ID: <530200.patch.d232104ac238@nixpkgs.nixlore.dev>
-In-Reply-To: <530200@nixpkgs.nixlore.dev>
-References: <530200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xsetroot: add nick-linux to maintainers
+Date: Wed, 10 Jun 2026 03:26:05 +0000
+Message-ID: <530201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530200/commits/d232104ac238c9c9150d2323e3df32fed96d8c3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530201
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rs/rsshub/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Summary
+I use xmonad and depend on xsetroot for all kinds of display settings like my cursor for 1 and would like to adopt the package
+## Things done
 
-diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
-index 353735aa181f..a097e9097c06 100644
---- a/pkgs/by-name/rs/rsshub/package.nix
-+++ b/pkgs/by-name/rs/rsshub/package.nix
-@@ -12,13 +12,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rsshub";
--  version = "0-unstable-2026-05-31";
-+  version = "0-unstable-2026-06-09";
- 
-   src = fetchFromGitHub {
-     owner = "DIYgod";
-     repo = "RSSHub";
--    rev = "575f71abdeb94b3bb0a4fda3c3ae00d14f7715fd";
--    hash = "sha256-GAGe6AMT0WPr1riBzz06IbJ5/O9GJ1RU3H+VeZF4Sj0=";
-+    rev = "7c3d43ca7d935c24bc767fb2fea83f57d7ea2354";
-+    hash = "sha256-WmEvR0HbWyHetYUzalDn2OzQa9wGLWSjyqdYkITYNig=";
-   };
- 
-   patches = [
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 3;
--    hash = "sha256-ZdG4ZIYLYYUQToJHqI+GWDq2KiQrryMrUHtCn/qxr+o=";
-+    hash = "sha256-jLRZOz4c8MCr/cEvZBD4yTa6nmkPxXgM+h8Fybvklgc=";
-     pnpm = pnpm_10;
-   };
- 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530201
+base-commit: 90adbfd087a37cbd9b3cb2bea620f953a2d792c0
