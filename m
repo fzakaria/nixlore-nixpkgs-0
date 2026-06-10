@@ -1,17 +1,19 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "DaGenix" <DaGenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gwq: init at 0.1.1
-Date: Sat, 06 Jun 2026 10:13:37 +0000
-Message-ID: <465521.rc3367131465@nixpkgs.nixlore.dev>
-In-Reply-To: <465521.patch.0c5164d8f4e7@nixpkgs.nixlore.dev>
-References: <465521@nixpkgs.nixlore.dev> <465521.patch.0c5164d8f4e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbdoom-3-bfg: Fix on Apple platforms
+Date: Wed, 10 Jun 2026 01:10:53 +0000
+Message-ID: <465115.c4665550979@nixpkgs.nixlore.dev>
+In-Reply-To: <465115@nixpkgs.nixlore.dev>
+References: <465115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465521#discussion_r3367131465
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465115#issuecomment-4665550979
+X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gw/gwq/package.nix b/pkgs/by-name/gw/gwq/package.nix
+### `aarch64-darwin`
 
-Would be great to align to the latest version https://github.com/d-kuro/gwq/releases/tag/v0.1.1.
+  :white_check_mark: 1 package built:
+
+- rbdoom-3-bfg
