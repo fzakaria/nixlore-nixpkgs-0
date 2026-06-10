@@ -1,13 +1,13 @@
-From: "jobs62" <jobs62@users.noreply.github.com>
+From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nordvpn: init at 5.2.0, maintainers: add different-error
-Date: Tue, 09 Jun 2026 16:06:23 +0000
-Message-ID: <477174.rc3382118938@nixpkgs.nixlore.dev>
-In-Reply-To: <477174.patch.5f7c34bb8547@nixpkgs.nixlore.dev>
-References: <477174@nixpkgs.nixlore.dev> <477174.patch.5f7c34bb8547@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 10:58:00 +0000
+Message-ID: <477174.rc3387675900@nixpkgs.nixlore.dev>
+In-Reply-To: <477174.rc3382118938@nixpkgs.nixlore.dev>
+References: <477174@nixpkgs.nixlore.dev> <477174.rc3382118938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477174#discussion_r3382118938
-X-GitHub-Login: jobs62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477174#discussion_r3387675900
+X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +        iproute2
 > +        iptables
 
-nordvpn 5.0.0 nft instead of iptable
+[c63f18e](https://github.com/NixOS/nixpkgs/pull/477174/commits/c63f18ea3de25a33a0aafb4680439901e3fbebfa) would include nftables, ty!!
+
+nordvpnd output:
+https://github.com/user-attachments/assets/3c688d3b-933e-4734-8d54-16b6dcc648f8
