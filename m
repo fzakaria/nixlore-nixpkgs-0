@@ -1,15 +1,15 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.pyxdg: migrate to pyproject, enable __structuredAttrs, use finalAttrs, enable tests, adopt
-Date: Wed, 10 Jun 2026 09:06:35 +0000
-Message-ID: <529901.c4668441788@nixpkgs.nixlore.dev>
-In-Reply-To: <529901@nixpkgs.nixlore.dev>
-References: <529901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lauti: fix type on services.lauti.secrets
+Date: Wed, 10 Jun 2026 09:08:43 +0000
+Message-ID: <529931.merged.1781082523@nixpkgs.nixlore.dev>
+In-Reply-To: <529931@nixpkgs.nixlore.dev>
+References: <529931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529901#issuecomment-4668441788
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529931
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It actually didn't work for python 3.14 and 3.15. That is fixed now.
+Merged into master as 0c20a6612629a6a5be79b9b9b4e99a036ccbec75.
