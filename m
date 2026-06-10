@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "biancafurstenau" <biancafurstenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.cweijan.vscode-database-client2: 8.4.7 -> 8.5.1
-Date: Wed, 10 Jun 2026 19:52:08 +0000
-Message-ID: <530154.r4471123038@nixpkgs.nixlore.dev>
-In-Reply-To: <530154@nixpkgs.nixlore.dev>
-References: <530154@nixpkgs.nixlore.dev>
+Subject: Re: nixos/bluetooth: Bluetooth adapters missing
+Date: Wed, 10 Jun 2026 19:53:03 +0000
+Message-ID: <530344.c4673892020@nixpkgs.nixlore.dev>
+In-Reply-To: <530344@nixpkgs.nixlore.dev>
+References: <530344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530154#pullrequestreview-4471123038
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530344#issuecomment-4673892020
+X-GitHub-Login: biancafurstenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+After several hours of additional work with lots of help from K900 on Matrix, it seems to be an upstream firmware bug, which I reported here: https://bugzilla.kernel.org/show_bug.cgi?id=221637
