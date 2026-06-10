@@ -1,43 +1,68 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.308.1 -> 0.309.0
-Date: Wed, 10 Jun 2026 14:13:24 +0000
-Message-ID: <530380.patch.a3e4a9baf58c@nixpkgs.nixlore.dev>
-In-Reply-To: <530380@nixpkgs.nixlore.dev>
-References: <530380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apache-tvm-ffi: 0.1.11 -> 0.1.12
+Date: Wed, 10 Jun 2026 14:14:49 +0000
+Message-ID: <530374.c4671178714@nixpkgs.nixlore.dev>
+In-Reply-To: <530374@nixpkgs.nixlore.dev>
+References: <530374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530380/commits/a3e4a9baf58cb270b4823f24d1fc7175ba75113a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530374#issuecomment-4671178714
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.309.0
----
- pkgs/by-name/ev/evcc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
-index 066bbe64a063..48da78ebcc5d 100644
---- a/pkgs/by-name/ev/evcc/package.nix
-+++ b/pkgs/by-name/ev/evcc/package.nix
-@@ -17,16 +17,16 @@
- }:
- 
- let
--  version = "0.308.1";
-+  version = "0.309.0";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     tag = version;
--    hash = "sha256-MsNDWTv6CDQfQMA9miImvGkQeJnsh6/zYtAcQJjHaF4=";
-+    hash = "sha256-Uyb83sBFNJLRU78Q60Mj3Q6j9Uvrv3unj0kkAdTXePc=";
-   };
- 
--  vendorHash = "sha256-UI1WyTDJA5GRgt8TmpMQi4DmYzfQFGhDd5WeitT8VnI=";
-+  vendorHash = "sha256-95yI/ObkLByzO+BBbACylaNcCrple8MpxY8dKLGqFDE=";
- 
-   commonMeta = {
-     license = lib.licenses.mit;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530374`
+Commit: `236a898777075776374d6c8fa6257669d8aeb2d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.apache-tvm-ffi
+- python313Packages.flash-attn-4
+- python313Packages.quack-kernels
+- python313Packages.torch-c-dlpack-ext
+- python314Packages.apache-tvm-ffi
+- python314Packages.flash-attn-4
+- python314Packages.quack-kernels
+- python314Packages.torch-c-dlpack-ext
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.apache-tvm-ffi
+- python313Packages.flash-attn-4
+- python313Packages.quack-kernels
+- python313Packages.torch-c-dlpack-ext
+- python314Packages.apache-tvm-ffi
+- python314Packages.flash-attn-4
+- python314Packages.quack-kernels
+- python314Packages.torch-c-dlpack-ext
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.apache-tvm-ffi
+- python313Packages.torch-c-dlpack-ext
+- python314Packages.apache-tvm-ffi
+- python314Packages.torch-c-dlpack-ext
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.apache-tvm-ffi
+- python313Packages.torch-c-dlpack-ext
+- python314Packages.apache-tvm-ffi
+- python314Packages.torch-c-dlpack-ext
