@@ -1,62 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.webstorm: 2026.1.2 -> 2026.1.3
-Date: Wed, 10 Jun 2026 01:33:34 +0000
-Message-ID: <530169.patch.cb0798da0390@nixpkgs.nixlore.dev>
-In-Reply-To: <530169@nixpkgs.nixlore.dev>
-References: <530169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg-server: add nick-linux to maintainers
+Date: Wed, 10 Jun 2026 01:40:49 +0000
+Message-ID: <530170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530169/commits/cb0798da0390bad5f21b4c8168f21edc073429f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530170
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/jetbrains/ides/webstorm.nix       | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+## Summary
+I use Xmonad regularly still and benefit from Xorg tools and want to help keep them well maintained I saw the version update note and understand the build triggers xvfb causes and will need to keep that in mind when editing/updating
+## Things done
 
-diff --git a/pkgs/applications/editors/jetbrains/ides/webstorm.nix b/pkgs/applications/editors/jetbrains/ides/webstorm.nix
-index a193754670dd..637302db7639 100644
---- a/pkgs/applications/editors/jetbrains/ides/webstorm.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/webstorm.nix
-@@ -12,20 +12,20 @@ let
-   # update-script-start: urls
-   urls = {
-     x86_64-linux = {
--      url = "https://download.jetbrains.com/webstorm/WebStorm-2026.1.2.tar.gz";
--      hash = "sha256-xoMOLYSuWqWUh5RLI1Q4OnAgGM6tqRDWd1VoULX17yE=";
-+      url = "https://download.jetbrains.com/webstorm/WebStorm-2026.1.3.tar.gz";
-+      hash = "sha256-lryIoVxoytyDyfgjnobQ3e94wIIohmIKL88fwf2I49w=";
-     };
-     aarch64-linux = {
--      url = "https://download.jetbrains.com/webstorm/WebStorm-2026.1.2-aarch64.tar.gz";
--      hash = "sha256-Qe9yclQj971jK8V2SL5GAlNpgUfTwP/PS2ILv2LyhuE=";
-+      url = "https://download.jetbrains.com/webstorm/WebStorm-2026.1.3-aarch64.tar.gz";
-+      hash = "sha256-oZQaxpVV0O4WlDE6Ia+KzHIF0SfWQBubBFIopSRMbvE=";
-     };
-     x86_64-darwin = {
--      url = "https://download.jetbrains.com/webstorm/WebStorm-2026.1.2.dmg";
--      hash = "sha256-DmsOaBjKnhbipSrIfbTqNd9+qcd2i3zkKfVvLK1GXbI=";
-+      url = "https://download.jetbrains.com/webstorm/WebStorm-2026.1.3.dmg";
-+      hash = "sha256-KUcQRWYUD/+4HHWnkGuqoltqL2an0WQkUEfUcttwjCI=";
-     };
-     aarch64-darwin = {
--      url = "https://download.jetbrains.com/webstorm/WebStorm-2026.1.2-aarch64.dmg";
--      hash = "sha256-2YyCHi7yPXnq5KWkqC+Uodnc4xj+DkTsL1vUNqLNmPg=";
-+      url = "https://download.jetbrains.com/webstorm/WebStorm-2026.1.3-aarch64.dmg";
-+      hash = "sha256-1N1RtN1QLvuJ1QL8jbN5TdbOHAHSN84W9XEK2PEPijI=";
-     };
-   };
-   # update-script-end: urls
-@@ -39,8 +39,8 @@ mkJetBrainsProduct {
-   product = "WebStorm";
- 
-   # update-script-start: version
--  version = "2026.1.2";
--  buildNumber = "261.24374.125";
-+  version = "2026.1.3";
-+  buildNumber = "261.25134.101";
-   # update-script-end: version
- 
-   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530170
+base-commit: 28a1a36c12a8bacc082889cdc197decd077348a4
