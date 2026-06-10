@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openvino-genai: init at 2026.2.0.0
-Date: Wed, 10 Jun 2026 00:17:27 +0000
-Message-ID: <524922.merged.1781050647@nixpkgs.nixlore.dev>
-In-Reply-To: <524922@nixpkgs.nixlore.dev>
-References: <524922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] poezio: 0.16 -> 0.18
+Date: Wed, 10 Jun 2026 03:28:18 +0000
+Message-ID: <524894.c4666164658@nixpkgs.nixlore.dev>
+In-Reply-To: <524894@nixpkgs.nixlore.dev>
+References: <524894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524922
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524894#issuecomment-4666164658
+X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03a8cd6b158871f3cc347f6b686b8a7b088f5300.
+@fabaff I fixed your commit https://github.com/NixOS/nixpkgs/pull/524894/commits/f41804ec3c3cfcff202c613f83aaf341f578b752 and bumped slixmpp to 1.16.0:
+
+https://codeberg.org/poezio/slixmpp/releases/tag/slix-1.16.0
+
+There is a breaking change in this release of slixmpp, but poezio still works.
