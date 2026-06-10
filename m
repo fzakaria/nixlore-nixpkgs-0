@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] termtekst: migrate to pyproject; use tag, hash and --replace-fail
-Date: Wed, 10 Jun 2026 21:54:51 +0000
-Message-ID: <530386.r4471877654@nixpkgs.nixlore.dev>
-In-Reply-To: <530386@nixpkgs.nixlore.dev>
-References: <530386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gromacs: cleanup
+Date: Wed, 10 Jun 2026 21:55:57 +0000
+Message-ID: <530118.merged.1781128557@nixpkgs.nixlore.dev>
+In-Reply-To: <530118@nixpkgs.nixlore.dev>
+References: <530118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530386#pullrequestreview-4471877654
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530118
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as 3e940445b66ed2677cf445afec1ddc65143a9f52.
