@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.2.93 -> 0.2.95
-Date: Wed, 10 Jun 2026 18:55:01 +0000
-Message-ID: <530034.merged.1781117701@nixpkgs.nixlore.dev>
-In-Reply-To: <530034@nixpkgs.nixlore.dev>
-References: <530034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] netbox_4_6: init at 4.6.8
+Date: Wed, 10 Jun 2026 20:27:12 +0000
+Message-ID: <530025.c4674156897@nixpkgs.nixlore.dev>
+In-Reply-To: <530025@nixpkgs.nixlore.dev>
+References: <530025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530034
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025#issuecomment-4674156897
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44f6a48d660ea3e568397340ec72e48085407cf4.
+Did you test whether these plugin versions are compatible with NetBox 4.6?
+Some plugins have newer releases, we may need to upgrade certain plugins for netbox_4_6.
+Also, please squash the second commit into the first; CI is failing, so keeping them separate doesn't make sense.
+> Attribute `pkgs.netbox_4_6` is a new package with `__structuredAttrs` unset or set to `false`.
+>  Please enable `__structuredAttrs = true;` in pkgs/by-name/ne/netbox_4_6/package.nix. (NPV-166)
