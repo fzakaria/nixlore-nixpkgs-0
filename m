@@ -1,21 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picoclaw: 0.2.1 -> 0.2.9
-Date: Tue, 09 Jun 2026 21:00:51 +0000
-Message-ID: <506542.c4663981913@nixpkgs.nixlore.dev>
-In-Reply-To: <506542@nixpkgs.nixlore.dev>
-References: <506542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sure: init at 0.7.1
+Date: Wed, 10 Jun 2026 00:39:20 +0000
+Message-ID: <506299.merged.1781051960@nixpkgs.nixlore.dev>
+In-Reply-To: <506299@nixpkgs.nixlore.dev>
+References: <506299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506542#issuecomment-4663981913
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506299
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems like there is a newer version out https://github.com/sipeed/picoclaw/releases/tag/v0.2.9
-
-
-
-> How should we handle this?
-
-Use of olm is an upstream issue /shrug
+Merged into master as 184defcfc183261737423762b1c675fb8b10f679.
