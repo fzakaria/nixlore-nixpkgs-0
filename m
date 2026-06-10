@@ -1,137 +1,55 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] xtb: init at 6.7.1
-Date: Wed, 10 Jun 2026 15:37:06 +0000
-Message-ID: <530405.patch.fdbf749ab66e@nixpkgs.nixlore.dev>
-In-Reply-To: <530405@nixpkgs.nixlore.dev>
-References: <530405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/rnsd: init
+Date: Wed, 10 Jun 2026 15:38:31 +0000
+Message-ID: <530406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405/commits/fdbf749ab66e125cda4e0572881f3211374b0c8c
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530406
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xt/xtb/package.nix | 112 ++++++++++++++++++++++++++++++++
- 1 file changed, 112 insertions(+)
- create mode 100644 pkgs/by-name/xt/xtb/package.nix
+- [x] Make sure that each service implemented in this PR are independent and hardened properly
+- [x] Depends on https://github.com/NixOS/nixpkgs/pull/531952
+- [x] Add the `lxmd` (or `lxmf`) service
+- [x] Documentation
+- [x] Add simple tests
+- [x] Release notes
 
-diff --git a/pkgs/by-name/xt/xtb/package.nix b/pkgs/by-name/xt/xtb/package.nix
-new file mode 100644
-index 000000000000..47f1010308fb
---- /dev/null
-+++ b/pkgs/by-name/xt/xtb/package.nix
-@@ -0,0 +1,112 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+
-+  # nativeBuildInputs
-+  gfortran,
-+  meson,
-+  ninja,
-+  pkg-config,
-+
-+  # buildInputs
-+  blas,
-+  lapack,
-+  cpcm-x,
-+  dftd4,
-+  mctc-lib,
-+  multicharge,
-+  numsa,
-+  simple-dftd3,
-+  tblite,
-+  test-drive,
-+  toml-f,
-+
-+  # passthru
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "xtb";
-+  # No tagged release supports the tblite 0.6 / dftd4 4.2 API; the latest tag (6.7.1) targets
-+  # tblite 0.3. Track master, which builds against the current grimme-lab stack packaged in nixpkgs
-+  version = "6.7.1-unstable-2026-05-16";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "grimme-lab";
-+    repo = "xtb";
-+    rev = "2b5cd4829290775e575807daee21560f851ff7e1";
-+    hash = "sha256-dnpmbjLG6xKSLXEUdwndsA0ADTEyaTY9fJiOSXI7jD4=";
-+  };
-+
-+  # The `solve`/`solve4` eigensolvers size the DSYGVD workspace from a `LWORK = -1` query.
-+  # OpenBLAS leaves `aux(1)` as a denormal/garbage value on that query, so `int(aux(1))` falls
-+  # below DSYGVD's documented minimum and the real call aborts with `DSYGVD parameter number 11 had
-+  # an illegal value` (it works against reference LAPACK, which fills the query correctly).
-+  # This surfaces as failures in the `gfn0` and `peeq` unit tests. Clamp the workspace sizes to the
-+  # LAPACK minima so the query result can only ever grow them.
-+  postPatch = ''
-+    substituteInPlace src/scc_core.f90 \
-+      --replace-fail "lwork=int(aux(1))"  "lwork=max(int(aux(1)),1+6*ndim+2*ndim**2)" \
-+      --replace-fail "lwork=int(aux4(1))" "lwork=max(int(aux4(1)),1+6*ndim+2*ndim**2)" \
-+      --replace-fail "liwork=iwork(1)"    "liwork=max(iwork(1),3+5*ndim)"
-+  '';
-+
-+  nativeBuildInputs = [
-+    gfortran
-+    meson
-+    ninja
-+    pkg-config
-+  ];
-+
-+  mesonFlags = [
-+    # Require the optional backends rather than letting the `auto` features
-+    # silently disable themselves if a dependency is not found.
-+    (lib.mesonEnable "tblite" true)
-+    (lib.mesonEnable "cpcmx" true)
-+  ];
-+
-+  # Serialize the build: ninja otherwise compiles xtb's program/library objects before the
-+  # library's Fortran modules are generated.
-+  # `enableParallel` only controls the explicit -j flag and ninja parallelizes regardless, so the
-+  # race has to be killed with an explicit -j1.
-+  ninjaFlags = [ "-j1" ];
-+
-+  buildInputs = [
-+    blas
-+    cpcm-x
-+    dftd4
-+    lapack
-+    mctc-lib
-+    multicharge
-+    numsa
-+    simple-dftd3
-+    tblite
-+    test-drive
-+    toml-f
-+  ];
-+
-+  doCheck = true;
-+  preCheck = ''
-+    export OMP_NUM_THREADS=2
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch" ];
-+  };
-+
-+  meta = {
-+    description = "Semiempirical Extended Tight-Binding Program Package";
-+    homepage = "https://github.com/grimme-lab/xtb";
-+    # changelog = "https://github.com/grimme-lab/xtb/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [
-+      GaetanLepage
-+      sheepforce
-+    ];
-+    mainProgram = "xtb";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530406
+base-commit: 98f8cb2a05ed45dcfa11400dafd5816eb6c44d8c
