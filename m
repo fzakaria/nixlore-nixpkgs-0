@@ -1,27 +1,30 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.attrsets.mergeAttrsList: small arithmetic performance improvements
-Date: Wed, 10 Jun 2026 16:22:47 +0000
-Message-ID: <528677.rc3389855353@nixpkgs.nixlore.dev>
-In-Reply-To: <528677.rc3368019881@nixpkgs.nixlore.dev>
-References: <528677@nixpkgs.nixlore.dev> <528677.rc3368019881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pnpm-fixup-state-db: make it depend on nodejs-slim
+Date: Wed, 10 Jun 2026 17:16:40 +0000
+Message-ID: <528786.c4672604876@nixpkgs.nixlore.dev>
+In-Reply-To: <528786@nixpkgs.nixlore.dev>
+References: <528786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528677#discussion_r3389855353
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528786#issuecomment-4672604876
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -1612,13 +1612,14 @@ rec {
-> [...]
-> +        else
->            # If there's at least 2 elements, split the range in two, recurse on each part and merge the result
->            # The invariant is satisfied because each half will have at least 1 element
-> -          binaryMerge start (start + (end - start) / 2) // binaryMerge (start + (end - start) / 2) end
-> -        else
-> -          # Otherwise there will be exactly 1 element due to the invariant, in which case we just return it directly
-> -          elemAt list start;
-> +          binaryMerge start ((start + end) / 2) // binaryMerge ((start + end) / 2) end;
+## `nixpkgs-review` result
 
-Done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528786`
+Commit: `3f318e99f1b9f86173692ec18a24e13bdbab85df`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- pnpm-fixup-state-db
+- tests.pnpm.pnpm-fixup-state-db
+- tests.pnpm.pnpm_11_v3
+- tests.pnpm.pnpm_11_v4
