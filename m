@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 8.0.4033.42 -> 8.0.4033.46
-Date: Wed, 10 Jun 2026 16:44:03 +0000
-Message-ID: <530402.c4672345622@nixpkgs.nixlore.dev>
-In-Reply-To: <530402@nixpkgs.nixlore.dev>
-References: <530402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coc-cmake: drop
+Date: Wed, 10 Jun 2026 16:46:30 +0000
+Message-ID: <530409.closed.1781109990@nixpkgs.nixlore.dev>
+In-Reply-To: <530409@nixpkgs.nixlore.dev>
+References: <530409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530402#issuecomment-4672345622
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530409
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@max06 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: max06 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: max06 is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+Closed without merging.
