@@ -1,15 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtpms: fix building with `-march=x86-64-v4`
-Date: Wed, 10 Jun 2026 16:10:38 +0000
-Message-ID: <530222.c4672092357@nixpkgs.nixlore.dev>
-In-Reply-To: <530222@nixpkgs.nixlore.dev>
-References: <530222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.5.2 -> 1.5.3
+Date: Wed, 10 Jun 2026 16:10:39 +0000
+Message-ID: <530400.merged.1781107839@nixpkgs.nixlore.dev>
+In-Reply-To: <530400@nixpkgs.nixlore.dev>
+References: <530400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530222#issuecomment-4672092357
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530400
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should go to staging because of rebuilds, we're using a snapshot of main there, you can use fetchurl.
+Merged into master as 7f1c78be632c55bd7fc2ad58083257f93f83f99d.
