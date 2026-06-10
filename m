@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deep-ep: add missing ninja build-system
-Date: Wed, 10 Jun 2026 21:58:34 +0000
-Message-ID: <530347.r4471899185@nixpkgs.nixlore.dev>
-In-Reply-To: <530347@nixpkgs.nixlore.dev>
-References: <530347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.1.170 -> 2.1.172
+Date: Wed, 10 Jun 2026 21:59:33 +0000
+Message-ID: <530521.merged.1781128773@nixpkgs.nixlore.dev>
+In-Reply-To: <530521@nixpkgs.nixlore.dev>
+References: <530521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530347#pullrequestreview-4471899185
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530521
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 42e6a39b1c7606bfbdf2cce79e2533f5c2fd9c5f.
