@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "maikelthedev" <maikelthedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apache-tvm-ffi: 0.1.11 -> 0.1.12
-Date: Wed, 10 Jun 2026 14:20:19 +0000
-Message-ID: <530374.merged.1781101219@nixpkgs.nixlore.dev>
-In-Reply-To: <530374@nixpkgs.nixlore.dev>
-References: <530374@nixpkgs.nixlore.dev>
+Subject: Re: elephant: services.elephant.enable = true; doesn't launch elephant
+Date: Wed, 10 Jun 2026 14:20:44 +0000
+Message-ID: <530379.c4671231489@nixpkgs.nixlore.dev>
+In-Reply-To: <530379@nixpkgs.nixlore.dev>
+References: <530379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530374
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530379#issuecomment-4671231489
+X-GitHub-Login: maikelthedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d0266572c72a2d387b901b56eb45e303a62d7ab.
+Then the docs are incorrect [here](https://search.nixos.org/options?channel=26.05&query=elephant#show=option%253Aservices.elephant.enable) @adamcstephens
