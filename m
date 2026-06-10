@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] erlang: 27.3.4.12 -> 27.3.4.13, 28.5.0.1 -> 28.5.0.2, 29.0.1 -> 29.0.2
-Date: Wed, 10 Jun 2026 22:18:06 +0000
-Message-ID: <530528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] beam.interpreters.erlang_29: 29.0.1 -> 29.0.2
+Date: Wed, 10 Jun 2026 22:18:07 +0000
+Message-ID: <530528.patch.8ff3978d5fc0@nixpkgs.nixlore.dev>
+In-Reply-To: <530528@nixpkgs.nixlore.dev>
+References: <530528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530528/commits/8ff3978d5fc0a69fbff0e6ac2b8f378245e2c352
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #530371.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/erlang/otp/releases/tag/OTP-29.0.2
+(cherry picked from commit 9f43129802d95cb4ef9463eec18ddf95bcea9523)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530528
-base-commit: 52b22ecc47bfc6b98aaf639bdffed958131e5e50
+ pkgs/development/interpreters/erlang/29.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/erlang/29.nix b/pkgs/development/interpreters/erlang/29.nix
+index e3c2fbd2a90e..550183d18a9a 100644
+--- a/pkgs/development/interpreters/erlang/29.nix
++++ b/pkgs/development/interpreters/erlang/29.nix
+@@ -1,6 +1,6 @@
+ genericBuilder:
+ 
+ genericBuilder {
+-  version = "29.0.1";
+-  hash = "sha256-0I82VBCgA8KfdNYkNWyqcH+f0Kc6al11BAErtxfVDZo=";
++  version = "29.0.2";
++  hash = "sha256-6tpe+jCOC1V2SOPMH1J8DHVXQqR4pqEjIiAcSitn8Hc=";
+ }
