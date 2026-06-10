@@ -1,15 +1,22 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Publish gpu-screen-recorder-ui & gpu-screen-recorder-notification
-Date: Wed, 10 Jun 2026 06:53:57 +0000
-Message-ID: <530018.c4667423349@nixpkgs.nixlore.dev>
-In-Reply-To: <530018@nixpkgs.nixlore.dev>
-References: <530018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers: remove tcbravo
+Date: Wed, 10 Jun 2026 06:54:07 +0000
+Message-ID: <529812.c4667425755@nixpkgs.nixlore.dev>
+In-Reply-To: <529812@nixpkgs.nixlore.dev>
+References: <529812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530018#issuecomment-4667423349
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529812#issuecomment-4667425755
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #519117 and #369574.
+@Hythera pinging you here as you seem to open a lot of PRs about removing someone as a maintainer.
+
+I can't ask tcbravo for a review.
+![image](https://github.com/user-attachments/assets/18b6bf2d-574e-4870-8af9-908b1961b60a)
+Did you ever had the same problem?
+Does just pinging him works as I did yesterday?
+
+Thanks
