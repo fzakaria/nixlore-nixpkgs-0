@@ -1,23 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygobject3: 3.56.2 -> 3.56.3
-Date: Wed, 10 Jun 2026 22:49:52 +0000
-Message-ID: <530394.r4472201144@nixpkgs.nixlore.dev>
-In-Reply-To: <530394@nixpkgs.nixlore.dev>
-References: <530394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: fix missing DNSSEC DO bit in authoritative response
+Date: Wed, 10 Jun 2026 22:52:04 +0000
+Message-ID: <530334.c4675431694@nixpkgs.nixlore.dev>
+In-Reply-To: <530334@nixpkgs.nixlore.dev>
+References: <530334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530394#pullrequestreview-4472201144
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530334#issuecomment-4675431694
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/user-attachments/assets/7a8c4a87-92cf-47d5-a488-90e9bee81ac9
 
-- Diff LGTM
-- Upstream changelog looks harmless
-- Verified that all of `python3{13,14}Packages.pygobject3` and `gnome-music` build (and `gnome-music` runs) on `x86_64-linux` after rebasing on the merge base between `master` and `staging` (1fcf7c4aa31e19e619977872f8a68ea562a972e9 at the time of writing)
-
-Thanks!
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+:eyes: have you maybe opted into something weird?
