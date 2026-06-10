@@ -1,40 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] python3Packages.renault-api: 0.5.11 -> 0.5.12
-Date: Wed, 10 Jun 2026 00:16:28 +0000
-Message-ID: <530148.patch.42d8623195bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] python3Packages.zinvolt: 0.4.3 -> 1.0.0
+Date: Wed, 10 Jun 2026 00:16:29 +0000
+Message-ID: <530148.patch.94a19b788653@nixpkgs.nixlore.dev>
 In-Reply-To: <530148@nixpkgs.nixlore.dev>
 References: <530148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530148/commits/42d8623195bf901982eddba1da15c1cacb7a4544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530148/commits/94a19b788653994209dd86b1d7462a282e60bfdf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hacf-fr/renault-api/releases/tag/v0.5.12
+https://github.com/joostlek/python-zinvolt/releases/tag/v1.0.0
 ---
- pkgs/development/python-modules/renault-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zinvolt/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/renault-api/default.nix b/pkgs/development/python-modules/renault-api/default.nix
-index 04c5c5e1be50..86d6d6a4f489 100644
---- a/pkgs/development/python-modules/renault-api/default.nix
-+++ b/pkgs/development/python-modules/renault-api/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/zinvolt/default.nix b/pkgs/development/python-modules/zinvolt/default.nix
+index 0690f318b7e0..81bec8ce2c43 100644
+--- a/pkgs/development/python-modules/zinvolt/default.nix
++++ b/pkgs/development/python-modules/zinvolt/default.nix
+@@ -6,7 +6,7 @@
+   fetchFromGitHub,
+   mashumaro,
+   orjson,
+-  poetry-core,
++  hatchling,
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytestCheckHook,
+@@ -16,17 +16,17 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "renault-api";
--  version = "0.5.11";
-+  version = "0.5.12";
+   pname = "zinvolt";
+-  version = "0.4.3";
++  version = "1.0.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "hacf-fr";
-     repo = "renault-api";
+     owner = "joostlek";
+     repo = "python-zinvolt";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-rIUG+HuHf5MXxPtOPjMRtRfurm1yUoNuqG494im2dQw=";
-+    hash = "sha256-XUrI03gr3U0wfEXLNGaxGil2tOfXrmeUUuH5lVKF0e0=";
+-    hash = "sha256-psZ9/V/bBGGvKdKxuvncJzJOB1jolYTeNw2XOJmxfco=";
++    hash = "sha256-e4kbAEUxJzc2qOnXhtNMFUeDcsUc/G1Wo0LHwTQcgXs=";
    };
  
-   build-system = [ poetry-core ];
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     aiohttp
