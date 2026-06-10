@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.devpi-web: 5.0.2 -> 5.1.0
-Date: Wed, 10 Jun 2026 01:06:29 +0000
-Message-ID: <516060.merged.1781053589@nixpkgs.nixlore.dev>
-In-Reply-To: <516060@nixpkgs.nixlore.dev>
-References: <516060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tinyauth: add enableUnixSocket option
+Date: Wed, 10 Jun 2026 05:33:17 +0000
+Message-ID: <516128.r4464845581@nixpkgs.nixlore.dev>
+In-Reply-To: <516128@nixpkgs.nixlore.dev>
+References: <516128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516060
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516128#pullrequestreview-4464845581
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af3a04d173a9ae4467b6f34894f1ada96b92a2c8.
+Approved.
+
+Looks reasonable.
+
+Reviewed-by: frederictobiasc <frederictobiasc@users.noreply.github.com>
