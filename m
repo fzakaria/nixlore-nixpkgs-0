@@ -1,12 +1,12 @@
 From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emacs: test and work around upstream bug#81105
-Date: Wed, 10 Jun 2026 18:14:47 +0000
-Message-ID: <528764.rc3390526782@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 18:17:07 +0000
+Message-ID: <528764.rc3390541432@nixpkgs.nixlore.dev>
 In-Reply-To: <528764.rc3390484845@nixpkgs.nixlore.dev>
 References: <528764@nixpkgs.nixlore.dev> <528764.rc3390484845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528764#discussion_r3390526782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528764#discussion_r3390541432
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  (setenv "INFOPATH"
 > +          (if (string-match-p (concat (regexp-quote path-separator) "\\'") path)
 
-Follow your heart, then.
+The original line of code is 16 years old, maybe that’s why xDDD
