@@ -1,29 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
-Date: Wed, 10 Jun 2026 21:34:07 +0000
-Message-ID: <530106.rc3391656181@nixpkgs.nixlore.dev>
-In-Reply-To: <530106.rc3391428146@nixpkgs.nixlore.dev>
-References: <530106@nixpkgs.nixlore.dev> <530106.rc3391428146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] oauth2-proxy: 7.15.2 -> 7.15.3
+Date: Wed, 10 Jun 2026 21:34:45 +0000
+Message-ID: <530520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#discussion_r3391656181
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530520
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
-> @@ -58,25 +83,35 @@ in
-> [...]
->  
-> -    systemd.services.polkit.restartTriggers = [ config.system.path ];
-> -    systemd.services.polkit.reloadTriggers = [
-> -      config.environment.etc."polkit-1/rules.d/10-nixos.rules".source
-> -    ];
-> -    systemd.services.polkit.stopIfChanged = false;
-> +    systemd.services.polkit = {
-> +      restartTriggers = [ config.system.path ];
+Bot-based backport to `release-25.11`, triggered by a label in #529954.
 
-> We are already reloading polkitd if the config file changes since #460903 (cc @zimward). I guess i should have commented in there, but i didn't see it at the time.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-That only applies to our own rules?
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530520
+base-commit: c4bd32e88be937ec213c37dcd631be5bbefbdc94
