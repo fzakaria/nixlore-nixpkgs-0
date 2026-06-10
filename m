@@ -1,35 +1,27 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixosTests/cosmic: move core logic into a dedicated script
-Date: Wed, 10 Jun 2026 11:16:42 +0000
-Message-ID: <519448.c4669555667@nixpkgs.nixlore.dev>
-In-Reply-To: <519448@nixpkgs.nixlore.dev>
-References: <519448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zotero: Use release channel
+Date: Wed, 10 Jun 2026 12:31:21 +0000
+Message-ID: <519431.rc3388278988@nixpkgs.nixlore.dev>
+In-Reply-To: <519431.patch.96a484e28e9b@nixpkgs.nixlore.dev>
+References: <519431@nixpkgs.nixlore.dev> <519431.patch.96a484e28e9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519448#issuecomment-4669555667
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519431#discussion_r3388278988
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
+> @@ -223,30 +224,48 @@ buildNpmPackage (finalAttrs: {
+> [...]
+> +    + lib.optionalString stdenv.targetPlatform.isDarwin ''
+> +      cp -r "${firefox-esr-140-unwrapped}/Applications/Firefox ESR.app" app/xulrunner/Firefox.app
+> +    ''
+> +    + lib.optionalString (!stdenv.targetPlatform.isDarwin) ''
+> +      cp -r "${firefox-esr-140-unwrapped}/lib/firefox" "app/xulrunner/firefox-${stdenv.targetPlatform.parsed.kernel.name}-${
+> +        lib.replaceString "aarch64" "arm64" stdenv.targetPlatform.parsed.cpu.name
+> +      }"
+> +    ''
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 519448 --extra-nixpkgs-config '{ allowBroken = true; allowUnfree = true; }' --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic`
-Commit: `f22ebc3174cb8ad40689f6fdca650040f578ed39`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 tests built:
-
-- nixosTests.cosmic
-- nixosTests.cosmic-autologin
-- nixosTests.cosmic-autologin-noxwayland
-- nixosTests.cosmic-noxwayland
-
-  :white_check_mark: 1 package built:
-
-- empty-pdf
+The destination directory name is derived from `stdenv.targetPlatform.parsed.cpu.name` with only an `aarch64`→`arm64` mapping, but this PR introduces `zoteroArch` to map platforms to Zotero’s expected arch names (e.g., `x86_64`→`x64`, `x86_32`→`i686`). As written, x86_64 will still produce a `...-x86_64` suffix here, which is likely inconsistent with the rest of the build that now uses `-a ${zoteroArch ...}`. Recommend using `zoteroArch stdenv.targetPlatform` for the firefox directory suffix as well to keep naming consistent and avoid mismatched lookup paths.
