@@ -1,22 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elephant: services.elephant.enable = true; doesn't launch elephant
-Date: Wed, 10 Jun 2026 14:51:33 +0000
-Message-ID: <530379.c4671519679@nixpkgs.nixlore.dev>
-In-Reply-To: <530379@nixpkgs.nixlore.dev>
-References: <530379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] blesh: build from source
+Date: Wed, 10 Jun 2026 14:51:34 +0000
+Message-ID: <530376.rc3389304664@nixpkgs.nixlore.dev>
+In-Reply-To: <530376.patch.946ec48ea11b@nixpkgs.nixlore.dev>
+References: <530376@nixpkgs.nixlore.dev> <530376.patch.946ec48ea11b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530379#issuecomment-4671519679
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530376#discussion_r3389304664
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It only needs to be started manually the first time. If you logged out and back in, or rebooted, it would start. It's still declarative as there is a wantedBy in the service definition, but switch-to-configuration does not support managing user services. There are existing issues for this, but it's a global issue and not limited to this service.
+> diff --git a/pkgs/by-name/bl/blesh/package.nix b/pkgs/by-name/bl/blesh/package.nix
+> @@ -1,36 +1,56 @@
+> [...]
+> -    runHook preInstall
+> +  # Fix the cache invalidation not working; see
+> +  # https://github.com/NixOS/nixpkgs/pull/521218#issuecomment-4641313131
+> +  postPatch = ''
+> +    substituteInPlace ble.pp \
+> +      --replace-fail \
+> +        'local ver=''${BLE_VERSINFO[0]}.''${BLE_VERSINFO[1]}' \
+> +        'local ver=$BLE_VERSION'
 
-Here are some other examples of user services:
-- https://search.nixos.org/options?channel=26.05&query=redshift#show=option%253Aservices.redshift.enable
-- https://search.nixos.org/options?channel=26.05&query=xautolock#show=option%253Aservices.xserver.xautolock.enable
-- https://search.nixos.org/options?channel=26.05&query=nm-applet#show=option%253Aprograms.nm-applet.enable
-
-And there are more than these. Grep for `systemd.user.services` in nixpkgs and you'll see. I don't see how the elephant service is out of line with any of these.
+where is `BLE_VERSION` set? 👀
