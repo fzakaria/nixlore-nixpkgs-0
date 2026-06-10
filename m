@@ -1,44 +1,17 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bcachefs-tools: 1.38.4 -> 1.38.5
-Date: Wed, 10 Jun 2026 08:33:22 +0000
-Message-ID: <530263.patch.35d470e4c295@nixpkgs.nixlore.dev>
-In-Reply-To: <530263@nixpkgs.nixlore.dev>
-References: <530263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] anytype-cli: 0.3.3 -> 0.3.5
+Date: Wed, 10 Jun 2026 08:36:33 +0000
+Message-ID: <530113.r4466004052@nixpkgs.nixlore.dev>
+In-Reply-To: <530113@nixpkgs.nixlore.dev>
+References: <530113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530263/commits/35d470e4c2958a20326c6f27707aeeca3d58c7e1
-X-GitHub-Login: av-gal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530113#pullrequestreview-4466004052
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index c1a08eeae445..0687bcbf00c9 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -30,18 +30,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  version = "1.38.4";
-+  version = "1.38.5";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JFTs+7CfsY2Oc3Vo02cI82LBgEB4l3jUjf6a3EJSTFQ=";
-+    hash = "sha256-EXd+BOTAFUddK/4Vwi7GqRqndi2x4bb5gs7IIkMX6HU=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-2MtZcil6fE/eeuh31DM68BfHKYNnKdnjepsrYooeBAY=";
-+    hash = "sha256-6uwvwOVPYtegXTPwz2SEeQPC6OrKoFWZrH4Nx+ZVa5A=";
-   };
- 
-   postPatch = ''
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
