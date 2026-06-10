@@ -1,40 +1,17 @@
-From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcp-nixos: fix darwin build
-Date: Wed, 10 Jun 2026 00:27:59 +0000
-Message-ID: <530152.patch.756ecbb9ac16@nixpkgs.nixlore.dev>
-In-Reply-To: <530152@nixpkgs.nixlore.dev>
-References: <530152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localsend: set meta.donationPage
+Date: Wed, 10 Jun 2026 00:29:05 +0000
+Message-ID: <530141.r4463520742@nixpkgs.nixlore.dev>
+In-Reply-To: <530141@nixpkgs.nixlore.dev>
+References: <530141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530152/commits/756ecbb9ac163449ac4b032002c46728580fea95
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530141#pullrequestreview-4463520742
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 76aab004931967f92110d5ec798c000a7e3ab08d)
----
- pkgs/by-name/mc/mcp-nixos/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/mc/mcp-nixos/package.nix b/pkgs/by-name/mc/mcp-nixos/package.nix
-index bdf961f8c97b..9216ba38d076 100644
---- a/pkgs/by-name/mc/mcp-nixos/package.nix
-+++ b/pkgs/by-name/mc/mcp-nixos/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   python3Packages,
- }:
-@@ -39,6 +40,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   disabledTests = [
-     # Requires network access
-     "test_valid_channel"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    "test_read_text_file"
-   ];
- 
-   pythonImportsCheck = [ "mcp_nixos" ];
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
