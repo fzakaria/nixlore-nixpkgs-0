@@ -1,48 +1,77 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlantis: 0.43.0 -> 0.44.0
-Date: Wed, 10 Jun 2026 19:47:47 +0000
-Message-ID: <530497.patch.65bceff58e84@nixpkgs.nixlore.dev>
-In-Reply-To: <530497@nixpkgs.nixlore.dev>
-References: <530497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] COSMIC stable 1.0.16
+Date: Wed, 10 Jun 2026 19:49:49 +0000
+Message-ID: <530443.c4673866190@nixpkgs.nixlore.dev>
+In-Reply-To: <530443@nixpkgs.nixlore.dev>
+References: <530443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530497/commits/65bceff58e845d973750290dbbb6571c32f0f396
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530443#issuecomment-4673866190
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/runatlantis/atlantis/compare/v0.43.0...v0.44.0
----
- pkgs/by-name/at/atlantis/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/at/atlantis/package.nix b/pkgs/by-name/at/atlantis/package.nix
-index aa24e1764d77..d7cbb985ef41 100644
---- a/pkgs/by-name/at/atlantis/package.nix
-+++ b/pkgs/by-name/at/atlantis/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "atlantis";
--  version = "0.43.0";
-+  version = "0.44.0";
- 
-   src = fetchFromGitHub {
-     owner = "runatlantis";
-     repo = "atlantis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-btCfoku8LgsZEJ/aza75wg8spacYEeliXVmjMZYkO3M=";
-+    hash = "sha256-ZHd/RSzFXbcZ7324Bbgtx681zwdHi5xYgqVlTR4glHY=";
-   };
- 
-   ldflags = [
-@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
-     "-X=main.date=1970-01-01T00:00:00Z"
-   ];
- 
--  vendorHash = "sha256-ilKrQulEmsyv8w2ENjhfICoiXOexjUZXeb3cPeqcTqw=";
-+  vendorHash = "sha256-hxgujZGbcEelOpoy7eCnbrypXraN7aPe8Ox81kkg3gs=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530443 --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-autologin-noxwayland`
+Commit: `cbe1f8981a86a1f978946d6ae74a27109842d974`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 tests built:
+
+- nixosTests.cosmic
+- nixosTests.cosmic-autologin
+- nixosTests.cosmic-autologin-noxwayland
+- nixosTests.cosmic-noxwayland
+
+  :white_check_mark: 42 packages built:
+
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-applet-caffeine
+- cosmic-ext-applet-external-monitor-brightness
+- cosmic-ext-applet-minimon
+- cosmic-ext-applet-privacy-indicator
+- cosmic-ext-applet-sysinfo
+- cosmic-ext-applet-weather
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-icons
+- cosmic-idle
+- cosmic-initial-setup
+- cosmic-launcher
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-randr
+- cosmic-reader
+- cosmic-screenshot
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-store
+- cosmic-term
+- cosmic-wallpapers
+- cosmic-workspaces-epoch
+- examine
+- forecast
+- libcosmicAppHook
+- miro
+- oboete
+- quick-webapps
+- tasks
+- xdg-desktop-portal-cosmic
+
+Tested ~10 apps manually. Started the test interactively.
