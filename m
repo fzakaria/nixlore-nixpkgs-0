@@ -1,45 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/21] home-assistant-custom-lovelace-modules.auto-entities: 2.3.0 -> 2.3.1
-Date: Wed, 10 Jun 2026 00:16:41 +0000
-Message-ID: <530148.patch.133d2c004fe5@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/21] home-assistant-custom-lovelace-modules.bubble-card: 3.2.2 -> 3.2.3
+Date: Wed, 10 Jun 2026 00:16:42 +0000
+Message-ID: <530148.patch.b0186c0b6e67@nixpkgs.nixlore.dev>
 In-Reply-To: <530148@nixpkgs.nixlore.dev>
 References: <530148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530148/commits/133d2c004fe58e4fd81227fdc96c131f50b0efac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530148/commits/b0186c0b6e677c184dd4389074b9e935a741891a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Lint-Free-Technology/lovelace-auto-entities/compare/v2.3.0...v2.3.1
+Diff: https://github.com/Clooos/Bubble-Card/compare/v3.2.2...v3.2.3
 
-Changelog: https://github.com/Lint-Free-Technology/lovelace-auto-entities/releases/tag/v2.3.1
+Changelog: https://github.com/Clooos/bubble-card/releases/tag/v3.2.3
 ---
- .../custom-lovelace-modules/auto-entities/package.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../custom-lovelace-modules/bubble-card/package.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
-index 4516244b4df3..18d09de8104b 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix
+index 7f853489c871..ae5928dad353 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix
+@@ -6,13 +6,13 @@
  
  buildNpmPackage rec {
-   pname = "auto-entities";
--  version = "2.3.0";
-+  version = "2.3.1";
+   pname = "bubble-card";
+-  version = "3.2.2";
++  version = "3.2.3";
  
    src = fetchFromGitHub {
-     owner = "Lint-Free-Technology";
-     repo = "lovelace-auto-entities";
-     tag = "v${version}";
--    hash = "sha256-BHiTg2HLOQB+jXzvyQMwTTX8smQhbZ2/AsBQyFCquhU=";
-+    hash = "sha256-l6bg68PP+d9AiTAkT7MtuyIeSl9dmi9bMEaV+eByOIs=";
+     owner = "Clooos";
+     repo = "Bubble-Card";
+     rev = "v${version}";
+-    hash = "sha256-kYaAg5HJGoUpAllzJNYrVITbmZ8txJRoikfLLzyDHJo=";
++    hash = "sha256-X6Oh+0VcVSvr2JydMqWVzYFonxdsewi0lrrFVXtb/BA=";
    };
  
--  npmDepsHash = "sha256-5DZlAhYY/Cf7/AfPa3+sIFy75nDopPLIFDe3FjRPevA=";
-+  npmDepsHash = "sha256-1rJeyYn4QzYGxztFwJ812RjCApHlqnvrnFe69CUKCzM=";
- 
-   installPhase = ''
-     runHook preInstall
+   npmDepsHash = "sha256-jyw8U99R7M3JJwu30ADefAitm4lWWVHEwq108gWZpfg=";
