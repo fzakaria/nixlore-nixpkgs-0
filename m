@@ -1,30 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/facter: add debug reporting for generated config
-Date: Wed, 10 Jun 2026 08:11:22 +0000
-Message-ID: <530006.rc3386580356@nixpkgs.nixlore.dev>
-In-Reply-To: <530006.patch.adda96b74915@nixpkgs.nixlore.dev>
-References: <530006@nixpkgs.nixlore.dev> <530006.patch.adda96b74915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackfire: 2.29.7 -> 2026.6.0
+Date: Wed, 10 Jun 2026 08:18:48 +0000
+Message-ID: <529959.c4668074860@nixpkgs.nixlore.dev>
+In-Reply-To: <529959@nixpkgs.nixlore.dev>
+References: <529959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530006#discussion_r3386580356
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529959#issuecomment-4668074860
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/facter/fingerprint/default.nix b/nixos/modules/hardware/facter/fingerprint/default.nix
-> @@ -31,7 +31,11 @@ in
-> [...]
-> -  config.services.fprintd.enable = lib.mkIf config.hardware.facter.detected.fingerprint.enable (
-> -    lib.mkDefault true
-> -  );
-> +  config = lib.mkIf config.hardware.facter.detected.fingerprint.enable {
-> +    services.fprintd.enable = lib.mkDefault true;
-> +
-> +    hardware.facter.changes = {
-> +      "services.fprintd.enable".fingerprint = true;
+> Strange, why are you PRing a change that was committed by @spk?
 
-What happens if
-
-- I forget to register my changes in `hardware.facter.changes`? 
-- Somebody changes the `services.fprintd.enable = lib.mkDefault true;` to lets say `services.foo` but forgets to update the path in `hardware.facter.changes` ?
+I though I would be able to merge as maintainer, but I did not notice that @dephekt cherry picked mine
