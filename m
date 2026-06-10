@@ -1,56 +1,50 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] formats.javaProperties: use structuredAttrs instead of passAsFile in test
-Date: Wed, 10 Jun 2026 13:20:17 +0000
-Message-ID: <530355.patch.3cb8b0787dae@nixpkgs.nixlore.dev>
-In-Reply-To: <530355@nixpkgs.nixlore.dev>
-References: <530355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.labgrid: 25.0.1 -> 26.0
+Date: Wed, 10 Jun 2026 13:21:27 +0000
+Message-ID: <530356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530355/commits/3cb8b0787dae828c47132f7aba3c12a285caf9db
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530356
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/pkgs-lib/formats/java-properties/test/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/pkgs-lib/formats/java-properties/test/default.nix b/pkgs/pkgs-lib/formats/java-properties/test/default.nix
-index 68cd5cfa1bcf..a756a9423b24 100644
---- a/pkgs/pkgs-lib/formats/java-properties/test/default.nix
-+++ b/pkgs/pkgs-lib/formats/java-properties/test/default.nix
-@@ -53,13 +53,13 @@ stdenv.mkDerivation {
-     jdk
-     glibcLocales
-   ];
--
-+  __structuredAttrs = true;
-+  strictDeps = true;
-   # technically should go through the type.merge first, but that's tested
-   # in tests/formats.nix.
-   properties = javaProperties.generate "example.properties" input;
- 
-   # Expected output as printed by Main.java
--  passAsFile = [ "expected" ];
-   expected = concatStrings (
-     attrValues (
-       mapAttrs (key: value: ''
-@@ -76,7 +76,7 @@ stdenv.mkDerivation {
-     "**/*.java"
-   ];
-   # On Linux, this can be C.UTF-8, but darwin + zulu requires en_US.UTF-8
--  LANG = "en_US.UTF-8";
-+  env.LANG = "en_US.UTF-8";
-   buildPhase = ''
-     javac Main.java
-   '';
-@@ -84,7 +84,7 @@ stdenv.mkDerivation {
-   checkPhase = ''
-     cat -v $properties
-     java Main $properties >actual
--    diff -U3 $expectedPath actual
-+    diff -U3 <(printf "%s" "$expected") actual
-   '';
-   installPhase = "touch $out";
- }
+Update package to 26.0, add nix-update-script. cc @AiyionPrime.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530356
+base-commit: 0a7ef7ecfbf1d972bad5498a207ed8e2e55f23d6
