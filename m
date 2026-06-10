@@ -1,39 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "davidlghellin" <davidlghellin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2026-06-06 -> 2026-06-09
-Date: Wed, 10 Jun 2026 16:54:14 +0000
-Message-ID: <530426.patch.2b58549c85ec@nixpkgs.nixlore.dev>
-In-Reply-To: <530426@nixpkgs.nixlore.dev>
-References: <530426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysail: init at 0.6.4
+Date: Wed, 10 Jun 2026 16:54:34 +0000
+Message-ID: <530421.rc3390038900@nixpkgs.nixlore.dev>
+In-Reply-To: <530421.rc3389961177@nixpkgs.nixlore.dev>
+References: <530421@nixpkgs.nixlore.dev> <530421.rc3389961177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530426/commits/2b58549c85ec1b7d3bdb90c1a77442cc754d14f4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530421#discussion_r3390038900
+X-GitHub-Login: davidlghellin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/2026-06-06...2026-06-09
----
- pkgs/by-name/ex/exploitdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pysail/default.nix b/pkgs/development/python-modules/pysail/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    cargoSetupHook
+> +    maturinBuildHook
+> +    protoc
+> +  ];
+> +
+> +  buildInputs = [
+> +    protobuf
+> +  ];
 
-diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
-index ff1dae6d81ec..5009c2d77a46 100644
---- a/pkgs/by-name/ex/exploitdb/package.nix
-+++ b/pkgs/by-name/ex/exploitdb/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "exploitdb";
--  version = "2026-06-06";
-+  version = "2026-06-09";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     tag = finalAttrs.version;
--    hash = "sha256-UoRwDDesvmiVefGXD7aFQSo49IweT7LRPFcDLNkKmvk=";
-+    hash = "sha256-iNtAJkcbrEcjjMs4lqwDzMc1xussDTONVW7IsPrgnB0=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+`protobuf` here is a native C++ library needed at build/link time for the Rust code
+  (prost/tonic), not a Python runtime dependency — so it can't go in `dependencies`,
+  which expects Python packages. This mirrors `python3Packages.datafusion`, which is
+  also a maturin/Rust package and likewise has `protoc` in `nativeBuildInputs` and
+  `protobuf` in `buildInputs`. The compiled `_native.abi3.so` links it statically, so
+  there's nothing to propagate to consumers.
