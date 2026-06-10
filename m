@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-bsblan: 6.0.1 -> 6.1.4
-Date: Wed, 10 Jun 2026 18:26:25 +0000
-Message-ID: <530459.patch.987a76ef4195@nixpkgs.nixlore.dev>
-In-Reply-To: <530459@nixpkgs.nixlore.dev>
-References: <530459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.mypy-boto3-*: updates
+Date: Wed, 10 Jun 2026 18:26:37 +0000
+Message-ID: <530454.c4673189957@nixpkgs.nixlore.dev>
+In-Reply-To: <530454@nixpkgs.nixlore.dev>
+References: <530454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530459/commits/987a76ef4195c4ab2c88608b0ee577edbba131f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530454#issuecomment-4673189957
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-bsblan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-bsblan/default.nix b/pkgs/development/python-modules/python-bsblan/default.nix
-index 9ddb062c5429..1540417420fb 100644
---- a/pkgs/development/python-modules/python-bsblan/default.nix
-+++ b/pkgs/development/python-modules/python-bsblan/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-bsblan";
--  version = "6.0.1";
-+  version = "6.1.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "liudger";
-     repo = "python-bsblan";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4ds/zYedmdLA7zLe2KoJ4DMzHJC8459KjZIJlHrfWEQ=";
-+    hash = "sha256-bRQOLwCu8sKJt5rkK43uQj24IrldJjmydwKkQscF7PM=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530454`
+Commit: `85768f007eebef261c06ee23ebfca95f92662496`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- aws-sam-cli
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-cloudwatch
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-outposts
+- python314Packages.boto3-stubs
+- python314Packages.mypy-boto3-cloudwatch
+- python314Packages.mypy-boto3-ec2
+- python314Packages.mypy-boto3-outposts
