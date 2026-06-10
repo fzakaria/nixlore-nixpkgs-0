@@ -1,25 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/treefmt: move settings to a separate file
-Date: Wed, 10 Jun 2026 20:01:24 +0000
-Message-ID: <530490.r4471164107@nixpkgs.nixlore.dev>
-In-Reply-To: <530490@nixpkgs.nixlore.dev>
-References: <530490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eliza: 0-unstable-2026-03-28 -> 0-unstable-2026-06-09
+Date: Wed, 10 Jun 2026 20:01:31 +0000
+Message-ID: <530180.merged.1781121691@nixpkgs.nixlore.dev>
+In-Reply-To: <530180@nixpkgs.nixlore.dev>
+References: <530180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530490#pullrequestreview-4471164107
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530180
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-SGTM.
-
----
-
-FYI I'm also considering dropping nixpkgs-ci's treefmt-nix dependency, in favour of nixpkgs' own `treefmt.withConfig`.
-
-The main blocker has been `treefmt.withConfig`'s lack of a "test" function, but that's now resolved: https://github.com/NixOS/nixpkgs/pull/529783
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Merged into master as 4064e4a175d7af57cbe2dbc29a5daaf0fb7e9fc0.
