@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ingo Reitz" <9l@9lo.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] ethercat: add myself as maintainer, fix license, add kernel modules
-Date: Wed, 10 Jun 2026 12:22:20 +0000
-Message-ID: <530333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ethercat: add myself as maintainer, fix license(s)
+Date: Wed, 10 Jun 2026 12:22:21 +0000
+Message-ID: <530333.patch.56ac489c8750@nixpkgs.nixlore.dev>
+In-Reply-To: <530333@nixpkgs.nixlore.dev>
+References: <530333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530333/commits/56ac489c8750450a16bc500972ac4e727b905acd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #522126.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7c69005b703555af1e42535b350c40f7c9d7daea)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530333
-base-commit: b013d1407eb2537f43279c80d1047ebc6851f395
+ pkgs/by-name/et/ethercat/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/et/ethercat/package.nix b/pkgs/by-name/et/ethercat/package.nix
+index b0734d3a7745..cb7a1167e6ba 100644
+--- a/pkgs/by-name/et/ethercat/package.nix
++++ b/pkgs/by-name/et/ethercat/package.nix
+@@ -35,8 +35,14 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "IgH EtherCAT Master for Linux";
+     homepage = "https://etherlab.org/ethercat";
+     changelog = "https://gitlab.com/etherlab.org/ethercat/-/blob/${finalAttrs.version}/NEWS";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ stv0g ];
++    license = with lib.licenses; [
++      gpl2Only
++      lgpl21Only
++    ];
++    maintainers = with lib.maintainers; [
++      ninelore
++      stv0g
++    ];
+     platforms = [ "x86_64-linux" ];
+   };
+ })
