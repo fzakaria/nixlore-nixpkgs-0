@@ -1,13 +1,13 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] super-productivity: 18.5.0 -> 18.12.0
-Date: Wed, 10 Jun 2026 14:18:56 +0000
-Message-ID: <527809.rc3389063187@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 14:46:54 +0000
+Message-ID: <527809.rc3389270637@nixpkgs.nixlore.dev>
 In-Reply-To: <527809.rc3388948622@nixpkgs.nixlore.dev>
 References: <527809@nixpkgs.nixlore.dev> <527809.rc3388948622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527809#discussion_r3389063187
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527809#discussion_r3389270637
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      exec = "super-productivity %u";
 > +      name = "superproductivity";
 
-should that go in the changelog
+Also maybe add a symlink in installPhase so the old name still works.
