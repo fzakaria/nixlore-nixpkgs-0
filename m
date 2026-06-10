@@ -1,15 +1,37 @@
-From: "AWildLeon" <AWildLeon@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server: fix missing DNSSEC DO bit in authoritative response
-Date: Wed, 10 Jun 2026 12:26:09 +0000
-Message-ID: <530334.c4670157330@nixpkgs.nixlore.dev>
-In-Reply-To: <530334@nixpkgs.nixlore.dev>
-References: <530334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryfs: fix static build and tests
+Date: Wed, 10 Jun 2026 12:27:25 +0000
+Message-ID: <530314.c4670168453@nixpkgs.nixlore.dev>
+In-Reply-To: <530314@nixpkgs.nixlore.dev>
+References: <530314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530334#issuecomment-4670157330
-X-GitHub-Login: AWildLeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530314#issuecomment-4670168453
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where do i disable this copilot slop...
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`19a7901`](https://github.com/Defelo/nixpkgs-review-gha/commit/19a79016d8320d672b290ee46185540067f241e8))
+
+Command: `nixpkgs-review pr 530314 --pkgs=pkgsStatic --package cryfs`
+Commit: [`27f74025a87b01fb6f01d8cbee60e4bfa9966a81`](https://github.com/NixOS/nixpkgs/commit/27f74025a87b01fb6f01d8cbee60e4bfa9966a81) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27f74025a87b01fb6f01d8cbee60e4bfa9966a81..pull/530314/head))
+Merge: [`5cfdf03ce9ed8719b5fc6b39b692a9c36193aa11`](https://github.com/NixOS/nixpkgs/commit/5cfdf03ce9ed8719b5fc6b39b692a9c36193aa11)
+
+Logs: https://github.com/hmenke/nixpkgs-review-gha/actions/runs/27274658016/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsStatic.cryfs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsStatic.cryfs
