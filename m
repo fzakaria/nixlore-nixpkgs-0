@@ -1,19 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Neubulae" <Neubulae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nickel: 1.16.0 -> 1.17.0
-Date: Wed, 10 Jun 2026 10:34:04 +0000
-Message-ID: <530285.r4466922660@nixpkgs.nixlore.dev>
-In-Reply-To: <530285@nixpkgs.nixlore.dev>
-References: <530285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ReGreet: add missing GStreamer dependencies
+Date: Wed, 10 Jun 2026 10:36:52 +0000
+Message-ID: <530302.c4669211381@nixpkgs.nixlore.dev>
+In-Reply-To: <530302@nixpkgs.nixlore.dev>
+References: <530302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530285#pullrequestreview-4466922660
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530302#issuecomment-4669211381
+X-GitHub-Login: Neubulae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> My bad, I don't use regreet anymore and didn't properly test.
+> 
+> Would you like to maintain it?
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+I do not know if I am in an appropriate position to maintain it since I have very basic knowledge about nix ecosystem and even build systems in general. I'm more on the *user* side of things.
