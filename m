@@ -1,87 +1,53 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plover_{4,5}: install desktop entry
-Date: Wed, 10 Jun 2026 22:52:25 +0000
-Message-ID: <530368.c4675434002@nixpkgs.nixlore.dev>
-In-Reply-To: <530368@nixpkgs.nixlore.dev>
-References: <530368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] mumble, murmur, mumble_overlay: migrate to pkgs/by-name
+Date: Wed, 10 Jun 2026 23:03:08 +0000
+Message-ID: <530537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530368#issuecomment-4675434002
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530537
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+See individual commits. Its a bit messy and back and forth but i want to preserve git history
+Closes #378121 
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`fddef5a`](https://github.com/Defelo/nixpkgs-review-gha/commit/fddef5ad9089a24fa40c36d034fb8796588969b7))
+Assisted-by: claude-code with claude-opus-4-8[1m]-high
 
-Command: `nixpkgs-review pr 530368`
-Commit: [`7097b20ea1e96c27127fd3b0a0102f40b588b041`](https://github.com/NixOS/nixpkgs/commit/7097b20ea1e96c27127fd3b0a0102f40b588b041) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7097b20ea1e96c27127fd3b0a0102f40b588b041..pull/530368/head))
-Merge: [`d75b0e6059d63359baa6d0c8bdf56dab5a17b7bd`](https://github.com/NixOS/nixpkgs/commit/d75b0e6059d63359baa6d0c8bdf56dab5a17b7bd)
+## Things done
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/27311271458
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 16 packages built:
-
-- plover (plover_5, python313Packages.plover, python313Packages.plover_5)
-- plover_4 (python313Packages.plover_4)
-- python313Packages.plover-dict-commands
-- python313Packages.plover-lapwing-aio
-- python313Packages.plover-last-translation
-- python313Packages.plover-modal-dictionary
-- python313Packages.plover-python-dictionary
-- python313Packages.plover-stitching
-- python314Packages.plover (python314Packages.plover_5)
-- python314Packages.plover-dict-commands
-- python314Packages.plover-lapwing-aio
-- python314Packages.plover-last-translation
-- python314Packages.plover-modal-dictionary
-- python314Packages.plover-python-dictionary
-- python314Packages.plover-stitching
-- python314Packages.plover_4
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- plover (plover_5, python313Packages.plover, python313Packages.plover_5)
-- plover_4 (python313Packages.plover_4)
-- python313Packages.plover-dict-commands
-- python313Packages.plover-lapwing-aio
-- python313Packages.plover-last-translation
-- python313Packages.plover-modal-dictionary
-- python313Packages.plover-python-dictionary
-- python313Packages.plover-stitching
-- python314Packages.plover (python314Packages.plover_5)
-- python314Packages.plover-dict-commands
-- python314Packages.plover-lapwing-aio
-- python314Packages.plover-last-translation
-- python314Packages.plover-modal-dictionary
-- python314Packages.plover-python-dictionary
-- python314Packages.plover-stitching
-- python314Packages.plover_4
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 14 packages built:
-
-- plover (plover_5, python313Packages.plover, python313Packages.plover_5)
-- python313Packages.plover-dict-commands
-- python313Packages.plover-lapwing-aio
-- python313Packages.plover-last-translation
-- python313Packages.plover-modal-dictionary
-- python313Packages.plover-python-dictionary
-- python313Packages.plover-stitching
-- python314Packages.plover (python314Packages.plover_5)
-- python314Packages.plover-dict-commands
-- python314Packages.plover-lapwing-aio
-- python314Packages.plover-last-translation
-- python314Packages.plover-modal-dictionary
-- python314Packages.plover-python-dictionary
-- python314Packages.plover-stitching
+GitHub: https://github.com/NixOS/nixpkgs/pull/530537
+base-commit: ad3d0cd7eb688907d2a978787b8afaaab4a38e75
