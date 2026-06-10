@@ -1,63 +1,25 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypdf: 6.12.2 -> 6.13.2
-Date: Wed, 10 Jun 2026 18:00:35 +0000
-Message-ID: <530445.patch.97a83e04f0d2@nixpkgs.nixlore.dev>
-In-Reply-To: <530445@nixpkgs.nixlore.dev>
-References: <530445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
+Date: Wed, 10 Jun 2026 18:02:19 +0000
+Message-ID: <530106.rc3390448759@nixpkgs.nixlore.dev>
+In-Reply-To: <530106.patch.45d40120be49@nixpkgs.nixlore.dev>
+References: <530106@nixpkgs.nixlore.dev> <530106.patch.45d40120be49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530445/commits/97a83e04f0d2d6cbc5c354300bb511fb0d10c004
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#discussion_r3390448759
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/pypdf/compare/6.12.2...6.13.2
+> diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
+> @@ -18,7 +24,11 @@ let
+>  in
+>  {
+>    options.security.run0 = {
+> -    wheelNeedsPassword = lib.mkOption {
+> +    enable = mkEnableOption "support for run0" // {
+> +      default = true;
+> +    };
 
-Changelog: https://github.com/py-pdf/pypdf/blob/6.13.2/CHANGELOG.md
-(cherry picked from commit 3d067b05b900eaebc9b4bcfda423938e0c435783)
----
- pkgs/development/python-modules/pypdf/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index c31050919373..a6be695a03a8 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -13,6 +13,7 @@
- 
-   # optionals
-   cryptography,
-+  fonttools,
-   pillow,
- 
-   # tests
-@@ -23,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "pypdf";
--  version = "6.12.2";
-+  version = "6.13.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -32,7 +33,7 @@ buildPythonPackage rec {
-     tag = version;
-     # fetch sample files used in tests
-     fetchSubmodules = true;
--    hash = "sha256-rRvRAasPgE5nCChYJYB9olSE3RWmztYSJoAbmh+a3Q0=";
-+    hash = "sha256-P/tm4roaVVnEq/bUsyk3S2ts7UWBWbDuZ1RqNKGxUS0=";
-   };
- 
-   outputs = [
-@@ -54,8 +55,9 @@ buildPythonPackage rec {
-   ];
- 
-   optional-dependencies = rec {
--    full = crypto ++ image;
-+    full = crypto ++ fonts ++ image;
-     crypto = [ cryptography ];
-+    fonts = [ fonttools ];
-     image = [ pillow ];
-   };
- 
+It won't, see here.
