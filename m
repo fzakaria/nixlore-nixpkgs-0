@@ -1,38 +1,15 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mergerfs: 2.41.1 -> 2.42.0
-Date: Wed, 10 Jun 2026 22:15:46 +0000
-Message-ID: <530527.patch.13b4ac09e298@nixpkgs.nixlore.dev>
-In-Reply-To: <530527@nixpkgs.nixlore.dev>
-References: <530527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bolt-launcher: 0.21.1 -> 0.22.0
+Date: Wed, 10 Jun 2026 22:16:53 +0000
+Message-ID: <530241.merged.1781129813@nixpkgs.nixlore.dev>
+In-Reply-To: <530241@nixpkgs.nixlore.dev>
+References: <530241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530527/commits/13b4ac09e298203f8d2caefc39fd2513f5c9a88e
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530241
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mergerfs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/me/mergerfs/package.nix b/pkgs/by-name/me/mergerfs/package.nix
-index 401b07b2a49c..8cfc716e6f5c 100644
---- a/pkgs/by-name/me/mergerfs/package.nix
-+++ b/pkgs/by-name/me/mergerfs/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mergerfs";
--  version = "2.41.1";
-+  version = "2.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "trapexit";
-     repo = "mergerfs";
-     rev = finalAttrs.version;
--    sha256 = "sha256-pXge+/5Ti4+e0aSbWLg6roIcg+3foAvSHP/Obd0EiE4=";
-+    sha256 = "sha256-FTkJpZkrU9ALMnmeqh1w9r46x4Waq30lA8yAHg3Y54s=";
-   };
- 
-   env.NIX_CFLAGS_COMPILE = toString [
+Merged into master as 313e2deab62686ea964f536e864ec720060f3ed8.
