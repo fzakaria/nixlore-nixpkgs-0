@@ -1,50 +1,66 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/wireless: fix for multiple interfaces
-Date: Wed, 10 Jun 2026 06:19:28 +0000
-Message-ID: <530237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wireless: fix for multiple interfaces
+Date: Wed, 10 Jun 2026 06:19:29 +0000
+Message-ID: <530237.patch.31b4a28a70cc@nixpkgs.nixlore.dev>
+In-Reply-To: <530237@nixpkgs.nixlore.dev>
+References: <530237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530237/commits/31b4a28a70ccdd707820f2192b424dab1eb36e10
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Closes issue #529889
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests] (`nixosTests.wpa_supplicant`).
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530237
-base-commit: ff5841b780a7c9438b75d3b8fcb6191b2c79119f
+ .../services/networking/wpa_supplicant.nix       |  2 +-
+ nixos/tests/wpa_supplicant.nix                   | 16 ++++++++++------
+ 2 files changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+index 0e092de5e609..7c7df6688b99 100644
+--- a/nixos/modules/services/networking/wpa_supplicant.nix
++++ b/nixos/modules/services/networking/wpa_supplicant.nix
+@@ -127,7 +127,7 @@ let
+           ]
+           ++ lib.optionals cfg.userControlled [
+             # set up client sockets directory
+-            "+${pkgs.coreutils}/bin/mkdir /run/wpa_supplicant/client"
++            "+${pkgs.coreutils}/bin/mkdir -p /run/wpa_supplicant/client"
+             "+${pkgs.coreutils}/bin/chown wpa_supplicant:wpa_supplicant /run/wpa_supplicant/client"
+             "+${pkgs.coreutils}/bin/chmod g=u /run/wpa_supplicant/client"
+           ];
+diff --git a/nixos/tests/wpa_supplicant.nix b/nixos/tests/wpa_supplicant.nix
+index 88b727ad4a69..02fdc6bb5b00 100644
+--- a/nixos/tests/wpa_supplicant.nix
++++ b/nixos/tests/wpa_supplicant.nix
+@@ -283,18 +283,22 @@ in
+         enable = lib.mkOverride 0 true;
+         userControlled = true;
+         allowAuxiliaryImperativeNetworks = true;
+-        interfaces = [ "wlan1" ];
++        interfaces = [
++          "wlan0"
++          "wlan1"
++        ];
+       };
+     };
+ 
+     testScript = ''
+       wpa_cli = "sudo -u alice -g wpa_supplicant wpa_cli"
+ 
+-      with subtest("Daemon is running and accepting connections"):
+-          machine.wait_for_unit("wpa_supplicant-wlan1.service")
+-          status = machine.wait_until_succeeds(f"{wpa_cli} -i wlan1 status")
+-          assert "Failed to connect" not in status, \
+-                 "Failed to connect to the daemon"
++      with subtest("Daemons are running and accepting connections"):
++          for iface in ["wlan0", "wlan1"]:
++            machine.wait_for_unit(f"wpa_supplicant-{iface}.service")
++            status = machine.wait_until_succeeds(f"{wpa_cli} -i {iface} status")
++            assert "Failed to connect" not in status, \
++                   f"Failed to connect to the daemon for {iface}"
+ 
+       with subtest("Daemon can be configured imperatively"):
+           machine.succeed(f"{wpa_cli} -i wlan1 add_network")
