@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] uv: 0.11.17 -> 0.11.19
-Date: Wed, 10 Jun 2026 06:31:55 +0000
-Message-ID: <530220.c4667234246@nixpkgs.nixlore.dev>
-In-Reply-To: <530220@nixpkgs.nixlore.dev>
-References: <530220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deja: 0.3.0 -> 0.3.1
+Date: Wed, 10 Jun 2026 06:32:03 +0000
+Message-ID: <530130.r4465159578@nixpkgs.nixlore.dev>
+In-Reply-To: <530130@nixpkgs.nixlore.dev>
+References: <530130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530220#issuecomment-4667234246
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530130#pullrequestreview-4465159578
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems good: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/27255743172
+Approved.
+
+Reviewed-by: tomasriveral <tomasriveral@users.noreply.github.com>
