@@ -1,99 +1,39 @@
 From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] srcOnly: disable `outputChecks`
-Date: Wed, 10 Jun 2026 10:09:45 +0000
-Message-ID: <530296.patch.5df708044eb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nodejs: remove `npm` and `corepack` passthru
+Date: Wed, 10 Jun 2026 10:09:46 +0000
+Message-ID: <530296.patch.42214e85ea3e@nixpkgs.nixlore.dev>
 In-Reply-To: <530296@nixpkgs.nixlore.dev>
 References: <530296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530296/commits/5df708044eb7dd0e1b458cd68b4962cde3723967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530296/commits/42214e85ea3e65b70473f7fc7b1652b3f2c31f50
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eaad2d4d3c0835d8e2838455bcf51645bbfabb11)
----
- pkgs/build-support/src-only/default.nix | 69 ++++++++++++++-----------
- 1 file changed, 38 insertions(+), 31 deletions(-)
+The passthru has been added to give a migration path, but those outputs
+were not present on the 25.11's `nodejs` derivation. Removing those
+is helpful to use them to discriminate between the slim and non-slim
+variants for derivations that accept one or the other.
 
-diff --git a/pkgs/build-support/src-only/default.nix b/pkgs/build-support/src-only/default.nix
-index f44e41a62eef..bb91c6b4bba9 100644
---- a/pkgs/build-support/src-only/default.nix
-+++ b/pkgs/build-support/src-only/default.nix
-@@ -37,37 +37,44 @@
- 
- attrs:
- let
--  argsToOverride = args: {
--    name = "${args.name or "${args.pname}-${args.version}"}-source";
--
--    outputs = [ "out" ];
--
--    phases = [
--      "unpackPhase"
--      "patchPhase"
--      "installPhase"
--    ];
--    separateDebugInfo = false;
--
--    dontUnpack = lib.warnIf (args.dontUnpack or false
--    ) "srcOnly: derivation has dontUnpack set, overriding" false;
--
--    dontInstall = false;
--    installPhase = "cp -pr --reflink=auto -- . $out";
--
--    # the original derivation might've set something like outputDev = "lib", but "lib" isn't an output anymore
--    # some things get confused and error if one of these is set to an output that doesn't exist
--    # ex: pkgs/build-support/setup-hooks/multiple-outputs.sh
--    outputDev = "out";
--    outputBin = "out";
--    outputInclude = "out";
--    outputLib = "out";
--    outputDoc = "out";
--    outputDevdoc = "out";
--    outputMan = "out";
--    outputDevman = "out";
--    outputInfo = "out";
--  };
-+  argsToOverride =
-+    args:
-+    {
-+      name = "${args.name or "${args.pname}-${args.version}"}-source";
+(cherry picked from commit 3c9cf6210c625513e2b0f45cfe2e1b8bfd3bf1f2)
+---
+ pkgs/development/web/nodejs/symlink.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/web/nodejs/symlink.nix b/pkgs/development/web/nodejs/symlink.nix
+index 538ac2311946..defbb3f088e8 100644
+--- a/pkgs/development/web/nodejs/symlink.nix
++++ b/pkgs/development/web/nodejs/symlink.nix
+@@ -44,6 +44,10 @@
+                 "man"
+                 "out"
+                 "static"
 +
-+      outputs = [ "out" ];
-+
-+      phases = [
-+        "unpackPhase"
-+        "patchPhase"
-+        "installPhase"
-+      ];
-+      separateDebugInfo = false;
-+
-+      dontUnpack = lib.warnIf (args.dontUnpack or false
-+      ) "srcOnly: derivation has dontUnpack set, overriding" false;
-+
-+      dontInstall = false;
-+      installPhase = "cp -pr --reflink=auto -- . $out";
-+
-+      # the original derivation might've set something like outputDev = "lib", but "lib" isn't an output anymore
-+      # some things get confused and error if one of these is set to an output that doesn't exist
-+      # ex: pkgs/build-support/setup-hooks/multiple-outputs.sh
-+      outputDev = "out";
-+      outputBin = "out";
-+      outputInclude = "out";
-+      outputLib = "out";
-+      outputDoc = "out";
-+      outputDevdoc = "out";
-+      outputMan = "out";
-+      outputDevman = "out";
-+      outputInfo = "out";
-+
-+    }
-+    // lib.optionalAttrs (lib.isAttrs args.outputChecks or null) {
-+      # If the original derivation includes outputChecks for output we are removing, we need to reset it to an empty check.
-+      outputChecks = { };
-+    };
- in
- 
- # If we are passed a derivation (based on stdenv*), we can use overrideAttrs to
++                # Filter out outputs that didn't exist on 25.11
++                "npm"
++                "corepack"
+               ])
+               && !(builtins.hasAttr name nodejs)
+             ) (builtins.attrNames nodejs-slim)
