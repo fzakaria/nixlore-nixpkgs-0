@@ -1,15 +1,27 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.mike: 2.1.3 -> 2.2.0
-Date: Tue, 09 Jun 2026 23:44:45 +0000
-Message-ID: <515166.merged.1781048685@nixpkgs.nixlore.dev>
-In-Reply-To: <515166@nixpkgs.nixlore.dev>
-References: <515166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetrio-desktop: fix StartupWMClass for Wayland dock icon matching
+Date: Wed, 10 Jun 2026 00:51:20 +0000
+Message-ID: <515316.c4665456173@nixpkgs.nixlore.dev>
+In-Reply-To: <515316@nixpkgs.nixlore.dev>
+References: <515316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515316#issuecomment-4665456173
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 8a6fd288ce1b6f52fa0038397f36608f64743d5a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 515316`
+Commit: `150e0a850a067872ccbf2d699b4511a2b9185d57`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tetrio-desktop
