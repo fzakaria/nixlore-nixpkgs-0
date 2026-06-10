@@ -1,15 +1,15 @@
-From: "m1-s" <m1-s@users.noreply.github.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.yesod-middleware-csp: jailbreak & unbreak
-Date: Wed, 10 Jun 2026 09:06:14 +0000
-Message-ID: <529859.c4668438753@nixpkgs.nixlore.dev>
-In-Reply-To: <529859@nixpkgs.nixlore.dev>
-References: <529859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.pyxdg: migrate to pyproject, enable __structuredAttrs, use finalAttrs, enable tests, adopt
+Date: Wed, 10 Jun 2026 09:06:35 +0000
+Message-ID: <529901.c4668441788@nixpkgs.nixlore.dev>
+In-Reply-To: <529901@nixpkgs.nixlore.dev>
+References: <529901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529859#issuecomment-4668438753
-X-GitHub-Login: m1-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529901#issuecomment-4668441788
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you. done now. I included only the change that relates to the yesod-middleware-csp.
+It actually didn't work for python 3.14 and 3.15. That is fixed now.
