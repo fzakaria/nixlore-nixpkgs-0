@@ -1,64 +1,50 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.demjson3: migrate to pyproject, enable __structuredAttrs, use finalAttrs, use pytestCheckHook
-Date: Wed, 10 Jun 2026 13:42:39 +0000
-Message-ID: <530366.c4670872845@nixpkgs.nixlore.dev>
-In-Reply-To: <530366@nixpkgs.nixlore.dev>
-References: <530366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] erlang: 27.3.4.12 -> 27.3.4.13, 28.5.0.1 -> 28.5.0.2, 29.0.1 -> 29.0.2
+Date: Wed, 10 Jun 2026 13:45:54 +0000
+Message-ID: <530371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530366#issuecomment-4670872845
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530371
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The linked github and cve numbers don't appear to work, but this does in fact appear to be security releases.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
+## Things done
 
-Command: `nixpkgs-review pr 530366`
-Commit: [`43281640444498baa127b47ea337776fa2a7d12e`](https://github.com/NixOS/nixpkgs/commit/43281640444498baa127b47ea337776fa2a7d12e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43281640444498baa127b47ea337776fa2a7d12e..pull/530366/head))
-Merge: [`499305dc493d8500e5a40e321a94af1a4f5147fa`](https://github.com/NixOS/nixpkgs/commit/499305dc493d8500e5a40e321a94af1a4f5147fa)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/27279893704
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- python313Packages.bandcamp-api
-- python313Packages.demjson3
-- python313Packages.pysyncthru
-- python314Packages.bandcamp-api
-- python314Packages.demjson3
-- python314Packages.pysyncthru
-- tests.home-assistant-components.syncthru
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- python313Packages.bandcamp-api
-- python313Packages.demjson3
-- python313Packages.pysyncthru
-- python314Packages.bandcamp-api
-- python314Packages.demjson3
-- python314Packages.pysyncthru
-- tests.home-assistant-components.syncthru
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- python313Packages.pysyncthru
-- python314Packages.pysyncthru
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.bandcamp-api
-- python313Packages.demjson3
-- python314Packages.bandcamp-api
-- python314Packages.demjson3
+GitHub: https://github.com/NixOS/nixpkgs/pull/530371
+base-commit: 0a7ef7ecfbf1d972bad5498a207ed8e2e55f23d6
