@@ -1,15 +1,15 @@
-From: "maikelthedev" <maikelthedev@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elephant: services.elephant.enable = true; doesn't launch elephant
-Date: Wed, 10 Jun 2026 15:57:24 +0000
-Message-ID: <530379.c4672005758@nixpkgs.nixlore.dev>
-In-Reply-To: <530379@nixpkgs.nixlore.dev>
-References: <530379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talhelper: 3.1.10 -> 3.1.11
+Date: Wed, 10 Jun 2026 15:57:30 +0000
+Message-ID: <530273.c4672006387@nixpkgs.nixlore.dev>
+In-Reply-To: <530273@nixpkgs.nixlore.dev>
+References: <530273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530379#issuecomment-4672005758
-X-GitHub-Login: maikelthedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530273#issuecomment-4672006387
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TIL, thank you very much @adamcstephens
+@NixOS/nixpkgs-merge-bot merge
