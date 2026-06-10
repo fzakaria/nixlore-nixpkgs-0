@@ -1,27 +1,50 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
-Date: Wed, 10 Jun 2026 21:24:05 +0000
-Message-ID: <530106.rc3391602466@nixpkgs.nixlore.dev>
-In-Reply-To: <530106.rc3391453062@nixpkgs.nixlore.dev>
-References: <530106@nixpkgs.nixlore.dev> <530106.rc3391453062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 18.11.4 -> 18.11.5
+Date: Wed, 10 Jun 2026 21:24:59 +0000
+Message-ID: <530518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#discussion_r3391602466
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530518
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
-> @@ -58,25 +83,35 @@ in
-> [...]
-> -    ];
-> -    systemd.services.polkit.stopIfChanged = false;
-> +    systemd.services.polkit = {
-> +      restartTriggers = [ config.system.path ];
-> +      reloadTriggers = [
-> +        config.environment.etc."polkit-1/rules.d/10-nixos.rules".source
-> +      ];
-> +      stopIfChanged = false;
+https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-0-2-released/
 
-Yeah i think `stopIfChanged` can go and the `system.path` thing needs to stay (potentially moving to reload instead of restart)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530518
+base-commit: 78590350068ea319062964fadb631d68dd333e85
