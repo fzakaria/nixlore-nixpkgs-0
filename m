@@ -1,43 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-discord-presence: 0.11.3 -> 0.12.0
-Date: Wed, 10 Jun 2026 23:11:32 +0000
-Message-ID: <530540.patch.2c4572adf29d@nixpkgs.nixlore.dev>
-In-Reply-To: <530540@nixpkgs.nixlore.dev>
-References: <530540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dconf: modernize
+Date: Wed, 10 Jun 2026 23:16:25 +0000
+Message-ID: <530541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530540/commits/2c4572adf29da78cc7f3e1d0bea54f8d7d649b3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530541
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-discord-presence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Split out `man` output. This resulted in the following output size changes:
 
-diff --git a/pkgs/by-name/ze/zed-discord-presence/package.nix b/pkgs/by-name/ze/zed-discord-presence/package.nix
-index 2df15981fe5b..b93a0026084f 100644
---- a/pkgs/by-name/ze/zed-discord-presence/package.nix
-+++ b/pkgs/by-name/ze/zed-discord-presence/package.nix
-@@ -7,17 +7,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-discord-presence";
--  version = "0.11.3";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "xhyrom";
-     repo = "zed-discord-presence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pDadm0mVcH5LuKAhA5t41dxcyLpApYqrAQRchpXyb0o=";
-+    hash = "sha256-E/W3HeQMvHuGgGI21It0nqsKUwCLrVmLGf3bSa8arwU=";
-   };
- 
-   cargoBuildFlags = [ "--package discord-presence-lsp" ];
--  cargoHash = "sha256-k1lhH1vJ7GgYhxROo7NaUDo6Hg1FuFcfLWmSZm/qItA=";
-+  cargoHash = "sha256-oSUrQ6d5A4grI69j0NBr06WtIUnwV9AEkZuqW2IzKSQ=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+- `out`: `104K` -> `92K`
+- `man`: `0K` -> `12K`
+
+Then also set `strictDeps` and `__structuredAttrs`. This did not change the output content (modulo input-addressed hash).
+
+cc:
+- https://github.com/NixOS/nixpkgs/issues/178468
+- https://github.com/NixOS/nixpkgs/issues/205690
+- https://github.com/NixOS/nixpkgs/issues/515268
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530541
+base-commit: 3094ebc7c4284be649ab396ebb0d962ee09ce6ef
