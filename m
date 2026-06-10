@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hayagriva: 0.9.1 -> 0.10.0
-Date: Wed, 10 Jun 2026 22:12:40 +0000
-Message-ID: <530440.merged.1781129560@nixpkgs.nixlore.dev>
-In-Reply-To: <530440@nixpkgs.nixlore.dev>
-References: <530440@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocaml-r:_0.6.0_=E2=86=92_0.7.0?=
+Date: Wed, 10 Jun 2026 22:12:44 +0000
+Message-ID: <530217.r4471953325@nixpkgs.nixlore.dev>
+In-Reply-To: <530217@nixpkgs.nixlore.dev>
+References: <530217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530440
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530217#pullrequestreview-4471953325
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eba5f5cd98a22f8d2b6c68446ad7ca1cc94bd5bf.
+Changes requested.
+
+Compiles fine, patches resolve the issues.
