@@ -1,49 +1,53 @@
 From: "Benedikt Rips" <benedikt.rips@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/tests/languagetool: refactor
-Date: Wed, 10 Jun 2026 11:54:08 +0000
-Message-ID: <530324.patch.e39b66e5bc3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/languagetool: refactor
+Date: Wed, 10 Jun 2026 11:54:09 +0000
+Message-ID: <530324.patch.9e371c55890a@nixpkgs.nixlore.dev>
 In-Reply-To: <530324@nixpkgs.nixlore.dev>
 References: <530324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530324/commits/e39b66e5bc3d8d264bd87fffe793a7a53c9ef7ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530324/commits/9e371c55890a7263557cdddd7aa5edeb3981e283
 X-GitHub-Login: bmrips
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace the Qemu VM with a systemd-nspawn container.
+Build the systemd service's `ExecStart` command line from an argument
+list to omit line continuation with backslashes.
 ---
- nixos/tests/languagetool.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ nixos/modules/services/misc/languagetool.nix | 22 +++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/tests/languagetool.nix b/nixos/tests/languagetool.nix
-index bbd6f3bf97c3..401922403446 100644
---- a/nixos/tests/languagetool.nix
-+++ b/nixos/tests/languagetool.nix
-@@ -1,19 +1,15 @@
--{ pkgs, lib, ... }:
-+{ lib, ... }:
- let
-   port = 8082;
- in
- {
-   name = "languagetool";
--  meta = with lib.maintainers; {
--    maintainers = [ fbeffa ];
--  };
-+  meta.maintainers = [ lib.maintainers.fbeffa ];
- 
--  nodes.machine =
--    { ... }:
--    {
--      services.languagetool.enable = true;
--      services.languagetool.port = port;
--    };
-+  containers.machine.services.languagetool = {
-+    enable = true;
-+    inherit port;
-+  };
- 
-   testScript = ''
-     machine.start()
+diff --git a/nixos/modules/services/misc/languagetool.nix b/nixos/modules/services/misc/languagetool.nix
+index 21ad24ed55a9..65883bd24482 100644
+--- a/nixos/modules/services/misc/languagetool.nix
++++ b/nixos/modules/services/misc/languagetool.nix
+@@ -93,16 +93,18 @@ in
+         ];
+         ProtectHome = "yes";
+         Restart = "on-failure";
+-        ExecStart = ''
+-          ${lib.getExe cfg.package.jre} \
+-            -cp ${cfg.package}/share/languagetool-server.jar \
+-            ${toString cfg.jvmOptions} \
+-            org.languagetool.server.HTTPServer \
+-              --port ${toString cfg.port} \
+-              ${lib.optionalString cfg.public "--public"} \
+-              ${lib.optionalString (cfg.allowOrigin != null) "--allow-origin ${cfg.allowOrigin}"} \
+-              "--config" ${settingsFormat.generate "languagetool.conf" cfg.settings}
+-        '';
++        ExecStart = lib.concatStringsSep " " (
++          [
++            (lib.getExe cfg.package.jre)
++            "-cp ${cfg.package}/share/languagetool-server.jar"
++            (toString cfg.jvmOptions)
++            "org.languagetool.server.HTTPServer"
++            "--config ${settingsFormat.generate "languagetool.conf" cfg.settings}"
++            "--port ${toString cfg.port}"
++          ]
++          ++ lib.optional cfg.public "--public"
++          ++ lib.optional (cfg.allowOrigin != null) "--allow-origin ${cfg.allowOrigin}"
++        );
+       };
+     };
+   };
