@@ -1,68 +1,35 @@
-From: "arcayr" <arcayr@users.noreply.github.com>
+From: "arcayr" <git@arcayr.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] apacheHttpd: 2.4.67 -> 2.4.68
-Date: Wed, 10 Jun 2026 01:51:22 +0000
-Message-ID: <530173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add arcayr
+Date: Wed, 10 Jun 2026 01:51:23 +0000
+Message-ID: <530173.patch.5d18c5f6ab73@nixpkgs.nixlore.dev>
+In-Reply-To: <530173@nixpkgs.nixlore.dev>
+References: <530173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530173/commits/5d18c5f6ab73d6a4f6852745e41ef74c088ea459
 X-GitHub-Login: arcayr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-supersedes #527919, and includes the fix for cve-2026-49975 as part of this update, along with fixes for the following:
-* cve-2026-48913
-* cve-2026-44631
-* cve-2026-44186
-* cve-2026-44185
-* cve-2026-44119
-* cve-2026-43951
-* cve-2026-42536
-* cve-2026-42535
-* cve-2026-34356
-* cve-2026-34355
-* cve-2026-29170
-* cve-2026-29167
-
-a lot there but most of them are theoretical and never turned into anything. the bigger ticket was cve-2026-49975.
-
-[changelog](https://downloads.apache.org/httpd/CHANGES_2.4.68).
-
-this pr also adds me (back) to the maintainers.nix, and adds me as maintainer for apache. i don't actually really use it, but nobody else is maintaining it and i imagine it gets quite a bit of use, and i'm relatively across it in general.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530173
-base-commit: 28a1a36c12a8bacc082889cdc197decd077348a4
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8e6e1d2b93ac..9eda59fbec30 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2133,6 +2133,12 @@
+     githubId = 56009;
+     name = "Arcadio Rubio García";
+   };
++  arcayr = {
++    email = "nixpkgs@arcayr.online";
++    github = "arcayr";
++    githubId = 11192354;
++    name = "Elliot Speck";
++  };
+   archer-65 = {
+     email = "mario.liguori.056@gmail.com";
+     github = "archer-65";
