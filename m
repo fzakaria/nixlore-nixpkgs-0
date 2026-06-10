@@ -1,17 +1,28 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauon: build and bundle lrclib-solver
-Date: Tue, 09 Jun 2026 17:00:33 +0000
-Message-ID: <521432.r4460768545@nixpkgs.nixlore.dev>
-In-Reply-To: <521432@nixpkgs.nixlore.dev>
-References: <521432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvtop: Migrate to cudaPackages
+Date: Wed, 10 Jun 2026 15:14:10 +0000
+Message-ID: <521327.c4671710308@nixpkgs.nixlore.dev>
+In-Reply-To: <521327@nixpkgs.nixlore.dev>
+References: <521327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521432#pullrequestreview-4460768545
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521327#issuecomment-4671710308
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521327 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `f60b3ffdd5cc39f16e0c275dc353a3bb0d87d63b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nvtopPackages.full
+- nvtopPackages.nvidia
