@@ -1,57 +1,58 @@
-From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
+From: "Ilya Epifanov" <mail@ilya.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wikidesk: init at 0.1.2
-Date: Wed, 10 Jun 2026 18:08:29 +0000
-Message-ID: <530450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wikidesk: init at 0.1.2
+Date: Wed, 10 Jun 2026 18:08:30 +0000
+Message-ID: <530450.patch.6b6682f2414d@nixpkgs.nixlore.dev>
+In-Reply-To: <530450@nixpkgs.nixlore.dev>
+References: <530450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530450/commits/6b6682f2414ddca72b533807903864d02b166c32
 X-GitHub-Login: ilya-epifanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ilya-epifanov/wikidesk
-A companion server for [LLM-wiki](https://github.com/karpathy/LLM-wiki) that turns any existing wiki repo into a shared knowledge service for multiple AI coding agents.
-
-# I need your advice here
-
-The tool is written by me (AI assisted but fully reviewed at the time).
-In the world of AI and especially AI-related tools themselves, this might become obsolete in 3 months.
-Is there a place for such software in nixpkgs?
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530450
-base-commit: fdb57d83c188ea7e53fd5bb9b4a65ce42957a42b
+ pkgs/by-name/wi/wikidesk/package.nix | 33 ++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/wi/wikidesk/package.nix
+
+diff --git a/pkgs/by-name/wi/wikidesk/package.nix b/pkgs/by-name/wi/wikidesk/package.nix
+new file mode 100644
+index 000000000000..2bdf58a21294
+--- /dev/null
++++ b/pkgs/by-name/wi/wikidesk/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "wikidesk";
++  version = "0.1.2";
++
++  src = fetchFromGitHub {
++    owner = "ilya-epifanov";
++    repo = "wikidesk";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-QAAO1duiYYkU1gl0Jq0EjCSe0Rd/l7er1NdQMM69BKk=";
++  };
++
++  cargoHash = "sha256-ISf+v34hBJ7Kizqch82PFzy7+epkOtllyZVbdgh/xBE=";
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Shared knowledge service for LLM-wiki repositories";
++    homepage = "https://github.com/ilya-epifanov/wikidesk";
++    changelog = "https://github.com/ilya-epifanov/wikidesk/releases/tag/v${finalAttrs.version}";
++    license = with lib.licenses; [
++      asl20
++      mit
++    ];
++    maintainers = with lib.maintainers; [ ilya-epifanov ];
++    mainProgram = "wikidesk";
++  };
++})
