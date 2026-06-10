@@ -1,61 +1,40 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] emmet-language-server: migrate from pnpm_9 to pnpm_11
-Date: Wed, 10 Jun 2026 23:18:35 +0000
-Message-ID: <530542.patch.951614f1a7f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] emmet-language-server: switch to nodejs-slim
+Date: Wed, 10 Jun 2026 23:18:36 +0000
+Message-ID: <530542.patch.fa91e7ca72f9@nixpkgs.nixlore.dev>
 In-Reply-To: <530542@nixpkgs.nixlore.dev>
 References: <530542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530542/commits/951614f1a7f5400aa3f8660e63c186e157316b10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530542/commits/fa91e7ca72f9570a08b1217ce56f96ef966a9096
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/em/emmet-language-server/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/by-name/em/emmet-language-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/em/emmet-language-server/package.nix b/pkgs/by-name/em/emmet-language-server/package.nix
-index e0355d68f2e4..57b57c82ee7b 100644
+index 57b57c82ee7b..cb4eb5393f93 100644
 --- a/pkgs/by-name/em/emmet-language-server/package.nix
 +++ b/pkgs/by-name/em/emmet-language-server/package.nix
-@@ -2,13 +2,16 @@
+@@ -1,7 +1,7 @@
+ {
    lib,
    stdenvNoCC,
-   nodejs,
--  pnpm_9,
-+  pnpm_11,
+-  nodejs,
++  nodejs-slim,
+   pnpm_11,
    fetchPnpmDeps,
    pnpmConfigHook,
-   pnpmBuildHook,
-   fetchFromGitHub,
-   nix-update-script,
- }:
-+let
-+  pnpm = pnpm_11;
-+in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "emmet-language-server";
-   version = "2.8.0";
-@@ -22,16 +25,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
--    pnpm = pnpm_9;
--    fetcherVersion = 3;
--    hash = "sha256-livnY/iwd7gqy6SKFBMF2MSIs7LVFec4BFqMBVasGWE=";
-+    inherit pnpm;
-+    fetcherVersion = 4;
-+    hash = "sha256-FbwciSGn/W8xQhTU2rHdYIX01wUAqcgY67za8n5AMcM=";
+@@ -31,7 +31,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
    };
  
    nativeBuildInputs = [
-     nodejs
+-    nodejs
++    nodejs-slim
      pnpmConfigHook
      pnpmBuildHook
--    pnpm_9
-+    pnpm
-   ];
- 
-   # remove unnecessary and non-deterministic files
+     pnpm
