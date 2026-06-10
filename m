@@ -1,29 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] podofo: 1.1.0 -> 1.1.1
-Date: Wed, 10 Jun 2026 13:58:21 +0000
-Message-ID: <530345.c4671024954@nixpkgs.nixlore.dev>
-In-Reply-To: <530345@nixpkgs.nixlore.dev>
-References: <530345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
+Date: Wed, 10 Jun 2026 14:01:09 +0000
+Message-ID: <530106.c4671052576@nixpkgs.nixlore.dev>
+In-Reply-To: <530106@nixpkgs.nixlore.dev>
+References: <530106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530345#issuecomment-4671024954
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#issuecomment-4671052576
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kuflierl wants to merge this PR.
+> Might be a dumb idea, but wouldn't a pkexec -> run0 alias option make sense for compatibility?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: kuflierl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kuflierl is a maintainer of all touched packages on the release-26.05 branch.
+Similar considerations as in https://github.com/NixOS/nixpkgs/pull/468166#discussion_r2594709500 apply.
+I am developing such a shim for `sudo`, `pkexec` would be much the same - but i strongly believe we should not silently shim users security-critical tools in production. Any such alias/shim must be opt-in.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+The solution done in the run0 PR was to provide a dumb shim that loudly errors out if any CLI flags are used, avoiding confusing issues from having such an alias. While i still dislike it, i would be willing to accept a shim that supports only "bare" `pkexec`.
