@@ -1,27 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "joaquingatica" <joaquingatica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.curl-cffi: 0.14.0 -> 0.15.0
-Date: Wed, 10 Jun 2026 13:22:31 +0000
-Message-ID: <528539.rc3388643074@nixpkgs.nixlore.dev>
-In-Reply-To: <528539.rc3382067805@nixpkgs.nixlore.dev>
-References: <528539@nixpkgs.nixlore.dev> <528539.rc3382067805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gulp-cli: init at 3.1.0
+Date: Wed, 10 Jun 2026 16:39:26 +0000
+Message-ID: <528117.c4672307221@nixpkgs.nixlore.dev>
+In-Reply-To: <528117@nixpkgs.nixlore.dev>
+References: <528117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528539#discussion_r3388643074
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528117#issuecomment-4672307221
+X-GitHub-Login: joaquingatica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-> @@ -27,19 +27,22 @@
-> [...]
-> -python3Packages.buildPythonApplication rec {
-> +python3Packages.buildPythonApplication (finalAttrs: {
->    pname = "yt-dlp";
->    # The websites yt-dlp deals with are a very moving target. That means that
->    # downloads break constantly. Because of that, updates should always be backported
->    # to the latest stable release.
-> -  version = "2026.03.17";
-> +  version = "2026.03.07-unstable-2026.05.03";
+@GraysonTinker I pushed an updated version were the `package.json` is patched in a separate derivation with `jq` in its `nativeBuildInputs`, and then just copy that patched file in the `postPatch` stage. Hopefully that should solve the missing `jq` error in linux builds.
 
-haha, just happened today #530144
+And to answer your question:
+
+> Does this work locally? What OS are you on?
+
+It does work locally. I'm on macOS 26.5.1. I just checked and I have `jq` installed outside of my nix-darwin config. I'm not sure if I manually installed it as some point, or if now macOS bundles `jq`. But it being available system-wide seems to explain why it built successfully for me.
+
+Additionally, I just added two package `passthru.tests` to check for version and a simple check for the correct output in runtime of the built package.
+
+Hope it helps and thanks again!
