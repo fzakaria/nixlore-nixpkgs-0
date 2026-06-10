@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] podofo: 1.1.0 -> 1.1.1
-Date: Wed, 10 Jun 2026 12:49:35 +0000
-Message-ID: <530345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] podofo: 1.1.0 -> 1.1.1
+Date: Wed, 10 Jun 2026 12:49:36 +0000
+Message-ID: <530345.patch.fa28ea278e18@nixpkgs.nixlore.dev>
+In-Reply-To: <530345@nixpkgs.nixlore.dev>
+References: <530345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530345/commits/fa28ea278e18a73f5ad21dbbced28f8cd1de81cf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529747.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b323a813bfbf73de77205c3560287cd769b62ad9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530345
-base-commit: 309179e203071a385e22dd63ae9e4b1672cf6ead
+ pkgs/by-name/po/podofo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/po/podofo/package.nix b/pkgs/by-name/po/podofo/package.nix
+index 1576ce6bc232..ee945f3f7464 100644
+--- a/pkgs/by-name/po/podofo/package.nix
++++ b/pkgs/by-name/po/podofo/package.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "podofo";
+-  version = "1.1.0";
++  version = "1.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "podofo";
+     repo = "podofo";
+     rev = finalAttrs.version;
+-    hash = "sha256-gzkIMyGV3nmOrGX2PDLrA9NHbtAwk74vcyrQ+yc5TOw=";
++    hash = "sha256-y+3nOynd0xJRF14XA1oK2smL6irCfaFrJ8rvxJS6b8M=";
+   };
+ 
+   outputs = [
