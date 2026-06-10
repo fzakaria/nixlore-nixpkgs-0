@@ -1,37 +1,73 @@
-From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/qemu-vm: set daemon user in register-nix-paths
-Date: Wed, 10 Jun 2026 07:40:41 +0000
-Message-ID: <530251.patch.1d4220be61a9@nixpkgs.nixlore.dev>
-In-Reply-To: <530251@nixpkgs.nixlore.dev>
-References: <530251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Package.python-sat: 1.9.dev2 -> 1.9.dev5
+Date: Wed, 10 Jun 2026 07:41:42 +0000
+Message-ID: <530239.c4667790413@nixpkgs.nixlore.dev>
+In-Reply-To: <530239@nixpkgs.nixlore.dev>
+References: <530239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530251/commits/1d4220be61a94ba33f32ea7ca153533120558047
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530239#issuecomment-4667790413
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The register-nix-paths service caused the nix database to be owned by
-root, breaking unprivileged daemon support.
+## `nixpkgs-review` result
 
-It is unclear why this worked previously.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-(cherry picked from commit 0fd107dc2e44950d1d35e448024389ca3e59229e)
+Command: `nixpkgs-review pr 530239`
+Commit: `3ce189835eff3f9bb601a170b9aa00127d20bcbf`
+
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 01d0c6cca8c8..121a62e1b6f2 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -1307,6 +1307,8 @@ in
-       serviceConfig = {
-         Type = "oneshot";
-         RemainAfterExit = true;
-+        User = lib.mkIf (config.nix.daemonUser != "root") config.nix.daemonUser;
-+        Group = lib.mkIf (config.nix.daemonGroup != "root") config.nix.daemonGroup;
-       };
-       script = ''
-         if [[ "$(cat /proc/cmdline)" =~ regInfo=([^ ]*) ]]; then
+  :white_check_mark: 6 packages built:
+
+- portmod
+- portmod.dist
+- python313Packages.python-sat
+- python313Packages.python-sat.dist
+- python314Packages.python-sat
+- python314Packages.python-sat.dist
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- portmod
+- portmod.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.python-sat
+- python313Packages.python-sat.dist
+- python314Packages.python-sat
+- python314Packages.python-sat.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+portmod
+<pre>FAILED test/test_vfs.py::test_find_file - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+FAILED test/test_vfs.py::test_local_vfs - assert (None)
+FAILED test/test_vfs.py::test_remove_vfs - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_prefix_cli.py::test_validate - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_prefix_cli.py::test_info[True] - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_prefix_cli.py::test_info[False] - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_prefix_cli.py::test_search - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_prefix_cli.py::test_use - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_prefix_cli.py::test_mirror - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_add_remove_global - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_disable_global - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_disable_reenable_global - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_add_remove_mod - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_add_remove_global_mod - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_disable_modflags - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_disable_global_on_modflags - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_disable_reenable_modflags - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_disable_reenable_global_modflags - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+ERROR test/test_use.py::test_texture_size_override - portmod.loader.SandboxedError: The unpack phase of the pybuild /build/sourc...
+= 45 failed, 116 passed, 4 skipped, 11 deselected, 1 xfailed, 16 errors in 193.16s (0:03:13) =</pre>
