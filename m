@@ -1,17 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ALVR: Errors with 'Failed to create VAAPI encoder'
-Date: Tue, 09 Jun 2026 18:36:03 +0000
-Message-ID: <469740.c4662857664@nixpkgs.nixlore.dev>
-In-Reply-To: <469740@nixpkgs.nixlore.dev>
-References: <469740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hurrycurry-{server,client}: init at 3.0.1
+Date: Wed, 10 Jun 2026 23:16:53 +0000
+Message-ID: <469843.c4675587218@nixpkgs.nixlore.dev>
+In-Reply-To: <469843@nixpkgs.nixlore.dev>
+References: <469843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469740#issuecomment-4662857664
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469843#issuecomment-4675587218
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both PRs have been merged, and this should be resolved. If no one provides any feedback on this ~1 week, I'll close this issue as resolved.
-
-I've tried both PRs, and I originally I had the errors described as above, but they were resolved :)
+Following up here @Aleksanaa
