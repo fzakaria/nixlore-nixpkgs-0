@@ -1,28 +1,48 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
-Date: Wed, 10 Jun 2026 20:31:28 +0000
-Message-ID: <530106.rc3391324206@nixpkgs.nixlore.dev>
-In-Reply-To: <530106.patch.947ef21d343d@nixpkgs.nixlore.dev>
-References: <530106@nixpkgs.nixlore.dev> <530106.patch.947ef21d343d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.types-deprecated: 1.3.1.20251101 -> 1.3.1.20260520
+Date: Wed, 10 Jun 2026 20:33:08 +0000
+Message-ID: <530505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#discussion_r3391324206
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530505
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/gnome.nix b/nixos/modules/services/desktop-managers/gnome.nix
-> @@ -325,7 +325,11 @@ in
->        i18n.inputMethod.enable = mkDefault true;
->        i18n.inputMethod.type = mkDefault "ibus";
->        programs.dconf.enable = true;
-> -      security.polkit.enable = true;
-> +      security.polkit = {
-> +        enable = true;
-> +        # Required by gnome-initial-setup, gnome-system-monitor, gvfs for admin://
-> +        enablePkexecWrapper = true;
+## Things done
 
-Any reason why budgie and cosmic are `lib.mkDefault` while gnome is not? I understand `g-r-d`, because that actively uses it, but with "global" gnome this is a heuristic people may want to override if not using system monitor or such. Not sure how required the initial setup thing is though. If you can't get gnome running without at one point having pkexec, this is probably fine. In that case, dismiss this one and move on. I am not really familiar with gnome things.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-(same applies to cinnamon and xfce)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530505
+base-commit: a428fc7bf46fe022397b0d39d8b2f735335b7c1a
