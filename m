@@ -1,27 +1,44 @@
-From: "mert-kurttutan" <mert-kurttutan@users.noreply.github.com>
+From: "badele" <badele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttnn-visualizer: init 0.88.0
-Date: Wed, 10 Jun 2026 10:11:26 +0000
-Message-ID: <529591.c4668992015@nixpkgs.nixlore.dev>
-In-Reply-To: <529591@nixpkgs.nixlore.dev>
-References: <529591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/facter: add debug reporting for generated config
+Date: Wed, 10 Jun 2026 10:12:36 +0000
+Message-ID: <530006.rc3387377865@nixpkgs.nixlore.dev>
+In-Reply-To: <530006.rc3386580356@nixpkgs.nixlore.dev>
+References: <530006@nixpkgs.nixlore.dev> <530006.rc3386580356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529591#issuecomment-4668992015
-X-GitHub-Login: mert-kurttutan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530006#discussion_r3387377865
+X-GitHub-Login: badele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/hardware/facter/fingerprint/default.nix b/nixos/modules/hardware/facter/fingerprint/default.nix
+> @@ -31,7 +31,11 @@ in
+> [...]
+> -  config.services.fprintd.enable = lib.mkIf config.hardware.facter.detected.fingerprint.enable (
+> -    lib.mkDefault true
+> -  );
+> +  config = lib.mkIf config.hardware.facter.detected.fingerprint.enable {
+> +    services.fprintd.enable = lib.mkDefault true;
+> +
+> +    hardware.facter.changes = {
+> +      "services.fprintd.enable".fingerprint = true;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm not sure I fully understand the question.
 
-Command: `nixpkgs-review pr 529591`
-Commit: `e951f8a28727a03ce043e99eb0e2ca37c4237774`
+If there is drift between the annotations and the actual implementation, then the user would likely report a bug :)
 
----
-### `x86_64-linux`
+As for the `lib.mkDefault true` case, the reporting shows both the value that was actually applied (which is not necessarily the one coming from Facter) and the value that Facter was expected to apply (see the sample report below).
 
-  :white_check_mark: 1 package built:
+```nix
+# facter disk = ["ahci","sd_mod","usb_storage"]
+# facter keyboard = ["ehci_pci","xhci_pci"]
+# facter virtualisation = []
+boot.initrd.availableKernelModules = ["aes","af_alg","ahci","algif_skcipher","ata_piix","atkbd","autofs","blake2b-256","blowfish","cbc","crc32c","cryptd","dm_crypt","dm_mod","ecb","efivarfs","ehci_hcd","ehci_pci","hid_apple","hid_cherry","hid_corsair","hid_generic","hid_lenovo","hid_logitech_dj","hid_logitech_hidpp","hid_microsoft","hid_roccat","i8042","input_leds","lrw","mmc_block","nvme","ohci_hcd","ohci_pci","pata_marvell","pcips2","sata_nv","sata_sis","sata_uli","sata_via","sd_mod","serpent","sha1","sha256","sha512","sr_mod","tpm-crb","tpm-tis","twofish","uhci_hcd","usb_storage","usbhid","xhci_hcd","xhci_pci","xts","xxhash64"]
 
-- ttnn-visualizer
+# facter virtualisation = ["kvm-intel"]
+boot.kernelModules = ["atkbd","ctr","kvm-intel","loop"]
+
+# facter bluetooth = true
+hardware.bluetooth.enable = true
+```
