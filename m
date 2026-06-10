@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: enable strictDeps
-Date: Wed, 10 Jun 2026 15:35:20 +0000
-Message-ID: <529355.c4671850922@nixpkgs.nixlore.dev>
-In-Reply-To: <529355@nixpkgs.nixlore.dev>
-References: <529355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifstate: 2.3.0 -> 2.4.1
+Date: Wed, 10 Jun 2026 15:55:29 +0000
+Message-ID: <529289.c4671992750@nixpkgs.nixlore.dev>
+In-Reply-To: <529289@nixpkgs.nixlore.dev>
+References: <529289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529355#issuecomment-4671850922
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529289#issuecomment-4671992750
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Backport branch created but failed to create PR.
+Request to create PR rejected with status 401.
 
-https://discourse.nixos.org/t/unable-to-install-compile-emacs-30-2-nix-darwin/78175/6
+(see action log for full response)
