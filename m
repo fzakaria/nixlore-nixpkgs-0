@@ -1,17 +1,28 @@
-From: "zstg" <zstg@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.21.3 -> 0.21.6
-Date: Wed, 10 Jun 2026 00:12:25 +0000
-Message-ID: <530041.r4463452953@nixpkgs.nixlore.dev>
-In-Reply-To: <530041@nixpkgs.nixlore.dev>
-References: <530041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-06-09
+Date: Wed, 10 Jun 2026 00:21:59 +0000
+Message-ID: <530029.c4665286817@nixpkgs.nixlore.dev>
+In-Reply-To: <530029@nixpkgs.nixlore.dev>
+References: <530029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530041#pullrequestreview-4463452953
-X-GitHub-Login: zstg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530029#issuecomment-4665286817
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: zstg <zstg@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530029 --package linux_xanmod --package linux_xanmod_latest`
+Commit: `771def51e5384f5dd107a58e8316e637460a3b86`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- linux_xanmod
+- linux_xanmod_latest
