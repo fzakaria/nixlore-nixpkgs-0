@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-socketio: 5.6.0 -> 5.6.1
-Date: Wed, 10 Jun 2026 21:56:39 +0000
-Message-ID: <494535.reopened.1781128599@nixpkgs.nixlore.dev>
-In-Reply-To: <494535@nixpkgs.nixlore.dev>
-References: <494535@nixpkgs.nixlore.dev>
+Subject: Re: Security review team
+Date: Wed, 10 Jun 2026 23:28:37 +0000
+Message-ID: <494349.c4675673682@nixpkgs.nixlore.dev>
+In-Reply-To: <494349@nixpkgs.nixlore.dev>
+References: <494349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494535
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494349#issuecomment-4675673682
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Nah let's keep this open, no reason to close it
