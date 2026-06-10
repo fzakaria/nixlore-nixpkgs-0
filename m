@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] tests.overriding: attach fetchgit tests
-Date: Wed, 10 Jun 2026 06:07:39 +0000
-Message-ID: <530233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tests.overriding: attach fetchgit tests
+Date: Wed, 10 Jun 2026 06:07:40 +0000
+Message-ID: <530233.patch.52cd75da89af@nixpkgs.nixlore.dev>
+In-Reply-To: <530233@nixpkgs.nixlore.dev>
+References: <530233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530233/commits/52cd75da89af85a3850f5b32651bc29d24016183
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #528679.
+tests-fetchgit was implemented in commit 4e37d03ba265
+("fetchgit: reference hash from finalAttrs.hash"),
+but not attach to tests.overriding,
+hence this fix.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c7816616742f057d529e42963e2887115e5c060d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530233
-base-commit: 0a439347267858d588c33eb2907cba690a1416aa
+ pkgs/test/overriding.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
+index 5e6fe09b7890..4f3f6cd0245e 100644
+--- a/pkgs/test/overriding.nix
++++ b/pkgs/test/overriding.nix
+@@ -8,6 +8,7 @@ let
+   tests =
+     tests-stdenv
+     // test-extendMkDerivation
++    // tests-fetchgit
+     // tests-fetchhg
+     // tests-fetchurl
+     // tests-go
