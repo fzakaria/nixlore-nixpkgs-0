@@ -1,13 +1,13 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libweaver: 0-unstable-2025-12-18 -> 0-unstable-2026-04-24
-Date: Mon, 08 Jun 2026 20:48:42 +0000
-Message-ID: <501308.closed.1780951722@nixpkgs.nixlore.dev>
-In-Reply-To: <501308@nixpkgs.nixlore.dev>
-References: <501308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prqlc: 0.13.10 -> 0.13.12
+Date: Wed, 10 Jun 2026 09:39:32 +0000
+Message-ID: <501397.closed.1781084372@nixpkgs.nixlore.dev>
+In-Reply-To: <501397@nixpkgs.nixlore.dev>
+References: <501397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501308
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501397
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
