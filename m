@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.yesod-middleware-csp: jailbreak & unbreak
-Date: Wed, 10 Jun 2026 09:57:37 +0000
-Message-ID: <529859.merged.1781085457@nixpkgs.nixlore.dev>
-In-Reply-To: <529859@nixpkgs.nixlore.dev>
-References: <529859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.144.0 -> 1.145.0
+Date: Wed, 10 Jun 2026 09:58:11 +0000
+Message-ID: <529634.merged.1781085491@nixpkgs.nixlore.dev>
+In-Reply-To: <529634@nixpkgs.nixlore.dev>
+References: <529634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529859
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529634
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 739281cf7a9765dfe7a6185b060ed77b0a3eda95.
+Merged into master as e1107c18b78ab2dd2494374c1cb910fde4b721ac.
