@@ -1,33 +1,24 @@
-From: "nick-linux8" <nick.stationengineer@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xf86-input-evdev: add nick-linux to maintainers
-Date: Wed, 10 Jun 2026 03:41:43 +0000
-Message-ID: <530205.patch.9ca91dd25ec6@nixpkgs.nixlore.dev>
-In-Reply-To: <530205@nixpkgs.nixlore.dev>
-References: <530205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] teleport_17: 17.7.23 -> 17.7.24; teleport_18: 18.7.6 -> 18.8.3
+Date: Wed, 10 Jun 2026 03:45:34 +0000
+Message-ID: <530206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530205/commits/9ca91dd25ec6591b5f202cf34de76b251fc15061
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530206
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xf/xf86-input-evdev/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #529694.
 
-diff --git a/pkgs/by-name/xf/xf86-input-evdev/package.nix b/pkgs/by-name/xf/xf86-input-evdev/package.nix
-index 3a414ba30662..501963a53eaf 100644
---- a/pkgs/by-name/xf/xf86-input-evdev/package.nix
-+++ b/pkgs/by-name/xf/xf86-input-evdev/package.nix
-@@ -64,7 +64,9 @@ stdenv.mkDerivation (finalAttrs: {
-       hpndSellVariant
-       mit
-     ];
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      nick-linux
-+    ];
-     pkgConfigModules = [ "xorg-evdev" ];
-     platforms = lib.platforms.unix;
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530206
+base-commit: fb3823c5118f0667370fd327f2ac3839dfe03920
