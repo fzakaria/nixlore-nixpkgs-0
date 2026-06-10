@@ -1,30 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pnpm-fixup-state-db: make it depend on nodejs-slim
-Date: Wed, 10 Jun 2026 17:16:40 +0000
-Message-ID: <528786.c4672604876@nixpkgs.nixlore.dev>
-In-Reply-To: <528786@nixpkgs.nixlore.dev>
-References: <528786@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libtpms
+Date: Wed, 10 Jun 2026 18:07:57 +0000
+Message-ID: <528643.c4673033036@nixpkgs.nixlore.dev>
+In-Reply-To: <528643@nixpkgs.nixlore.dev>
+References: <528643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528786#issuecomment-4672604876
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528643#issuecomment-4673033036
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I can't just patch your PR's diff on the source of `0.10.2`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 528786`
-Commit: `3f318e99f1b9f86173692ec18a24e13bdbab85df`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- pnpm-fixup-state-db
-- tests.pnpm.pnpm-fixup-state-db
-- tests.pnpm.pnpm_11_v3
-- tests.pnpm.pnpm_11_v4
+https://github.com/NixOS/nixpkgs/pull/530222#issuecomment-4673003473
