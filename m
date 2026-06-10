@@ -1,12 +1,12 @@
 From: "KiKoS0" <KiKoS0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] inngest: init at 1.34.0
-Date: Wed, 10 Jun 2026 13:52:21 +0000
-Message-ID: <513849.rc3388864043@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 13:53:07 +0000
+Message-ID: <513849.rc3388869847@nixpkgs.nixlore.dev>
 In-Reply-To: <513849.rc3384815019@nixpkgs.nixlore.dev>
 References: <513849@nixpkgs.nixlore.dev> <513849.rc3384815019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513849#discussion_r3388864043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513849#discussion_r3388869847
 X-GitHub-Login: KiKoS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          env = (old.env or { }) // {
 > +            npm_config_manage_package_manager_versions = "false";
 
-not really i believe i added it when I used pnpm instead of pnpm_10
+removed it
