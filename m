@@ -1,15 +1,15 @@
-From: "lveneris" <lveneris@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] helium: init at 0.20.3
-Date: Mon, 08 Jun 2026 15:25:23 +0000
-Message-ID: <498572.reopened.1780932323@nixpkgs.nixlore.dev>
-In-Reply-To: <498572@nixpkgs.nixlore.dev>
-References: <498572@nixpkgs.nixlore.dev>
+Subject: Re: HTTP signature verification can be bypassed
+Date: Wed, 10 Jun 2026 05:12:58 +0000
+Message-ID: <498837.c4666787640@nixpkgs.nixlore.dev>
+In-Reply-To: <498837@nixpkgs.nixlore.dev>
+References: <498837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572
-X-GitHub-Login: lveneris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498837#issuecomment-4666787640
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+https://github.com/NixOS/nixpkgs/pull/527568
