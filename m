@@ -1,62 +1,45 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] tblite: cleanup
-Date: Wed, 10 Jun 2026 15:37:02 +0000
-Message-ID: <530405.patch.984462d5f1fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] dftd4: cleanup
+Date: Wed, 10 Jun 2026 15:37:03 +0000
+Message-ID: <530405.patch.3a0f47ee5352@nixpkgs.nixlore.dev>
 In-Reply-To: <530405@nixpkgs.nixlore.dev>
 References: <530405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405/commits/984462d5f1fe91fc35c8248aca655deff82afd2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405/commits/3a0f47ee5352e457cd69039bc15cfa27cc82e5fc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/chemistry/tblite/default.nix  | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/by-name/df/dftd4/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/science/chemistry/tblite/default.nix b/pkgs/development/libraries/science/chemistry/tblite/default.nix
-index 20a89a3647de..1c21aa56c2ec 100644
---- a/pkgs/development/libraries/science/chemistry/tblite/default.nix
-+++ b/pkgs/development/libraries/science/chemistry/tblite/default.nix
-@@ -27,14 +27,16 @@ assert (
-   ]
- );
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "tblite";
-   version = "0.6.0";
+diff --git a/pkgs/by-name/df/dftd4/package.nix b/pkgs/by-name/df/dftd4/package.nix
+index 0b2c5944035c..c58a7400c404 100644
+--- a/pkgs/by-name/df/dftd4/package.nix
++++ b/pkgs/by-name/df/dftd4/package.nix
+@@ -27,11 +27,13 @@ assert (
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dftd4";
+   version = "4.2.0";
 +  __structuredAttrs = true;
 +  strictDeps = true;
  
    src = fetchFromGitHub {
-     owner = "tblite";
-     repo = "tblite";
--    rev = "v${version}";
+     owner = "dftd4";
+     repo = "dftd4";
+-    rev = "v${finalAttrs.version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-z0g+bf6APqNLB9mDE49FelitQ9ptZXdFQuYeXIT0NIw=";
+     hash = "sha256-uKjNOIza3/I0oREp88oFESoNqEdumo1AztIjcrVb1O8=";
    };
  
-@@ -86,7 +88,9 @@ stdenv.mkDerivation rec {
-     "dev"
-   ];
+@@ -85,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
  
--  checkInputs = [
-+  nativeCheckInputs = [
-+    # Runs python test drivers (test/*/tester.py) during checkPhase, so it must be available on the
-+    # build host (strictDeps)
-     python3
-   ];
- 
-@@ -108,7 +112,8 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Generally Applicable Atomic-Charge Dependent London Dispersion Correction";
++    changelog = "https://github.com/dftd4/dftd4/releases/tag/${finalAttrs.src.tag}";
+     mainProgram = "dftd4";
+     license = with lib.licenses; [
        lgpl3Plus
-     ];
-     homepage = "https://github.com/tblite/tblite";
-+    changelog = "https://github.com/tblite/tblite/releases/tag/${finalAttrs.src.tag}";
-     platforms = lib.platforms.linux;
-     maintainers = [ lib.maintainers.sheepforce ];
-   };
--}
-+})
