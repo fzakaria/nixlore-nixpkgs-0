@@ -1,27 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] librechat: 0.8.5 -> 0.8.6
-Date: Wed, 10 Jun 2026 12:39:16 +0000
-Message-ID: <528465.c4670271053@nixpkgs.nixlore.dev>
-In-Reply-To: <528465@nixpkgs.nixlore.dev>
-References: <528465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.curl-cffi: 0.14.0 -> 0.15.0
+Date: Wed, 10 Jun 2026 13:22:31 +0000
+Message-ID: <528539.rc3388643074@nixpkgs.nixlore.dev>
+In-Reply-To: <528539.rc3382067805@nixpkgs.nixlore.dev>
+References: <528539@nixpkgs.nixlore.dev> <528539.rc3382067805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528465#issuecomment-4670271053
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528539#discussion_r3388643074
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+> @@ -27,19 +27,22 @@
+> [...]
+> -python3Packages.buildPythonApplication rec {
+> +python3Packages.buildPythonApplication (finalAttrs: {
+>    pname = "yt-dlp";
+>    # The websites yt-dlp deals with are a very moving target. That means that
+>    # downloads break constantly. Because of that, updates should always be backported
+>    # to the latest stable release.
+> -  version = "2026.03.17";
+> +  version = "2026.03.07-unstable-2026.05.03";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 528465 --package librechat.passthru.tests`
-Commit: `c72eb9ee58dd2117b7c6c898913c344b020f6903`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- librechat.passthru.tests.librechat
+haha, just happened today #530144
