@@ -1,44 +1,34 @@
-From: "arcayr" <git@arcayr.online>
+From: "arcayr" <arcayr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apacheHttpd: 2.4.67 -> 2.4.68
-Date: Wed, 10 Jun 2026 01:51:24 +0000
-Message-ID: <530173.patch.8bae9e015bc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apacheHttpd: 2.4.67 -> 2.4.68
+Date: Wed, 10 Jun 2026 01:51:27 +0000
+Message-ID: <530173.c4665724455@nixpkgs.nixlore.dev>
 In-Reply-To: <530173@nixpkgs.nixlore.dev>
 References: <530173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530173/commits/8bae9e015bc75289968a93d039efd5099a214240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530173#issuecomment-4665724455
 X-GitHub-Login: arcayr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/apache-httpd/2.4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index 81d4ea6199d5..0fbc54e192ac 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -33,11 +33,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "apache-httpd";
--  version = "2.4.67";
-+  version = "2.4.68";
- 
-   src = fetchurl {
-     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
--    hash = "sha256-Zs0gZjew1cRG+n2r51/gNSXaj7VYVYdsRiiM2IsTaqQ=";
-+    hash = "sha256-aMdNTfOMJr7U372487rx61MvOHI1e+zBu6XRNva2PAY=";
-   };
- 
-   patches = [
-@@ -164,6 +164,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://httpd.apache.org/";
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ arcayr ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package apacheHttpd`
+Commit: `8bae9e015bc75289968a93d039efd5099a214240`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apacheHttpd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apacheHttpd
