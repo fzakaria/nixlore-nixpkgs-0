@@ -1,15 +1,15 @@
-From: "linusemr618" <linusemr618@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gnomeExtensions.forge: 49.3 -> 50.1
-Date: Wed, 10 Jun 2026 16:22:45 +0000
-Message-ID: <530410.closed.1781108565@nixpkgs.nixlore.dev>
-In-Reply-To: <530410@nixpkgs.nixlore.dev>
-References: <530410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-countries: 8.2.0 -> 9.0.0
+Date: Wed, 10 Jun 2026 16:27:12 +0000
+Message-ID: <530412.c4672205118@nixpkgs.nixlore.dev>
+In-Reply-To: <530412@nixpkgs.nixlore.dev>
+References: <530412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530410
-X-GitHub-Login: linusemr618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530412#issuecomment-4672205118
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Waiting for Pretix.
