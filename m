@@ -1,19 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zwave-js-server-python: 0.71.0 -> 0.72.0
-Date: Wed, 10 Jun 2026 07:14:36 +0000
-Message-ID: <530185.r4465425973@nixpkgs.nixlore.dev>
-In-Reply-To: <530185@nixpkgs.nixlore.dev>
-References: <530185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] qgis: 4.0.2 -> 4.0.3
+Date: Wed, 10 Jun 2026 07:15:28 +0000
+Message-ID: <530247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530185#pullrequestreview-4465425973
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530247
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #530009.
 
-Change looks good to me.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530247
+base-commit: b5cfb921f8c8594a29809186f42bf91b6c2fe028
