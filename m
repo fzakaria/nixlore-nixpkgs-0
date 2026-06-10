@@ -1,15 +1,25 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] librechat: 0.8.5 -> 0.8.6
-Date: Wed, 10 Jun 2026 18:45:25 +0000
-Message-ID: <528465.merged.1781117125@nixpkgs.nixlore.dev>
-In-Reply-To: <528465@nixpkgs.nixlore.dev>
-References: <528465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/prepare: qualify recommendation to retarget from nixos-*
+Date: Wed, 10 Jun 2026 19:20:02 +0000
+Message-ID: <528319.rc3390924578@nixpkgs.nixlore.dev>
+In-Reply-To: <528319.rc3367785489@nixpkgs.nixlore.dev>
+References: <528319@nixpkgs.nixlore.dev> <528319.rc3367785489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528465
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528319#discussion_r3390924578
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 64d91be6c239d89ff482b84b2dd2b957d99efc65.
+> diff --git a/ci/github-script/prepare.js b/ci/github-script/prepare.js
+> @@ -40,12 +40,12 @@ module.exports = async ({ github, context, core, dry }) => {
+>      console.log('head classification:', headClassification)
+>  
+>      if (baseClassification.type.includes('channel')) {
+> -      const { stable, version } = baseClassification
+> -      const correctBranch = stable ? `release-${version}` : 'master'
+> +      const { version } = baseClassification
+> +      const stable = `release-${version}`
+
+It now says `release-*` or `master` when targeting `nixos-unstable`.
