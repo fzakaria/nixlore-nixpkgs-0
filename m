@@ -1,15 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wrangler on aarch64-darwin
-Date: Wed, 10 Jun 2026 02:05:49 +0000
-Message-ID: <524440.c4665794888@nixpkgs.nixlore.dev>
-In-Reply-To: <524440@nixpkgs.nixlore.dev>
-References: <524440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs-lib/formats: Use .attrs.json where possible
+Date: Wed, 10 Jun 2026 06:27:44 +0000
+Message-ID: <524404.c4667210020@nixpkgs.nixlore.dev>
+In-Reply-To: <524404@nixpkgs.nixlore.dev>
+References: <524404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524440#issuecomment-4665794888
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524404#issuecomment-4667210020
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like #525627
+No, what we should do right now is revert this, and then we can add tests for the edge cases, and then not reland this until the tests pass - or immediately land an assertion and a fix for every single thing in-tree that breaks under a hydra-sized eval, in one PR.
