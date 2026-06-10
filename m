@@ -1,84 +1,64 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pipdeptree: 2.30.0 -> 3.1.0
-Date: Wed, 10 Jun 2026 22:43:15 +0000
-Message-ID: <530533.patch.51599c162df4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pipdeptree: rec -> finalAttrs
+Date: Wed, 10 Jun 2026 22:43:16 +0000
+Message-ID: <530533.patch.70ace1402a23@nixpkgs.nixlore.dev>
 In-Reply-To: <530533@nixpkgs.nixlore.dev>
 References: <530533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530533/commits/51599c162df4dce28a19608013e8b1ebe65a3ec6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530533/commits/70ace1402a238326f4f04166cfaf4906dbbf5e7a
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tox-dev/pipdeptree/compare/2.30.0...3.1.0
 ---
- .../python-modules/pipdeptree/default.nix     | 24 +++++++++++--------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/pipdeptree/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pipdeptree/default.nix b/pkgs/development/python-modules/pipdeptree/default.nix
-index 5e5d8dd7e8f4..c9a977fdd914 100644
+index c9a977fdd914..1bae5e6dae8a 100644
 --- a/pkgs/development/python-modules/pipdeptree/default.nix
 +++ b/pkgs/development/python-modules/pipdeptree/default.nix
-@@ -2,27 +2,28 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  diff-cover,
-   graphviz,
-   hatchling,
-   hatch-vcs,
-   packaging,
--  pytest-mock,
-+  pip-requirements-parser,
-   pytestCheckHook,
--  pip,
-+  pytest-mock,
-+  pytest-subprocess,
-+  rich,
+@@ -14,7 +14,7 @@
    virtualenv,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pipdeptree";
--  version = "2.30.0";
-+  version = "3.1.0";
+   version = "3.1.0";
    pyproject = true;
- 
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "tox-dev";
      repo = "pipdeptree";
-     tag = version;
--    hash = "sha256-nDCd4Bk5P65+fnFM/kC3cbfPanj5P35/bta86/E65i0=";
-+    hash = "sha256-poUults9ev+5aryrZPxnxF/X9u0iivnlc1ceLxB7dys=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-poUults9ev+5aryrZPxnxF/X9u0iivnlc1ceLxB7dys=";
    };
  
-   build-system = [
-@@ -30,18 +31,21 @@ buildPythonPackage rec {
-     hatch-vcs
-   ];
- 
--  dependencies = [
--    pip
--    packaging
--  ];
-+  dependencies = [ packaging ];
- 
-   optional-dependencies = {
-     graphviz = [ graphviz ];
-+    index = [
-+      # nab-index # Unstable + not packaged yet
-+      # nab-python # Same
-+      pip-requirements-parser
-+    ];
-+    rich = [ rich ];
-   };
- 
-   nativeCheckInputs = [
--    diff-cover
-     pytest-mock
-+    pytest-subprocess
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
      pytestCheckHook
      virtualenv
    ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   pythonImportsCheck = [ "pipdeptree" ];
+ 
+@@ -61,7 +61,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Command line utility to show dependency tree of packages";
+     homepage = "https://github.com/tox-dev/pipdeptree";
+-    changelog = "https://github.com/tox-dev/pipdeptree/releases/tag/${src.tag}";
++    changelog = "https://github.com/tox-dev/pipdeptree/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       charlesbaynham
+@@ -69,4 +69,4 @@ buildPythonPackage rec {
+     ];
+     mainProgram = "pipdeptree";
+   };
+-}
++})
