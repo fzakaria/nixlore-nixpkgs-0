@@ -1,17 +1,27 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] account-utils: init at 1.3.0, nixos/account-utils: init
-Date: Wed, 10 Jun 2026 20:48:48 +0000
-Message-ID: <453557.r4471424551@nixpkgs.nixlore.dev>
-In-Reply-To: <453557@nixpkgs.nixlore.dev>
-References: <453557@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 21:10:44 +0000
+Message-ID: <453557.rc3391534384@nixpkgs.nixlore.dev>
+In-Reply-To: <453557.rc3391373281@nixpkgs.nixlore.dev>
+References: <453557@nixpkgs.nixlore.dev> <453557.rc3391373281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#pullrequestreview-4471424551
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#discussion_r3391534384
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi! this generally looks solid to us. however, we're not super familiar with the subject matter of… any of this, so the only comment we have is one thing we noticed looking at these packages.
+> diff --git a/nixos/modules/security/account-utils.nix b/nixos/modules/security/account-utils.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    systemd.packages = [ cfg.package ];
+> +    systemd.sockets.pwaccessd.wantedBy = [ "sockets.target" ];
+> +    systemd.sockets.pwupdd.wantedBy = lib.optional config.users.mutableUsers "sockets.target"; # immutable users do not need password updating
+> +    systemd.sockets.newidmapd.wantedBy = [ "sockets.target" ];
+> +
+> +    environment.systemPackages = [ cfg.package ];
+> +
+> +    security.pam.services.pwupd-passwd = { };
 
-(fwiw, we did decide to throw this onto our system as a patch a couple days ago, and our laptop has been running just fine. we have noticed absolutely nothing different, which we consider a win :D)
+Thanks, certainly a good catch! I don't run mutable users on any of my machines. I'll take a look and maybe add something to the VM test
