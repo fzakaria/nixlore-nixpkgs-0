@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topgrade: 17.5.1 -> 17.6.1
-Date: Wed, 10 Jun 2026 19:04:08 +0000
-Message-ID: <530478.patch.9fc941dcf117@nixpkgs.nixlore.dev>
-In-Reply-To: <530478@nixpkgs.nixlore.dev>
-References: <530478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
+Date: Wed, 10 Jun 2026 19:05:03 +0000
+Message-ID: <530106.rc3390843414@nixpkgs.nixlore.dev>
+In-Reply-To: <530106.rc3390448759@nixpkgs.nixlore.dev>
+References: <530106@nixpkgs.nixlore.dev> <530106.rc3390448759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530478/commits/9fc941dcf117333776529cae838c4bd601507ca2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#discussion_r3390843414
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/topgrade/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
+> @@ -18,7 +24,11 @@ let
+>  in
+>  {
+>    options.security.run0 = {
+> -    wheelNeedsPassword = lib.mkOption {
+> +    enable = mkEnableOption "support for run0" // {
+> +      default = true;
+> +    };
 
-diff --git a/pkgs/by-name/to/topgrade/package.nix b/pkgs/by-name/to/topgrade/package.nix
-index a2df50a7f08c..df647c886ed5 100644
---- a/pkgs/by-name/to/topgrade/package.nix
-+++ b/pkgs/by-name/to/topgrade/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "topgrade";
--  version = "17.5.1";
-+  version = "17.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "topgrade-rs";
-     repo = "topgrade";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VNh490nYPPsyWX8DUujTUUMY0hMDisjdBIw1LcCHNGc=";
-+    hash = "sha256-JXLLPglpf8X6PlbT55jgQa/XZbbAJlB/HhSxGiS1w0I=";
-   };
- 
--  cargoHash = "sha256-eAmfYjbKU9zyIh2lsZ/+bmhqON85tYjT2YJ5iHoVyRs=";
-+  cargoHash = "sha256-FRBxo5x0imxh3F0ZBsScdQTirfaGcQ+y5RSy7DmDSmk=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Fair enough, will do so after dinner.
+
+That being said, the wrapper is shit and should be replaced. That should however happen in a follow-up PR. cc @zimward @arcayr @kuflierl who offered to maintain run0-sudo-shim.
