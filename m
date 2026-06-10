@@ -1,54 +1,30 @@
 From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.manuel: remove unneeded patch and dependency
-Date: Wed, 10 Jun 2026 19:27:08 +0000
-Message-ID: <530486.patch.06cc3b00504d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.manuel: add changelog
+Date: Wed, 10 Jun 2026 19:27:09 +0000
+Message-ID: <530486.patch.1f2644b804f7@nixpkgs.nixlore.dev>
 In-Reply-To: <530486@nixpkgs.nixlore.dev>
 References: <530486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530486/commits/06cc3b00504df267452bdfa9769a407064a9a8b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530486/commits/1f2644b804f7eb903f73d453614579c7028d44e7
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/manuel/default.nix | 15 ---------------
- 1 file changed, 15 deletions(-)
+ pkgs/development/python-modules/manuel/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/manuel/default.nix b/pkgs/development/python-modules/manuel/default.nix
-index 922257047ec9..45b4f6aa2f51 100644
+index 45b4f6aa2f51..ba30e924dc93 100644
 --- a/pkgs/development/python-modules/manuel/default.nix
 +++ b/pkgs/development/python-modules/manuel/default.nix
-@@ -2,10 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch,
--  python,
-   setuptools,
--  six,
-   zope-testing,
- }:
- 
-@@ -21,20 +18,8 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-XWMSDej6bZJ3gLaa4oqj6dFmmxCvPTJ4Xz+6EaW+iFo=";
-   };
- 
--  patches = lib.optionals (lib.versionAtLeast python.version "3.11") [
--    # https://github.com/benji-york/manuel/pull/32
--    # Applying conditionally until upstream arrives at some general solution.
--    (fetchpatch {
--      name = "TextTestResult-python311.patch";
--      url = "https://github.com/benji-york/manuel/commit/d9f12d03e39bb76e4bb3ba43ad51af6d3e9d45c0.diff";
--      hash = "sha256-k0vBtxEixoI1INiKtc7Js3Ai00iGAcCvCFI1ZIBRPvQ=";
--    })
--  ];
--
-   build-system = [ setuptools ];
- 
--  dependencies = [ six ];
--
-   nativeCheckInputs = [ zope-testing ];
- 
+@@ -25,6 +25,7 @@ buildPythonPackage (finalAttrs: {
    meta = {
+     description = "Documentation builder";
+     homepage = "https://pypi.org/project/manuel/";
++    changelog = "https://github.com/benji-york/manuel/blob/${finalAttrs.version}/CHANGES.rst";
+     license = lib.licenses.zpl20;
+   };
+ })
