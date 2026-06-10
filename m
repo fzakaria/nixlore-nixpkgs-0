@@ -1,15 +1,29 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubeb: 0-unstable-2026-05-27 -> 0-unstable-2026-06-09
-Date: Wed, 10 Jun 2026 21:17:14 +0000
-Message-ID: <530381.merged.1781126234@nixpkgs.nixlore.dev>
-In-Reply-To: <530381@nixpkgs.nixlore.dev>
-References: <530381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
+Date: Wed, 10 Jun 2026 21:17:56 +0000
+Message-ID: <530106.rc3391572633@nixpkgs.nixlore.dev>
+In-Reply-To: <530106.rc3391453062@nixpkgs.nixlore.dev>
+References: <530106@nixpkgs.nixlore.dev> <530106.rc3391453062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530381
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#discussion_r3391572633
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d75240232aa3d11dbeb344ba90f7ad6f1c31642.
+> diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
+> @@ -58,25 +83,35 @@ in
+> [...]
+> -    ];
+> -    systemd.services.polkit.stopIfChanged = false;
+> +    systemd.services.polkit = {
+> +      restartTriggers = [ config.system.path ];
+> +      reloadTriggers = [
+> +        config.environment.etc."polkit-1/rules.d/10-nixos.rules".source
+> +      ];
+> +      stopIfChanged = false;
+
+Originates in fa9ed04997cc07d0782b79ec1929af2ac24e0045, too.
+
+I think you're correct.
