@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-devedition-unwrapped: 152.0b1 -> 152.0b8
-Date: Wed, 10 Jun 2026 12:24:36 +0000
-Message-ID: <530336.patch.68d677da7722@nixpkgs.nixlore.dev>
-In-Reply-To: <530336@nixpkgs.nixlore.dev>
-References: <530336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: fix missing DNSSEC DO bit in authoritative response
+Date: Wed, 10 Jun 2026 12:24:41 +0000
+Message-ID: <530334.r4467712476@nixpkgs.nixlore.dev>
+In-Reply-To: <530334@nixpkgs.nixlore.dev>
+References: <530334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530336/commits/68d677da7722904be95a7691b8b935498ef82073
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530334#pullrequestreview-4467712476
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e451d3edf30981abcf6433d59040f1e01dc7ea08)
----
- .../browsers/firefox/packages/firefox-devedition.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-index 64b9d7a3e7ac..8b7ee5d85834 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-@@ -10,13 +10,13 @@
- buildMozillaMach rec {
-   pname = "firefox-devedition";
-   binaryName = "firefox-devedition";
--  version = "152.0b1";
-+  version = "152.0b8";
-   applicationName = "Firefox Developer Edition";
-   requireSigning = false;
-   branding = "browser/branding/aurora";
-   src = fetchurl {
-     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "1fcbb8bd7b80415639dec2e1f28e6e893b43592115e1a445f447868f114f04b9b20307af030017fd19fa9f3d7b8ae13e7083229aaa1af9d092f44f6eaa0ae798";
-+    sha512 = "e76142f19c3eccfeedd069bb14a6732b73a848ecbd16e74b6902e73b560db023611fabfef238d2f92b522ad75bb24d9368e2a75dfac9a6ff6c665a542445f157";
-   };
- 
-   # buildMozillaMach sets MOZ_APP_REMOTINGNAME during configuration, but
+> [!NOTE]
+> Copilot was unable to run its full agentic suite in this review.
+
+This PR applies an upstream-confirmed hotfix to the Technitium DNS Server Nix package to correct DNSSEC DO-bit handling, pending an official upstream release.
+
+**Changes:**
+- Add a local patch to the Nix derivation for technitium-dns-server.
+- Introduce an upstream source patch adjusting `DnsDatagram` construction to set the EDNS DNSSEC_OK flag when requested.
+
+### Reviewed changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated 3 comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/by-name/te/technitium-dns-server/package.nix | Wires the local hotfix patch into the Nix build. |
+| pkgs/by-name/te/technitium-dns-server/dnssec-do-bit-fix.patch | Implements the upstream fix for DO-bit/EDNS flag behavior in the server code. |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
