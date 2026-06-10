@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.banacorn.agda-mode: 0.8.0 -> 0.10.0
-Date: Wed, 10 Jun 2026 15:04:07 +0000
-Message-ID: <530396.patch.7037f24083c3@nixpkgs.nixlore.dev>
-In-Reply-To: <530396@nixpkgs.nixlore.dev>
-References: <530396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] blesh: build from source
+Date: Wed, 10 Jun 2026 15:05:27 +0000
+Message-ID: <530376.rc3389408126@nixpkgs.nixlore.dev>
+In-Reply-To: <530376.rc3389304664@nixpkgs.nixlore.dev>
+References: <530376@nixpkgs.nixlore.dev> <530376.rc3389304664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530396/commits/7037f24083c32e01f5c5b8d7622b1de5ad1fc519
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530376#discussion_r3389408126
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bl/blesh/package.nix b/pkgs/by-name/bl/blesh/package.nix
+> @@ -1,36 +1,56 @@
+> [...]
+> -    runHook preInstall
+> +  # Fix the cache invalidation not working; see
+> +  # https://github.com/NixOS/nixpkgs/pull/521218#issuecomment-4641313131
+> +  postPatch = ''
+> +    substituteInPlace ble.pp \
+> +      --replace-fail \
+> +        'local ver=''${BLE_VERSINFO[0]}.''${BLE_VERSINFO[1]}' \
+> +        'local ver=$BLE_VERSION'
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 890d16f48216..83767cc77594 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -497,8 +497,8 @@ let
-         mktplcRef = {
-           publisher = "banacorn";
-           name = "agda-mode";
--          version = "0.8.0";
--          hash = "sha256-2xYC+tStBXTL4koqUOcyxQUTDTipeUMTFLbrwqA6p7Q=";
-+          version = "0.10.0";
-+          hash = "sha256-rz3Ehq/2AewE5ADYHVk8pHICSWO58i8v+nBwzkFkGCY=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/banacorn.agda-mode/changelog";
+ble.sh sets it itself during initialization at [ble.pp#L1170](https://github.com/akinomyoga/ble.sh/blob/f38850cb0add16f110341a517ff7c849adb43e57/ble.pp#L1170): `BLE_VERSION=$_ble_init_version`
