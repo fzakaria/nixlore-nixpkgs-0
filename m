@@ -1,28 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-06-09
-Date: Wed, 10 Jun 2026 00:21:59 +0000
-Message-ID: <530029.c4665286817@nixpkgs.nixlore.dev>
-In-Reply-To: <530029@nixpkgs.nixlore.dev>
-References: <530029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onionshare: 2.6.3 -> 2.6.4
+Date: Wed, 10 Jun 2026 01:29:43 +0000
+Message-ID: <530043.merged.1781054983@nixpkgs.nixlore.dev>
+In-Reply-To: <530043@nixpkgs.nixlore.dev>
+References: <530043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530029#issuecomment-4665286817
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530043
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 530029 --package linux_xanmod --package linux_xanmod_latest`
-Commit: `771def51e5384f5dd107a58e8316e637460a3b86`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- linux_xanmod
-- linux_xanmod_latest
+Merged into master as b390caf7d6d8365e626a8656592c1d40a343f638.
