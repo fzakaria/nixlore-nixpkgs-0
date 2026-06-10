@@ -1,23 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wra-bradshaw" <wra-bradshaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.yesod-middleware-csp: jailbreak & unbreak
-Date: Wed, 10 Jun 2026 09:16:35 +0000
-Message-ID: <529859.rc3386983711@nixpkgs.nixlore.dev>
-In-Reply-To: <529859.patch.ef5a2561e30d@nixpkgs.nixlore.dev>
-References: <529859@nixpkgs.nixlore.dev> <529859.patch.ef5a2561e30d@nixpkgs.nixlore.dev>
+Subject: Re: pi-coding-agent@0.78.0: Failure to build on aarch64-darwin
+Date: Wed, 10 Jun 2026 09:36:23 +0000
+Message-ID: <529953.c4668682487@nixpkgs.nixlore.dev>
+In-Reply-To: <529953@nixpkgs.nixlore.dev>
+References: <529953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529859#discussion_r3386983711
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529953#issuecomment-4668682487
+X-GitHub-Login: wra-bradshaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1165,6 +1165,9 @@ with haskellLib;
->      hz3
->      ;
-> 
-> +  # 2026-06-10: Too strict bounds on template-haskell <2.23 and time <1.13
-> +  yesod-middleware-csp = doJailbreak super.yesod-middleware-csp;
-
-Please report the issue upstream as well and add a link to the respective issue here as a comment. This allows us to keep track and remove this when possible.
+the error @volkland is facing is the same error i fixed in https://github.com/NixOS/nixpkgs/pull/527836, so this should be fixed by pinning to https://github.com/NixOS/nixpkgs/commit/29bd26b0f1c4db3e02e758bec8c9635fde7f7965 or later :)
