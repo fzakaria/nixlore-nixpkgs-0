@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "yannham" <yannham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pocket-id: 2.7.0 -> 2.8.0
-Date: Wed, 10 Jun 2026 11:00:39 +0000
-Message-ID: <530278.merged.1781089239@nixpkgs.nixlore.dev>
-In-Reply-To: <530278@nixpkgs.nixlore.dev>
-References: <530278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nickel: 1.16.0 -> 1.17.0
+Date: Wed, 10 Jun 2026 11:03:14 +0000
+Message-ID: <530285.r4467133725@nixpkgs.nixlore.dev>
+In-Reply-To: <530285@nixpkgs.nixlore.dev>
+References: <530285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530278
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530285#pullrequestreview-4467133725
+X-GitHub-Login: yannham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6327792099e50d3ef02ae6cec0b30fa9a70eab3b.
+Approved.
+
+Reviewed-by: yannham <yannham@users.noreply.github.com>
