@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python314Packages.oslo-metrics: 0.14.0 -> 0.16.0, fetch from github
-Date: Wed, 10 Jun 2026 22:11:24 +0000
-Message-ID: <529159.merged.1781129484@nixpkgs.nixlore.dev>
-In-Reply-To: <529159@nixpkgs.nixlore.dev>
-References: <529159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbit-manage: 4.8.0 -> 4.8.1
+Date: Wed, 10 Jun 2026 22:43:23 +0000
+Message-ID: <529392.merged.1781131403@nixpkgs.nixlore.dev>
+In-Reply-To: <529392@nixpkgs.nixlore.dev>
+References: <529392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529159
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529392
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 52b22ecc47bfc6b98aaf639bdffed958131e5e50.
+Merged into master as 6ecba80185a92d20f8bc664c30cb56d2c17fffcb.
