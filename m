@@ -1,44 +1,19 @@
-From: "badele" <badele@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/facter: add debug reporting for generated config
-Date: Wed, 10 Jun 2026 10:12:36 +0000
-Message-ID: <530006.rc3387377865@nixpkgs.nixlore.dev>
-In-Reply-To: <530006.rc3386580356@nixpkgs.nixlore.dev>
-References: <530006@nixpkgs.nixlore.dev> <530006.rc3386580356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cook-cli: 0.30.0 -> 0.31.0
+Date: Wed, 10 Jun 2026 10:13:18 +0000
+Message-ID: <529940.c4669007449@nixpkgs.nixlore.dev>
+In-Reply-To: <529940@nixpkgs.nixlore.dev>
+References: <529940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530006#discussion_r3387377865
-X-GitHub-Login: badele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529940#issuecomment-4669007449
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/facter/fingerprint/default.nix b/nixos/modules/hardware/facter/fingerprint/default.nix
-> @@ -31,7 +31,11 @@ in
-> [...]
-> -  config.services.fprintd.enable = lib.mkIf config.hardware.facter.detected.fingerprint.enable (
-> -    lib.mkDefault true
-> -  );
-> +  config = lib.mkIf config.hardware.facter.detected.fingerprint.enable {
-> +    services.fprintd.enable = lib.mkDefault true;
-> +
-> +    hardware.facter.changes = {
-> +      "services.fprintd.enable".fingerprint = true;
+I didn't know nixpkgs-patcher
 
-I'm not sure I fully understand the question.
+I used to add a Nix Flake input that reference the branch of the PR or the commit https://gitlab.com/pinage404/dotfiles/-/commit/4ffe33939c21fa196dc8fef187a1a66fe981e6c1 and use it in my package
 
-If there is drift between the annotations and the actual implementation, then the user would likely report a bug :)
-
-As for the `lib.mkDefault true` case, the reporting shows both the value that was actually applied (which is not necessarily the one coming from Facter) and the value that Facter was expected to apply (see the sample report below).
-
-```nix
-# facter disk = ["ahci","sd_mod","usb_storage"]
-# facter keyboard = ["ehci_pci","xhci_pci"]
-# facter virtualisation = []
-boot.initrd.availableKernelModules = ["aes","af_alg","ahci","algif_skcipher","ata_piix","atkbd","autofs","blake2b-256","blowfish","cbc","crc32c","cryptd","dm_crypt","dm_mod","ecb","efivarfs","ehci_hcd","ehci_pci","hid_apple","hid_cherry","hid_corsair","hid_generic","hid_lenovo","hid_logitech_dj","hid_logitech_hidpp","hid_microsoft","hid_roccat","i8042","input_leds","lrw","mmc_block","nvme","ohci_hcd","ohci_pci","pata_marvell","pcips2","sata_nv","sata_sis","sata_uli","sata_via","sd_mod","serpent","sha1","sha256","sha512","sr_mod","tpm-crb","tpm-tis","twofish","uhci_hcd","usb_storage","usbhid","xhci_hcd","xhci_pci","xts","xxhash64"]
-
-# facter virtualisation = ["kvm-intel"]
-boot.kernelModules = ["atkbd","ctr","kvm-intel","loop"]
-
-# facter bluetooth = true
-hardware.bluetooth.enable = true
-```
+nixpkgs-patcher seems more complicated to use, i don't understand the advantages
