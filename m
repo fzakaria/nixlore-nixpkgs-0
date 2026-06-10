@@ -1,24 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] onionshare: 2.6.3 -> 2.6.4
-Date: Wed, 10 Jun 2026 01:30:47 +0000
-Message-ID: <530168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onionshare: 2.6.3 -> 2.6.4
+Date: Wed, 10 Jun 2026 01:30:48 +0000
+Message-ID: <530168.patch.3c7eb888cd87@nixpkgs.nixlore.dev>
+In-Reply-To: <530168@nixpkgs.nixlore.dev>
+References: <530168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530168/commits/3c7eb888cd87ed9d8a8b2889267d1a65da47d7b8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #530043.
+Diff: https://github.com/onionshare/onionshare/compare/v2.6.3...v2.6.4
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/onionshare/onionshare/releases/tag/v2.6.4
+(cherry picked from commit aeaabce790c1219d1a28cbb7ed20212bd28adc19)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530168
-base-commit: 63edff594fba64e735ce974f8da64b3582013b63
+ pkgs/by-name/on/onionshare/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/on/onionshare/package.nix b/pkgs/by-name/on/onionshare/package.nix
+index 56603f187137..6358a382c86a 100644
+--- a/pkgs/by-name/on/onionshare/package.nix
++++ b/pkgs/by-name/on/onionshare/package.nix
+@@ -18,14 +18,14 @@
+ }:
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "onionshare-cli";
+-  version = "2.6.3";
++  version = "2.6.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "onionshare";
+     repo = "onionshare";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DY5rSHkmiqLIa49gcbq7VfcMM1AMFTJ5FPQtS2kR2Zs=";
++    hash = "sha256-VkfS9coUIejRAcu+/e6jjh+eknd56fA3NpFwikd5n9c=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/cli";
+@@ -49,6 +49,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   pythonRelaxDeps = true;
+ 
++  pythonRemoveDeps = [
++    "pkgconfig"
++  ];
++
+   dependencies =
+     with python3Packages;
+     [
