@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
-Date: Wed, 10 Jun 2026 21:17:56 +0000
-Message-ID: <530106.rc3391572633@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 21:19:07 +0000
+Message-ID: <530106.rc3391578339@nixpkgs.nixlore.dev>
 In-Reply-To: <530106.rc3391453062@nixpkgs.nixlore.dev>
 References: <530106@nixpkgs.nixlore.dev> <530106.rc3391453062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#discussion_r3391572633
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#discussion_r3391578339
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      ];
 > +      stopIfChanged = false;
 
-Originates in fa9ed04997cc07d0782b79ec1929af2ac24e0045, too.
-
-I think you're correct.
+It's a little more subtle than that, and depends on whether you use the `--elevate-ask-password` option or not.
+But in any case the actual service restarts happen in s-t-c which runs as root and doesn't do any privilege escalation itself, so restarting polkit while s-t-c is running should be fine, I think.
