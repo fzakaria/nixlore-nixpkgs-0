@@ -1,36 +1,51 @@
-From: "Tristan Ross" <tristan.ross@determinate.systems>
+From: "Neubulae" <Neubulae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_git: 23.0.0-unstable-2026-05-31 -> 23.0.0-unstable-2026-06-07
-Date: Wed, 10 Jun 2026 10:22:40 +0000
-Message-ID: <530301.patch.dfd39d5d3aba@nixpkgs.nixlore.dev>
-In-Reply-To: <530301@nixpkgs.nixlore.dev>
-References: <530301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ReGreet: add missing GStreamer dependencies
+Date: Wed, 10 Jun 2026 10:26:04 +0000
+Message-ID: <530302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530301/commits/dfd39d5d3abaf9cbc3d8fca61edab86d408b29da
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530302
+X-GitHub-Login: Neubulae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e9cd46ce608fb664b046f935fdb5104d453e0409)
----
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ReGreet implemented a feature that allows for animated playbacks utilizing GStreamer since commit https://github.com/rharish101/ReGreet/commit/3385f81a1502e969c4b76cdf137901cef114b6d8, however, seems like this feature was accidentally enabled unanimously for every media type(as per https://github.com/rharish101/ReGreet/pull/163), this resulted in ReGreet refusing to launch if any wallpaper were present, due to missing `playbin3`. Recent pull request didn't oversee this change, resulted in ReGreet being essentially broken.
+Effectively reflecting https://github.com/NixOS/nixpkgs/pull/502010.
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index 46961674875c..969c736a70d1 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -28,9 +28,9 @@ let
-     "21.1.8".officialRelease.sha256 = "sha256-pgd8g9Yfvp7abjCCKSmIn1smAROjqtfZaJkaUkBSKW0=";
-     "22.1.5".officialRelease.sha256 = "sha256-eunfMOH+HVpefZJ+CG7hXDoM+pi6iYvHpD3DoSAsjoE=";
-     "23.0.0-git".gitRelease = {
--      rev = "0ecf562dac85a29f3de1dd598e3ae0ecc34d1240";
--      rev-version = "23.0.0-unstable-2026-05-31";
--      sha256 = "sha256-9F/X7c3i+eyMhutmG5qvaoWaikOTBI20njDwn5TWCOU=";
-+      rev = "47ef7495ad781b742a0c4435ca72590d297ba8bf";
-+      rev-version = "23.0.0-unstable-2026-06-07";
-+      sha256 = "sha256-5x3wvNti/OCmdam0tUmkiiq/ONn23m4mcTh491hWLVA=";
-     };
-   }
-   // llvmVersions;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530302
+base-commit: 0634e1e5c146aafb926b712a915b56c52e60f36d
