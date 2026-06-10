@@ -1,45 +1,49 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s-tui: migrate to pyproject
-Date: Wed, 10 Jun 2026 15:08:18 +0000
-Message-ID: <530392.c4671671273@nixpkgs.nixlore.dev>
-In-Reply-To: <530392@nixpkgs.nixlore.dev>
-References: <530392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] macaulay2: 1.26.05->1.26.06
+Date: Wed, 10 Jun 2026 15:10:25 +0000
+Message-ID: <530398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530392#issuecomment-4671671273
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530398
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
+This is just a simple version upgrade.  There were a couple removals of things fixed (by nixpkgs people) in upstream and we now have to force Macaulay2 to accept non-beta `gfan` (Debian is doing the same thing).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`19a7901`](https://github.com/Defelo/nixpkgs-review-gha/commit/19a79016d8320d672b290ee46185540067f241e8))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 530392`
-Commit: [`5e93964aaa2da940185ff6336d514f970ca8bcfc`](https://github.com/NixOS/nixpkgs/commit/5e93964aaa2da940185ff6336d514f970ca8bcfc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5e93964aaa2da940185ff6336d514f970ca8bcfc..pull/530392/head))
-Merge: [`e59bba1f5639e8e4e65056d85474682d9224714e`](https://github.com/NixOS/nixpkgs/commit/e59bba1f5639e8e4e65056d85474682d9224714e)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/27285584174/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- s-tui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- s-tui
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/530398
+base-commit: f9fbf8d5b7ea867085c92fdbe0581bd77f8081cf
