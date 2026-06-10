@@ -1,50 +1,280 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] maintainers/scripts: add coverage script
-Date: Wed, 10 Jun 2026 00:56:12 +0000
-Message-ID: <530162@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] maintainers/scripts: add coverage script
+Date: Wed, 10 Jun 2026 00:56:13 +0000
+Message-ID: <530162.patch.ec36e8ac252d@nixpkgs.nixlore.dev>
+In-Reply-To: <530162@nixpkgs.nixlore.dev>
+References: <530162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530162/commits/ec36e8ac252dda0c7f77d86b1cffd50468d43e60
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a script that's meant to help maintainers understand their coverage on certain more modern migrations to Nixpkgs. Heaviliy based off of the update.nix script. WIP and open to ideas from others.
+This is a script that's meant to help maintainers understand their
+coverage on certain more modern migrations to Nixpkgs. Heaviliy based
+off of the update.nix script. WIP and open to ideas from others.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530162
-base-commit: 2c09de51a2225090fb4582ccf6848897685dbd53
+ maintainers/scripts/coverage.nix | 250 +++++++++++++++++++++++++++++++
+ 1 file changed, 250 insertions(+)
+ create mode 100644 maintainers/scripts/coverage.nix
+
+diff --git a/maintainers/scripts/coverage.nix b/maintainers/scripts/coverage.nix
+new file mode 100644
+index 000000000000..09d0a3f50583
+--- /dev/null
++++ b/maintainers/scripts/coverage.nix
+@@ -0,0 +1,250 @@
++/*
++  To run:
++
++      nix-shell maintainers/scripts/coverage.nix
++
++  See the issues labeled as 'tracking' for more ideas
++*/
++{
++  package ? null,
++  maintainer ? null,
++  predicate ? null,
++  get-script ? pkg: pkg.updateScript or null,
++  path ? null,
++  max-workers ? null,
++  include-overlays ? false,
++  order ? null,
++}:
++
++let
++  pkgs = import ./../../default.nix (
++    (
++      if include-overlays == false then
++        { overlays = [ ]; }
++      else if include-overlays == true then
++        { } # Let Nixpkgs include overlays impurely.
++      else
++        { overlays = include-overlays; }
++    )
++    // {
++      config.allowAliases = false;
++    }
++  );
++
++  inherit (pkgs) lib;
++
++  # Remove duplicate elements from the list based on some extracted value. O(n^2) complexity.
++  nubOn =
++    f: list:
++    if list == [ ] then
++      [ ]
++    else
++      let
++        x = lib.head list;
++        xs = lib.filter (p: f x != f p) (lib.drop 1 list);
++      in
++      [ x ] ++ nubOn f xs;
++
++  /*
++    Recursively find all packages (derivations) in `pkgs` matching `cond` predicate.
++
++    Type: packagesWithPath :: AttrPath → (AttrPath → derivation → bool) → AttrSet → List<AttrSet{attrPath :: str; package :: derivation; }>
++          AttrPath :: [str]
++
++    The packages will be returned as a list of named pairs comprising of:
++      - attrPath: stringified attribute path (based on `rootPath`)
++      - package: corresponding derivation
++  */
++  packagesWithPath =
++    rootPath: cond: pkgs:
++    let
++      packagesWithPathInner =
++        path: pathContent:
++        let
++          result = builtins.tryEval pathContent;
++
++          somewhatUniqueRepresentant =
++            { package, attrPath }:
++            {
++              updateScript = (get-script package);
++              # Some updaters use the same `updateScript` value for all packages.
++              # Also compare `meta.description`.
++              position = package.meta.position or null;
++              # We cannot always use `meta.position` since it might not be available
++              # or it might be shared among multiple packages.
++            };
++
++          dedupResults = lst: nubOn somewhatUniqueRepresentant (lib.concatLists lst);
++        in
++        if result.success then
++          let
++            evaluatedPathContent = result.value;
++          in
++          if lib.isDerivation evaluatedPathContent then
++            lib.optional (cond path evaluatedPathContent) {
++              attrPath = lib.concatStringsSep "." path;
++              package = evaluatedPathContent;
++            }
++          else if lib.isAttrs evaluatedPathContent then
++            # If user explicitly points to an attrSet or it is marked for recursion, we recur.
++            if
++              path == rootPath
++              || evaluatedPathContent.recurseForDerivations or false
++              || evaluatedPathContent.recurseForRelease or false
++            then
++              dedupResults (
++                lib.mapAttrsToList (name: elem: packagesWithPathInner (path ++ [ name ]) elem) evaluatedPathContent
++              )
++            else
++              [ ]
++          else
++            [ ]
++        else
++          [ ];
++    in
++    packagesWithPathInner rootPath pkgs;
++
++  # Recursively find all packages (derivations) in `pkgs` matching `cond` predicate.
++  packagesWith = packagesWithPath [ ];
++
++  # Recursively find all packages in `pkgs` with updateScript matching given predicate.
++  packagesWithUpdateScriptMatchingPredicate =
++    cond: packagesWith (path: pkg: (get-script pkg != null) && cond path pkg);
++
++  # Recursively find all packages in `pkgs` with updateScript by given maintainer.
++  packagesWithUpdateScriptAndMaintainer =
++    maintainer':
++    let
++      maintainer =
++        if !builtins.hasAttr maintainer' lib.maintainers then
++          throw "Maintainer with name `${maintainer'} does not exist in `maintainers/maintainer-list.nix`."
++        else
++          builtins.getAttr maintainer' lib.maintainers;
++    in
++    packagesWithUpdateScriptMatchingPredicate (
++      path: pkg:
++      (
++        if builtins.hasAttr "maintainers" pkg.meta then
++          (
++            if builtins.isList pkg.meta.maintainers then
++              builtins.elem maintainer pkg.meta.maintainers
++            else
++              maintainer == pkg.meta.maintainers
++          )
++        else
++          false
++      )
++    );
++
++  # Recursively find all packages under `path` in `pkgs` with updateScript.
++  packagesWithUpdateScript =
++    path: pkgs:
++    let
++      prefix = lib.splitString "." path;
++      pathContent = lib.attrByPath prefix null pkgs;
++    in
++    if pathContent == null then
++      throw "Attribute path `${path}` does not exist."
++    else
++      packagesWithPath prefix (path: pkg: (get-script pkg != null)) pathContent;
++
++  # Find a package under `path` in `pkgs` and require that it has an updateScript.
++  packageByName =
++    path: pkgs:
++    let
++      package = lib.attrByPath (lib.splitString "." path) null pkgs;
++    in
++    if package == null then
++      throw "Package with an attribute name `${path}` does not exist."
++    else if get-script package == null then
++      throw "Package with an attribute name `${path}` does not have a `passthru.updateScript` attribute defined."
++    else
++      {
++        attrPath = path;
++        inherit package;
++      };
++
++  # List of packages matched based on the CLI arguments.
++  packages =
++    if package != null then
++      [ (packageByName package pkgs) ]
++    else if predicate != null then
++      packagesWithUpdateScriptMatchingPredicate predicate pkgs
++    else if maintainer != null then
++      packagesWithUpdateScriptAndMaintainer maintainer pkgs
++    else if path != null then
++      packagesWithUpdateScript path pkgs
++    else
++      throw "No arguments provided.\n\n${helpText}";
++
++  helpText = ''
++    Please run:
++
++        % nix-shell maintainers/scripts/update.nix --argstr maintainer garbas
++
++    to run all update scripts for all packages that lists \`garbas\` as a maintainer
++    and have \`updateScript\` defined, or:
++
++        % nix-shell maintainers/scripts/update.nix --argstr package nautilus
++
++    to run update script for specific package, or
++
++        % nix-shell maintainers/scripts/update.nix --arg predicate '(path: pkg: pkg.updateScript.name or null == "gnome-update-script")'
++
++    to run update script for all packages matching given predicate, or
++
++        % nix-shell maintainers/scripts/update.nix --argstr path gnome
++
++    to run update script for all package under an attribute path.
++
++    You can also add
++
++        --argstr max-workers 8
++
++    By default, the updater will update the packages in arbitrary order. Alternately, you can force a specific order based on the packages’ dependency relations:
++
++        - Reverse topological order (e.g. {"gnome-text-editor", "gimp"}, {"gtk3", "gtk4"}, {"glib"}) is useful when you want checkout each commit one by one to build each package individually but some of the packages to be updated would cause a mass rebuild for the others. Of course, this requires that none of the updated dependents require a new version of the dependency.
++
++            --argstr order reverse-topological
++
++        - Topological order (e.g. {"glib"}, {"gtk3", "gtk4"}, {"gnome-text-editor", "gimp"}) is useful when the updated dependents require a new version of updated dependency.
++
++            --argstr order topological
++
++    Note that sorting requires instantiating each package and then querying Nix store for requisites so it will be pretty slow with large number of packages.
++  '';
++
++  # Transform a matched package into an object for update.py.
++  packageData =
++    { package, attrPath }:
++    let
++      updateScript = get-script package;
++    in
++    {
++      name = package.name;
++      pname = lib.getName package;
++      version = lib.getVersion package;
++      strictDeps = package.strictDeps;
++      __structuredAttrs = package.__structuredAttrs;
++    };
++
++  # JSON file with data for update.py.
++  packagesJson = pkgs.writeText "packages.json" (builtins.toJSON (map packageData packages));
++in
++pkgs.stdenv.mkDerivation {
++  name = "nixpkgs-update-script";
++  buildCommand = ''
++    echo ""
++    echo "----------------------------------------------------------------"
++    echo ""
++    echo "Not possible to observe coverage using \`nix-build\`"
++    echo ""
++    echo "${helpText}"
++    echo "----------------------------------------------------------------"
++    exit 1
++  '';
++  shellHook = ''
++    unset shellHook # do not contaminate nested shells
++    exec ${lib.getExe' pkgs.toybox "cat"} ${packagesJson} | ${lib.getExe pkgs.jq}
++  '';
++}
