@@ -1,17 +1,21 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] jetbrains.webstorm: 2026.1.2 -> 2026.1.3
-Date: Wed, 10 Jun 2026 10:33:21 +0000
-Message-ID: <530297.r4466916636@nixpkgs.nixlore.dev>
-In-Reply-To: <530297@nixpkgs.nixlore.dev>
-References: <530297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ReGreet: add missing GStreamer dependencies
+Date: Wed, 10 Jun 2026 10:33:25 +0000
+Message-ID: <530302.r4466917404@nixpkgs.nixlore.dev>
+In-Reply-To: <530302@nixpkgs.nixlore.dev>
+References: <530302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530297#pullrequestreview-4466916636
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530302#pullrequestreview-4466917404
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+My bad, I don't use regreet anymore and didn't properly test.
+
+Would you like to maintain it?
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
