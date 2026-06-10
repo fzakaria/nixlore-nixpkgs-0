@@ -1,34 +1,15 @@
-From: "smissingham" <smissingham@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filen-desktop: refactor
-Date: Wed, 10 Jun 2026 11:24:54 +0000
-Message-ID: <483392.c4669626174@nixpkgs.nixlore.dev>
-In-Reply-To: <483392@nixpkgs.nixlore.dev>
-References: <483392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilinos: 16.1.0 -> 17.3.0
+Date: Wed, 10 Jun 2026 12:01:00 +0000
+Message-ID: <483094.r4467534548@nixpkgs.nixlore.dev>
+In-Reply-To: <483094@nixpkgs.nixlore.dev>
+References: <483094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483392#issuecomment-4669626174
-X-GitHub-Login: smissingham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483094#pullrequestreview-4467534548
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483392`
-Commit: `205937cd5b86d3210d911e728307a464393be753`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- filen-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- filen-desktop
+trilinos is a fundamental part of Xyce. Let's keep a compatible version.
