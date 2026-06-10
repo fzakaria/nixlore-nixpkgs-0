@@ -1,31 +1,17 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] fixes
-Date: Wed, 10 Jun 2026 09:22:40 +0000
-Message-ID: <530277.patch.c6aefc4967d8@nixpkgs.nixlore.dev>
-In-Reply-To: <530277@nixpkgs.nixlore.dev>
-References: <530277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] rsync: fix test failure on darwin
+Date: Wed, 10 Jun 2026 09:23:27 +0000
+Message-ID: <530275.c4668576339@nixpkgs.nixlore.dev>
+In-Reply-To: <530275@nixpkgs.nixlore.dev>
+References: <530275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530277/commits/c6aefc4967d8b7e9fcd0600994083d86c33c41cb
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530275#issuecomment-4668576339
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/nextcloud.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+as also mentioned in #530261:
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 24419afcd09c..e5b4f42d958b 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -1228,7 +1228,7 @@ in
-           ++ (lib.optional (lib.versionOlder cfg.package.version "30") (upgradeWarning 29 "24.11"))
-           ++ (lib.optional (lib.versionOlder cfg.package.version "31") (upgradeWarning 30 "25.05"))
-           ++ (lib.optional (lib.versionOlder cfg.package.version "32") (upgradeWarning 31 "25.11"))
--          ++ (lib.optional (lib.versionOlder cfg.package.version "33") (upgradeWarning 32 "26.05"));
-+          ++ (lib.optional (lib.versionOlder cfg.package.version "33") (upgradeWarning 32 "26.05"))
-           ++ (lib.optional (lib.versionOlder cfg.package.version "34") (upgradeWarning 33 "26.11"));
- 
-         services.nextcloud.package = lib.mkDefault (
+:/ it was merged apparently not as a merge, so the commit hash changed (https://github.com/https://github.com/RsyncProject/rsync/pull/902). I changed this
