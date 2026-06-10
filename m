@@ -1,37 +1,100 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] t3code: 0.0.25 -> 0.0.27, add optional Cursor CLI and OpenCode integrations
-Date: Wed, 10 Jun 2026 03:58:16 +0000
-Message-ID: <529733.c4666328472@nixpkgs.nixlore.dev>
-In-Reply-To: <529733@nixpkgs.nixlore.dev>
-References: <529733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] alps: 2022-10-18 -> 1
+Date: Wed, 10 Jun 2026 04:24:35 +0000
+Message-ID: <529858.c4666496969@nixpkgs.nixlore.dev>
+In-Reply-To: <529858@nixpkgs.nixlore.dev>
+References: <529858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529733#issuecomment-4666328472
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529858#issuecomment-4666496969
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+```
+  NAME                                                        DESCRIPTION                                                                    EXPOSURE
+✓ SystemCallFilter=~@swap                                     System call allow list defined for service, and @swap is not included          
+✓ SystemCallFilter=~@resources                                System call allow list defined for service, and @resources is not included     
+✓ SystemCallFilter=~@reboot                                   System call allow list defined for service, and @reboot is not included        
+✓ SystemCallFilter=~@raw-io                                   System call allow list defined for service, and @raw-io is not included        
+✓ SystemCallFilter=~@privileged                               System call allow list defined for service, and @privileged is not included    
+✓ SystemCallFilter=~@obsolete                                 System call allow list defined for service, and @obsolete is not included      
+✓ SystemCallFilter=~@mount                                    System call allow list defined for service, and @mount is not included         
+✓ SystemCallFilter=~@module                                   System call allow list defined for service, and @module is not included        
+✓ SystemCallFilter=~@debug                                    System call allow list defined for service, and @debug is not included         
+✓ SystemCallFilter=~@cpu-emulation                            System call allow list defined for service, and @cpu-emulation is not included 
+✓ SystemCallFilter=~@clock                                    System call allow list defined for service, and @clock is not included         
+✓ RemoveIPC=                                                  Service user cannot leave SysV IPC objects around                              
+✗ RootDirectory=/RootImage=                                   Service runs within the host's root directory                                       0.1
+✓ User=/DynamicUser=                                          Service runs under a transient non-root user identity                          
+✓ RestrictRealtime=                                           Service realtime scheduling access is restricted                               
+✓ CapabilityBoundingSet=~CAP_SYS_TIME                         Service processes cannot change the system clock                               
+✓ NoNewPrivileges=                                            Service processes cannot acquire new privileges                                
+✗ AmbientCapabilities=                                        Service process receives ambient capabilities                                       0.1
+✓ CapabilityBoundingSet=~CAP_BPF                              Service may not load BPF programs                                              
+✓ SystemCallArchitectures=                                    Service may execute system calls only with native ABI                          
+✗ RestrictAddressFamilies=~AF_(INET|INET6)                    Service may allocate Internet sockets                                               0.3
+✓ ProtectSystem=                                              Service has strict read-only access to the OS file hierarchy                   
+✓ ProtectProc=                                                Service has restricted access to process tree (/proc hidepid=)                 
+✓ SupplementaryGroups=                                        Service has no supplementary groups                                            
+✓ CapabilityBoundingSet=~CAP_SYS_RAWIO                        Service has no raw I/O access                                                  
+✓ CapabilityBoundingSet=~CAP_SYS_PTRACE                       Service has no ptrace() debugging abilities                                    
+✓ CapabilityBoundingSet=~CAP_SYS_(NICE|RESOURCE)              Service has no privileges to change resource use parameters                    
+✓ CapabilityBoundingSet=~CAP_NET_ADMIN                        Service has no network configuration privileges                                
+✓ CapabilityBoundingSet=~CAP_AUDIT_*                          Service has no audit subsystem access                                          
+✓ CapabilityBoundingSet=~CAP_SYS_ADMIN                        Service has no administrator privileges                                        
+✓ PrivateTmp=                                                 Service has no access to other software's temporary files                      
+✓ ProcSubset=                                                 Service has no access to non-process /proc files (/proc subset=)               
+✓ CapabilityBoundingSet=~CAP_SYSLOG                           Service has no access to kernel logging                                        
+✓ ProtectHome=                                                Service has no access to home directories                                      
+✓ PrivateDevices=                                             Service has no access to hardware devices                                      
+✗ CapabilityBoundingSet=~CAP_NET_(BIND_SERVICE|BROADCAST|RAW) Service has elevated networking privileges                                          0.1
+✗ PrivateNetwork=                                             Service has access to the host's network                                            0.5
+✗ DeviceAllow=                                                Service has a device ACL with some special devices: char-rtc:r                      0.1
+✓ KeyringMode=                                                Service doesn't share key material with other services                         
+✓ Delegate=                                                   Service does not maintain its own delegated control group subtree              
+✓ PrivateUsers=                                               Service does not have access to other users                                    
+✗ IPAddressDeny=                                              Service does not define an IP address allow list                                    0.2
+✓ NotifyAccess=                                               Service child processes cannot alter service state                             
+✓ ProtectClock=                                               Service cannot write to the hardware clock or system clock                     
+✓ CapabilityBoundingSet=~CAP_SYS_PACCT                        Service cannot use acct()                                                      
+✓ CapabilityBoundingSet=~CAP_KILL                             Service cannot send UNIX signals to arbitrary processes                        
+✓ ProtectKernelLogs=                                          Service cannot read from or write to the kernel log ring buffer                
+✓ CapabilityBoundingSet=~CAP_WAKE_ALARM                       Service cannot program timers that wake up the system                          
+✓ CapabilityBoundingSet=~CAP_(DAC_*|FOWNER|IPC_OWNER)         Service cannot override UNIX file/IPC permission checks                        
+✓ ProtectControlGroups=                                       Service cannot modify the control group file system                            
+✓ CapabilityBoundingSet=~CAP_LINUX_IMMUTABLE                  Service cannot mark files immutable                                            
+✓ CapabilityBoundingSet=~CAP_IPC_LOCK                         Service cannot lock memory into RAM                                            
+✓ ProtectKernelModules=                                       Service cannot load or read kernel modules                                     
+✓ CapabilityBoundingSet=~CAP_SYS_MODULE                       Service cannot load kernel modules                                             
+✓ CapabilityBoundingSet=~CAP_SYS_TTY_CONFIG                   Service cannot issue vhangup()                                                 
+✓ CapabilityBoundingSet=~CAP_SYS_BOOT                         Service cannot issue reboot()                                                  
+✓ CapabilityBoundingSet=~CAP_SYS_CHROOT                       Service cannot issue chroot()                                                  
+✓ PrivateMounts=                                              Service cannot install system mounts                                           
+✓ CapabilityBoundingSet=~CAP_BLOCK_SUSPEND                    Service cannot establish wake locks                                            
+✓ MemoryDenyWriteExecute=                                     Service cannot create writable executable memory mappings                      
+✓ RestrictNamespaces=~user                                    Service cannot create user namespaces                                          
+✓ RestrictNamespaces=~pid                                     Service cannot create process namespaces                                       
+✓ RestrictNamespaces=~net                                     Service cannot create network namespaces                                       
+✓ RestrictNamespaces=~uts                                     Service cannot create hostname namespaces                                      
+✓ RestrictNamespaces=~mnt                                     Service cannot create file system namespaces                                   
+✓ CapabilityBoundingSet=~CAP_LEASE                            Service cannot create file leases                                              
+✓ CapabilityBoundingSet=~CAP_MKNOD                            Service cannot create device nodes                                             
+✓ RestrictNamespaces=~cgroup                                  Service cannot create cgroup namespaces                                        
+✓ RestrictNamespaces=~ipc                                     Service cannot create IPC namespaces                                           
+✓ ProtectHostname=                                            Service cannot change system host/domainname                                   
+✓ CapabilityBoundingSet=~CAP_(CHOWN|FSETID|SETFCAP)           Service cannot change file ownership/access mode/capabilities                  
+✓ CapabilityBoundingSet=~CAP_SET(UID|GID|PCAP)                Service cannot change UID/GID identities/capabilities                          
+✓ LockPersonality=                                            Service cannot change ABI personality                                          
+✓ ProtectKernelTunables=                                      Service cannot alter kernel tunables (/proc/sys, …)                            
+✓ RestrictAddressFamilies=~AF_PACKET                          Service cannot allocate packet sockets                                         
+✓ RestrictAddressFamilies=~AF_NETLINK                         Service cannot allocate netlink sockets                                        
+✓ RestrictAddressFamilies=~AF_UNIX                            Service cannot allocate local sockets                                          
+✓ RestrictAddressFamilies=~…                                  Service cannot allocate exotic sockets                                         
+✓ CapabilityBoundingSet=~CAP_MAC_*                            Service cannot adjust SMACK MAC                                                
+✓ RestrictSUIDSGID=                                           SUID/SGID file creation by service is restricted                               
+✗ UMask=                                                      Files created by service are world-readable by default                              0.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
-
-Command: `nixpkgs-review pr 529733`
-Commit: [`f2a0bb87dac8c5c5dc87c6786fc69e13b9701a2e`](https://github.com/NixOS/nixpkgs/commit/f2a0bb87dac8c5c5dc87c6786fc69e13b9701a2e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f2a0bb87dac8c5c5dc87c6786fc69e13b9701a2e..pull/529733/head))
-Merge: [`7c4e109476c5ba829b445ad2dae7521b94ee57e3`](https://github.com/NixOS/nixpkgs/commit/7c4e109476c5ba829b445ad2dae7521b94ee57e3)
-
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/27248882222
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- t3code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- t3code
+→ Overall exposure level for alps.service: 1.2 OK :-)
+```
