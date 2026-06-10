@@ -1,41 +1,39 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/21] home-assistant-custom-components.local_openai: 1.7.0 -> 1.8.0
-Date: Wed, 10 Jun 2026 00:16:38 +0000
-Message-ID: <530148.patch.ed86ffb0fad9@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/21] home-assistant-custom-components.polaris-mqtt: 1.1.3 -> 1.1.4
+Date: Wed, 10 Jun 2026 00:16:39 +0000
+Message-ID: <530148.patch.4d1f02f95788@nixpkgs.nixlore.dev>
 In-Reply-To: <530148@nixpkgs.nixlore.dev>
 References: <530148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530148/commits/ed86ffb0fad999c4176d308d7c237d648c33d268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530148/commits/4d1f02f957886f18732d413639fe740cc2a347a0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/skye-harris/hass_local_openai_llm/compare/1.7.0...1.8.0
-
-Changelog: https://github.com/skye-harris/hass_local_openai_llm/releases/tag/1.8.0
+Diff: https://github.com/samoswall/polaris-mqtt/compare/v1.1.3...v1.1.4
 ---
- .../home-assistant/custom-components/local_openai/package.nix | 4 ++--
+ .../home-assistant/custom-components/polaris-mqtt/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/local_openai/package.nix b/pkgs/servers/home-assistant/custom-components/local_openai/package.nix
-index c1111a3f4be3..76abfc48cf6c 100644
---- a/pkgs/servers/home-assistant/custom-components/local_openai/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/local_openai/package.nix
-@@ -9,13 +9,13 @@
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "skye-harris";
-   domain = "local_openai";
--  version = "1.7.0";
-+  version = "1.8.0";
+diff --git a/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix b/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
+index 31009c79d092..d0866b0336df 100644
+--- a/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
+@@ -7,13 +7,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "samoswall";
+   domain = "polaris";
+-  version = "1.1.3";
++  version = "1.1.4";
  
    src = fetchFromGitHub {
-     inherit (finalAttrs) owner;
-     repo = "hass_local_openai_llm";
-     tag = finalAttrs.version;
--    hash = "sha256-hY5pBuQQ3/Ayr9jZ5clYaxn5aAZcub0XXtiqgBjdfxM=";
-+    hash = "sha256-L5gcjKTT9KvTHCuUxg+r0mBJ+jRZqLvF9o+X+6tSH6g=";
+     owner = "samoswall";
+     repo = "polaris-mqtt";
+     tag = "v${version}";
+-    hash = "sha256-H/SYO3suxtLnvAvk2gdgMT+gBlvymmgmvRCVk1zMtHo=";
++    hash = "sha256-G0DWgDLS62yKXE6gktb8z2xKFeH7Cu2zssQhEiuhwD0=";
    };
  
-   dependencies = [
+   meta = {
