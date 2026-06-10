@@ -1,39 +1,31 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/27] cosmic-screenshot: 1.0.13 -> 1.0.16
-Date: Wed, 10 Jun 2026 17:58:50 +0000
-Message-ID: <530443.patch.bca380403b7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/27] cosmic-session: 1.0.13 -> 1.0.16
+Date: Wed, 10 Jun 2026 17:58:51 +0000
+Message-ID: <530443.patch.30e3096e6f69@nixpkgs.nixlore.dev>
 In-Reply-To: <530443@nixpkgs.nixlore.dev>
 References: <530443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530443/commits/bca380403b7dc301780ba4b898c6811e9c770989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530443/commits/30e3096e6f69bd056b7fbcaa472530d04de4252a
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-screenshot/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-session/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-screenshot/package.nix b/pkgs/by-name/co/cosmic-screenshot/package.nix
-index 12a659a879f9..b5aa22076ca3 100644
---- a/pkgs/by-name/co/cosmic-screenshot/package.nix
-+++ b/pkgs/by-name/co/cosmic-screenshot/package.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/by-name/co/cosmic-session/package.nix b/pkgs/by-name/co/cosmic-session/package.nix
+index 2e1f5c7f875e..b5507b5bd6af 100644
+--- a/pkgs/by-name/co/cosmic-session/package.nix
++++ b/pkgs/by-name/co/cosmic-session/package.nix
+@@ -12,7 +12,7 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-screenshot";
+   pname = "cosmic-session";
 -  version = "1.0.13";
 +  version = "1.0.16";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-screenshot";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-0vJ2vnmM9IiP7llil8BQN/YU/fmlLIOoJTQpp8o/OrA=";
-+    hash = "sha256-DngKZDKfgVdSZLZAsPq+7p4r/go2Y6141LrCNGoxD1E=";
-   };
- 
-   cargoHash = "sha256-q0RJST1yeqPBjU5MseNZIrZw+brfDtQLKiw7wyViflE=";
