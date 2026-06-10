@@ -1,28 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yunusey" <yunusey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nixl: fix by relaxing torch in build-system
-Date: Wed, 10 Jun 2026 13:54:45 +0000
-Message-ID: <530363.c4670989923@nixpkgs.nixlore.dev>
-In-Reply-To: <530363@nixpkgs.nixlore.dev>
-References: <530363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.8.0
+Date: Wed, 10 Jun 2026 13:57:01 +0000
+Message-ID: <530138.r4468508072@nixpkgs.nixlore.dev>
+In-Reply-To: <530138@nixpkgs.nixlore.dev>
+References: <530138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530363#issuecomment-4670989923
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530138#pullrequestreview-4468508072
+X-GitHub-Login: yunusey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hi @CameronCandau,
 
-Command: `nixpkgs-review pr 530363 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `1d32c154bc08532837757025681b89efd611e61e`
+The changes look great to me; thanks a lot! I verified that everything works without any issues.
 
----
-### `x86_64-linux`
+>I found that the unsafe secrets override was still necessary in `installCheck`, since the build sandbox doesn't have a secret store available.
 
-  :white_check_mark: 2 packages built:
+I think that totally makes sense.
 
-- python313Packages.nixl
-- python314Packages.nixl
+
+> I also noticed your implementation takes a few different packaging approaches. Since I'm new to nixpkgs, I'm not sure whether it's better to mirror those changes here as well, or keep this update minimal if the current version looks acceptable.
+
+Actually, I am brand new to nixpkgs (no commits), so my packaging was just a rough draft. Please don't worry about mirroring my changes. Your version looks perfect!
+
+Reviewed-by: yunusey <yunusey@users.noreply.github.com>
