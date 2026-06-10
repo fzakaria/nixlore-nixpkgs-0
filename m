@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oauth2-proxy: 7.15.2 -> 7.15.3
-Date: Wed, 10 Jun 2026 21:35:16 +0000
-Message-ID: <529954.c4674779997@nixpkgs.nixlore.dev>
-In-Reply-To: <529954@nixpkgs.nixlore.dev>
-References: <529954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: clarify how 26.05's wpa_supplicant changes affect the ctrl_interface
+Date: Wed, 10 Jun 2026 22:08:25 +0000
+Message-ID: <529993.c4675096047@nixpkgs.nixlore.dev>
+In-Reply-To: <529993@nixpkgs.nixlore.dev>
+References: <529993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529954#issuecomment-4674779997
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529993#issuecomment-4675096047
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #530522
+Uh, I think you meant `ctrl_interface` in the commit message. If you want to amend...
