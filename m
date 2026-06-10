@@ -1,23 +1,79 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "singhc7" <singhc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plover_{4,5}: install desktop entry
-Date: Wed, 10 Jun 2026 21:33:32 +0000
-Message-ID: <530368.rc3391653477@nixpkgs.nixlore.dev>
-In-Reply-To: <530368.rc3391492649@nixpkgs.nixlore.dev>
-References: <530368@nixpkgs.nixlore.dev> <530368.rc3391492649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nautilus: 50.1 -> 50.2.2
+Date: Wed, 10 Jun 2026 21:33:46 +0000
+Message-ID: <530517.c4674768587@nixpkgs.nixlore.dev>
+In-Reply-To: <530517@nixpkgs.nixlore.dev>
+References: <530517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530368#discussion_r3391653477
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530517#issuecomment-4674768587
+X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/plover/5.nix b/pkgs/development/python-modules/plover/5.nix
-> @@ -124,6 +124,10 @@ buildPythonPackage (finalAttrs: {
->      "test/gui_qt/test_i18n_files.py" # babel errors
->    ];
->  
-> +  postInstall = ''
-> +    install -Dm 444 linux/plover.desktop $out/share/applications/plover.desktop
+## `nixpkgs-review` result
 
-i'm not sure i follow. desktop entries should not have absolute paths (see #308324), so `Exec=plover` seems correct. an icon would be nice, but i'm not sure where we'd source the icons that usually go in `$out/share/icons/hicolor/...`. and `Icon=plover` seems correct (other than not having real icons for it, of course) in theory; e.g. the `firefox.desktop` shipped as part of `firefox` in nixpkgs has `Icon=firefox`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
+
+Command: `nixpkgs-review pr 530517`
+Commit: [`c8598ddd353236d584aab38cf84a84eebcf531dd`](https://github.com/NixOS/nixpkgs/commit/c8598ddd353236d584aab38cf84a84eebcf531dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c8598ddd353236d584aab38cf84a84eebcf531dd..pull/530517/head))
+Merge: [`452b85e881da8cf44403dfb46a90239ce7c68037`](https://github.com/NixOS/nixpkgs/commit/452b85e881da8cf44403dfb46a90239ce7c68037)
+
+Logs: https://github.com/singhc7/nixpkgs-review-gha/actions/runs/27307026190
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- cinnamon-gsettings-overrides
+- code-nautilus
+- collision
+- dropbox-cli
+- eiciel
+- file-roller
+- gnome-terminal
+- gnomeExtensions.desktop-icons-ng-ding
+- gnomeExtensions.gtk4-desktop-icons-ng-ding
+- insync-nautilus
+- nautilus
+- nautilus-open-any-terminal
+- nautilus-open-in-blackbox
+- nautilus-python
+- nemo-fileroller
+- nemo-with-extensions
+- pantheon.file-roller-contract
+- papers
+- themechanger
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- cinnamon-gsettings-overrides
+- code-nautilus
+- collision
+- eiciel
+- file-roller
+- gnome-terminal
+- gnomeExtensions.desktop-icons-ng-ding
+- gnomeExtensions.gtk4-desktop-icons-ng-ding
+- nautilus
+- nautilus-open-any-terminal
+- nautilus-open-in-blackbox
+- nautilus-python
+- nemo-fileroller
+- nemo-with-extensions
+- pantheon.file-roller-contract
+- papers
+- themechanger
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
