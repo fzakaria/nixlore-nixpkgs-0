@@ -1,19 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: remove functor.wrapped after deprecation phase
-Date: Wed, 10 Jun 2026 16:19:27 +0000
-Message-ID: <510713.r4469615648@nixpkgs.nixlore.dev>
-In-Reply-To: <510713@nixpkgs.nixlore.dev>
-References: <510713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.69.3 -> 0.71.0
+Date: Wed, 10 Jun 2026 18:38:46 +0000
+Message-ID: <510823.merged.1781116726@nixpkgs.nixlore.dev>
+In-Reply-To: <510823@nixpkgs.nixlore.dev>
+References: <510823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510713#pullrequestreview-4469615648
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510823
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. One tiny thing that's a non-blocker.
-
-Reviewed-by: llakala <llakala@users.noreply.github.com>
+Merged into master as 2e192470a4d449e894320e508a50880091ff57bb.
