@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/qemu-vm: set daemon user in register-nix-paths
-Date: Wed, 10 Jun 2026 07:40:40 +0000
-Message-ID: <530251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/qemu-vm: set daemon user in register-nix-paths
+Date: Wed, 10 Jun 2026 07:40:41 +0000
+Message-ID: <530251.patch.1d4220be61a9@nixpkgs.nixlore.dev>
+In-Reply-To: <530251@nixpkgs.nixlore.dev>
+References: <530251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530251/commits/1d4220be61a94ba33f32ea7ca153533120558047
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526816.
+The register-nix-paths service caused the nix database to be owned by
+root, breaking unprivileged daemon support.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+It is unclear why this worked previously.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0fd107dc2e44950d1d35e448024389ca3e59229e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530251
-base-commit: b5cfb921f8c8594a29809186f42bf91b6c2fe028
+ nixos/modules/virtualisation/qemu-vm.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 01d0c6cca8c8..121a62e1b6f2 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -1307,6 +1307,8 @@ in
+       serviceConfig = {
+         Type = "oneshot";
+         RemainAfterExit = true;
++        User = lib.mkIf (config.nix.daemonUser != "root") config.nix.daemonUser;
++        Group = lib.mkIf (config.nix.daemonGroup != "root") config.nix.daemonGroup;
+       };
+       script = ''
+         if [[ "$(cat /proc/cmdline)" =~ regInfo=([^ ]*) ]]; then
