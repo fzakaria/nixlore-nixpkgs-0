@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-docutils: 0.22.3.20260223 -> 0.22.3.20260518
+Subject: Re: [PATCH 0/1] python3Packages.frigidaire: 0.18.45 -> 0.18.46
 Date: Wed, 10 Jun 2026 21:37:05 +0000
-Message-ID: <530509.merged.1781127425@nixpkgs.nixlore.dev>
-In-Reply-To: <530509@nixpkgs.nixlore.dev>
-References: <530509@nixpkgs.nixlore.dev>
+Message-ID: <530510.merged.1781127425@nixpkgs.nixlore.dev>
+In-Reply-To: <530510@nixpkgs.nixlore.dev>
+References: <530510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530510
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d4d0522d047005d9b47dd06594a9d3bd64af289.
+Merged into master as e2273a304f0ebcf4ed7c334445b750c9d7825f0d.
