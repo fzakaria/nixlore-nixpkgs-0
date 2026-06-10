@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "KnightMustard" <KnightMustard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "pkgs-lib/formats: Use .attrs.json where possible"
-Date: Wed, 10 Jun 2026 06:53:53 +0000
-Message-ID: <530238.c4667422439@nixpkgs.nixlore.dev>
-In-Reply-To: <530238@nixpkgs.nixlore.dev>
-References: <530238@nixpkgs.nixlore.dev>
+Subject: Re: services.tailscale.serve: cannot configure HTTPS (TLS termination), only plain HTTP/TCP
+Date: Wed, 10 Jun 2026 06:55:00 +0000
+Message-ID: <530174.c4667435084@nixpkgs.nixlore.dev>
+In-Reply-To: <530174@nixpkgs.nixlore.dev>
+References: <530174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530238#issuecomment-4667422439
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530174#issuecomment-4667435084
+X-GitHub-Login: KnightMustard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900: wrong target branch, you wanted to merge to `master`.
+I seem to be having this issue on tailscale 1.98.2.
