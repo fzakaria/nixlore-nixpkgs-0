@@ -1,15 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.debug.runTests: exclude tests.tests from test cases
-Date: Wed, 10 Jun 2026 19:23:56 +0000
-Message-ID: <529236.c4673668131@nixpkgs.nixlore.dev>
-In-Reply-To: <529236@nixpkgs.nixlore.dev>
-References: <529236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] pkgs.formats: performance cleanups
+Date: Wed, 10 Jun 2026 20:26:33 +0000
+Message-ID: <529122.r4471337945@nixpkgs.nixlore.dev>
+In-Reply-To: <529122@nixpkgs.nixlore.dev>
+References: <529122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529236#issuecomment-4673668131
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529122#pullrequestreview-4471337945
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added some test cases for `lib.debug.runTests` itself.
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
