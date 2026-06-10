@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-nixos: fix darwin build
-Date: Wed, 10 Jun 2026 00:28:00 +0000
-Message-ID: <527159.c4665312278@nixpkgs.nixlore.dev>
-In-Reply-To: <527159@nixpkgs.nixlore.dev>
-References: <527159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottles-unwrapped: 63.2 -> 64.1
+Date: Wed, 10 Jun 2026 01:20:58 +0000
+Message-ID: <527369.c4665596392@nixpkgs.nixlore.dev>
+In-Reply-To: <527369@nixpkgs.nixlore.dev>
+References: <527369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527159#issuecomment-4665312278
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527369#issuecomment-4665596392
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #530152
+I cannot repro on unstable or stable (26.05), could you share more details about the issue?
