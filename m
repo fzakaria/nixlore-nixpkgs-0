@@ -1,31 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocqPackages.micromega-plugin: fix hash
-Date: Wed, 10 Jun 2026 05:56:21 +0000
-Message-ID: <530228.patch.e45516ba3bf2@nixpkgs.nixlore.dev>
-In-Reply-To: <530228@nixpkgs.nixlore.dev>
-References: <530228@nixpkgs.nixlore.dev>
+Subject: Re: steam: missing build-ids for shared objects
+Date: Wed, 10 Jun 2026 05:56:49 +0000
+Message-ID: <530223.c4667029650@nixpkgs.nixlore.dev>
+In-Reply-To: <530223@nixpkgs.nixlore.dev>
+References: <530223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530228/commits/e45516ba3bf2cccc2bb34fec7e4e4477a71a365b
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530223#issuecomment-4667029650
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/rocq-modules/micromega-plugin/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/rocq-modules/micromega-plugin/default.nix b/pkgs/development/rocq-modules/micromega-plugin/default.nix
-index 5be07cf07077..cc0be5454447 100644
---- a/pkgs/development/rocq-modules/micromega-plugin/default.nix
-+++ b/pkgs/development/rocq-modules/micromega-plugin/default.nix
-@@ -19,7 +19,7 @@ mkRocqDerivation {
-     ] null;
- 
-   release = {
--    "1.1.0".sha256 = "sha256-OszFXGLnm0rGAZVRCq/riQUK1DuhPyfv49GBePkQWAI=";
-+    "1.1.0".hash = "sha256-CWMbGErC5bu20Yu9eskgslLkzmSof6klNlOYEkQjUjc=";
-   };
-   releaseRev = v: "v${v}";
- 
+Those are entirely unrelated issues. Try running `steam --reset` first.
