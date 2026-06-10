@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] COSMIC stable 1.0.16
-Date: Wed, 10 Jun 2026 21:57:43 +0000
-Message-ID: <530443.c4675003170@nixpkgs.nixlore.dev>
-In-Reply-To: <530443@nixpkgs.nixlore.dev>
-References: <530443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deep-ep: add missing ninja build-system
+Date: Wed, 10 Jun 2026 21:58:34 +0000
+Message-ID: <530347.r4471899185@nixpkgs.nixlore.dev>
+In-Reply-To: <530347@nixpkgs.nixlore.dev>
+References: <530347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530443#issuecomment-4675003170
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530347#pullrequestreview-4471899185
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I forgot #501979 was merged in `staging`, not `master`. I've addressed that in the latest force push. Sorry about that.
+Approved.
 
-if this is merged now, will we have a conflict once staging-next makes it to master?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
