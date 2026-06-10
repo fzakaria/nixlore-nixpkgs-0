@@ -1,15 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deja: 0.3.0 -> 0.3.1
-Date: Wed, 10 Jun 2026 07:21:35 +0000
-Message-ID: <530130.merged.1781076095@nixpkgs.nixlore.dev>
-In-Reply-To: <530130@nixpkgs.nixlore.dev>
-References: <530130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-fuzz: 0.13.1 -> 0.13.2
+Date: Wed, 10 Jun 2026 07:22:53 +0000
+Message-ID: <530096.c4667652306@nixpkgs.nixlore.dev>
+In-Reply-To: <530096@nixpkgs.nixlore.dev>
+References: <530096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530130
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530096#issuecomment-4667652306
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 001d3a34073a27ae531bd67c2f8eae9e3022ecd3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530096`
+Commit: `0b74a6f0a506bb6872244e69c01d108ea667bc66`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-fuzz
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-fuzz
