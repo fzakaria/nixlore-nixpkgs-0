@@ -1,28 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nvtop: Migrate to cudaPackages
-Date: Wed, 10 Jun 2026 15:14:10 +0000
-Message-ID: <521327.c4671710308@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 15:16:34 +0000
+Message-ID: <521327.r4469201771@nixpkgs.nixlore.dev>
 In-Reply-To: <521327@nixpkgs.nixlore.dev>
 References: <521327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521327#issuecomment-4671710308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521327#pullrequestreview-4469201771
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Nice!
 
-Command: `nixpkgs-review pr 521327 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `f60b3ffdd5cc39f16e0c275dc353a3bb0d87d63b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nvtopPackages.full
-- nvtopPackages.nvidia
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
