@@ -1,39 +1,36 @@
-From: "zweiler1" <zweiler1@users.noreply.github.com>
+From: "Marc Zweiler" <marc.zweiler@outlook.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add flint lang packages
-Date: Wed, 10 Jun 2026 19:35:40 +0000
-Message-ID: <530494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add zweiler1
+Date: Wed, 10 Jun 2026 19:35:41 +0000
+Message-ID: <530494.patch.6c4df1d05181@nixpkgs.nixlore.dev>
+In-Reply-To: <530494@nixpkgs.nixlore.dev>
+References: <530494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530494/commits/6c4df1d051810d939ff6751e41e1b41ae2a286bb
 X-GitHub-Login: zweiler1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-This PR adds two new packages:
-
-- `flintc`: The Flint programming language compiler and language server (`flintc` + `fls`)
-- `fip-c`: The C Interop Module utilizing the Flint Interop Protocol
-
-Both packages are built from source.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-- Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md]
-
-## Additional context
-
-- Maintainer addition (`zweiler1`) is included in the same PR as the first commit.
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-**Note for reviewers:** This is my first contribution to nixpkgs, so I hope I got everything correct, but am not 100% sure
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/530494
-base-commit: 2a165e101bbd61073867efe797480d830b943f1c
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 974b6277c138..7a58692032d5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -33326,6 +33326,13 @@
+     githubId = 41721295;
+     matrix = "@michael_wzq:matrix.org";
+   };
++  zweiler1 = {
++    name = "Marc Zweiler";
++    email = "marc.zweiler@outlook.at";
++    github = "zweiler1";
++    githubId = 131394789;
++    keys = [ { fingerprint = "5D51 A11D 0F30 FD88 D291  73AC 6D7C F0EA 0ABD 3370"; } ];
++  };
+   zx2c4 = {
+     email = "Jason@zx2c4.com";
+     github = "zx2c4";
