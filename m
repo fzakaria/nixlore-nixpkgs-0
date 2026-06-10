@@ -1,17 +1,17 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nut: fix systemd units to more closely match upstream units
-Date: Wed, 10 Jun 2026 04:31:14 +0000
-Message-ID: <530197.rc3385509007@nixpkgs.nixlore.dev>
-In-Reply-To: <530197@nixpkgs.nixlore.dev>
-References: <530197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfswitch: 1.18.0 -> 1.19.0
+Date: Wed, 10 Jun 2026 04:36:17 +0000
+Message-ID: <530212.r4464524873@nixpkgs.nixlore.dev>
+In-Reply-To: <530212@nixpkgs.nixlore.dev>
+References: <530212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530197#discussion_r3385509007
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530212#pullrequestreview-4464524873
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/nut/hardcode-systemd-analyze.patch b/pkgs/by-name/nu/nut/hardcode-systemd-analyze.patch
+Approved.
 
-I can confirm that this patch is required (passing `systemd` to the native build inputs doesn't fix the issue).
+Reviewed-by: psibi <psibi@users.noreply.github.com>
