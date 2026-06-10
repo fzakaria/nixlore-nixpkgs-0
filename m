@@ -1,143 +1,48 @@
-From: "K900" <me@0upti.me>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "pkgs-lib/formats: Use .attrs.json where possible"
-Date: Wed, 10 Jun 2026 06:29:12 +0000
-Message-ID: <530238.patch.bf6ada5d786e@nixpkgs.nixlore.dev>
-In-Reply-To: <530238@nixpkgs.nixlore.dev>
-References: <530238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Package.python-sat: 1.9.dev2 -> 1.9.dev5
+Date: Wed, 10 Jun 2026 06:29:47 +0000
+Message-ID: <530239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530238/commits/bf6ada5d786e8aa4faff128e7e73a4792c2e99fe
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530239
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/pkgs-lib/formats.nix | 46 +++++++++++++++++++++++++--------------
- 1 file changed, 30 insertions(+), 16 deletions(-)
+## Things done
 
-diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 57517472e08f..2f3e5ad9d191 100644
---- a/pkgs/pkgs-lib/formats.nix
-+++ b/pkgs/pkgs-lib/formats.nix
-@@ -142,12 +142,14 @@ optionalAttrs allowAliases aliases
-           runCommand name
-             {
-               nativeBuildInputs = [ jq ];
--              inherit value;
-+              value = builtins.toJSON value;
-               preferLocalBuild = true;
-               __structuredAttrs = true;
-             }
-             ''
--              jq .value "$NIX_ATTRS_JSON_FILE" > $out
-+              valuePath="$TMPDIR/value"
-+              printf "%s" "$value" > "$valuePath"
-+              jq . "$valuePath" > $out
-             ''
-         ) { };
- 
-@@ -165,12 +167,14 @@ optionalAttrs allowAliases aliases
-           runCommand name
-             {
-               nativeBuildInputs = [ remarshal_0_17 ];
--              inherit value;
-+              value = builtins.toJSON value;
-               preferLocalBuild = true;
-               __structuredAttrs = true;
-             }
-             ''
--              json2yaml --unwrap value "$NIX_ATTRS_JSON_FILE" "$out"
-+              valuePath="$TMPDIR/value"
-+              printf "%s" "$value" > "$valuePath"
-+              json2yaml "$valuePath" "$out"
-             ''
-         ) { };
- 
-@@ -188,12 +192,14 @@ optionalAttrs allowAliases aliases
-           runCommand name
-             {
-               nativeBuildInputs = [ remarshal ];
--              inherit value;
-+              value = builtins.toJSON value;
-               preferLocalBuild = true;
-               __structuredAttrs = true;
-             }
-             ''
--              json2yaml --unwrap value "$NIX_ATTRS_JSON_FILE" "$out"
-+              valuePath="$TMPDIR/value"
-+              printf "%s" "$value" > "$valuePath"
-+              json2yaml "$valuePath" "$out"
-             ''
-         ) { };
- 
-@@ -932,8 +938,8 @@ optionalAttrs allowAliases aliases
-                 python3
-                 black
-               ];
--              imports = value._imports or [ ];
--              value = removeAttrs value [ "_imports" ];
-+              imports = builtins.toJSON (value._imports or [ ]);
-+              value = builtins.toJSON (removeAttrs value [ "_imports" ]);
-               pythonGen = pkgs.writeText "pythonGen" ''
-                 import json
-                 import os
-@@ -956,20 +962,26 @@ optionalAttrs allowAliases aliases
-                     else:
-                         return repr(value)
- 
--                with open(os.environ["NIX_ATTRS_JSON_FILE"], "r") as f:
--                    attrs = json.load(f)
--                    if attrs["imports"] is not None:
--                        for i in attrs["imports"]:
-+                with open(os.environ["importsPath"], "r") as f:
-+                    imports = json.load(f)
-+                    if imports is not None:
-+                        for i in imports:
-                             print(f"import {i}")
-                         print()
- 
--                    for key, value in attrs["value"].items():
-+                with open(os.environ["valuePath"], "r") as f:
-+                    for key, value in json.load(f).items():
-                         print(f"{key} = {recursive_repr(value)}")
-               '';
-               preferLocalBuild = true;
-               __structuredAttrs = true;
-             }
-             ''
-+              export importsPath="$TMPDIR/imports"
-+              printf "%s" "$imports" > "$importsPath"
-+              export valuePath="$TMPDIR/value"
-+              printf "%s" "$value" > "$valuePath"
-+              cat "$valuePath"
-               python3 "$pythonGen" > $out
-               black $out
-             ''
-@@ -999,14 +1011,14 @@ optionalAttrs allowAliases aliases
-                   python3Packages.xmltodict
-                   libxml2Python
-                 ];
--                inherit value;
-+                value = builtins.toJSON value;
-                 pythonGen = pkgs.writeText "pythonGen" ''
-                   import json
-                   import os
-                   import xmltodict
- 
--                  with open(os.environ["NIX_ATTRS_JSON_FILE"], "r") as f:
--                      print(xmltodict.unparse(json.load(f)["value"], full_document=${
-+                  with open(os.environ["valuePath"], "r") as f:
-+                      print(xmltodict.unparse(json.load(f), full_document=${
-                         if withHeader then "True" else "False"
-                       }, pretty=True, indent=" " * 2))
-                 '';
-@@ -1014,6 +1026,8 @@ optionalAttrs allowAliases aliases
-                 __structuredAttrs = true;
-               }
-               ''
-+                export valuePath="$TMPDIR/value"
-+                printf "%s" "$value" > "$valuePath"
-                 python3 "$pythonGen" > $out
-                 xmllint $out > /dev/null
-               ''
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530239
+base-commit: f3c00d2737ae70055f5207e2421c46eb5fec7876
