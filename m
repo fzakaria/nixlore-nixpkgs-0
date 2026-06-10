@@ -1,42 +1,39 @@
-From: "Boris Nagaev" <bnagaev@gmail.com>
+From: "zweiler1" <zweiler1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightning-loop: 0.33.0 -> 0.33.2
-Date: Wed, 10 Jun 2026 19:35:05 +0000
-Message-ID: <530493.patch.ead025ad8ad9@nixpkgs.nixlore.dev>
-In-Reply-To: <530493@nixpkgs.nixlore.dev>
-References: <530493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add flint lang packages
+Date: Wed, 10 Jun 2026 19:35:40 +0000
+Message-ID: <530494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530493/commits/ead025ad8ad98998e274804339bb08e5aa4d5df5
-X-GitHub-Login: starius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530494
+X-GitHub-Login: zweiler1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lightning-loop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/li/lightning-loop/package.nix b/pkgs/by-name/li/lightning-loop/package.nix
-index de703a7f968b..a31298220176 100644
---- a/pkgs/by-name/li/lightning-loop/package.nix
-+++ b/pkgs/by-name/li/lightning-loop/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "lightning-loop";
--  version = "0.33.0-beta";
-+  version = "0.33.2-beta";
- 
-   src = fetchFromGitHub {
-     owner = "lightninglabs";
-     repo = "loop";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-LfVC/s7VNc3LvypjdSFo0s2Ssmhk1Lzm9ojWGqaNCmI=";
-+    hash = "sha256-NdwXEm5sj+Y5CPT9y658B6NTbM7heco5gLotyjBdg9c=";
-   };
- 
--  vendorHash = "sha256-pzcOKYw2kXfGUOBZmuUYuEfRUY8f1PSj30tvhttEwAk=";
-+  vendorHash = "sha256-2/T/rt1Q86tyzNOiweuDLEAUiSoYTRf/RiERV6MBmZg=";
- 
-   subPackages = [
-     "cmd/loop"
+This PR adds two new packages:
+
+- `flintc`: The Flint programming language compiler and language server (`flintc` + `fls`)
+- `fip-c`: The C Interop Module utilizing the Flint Interop Protocol
+
+Both packages are built from source.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md]
+
+## Additional context
+
+- Maintainer addition (`zweiler1`) is included in the same PR as the first commit.
+
+---
+
+**Note for reviewers:** This is my first contribution to nixpkgs, so I hope I got everything correct, but am not 100% sure
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530494
+base-commit: 2a165e101bbd61073867efe797480d830b943f1c
