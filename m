@@ -1,15 +1,15 @@
-From: "orvitpng" <orvitpng@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlp: 1.9.1 -> 1.10.0
-Date: Tue, 09 Jun 2026 19:46:47 +0000
-Message-ID: <515803.c4663433022@nixpkgs.nixlore.dev>
-In-Reply-To: <515803@nixpkgs.nixlore.dev>
-References: <515803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcc: replace usage of libgcc.lib with libgcc
+Date: Wed, 10 Jun 2026 00:43:08 +0000
+Message-ID: <515911.merged.1781052188@nixpkgs.nixlore.dev>
+In-Reply-To: <515911@nixpkgs.nixlore.dev>
+References: <515911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515803#issuecomment-4663433022
-X-GitHub-Login: orvitpng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515911
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@neutralalice sorry to ping; I was curious if you are still working on this.
+Merged into master as 8350d22b812d20a4c6a18f25a11e54f00f69967e.
