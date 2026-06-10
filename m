@@ -1,27 +1,15 @@
-From: "JasperSurmont" <JasperSurmont@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bolt-launcher: 0.21.1 -> 0.22.0
+Subject: [PATCH 3/9] Merge master into staging-nixos
 Date: Wed, 10 Jun 2026 06:55:21 +0000
-Message-ID: <530241.c4667438617@nixpkgs.nixlore.dev>
-In-Reply-To: <530241@nixpkgs.nixlore.dev>
-References: <530241@nixpkgs.nixlore.dev>
+Message-ID: <530243.patch.bcc3f5644fd8@nixpkgs.nixlore.dev>
+In-Reply-To: <530243@nixpkgs.nixlore.dev>
+References: <530243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530241#issuecomment-4667438617
-X-GitHub-Login: JasperSurmont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530243/commits/bcc3f5644fd888c3d3c6ea686f7b87d23061106e
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 530241`
-Commit: `99a3640cde7c9e67298c74c3fefb44575c09553b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bolt-launcher
+[nixlore: commit bcc3f5644fd888c3d3c6ea686f7b87d23061106e is a merge and has no patch of its own.]
