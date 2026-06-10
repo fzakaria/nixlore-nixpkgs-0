@@ -1,17 +1,15 @@
-From: "kalken" <kalken@users.noreply.github.com>
+From: "ReStranger" <ReStranger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rpcs3
-Date: Wed, 10 Jun 2026 13:59:23 +0000
-Message-ID: <529700.c4671035481@nixpkgs.nixlore.dev>
-In-Reply-To: <529700@nixpkgs.nixlore.dev>
-References: <529700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-websearch: 1.2.7 -> 2.1.9
+Date: Wed, 10 Jun 2026 14:05:10 +0000
+Message-ID: <529826.c4671091092@nixpkgs.nixlore.dev>
+In-Reply-To: <529826@nixpkgs.nixlore.dev>
+References: <529826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529700#issuecomment-4671035481
-X-GitHub-Login: kalken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529826#issuecomment-4671091092
+X-GitHub-Login: ReStranger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ilian 
-
-I have the same issues
+@NixOS/nixpkgs-merge-bot merge
