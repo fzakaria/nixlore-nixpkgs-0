@@ -1,29 +1,16 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "luuumine" <luuumine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests/systemd-xdg-autostart: init
-Date: Wed, 10 Jun 2026 17:55:21 +0000
-Message-ID: <522341.rc3390407328@nixpkgs.nixlore.dev>
-In-Reply-To: <522341.rc3388830603@nixpkgs.nixlore.dev>
-References: <522341@nixpkgs.nixlore.dev> <522341.rc3388830603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wealthfolio-server: init at 3.5.2, nixos/wealthfolio: init
+Date: Wed, 10 Jun 2026 18:20:59 +0000
+Message-ID: <522410.c4673142395@nixpkgs.nixlore.dev>
+In-Reply-To: <522410@nixpkgs.nixlore.dev>
+References: <522410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522341#discussion_r3390407328
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522410#issuecomment-4673142395
+X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-xdg-autostart.nix b/nixos/tests/systemd-xdg-autostart.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +  testScript = ''
-> +    start_all()
-> +
-> +    machine.wait_for_unit("multi-user.target")
-> +
-> +    machine.systemctl("start run-xdg-autostart.target", user="${user}")
-> +    machine.wait_for_file("/tmp/test-ran-successfully", timeout=60)
-> +  '';
-
-> This should set xdg.autostart.enable explicitly.
-
-Done!
+Accidentally included the previous python commit during the rebase so we got the `topic:python` badge now and it did not go away when i fixed my push..
+This PR does *not* have anything to do with Python, it's only a PR to add a package and a nixos module.
