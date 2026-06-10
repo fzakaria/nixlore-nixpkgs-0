@@ -1,33 +1,29 @@
-From: "nick-linux8" <nick.stationengineer@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaml-fmt: add nick-linux to maintainers
-Date: Wed, 10 Jun 2026 01:24:40 +0000
-Message-ID: <530166.patch.108d274ce4b4@nixpkgs.nixlore.dev>
-In-Reply-To: <530166@nixpkgs.nixlore.dev>
-References: <530166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bobgen: 0.42.0 -> 0.45.0
+Date: Wed, 10 Jun 2026 01:27:38 +0000
+Message-ID: <530143.c4665623756@nixpkgs.nixlore.dev>
+In-Reply-To: <530143@nixpkgs.nixlore.dev>
+References: <530143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530166/commits/108d274ce4b49c9261964dfd07b233c5bc7a4613
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530143#issuecomment-4665623756
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yamlfmt/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+@spotdemo4 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ya/yamlfmt/package.nix b/pkgs/by-name/ya/yamlfmt/package.nix
-index cd7ccb51bfa4..d849079f0587 100644
---- a/pkgs/by-name/ya/yamlfmt/package.nix
-+++ b/pkgs/by-name/ya/yamlfmt/package.nix
-@@ -47,7 +47,9 @@ buildGoModule (finalAttrs: {
-     homepage = "https://github.com/google/yamlfmt";
-     changelog = "https://github.com/google/yamlfmt/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      nick-linux
-+    ];
-     mainProgram = "yamlfmt";
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: spotdemo4 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: spotdemo4 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
