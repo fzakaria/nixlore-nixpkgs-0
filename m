@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scikit-bio: 0.7.2 -> 0.7.3
-Date: Wed, 10 Jun 2026 05:28:16 +0000
-Message-ID: <530221.patch.b0daf4616bc0@nixpkgs.nixlore.dev>
-In-Reply-To: <530221@nixpkgs.nixlore.dev>
-References: <530221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neowall: 0.4.7 -> 0.5.0
+Date: Wed, 10 Jun 2026 05:38:37 +0000
+Message-ID: <530196.c4666916118@nixpkgs.nixlore.dev>
+In-Reply-To: <530196@nixpkgs.nixlore.dev>
+References: <530196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530221/commits/b0daf4616bc0c3307be285e06ee895b08d0c625b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530196#issuecomment-4666916118
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scikit-bio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/scikit-bio/default.nix b/pkgs/development/python-modules/scikit-bio/default.nix
-index 1190d875005a..862240603244 100644
---- a/pkgs/development/python-modules/scikit-bio/default.nix
-+++ b/pkgs/development/python-modules/scikit-bio/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "scikit-bio";
--  version = "0.7.2";
-+  version = "0.7.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scikit-bio";
-     repo = "scikit-bio";
-     tag = finalAttrs.version;
--    hash = "sha256-zBOUZukqLhTxKG9BluWB+2zTCx5ALhM1s+YP2itqg9A=";
-+    hash = "sha256-7cptpv7x/2KJbyMCZ4X6wVVUMx+CDcZ6nOtbeUoD5a0=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dedb53f`](https://github.com/Defelo/nixpkgs-review-gha/commit/dedb53fff81b22ca68f619e99f862a5443fd4540))
+
+Command: `nixpkgs-review pr 530196`
+Commit: [`b92f00f1aa2dd915f568c63ad3474e1998b0741d`](https://github.com/NixOS/nixpkgs/commit/b92f00f1aa2dd915f568c63ad3474e1998b0741d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b92f00f1aa2dd915f568c63ad3474e1998b0741d..pull/530196/head))
+Merge: [`02405185e7513306d4c0ee4481898797373713f0`](https://github.com/NixOS/nixpkgs/commit/02405185e7513306d4c0ee4481898797373713f0)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/27255561354/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neowall
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neowall
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
