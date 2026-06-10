@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/console: useXkbConfig writes store path, shown at boot password prompt
-Date: Wed, 10 Jun 2026 05:46:22 +0000
-Message-ID: <529189.c4666955282@nixpkgs.nixlore.dev>
-In-Reply-To: <529189@nixpkgs.nixlore.dev>
-References: <529189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] it-tools: 2024.10.22-7ca5933 -> 0-unstable-2026-06-08
+Date: Wed, 10 Jun 2026 07:53:15 +0000
+Message-ID: <529456.c4667871190@nixpkgs.nixlore.dev>
+In-Reply-To: <529456@nixpkgs.nixlore.dev>
+References: <529456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529189#issuecomment-4666955282
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529456#issuecomment-4667871190
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, ok it's plymouth showing that prompt. Yes, probably they need to take the basename of KEYMAP. If we then name the keymap file based on `services.xserver.xkb.layout` (instead of just xkb-console-keymap), the prompt would show something sensible.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529456`
+Commit: `2e9835cf0eb742b284188ff493e43e1118cd684b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- it-tools
