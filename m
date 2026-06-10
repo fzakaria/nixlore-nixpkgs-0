@@ -1,18 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifstate: 2.3.0 -> 2.4.1
-Date: Wed, 10 Jun 2026 15:55:29 +0000
-Message-ID: <529289.c4671992750@nixpkgs.nixlore.dev>
-In-Reply-To: <529289@nixpkgs.nixlore.dev>
-References: <529289@nixpkgs.nixlore.dev>
+Subject: Re: pnpm 8 EOL
+Date: Wed, 10 Jun 2026 15:56:55 +0000
+Message-ID: <529286.c4672002467@nixpkgs.nixlore.dev>
+In-Reply-To: <529286@nixpkgs.nixlore.dev>
+References: <529286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529289#issuecomment-4671992750
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529286#issuecomment-4672002467
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport branch created but failed to create PR.
-Request to create PR rejected with status 401.
-
-(see action log for full response)
+Opened issue for remark42 https://github.com/umputun/remark42/issues/2085 and caddyfile-language-server https://github.com/caddyserver/vscode-caddyfile/issues/313
