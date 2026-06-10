@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sentry-cli: 2.58.2 -> 3.8.3-snapshot.20261103.72d5a61
-Date: Mon, 01 Jun 2026 01:49:38 +0000
-Message-ID: <471040.c4588970206@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 06:27:57 +0000
+Message-ID: <471040.c4667211221@nixpkgs.nixlore.dev>
 In-Reply-To: <471040@nixpkgs.nixlore.dev>
 References: <471040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471040#issuecomment-4588970206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471040#issuecomment-4667211221
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for sentry-cli is: Command line utility to work with Sentry
 
 meta.homepage for sentry-cli is: https://docs.sentry.io/cli/
 
-meta.changelog for sentry-cli is: https://github.com/getsentry/sentry-cli/raw/3.4.4-snapshot.20260528.4338ee0/CHANGELOG.md
+meta.changelog for sentry-cli is: https://github.com/getsentry/sentry-cli/raw/3.5.1-snapshot.20260602.8c2c0e9/CHANGELOG.md
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,8 +33,8 @@ meta.changelog for sentry-cli is: https://github.com/getsentry/sentry-cli/raw/3.
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 3.4.4-snapshot.20260528.4338ee0 with grep in /nix/store/ci76bx0d4wd9lzlpm7ygbvpdbzwlfgsx-sentry-cli-3.4.4-snapshot.20260528.4338ee0
-- found 3.4.4-snapshot.20260528.4338ee0 in filename of file in /nix/store/ci76bx0d4wd9lzlpm7ygbvpdbzwlfgsx-sentry-cli-3.4.4-snapshot.20260528.4338ee0
+- found 3.5.1-snapshot.20260602.8c2c0e9 with grep in /nix/store/1nnxhfy9cnibj8l9h6n32nbgwjyc86xz-sentry-cli-3.5.1-snapshot.20260602.8c2c0e9
+- found 3.5.1-snapshot.20260602.8c2c0e9 in filename of file in /nix/store/1nnxhfy9cnibj8l9h6n32nbgwjyc86xz-sentry-cli-3.5.1-snapshot.20260602.8c2c0e9
 
 ---
 
@@ -53,7 +53,7 @@ sentry-cli
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/ci76bx0d4wd9lzlpm7ygbvpdbzwlfgsx-sentry-cli-3.4.4-snapshot.20260528.4338ee0 \
+nix-store -r /nix/store/1nnxhfy9cnibj8l9h6n32nbgwjyc86xz-sentry-cli-3.5.1-snapshot.20260602.8c2c0e9 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A sentry-cli https://github.com/r-ryantm/nixpkgs/archive/2866c34ce557338485c43bd43c01b97c96c21adf.tar.gz
+nix-build -A sentry-cli https://github.com/r-ryantm/nixpkgs/archive/2fb672ee8081ddb3c478c7eced891f8c87ba24d7.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/2866c34ce557338485c43bd43c01b97c96c21adf#sentry-cli
+nix build github:r-ryantm/nixpkgs/2fb672ee8081ddb3c478c7eced891f8c87ba24d7#sentry-cli
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/ci76bx0d4wd9lzlpm7ygbvpdbzwlfgsx-sentry-cli-3.4.4-snapshot.20260528.4338ee0
-ls -la /nix/store/ci76bx0d4wd9lzlpm7ygbvpdbzwlfgsx-sentry-cli-3.4.4-snapshot.20260528.4338ee0/bin
+ls -la /nix/store/1nnxhfy9cnibj8l9h6n32nbgwjyc86xz-sentry-cli-3.5.1-snapshot.20260602.8c2c0e9
+ls -la /nix/store/1nnxhfy9cnibj8l9h6n32nbgwjyc86xz-sentry-cli-3.5.1-snapshot.20260602.8c2c0e9/bin
 ```
 ---
 
@@ -92,7 +92,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `2866c34ce557338485c43bd43c01b97c96c21adf`
+Commit: `2fb672ee8081ddb3c478c7eced891f8c87ba24d7`
 
 ---
 ### `x86_64-linux`
