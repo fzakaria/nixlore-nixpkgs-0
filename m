@@ -1,27 +1,19 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixosTests/cosmic: move core logic into a dedicated script
-Date: Wed, 10 Jun 2026 04:08:18 +0000
-Message-ID: <519448.rc3385428895@nixpkgs.nixlore.dev>
-In-Reply-To: <519448.rc3385416879@nixpkgs.nixlore.dev>
-References: <519448@nixpkgs.nixlore.dev> <519448.rc3385416879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gpu-screen-recorder: add overlayUI option with UI package
+Date: Wed, 10 Jun 2026 06:56:43 +0000
+Message-ID: <519117.r4465313835@nixpkgs.nixlore.dev>
+In-Reply-To: <519117@nixpkgs.nixlore.dev>
+References: <519117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519448#discussion_r3385428895
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519117#pullrequestreview-4465313835
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/empty-pdf/package.nix b/pkgs/by-name/em/empty-pdf/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    mv empty.pdf $out
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "An empty PDF file intended to be used for testing.";
-> +    maintainers = with lib.maintainers; [ thefossguy ];
+Approved.
 
-No problem. But I hope you don't mind if I do it in a follow-up PR.
+Looks to be working just fine, and I generally like the approach for the module here. Not sure if the commits should be squashed before merge, but that's for the committer to figure out.
+
+Reviewed-by: timschumi <timschumi@users.noreply.github.com>
