@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fluss-api: 0.2.4 -> 0.2.5
-Date: Wed, 10 Jun 2026 19:39:38 +0000
-Message-ID: <530496.patch.364105ab1a10@nixpkgs.nixlore.dev>
-In-Reply-To: <530496@nixpkgs.nixlore.dev>
-References: <530496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update treesitter org and org-nvim grammars to maintained fork
+Date: Wed, 10 Jun 2026 19:39:49 +0000
+Message-ID: <530059.c4673790074@nixpkgs.nixlore.dev>
+In-Reply-To: <530059@nixpkgs.nixlore.dev>
+References: <530059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530496/commits/364105ab1a10ff760621460683c416480c188a16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530059#issuecomment-4673790074
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fluss-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @NovaViper as long as we get `org.so` file, it doesn't matter. I'm not familiar how nix os , but I assume it would not matter.
 
-diff --git a/pkgs/development/python-modules/fluss-api/default.nix b/pkgs/development/python-modules/fluss-api/default.nix
-index b346014af6d2..2bbce4d981b8 100644
---- a/pkgs/development/python-modules/fluss-api/default.nix
-+++ b/pkgs/development/python-modules/fluss-api/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fluss-api";
--  version = "0.2.4";
-+  version = "0.2.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fluss";
-     repo = "Fluss_Python_Library";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zAhxx2X1DnfXlf+OzyACx6e3bQkoagffBPPnEe05xbM=";
-+    hash = "sha256-LXuQUVHssQPA7QTFZm3gqs/WKsDz4HCAyG7ktWIrLBY=";
-   };
- 
-   build-system = [ setuptools ];
+Cool! Then I think we're good to go! I gave the pr a test with my custom neovim flake and it seems to pick up the grammar
+``` 
+checkhealth orgmode
+==============================================================================
+orgmode:                                                                    ✅
+
+Orgmode ~
+- ✅ OK Tree-sitter grammar is installed, but not by nvim-orgmode plugin. Any issues or version mismatch will need to be handled manually.
+  If you want nvim-orgmode to manage the parser installation (recommended), remove the installed parser at "/nix/store/m6rmnbgjbfyq968iqh1whzyabi0cvi58-mnw-configDir/pack/mnw/start/nvim-treesitter-grammars/parser/org.so" and restart Neovim.
+- ✅ OK Setup called
+- ✅ OK `org_agenda_files` configured
+- ✅ OK `org_default_notes_file` configured
+```
+
+@kristijanhusak Can you confirm that this is the normal message that should be displayed for when it detects the grammar (but installed from another source)?
