@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdf: 6.12.2 -> 6.13.2
-Date: Wed, 10 Jun 2026 18:00:37 +0000
-Message-ID: <529571.c4672971381@nixpkgs.nixlore.dev>
-In-Reply-To: <529571@nixpkgs.nixlore.dev>
-References: <529571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 11.0.0 -> 11.0.1
+Date: Wed, 10 Jun 2026 18:16:06 +0000
+Message-ID: <529657.c4673099881@nixpkgs.nixlore.dev>
+In-Reply-To: <529657@nixpkgs.nixlore.dev>
+References: <529657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529571#issuecomment-4672971381
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529657#issuecomment-4673099881
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #530445
+@OfBorg build qemu qemu.tests
