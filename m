@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] googlesans-code: 7.000 -> 7.001
-Date: Wed, 10 Jun 2026 07:40:24 +0000
-Message-ID: <530250.patch.62b7fdcc3200@nixpkgs.nixlore.dev>
-In-Reply-To: <530250@nixpkgs.nixlore.dev>
-References: <530250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/qemu-vm: set daemon user in register-nix-paths
+Date: Wed, 10 Jun 2026 07:40:40 +0000
+Message-ID: <530251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530250/commits/62b7fdcc3200c7f4ede7976b52e805d825342324
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530251
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/googlesans-code/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #526816.
 
-diff --git a/pkgs/by-name/go/googlesans-code/package.nix b/pkgs/by-name/go/googlesans-code/package.nix
-index 045dd06334c8..c9f53a31d9eb 100644
---- a/pkgs/by-name/go/googlesans-code/package.nix
-+++ b/pkgs/by-name/go/googlesans-code/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "googlesans-code";
--  version = "7.000";
-+  version = "7.001";
- 
-   src = fetchFromGitHub {
-     owner = "googlefonts";
-     repo = "googlesans-code";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XjsjBMCA1RraXhQiNq/D0mb//VnRKOWl1X4XpGzifNA=";
-+    hash = "sha256-t0WNdfjc2jyg7kkKzwNN57NA9Fw4qK0PxcsxL5/k9XU=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530251
+base-commit: b5cfb921f8c8594a29809186f42bf91b6c2fe028
