@@ -1,52 +1,42 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: =?utf-8?q?Tom=C3=A1s_Rivera?= <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] s-tui: migrate to pyproject
-Date: Wed, 10 Jun 2026 14:48:57 +0000
-Message-ID: <530392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] s-tui: migrate to pyproject
+Date: Wed, 10 Jun 2026 14:48:58 +0000
+Message-ID: <530392.patch.5e93964aaa2d@nixpkgs.nixlore.dev>
+In-Reply-To: <530392@nixpkgs.nixlore.dev>
+References: <530392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530392/commits/5e93964aaa2da940185ff6336d514f970ca8bcfc
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #515974
-
-I didn't updated the package as there already is #501548
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530392
-base-commit: 56c4677d7314dd051ad1e074686644123b5cdeba
+ pkgs/by-name/s-/s-tui/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/s-/s-tui/package.nix b/pkgs/by-name/s-/s-tui/package.nix
+index ce24b0863ecb..e2e601a313f0 100644
+--- a/pkgs/by-name/s-/s-tui/package.nix
++++ b/pkgs/by-name/s-/s-tui/package.nix
+@@ -12,7 +12,9 @@
+ python3Packages.buildPythonPackage (finalAttrs: {
+   pname = "s-tui";
+   version = "1.3.0";
+-  format = "setuptools";
++  pyproject = true;
++
++  build-system = with python3Packages; [ setuptools ];
+ 
+   src = fetchFromGitHub {
+     owner = "amanusk";
+@@ -21,7 +23,7 @@ python3Packages.buildPythonPackage (finalAttrs: {
+     hash = "sha256-B5KQz+/RG+IROJah0jq+2e94DtnILwY2aH9qulWzHns=";
+   };
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     python3Packages.urwid
+     python3Packages.psutil
+     stress
