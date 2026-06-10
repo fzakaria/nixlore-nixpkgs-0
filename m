@@ -1,27 +1,19 @@
-From: "AWildLeon" <AWildLeon@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server: fix missing DNSSEC DO bit in authoritative response
-Date: Wed, 10 Jun 2026 12:30:39 +0000
-Message-ID: <530334.c4670196019@nixpkgs.nixlore.dev>
-In-Reply-To: <530334@nixpkgs.nixlore.dev>
-References: <530334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "pkgs-lib/formats: Use .attrs.json directly for TOML"
+Date: Wed, 10 Jun 2026 12:31:53 +0000
+Message-ID: <530338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530334#issuecomment-4670196019
-X-GitHub-Login: AWildLeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530338
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Reverts NixOS/nixpkgs#528060
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 530334`
-Commit: `adc33d694dcef90774a3cf026c81fe7481cc2d2f`
+See https://github.com/NixOS/nixpkgs/pull/524404#issuecomment-4664269013
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- technitium-dns-server
+GitHub: https://github.com/NixOS/nixpkgs/pull/530338
+base-commit: 9e87430ac7e25a6ba9f5a593c300f4e114a00f57
