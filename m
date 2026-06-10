@@ -1,27 +1,35 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "berce" <berce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.forge: 49.3 -> 50.1
-Date: Wed, 10 Jun 2026 17:01:11 +0000
-Message-ID: <530429.rc3390076914@nixpkgs.nixlore.dev>
-In-Reply-To: <530429.patch.d72bb5916afe@nixpkgs.nixlore.dev>
-References: <530429@nixpkgs.nixlore.dev> <530429.patch.d72bb5916afe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove berce
+Date: Wed, 10 Jun 2026 17:02:26 +0000
+Message-ID: <530404.c4672491171@nixpkgs.nixlore.dev>
+In-Reply-To: <530404@nixpkgs.nixlore.dev>
+References: <530404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530429#discussion_r3390076914
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530404#issuecomment-4672491171
+X-GitHub-Login: berce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/forge/default.nix b/pkgs/desktops/gnome/extensions/forge/default.nix
-> @@ -10,13 +10,13 @@ let
-> [...]
->    src = fetchFromGitHub {
->      owner = "forge-ext";
->      repo = "forge";
-> -    rev = "a2fabeb5102d3b96661cde0e332c288bea21a1a5";
-> -    hash = "sha256-nk2olkhNX7dIKO9xYR1yWaaKHjxtMv7mPvmUf2sCDD8=";
-> +    rev = "0319a7125db1088556b159a69bbec77e111afca7";
-> +    hash = "sha256-IyjHjL1RqxZZZgMnRlmavnae3OqZvRT6aSwKouQRopc=";
->    };
+I approve. Thank you for all the good work!
 
-The `version` string uses a `-development` suffix even though the source is pinned to an immutable commit. In Nixpkgs-style versioning, this is typically expressed as either a released version (if `rev` is a tag) or an `unstable-<date>` style version (if `rev` is an unreleased snapshot). Aligning the version format with the pin helps users and update tooling understand what’s being packaged.
+On Wed, Jun 10, 2026, 11:43 Hythera ***@***.***> wrote:
+
+> Reopened #530404 <https://github.com/NixOS/nixpkgs/pull/530404>.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/530404?email_source=notifications&email_token=ACPUYHPIKDWHBBPIJI2Q7ND47F62LA5CNFSNUABQM5UWIORPF5TWS5BNNB2WEL2JONZXKZKFOZSW45CON52GSZTJMNQXI2LPNYXTENRVHAZDKMZRHA3DTJTSMVQXG33OWBZGK5TJMV3V64TFOF2WK43UMVSKKZLWMVXHJLDGN5XXIZLSL5RWY2LDNM#event-26582531869>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ACPUYHLNMMTJ2OR4SLBGHYD47F62LAVCNFSNUABDKJSXA33TNF2G64TZHM2DKNBSG4YTMO2JONZXKZJ3GQ3DGMRWHA2TMMZUUF3AE>
+> .
+> Triage notifications, keep track of coding agent tasks and review pull
+> requests on the go with GitHub Mobile for iOS
+> <https://github.com/notifications/mobile/ios/ACPUYHOKEYK6SJEDB7GWQM347F62LA5CNFSNUABQM5UWIORPF5TWS5BNNB2WEL2JONZXKZKFOZSW45CON52GSZTJMNQXI2LPNYXTENRVHAZDKMZRHA3DTJTSMVQXG33OWBZGK5TJMV3V64TFOF2WK43UMVSKKZLWMVXHJKTGN5XXIZLSL5UW64Y>
+> and Android
+> <https://github.com/notifications/mobile/android/ACPUYHOVCN537OZWUHDLIPT47F62LA5CNFSNUABQM5UWIORPF5TWS5BNNB2WEL2JONZXKZKFOZSW45CON52GSZTJMNQXI2LPNYXTENRVHAZDKMZRHA3DTJTSMVQXG33OWBZGK5TJMV3V64TFOF2WK43UMVSKKZLWMVXHJLTGN5XXIZLSL5QW4ZDSN5UWI>.
+> Download it today!
+> You are receiving this because your review was requested.Message ID:
+> ***@***.***>
+>
