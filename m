@@ -1,79 +1,54 @@
-From: "NotLebedev" <NotLebedev@users.noreply.github.com>
+From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jetbrains.jdk: Wrong popup positions with 25.0.2-b432.48
-Date: Wed, 10 Jun 2026 13:29:33 +0000
-Message-ID: <530364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.validation: pin to 1.1.5
+Date: Wed, 10 Jun 2026 13:31:11 +0000
+Message-ID: <530365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530364
-X-GitHub-Login: NotLebedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530365
+X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Pinned `validation` to version 1.1.5 (< 1.2) due to breaking API changes in 1.2 causing [build failures](https://github.com/zellige/hs-geojson/issues/36) in `geojson` (and later downstream in `reanimate`). Addresses #521260.
 
-- Unstable (26.11)
+Due to `validation` being version 1.2 in Stackage nightly, doing a typical version pin in `main.yaml` didn't work. Instead I needed to create an extra version and override the version in `configuration-common.nix`. Please let me know if there's a better way to do this.
 
-### Describe the bug
+Package `bizzlelude` may fail to build in nixpkgs-review. This is expected, since it's pinned to `base==4.20.2.0` corresponding to GHC 9.10.x
 
-After `jetbrains.jdk` was updated `25.0.2-b329.72` to `25.0.2-b432.48` popups started appearing at wrong positions if main window is on monitor to the right of origin (right monitor on two monitor setup).
+## Things done
 
-### Steps to reproduce
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-1. Two monitors
-2. KDE (not sure if this is relevant, have not tested on other desktops)
-3. `idea`/`idea-oss` + `jetbrains.jdk` version `25.0.2-b432.48`
-4. Open window and move it to the right monitor
-5. Start typing in editor or otherwise cause a popup
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Expected behaviour
-
-Popup should appear in the right place.
-
-### Screenshots
-
-Before:
-https://github.com/user-attachments/assets/66d7070b-359c-424e-9487-04ba0c945a99
-After:
-https://github.com/user-attachments/assets/d01c795b-c073-4622-9053-529a6cb8886e
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-100% an upstream issue.
-I suspect this might be fixed in some of the newer releases.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.0.11, NixOS, 26.11 (Zokor), 26.11.20260606.a799d3e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Determinate Nix 3.21.1) 2.34.7`
- - nixpkgs: `/nix/store/wz6pw7bm0qmj0j6n8i2craddlhj662l5-source`
-
-### Notify maintainers
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/530364
+GitHub: https://github.com/NixOS/nixpkgs/pull/530365
+base-commit: 1352e67378de2f8b4a26c14ab3a4aa3bf7e69386
