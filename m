@@ -1,64 +1,60 @@
 From: "Marc Zweiler" <marc.zweiler@outlook.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] flintc: init at 0.4.2
-Date: Wed, 10 Jun 2026 19:35:42 +0000
-Message-ID: <530494.patch.70918cd6a9f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fip-c: init at 0.4.2
+Date: Wed, 10 Jun 2026 19:35:43 +0000
+Message-ID: <530494.patch.6e1ee9d8e21e@nixpkgs.nixlore.dev>
 In-Reply-To: <530494@nixpkgs.nixlore.dev>
 References: <530494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530494/commits/70918cd6a9f483ed503f83f9f27b9af2dfe764c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530494/commits/6e1ee9d8e21ea54f183ff1e6aa3319586e046287
 X-GitHub-Login: zweiler1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/flintc/package.nix | 117 +++++++++++++++++++++++++++++
- 1 file changed, 117 insertions(+)
- create mode 100644 pkgs/by-name/fl/flintc/package.nix
+ pkgs/by-name/fi/fip-c/package.nix | 95 +++++++++++++++++++++++++++++++
+ 1 file changed, 95 insertions(+)
+ create mode 100644 pkgs/by-name/fi/fip-c/package.nix
 
-diff --git a/pkgs/by-name/fl/flintc/package.nix b/pkgs/by-name/fl/flintc/package.nix
+diff --git a/pkgs/by-name/fi/fip-c/package.nix b/pkgs/by-name/fi/fip-c/package.nix
 new file mode 100644
-index 000000000000..05aa97199cfa
+index 000000000000..a82d1b087f22
 --- /dev/null
-+++ b/pkgs/by-name/fl/flintc/package.nix
-@@ -0,0 +1,117 @@
++++ b/pkgs/by-name/fi/fip-c/package.nix
+@@ -0,0 +1,95 @@
 +{
 +  stdenv,
 +  fetchFromGitHub,
-+  autoPatchelfHook,
-+  makeWrapper,
++  linkFarm,
 +  lib,
-+  zlib,
-+  glibc,
-+  musl,
 +  zig_0_17,
-+  llvm_22,
-+  lld_22,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "flintc";
-+  date = "2026-11-11";
-+  version = "0.4.2-unstable-${finalAttrs.date}";
-+
-+  outputs = [
-+    "out"
-+    "lib"
-+    "dev"
-+  ];
-+
-+  outputBin = "out";
-+  outputLib = "lib";
-+  outputDev = "dev";
-+  outputInclude = "dev";
++  pname = "fip-c";
++  date = "2026-11-12";
++  version = "0.4.2-0-unstable-${finalAttrs.date}";
 +
 +  src = fetchFromGitHub {
 +    owner = "flint-lang";
-+    repo = "flintc";
-+    # tag = "v${finalAttrs.version}-core";
-+    rev = "f72e7f2421244a821b250990b9f4b5b542636a84";
-+    sha256 = "sha256-F2+EGthlfPNYBVwCfcxNneKSIvKocl3fD44PDPnV3gM=";
++    repo = "fip-c";
++    rev = "9193ec13bfdab31387578004f0f1951a3a9b05b4";
++    sha256 = "sha256-ZNDLoqkp9DCD3iWp1VyHrS+M5lSYtZoPaWpaOw5zigc=";
++  };
++
++  aroSrc = fetchFromGitHub {
++    owner = "Vexu";
++    repo = "arocc";
++    rev = "c12999712585f9d67acc290c4ba51e89ec1d7fb5";
++    sha256 = "sha256-2jXt1rgNPU2PU5P/kT+TzQDgGaunUiIJwoeCgOsPMsI=";
++  };
++
++  clapSrc = fetchFromGitHub {
++    owner = "Hejsil";
++    repo = "zig-clap";
++    rev = "05faf3905e8548f5cc269a8836e154065e70128d";
++    sha256 = "sha256-8d5Rs7mwjSSr3qA0MpanIBo7ZbgAwm3u12/j0JhnZNg=";
 +  };
 +
 +  fipSrc = fetchFromGitHub {
@@ -75,68 +71,50 @@ index 000000000000..05aa97199cfa
 +    sha256 = "sha256-0if07Zj7Og+DBc/gxmAEHQh7QwAo8C/4S+x9IttEUjI=";
 +  };
 +
++  # We construct our own 'zig-pkg' dir Zig then uses, so we still have control over fetching the dependencies before building
++  zigPkgDir = linkFarm "fip-c-zig-pkg" [
++    {
++      name = "aro-0.0.0-JSD1QieDNwCxnCLH968EXw7cC_HFWpJ1Km0J6B_8gNzM";
++      path = finalAttrs.aroSrc;
++    }
++    {
++      name = "clap-0.12.0-oBajB4XpAQCF1WRKnD5KOKPsnwwT_NNdAJ7Ww3irYJac";
++      path = finalAttrs.clapSrc;
++    }
++    {
++      name = "fip-0.4.1-jXH3OV_oAgBzsf1MwFW1bfnemaM6u9wd3lgM5Fdpxxpo";
++      path = finalAttrs.fipSrc;
++    }
++    {
++      name = "N-V-__8AAFeHAgBabNQUR0r3Nw2q1AtSvpwQVLt8ihh50mYO";
++      path = finalAttrs.tomlc17Src;
++    }
++  ];
++
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
 +  nativeBuildInputs = [
 +    zig_0_17
-+    llvm_22
-+    lld_22
-+    autoPatchelfHook
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    llvm_22.lib
-+    lld_22.lib
-+    stdenv.cc.cc.lib
-+    zlib
 +  ];
 +
 +  dontSetZigDefaultFlags = true;
 +  enableParallelBuilding = true;
-+  dontAddPrefix = true;
 +
 +  zigBuildFlags = [
-+    "-Dllvm-dynamic"
-+    "-Dstdcpp-include=${stdenv.cc.cc}/include/c++/${stdenv.cc.cc.version}:${stdenv.cc.cc}/include/c++/${stdenv.cc.cc.version}/x86_64-unknown-linux-gnu:${stdenv.cc.cc}/lib/gcc/x86_64-unknown-linux-gnu/${stdenv.cc.cc.version}/include"
-+    "-Dstdcpp-lib=${stdenv.cc.cc.lib}/lib/libstdc++.so"
-+    "-Dglibc-include=${glibc.dev}/include"
-+    "-Dglibc-lib=${glibc}/lib"
-+    "-Dmusl-lib=${musl}/lib"
-+    "-Dllvm-include=${llvm_22.dev}/include"
-+    "-Dllvm-lib=${llvm_22.lib}/lib"
-+    "-Dlld-include=${lld_22.dev}/include"
-+    "-Dlld-lib=${lld_22.lib}/lib"
-+    "-Dzlib-lib=${zlib}/lib"
-+    "-Dfip-source=${finalAttrs.fipSrc}"
-+    "-Dtomlc17-source=${finalAttrs.tomlc17Src}"
++    "--system"
++    "${finalAttrs.zigPkgDir}"
 +    "-Dcommit-hash=${builtins.substring 0 7 finalAttrs.src.rev}"
 +    "-Dcommit-date=${finalAttrs.date}"
 +    "--release=small"
 +  ];
 +
-+  zigInstallFlags = [
-+    "--prefix-exe-dir"
-+    "${placeholder "out"}/bin"
-+    "--prefix-lib-dir"
-+    "${placeholder "lib"}/lib"
-+    "--prefix-include-dir"
-+    "${placeholder "dev"}/include"
-+  ];
-+
-+  postFixup = ''
-+    wrapProgram "$out/bin/flintc" \
-+      --prefix PATH : "${lib.makeBinPath [ lld_22 ]}"
-+  '';
-+
 +  meta = with lib; {
-+    description = "Flint programming language compiler and language server";
-+    homepage = "https://github.com/flint-lang/flintc";
++    description = "C Interop Module utilizing the Flint Interop Protocol";
++    homepage = "https://github.com/flint-lang/fip-c";
 +    license = licenses.mit;
 +    platforms = [ "x86_64-linux" ];
 +    maintainers = with maintainers; [ zweiler1 ];
-+    mainProgram = "flintc";
-+    outputsToInstall = [ "out" ];
++    mainProgram = "fip-c";
 +  };
 +})
