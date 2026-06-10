@@ -1,17 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/meta: clarify that `lib.sourceTypes.binaryBytecode` includes obfuscated javascript
-Date: Tue, 09 Jun 2026 18:49:55 +0000
-Message-ID: <505478.r4461512014@nixpkgs.nixlore.dev>
-In-Reply-To: <505478@nixpkgs.nixlore.dev>
-References: <505478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fwts: 25.09.00 -> 26.07.00, remove kernel module, remove pcre
+Date: Wed, 10 Jun 2026 12:29:05 +0000
+Message-ID: <505060.c4670182284@nixpkgs.nixlore.dev>
+In-Reply-To: <505060@nixpkgs.nixlore.dev>
+References: <505060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505478#pullrequestreview-4461512014
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505060#issuecomment-4670182284
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Please squash the two update commits.
