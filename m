@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-update: 20.0.0 -> 20.0.1
+Subject: Re: [PATCH 0/1] ghqr: 0.4.2 -> 0.4.3
 Date: Wed, 10 Jun 2026 08:45:02 +0000
-Message-ID: <530097.merged.1781081102@nixpkgs.nixlore.dev>
-In-Reply-To: <530097@nixpkgs.nixlore.dev>
-References: <530097@nixpkgs.nixlore.dev>
+Message-ID: <530188.merged.1781081102@nixpkgs.nixlore.dev>
+In-Reply-To: <530188@nixpkgs.nixlore.dev>
+References: <530188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530188
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52fa6aa278227af10128d71c68d82b3862bd9063.
+Merged into master as de66741a756fb2b478341c8d6bf63fa178eda64f.
