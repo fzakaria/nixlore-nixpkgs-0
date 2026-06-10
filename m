@@ -1,43 +1,22 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pygobject3: 3.56.2 -> 3.56.3
-Date: Wed, 10 Jun 2026 14:55:41 +0000
-Message-ID: <530394.patch.774054e73cca@nixpkgs.nixlore.dev>
-In-Reply-To: <530394@nixpkgs.nixlore.dev>
-References: <530394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rclone: 1.74.2 -> 1.74.3
+Date: Wed, 10 Jun 2026 14:58:31 +0000
+Message-ID: <530177.c4671585558@nixpkgs.nixlore.dev>
+In-Reply-To: <530177@nixpkgs.nixlore.dev>
+References: <530177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530394/commits/774054e73cca482dba984a78ac7e488f5f57db73
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530177#issuecomment-4671585558
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.gnome.org/GNOME/pygobject/-/raw/3.56.3/NEWS
+celeste and resticprofile are already broken.
 
-diff: https://gitlab.gnome.org/GNOME/pygobject/-/compare/3.56.2...3.56.3
----
- pkgs/development/python-modules/pygobject/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+python313Packages.rclone-python seems to have been a flaky test run:
 
-diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
-index b912d6b04bb8..c728dbbbd82c 100644
---- a/pkgs/development/python-modules/pygobject/3.nix
-+++ b/pkgs/development/python-modules/pygobject/3.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "pygobject";
--  version = "3.56.2";
-+  version = "3.56.3";
- 
-   outputs = [
-     "out"
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/pygobject/${lib.versions.majorMinor version}/pygobject-${version}.tar.gz";
--    hash = "sha256-uBYJiWlUQIHenuztuUrWrFnHfk1XH+cFHxi+vOwHQxM=";
-+    hash = "sha256-EnYOSg49BLbrleBveifjYsgm1WfqYTNzqSwAO2xw0tY=";
-   };
- 
-   depsBuildBuild = [ pkg-config ];
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-530177/nixpkgs]$ nix build -f . python313Packages.rclone-python --argstr system aarch64-linux --print-out-paths
+/nix/store/kisx2fy9jm7w0qwlbh3kxkligm4shwab-python3.13-rclone-python-0.1.23
+```
