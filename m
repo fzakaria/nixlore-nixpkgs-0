@@ -1,29 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gtk-server: 2.4.6 -> 2.4.7, use GTK4, modernize
-Date: Wed, 10 Jun 2026 00:00:39 +0000
-Message-ID: <526095.rc3384585264@nixpkgs.nixlore.dev>
-In-Reply-To: <526095.patch.ebc7fc9d0fbc@nixpkgs.nixlore.dev>
-References: <526095@nixpkgs.nixlore.dev> <526095.patch.ebc7fc9d0fbc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] criu: enable strictDeps, add patch for new glibc, modernize
+Date: Wed, 10 Jun 2026 00:01:58 +0000
+Message-ID: <526097.r4463417120@nixpkgs.nixlore.dev>
+In-Reply-To: <526097@nixpkgs.nixlore.dev>
+References: <526097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526095#discussion_r3384585264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526097#pullrequestreview-4463417120
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gt/gtk-server/package.nix b/pkgs/by-name/gt/gtk-server/package.nix
-> @@ -24,21 +24,21 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    gtk3
-> +    gtk4
->    ];
->  
-> -  configureOptions = [ "--with-gtk3" ];
-> -
->    meta = {
->      homepage = "http://www.gtk-server.org/";
+Approved.
 
-```suggestion
-    homepage = "https://www.gtk-server.org/";
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
