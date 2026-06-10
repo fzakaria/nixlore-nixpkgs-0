@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slurm: 25-11-6-1 -> 26.05.0.1
-Date: Wed, 10 Jun 2026 19:37:02 +0000
-Message-ID: <527960.merged.1781120222@nixpkgs.nixlore.dev>
-In-Reply-To: <527960@nixpkgs.nixlore.dev>
-References: <527960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add jade
+Date: Wed, 10 Jun 2026 19:47:41 +0000
+Message-ID: <527659.r4471088684@nixpkgs.nixlore.dev>
+In-Reply-To: <527659@nixpkgs.nixlore.dev>
+References: <527659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527960
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527659#pullrequestreview-4471088684
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f90d083b4c876d6eb43dc9db06295831052b253.
+Approved.
+
+I'm considering it my duty to merge this given my first name.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
