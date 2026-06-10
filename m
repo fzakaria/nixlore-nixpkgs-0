@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oelint-data: 1.5.2 -> 1.5.3
-Date: Wed, 10 Jun 2026 15:17:24 +0000
-Message-ID: <530400.patch.75b247935056@nixpkgs.nixlore.dev>
-In-Reply-To: <530400@nixpkgs.nixlore.dev>
-References: <530400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talhelper: 3.1.10 -> 3.1.11
+Date: Wed, 10 Jun 2026 15:19:36 +0000
+Message-ID: <530273.c4671746995@nixpkgs.nixlore.dev>
+In-Reply-To: <530273@nixpkgs.nixlore.dev>
+References: <530273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530400/commits/75b24793505668d71ba6307008e57920d6e0046a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530273#issuecomment-4671746995
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oelint-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@nevivurn wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/oelint-data/default.nix b/pkgs/development/python-modules/oelint-data/default.nix
-index 210e0b730448..9a050028b68b 100644
---- a/pkgs/development/python-modules/oelint-data/default.nix
-+++ b/pkgs/development/python-modules/oelint-data/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "oelint-data";
--  version = "1.5.2";
-+  version = "1.5.3";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "priv-kweihmann";
-     repo = "oelint-data";
-     tag = finalAttrs.version;
--    hash = "sha256-M0vGXXoQvVW6801gWQ6gf6/Z/ZFzREfVlHD6pTyG7rU=";
-+    hash = "sha256-cTfalHdfMu21sxAY8ssXE9a1L5xTHtbM7bQX2PPUdWE=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nevivurn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nevivurn is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
