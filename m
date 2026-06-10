@@ -1,30 +1,16 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.perplexityai: init at 0.38.0
-Date: Wed, 10 Jun 2026 01:04:38 +0000
-Message-ID: <530163.c4665519346@nixpkgs.nixlore.dev>
-In-Reply-To: <530163@nixpkgs.nixlore.dev>
-References: <530163@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qq
+Date: Wed, 10 Jun 2026 01:06:13 +0000
+Message-ID: <530155.c4665526801@nixpkgs.nixlore.dev>
+In-Reply-To: <530155@nixpkgs.nixlore.dev>
+References: <530155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530163#issuecomment-4665519346
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530155#issuecomment-4665526801
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 530163`
-Commit: `ba667b36b065dcad677aa81efd0edff4bf192550`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.langchain-perplexity
-- python313Packages.perplexityai
-- python314Packages.langchain-perplexity
-- python314Packages.perplexityai
+#527397 resolves this, please wait for it to reach nixos-unstable.
+https://nixpk.gs/pr-tracker.html?pr=527397
