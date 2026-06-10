@@ -1,27 +1,15 @@
-From: "badele" <badele@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/facter: add debug reporting for generated config
-Date: Wed, 10 Jun 2026 15:07:02 +0000
-Message-ID: <530006.rc3389417792@nixpkgs.nixlore.dev>
-In-Reply-To: <530006.rc3386580356@nixpkgs.nixlore.dev>
-References: <530006@nixpkgs.nixlore.dev> <530006.rc3386580356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xen: patch with XSAs 490 through 494
+Date: Wed, 10 Jun 2026 15:12:29 +0000
+Message-ID: <529926.merged.1781104349@nixpkgs.nixlore.dev>
+In-Reply-To: <529926@nixpkgs.nixlore.dev>
+References: <529926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530006#discussion_r3389417792
-X-GitHub-Login: badele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529926
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/facter/fingerprint/default.nix b/nixos/modules/hardware/facter/fingerprint/default.nix
-> @@ -31,7 +31,11 @@ in
-> [...]
-> -  config.services.fprintd.enable = lib.mkIf config.hardware.facter.detected.fingerprint.enable (
-> -    lib.mkDefault true
-> -  );
-> +  config = lib.mkIf config.hardware.facter.detected.fingerprint.enable {
-> +    services.fprintd.enable = lib.mkDefault true;
-> +
-> +    hardware.facter.changes = {
-> +      "services.fprintd.enable".fingerprint = true;
-
-@hsjobeki i have implemented on https://github.com/NixOS/nixpkgs/pull/530006/commits/adda96b74915d8aea4f3b70988ba32de926bf47c
+Merged into master as 3931e46ecb85ad396f5145731ec501470a1c61a0.
