@@ -1,50 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] xtb: init at 6.7.1
-Date: Wed, 10 Jun 2026 21:32:58 +0000
-Message-ID: <530405.c4674762447@nixpkgs.nixlore.dev>
-In-Reply-To: <530405@nixpkgs.nixlore.dev>
-References: <530405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plover_{4,5}: install desktop entry
+Date: Wed, 10 Jun 2026 21:33:32 +0000
+Message-ID: <530368.rc3391653477@nixpkgs.nixlore.dev>
+In-Reply-To: <530368.rc3391492649@nixpkgs.nixlore.dev>
+References: <530368@nixpkgs.nixlore.dev> <530368.rc3391492649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405#issuecomment-4674762447
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530368#discussion_r3391653477
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/plover/5.nix b/pkgs/development/python-modules/plover/5.nix
+> @@ -124,6 +124,10 @@ buildPythonPackage (finalAttrs: {
+>      "test/gui_qt/test_i18n_files.py" # babel errors
+>    ];
+>  
+> +  postInstall = ''
+> +    install -Dm 444 linux/plover.desktop $out/share/applications/plover.desktop
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 530405`
-Commit: `7e2f7b3c95e5f20e595c9d05172fb72ffa849b2c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- cpcm-x
-- jonquil
-- mctc-lib
-- mstore
-- numsa
-- python313Packages.simple-dftd3
-- python314Packages.simple-dftd3
-- simple-dftd3
-- toml-f
-- xtb
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- cpcm-x
-- jonquil
-- mctc-lib
-- mstore
-- numsa
-- simple-dftd3
-- toml-f
-- xtb
+i'm not sure i follow. desktop entries should not have absolute paths (see #308324), so `Exec=plover` seems correct. an icon would be nice, but i'm not sure where we'd source the icons that usually go in `$out/share/icons/hicolor/...`. and `Icon=plover` seems correct (other than not having real icons for it, of course) in theory; e.g. the `firefox.desktop` shipped as part of `firefox` in nixpkgs has `Icon=firefox`.
