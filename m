@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bind: allow to patch the conf file for check phase and warn users
-Date: Wed, 10 Jun 2026 17:04:33 +0000
-Message-ID: <528138.r4469934179@nixpkgs.nixlore.dev>
-In-Reply-To: <528138@nixpkgs.nixlore.dev>
-References: <528138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {,python3Packages.}usearch: init at 2.25.3
+Date: Wed, 10 Jun 2026 17:33:20 +0000
+Message-ID: <528472.merged.1781112800@nixpkgs.nixlore.dev>
+In-Reply-To: <528472@nixpkgs.nixlore.dev>
+References: <528472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528138#pullrequestreview-4469934179
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528472
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Merged into master as 5f7b5b2ba2c49e43b7603cf0166efca14c9ec609.
