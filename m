@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qcengine: 0.50.0rc2 -> 0.50.0
-Date: Wed, 10 Jun 2026 19:58:15 +0000
-Message-ID: <529911.c4673932884@nixpkgs.nixlore.dev>
-In-Reply-To: <529911@nixpkgs.nixlore.dev>
-References: <529911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packer: add withPlugins
+Date: Wed, 10 Jun 2026 20:08:34 +0000
+Message-ID: <529920.rc3391202026@nixpkgs.nixlore.dev>
+In-Reply-To: <529920.rc3383192166@nixpkgs.nixlore.dev>
+References: <529920@nixpkgs.nixlore.dev> <529920.rc3383192166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529911#issuecomment-4673932884
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529920#discussion_r3391202026
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.qcengine
+> diff --git a/pkgs/by-name/pa/packer/extra/mk-packer-plugin.nix b/pkgs/by-name/pa/packer/extra/mk-packer-plugin.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +      apiVersion ? "x5.0",
+> +      ...
+> +    }@prevAttrs:
+> +    let
+> +      src = finalAttrs.src;
+> +      _ = lib.assertMsg (
+> +        src ? repo && src ? owner && src ? githubBase
+> +      ) "mk-packer-plugin: fetchFromGitHub is currently the only supported fetcher";
+
+Ok!
