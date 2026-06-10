@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_llvmPackages=5Fgit:_23?= =?utf-8?q?.0.0-unstable-2026-05-24_->_23.0.0-unstable-2026-=E2=80=A6?=
-Date: Wed, 10 Jun 2026 02:40:14 +0000
-Message-ID: <529323.merged.1781059214@nixpkgs.nixlore.dev>
-In-Reply-To: <529323@nixpkgs.nixlore.dev>
-References: <529323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secretspec: 0.10.1 -> 0.12.0
+Date: Wed, 10 Jun 2026 04:56:40 +0000
+Message-ID: <529504.merged.1781067400@nixpkgs.nixlore.dev>
+In-Reply-To: <529504@nixpkgs.nixlore.dev>
+References: <529504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529323
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529504
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b6135fcad7b6650805dd9c170aa5b7746475a1bc.
+Merged into master as bf1023fa19149f15e0b678afefb5b31ba3728cae.
