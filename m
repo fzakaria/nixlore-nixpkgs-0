@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 2.22.5 -> 2.23.4
-Date: Wed, 10 Jun 2026 08:50:00 +0000
-Message-ID: <529143.merged.1781081400@nixpkgs.nixlore.dev>
-In-Reply-To: <529143@nixpkgs.nixlore.dev>
-References: <529143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: Add iproute2 to runtime dependencies
+Date: Wed, 10 Jun 2026 09:01:38 +0000
+Message-ID: <529475.c4668397959@nixpkgs.nixlore.dev>
+In-Reply-To: <529475@nixpkgs.nixlore.dev>
+References: <529475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529143
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529475#issuecomment-4668397959
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37e393e513a3b51478deaa6584fffc9dd102d32e.
+I can reproduce with DAITA. In fact, this was a long standing issue that I've been trying to hunt down myself for weeks, unsuccessfully.
+
+I can test this PR later and merge it once I can confirm DAITA is working.
