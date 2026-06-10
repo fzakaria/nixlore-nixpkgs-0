@@ -1,17 +1,24 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] xtb: init at 6.7.1
-Date: Wed, 10 Jun 2026 22:08:51 +0000
-Message-ID: <530405.rc3391841246@nixpkgs.nixlore.dev>
-In-Reply-To: <530405.patch.984462d5f1fe@nixpkgs.nixlore.dev>
-References: <530405@nixpkgs.nixlore.dev> <530405.patch.984462d5f1fe@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 22:09:23 +0000
+Message-ID: <530405.rc3391843467@nixpkgs.nixlore.dev>
+In-Reply-To: <530405.patch.0856fdbe3135@nixpkgs.nixlore.dev>
+References: <530405@nixpkgs.nixlore.dev> <530405.patch.0856fdbe3135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405#discussion_r3391841246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405#discussion_r3391843467
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/chemistry/tblite/default.nix b/pkgs/development/libraries/science/chemistry/tblite/default.nix
+> diff --git a/pkgs/by-name/nu/numsa/package.nix b/pkgs/by-name/nu/numsa/package.nix
+> @@ -0,0 +1,107 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +
+> +  buildType ? "meson",
 
-Superfluous diff/changelog in commit message.
+Any benefit for supporting both?
