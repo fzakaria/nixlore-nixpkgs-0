@@ -1,17 +1,34 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "corps-fini" <corps-fini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
-Date: Wed, 10 Jun 2026 17:48:51 +0000
-Message-ID: <530106.c4672865189@nixpkgs.nixlore.dev>
-In-Reply-To: <530106@nixpkgs.nixlore.dev>
-References: <530106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vim-classic: init at 8.3.0
+Date: Wed, 10 Jun 2026 17:49:56 +0000
+Message-ID: <530282.c4672874857@nixpkgs.nixlore.dev>
+In-Reply-To: <530282@nixpkgs.nixlore.dev>
+References: <530282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#issuecomment-4672865189
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530282#issuecomment-4672874857
+X-GitHub-Login: corps-fini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This might lock some people out now if they are not careful. Like, my machines only have run0 for privilege escalation, no sudo, so when this PR gets to unstable, I will lose root access if I don't remember to enable run0.
+## `nixpkgs-review` result
 
-Huh? `run0` always exists, and polkit wasn't being enabled by the run0 module before. All you need is polkit (which you had to have enabled explicitly before) and run0 starts working. I fail to see how disabling the module by default locks you out unless you rely on passwordless wheel
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530282`
+Commit: `367a884c5d55819df0396b8a2ecda4490aef1fce`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vim-classic
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vim-classic
