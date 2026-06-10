@@ -1,15 +1,23 @@
-From: "ARizzo35" <ARizzo35@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-26.05] zenoh: 1.4.0 -> 1.9.0
-Date: Wed, 10 Jun 2026 22:01:11 +0000
-Message-ID: <530057.c4675035198@nixpkgs.nixlore.dev>
-In-Reply-To: <530057@nixpkgs.nixlore.dev>
-References: <530057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.httpx: only unset $SSL_CERT_FILE if path doesn't exist
+Date: Wed, 10 Jun 2026 22:02:56 +0000
+Message-ID: <530503.r4471922892@nixpkgs.nixlore.dev>
+In-Reply-To: <530503@nixpkgs.nixlore.dev>
+References: <530503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530057#issuecomment-4675035198
-X-GitHub-Login: ARizzo35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530503#pullrequestreview-4471922892
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markuskowa
+Approved.
+
+- Diff LGTM
+- Verified with a few examples where `$SSL_CERT_FILE` exists and where it doesn't that the updated setup hook correctly reflects the intended change: `SSL_CERT_FILE` should only be unset if `$SSL_CERT_FILE` doesn't exist.
+- Verified that all of `python3{13,14}Packages.{httpx,prowlpy,pyreqwest,fastapi}` build on `x86-64-linux`
+
+Thanks for following up on https://github.com/NixOS/nixpkgs/pull/518879!
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
