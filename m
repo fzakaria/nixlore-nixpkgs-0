@@ -1,107 +1,105 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mumble, murmur: drop config.* feature-flag options
-Date: Wed, 10 Jun 2026 23:03:11 +0000
-Message-ID: <530537.patch.ebf238f0871b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mumble: modernize
+Date: Wed, 10 Jun 2026 23:03:12 +0000
+Message-ID: <530537.patch.7306d692f3c4@nixpkgs.nixlore.dev>
 In-Reply-To: <530537@nixpkgs.nixlore.dev>
 References: <530537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530537/commits/ebf238f0871b4172a8c04e6c5fae009d04588e4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530537/commits/7306d692f3c4a6883a8e9eb346d4ff9df8765e18
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stop reading the config.mumble.jackSupport, config.mumble.speechdSupport
-and config.murmur.iceSupport Nixpkgs configuration options. These
-per-package config flags are a deprecated pattern; the feature toggles are
-now configured exclusively via `.override`, e.g.
-`mumble.override { jackSupport = true; }` or
-`murmur.override { iceSupport = false; }`.
-
-Documented as a backward incompatibility in the 26.11 release notes.
-
-Assisted-by: claude-code with claude-opus-4-8[1m]-high
+- Convert all cmakeFlags to lib.cmake* helpers
+- Use ln -s instead of makeBinaryWrapper
 ---
- .../manual/release-notes/rl-2611.section.md   |  3 +++
- pkgs/by-name/mu/mumble/package.nix            | 19 +++++++++----------
- pkgs/by-name/mu/murmur/package.nix            |  3 +--
- 3 files changed, 13 insertions(+), 12 deletions(-)
+ pkgs/by-name/mu/mumble/package.nix | 45 +++++++++++++++---------------
+ 1 file changed, 22 insertions(+), 23 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 4f3ce80f917a..11bec0aed9cd 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -30,6 +30,9 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
-+- The `mumble` and `murmur` packages no longer read the `config.mumble.jackSupport`, `config.mumble.speechdSupport` and `config.murmur.iceSupport` Nixpkgs configuration options.
-+  Configure these feature flags through `.override` instead, for example `mumble.override { jackSupport = true; }` or `murmur.override { iceSupport = false; }`.
-+
- - `boot.vesa` has been removed. It was deprecated in 2020 because Xorg now works better with kernel modesetting. If you still need the legacy VESA 800x600 fallback, set `boot.kernelParams = [ "vga=0x317" "nomodeset" ];` directly.
- 
- - Support for the legacy U‐Boot image format has been removed from the initrd generators, as it is deprecated upstream and no longer used by any platform in Nixpkgs.
 diff --git a/pkgs/by-name/mu/mumble/package.nix b/pkgs/by-name/mu/mumble/package.nix
-index e22d44441151..ad30485f48f8 100644
+index ad30485f48f8..a947b6883d1b 100644
 --- a/pkgs/by-name/mu/mumble/package.nix
 +++ b/pkgs/by-name/mu/mumble/package.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   stdenv,
--  config,
-   fetchFromGitHub,
-   pkg-config,
-   qt5,
-@@ -16,7 +15,6 @@
-   speexdsp,
-   protobuf,
-   libcap,
--  alsa-lib,
-   python3,
-   rnnoise,
-   nixosTests,
-@@ -28,20 +26,21 @@
-   nlohmann_json,
-   xar,
-   makeBinaryWrapper,
--  zeroc-ice,
--  speechd-minimal,
--  libpulseaudio,
--  pipewire,
--  libjack2,
-   # Which Mumble component to build. The `murmur` (server) and
-   # `mumble-overlay` packages are derived from this one via `.override`.
-   type ? "mumble",
-   alsaSupport ? stdenv.hostPlatform.isLinux,
--  iceSupport ? config.murmur.iceSupport or true,
--  jackSupport ? config.mumble.jackSupport or false,
-+  alsa-lib,
-+  iceSupport ? false,
-+  zeroc-ice,
-+  jackSupport ? false,
-+  libjack2,
-   pipewireSupport ? stdenv.hostPlatform.isLinux,
-+  pipewire,
-   pulseSupport ? true,
--  speechdSupport ? config.mumble.speechdSupport or false,
-+  libpulseaudio,
-+  speechdSupport ? false,
-+  speechd-minimal,
- }:
+@@ -52,8 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = type;
+   version = "1.5.901";
  
- let
-diff --git a/pkgs/by-name/mu/murmur/package.nix b/pkgs/by-name/mu/murmur/package.nix
-index e98c033f33bc..a406180857e1 100644
---- a/pkgs/by-name/mu/murmur/package.nix
-+++ b/pkgs/by-name/mu/murmur/package.nix
-@@ -1,7 +1,6 @@
- {
-   mumble,
--  config,
--  iceSupport ? config.murmur.iceSupport or true,
-+  iceSupport ? true,
- }@args:
+-  
+-    src = fetchFromGitHub {
++  src = fetchFromGitHub {
+     owner = "mumble-voip";
+     repo = "mumble";
+     tag = "v${finalAttrs.version}";
+@@ -105,22 +104,22 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals isServer ([ libcap ] ++ lib.optional iceSupport zeroc-ice);
  
- mumble.override (
+   cmakeFlags = [
+-    "-D g15=OFF"
+-    "-D CMAKE_CXX_STANDARD=17" # protobuf >22 requires C++ 17
+-    "-D BUILD_NUMBER=${lib.versions.patch finalAttrs.version}"
+-    "-D CMAKE_UNITY_BUILD=ON" # Upstream uses this in their build pipeline to speed up builds
+-    "-D bundled-gsl=OFF"
+-    "-D bundled-json=OFF"
+-    "-D bundled-speex=OFF"
+-    "-D bundle-qt-translations=OFF"
+-    "-D update=OFF"
+-    "-D use-timestamps=OFF"
+-    "-D warnings-as-errors=OFF" # protobuf 34.x `[[nodiscard]]` workaround https://github.com/mumble-voip/mumble/issues/7102 and `std::wstring_convert` deprecation workaround
++    (lib.cmakeBool "g15" false)
++    (lib.cmakeFeature "CMAKE_CXX_STANDARD" "17") # protobuf >22 requires C++ 17
++    (lib.cmakeFeature "BUILD_NUMBER" (lib.versions.patch finalAttrs.version))
++    (lib.cmakeBool "CMAKE_UNITY_BUILD" true) # Upstream uses this in their build pipeline to speed up builds
++    (lib.cmakeBool "bundled-gsl" false)
++    (lib.cmakeBool "bundled-json" false)
++    (lib.cmakeBool "bundled-speex" false)
++    (lib.cmakeBool "bundle-qt-translations" false)
++    (lib.cmakeBool "update" false)
++    (lib.cmakeBool "use-timestamps" false)
++    (lib.cmakeBool "warnings-as-errors" false) # protobuf 34.x `[[nodiscard]]` workaround https://github.com/mumble-voip/mumble/issues/7102 and `std::wstring_convert` deprecation workaround
+   ]
+   ++ lib.optionals isClient [
+-    "-D server=OFF"
+-    "-D overlay-xcompile=OFF"
+-    "-D oss=OFF"
++    (lib.cmakeBool "server" false)
++    (lib.cmakeBool "overlay-xcompile" false)
++    (lib.cmakeBool "oss" false)
+     # building the overlay on darwin does not work in nipxkgs (yet)
+     # also see the patch below to disable scripts the build option misses
+     # see https://github.com/mumble-voip/mumble/issues/6816
+@@ -133,18 +132,18 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals isServer (
+     [
+-      "-D client=OFF"
++      (lib.cmakeBool "client" false)
+       (lib.cmakeBool "ice" iceSupport)
+     ]
+     ++ lib.optionals iceSupport [
+-      "-D Ice_HOME=${lib.getDev zeroc-ice};${lib.getLib zeroc-ice}"
+-      "-D Ice_SLICE_DIR=${lib.getDev zeroc-ice}/share/ice/slice"
++      (lib.cmakeFeature "Ice_HOME" "${lib.getDev zeroc-ice};${lib.getLib zeroc-ice}")
++      (lib.cmakeFeature "Ice_SLICE_DIR" "${lib.getDev zeroc-ice}/share/ice/slice")
+     ]
+   )
+   ++ lib.optionals isOverlay [
+-    "-D server=OFF"
+-    "-D client=OFF"
+-    "-D overlay=ON"
++    (lib.cmakeBool "server" false)
++    (lib.cmakeBool "client" false)
++    (lib.cmakeBool "overlay" true)
+   ];
+ 
+   preConfigure = ''
+@@ -172,7 +171,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mv $out/Mumble.app $out/Applications/Mumble.app
+ 
+     # ensure that the app can be started from the shell
+-    makeBinaryWrapper $out/Applications/Mumble.app/Contents/MacOS/mumble $out/bin/mumble
++    ln -s $out/Applications/Mumble.app/Contents/MacOS/mumble $out/bin/mumble
+   '';
+ 
+   postFixup = lib.optionalString (isClient && stdenv.hostPlatform.isLinux) ''
