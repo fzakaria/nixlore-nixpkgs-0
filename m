@@ -1,56 +1,62 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] multicharge: cleanup
-Date: Wed, 10 Jun 2026 15:37:01 +0000
-Message-ID: <530405.patch.f1e4d1e986d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] tblite: cleanup
+Date: Wed, 10 Jun 2026 15:37:02 +0000
+Message-ID: <530405.patch.984462d5f1fe@nixpkgs.nixlore.dev>
 In-Reply-To: <530405@nixpkgs.nixlore.dev>
 References: <530405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405/commits/f1e4d1e986d18425bd3129ffbfa6d2c8cdc8a5ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405/commits/984462d5f1fe91fc35c8248aca655deff82afd2d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mu/multicharge/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../libraries/science/chemistry/tblite/default.nix  | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/mu/multicharge/package.nix b/pkgs/by-name/mu/multicharge/package.nix
-index 4cf03bdfee7d..677b9ec7f29e 100644
---- a/pkgs/by-name/mu/multicharge/package.nix
-+++ b/pkgs/by-name/mu/multicharge/package.nix
-@@ -26,11 +26,13 @@ assert (
- stdenv.mkDerivation (finalAttrs: {
-   pname = "multicharge";
-   version = "0.5.0";
+diff --git a/pkgs/development/libraries/science/chemistry/tblite/default.nix b/pkgs/development/libraries/science/chemistry/tblite/default.nix
+index 20a89a3647de..1c21aa56c2ec 100644
+--- a/pkgs/development/libraries/science/chemistry/tblite/default.nix
++++ b/pkgs/development/libraries/science/chemistry/tblite/default.nix
+@@ -27,14 +27,16 @@ assert (
+   ]
+ );
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "tblite";
+   version = "0.6.0";
 +  __structuredAttrs = true;
 +  strictDeps = true;
  
    src = fetchFromGitHub {
-     owner = "grimme-lab";
-     repo = "multicharge";
--    rev = "v${finalAttrs.version}";
+     owner = "tblite";
+     repo = "tblite";
+-    rev = "v${version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-hswqC+fvC6tuxDpuUgowyqm72ubVikzpR4EzXtTM5cs=";
+     hash = "sha256-z0g+bf6APqNLB9mDE49FelitQ9ptZXdFQuYeXIT0NIw=";
    };
  
-@@ -48,7 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
-     meson
-     ninja
-   ]
--  ++ lib.optional (buildType == "cmake") cmake;
-+  ++ lib.optionals (buildType == "cmake") [
-+    cmake
-+  ];
+@@ -86,7 +88,9 @@ stdenv.mkDerivation rec {
+     "dev"
+   ];
  
-   buildInputs = [
-     blas
-@@ -85,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "multicharge";
-     license = lib.licenses.asl20;
-     homepage = "https://github.com/grimme-lab/multicharge";
-+    changelog = "https://github.com/grimme-lab/multicharge/releases/tag/${finalAttrs.src.tag}";
+-  checkInputs = [
++  nativeCheckInputs = [
++    # Runs python test drivers (test/*/tester.py) during checkPhase, so it must be available on the
++    # build host (strictDeps)
+     python3
+   ];
+ 
+@@ -108,7 +112,8 @@ stdenv.mkDerivation rec {
+       lgpl3Plus
+     ];
+     homepage = "https://github.com/tblite/tblite";
++    changelog = "https://github.com/tblite/tblite/releases/tag/${finalAttrs.src.tag}";
      platforms = lib.platforms.linux;
      maintainers = [ lib.maintainers.sheepforce ];
    };
+-}
++})
