@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.1.170 -> 2.1.172
-Date: Wed, 10 Jun 2026 21:59:33 +0000
-Message-ID: <530521.merged.1781128773@nixpkgs.nixlore.dev>
-In-Reply-To: <530521@nixpkgs.nixlore.dev>
-References: <530521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] pnpmConfigHook: add support for __structuredAttrs = true
+Date: Wed, 10 Jun 2026 21:59:45 +0000
+Message-ID: <530524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530521
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530524
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42e6a39b1c7606bfbdf2cce79e2533f5c2fd9c5f.
+Bot-based backport to `release-26.05`, triggered by a label in #528517.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530524
+base-commit: 3895b9377f6d83fc2477e4630515b60f3a71f466
