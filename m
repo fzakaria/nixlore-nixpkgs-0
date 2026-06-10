@@ -1,37 +1,31 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 7.0.11 -> 7.0.12
+Subject: [PATCH 1/1] rocqPackages.micromega-plugin: fix hash
 Date: Wed, 10 Jun 2026 05:56:21 +0000
-Message-ID: <530227.patch.27d03d63ee66@nixpkgs.nixlore.dev>
-In-Reply-To: <530227@nixpkgs.nixlore.dev>
-References: <530227@nixpkgs.nixlore.dev>
+Message-ID: <530228.patch.e45516ba3bf2@nixpkgs.nixlore.dev>
+In-Reply-To: <530228@nixpkgs.nixlore.dev>
+References: <530228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530227/commits/27d03d63ee660cb3a9d052737b938d9a132c1b32
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530228/commits/e45516ba3bf2cccc2bb34fec7e4e4477a71a365b
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/7.0/ChangeLog-7.0.12-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/7.0.11-xanmod1..7.0.12-xanmod1?from_project_id=51590166
-
-(cherry picked from commit 771def51e5384f5dd107a58e8316e637460a3b86)
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/rocq-modules/micromega-plugin/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 823b8552f4f6..46dd217568c8 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -21,8 +21,8 @@ let
-     };
-     # ./update-xanmod.sh main
-     main = {
--      version = "7.0.11";
--      hash = "sha256-33/oVWqVRITtYeGfOATSe9Wckm/PeI1mioDrTPe8OmY=";
-+      version = "7.0.12";
-+      hash = "sha256-yqyHkdSLSyTrhnwsWJ0jq4bhqaCrJ+qzkUzxdrVJP6A=";
-     };
+diff --git a/pkgs/development/rocq-modules/micromega-plugin/default.nix b/pkgs/development/rocq-modules/micromega-plugin/default.nix
+index 5be07cf07077..cc0be5454447 100644
+--- a/pkgs/development/rocq-modules/micromega-plugin/default.nix
++++ b/pkgs/development/rocq-modules/micromega-plugin/default.nix
+@@ -19,7 +19,7 @@ mkRocqDerivation {
+     ] null;
+ 
+   release = {
+-    "1.1.0".sha256 = "sha256-OszFXGLnm0rGAZVRCq/riQUK1DuhPyfv49GBePkQWAI=";
++    "1.1.0".hash = "sha256-CWMbGErC5bu20Yu9eskgslLkzmSof6klNlOYEkQjUjc=";
    };
+   releaseRev = v: "v${v}";
  
