@@ -1,8 +1,8 @@
 From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.stravaweblib: migrate to pyproject, enable __structuredAttrs, use finalAttrs
-Date: Wed, 10 Jun 2026 16:09:12 +0000
-Message-ID: <530403.closed.1781107752@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 16:09:16 +0000
+Message-ID: <530403.reopened.1781107756@nixpkgs.nixlore.dev>
 In-Reply-To: <530403@nixpkgs.nixlore.dev>
 References: <530403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
