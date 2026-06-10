@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aln730" <aln730@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] biff: rename to bttf, init at 0.1.4
-Date: Wed, 10 Jun 2026 01:14:35 +0000
-Message-ID: <525261.merged.1781054075@nixpkgs.nixlore.dev>
-In-Reply-To: <525261@nixpkgs.nixlore.dev>
-References: <525261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] timeular: 6.9.1 -> 6.9.5, rename to early
+Date: Wed, 10 Jun 2026 07:14:27 +0000
+Message-ID: <525187.rc3386244757@nixpkgs.nixlore.dev>
+In-Reply-To: <525187.rc3383796358@nixpkgs.nixlore.dev>
+References: <525187@nixpkgs.nixlore.dev> <525187.rc3383796358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525261
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525187#discussion_r3386244757
+X-GitHub-Login: aln730
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ced0d65c9cfe8db0bd90de0a66e515fa3106477b.
+> diff --git a/pkgs/by-name/ea/early/package.nix b/pkgs/by-name/ea/early/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +      ];
+> +      platforms = [ "x86_64-linux" ];
+> +      mainProgram = "early";
+> +    };
+> +  };
+> +
+> +in
+> +stdenvNoCC.mkDerivation {
+
+yeah tried it, vet failed since it checks the outer drv. __structuredAttrs doesn't pass through buildFHSEnv either so the wrapper's needed for both
