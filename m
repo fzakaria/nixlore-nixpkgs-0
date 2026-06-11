@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bencoder: migrate to pyproject
-Date: Wed, 10 Jun 2026 23:09:02 +0000
-Message-ID: <528731.merged.1781132942@nixpkgs.nixlore.dev>
-In-Reply-To: <528731@nixpkgs.nixlore.dev>
-References: <528731@nixpkgs.nixlore.dev>
+Subject: Re: nixos/services/networking/wpa_supplicant.nix: failed to mkdir
+Date: Thu, 11 Jun 2026 06:13:23 +0000
+Message-ID: <528867.closed.1781158403@nixpkgs.nixlore.dev>
+In-Reply-To: <528867@nixpkgs.nixlore.dev>
+References: <528867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528731
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528867
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bfd15a82b40805a6ac8c7d1a14a1faa78d34b51.
+Closed.
