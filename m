@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] rio: 0.4.4 -> 0.4.5
-Date: Thu, 11 Jun 2026 06:18:58 +0000
-Message-ID: <530611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rio: 0.4.4 -> 0.4.5
+Date: Thu, 11 Jun 2026 06:18:59 +0000
+Message-ID: <530611.patch.75b799f536b0@nixpkgs.nixlore.dev>
+In-Reply-To: <530611@nixpkgs.nixlore.dev>
+References: <530611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530611/commits/75b799f536b03116e8e9589e5d030eb57e6e76e8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523883.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit edd20afb0b70d886553d934a860b31bcd0712214)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530611
-base-commit: bec07d8d936c6aca34379197647282fc219e0e49
+ pkgs/by-name/ri/rio/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ri/rio/package.nix b/pkgs/by-name/ri/rio/package.nix
+index d4e4249bfe9e..21a169c0288a 100644
+--- a/pkgs/by-name/ri/rio/package.nix
++++ b/pkgs/by-name/ri/rio/package.nix
+@@ -51,16 +51,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rio";
+-  version = "0.4.4";
++  version = "0.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "raphamorim";
+     repo = "rio";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fjPuB2/sEXsE8gnnvDLU5a6Qgac3crbs7v/kOlUhtZE=";
++    hash = "sha256-ON7CJ1NDwLfjvLZ0ugN45LUjBGiwRNASiQwuDa6F1vM=";
+   };
+ 
+-  cargoHash = "sha256-4J9JppiaL377m2THRZhxCkDuHJggJBCHhnWaV1E0fIA=";
++  cargoHash = "sha256-vSQ5heZZ8tYKeMABhZ8AziEAniavnAasH04BVlqYF4g=";
+ 
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
