@@ -1,41 +1,24 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-cli: 2.34.0 -> 2.34.1
-Date: Thu, 11 Jun 2026 18:27:01 +0000
-Message-ID: <530812.c4683712840@nixpkgs.nixlore.dev>
-In-Reply-To: <530812@nixpkgs.nixlore.dev>
-References: <530812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] simplex-chat-desktop: 6.5.2 -> 6.5.4
+Date: Thu, 11 Jun 2026 18:27:35 +0000
+Message-ID: <530816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530812#issuecomment-4683712840
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530816
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #530769.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 530812`
-Commit: `b4b78294e4f446b8e119adb21e9c2fefae9a6236`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- _1password-cli
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- _1password-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- _1password-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/530816
+base-commit: db28c69b089dae50c20d2c55ac1c72a65530d415
