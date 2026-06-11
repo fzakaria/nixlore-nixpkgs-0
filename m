@@ -1,27 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
-Date: Thu, 11 Jun 2026 18:27:53 +0000
-Message-ID: <530106.rc3398217962@nixpkgs.nixlore.dev>
-In-Reply-To: <530106.rc3391307629@nixpkgs.nixlore.dev>
-References: <530106@nixpkgs.nixlore.dev> <530106.rc3391307629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] libtpms: fix building with `-march=x86-64-v4`
+Date: Thu, 11 Jun 2026 18:29:24 +0000
+Message-ID: <530463.merged.1781202564@nixpkgs.nixlore.dev>
+In-Reply-To: <530463@nixpkgs.nixlore.dev>
+References: <530463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#discussion_r3398217962
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530463
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-> @@ -146,7 +146,17 @@ in
-> [...]
-> +      # pkexec requires setting values of at least ` XDG_RUNTIME_DIR` and
-> +      # WAYLAND_DISPLAY` and these values are not sourced automatically
-> +      # on wayland-only sessions this can only be handled manually,
-> +      # AFAIK, like so: # ` env XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR
-> +      # WAYLAND_DISPLAY=$WAYLAND_DISPLAY pkexec $args` xwayland is the default,
-> +      # and a wayland-only session is an opt-in # therefore, if the user has
-> +      # opted out of xwayland, let the user explicitly handle this
-> +      enablePkexecWrapper = lib.mkDefault cfg.xwayland.enable;
-
-Both actually. Default enabled and removal of the comment as well.
+Merged into staging-26.05 as e3c5e03440ad3e5e7dcb9dfce998c0f2dd6b3176.
