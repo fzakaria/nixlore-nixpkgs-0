@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_zen: 7.0.11 -> 7.0.12
-Date: Thu, 11 Jun 2026 14:55:20 +0000
-Message-ID: <530761.patch.01733f7eff9f@nixpkgs.nixlore.dev>
-In-Reply-To: <530761@nixpkgs.nixlore.dev>
-References: <530761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim-unwrapped: 0.12.2 -> 0.12.3
+Date: Thu, 11 Jun 2026 14:56:51 +0000
+Message-ID: <530655.c4681902514@nixpkgs.nixlore.dev>
+In-Reply-To: <530655@nixpkgs.nixlore.dev>
+References: <530655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530761/commits/01733f7eff9ffe882b57a3ceee12073f28b30c9d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530655#issuecomment-4681902514
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6c26c1e13d861c5a2767ea94cbd9002f4808e9b6)
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 6102340485fc..aca3b795ba1e 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -18,7 +18,7 @@ in
- buildLinux (
-   args
-   // rec {
--    version = "7.0.11";
-+    version = "7.0.12";
-     pname = "linux-zen";
-     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
-     isZen = true;
-@@ -27,7 +27,7 @@ buildLinux (
-       owner = "zen-kernel";
-       repo = "zen-kernel";
-       rev = "v${version}-${suffix}";
--      sha256 = "03h6f1pa96xdszpxcnd846n5jgwqmc49gf9wbyq1gy8rlzpc59yr";
-+      sha256 = "02fkkmmc28rw0kg02807jvv6k745zqfb9wg65dfd8sl298krp0fp";
-     };
- 
-     # This is based on the following source:
+:+1: will do that when I get back to my PC in an hour or two...
