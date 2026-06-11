@@ -1,19 +1,19 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-unwrapped: 0.12.2 -> 0.12.3
-Date: Thu, 11 Jun 2026 16:42:24 +0000
-Message-ID: <530655.c4682834032@nixpkgs.nixlore.dev>
-In-Reply-To: <530655@nixpkgs.nixlore.dev>
-References: <530655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vmTools: fix `img` collision with pkgs.img, add `kernelModules` arg
+Date: Thu, 11 Jun 2026 16:44:52 +0000
+Message-ID: <530764.r4478757706@nixpkgs.nixlore.dev>
+In-Reply-To: <530764@nixpkgs.nixlore.dev>
+References: <530764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530655#issuecomment-4682834032
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530764#pullrequestreview-4478757706
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just built openscad thrice in a row since rebasing. I think it's fine now...
+Approved.
 
-Also I really seem to need my extra list of tests to disable in order to get orgmode building...
+This looks right to me. Doing a set of test builds.
 
-Should we report the UI test problems to upstream? Kinda weird to me how they just accept the nondeterminisms in their test suite though...
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
