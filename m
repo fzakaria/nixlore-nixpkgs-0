@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nu_scripts: 0-unstable-2026-05-31 -> 0-unstable-2026-06-03
-Date: Thu, 11 Jun 2026 20:28:05 +0000
-Message-ID: <530709.r4480356780@nixpkgs.nixlore.dev>
-In-Reply-To: <530709@nixpkgs.nixlore.dev>
-References: <530709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aquamarine: 0.12.0 -> 0.12.1
+Date: Thu, 11 Jun 2026 20:28:54 +0000
+Message-ID: <530832.merged.1781209734@nixpkgs.nixlore.dev>
+In-Reply-To: <530832@nixpkgs.nixlore.dev>
+References: <530832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530709#pullrequestreview-4480356780
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530832
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 9dee2bcb9002dcde78f18f366593aa546dfdfaa3.
