@@ -1,50 +1,94 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.uarray: 0.9.3 -> 0.9.4
-Date: Thu, 11 Jun 2026 00:51:38 +0000
-Message-ID: <530556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.uarray: 0.9.3 -> 0.9.4
+Date: Thu, 11 Jun 2026 00:51:39 +0000
+Message-ID: <530556.patch.eb4f1c629f97@nixpkgs.nixlore.dev>
+In-Reply-To: <530556@nixpkgs.nixlore.dev>
+References: <530556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530556/commits/eb4f1c629f97b1ac91b2c6d00289ee0fb1e8797a
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Quansight-Labs/uarray/releases/tag/0.9.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530556
-base-commit: d9c4084332a1f90837df2ae0ff8e2b6634ae3f2e
+ .../python-modules/uarray/default.nix         | 41 ++++++-------------
+ 1 file changed, 13 insertions(+), 28 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uarray/default.nix b/pkgs/development/python-modules/uarray/default.nix
+index acf010a08e74..479fd09413a6 100644
+--- a/pkgs/development/python-modules/uarray/default.nix
++++ b/pkgs/development/python-modules/uarray/default.nix
+@@ -2,57 +2,42 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  scikit-build-core,
+-  setuptools,
+-  setuptools-scm,
+-  cmake,
+-  ninja,
+-  matchpy,
+-  numpy,
+-  typing-extensions,
++  meson-python,
++  versioningit,
++  pkg-config,
+   nix-update-script,
+   pytestCheckHook,
+-  pytest-cov-stub,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "uarray";
+-  version = "0.9.3";
++  version = "0.9.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Quansight-Labs";
+     repo = "uarray";
+     tag = version;
+-    hash = "sha256-Nog7jvRG/EFf3n3W2DWC7UML5NyrlaaS0ECis5rtCSk=";
++    hash = "sha256-gCoSpyFPQTIi86y+4xtRb+vsRkjZ2O6KcCj8mj8tcTQ=";
+   };
+ 
++  preBuild = ''
++    echo "__version__ = '$version'" > src/uarray/_version.py
++  '';
++
+   build-system = [
+-    scikit-build-core
+-    setuptools
+-    setuptools-scm
+-    cmake
+-    ninja
++    meson-python
++    versioningit
+   ];
+ 
+-  dontUseCmakeConfigure = true;
+-
+-  dependencies = [
+-    matchpy
+-    numpy
+-    typing-extensions
++  nativeBuildInputs = [
++    pkg-config
+   ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-    pytest-cov-stub
+   ];
+ 
+-  # Tests must be run from outside the source directory
+-  preCheck = ''
+-    cd $TMP
+-  '';
+-
+   pytestFlags = [
+     "--pyargs"
+     "uarray"
