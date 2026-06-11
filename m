@@ -1,21 +1,28 @@
-From: "granars" <granars@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_ollama-*_0.24.0_=E2=86=92_0.30.5?=
-Date: Thu, 11 Jun 2026 13:40:46 +0000
-Message-ID: <528493.c4681184048@nixpkgs.nixlore.dev>
-In-Reply-To: <528493@nixpkgs.nixlore.dev>
-References: <528493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tilelang: init at 0.1.10
+Date: Thu, 11 Jun 2026 15:36:53 +0000
+Message-ID: <528303.c4682277013@nixpkgs.nixlore.dev>
+In-Reply-To: <528303@nixpkgs.nixlore.dev>
+References: <528303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528493#issuecomment-4681184048
-X-GitHub-Login: granars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528303#issuecomment-4682277013
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Did you find a fix for this?
-> > My fix currently is using hombrew in nix-darwin:
-> > `homebrew = {         brews = [             "ollama"         ];     };`
-> 
-> In the release notes of ollama 0.30.4 you can find `the llama.cpp backend can now use Metal GPU offload on Apple Silicon`, I guess that this now is responsible for the error as you now have to install the Metal framework to compile and I guess that nix-darwin don't use the XCode.app environment and the comand line tools don't have the Metal framework.
+## `nixpkgs-review` result
 
-Ahh that would make some sense, thanks for the info
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528303`
+Commit: `cf2cb5d7a5b44eafc879ca84e3a58b74549f2dea`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tilelang
+- python314Packages.tilelang
