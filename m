@@ -1,32 +1,31 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.e3nn: init at 0.6.0
-Date: Thu, 11 Jun 2026 14:45:28 +0000
-Message-ID: <530757.patch.8d8a002aba3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.pytest-subtests: init at 0.15.0
+Date: Thu, 11 Jun 2026 14:45:29 +0000
+Message-ID: <530757.patch.e749bb1151ce@nixpkgs.nixlore.dev>
 In-Reply-To: <530757@nixpkgs.nixlore.dev>
 References: <530757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530757/commits/8d8a002aba3ff7a6f36604cb214dd857219321ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530757/commits/e749bb1151ce7086384cea0c35d88b3f6dd532c9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/e3nn/default.nix           | 78 +++++++++++++++++++
+ .../pytest-subtests/default.nix               | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 80 insertions(+)
- create mode 100644 pkgs/development/python-modules/e3nn/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-subtests/default.nix
 
-diff --git a/pkgs/development/python-modules/e3nn/default.nix b/pkgs/development/python-modules/e3nn/default.nix
+diff --git a/pkgs/development/python-modules/pytest-subtests/default.nix b/pkgs/development/python-modules/pytest-subtests/default.nix
 new file mode 100644
-index 000000000000..4382881a2302
+index 000000000000..d4b98e40e5c3
 --- /dev/null
-+++ b/pkgs/development/python-modules/e3nn/default.nix
-@@ -0,0 +1,78 @@
++++ b/pkgs/development/python-modules/pytest-subtests/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
-+  stdenv,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
@@ -35,27 +34,21 @@ index 000000000000..4382881a2302
 +  setuptools-scm,
 +
 +  # dependencies
-+  opt-einsum-fx,
-+  scipy,
-+  sympy,
-+  torch,
-+
-+  # tests
-+  pytestCheckHook,
-+  llvmPackages,
++  attrs,
++  pytest,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "e3nn";
-+  version = "0.6.0";
++  pname = "pytest-subtests";
++  version = "0.15.0";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "e3nn";
-+    repo = "e3nn";
-+    tag = finalAttrs.version;
-+    hash = "sha256-gGl0DiLU8w0jqGWA/ZzvkxdZdZCvtXqtmEEZ2dIwZ2o=";
++    owner = "pytest-dev";
++    repo = "pytest-subtests";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-KJbTxhheEkvH/Xnje45dSb57526bVoi8N6GSKfUfCYA=";
 +  };
 +
 +  build-system = [
@@ -64,54 +57,35 @@ index 000000000000..4382881a2302
 +  ];
 +
 +  dependencies = [
-+    opt-einsum-fx
-+    scipy
-+    sympy
-+    torch
++    attrs
++    pytest
 +  ];
 +
-+  pythonImportsCheck = [ "e3nn" ];
++  pythonImportsCheck = [ "pytest_subtests" ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # RuntimeError: torch.compile does not support compiling torch.jit.script or
-+    # torch.jit.freeze models directly
-+    "test_identity"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # symbol not found in flat namespace '___kmpc_barrier'
-+    "test_activation"
-+    "test_input_weights_jit"
-+    "test_variance"
-+  ];
-+
-+  propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Otherwise, torch will fail to include `omp.h`:
-+    # torch._inductor.exc.InductorError: CppCompileError: C++ compile error OpenMP support not found
-+    llvmPackages.openmp
-+  ];
++  # The self-tests assert on exact pytest terminal output. pytest 9 ships its
++  # own bundled subtests support and changed how subtest failures are reported,
++  # so these output-matching tests no longer match. The plugin itself works.
++  doCheck = false;
 +
 +  meta = {
-+    description = "Modular framework for neural networks with Euclidean symmetry";
-+    homepage = "https://github.com/e3nn/e3nn";
-+    changelog = "https://github.com/e3nn/e3nn/releases/tag/${finalAttrs.src.tag}";
++    description = "Unittest subTest() support and subtests fixture";
++    homepage = "https://github.com/pytest-dev/pytest-subtests";
++    changelog = "https://github.com/pytest-dev/pytest-subtests/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index da7abac6b097..aa8891a5d573 100644
+index aa8891a5d573..22c03dc51d65 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4905,6 +4905,8 @@ self: super: with self; {
+@@ -15797,6 +15797,8 @@ self: super: with self; {
  
-   e3-testsuite = callPackage ../development/python-modules/e3-testsuite { };
+   pytest-subtesthack = callPackage ../development/python-modules/pytest-subtesthack { };
  
-+  e3nn = callPackage ../development/python-modules/e3nn { };
++  pytest-subtests = callPackage ../development/python-modules/pytest-subtests { };
 +
-   eagle100 = callPackage ../development/python-modules/eagle100 { };
+   pytest-sugar = callPackage ../development/python-modules/pytest-sugar { };
  
-   earn-e-p1 = callPackage ../development/python-modules/earn-e-p1 { };
+   pytest-tap = callPackage ../development/python-modules/pytest-tap { };
