@@ -1,17 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.26 -> 1.0.51
-Date: Wed, 10 Jun 2026 22:42:00 +0000
-Message-ID: <522591.c4675368768@nixpkgs.nixlore.dev>
-In-Reply-To: <522591@nixpkgs.nixlore.dev>
-References: <522591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] minimal-bootstrap: trim static outputs
+Date: Thu, 11 Jun 2026 00:03:25 +0000
+Message-ID: <522894.c4675861067@nixpkgs.nixlore.dev>
+In-Reply-To: <522894@nixpkgs.nixlore.dev>
+References: <522894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522591#issuecomment-4675368768
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522894#issuecomment-4675861067
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it'd be nice to merge this, github-copilot-cli releases all the time
+## `nixpkgs-review` result
 
-the build is broken though
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 522894 --package stdenv`
+Commit: `386925859c7f6e0abb6d2c0c1f0116e1b904acec`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stdenv
