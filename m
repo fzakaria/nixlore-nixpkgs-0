@@ -1,50 +1,29 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.lime: migrate to pyproject, enable __structuredAttrs, use finalAttrs
-Date: Thu, 11 Jun 2026 13:46:39 +0000
-Message-ID: <530733.c4681237368@nixpkgs.nixlore.dev>
-In-Reply-To: <530733@nixpkgs.nixlore.dev>
-References: <530733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airwindows-lv2: 36.0 -> 38.0
+Date: Thu, 11 Jun 2026 13:46:43 +0000
+Message-ID: <530561.c4681238005@nixpkgs.nixlore.dev>
+In-Reply-To: <530561@nixpkgs.nixlore.dev>
+References: <530561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530733#issuecomment-4681237368
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530561#issuecomment-4681238005
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@magnetophon wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: magnetophon is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 530733`
-Commit: [`66afda3cdafd82f35ecd504a82f7b31cfc24d680`](https://github.com/NixOS/nixpkgs/commit/66afda3cdafd82f35ecd504a82f7b31cfc24d680) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/66afda3cdafd82f35ecd504a82f7b31cfc24d680..pull/530733/head))
-Merge: [`923fceace282e3ee0e45aecc8deb1ceb085da6d4`](https://github.com/NixOS/nixpkgs/commit/923fceace282e3ee0e45aecc8deb1ceb085da6d4)
-
-Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/27350965482
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.lime
-- python314Packages.lime
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- python313Packages.lime
-
-  :white_check_mark: 1 package built:
-
-- python314Packages.lime
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.lime
-- python314Packages.lime
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
