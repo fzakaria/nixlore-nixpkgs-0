@@ -1,27 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] factor: deploy script reports its path (fixes 0.101 compat) + setting 0.101 as the default
-Date: Thu, 11 Jun 2026 07:38:02 +0000
-Message-ID: <527945.rc3394116414@nixpkgs.nixlore.dev>
-In-Reply-To: <527945.rc3391415389@nixpkgs.nixlore.dev>
-References: <527945@nixpkgs.nixlore.dev> <527945.rc3391415389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.tokenspeed-{mla,triton}: init
+Date: Thu, 11 Jun 2026 09:20:53 +0000
+Message-ID: <527879.r4475394393@nixpkgs.nixlore.dev>
+In-Reply-To: <527879@nixpkgs.nixlore.dev>
+References: <527879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527945#discussion_r3394116414
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527879#pullrequestreview-4475394393
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/factor-lang/mk-factor-application.nix b/pkgs/development/compilers/factor-lang/mk-factor-application.nix
-> @@ -91,44 +108,47 @@ in
-> [...]
->          mkdir -p "$out/lib/factor" "$TMPDIR/.cache"
->          export XDG_CACHE_HOME="$TMPDIR/.cache"
->  
-> -        factor "${deployScript}" "./$vocabName" "$out/lib/factor"
-> -        cp "$TMPDIR/factor-temp"/*.image "$out/lib/factor/$vocabBaseName"
-> +        deploy_output=$(mktemp --suffix="output")
-> +        factor "${deployScript}" "./$vocabName" "$out/lib/factor" | tee "$deploy_output"
-> +        deploy_path=$(tail -n1 "$deploy_output")
+Approved.
 
-This makes sense too… maybe more sense 😂
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
