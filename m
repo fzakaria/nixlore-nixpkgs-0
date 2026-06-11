@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdash: Remove
-Date: Thu, 11 Jun 2026 08:52:38 +0000
-Message-ID: <530643.c4678839493@nixpkgs.nixlore.dev>
-In-Reply-To: <530643@nixpkgs.nixlore.dev>
-References: <530643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama-cpu: 0.30.6 -> 0.30.7
+Date: Thu, 11 Jun 2026 08:52:57 +0000
+Message-ID: <530646.merged.1781167977@nixpkgs.nixlore.dev>
+In-Reply-To: <530646@nixpkgs.nixlore.dev>
+References: <530646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530643#issuecomment-4678839493
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530646
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
-
-I hope its alright that I did not include the explanation, because I cannot think of a short and nice description/wording for "upstream messed up and i lost confidence in them". :thinking: :sweat:
+Merged into master as 3a6a8da6a7a839c5552adafa2366d8316c0e9863.
