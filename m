@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libpng: Chunk smuggling in push-mode APNG parser via unconsumed chunk body
-Date: Thu, 11 Jun 2026 04:51:54 +0000
-Message-ID: <528286.c4677289291@nixpkgs.nixlore.dev>
-In-Reply-To: <528286@nixpkgs.nixlore.dev>
-References: <528286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tilelang: init at 0.1.10
+Date: Thu, 11 Jun 2026 05:58:58 +0000
+Message-ID: <528303.rc3393627809@nixpkgs.nixlore.dev>
+In-Reply-To: <528303.rc3387869438@nixpkgs.nixlore.dev>
+References: <528303@nixpkgs.nixlore.dev> <528303.rc3387869438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528286#issuecomment-4677289291
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528303#discussion_r3393627809
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's supposed to be in the APNG patch.  Because in versions before 1.8 it will (apparently) remain split away from the official libpng.  I was trusting https://www.openwall.com/lists/oss-security/2026/05/15/21 for the information that updating the patch fixes this CVE; I haven't verified it myself.
+> diff --git a/pkgs/development/python-modules/tilelang/default.nix b/pkgs/development/python-modules/tilelang/default.nix
+> @@ -0,0 +1,174 @@
+> [...]
+> +    lib.optionalString stdenv.hostPlatform.isLinux ''
+> +      # libtvm_ffi.so
+> +      addAutoPatchelfSearchPath "${apache-tvm-ffi}/${python.sitePackages}/tvm_ffi/lib"
+> +      # libz3.so.4.16
+> +      addAutoPatchelfSearchPath "${z3-solver.lib}/lib"
+> +    ''
+> +    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +      # @rpath/libz3.dylib
+
+Let's keep this in the same style as the Linux part.
