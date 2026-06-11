@@ -1,29 +1,51 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv: add manual purl matches
-Date: Thu, 11 Jun 2026 18:03:01 +0000
-Message-ID: <530795.rc3398069450@nixpkgs.nixlore.dev>
-In-Reply-To: <530795@nixpkgs.nixlore.dev>
-References: <530795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jaq: 3.0.0 -> 3.1.0
+Date: Thu, 11 Jun 2026 18:03:15 +0000
+Message-ID: <530808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530795#discussion_r3398069450
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530808
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ad/adminer/package.nix b/pkgs/by-name/ad/adminer/package.nix
-> @@ -15,6 +15,10 @@ stdenv.mkDerivation (finalAttrs: {
->    src = fetchurl {
->      url = "https://github.com/vrana/adminer/releases/download/v${finalAttrs.version}/adminer-${finalAttrs.version}.zip";
->      hash = "sha256-nzMc1Iq9YxaKh4oYTCox5vVqV2yUn0o7XqMTLmTWkXs=";
-> +    meta.identifiers.purlParts = {
-> +      type = "github";
-> +      spec = "vrana/adminer@${finalAttrs.version}";
-> +    };
+## Things done
 
-What is the reason/motivation/usecase for adding this?
+Diff: https://github.com/01mf02/jaq/compare/v3.0.0...v3.1.0
+Changelog: https://github.com/01mf02/jaq/releases/tag/v3.1.0
 
-`pkgs.adminer.src.url` is already `https://github.com/vrana/adminer/releases/download/v${finalAttrs.version}/adminer-${finalAttrs.version}.zip`, so these `purlParts` don't really add any new information: all this could already be inferred from `pkgs.adminer.src.url` by whatever tooling that would process this information.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-I see you used AI to come up with the identifiers. I think it can make sense to use AI for discovering additional equivalences/relationships between identifiers. I don't think those should live in nixpkgs though. I think the metadata in nixpkgs should be carefully-curated by the maintainers/community, not AI-generated. The AI input can be part of whatever tool you use to post-process the information you get from nixpkgs.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530808
+base-commit: 9a5c1900d0c07de9d6ad7a644d0cf6d2600dd51f
