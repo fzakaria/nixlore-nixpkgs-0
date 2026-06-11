@@ -1,17 +1,15 @@
-From: "b5e596" <b5e596@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lute: init at 1.0.0
-Date: Thu, 11 Jun 2026 18:45:38 +0000
-Message-ID: <511134.c4683856507@nixpkgs.nixlore.dev>
-In-Reply-To: <511134@nixpkgs.nixlore.dev>
-References: <511134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fenics-ufl: 2025.2.1 -> 2026.1.0
+Date: Thu, 11 Jun 2026 20:36:47 +0000
+Message-ID: <511390.c4684834944@nixpkgs.nixlore.dev>
+In-Reply-To: <511390@nixpkgs.nixlore.dev>
+References: <511390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511134#issuecomment-4683856507
-X-GitHub-Login: b5e596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511390#issuecomment-4684834944
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per the suggestion I put the dependencies in a separate `deps.nix` file and imported it instead of putting them in `srcs`. `src` is now only Lute's source. The dependencies also no longer need to be writable because BoringSSL is no longer vendored, so I decided to use `linkFarm` to fetch the dependencies similar to what the Zig ecosystem is doing.
-
-Sorry for the changes churn 😅
+hold on, both fenics/firedrake pin an old ufl
