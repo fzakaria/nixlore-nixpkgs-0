@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] python3Packages.labgrid: 25.0.1 -> 26.0
-Date: Thu, 11 Jun 2026 06:56:31 +0000
-Message-ID: <530622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.labgrid: add nix-update-script
+Date: Thu, 11 Jun 2026 06:56:32 +0000
+Message-ID: <530622.patch.7553d269564e@nixpkgs.nixlore.dev>
+In-Reply-To: <530622@nixpkgs.nixlore.dev>
+References: <530622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530622/commits/7553d269564e130a8daca5a3218dee72803caa97
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #530356.
+Enable automatic update capabilities for the bot.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5b43cfd6704a643783b516fd154320b97347ccd3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530622
-base-commit: bec07d8d936c6aca34379197647282fc219e0e49
+ pkgs/development/python-modules/labgrid/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/labgrid/default.nix b/pkgs/development/python-modules/labgrid/default.nix
+index e886c06e3618..afeab08c5e3e 100644
+--- a/pkgs/development/python-modules/labgrid/default.nix
++++ b/pkgs/development/python-modules/labgrid/default.nix
+@@ -10,6 +10,7 @@
+   grpcio-reflection,
+   jinja2,
+   lib,
++  nix-update-script,
+   mock,
+   openssh,
+   pexpect,
+@@ -40,6 +41,8 @@ buildPythonPackage rec {
+     hash = "sha256-cLofkkp2T6Y9nQ5LIS7w9URZlt8DQNN8dm3NnrvcKWY=";
+   };
+ 
++  passthru.updateScript = nix-update-script { };
++
+   # Remove after package bump
+   patches = [
+     (fetchpatch {
