@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] bootspec: honor boot.kernel.enable
-Date: Thu, 11 Jun 2026 13:02:53 +0000
-Message-ID: <530724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bootspec: honor boot.kernel.enable
+Date: Thu, 11 Jun 2026 13:02:54 +0000
+Message-ID: <530724.patch.1041fb01e5ba@nixpkgs.nixlore.dev>
+In-Reply-To: <530724@nixpkgs.nixlore.dev>
+References: <530724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530724/commits/1041fb01e5bab42cac9e8e42367cd67ae4d47b66
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #530717.
+WSL and other container-brained-but-not-really systems may not want a kernel,
+and now that bootspec is no longer optional, this pulls one in anyway.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1fdf8fd586508bc91d6d815fc8900695348f2902)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530724
-base-commit: 1ffcb565f78f815d8f90ed789e9de5ccf2defaa7
+ nixos/modules/system/activation/bootspec.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
+index c625b91ec1e2..e1253d2fea64 100644
+--- a/nixos/modules/system/activation/bootspec.nix
++++ b/nixos/modules/system/activation/bootspec.nix
+@@ -26,9 +26,11 @@ let
+             // {
+               "org.nixos.bootspec.v1" = {
+                 system = config.boot.kernelPackages.stdenv.hostPlatform.system;
++                label = "${config.system.nixos.distroName} ${config.system.nixos.codeName} ${config.system.nixos.label} (Linux ${config.boot.kernelPackages.kernel.modDirVersion})";
++              }
++              // lib.optionalAttrs config.boot.kernel.enable {
+                 kernel = "${config.boot.kernelPackages.kernel}/${config.system.boot.loader.kernelFile}";
+                 kernelParams = config.boot.kernelParams;
+-                label = "${config.system.nixos.distroName} ${config.system.nixos.codeName} ${config.system.nixos.label} (Linux ${config.boot.kernelPackages.kernel.modDirVersion})";
+               }
+               // lib.optionalAttrs config.boot.initrd.enable {
+                 initrd = "${config.system.build.initialRamdisk}/${config.system.boot.loader.initrdFile}";
