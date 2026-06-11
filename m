@@ -1,44 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanban: 0.6.0 -> 0.7.2
-Date: Thu, 11 Jun 2026 12:28:51 +0000
-Message-ID: <530712.patch.3a0b3593472d@nixpkgs.nixlore.dev>
-In-Reply-To: <530712@nixpkgs.nixlore.dev>
-References: <530712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airwindows-lv2: 36.0 -> 38.0
+Date: Thu, 11 Jun 2026 12:34:37 +0000
+Message-ID: <530561.c4680593010@nixpkgs.nixlore.dev>
+In-Reply-To: <530561@nixpkgs.nixlore.dev>
+References: <530561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530712/commits/3a0b3593472d773b43f23b48e07b5859eaf09ffe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530561#issuecomment-4680593010
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kanban/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ka/kanban/package.nix b/pkgs/by-name/ka/kanban/package.nix
-index e1f27b49d744..f5e519993705 100644
---- a/pkgs/by-name/ka/kanban/package.nix
-+++ b/pkgs/by-name/ka/kanban/package.nix
-@@ -7,18 +7,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "kanban";
--  version = "0.6.0";
-+  version = "0.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "fulsomenko";
-     repo = "kanban";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6L+f4+A9mRZch7/D1koCMHrkciusKcoZhYJICEDU4b8=";
-+    hash = "sha256-4wvSVnVck3AJ4pv6whxFiwsmoWl4f5Q0a2lSFeMGdZs=";
-   };
- 
-   env.GIT_COMMIT_HASH = finalAttrs.src.rev;
- 
--  cargoHash = "sha256-NMFZW+LC5YYqbXCmgbmUyAx8O+M7o1TKigOC978k0/o=";
-+  cargoHash = "sha256-Qmma0UkuuAhnD3zUUS5iCX2rUGvtO6U5zNFpg3Din7U=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 530561`
+Commit: [`af41cc496e0bb5ca60e9af1c9da00d5786e6220c`](https://github.com/NixOS/nixpkgs/commit/af41cc496e0bb5ca60e9af1c9da00d5786e6220c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/af41cc496e0bb5ca60e9af1c9da00d5786e6220c..pull/530561/head))
+Merge: [`878b1dc06a15f09b554fb2fa81b73f7c5c01349d`](https://github.com/NixOS/nixpkgs/commit/878b1dc06a15f09b554fb2fa81b73f7c5c01349d)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/27346509523/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- airwindows-lv2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- airwindows-lv2
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- airwindows-lv2
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- airwindows-lv2
