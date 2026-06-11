@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.533 -> 3.3.0
-Date: Thu, 11 Jun 2026 20:38:17 +0000
-Message-ID: <530625.merged.1781210297@nixpkgs.nixlore.dev>
-In-Reply-To: <530625@nixpkgs.nixlore.dev>
-References: <530625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tera-cli: 0.5.0 -> 0.5.1
+Date: Thu, 11 Jun 2026 20:38:51 +0000
+Message-ID: <530595.r4480437505@nixpkgs.nixlore.dev>
+In-Reply-To: <530595@nixpkgs.nixlore.dev>
+References: <530595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530595#pullrequestreview-4480437505
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 301d3b8084738fcf1ebeeb98008eaba9bfdbac84.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
