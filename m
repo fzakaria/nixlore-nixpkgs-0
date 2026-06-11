@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.5.2 -> 6.5.4
-Date: Thu, 11 Jun 2026 18:28:00 +0000
-Message-ID: <530769.c4683719891@nixpkgs.nixlore.dev>
-In-Reply-To: <530769@nixpkgs.nixlore.dev>
-References: <530769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] atlantis: 0.43.0 -> 0.44.0
+Date: Thu, 11 Jun 2026 18:29:35 +0000
+Message-ID: <530755.c4683731370@nixpkgs.nixlore.dev>
+In-Reply-To: <530755@nixpkgs.nixlore.dev>
+References: <530755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530769#issuecomment-4683719891
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530755#issuecomment-4683731370
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #530817
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530755`
+Commit: `18776ee1ddbdf53df787bfbfbd01c329392114bb`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atlantis
