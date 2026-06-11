@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "travisghansen" <travisghansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gradio: 6.9.0 -> 6.19.0
-Date: Thu, 11 Jun 2026 00:15:02 +0000
-Message-ID: <525155.rc3392403843@nixpkgs.nixlore.dev>
-In-Reply-To: <525155.patch.3aad7978d0a4@nixpkgs.nixlore.dev>
-References: <525155@nixpkgs.nixlore.dev> <525155.patch.3aad7978d0a4@nixpkgs.nixlore.dev>
+Subject: Re: nixos/resolved: incomplete option mapping and removed "extraConfig"
+Date: Thu, 11 Jun 2026 03:42:01 +0000
+Message-ID: <525388.c4676976393@nixpkgs.nixlore.dev>
+In-Reply-To: <525388@nixpkgs.nixlore.dev>
+References: <525388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525155#discussion_r3392403843
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525388#issuecomment-4676976393
+X-GitHub-Login: travisghansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gradio/client.nix b/pkgs/development/python-modules/gradio/client.nix
-
-```suggestion
-  version = "2.5.0";
-```
+I ran into this also, if it's possible to add arbitrary values like that it may be good to add all known options to the docs?
