@@ -1,15 +1,15 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlantis: 0.43.0 -> 0.44.0
-Date: Thu, 11 Jun 2026 06:26:49 +0000
-Message-ID: <530497.merged.1781159209@nixpkgs.nixlore.dev>
-In-Reply-To: <530497@nixpkgs.nixlore.dev>
-References: <530497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.labgrid: 25.0.1 -> 26.0
+Date: Thu, 11 Jun 2026 06:28:36 +0000
+Message-ID: <530356.merged.1781159316@nixpkgs.nixlore.dev>
+In-Reply-To: <530356@nixpkgs.nixlore.dev>
+References: <530356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530356
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 838d7367257314d1d7a65377518420913351014f.
+Merged into master as cf90adfb78b8207515c31eabef21e38839481f03.
