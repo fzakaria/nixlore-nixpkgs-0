@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.55.0 -> 1.56.0
-Date: Thu, 11 Jun 2026 22:12:29 +0000
-Message-ID: <530848.c4685544725@nixpkgs.nixlore.dev>
-In-Reply-To: <530848@nixpkgs.nixlore.dev>
-References: <530848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-xray-exporter: init at 1.0.0
+Date: Thu, 11 Jun 2026 22:12:50 +0000
+Message-ID: <530701.merged.1781215970@nixpkgs.nixlore.dev>
+In-Reply-To: <530701@nixpkgs.nixlore.dev>
+References: <530701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530848#issuecomment-4685544725
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530701
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 69ec94f186608d42cfc617611bff5001ea051650.
