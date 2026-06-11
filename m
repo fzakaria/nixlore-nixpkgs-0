@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "randoneering" <randoneering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbget: 26.0 -> 26.1
-Date: Thu, 11 Jun 2026 02:57:23 +0000
-Message-ID: <525931.c4676771162@nixpkgs.nixlore.dev>
-In-Reply-To: <525931@nixpkgs.nixlore.dev>
-References: <525931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silo: init at 2026-06-18T00-00-00Z
+Date: Thu, 11 Jun 2026 03:32:35 +0000
+Message-ID: <525650.c4676934833@nixpkgs.nixlore.dev>
+In-Reply-To: <525650@nixpkgs.nixlore.dev>
+References: <525650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525931#issuecomment-4676771162
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525650#issuecomment-4676934833
+X-GitHub-Login: randoneering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7051
+@SuperSandro2000 I have made the requested changes.
