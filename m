@@ -1,24 +1,111 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] karere: 2.5.5 -> 3.1.1
-Date: Thu, 11 Jun 2026 14:48:35 +0000
-Message-ID: <530758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] karere: 2.5.5 -> 3.1.1
+Date: Thu, 11 Jun 2026 14:48:36 +0000
+Message-ID: <530758.patch.41eacfccecf9@nixpkgs.nixlore.dev>
+In-Reply-To: <530758@nixpkgs.nixlore.dev>
+References: <530758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530758/commits/41eacfccecf91ab5b1fd8c8a3c37a5bacb6ff8fd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523828.
+Diff: https://github.com/tobagin/karere/compare/v2.5.5...v3.1.1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/tobagin/karere/blob/refs/tags/v3.1.1/CHANGELOG.md
+(cherry picked from commit 3e28a257572d940d84df173026ebf4780c909645)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530758
-base-commit: 886510e737528960adc584cb9c39e9839e200e5d
+ pkgs/by-name/ka/karere/package.nix | 39 +++++++++++++++++++++---------
+ 1 file changed, 27 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/ka/karere/package.nix b/pkgs/by-name/ka/karere/package.nix
+index 2ab08b90c989..b878da24fc4d 100644
+--- a/pkgs/by-name/ka/karere/package.nix
++++ b/pkgs/by-name/ka/karere/package.nix
+@@ -2,57 +2,72 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  rustPlatform,
++  cargo,
+   meson,
+   ninja,
+   pkg-config,
+-  cargo,
++  rustPlatform,
+   rustc,
+   wrapGAppsHook4,
+   blueprint-compiler,
+   desktop-file-utils,
+-  appstream,
+-  gtk4,
+   libadwaita,
+   webkitgtk_6_0,
+   glib-networking,
++  gst_all_1,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "karere";
+-  version = "2.5.5";
++  version = "3.1.1";
++  __structuredAttrs = true;
++  strictDeps = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tobagin";
+     repo = "karere";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cR4+nZvz7ELy9/POX9yZiryVcCcpC63mFhZ6kvR33i8=";
++    hash = "sha256-VJGTpkMkYKvU/I/DoyBMD9deciLzmrs48If1wQutvnE=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-h51B8iGiMWHbHogJSAKdm27QDBPzlrkCxlYOj9T4SuI=";
++    hash = "sha256-48ai2Jf/Uo+sXsT78v4usVEAn1zV/YVz4FZZs2ZZDa8=";
+   };
+ 
+   nativeBuildInputs = [
++    cargo
+     meson
+     ninja
+     pkg-config
+-    cargo
+-    rustc
+     rustPlatform.cargoSetupHook
++    rustc
+     wrapGAppsHook4
+     blueprint-compiler
+     desktop-file-utils
+-    appstream
+   ];
+ 
+   buildInputs = [
+-    gtk4
+     libadwaita
+     webkitgtk_6_0
+     glib-networking
+-  ];
++  ]
++  ++ (with gst_all_1; [
++    gstreamer
++    gst-plugins-base
++    gst-plugins-good
++    gst-plugins-bad
++    gst-libav
++  ]);
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --set FLATPAK_ID io.github.tobagin.karere
++    )
++  '';
++
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Gtk4 Whatsapp client";
