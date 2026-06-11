@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6.qtbase: fix darwin permissions for statically linked plugins
-Date: Thu, 11 Jun 2026 23:47:33 +0000
-Message-ID: <530890.closed.1781221653@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2026 23:47:34 +0000
+Message-ID: <530890.reopened.1781221654@nixpkgs.nixlore.dev>
 In-Reply-To: <530890@nixpkgs.nixlore.dev>
 References: <530890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
