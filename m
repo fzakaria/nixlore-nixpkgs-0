@@ -1,69 +1,60 @@
 From: "Tim Schumacher" <timschumi@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] silver-searcher-ng: 2.2.0 -> 3.0.0
-Date: Thu, 11 Jun 2026 23:18:19 +0000
-Message-ID: <530882.patch.67919be717e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] silver-searcher-ng: run upstream tests
+Date: Thu, 11 Jun 2026 23:18:20 +0000
+Message-ID: <530882.patch.b2aade9cfd92@nixpkgs.nixlore.dev>
 In-Reply-To: <530882@nixpkgs.nixlore.dev>
 References: <530882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530882/commits/67919be717e87cfea39f4d3010a9f05c3a3de0bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530882/commits/b2aade9cfd92fb4750e41f7d3f573407eab38cf1
 X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/silver-searcher-ng/package.nix | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+ pkgs/by-name/si/silver-searcher-ng/package.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/by-name/si/silver-searcher-ng/package.nix b/pkgs/by-name/si/silver-searcher-ng/package.nix
-index 20da881e8d2e..33885543ab23 100644
+index 33885543ab23..ba71da4ed9a8 100644
 --- a/pkgs/by-name/si/silver-searcher-ng/package.nix
 +++ b/pkgs/by-name/si/silver-searcher-ng/package.nix
-@@ -4,33 +4,25 @@
+@@ -3,8 +3,10 @@
+   stdenv,
    fetchFromGitHub,
    autoreconfHook,
++  git,
    pkg-config,
--  pcre,
-+  pcre2,
+   pcre2,
++  python3Packages,
    zlib,
    xz,
  }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "silver-searcher-ng";
--  version = "2.2.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "silver-searcher";
-     repo = "silver-searcher-ng";
-     rev = finalAttrs.version;
--    sha256 = "0cyazh7a66pgcabijd27xnk1alhsccywivv6yihw378dqxb22i1p";
-+    hash = "sha256-IiVFbS9XGmqcGN4NRXFC07cV6bGKDs9C2y5XxJKdvFk=";
-   };
- 
-   patches = [ ./bash-completion.patch ];
- 
--  env = {
--    # Workaround build failure on -fno-common toolchains like upstream
--    # gcc-10. Otherwise build fails as:
--    #   ld: src/zfile.o:/build/source/src/log.h:12: multiple definition of
--    #     `print_mtx'; src/ignore.o:/build/source/src/log.h:12: first defined here
--    # TODO: remove once next release has https://github.com/ggreer/the_silver_searcher/pull/1377
--    NIX_CFLAGS_COMPILE = "-fcommon";
--  }
--  // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+  env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-     NIX_LDFLAGS = "-lgcc_s";
-   };
- 
-@@ -39,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -30,12 +32,26 @@ stdenv.mkDerivation (finalAttrs: {
+     autoreconfHook
      pkg-config
    ];
++
    buildInputs = [
--    pcre
-+    pcre2
+     pcre2
      zlib
      xz
    ];
+ 
++  doCheck = true;
++  nativeCheckInputs = [
++    python3Packages.cram
++    git
++  ];
++  checkPhase = ''
++    runHook preCheck
++
++    make test
++
++    runHook postCheck
++  '';
++
+   meta = {
+     homepage = "https://github.com/silver-searcher/silver-searcher-ng";
+     description = "Code-searching tool similar to ack, but faster";
