@@ -1,22 +1,19 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-unwrapped: 0.12.2 -> 0.12.3
-Date: Thu, 11 Jun 2026 16:03:39 +0000
-Message-ID: <530655.c4682509186@nixpkgs.nixlore.dev>
-In-Reply-To: <530655@nixpkgs.nixlore.dev>
-References: <530655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zen-browser: init at 1.19.5b
+Date: Thu, 11 Jun 2026 16:04:35 +0000
+Message-ID: <530731.c4682516809@nixpkgs.nixlore.dev>
+In-Reply-To: <530731@nixpkgs.nixlore.dev>
+References: <530731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530655#issuecomment-4682509186
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530731#issuecomment-4682516809
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LOL I *just* added an override. Should I remove it again and rebase on master? I did also encounter some fails in the following files though:
+> Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy)
 
-```
-tests/plenary/api/api_spec.lua
-tests/plenary/babel/tangle_spec.lua
-tests/plenary/capture/datetree_spec.lua
-tests/plenary/init_spec.lua
-```
+You need to check that
+
+Also I think there should be less commits for this (one per package + one for adding yourself to the nixpkgs' maintainers list)
