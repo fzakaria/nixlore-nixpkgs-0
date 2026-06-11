@@ -1,15 +1,17 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PR-Discussion: mass adoption by nick-linux8
-Date: Thu, 11 Jun 2026 20:35:57 +0000
-Message-ID: <530839.c4684826340@nixpkgs.nixlore.dev>
-In-Reply-To: <530839@nixpkgs.nixlore.dev>
-References: <530839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oksh: 7.8 -> 7.9
+Date: Thu, 11 Jun 2026 20:36:19 +0000
+Message-ID: <530570.r4480416791@nixpkgs.nixlore.dev>
+In-Reply-To: <530570@nixpkgs.nixlore.dev>
+References: <530570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530839#issuecomment-4684826340
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530570#pullrequestreview-4480416791
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks good to me, package adoption is good
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
