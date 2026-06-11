@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komodo: 1.19.5 -> 2.2.0
-Date: Thu, 11 Jun 2026 06:19:48 +0000
-Message-ID: <530194.c4677759742@nixpkgs.nixlore.dev>
-In-Reply-To: <530194@nixpkgs.nixlore.dev>
-References: <530194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] huggingface-cli: init at 1.16.0
+Date: Thu, 11 Jun 2026 06:20:28 +0000
+Message-ID: <530434.r4474224201@nixpkgs.nixlore.dev>
+In-Reply-To: <530434@nixpkgs.nixlore.dev>
+References: <530434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530194#issuecomment-4677759742
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530434#pullrequestreview-4474224201
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7054
+The whole Meta block is missing none of the boxes are checked does it work? Please add a Meta block to the package and verify that it works and fill in the PR template
