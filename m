@@ -1,38 +1,32 @@
-From: "PukPukov" <PukPukov@users.noreply.github.com>
+From: "PukPukov" <kvasov.les@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amnezia-vpn: fix VLESS
-Date: Thu, 11 Jun 2026 11:48:12 +0000
-Message-ID: <530707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amnezia-vpn: fix VLESS
+Date: Thu, 11 Jun 2026 11:48:13 +0000
+Message-ID: <530707.patch.5230bbc776fc@nixpkgs.nixlore.dev>
+In-Reply-To: <530707@nixpkgs.nixlore.dev>
+References: <530707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530707/commits/5230bbc776fc186b1217e8fba2311ff55223721b
 X-GitHub-Login: PukPukov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the only way I managed to make VLESS in Amnezia VPN work.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530707
-base-commit: a89f0865df2f5e69bf99a47986aaa02a0afaae2c
+ nixos/modules/programs/amnezia-vpn.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/amnezia-vpn.nix b/nixos/modules/programs/amnezia-vpn.nix
+index 22db93bde51c..e9938fe7eaed 100644
+--- a/nixos/modules/programs/amnezia-vpn.nix
++++ b/nixos/modules/programs/amnezia-vpn.nix
+@@ -17,7 +17,8 @@ in
+     environment.systemPackages = [ cfg.package ];
+     services.dbus.packages = [ cfg.package ];
+     services.resolved.enable = true;
+-
++    networking.firewall.checkReversePath = "loose";
++    
+     systemd = {
+       packages = [ cfg.package ];
+       services."AmneziaVPN" = {
