@@ -1,37 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monkeys-audio: 13.01 -> 13.03
-Date: Thu, 11 Jun 2026 10:25:22 +0000
-Message-ID: <530691.patch.68d1fbb6d87d@nixpkgs.nixlore.dev>
-In-Reply-To: <530691@nixpkgs.nixlore.dev>
-References: <530691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hifiscan: migrate to pyproject; use finalAttrs
+Date: Thu, 11 Jun 2026 10:27:34 +0000
+Message-ID: <530673.c4679588667@nixpkgs.nixlore.dev>
+In-Reply-To: <530673@nixpkgs.nixlore.dev>
+References: <530673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530691/commits/68d1fbb6d87de5c410b9b77da22e38deb5cdc0b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530673#issuecomment-4679588667
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/monkeys-audio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/monkeys-audio/package.nix b/pkgs/by-name/mo/monkeys-audio/package.nix
-index 8872c762b6fa..2d7bf79c6796 100644
---- a/pkgs/by-name/mo/monkeys-audio/package.nix
-+++ b/pkgs/by-name/mo/monkeys-audio/package.nix
-@@ -6,12 +6,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "13.01";
-+  version = "13.03";
-   pname = "monkeys-audio";
- 
-   src = fetchzip {
-     url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
--    hash = "sha256-8rJVQ4Z2yyepgnkxdeMx1iw8o24i9DrTm+UIGdXwlGI=";
-+    hash = "sha256-cZc6UtoZVEL3aWXPzLjfKshsr78V7y8X0Dw6qvJcVco=";
-     stripRoot = false;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 530673`
+Commit: [`7f32265fba001d7c9efc3709830a8967d03b5e68`](https://github.com/NixOS/nixpkgs/commit/7f32265fba001d7c9efc3709830a8967d03b5e68) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f32265fba001d7c9efc3709830a8967d03b5e68..pull/530673/head))
+Merge: [`933e9373a91e8b24c3ffdf0a7a5c9b50e1a14cf7`](https://github.com/NixOS/nixpkgs/commit/933e9373a91e8b24c3ffdf0a7a5c9b50e1a14cf7)
+
+Logs: https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/27338646594/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hifiscan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hifiscan
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- hifiscan
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- hifiscan
