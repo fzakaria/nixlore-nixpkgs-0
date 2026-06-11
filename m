@@ -1,46 +1,46 @@
 From: "OttNorml" <2350859+ottnorml@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mas: 6.0.1 -> 7.0.0
-Date: Thu, 11 Jun 2026 04:15:09 +0000
-Message-ID: <530592.patch.a425f3de7cb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mas: fix 7.0.0 wrapper installation
+Date: Thu, 11 Jun 2026 04:15:10 +0000
+Message-ID: <530592.patch.a796ec392dc5@nixpkgs.nixlore.dev>
 In-Reply-To: <530592@nixpkgs.nixlore.dev>
 References: <530592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530592/commits/a425f3de7cb9f0db54735e618175c4967ff2ca2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530592/commits/a796ec392dc5b6bd08d8516225e9e24f75b2ed79
 X-GitHub-Login: ottnorml
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mas-cli/mas/compare/v6.0.1...v7.0.0
 ---
- pkgs/by-name/ma/mas/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/mas/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/ma/mas/package.nix b/pkgs/by-name/ma/mas/package.nix
-index b9014aa454c1..e880ce60fffc 100644
+index e880ce60fffc..1822215e189d 100644
 --- a/pkgs/by-name/ma/mas/package.nix
 +++ b/pkgs/by-name/ma/mas/package.nix
-@@ -9,7 +9,7 @@
+@@ -3,9 +3,11 @@
+   stdenvNoCC,
+   fetchurl,
+   installShellFiles,
++  jq,
+   libarchive,
+   p7zip,
+   versionCheckHook,
++  zsh,
  }:
  stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "mas";
--  version = "6.0.1";
-+  version = "7.0.0";
+@@ -58,6 +60,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook preInstall
  
-   __structuredAttrs = true;
+     installBin usr/local/opt/mas/bin/mas
++    install -D --mode=755 usr/local/opt/mas/libexec/bin/mas "$out/libexec/bin/mas"
++
++    substituteInPlace "$out/bin/mas" \
++      --replace-fail "#!/bin/zsh" "#!${lib.getExe zsh}" \
++      --replace-fail "/usr/bin/jq" "${lib.getExe jq}"
  
-@@ -20,11 +20,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         {
-           x86_64-darwin = {
-             arch = "x86_64";
--            hash = "sha256-7+iDBr4GG5bdTuAlAmMQkEkIzVgLo2+DEdravClaLtQ=";
-+            hash = "sha256-m8od4ftuoZyeC517fIUkkCDJ7WWp1DTC70CJai8zlfk=";
-           };
-           aarch64-darwin = {
-             arch = "arm64";
--            hash = "sha256-BZ9UE8H28kjqiMNdLDUUyC9madR4rBV1mLUGyj6ol3Y=";
-+            hash = "sha256-vCGKhUyF2eHJVJapayYoe7ZgVrlWiLkPkdBPpi7SG3U=";
-           };
-         }
-         .${stdenvNoCC.hostPlatform.system}
+     installManPage usr/local/opt/mas/share/man/man1/mas.1
+     installShellCompletion --bash usr/local/opt/mas/etc/bash_completion.d/mas
