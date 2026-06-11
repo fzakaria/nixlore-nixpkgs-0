@@ -1,50 +1,31 @@
-From: "abkein" <abkein@users.noreply.github.com>
+From: "abkein" <rickbatra0z@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/yubikey-manager: ensure `plugdev` group exists
-Date: Thu, 11 Jun 2026 08:38:01 +0000
-Message-ID: <530644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/yubikey-manager: ensure `plugdev` group exists
+Date: Thu, 11 Jun 2026 08:38:02 +0000
+Message-ID: <530644.patch.8f7ac3438317@nixpkgs.nixlore.dev>
+In-Reply-To: <530644@nixpkgs.nixlore.dev>
+References: <530644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530644/commits/8f7ac3438317bd6b9c9f1adf23b9ed6f1bb80a37
 X-GitHub-Login: abkein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 udev rules shipped with `yubikey-personalization` require `plugdev` group to exist.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530644
-base-commit: 57095437db0c94cdb17c0b61dbb601e6a5175d87
+ nixos/modules/programs/yubikey-manager.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/programs/yubikey-manager.nix b/nixos/modules/programs/yubikey-manager.nix
+index 3f38beabf474..5e6b86c53a8f 100644
+--- a/nixos/modules/programs/yubikey-manager.nix
++++ b/nixos/modules/programs/yubikey-manager.nix
+@@ -27,5 +27,7 @@ in
+       # we can get them from yubikey-personalization.
+       udev.packages = [ pkgs.yubikey-personalization ];
+     };
++
++    users.groups.plugdev = { };
+   };
+ }
