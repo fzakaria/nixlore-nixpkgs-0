@@ -1,17 +1,17 @@
-From: "catuhana" <catuhana@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] impactor: init at 2.5.0
-Date: Thu, 11 Jun 2026 19:06:52 +0000
-Message-ID: <530056.c4684023816@nixpkgs.nixlore.dev>
-In-Reply-To: <530056@nixpkgs.nixlore.dev>
-References: <530056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schildi-revenge: 2026.05.05 -> 2026.06.06
+Date: Thu, 11 Jun 2026 19:29:18 +0000
+Message-ID: <530370.r4479934051@nixpkgs.nixlore.dev>
+In-Reply-To: <530370@nixpkgs.nixlore.dev>
+References: <530370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530056#issuecomment-4684023816
-X-GitHub-Login: catuhana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530370#pullrequestreview-4479934051
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @catuhana have you tested on darwin?
+Approved.
 
-I don't have a Darwin machine, sorry.
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
