@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] luaPackages.luadbi: 0.7.4-1 -> 0.7.5-1
-Date: Thu, 11 Jun 2026 00:31:35 +0000
-Message-ID: <530555.patch.28e7ca6f35ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] luaPackages.luadbi-mysql: 0.7.4-1 -> 0.7.5-1
+Date: Thu, 11 Jun 2026 00:31:36 +0000
+Message-ID: <530555.patch.e8d8fcd976c5@nixpkgs.nixlore.dev>
 In-Reply-To: <530555@nixpkgs.nixlore.dev>
 References: <530555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530555/commits/28e7ca6f35edd23d88c4c4378c20decdd69eed0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530555/commits/e8d8fcd976c5cd9409a983085fb0dc66fde99fe3
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/lua-modules/overrides.nix          |  4 ++--
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 7e051347e489..db6289cac60b 100644
+index db6289cac60b..433e3ad170df 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -2946,17 +2946,17 @@ final: prev: {
+@@ -2990,17 +2990,17 @@ final: prev: {
      }:
      buildLuarocksPackage {
-       pname = "luadbi";
+       pname = "luadbi-mysql";
 -      version = "0.7.4-1";
 +      version = "0.7.5-1";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/luadbi-0.7.4-1.rockspec";
--          sha256 = "12nqbl2zmwyz7k0x1y5h235di3jb0xwf27p1rh8lcgg4cqx6izr7";
-+          url = "mirror://luarocks/luadbi-0.7.5-1.rockspec";
-+          sha256 = "1xd4jkqd74zqcpql4kyqlv2n1q4k4bvj2l59nz0fmqbmmlmfk0fw";
+-          url = "mirror://luarocks/luadbi-mysql-0.7.4-1.rockspec";
+-          sha256 = "0ngpml0mw272pp03kabl1q3jj4fd5hmdlgvw9a2hgl0051358i6c";
++          url = "mirror://luarocks/luadbi-mysql-0.7.5-1.rockspec";
++          sha256 = "1bb89d56aplz7m58g6cmscd2xgpxm38f2m72yabq5n0vg1bm2ypn";
          }).outPath;
        src = fetchFromGitHub {
          owner = "mwild1";
@@ -43,3 +44,18 @@ index 7e051347e489..db6289cac60b 100644
        };
  
        disabled = luaOlder "5.1" || luaAtLeast "5.5";
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index b5616ef99519..7344b3753205 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -591,8 +591,8 @@ in
+ 
+     luarocksConfig = lib.recursiveUpdate old.luarocksConfig {
+       variables = {
+-        MYSQL_INCDIR = "${lib.getDev libmysqlclient}/include/";
+-        MYSQL_LIBDIR = "${lib.getLib libmysqlclient}/lib//mysql/";
++        MYSQL_INCDIR = "${lib.getDev libmysqlclient}/include/mysql";
++        MYSQL_LIBDIR = "${lib.getLib libmysqlclient}/lib/mysql";
+       };
+     };
+     buildInputs = old.buildInputs ++ [
