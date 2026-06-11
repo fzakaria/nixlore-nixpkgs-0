@@ -1,37 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nikhilmaddirala" <nikhilmaddirala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.awacs: 2.5.0 -> 2.6.0
-Date: Thu, 11 Jun 2026 11:32:37 +0000
-Message-ID: <530704.patch.66f38ea435fc@nixpkgs.nixlore.dev>
-In-Reply-To: <530704@nixpkgs.nixlore.dev>
-References: <530704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openclaw: 2026.6.1 -> 2026.6.5
+Date: Thu, 11 Jun 2026 11:34:42 +0000
+Message-ID: <530705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530704/commits/66f38ea435fcafe538e4cee68f1189f01348903c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530705
+X-GitHub-Login: nikhilmaddirala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awacs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update OpenClaw from 2026.6.1 to 2026.6.5.
 
-diff --git a/pkgs/development/python-modules/awacs/default.nix b/pkgs/development/python-modules/awacs/default.nix
-index 61b975b101e9..e55560988d9e 100644
---- a/pkgs/development/python-modules/awacs/default.nix
-+++ b/pkgs/development/python-modules/awacs/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "awacs";
--  version = "2.5.0";
-+  version = "2.6.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-mdU88KH1bxsJROG70tS2FYvRSrlHlBK9GKxR4gg1OFw=";
-+    hash = "sha256-eRmxXir9X08+YEVE+Bxa+OuasPokgcUoc1SJWGeRJ58=";
-   };
- 
-   build-system = [
+Adding myself as a maintainer, because I've contributed to this package in the past and intend to continue contributing to it.
+
+## Things done
+
+- Built on platform:
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] Ran nixpkgs-review on this PR. See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage).
+  - [x] aarch64-darwin
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Verified locally:
+  - `./result/bin/openclaw --version`
+  - `git diff --check`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530705
+base-commit: 8837df679f5e015f7ddd924e89b45a217fd34723
