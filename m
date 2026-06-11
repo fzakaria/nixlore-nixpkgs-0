@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mozphab: drop
-Date: Thu, 11 Jun 2026 20:06:19 +0000
-Message-ID: <530844.patch.b8a9251278ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Pakcages.glean-sdk: drop
+Date: Thu, 11 Jun 2026 20:06:20 +0000
+Message-ID: <530844.patch.66d715dab55e@nixpkgs.nixlore.dev>
 In-Reply-To: <530844@nixpkgs.nixlore.dev>
 References: <530844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530844/commits/b8a9251278ac9a7f2b3317b9cd210b7f09e884b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530844/commits/66d715dab55ee3fd6ed1d67ccd35d4dee70da948
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,117 +14,105 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/by-name/mo/mozphab/package.nix | 91 -----------------------------
- pkgs/top-level/aliases.nix          |  1 +
- 2 files changed, 1 insertion(+), 91 deletions(-)
- delete mode 100644 pkgs/by-name/mo/mozphab/package.nix
+ .../python-modules/glean-sdk/default.nix      | 65 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 67 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/glean-sdk/default.nix
 
-diff --git a/pkgs/by-name/mo/mozphab/package.nix b/pkgs/by-name/mo/mozphab/package.nix
+diff --git a/pkgs/development/python-modules/glean-sdk/default.nix b/pkgs/development/python-modules/glean-sdk/default.nix
 deleted file mode 100644
-index 45d4f9307543..000000000000
---- a/pkgs/by-name/mo/mozphab/package.nix
+index 69d8006deb40..000000000000
+--- a/pkgs/development/python-modules/glean-sdk/default.nix
 +++ /dev/null
-@@ -1,91 +0,0 @@
+@@ -1,65 +0,0 @@
 -{
+-  stdenv,
 -  lib,
+-  buildPythonPackage,
 -  fetchFromGitHub,
--  python3,
--
--  # tests
--  git,
--  mercurial,
--  patch,
+-  glean-parser,
+-  pytest-localserver,
+-  pytestCheckHook,
+-  rustPlatform,
+-  semver,
+-  setuptools,
 -}:
 -
--python3.pkgs.buildPythonApplication (finalAttrs: {
--  pname = "mozphab";
--  version = "1.9.0";
+-buildPythonPackage rec {
+-  pname = "glean-sdk";
+-  version = "64.0.0";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "mozilla-conduit";
--    repo = "review";
--    tag = finalAttrs.version;
--    hash = "sha256-CVpsq9YoEww47uruHYEsJk9YQ39ZFQsMdL0nBc8AHUM=";
+-    owner = "mozilla";
+-    repo = "glean";
+-    rev = "v${version}";
+-    hash = "sha256-6UAZkVBxFJ1CWRn9enCLBBidIugAtxP7stbYlhh1ArA=";
 -  };
 -
--  build-system = with python3.pkgs; [
+-  cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit pname version src;
+-    hash = "sha256-Ppc+6ex3yLC4xuhbZGZDKLqxDjSdGpgrLDpbbbqMgPY=";
+-  };
+-
+-  build-system = [
+-    rustPlatform.cargoSetupHook
+-    rustPlatform.maturinBuildHook
 -    setuptools
--    setuptools-scm
 -  ];
 -
--  pythonRelaxDeps = [ "glean-sdk" ];
--
--  dependencies = with python3.pkgs; [
--    colorama
--    distro
--    glean-sdk
--    packaging
--    python-hglib
--    sentry-sdk
--    setuptools
+-  dependencies = [
+-    glean-parser
+-    semver
 -  ];
 -
 -  nativeCheckInputs = [
--    git
--    mercurial
--    patch
--  ]
--  ++ (with python3.pkgs; [
--    callee
--    immutabledict
--    hg-evolve
--    mock
+-    pytest-localserver
 -    pytestCheckHook
--  ]);
+-  ];
 -
--  preCheck = ''
--    export HOME=$(mktemp -d)
--  '';
+-  enabledTestPaths = [ "glean-core/python/tests" ];
 -
 -  disabledTests = [
--    # AttributeError: 'called_once' is not a valid assertion.
--    "test_commit"
--    # AttributeError: 'not_called' is not a valid assertion.
--    "test_finalize_no_evolve"
--    "test_patch"
+-    # RuntimeError: No ping received.
+-    "test_client_activity_api"
+-    "test_flipping_upload_enabled_respects_order_of_events"
+-    # A warning causes this test to fail
+-    "test_get_language_tag_reports_the_tag_for_the_default_locale"
 -  ];
 -
--  disabledTestPaths = [
--    # codestyle doesn't matter to us
--    "tests/test_style.py"
--    # integration tests try to submit changes, which requires network access
--    "tests/test_integration_git.py"
--    "tests/test_integration_hg.py"
--    "tests/test_integration_hg_dag.py"
--    "tests/test_integration_patch.py"
--    "tests/test_integration_reorganise.py"
--    "tests/test_sentry.py"
--  ];
+-  pythonImportsCheck = [ "glean" ];
 -
 -  meta = {
--    description = "Phabricator CLI from Mozilla to support submission of a series of commits";
--    mainProgram = "moz-phab";
--    longDescription = ''
--      moz-phab is a custom command-line tool, which communicates to
--      Phabricator’s API, providing several conveniences, including support for
--      submitting series of commits.
--    '';
--    homepage = "https://moz-conduit.readthedocs.io/en/latest/phabricator-user.html";
+-    broken = stdenv.hostPlatform.isDarwin;
+-    description = "Telemetry client libraries and are a part of the Glean project";
+-    homepage = "https://mozilla.github.io/glean/book/index.html";
 -    license = lib.licenses.mpl20;
--    maintainers = [ ];
--    platforms = lib.platforms.unix;
 -  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 244fbb2fdfa1..8c75158fee40 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1496,6 +1496,7 @@ mapAliases {
-   morty = throw "morty has been removed, as searxng removed support for it and it was unmaintained."; # Added 2025-09-26
-   move-mount-beneath = throw "move-mount-beneath has been removed, it is now superseded by util-linux's mount"; # Added 2026-05-19
-   moz-phab = throw "'moz-phab' has been renamed to/replaced by 'mozphab'"; # Converted to throw 2025-10-27
-+  mozphab = throw "'mozphab' has been removed due to being broken and unmaintained in nixpkgs"; # Added 2026-06-11
-   mp3splt = throw "'mp3splt' has been removed due to lack of maintenance upstream."; # Added 2025-05-17
-   mpage = throw "'mpage' has been removed due to being unmaintained and broken"; # Added 2026-05-05
-   mpc-cli = throw "'mpc-cli' has been renamed to/replaced by 'mpc'"; # Converted to throw 2025-10-27
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index a7d277f88617..cd5d31600add 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -244,6 +244,7 @@ mapAliases {
+   GeoIP = throw "'GeoIP' has been renamed to/replaced by 'geoip'"; # Converted to throw 2025-10-29
+   github3_py = throw "'github3_py' has been renamed to/replaced by 'github3-py'"; # Converted to throw 2025-10-29
+   GitPython = throw "'GitPython' has been renamed to/replaced by 'gitpython'"; # Converted to throw 2025-10-29
++  glean-sdk = throw "'glean-sdk' has been removed, as it was broken and unmaintained in nixpkgs"; # Added 2026-06-11
+   google_api_python_client = throw "'google_api_python_client' has been renamed to/replaced by 'google-api-python-client'"; # Converted to throw 2025-10-29
+   googleapis_common_protos = throw "'googleapis_common_protos' has been renamed to/replaced by 'googleapis-common-protos'"; # Converted to throw 2025-10-29
+   gotrue = throw "'gotrue' has been replaced by 'supabase-auth'"; # Added 2026-03-08
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bd369638c47a..860eaa7f879d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6428,8 +6428,6 @@ self: super: with self; {
+ 
+   glean-parser = callPackage ../development/python-modules/glean-parser { };
+ 
+-  glean-sdk = callPackage ../development/python-modules/glean-sdk { };
+-
+   glfw = callPackage ../development/python-modules/glfw { };
+ 
+   gliner = callPackage ../development/python-modules/gliner { };
