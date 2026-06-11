@@ -1,19 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emmet-language-server: migrate to pnpm_11, add test, refactor
-Date: Thu, 11 Jun 2026 11:22:45 +0000
-Message-ID: <530542.c4680002738@nixpkgs.nixlore.dev>
-In-Reply-To: <530542@nixpkgs.nixlore.dev>
-References: <530542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urlscan: 1.0.8 -> 1.0.9
+Date: Thu, 11 Jun 2026 11:24:59 +0000
+Message-ID: <530491.merged.1781177099@nixpkgs.nixlore.dev>
+In-Reply-To: <530491@nixpkgs.nixlore.dev>
+References: <530491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530542#issuecomment-4680002738
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530491
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Logs from aarch64-darwin:
-```sh
-emmet-language-server-pnpm-deps> (node:14387) Warning: File descriptor 46 opened in unmanaged mode twice
-emmet-language-server-pnpm-deps> (node:14387) Warning: File descriptor 46 closed but not opened in unmanaged mode
-```
+Merged into master as 0ef4b996b9ae2f31585bb9ea12cd8fc5115b3b31.
