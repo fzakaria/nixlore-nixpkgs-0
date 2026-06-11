@@ -1,15 +1,17 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nut: fix systemd units to more closely match upstream units
-Date: Thu, 11 Jun 2026 00:59:16 +0000
-Message-ID: <530197.c4676208042@nixpkgs.nixlore.dev>
-In-Reply-To: <530197@nixpkgs.nixlore.dev>
-References: <530197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi-unwrapped: add shell completions for ya cli
+Date: Thu, 11 Jun 2026 01:25:17 +0000
+Message-ID: <530484.r4472896583@nixpkgs.nixlore.dev>
+In-Reply-To: <530484@nixpkgs.nixlore.dev>
+References: <530484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530197#issuecomment-4676208042
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530484#pullrequestreview-4472896583
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated based on feedback. Tested these changes and they work: no issues reloading via SIGHUP with notify-reload type.
+Approved.
+
+Reviewed-by: XYenon <XYenon@users.noreply.github.com>
