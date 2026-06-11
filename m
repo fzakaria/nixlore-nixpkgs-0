@@ -1,53 +1,47 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "Stefan Haan" <stefan@kikeriki.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] profanity: 0.17.0 -> 0.18.2
-Date: Thu, 11 Jun 2026 02:01:21 +0000
-Message-ID: <530564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stabber: 2020-06-08 -> 2026-03-05
+Date: Thu, 11 Jun 2026 02:01:22 +0000
+Message-ID: <530564.patch.9911678f69b5@nixpkgs.nixlore.dev>
+In-Reply-To: <530564@nixpkgs.nixlore.dev>
+References: <530564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530564/commits/9911678f69b5a5087b48077272b5f462935e57e3
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Link to upstream release: https://github.com/profanity-im/profanity/releases/tag/0.18.2
-
-profanity uses meson instead of autoconf beginning since version 0.18.0.
-See also the manual building guide: https://profanity-im.github.io/guide/latest/build.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530564
-base-commit: b503dde361500433ca25a32e8f4d218bf58fb659
+ pkgs/by-name/st/stabber/package.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/st/stabber/package.nix b/pkgs/by-name/st/stabber/package.nix
+index 1980a6d426f5..10f18838854f 100644
+--- a/pkgs/by-name/st/stabber/package.nix
++++ b/pkgs/by-name/st/stabber/package.nix
+@@ -10,20 +10,15 @@
+ }:
+ stdenv.mkDerivation {
+   pname = "stabber-unstable";
+-  version = "2020-06-08";
++  version = "2026-03-05";
+ 
+   src = fetchFromGitHub {
+-    owner = "boothj5";
++    owner = "profanity-im";
+     repo = "stabber";
+-    rev = "3e5c2200715666aad403d0076e8ab584b329965e";
+-    sha256 = "0042nbgagl4gcxa5fj7bikjdi1gbk0jwyqnzc5lswpb0l5y0i1ql";
++    rev = "ba6ca0707833c70ab38681bcc28bfff025c491f1";
++    hash = "sha256-q3WfPjqD4AotdDukVMNg9Hz/Ns2PgBaoNk06sFm0E68=";
+   };
+ 
+-  postPatch = ''
+-    # New toolchainsd like gcc-13 trigger warnings and fail the build.
+-    substituteInPlace configure.ac --replace "-Werror" ""
+-  '';
+-
+   preAutoreconf = ''
+     mkdir m4
+   '';
