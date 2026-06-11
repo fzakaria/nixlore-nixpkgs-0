@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "gquetel" <gquetel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proto: 0.56.4 -> 0.57.4
-Date: Wed, 10 Jun 2026 21:05:20 +0000
-Message-ID: <519622.merged.1781125520@nixpkgs.nixlore.dev>
-In-Reply-To: <519622@nixpkgs.nixlore.dev>
-References: <519622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlflow: 3.11.1 -> 3.12.0
+Date: Thu, 11 Jun 2026 13:39:53 +0000
+Message-ID: <520048.c4681176509@nixpkgs.nixlore.dev>
+In-Reply-To: <520048@nixpkgs.nixlore.dev>
+References: <520048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519622
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520048#issuecomment-4681176509
+X-GitHub-Login: gquetel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f405d247331ff30ec03153da2e0fb288f56aa01d.
+The package has been updated in #517275.
