@@ -1,27 +1,17 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bobby: init at 50.0.2
-Date: Thu, 11 Jun 2026 06:25:18 +0000
-Message-ID: <530420.rc3393747348@nixpkgs.nixlore.dev>
-In-Reply-To: <530420.rc3392031752@nixpkgs.nixlore.dev>
-References: <530420@nixpkgs.nixlore.dev> <530420.rc3392031752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hooksmith: init at 1.13.0
+Date: Thu, 11 Jun 2026 06:26:27 +0000
+Message-ID: <530437.r4474252024@nixpkgs.nixlore.dev>
+In-Reply-To: <530437@nixpkgs.nixlore.dev>
+References: <530437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530420#discussion_r3393747348
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530437#pullrequestreview-4474252024
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/bobby/package.nix b/pkgs/by-name/bo/bobby/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  __structuredAttrs = true;
-> +  strictDeps = true;
-> +
-> +  meta = {
-> +    changelog = "https://github.com/hbons/Bobby/blob/${finalAttrs.src.tag}/data/studio.planetpeanut.Bobby.metainfo.xml";
-> +    description = "Browse SQLite files";
+Changes requested.
 
-Currently matches https://github.com/hbons/Bobby/blob/main/Bobby.doap#L10C28-L10C47
+Package code looks correct but again PR template not filled out has this been built and tested to work? Please fill out the template and we can do a review
