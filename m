@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycifrw: init at 5.0.1
-Date: Thu, 11 Jun 2026 11:02:19 +0000
-Message-ID: <530699.c4679850980@nixpkgs.nixlore.dev>
-In-Reply-To: <530699@nixpkgs.nixlore.dev>
-References: <530699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iroh-ssh: 0.2.11 -> 0.2.12
+Date: Thu, 11 Jun 2026 11:03:55 +0000
+Message-ID: <530665.merged.1781175835@nixpkgs.nixlore.dev>
+In-Reply-To: <530665@nixpkgs.nixlore.dev>
+References: <530665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530699#issuecomment-4679850980
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530665
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 530699`
-Commit: `981670f190d41098133861ec6ee87cc8eb79d877`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.pycifrw
-- python314Packages.pycifrw
+Merged into master as d3f00bedd9e83f8208c099bf72df18ca63597abd.
