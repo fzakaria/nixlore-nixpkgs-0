@@ -1,11 +1,11 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "tyler274" <tyler274@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_hss_v1.0.1_=E2=86=92_v1.1.0?=
-Date: Thu, 11 Jun 2026 00:01:47 +0000
-Message-ID: <530551@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_code-cursor_code-cursor-fhs_3.6_=E2=86=92_3.7?=
+Date: Thu, 11 Jun 2026 00:10:49 +0000
+Message-ID: <530552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530551
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530552
+X-GitHub-Login: tyler274
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,27 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-hss
+code-cursor and code-cursor-fhs
 
 ### Upstream version
 
-v1.1.0
+3.7.x
 
 ### Nixpkgs version
 
-v1.0.1
+3.6.x
 
 ### Changelog
 
-https://github.com/akerl/hss/blob/v1.1.0/CHANGELOG.md
+https://cursor.com/changelog
 
 ### Additional context
 
-_No response_
+Cursor can't start currently since the nixpkg version has exited their support window. It just hangs after loading the GUI. 
 
 ### Notify maintainers
 
-
+@aspauldingcode 
+@Prince213 
+@qweered
 
 ---
 
@@ -58,4 +60,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/530551
+GitHub: https://github.com/NixOS/nixpkgs/issues/530552
