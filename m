@@ -1,15 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hyprlandPlugins.hypr-dynamic-cursors
-Date: Thu, 11 Jun 2026 10:53:32 +0000
-Message-ID: <521241.closed.1781175212@nixpkgs.nixlore.dev>
-In-Reply-To: <521241@nixpkgs.nixlore.dev>
-References: <521241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.38 -> Nightly 2026-09-13; ghc: 9.10.3 -> 9.12.5-rc3
+Date: Thu, 11 Jun 2026 20:40:20 +0000
+Message-ID: <521260.c4684868114@nixpkgs.nixlore.dev>
+In-Reply-To: <521260@nixpkgs.nixlore.dev>
+References: <521260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521241
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260#issuecomment-4684868114
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+- [x] [gitit-0.16](https://hackage.haskell.org/package/gitit-0.16) (just released) should be compatible with Stackage Nightly.
