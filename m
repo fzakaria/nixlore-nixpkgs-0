@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] bookstack: 26.05 -> 26.05.1
-Date: Thu, 11 Jun 2026 13:52:18 +0000
-Message-ID: <530736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bookstack: 26.05 -> 26.05.1
+Date: Thu, 11 Jun 2026 13:52:19 +0000
+Message-ID: <530736.patch.951cf227286a@nixpkgs.nixlore.dev>
+In-Reply-To: <530736@nixpkgs.nixlore.dev>
+References: <530736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530736/commits/951cf227286a1c20f4a430176c90055421d32694
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #530395.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1f3351420ddf2a7609f799a4738a3f3988fc506e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530736
-base-commit: e2264a950e2abbf19ff664331989a3904b23eef7
+ pkgs/by-name/bo/bookstack/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bo/bookstack/package.nix b/pkgs/by-name/bo/bookstack/package.nix
+index 24072b1dd68f..e039d2c5f30d 100644
+--- a/pkgs/by-name/bo/bookstack/package.nix
++++ b/pkgs/by-name/bo/bookstack/package.nix
+@@ -8,16 +8,16 @@
+ 
+ php83.buildComposerProject2 (finalAttrs: {
+   pname = "bookstack";
+-  version = "26.05";
++  version = "26.05.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bookstackapp";
+     repo = "bookstack";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hiq3cM5TpxlwyJwqEYQ1k+zUXsP23vsAb9OMXdXwCZA=";
++    hash = "sha256-g68wTZ5jRwXEKvAF9nLfKfWGf1FDD15msSkXzzJkVDQ=";
+   };
+ 
+-  vendorHash = "sha256-/L2QAc8ezz1cW7a847A7wGPk0DCHrFbnuj2J6KmFS/E=";
++  vendorHash = "sha256-YJwJp+OtrCDgGFsZAjdlSx0LoxQFbylqCNW90MF8Kzo=";
+ 
+   passthru = {
+     phpPackage = php83;
