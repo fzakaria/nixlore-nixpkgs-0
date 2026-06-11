@@ -1,17 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-bin: 3.12.1 -> 3.12.2
-Date: Thu, 11 Jun 2026 00:32:19 +0000
-Message-ID: <530534.r4472676651@nixpkgs.nixlore.dev>
-In-Reply-To: <530534@nixpkgs.nixlore.dev>
-References: <530534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hss: 1.0.1 -> 1.1.0
+Date: Thu, 11 Jun 2026 00:41:06 +0000
+Message-ID: <530545.c4676094490@nixpkgs.nixlore.dev>
+In-Reply-To: <530545@nixpkgs.nixlore.dev>
+References: <530545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530534#pullrequestreview-4472676651
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530545#issuecomment-4676094490
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+ Hello @nixy, this PR introduce the last release v1.1.0
