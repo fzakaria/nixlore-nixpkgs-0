@@ -1,30 +1,15 @@
-From: "Seudonym" <Seudonym@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/syncthing: fix defaults config and use PATCH for settings
-Date: Thu, 11 Jun 2026 09:40:42 +0000
-Message-ID: <529449.rc3394847956@nixpkgs.nixlore.dev>
-In-Reply-To: <529449.rc3394697002@nixpkgs.nixlore.dev>
-References: <529449@nixpkgs.nixlore.dev> <529449.rc3394697002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asymptote: 3.11 -> 3.12
+Date: Thu, 11 Jun 2026 09:44:10 +0000
+Message-ID: <529249.c4679254442@nixpkgs.nixlore.dev>
+In-Reply-To: <529249@nixpkgs.nixlore.dev>
+References: <529249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529449#discussion_r3394847956
-X-GitHub-Login: Seudonym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529249#issuecomment-4679254442
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -309,14 +309,39 @@ let
->            "folders"
->            "devices"
->            "guiPasswordFile"
-> +          "defaults"
->          ])
->          (map (subOption: ''
-> -          curl -X PUT -d ${
-> +          curl -X PATCH -d ${
-
-
-From the linked issue
-> Related to https://github.com/NixOS/nixpkgs/issues/428808, which documents that services.syncthing.settings is applied via naive PUT /rest/config/<subOption> calls, causing entire sub-config objects (e.g. gui) to be replaced rather than merged, leading to unintended loss of configuration.
-
-using PUT replaces the the entire object, but PATCH merges it.
+If you have run nixpkgs-review anyway, could you share the list of failures? (But the new renderer being the cause of downstream failures would surprise me…)
