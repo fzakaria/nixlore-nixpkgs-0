@@ -1,27 +1,23 @@
-From: "fraggerfox" <fraggerfox@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-to-age: 1.2.0 -> 1.3.0
-Date: Thu, 11 Jun 2026 18:33:49 +0000
-Message-ID: <530815.c4683763587@nixpkgs.nixlore.dev>
-In-Reply-To: <530815@nixpkgs.nixlore.dev>
-References: <530815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.172 -> 2.1.175
+Date: Thu, 11 Jun 2026 18:34:53 +0000
+Message-ID: <530748.rc3398257985@nixpkgs.nixlore.dev>
+In-Reply-To: <530748.rc3397928702@nixpkgs.nixlore.dev>
+References: <530748@nixpkgs.nixlore.dev> <530748.rc3397928702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530815#issuecomment-4683763587
-X-GitHub-Login: fraggerfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530748#discussion_r3398257985
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+> @@ -92,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      description = "Agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster";
+>      homepage = "https://github.com/anthropics/claude-code";
+>      downloadPage = "https://claude.com/product/claude-code";
+> -    changelog = "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md";
+> +    changelog = "https://github.com/anthropics/claude-code/v${finalAttrs.version}/main/CHANGELOG.md";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 530815`
-Commit: `e643d1953a0dacd031a458d7c14ef6a82f832bcc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ssh-to-age
+Yes, I did thanks. Clearly replaced the wrong segment.
