@@ -1,15 +1,15 @@
-From: "duckysocks22" <duckysocks22@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] greenlight-stream: init at 2.4.2
-Date: Tue, 09 Jun 2026 16:39:07 +0000
-Message-ID: <521460.c4661902268@nixpkgs.nixlore.dev>
-In-Reply-To: <521460@nixpkgs.nixlore.dev>
-References: <521460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse2: drop
+Date: Thu, 11 Jun 2026 10:51:49 +0000
+Message-ID: <521536.closed.1781175109@nixpkgs.nixlore.dev>
+In-Reply-To: <521536@nixpkgs.nixlore.dev>
+References: <521536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521460#issuecomment-4661902268
-X-GitHub-Login: duckysocks22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521536
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the platforms to just incorporate "x86_64-linux" since I don't have a reliable way to test on darwin.
+Closed without merging.
