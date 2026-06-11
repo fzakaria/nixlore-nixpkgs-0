@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_zen: 7.0.11 -> 7.0.12
-Date: Thu, 11 Jun 2026 14:01:46 +0000
-Message-ID: <530738.patch.6c26c1e13d86@nixpkgs.nixlore.dev>
-In-Reply-To: <530738@nixpkgs.nixlore.dev>
-References: <530738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] beamPackages.expert: 0.1.3 -> 0.1.5
+Date: Thu, 11 Jun 2026 14:02:50 +0000
+Message-ID: <530708.c4681387356@nixpkgs.nixlore.dev>
+In-Reply-To: <530708@nixpkgs.nixlore.dev>
+References: <530708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530738/commits/6c26c1e13d861c5a2767ea94cbd9002f4808e9b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530708#issuecomment-4681387356
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 6102340485fc..aca3b795ba1e 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -18,7 +18,7 @@ in
- buildLinux (
-   args
-   // rec {
--    version = "7.0.11";
-+    version = "7.0.12";
-     pname = "linux-zen";
-     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
-     isZen = true;
-@@ -27,7 +27,7 @@ buildLinux (
-       owner = "zen-kernel";
-       repo = "zen-kernel";
-       rev = "v${version}-${suffix}";
--      sha256 = "03h6f1pa96xdszpxcnd846n5jgwqmc49gf9wbyq1gy8rlzpc59yr";
-+      sha256 = "02fkkmmc28rw0kg02807jvv6k745zqfb9wg65dfd8sl298krp0fp";
-     };
- 
-     # This is based on the following source:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530708`
+Commit: `9f462c9b7c63364a2302abcb83e706a810b97a0f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- beam27Packages.expert
+- beam28Packages.expert
+- beam29Packages.expert
+- beamMinimal27Packages.expert
+- beamMinimal28Packages.expert
+- beamMinimal29Packages.expert
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- beam27Packages.expert
+- beam28Packages.expert
+- beam29Packages.expert
+- beamMinimal27Packages.expert
+- beamMinimal28Packages.expert
+- beamMinimal29Packages.expert
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- beam27Packages.expert
+- beam28Packages.expert
+- beam29Packages.expert
+- beamMinimal27Packages.expert
+- beamMinimal28Packages.expert
+- beamMinimal29Packages.expert
