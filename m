@@ -1,15 +1,15 @@
-From: "Peronia" <Peronia@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freshrss: default-user cannot be empty but is set
-Date: Thu, 11 Jun 2026 08:51:54 +0000
-Message-ID: <530367.c4678833966@nixpkgs.nixlore.dev>
-In-Reply-To: <530367@nixpkgs.nixlore.dev>
-References: <530367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.7.0 -> 1.7.1
+Date: Thu, 11 Jun 2026 08:56:33 +0000
+Message-ID: <530480.c4678869162@nixpkgs.nixlore.dev>
+In-Reply-To: <530480@nixpkgs.nixlore.dev>
+References: <530480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530367#issuecomment-4678833966
-X-GitHub-Login: Peronia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530480#issuecomment-4678869162
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if this is expected. I completed the install, using same details (database, user) defined in nix. All is working, I'm connected to the existing db instance, all data in place. After a restart the `freshrss-config` service is happy. So it seems that the issue is only about "fresh installs".
+Alright! I think this change could also be backported just as #525790 was?
