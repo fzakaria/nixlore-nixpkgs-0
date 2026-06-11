@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] atlantis: 0.42.0 -> 0.43.0
-Date: Thu, 11 Jun 2026 18:35:47 +0000
-Message-ID: <530818.patch.26411debbdca@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] atlantis: 0.43.0 -> 0.44.0
+Date: Thu, 11 Jun 2026 18:35:48 +0000
+Message-ID: <530818.patch.9a79f6220b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <530818@nixpkgs.nixlore.dev>
 References: <530818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530818/commits/26411debbdcac409d08fe07a1b396f027c4441f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530818/commits/9a79f6220b2b3c487da88ccb1f7143271127f9a4
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e6175ce468bf16f61b51e0842edc06335aa18f26)
+Diff: https://github.com/runatlantis/atlantis/compare/v0.43.0...v0.44.0
+(cherry picked from commit 65bceff58e845d973750290dbbb6571c32f0f396)
 ---
- pkgs/by-name/at/atlantis/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/at/atlantis/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/at/atlantis/package.nix b/pkgs/by-name/at/atlantis/package.nix
-index c81ee93a920a..aa24e1764d77 100644
+index aa24e1764d77..d7cbb985ef41 100644
 --- a/pkgs/by-name/at/atlantis/package.nix
 +++ b/pkgs/by-name/at/atlantis/package.nix
 @@ -7,13 +7,13 @@
  
  buildGoModule (finalAttrs: {
    pname = "atlantis";
--  version = "0.42.0";
-+  version = "0.43.0";
+-  version = "0.43.0";
++  version = "0.44.0";
  
    src = fetchFromGitHub {
      owner = "runatlantis";
      repo = "atlantis";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-EcFthkizJOcqxpt8VjuFRM0UPHHxSseEcWTpT/qlCxw=";
-+    hash = "sha256-btCfoku8LgsZEJ/aza75wg8spacYEeliXVmjMZYkO3M=";
+-    hash = "sha256-btCfoku8LgsZEJ/aza75wg8spacYEeliXVmjMZYkO3M=";
++    hash = "sha256-ZHd/RSzFXbcZ7324Bbgtx681zwdHi5xYgqVlTR4glHY=";
    };
  
    ldflags = [
+@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
+     "-X=main.date=1970-01-01T00:00:00Z"
+   ];
+ 
+-  vendorHash = "sha256-ilKrQulEmsyv8w2ENjhfICoiXOexjUZXeb3cPeqcTqw=";
++  vendorHash = "sha256-hxgujZGbcEelOpoy7eCnbrypXraN7aPe8Ox81kkg3gs=";
+ 
+   subPackages = [ "." ];
+ 
