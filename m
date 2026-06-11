@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgdog: 0.1.43 -> 0.1.44
-Date: Thu, 11 Jun 2026 19:49:19 +0000
-Message-ID: <530841.patch.cd83a3d4bc07@nixpkgs.nixlore.dev>
-In-Reply-To: <530841@nixpkgs.nixlore.dev>
-References: <530841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.ha_mcp_tools: 7.6.0 -> 7.7.0
+Date: Thu, 11 Jun 2026 19:50:21 +0000
+Message-ID: <530827.merged.1781207421@nixpkgs.nixlore.dev>
+In-Reply-To: <530827@nixpkgs.nixlore.dev>
+References: <530827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530841/commits/cd83a3d4bc07676b741bbe307bcc73bd5feab9d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530827
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgdog/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pg/pgdog/package.nix b/pkgs/by-name/pg/pgdog/package.nix
-index ee08bfc63e8d..3f12af095b81 100644
---- a/pkgs/by-name/pg/pgdog/package.nix
-+++ b/pkgs/by-name/pg/pgdog/package.nix
-@@ -14,16 +14,16 @@ let
- in
- rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
-   pname = "pgdog";
--  version = "0.1.43";
-+  version = "0.1.44";
- 
-   src = fetchFromGitHub {
-     owner = "pgdogdev";
-     repo = "pgdog";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0ilN89DChNOFcwsOZK7ZZPsbMCMH3NQlZlSvjT6F4oY=";
-+    hash = "sha256-t45oD6b3S7oVZP/of8x2uxumjKxilNYLsqMtv2bTZoA=";
-   };
- 
--  cargoHash = "sha256-wh63mNo2dX4ngLW+dEu9UtWVuqNSBNrtYvK2ejHxNKg=";
-+  cargoHash = "sha256-VFxogmT4gLHld+MCdYwwEwU9XiIxS6YRuMzif6oAuyE=";
- 
-   # Hardcoded paths for C compiler and linker
-   postPatch = ''
+Merged into master as 3eddb13c2fd1c06dc3bf78ed501a0ca560b5322b.
