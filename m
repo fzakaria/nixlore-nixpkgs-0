@@ -1,19 +1,17 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "0xAdk" <0xAdk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] circuit-artist: init at 1.0.5-unstable-2026-07-07
-Date: Thu, 11 Jun 2026 07:42:10 +0000
-Message-ID: <489787.r4474702626@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2026 07:54:49 +0000
+Message-ID: <489787.c4678398450@nixpkgs.nixlore.dev>
 In-Reply-To: <489787@nixpkgs.nixlore.dev>
 References: <489787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489787#pullrequestreview-4474702626
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489787#issuecomment-4678398450
+X-GitHub-Login: 0xAdk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks, I tried to cross-reference other packages, pr reviews, and the contributor docs so make it as idiomatic as possible.
 
-Package builds clean size of resulting dir surprisingly small so no file creep(Common thing I see in games with all assets). Code looks to follow all conventions we use nicely done. Oh and I also played it for a bit pretty fun too.
-
-Reviewed-by: nick-linux8 <nick-linux8@users.noreply.github.com>
+The only thing I wasn't sure about was if platforms is correct as just linux, since that's all I can test it under, or should it be both linux + mac [since the game claims it can be built on it](https://github.com/lets-all-be-stupid-forever/circuit-artist#linuxmacos).
