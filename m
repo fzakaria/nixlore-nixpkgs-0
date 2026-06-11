@@ -1,17 +1,24 @@
-From: "Mathtician" <Mathtician@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: recreate module symlinks on every launch
-Date: Thu, 11 Jun 2026 16:25:35 +0000
-Message-ID: <530640.rc3397518420@nixpkgs.nixlore.dev>
-In-Reply-To: <530640.rc3394504731@nixpkgs.nixlore.dev>
-References: <530640@nixpkgs.nixlore.dev> <530640.rc3394504731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] imagemagick: 7.1.2-24 -> 7.1.2-25
+Date: Thu, 11 Jun 2026 16:26:03 +0000
+Message-ID: <530781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530640#discussion_r3397518420
-X-GitHub-Login: Mathtician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530781
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+Bot-based backport to `staging-25.11`, triggered by a label in #530675.
 
-Removed the comment
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530781
+base-commit: e0fe1b16ac71755429daa2dbb78a1c05841507cf
