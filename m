@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "io12" <io12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evtx: 0.11.2 -> 0.12.1
-Date: Thu, 11 Jun 2026 21:18:03 +0000
-Message-ID: <530861.patch.58accf20d685@nixpkgs.nixlore.dev>
-In-Reply-To: <530861@nixpkgs.nixlore.dev>
-References: <530861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.supertonic: init at 1.3.1
+Date: Thu, 11 Jun 2026 21:19:58 +0000
+Message-ID: <530862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530861/commits/58accf20d685ee5db5a8a39d148ced7c9700603e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530862
+X-GitHub-Login: io12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ev/evtx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add package for supertonic.
+- Description:  Lightning-Fast, On-Device, Multilingual TTS — running natively via ONNX.
+- Homepage: https://github.com/supertone-inc/supertonic
 
-diff --git a/pkgs/by-name/ev/evtx/package.nix b/pkgs/by-name/ev/evtx/package.nix
-index d5c40c00a27e..1e72731fa69c 100644
---- a/pkgs/by-name/ev/evtx/package.nix
-+++ b/pkgs/by-name/ev/evtx/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "evtx";
--  version = "0.11.2";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "omerbenamram";
-     repo = "evtx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LVGw/u5xq+m96zSMPbQDpMnfMHq7FyQnzkmGMUMVgwM=";
-+    hash = "sha256-zmXRUA2+x697AptONn5VUVySp4zz+VHwt8dqd6pJBGI=";
-   };
- 
--  cargoHash = "sha256-RnuWlfmzOZzOMfeKo8tv9I4elLQgpn9IbVa0EpYGnI0=";
-+  cargoHash = "sha256-5Jw+zem0XLLvn3tELXk8vTnH2zvUr82qFx9QUYUwXyY=";
- 
-   postPatch = ''
-     # CLI tests will fail in the sandbox
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530862
+base-commit: 89ccddc4c5565410c9c5c81eef193c93e6eda92a
