@@ -1,17 +1,15 @@
-From: "llyama" <llyama@users.noreply.github.com>
+From: "rwxae" <rwxae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.resolved: incorrectly generates the configuration file
-Date: Tue, 02 Jun 2026 13:52:59 +0000
-Message-ID: <480964.c4603078296@nixpkgs.nixlore.dev>
-In-Reply-To: <480964@nixpkgs.nixlore.dev>
-References: <480964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprvoice: init at version 0.1.13
+Date: Thu, 11 Jun 2026 13:20:34 +0000
+Message-ID: <480836.c4680997650@nixpkgs.nixlore.dev>
+In-Reply-To: <480836@nixpkgs.nixlore.dev>
+References: <480836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480964#issuecomment-4603078296
-X-GitHub-Login: llyama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480836#issuecomment-4680997650
+X-GitHub-Login: rwxae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just upgraded to 26.05 and got hit by this. Setting `services.resolved.settings.Resolve.FallbackDNS = [ ]` does not clear it in `/etc/systemd/resolved.conf` like it did prior. You have to set `FallbackDNS = null`.
-
-This is going to catch people out as unless you check it manually you are unlikely to notice.
+Any chance we get this merged? Really cool project.
