@@ -1,21 +1,27 @@
-From: "phlip9" <phlip9@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgx-psw: 2.27 -> 2.29; nixos/aesmd: update
-Date: Thu, 11 Jun 2026 03:39:05 +0000
-Message-ID: <524479.rc3393094966@nixpkgs.nixlore.dev>
-In-Reply-To: <524479.patch.ccf6ab0bff54@nixpkgs.nixlore.dev>
-References: <524479@nixpkgs.nixlore.dev> <524479.patch.ccf6ab0bff54@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] identity: add glycin-loaders
+Date: Thu, 11 Jun 2026 03:57:42 +0000
+Message-ID: <524495.c4677045971@nixpkgs.nixlore.dev>
+In-Reply-To: <524495@nixpkgs.nixlore.dev>
+References: <524495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524479#discussion_r3393094966
-X-GitHub-Login: phlip9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524495#issuecomment-4677045971
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sgx/psw/default.nix b/pkgs/os-specific/linux/sgx/psw/default.nix
-> @@ -20,15 +20,15 @@
->  stdenv.mkDerivation rec {
+## `nixpkgs-review` result
 
-nixpkgs is migrating from `stdenv.mkDerivation rec { .. }`  to `stdenv.mkDerivation (finalAttrs: { .. })`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-You can pick up the correct changes for that also in my PR
+Command: `nixpkgs-review pr 524495`
+Commit: `47bf2e232a04f7c9aaccfdf9263d2f099d7457d9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- identity
