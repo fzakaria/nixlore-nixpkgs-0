@@ -1,19 +1,15 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nut: fix systemd units to more closely match upstream units
-Date: Thu, 11 Jun 2026 02:46:43 +0000
-Message-ID: <530197.r4473270564@nixpkgs.nixlore.dev>
-In-Reply-To: <530197@nixpkgs.nixlore.dev>
-References: <530197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.fireworks-ai: 0.19.20 -> 1.2.0.alpha.71
+Date: Thu, 11 Jun 2026 02:47:08 +0000
+Message-ID: <530131.c4676724202@nixpkgs.nixlore.dev>
+In-Reply-To: <530131@nixpkgs.nixlore.dev>
+References: <530131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530197#pullrequestreview-4473270564
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530131#issuecomment-4676724202
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The change itself looks good to me, although I can't test it.
-
-Reviewed-by: Stebalien <Stebalien@users.noreply.github.com>
+I have no idea why it didn't build, but it currently builds. Approved!
