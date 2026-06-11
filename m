@@ -1,32 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.parsnip: 0.5.0 -> 0.6.0
-Date: Thu, 11 Jun 2026 08:00:54 +0000
-Message-ID: <530546.c4678442006@nixpkgs.nixlore.dev>
-In-Reply-To: <530546@nixpkgs.nixlore.dev>
-References: <530546@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2026 08:19:21 +0000
+Message-ID: <530546.rc3394357730@nixpkgs.nixlore.dev>
+In-Reply-To: <530546.patch.8a1085c128d5@nixpkgs.nixlore.dev>
+References: <530546@nixpkgs.nixlore.dev> <530546.patch.8a1085c128d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530546#issuecomment-4678442006
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530546#discussion_r3394357730
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/parsnip/default.nix b/pkgs/development/python-modules/parsnip/default.nix
+> @@ -1,44 +1,58 @@
+> [...]
+>      hash = "sha256-A1YoTBRN3ukcueUso5P2zPZ/pxu25k9h6aI7+AQvr1Q=";
+>    };
+>  
+> -  build-system = [
+> -    setuptools
+> -    wheel
+> -  ];
+> +  build-system = [ setuptools ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 530546`
-Commit: `d38627724fbb99611ec26a741a537c2f3407d177`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.freud
-- python313Packages.parsnip
-- python313Packages.pycifrw
-- python314Packages.freud
-- python314Packages.parsnip
-- python314Packages.pycifrw
+Unnecessarily large diff - you could have just removed `wheel`.
