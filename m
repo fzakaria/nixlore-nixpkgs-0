@@ -1,19 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdrant: 1.18.1 -> 1.18.2
-Date: Thu, 11 Jun 2026 17:56:47 +0000
-Message-ID: <530331.r4479252072@nixpkgs.nixlore.dev>
-In-Reply-To: <530331@nixpkgs.nixlore.dev>
-References: <530331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/treefmt: move settings to a separate file
+Date: Thu, 11 Jun 2026 18:01:54 +0000
+Message-ID: <530490.merged.1781200914@nixpkgs.nixlore.dev>
+In-Reply-To: <530490@nixpkgs.nixlore.dev>
+References: <530490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530331#pullrequestreview-4479252072
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530490
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Merged into master as 9a5c1900d0c07de9d6ad7a644d0cf6d2600dd51f.
