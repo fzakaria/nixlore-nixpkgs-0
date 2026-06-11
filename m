@@ -1,24 +1,15 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update taranarmo
-Date: Thu, 11 Jun 2026 18:58:08 +0000
-Message-ID: <530746.r4479682734@nixpkgs.nixlore.dev>
-In-Reply-To: <530746@nixpkgs.nixlore.dev>
-References: <530746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] atlantis: 0.43.0 -> 0.44.0
+Date: Thu, 11 Jun 2026 18:59:44 +0000
+Message-ID: <530755.merged.1781204384@nixpkgs.nixlore.dev>
+In-Reply-To: <530755@nixpkgs.nixlore.dev>
+References: <530755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530746#pullrequestreview-4479682734
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530755
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- matches his GitHub profile,
-- matches 3cd0368ae47b022a173e0434fc79ad5c9af17bb3 that was committed three days ago
-- matches 9148fd996c279e77123e1e64317b660479fc7310 (8 days ago)
-- and all other commits from 2026 for that matter.
-
-Does not look like spam, looks legit, has no pgp key requiring verification, approved.
-
-Reviewed-by: AiyionPrime <AiyionPrime@users.noreply.github.com>
+Merged into release-26.05 as ca0e6b7aae32ff0c48d897b2c77a00dd6f4c7a16.
