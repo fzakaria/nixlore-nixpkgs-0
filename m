@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] python3Packages.nptyping: migrate to pyproject, enable __structuredAttrs, use finalAttrs
-Date: Thu, 11 Jun 2026 02:30:44 +0000
-Message-ID: <530526.c4676646924@nixpkgs.nixlore.dev>
-In-Reply-To: <530526@nixpkgs.nixlore.dev>
-References: <530526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.plover_{4,5}: install desktop entry
+Date: Thu, 11 Jun 2026 02:30:48 +0000
+Message-ID: <530547.c4676647260@nixpkgs.nixlore.dev>
+In-Reply-To: <530547@nixpkgs.nixlore.dev>
+References: <530547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530526#issuecomment-4676646924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530547#issuecomment-4676647260
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
