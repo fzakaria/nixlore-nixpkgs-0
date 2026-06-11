@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aplpy: 2.2.0 -> 2.2.1
-Date: Thu, 11 Jun 2026 20:26:43 +0000
-Message-ID: <530435.merged.1781209603@nixpkgs.nixlore.dev>
-In-Reply-To: <530435@nixpkgs.nixlore.dev>
-References: <530435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-discord-presence: 0.11.3 -> 0.12.0
+Date: Thu, 11 Jun 2026 20:28:54 +0000
+Message-ID: <530540.merged.1781209734@nixpkgs.nixlore.dev>
+In-Reply-To: <530540@nixpkgs.nixlore.dev>
+References: <530540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530540
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5242c40bba5640e86d2c3fa7a2052935de250196.
+Merged into master as 81c8b2adb67232e30669711900b5808c36a31eca.
