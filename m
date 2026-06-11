@@ -1,21 +1,29 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make PATH have colon only when extraPath is set
-Date: Thu, 11 Jun 2026 13:45:38 +0000
-Message-ID: <530305.r4477317447@nixpkgs.nixlore.dev>
-In-Reply-To: <530305@nixpkgs.nixlore.dev>
-References: <530305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookstack: 26.05 -> 26.05.1
+Date: Thu, 11 Jun 2026 13:46:39 +0000
+Message-ID: <530395.c4681237350@nixpkgs.nixlore.dev>
+In-Reply-To: <530395@nixpkgs.nixlore.dev>
+References: <530395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530305#pullrequestreview-4477317447
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530395#issuecomment-4681237350
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@savyajha wants to merge this PR.
 
-Thanks for your contribution. Please check our [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and check that your contribution has been properly marked in the commit, if necessary. Please also squash both commits into one and force push your branch. You should then edit the final commit to match our [commit convention](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions):
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: savyajha is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: savyajha is a maintainer of all touched packages on the master branch.
 
-```
-docker: make PATH have colon only when extraPath is set
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
