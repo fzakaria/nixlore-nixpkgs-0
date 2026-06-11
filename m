@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent: 3.127.1 -> 3.127.2
-Date: Thu, 11 Jun 2026 18:58:56 +0000
-Message-ID: <529145.merged.1781204336@nixpkgs.nixlore.dev>
-In-Reply-To: <529145@nixpkgs.nixlore.dev>
-References: <529145@nixpkgs.nixlore.dev>
+Subject: Re: pnpm 8 EOL
+Date: Thu, 11 Jun 2026 19:43:18 +0000
+Message-ID: <529286.c4684314298@nixpkgs.nixlore.dev>
+In-Reply-To: <529286@nixpkgs.nixlore.dev>
+References: <529286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529145
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529286#issuecomment-4684314298
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dde20f808afd6adaff39cf6494f3d96959c79124.
+caddyfile lang server isn't really maintained so it should probably just be dropped. I don't really use it anyways so wouldn't affect me.
