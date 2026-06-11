@@ -1,45 +1,55 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] geekbench_6: 6.4.0->6.7.1, move to by-name, support riscv64
-Date: Thu, 11 Jun 2026 18:01:45 +0000
-Message-ID: <530806.c4683511272@nixpkgs.nixlore.dev>
-In-Reply-To: <530806@nixpkgs.nixlore.dev>
-References: <530806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.redisvl: 0.20.0 -> 0.21.0
+Date: Thu, 11 Jun 2026 18:02:54 +0000
+Message-ID: <530802.c4683520959@nixpkgs.nixlore.dev>
+In-Reply-To: <530802@nixpkgs.nixlore.dev>
+References: <530802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530806#issuecomment-4683511272
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530802#issuecomment-4683520959
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 530806`
-Commit: [`e502d5242dc94aeef8117d721032189b79fdfe1c`](https://github.com/NixOS/nixpkgs/commit/e502d5242dc94aeef8117d721032189b79fdfe1c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e502d5242dc94aeef8117d721032189b79fdfe1c..pull/530806/head))
-Merge: [`245c8f8037443fe85ad68d8b330dd54af74461bf`](https://github.com/NixOS/nixpkgs/commit/245c8f8037443fe85ad68d8b330dd54af74461bf)
+Command: `nixpkgs-review pr 530802`
+Commit: [`c5df7aa8f4e125e11d22513a87cbb1c3c5d1c97d`](https://github.com/NixOS/nixpkgs/commit/c5df7aa8f4e125e11d22513a87cbb1c3c5d1c97d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c5df7aa8f4e125e11d22513a87cbb1c3c5d1c97d..pull/530802/head))
+Merge: [`8835f097c4b0aec9ac9a25c564da72236f2bd27b`](https://github.com/NixOS/nixpkgs/commit/8835f097c4b0aec9ac9a25c564da72236f2bd27b)
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/27366844750/attempts/1
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/27366724879
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- geekbench (geekbench_6)
+- python313Packages.redisvl
+- python314Packages.redisvl
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- geekbench (geekbench_6)
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- python313Packages.redisvl
+- python314Packages.redisvl
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.redisvl
+- python314Packages.redisvl
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.redisvl
+- python314Packages.redisvl
