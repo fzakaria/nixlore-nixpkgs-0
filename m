@@ -1,33 +1,39 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] atlantis: add tebriel as maintainer
-Date: Thu, 11 Jun 2026 18:35:46 +0000
-Message-ID: <530818.patch.07326a1b89fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] atlantis: 0.42.0 -> 0.43.0
+Date: Thu, 11 Jun 2026 18:35:47 +0000
+Message-ID: <530818.patch.26411debbdca@nixpkgs.nixlore.dev>
 In-Reply-To: <530818@nixpkgs.nixlore.dev>
 References: <530818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530818/commits/07326a1b89fe1eab82c001824f95c02eaec3210e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530818/commits/26411debbdcac409d08fe07a1b396f027c4441f8
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5ac34418634f93cb59bb7d9da2410ce611282e0)
+(cherry picked from commit e6175ce468bf16f61b51e0842edc06335aa18f26)
 ---
- pkgs/by-name/at/atlantis/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/at/atlantis/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/at/atlantis/package.nix b/pkgs/by-name/at/atlantis/package.nix
-index aca78bd5970e..c81ee93a920a 100644
+index c81ee93a920a..aa24e1764d77 100644
 --- a/pkgs/by-name/at/atlantis/package.nix
 +++ b/pkgs/by-name/at/atlantis/package.nix
-@@ -35,6 +35,8 @@ buildGoModule (finalAttrs: {
-     description = "Terraform Pull Request Automation";
-     mainProgram = "atlantis";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      tebriel
-+    ];
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "atlantis";
+-  version = "0.42.0";
++  version = "0.43.0";
+ 
+   src = fetchFromGitHub {
+     owner = "runatlantis";
+     repo = "atlantis";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EcFthkizJOcqxpt8VjuFRM0UPHHxSseEcWTpT/qlCxw=";
++    hash = "sha256-btCfoku8LgsZEJ/aza75wg8spacYEeliXVmjMZYkO3M=";
    };
- })
+ 
+   ldflags = [
