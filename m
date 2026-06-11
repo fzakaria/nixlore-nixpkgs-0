@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {khronos-ocl-icd-loader,opencl-clhpp,opencl-headers}: 2025.07.22 -> 2026.05.29
-Date: Thu, 11 Jun 2026 02:40:29 +0000
-Message-ID: <525707.merged.1781145629@nixpkgs.nixlore.dev>
-In-Reply-To: <525707@nixpkgs.nixlore.dev>
-References: <525707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbget: 26.0 -> 26.1
+Date: Thu, 11 Jun 2026 02:57:23 +0000
+Message-ID: <525931.c4676771162@nixpkgs.nixlore.dev>
+In-Reply-To: <525931@nixpkgs.nixlore.dev>
+References: <525931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525707
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525931#issuecomment-4676771162
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5c55985722e7ecdd8449fc05ffbe01bbd4378d80.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7051
