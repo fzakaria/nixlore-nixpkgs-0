@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliyun-cli: 3.3.18 -> 3.3.23
-Date: Thu, 11 Jun 2026 14:32:52 +0000
-Message-ID: <530751.patch.f8e021d797d2@nixpkgs.nixlore.dev>
-In-Reply-To: <530751@nixpkgs.nixlore.dev>
-References: <530751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.influxdb3-python: 0.19.0 -> 0.20.0
+Date: Thu, 11 Jun 2026 14:35:44 +0000
+Message-ID: <530726.c4681703023@nixpkgs.nixlore.dev>
+In-Reply-To: <530726@nixpkgs.nixlore.dev>
+References: <530726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530751/commits/f8e021d797d25b917b64b0f1269fdada2a45df66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530726#issuecomment-4681703023
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/aliyun-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/aliyun-cli/package.nix b/pkgs/by-name/al/aliyun-cli/package.nix
-index 122b50fc0b6b..63db6cc78bab 100644
---- a/pkgs/by-name/al/aliyun-cli/package.nix
-+++ b/pkgs/by-name/al/aliyun-cli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "aliyun-cli";
--  version = "3.3.18";
-+  version = "3.3.23";
- 
-   src = fetchFromGitHub {
-     owner = "aliyun";
-     repo = "aliyun-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tTwVcvBk6SMDbDM3dPZZZdkbzlOAwg+K6gbeUc6XEqw=";
-+    hash = "sha256-0AsrdD9ans1CmyJVK9tcAKGLeptpxdNAtOUuSv4i4zU=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530726`
+Commit: `4e3cd04dfc620c6bd5901f50a3a999291863c179`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- garmin-grafana
+- python313Packages.influxdb3-python
+- python313Packages.mqtt2influxdb
+- python314Packages.influxdb3-python
+- python314Packages.mqtt2influxdb
