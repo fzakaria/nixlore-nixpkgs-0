@@ -1,27 +1,48 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-unwrapped: 0.12.2 -> 0.12.3
-Date: Thu, 11 Jun 2026 17:23:07 +0000
-Message-ID: <530655.rc3397842629@nixpkgs.nixlore.dev>
-In-Reply-To: <530655.rc3397727429@nixpkgs.nixlore.dev>
-References: <530655@nixpkgs.nixlore.dev> <530655.rc3397727429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fwupd: 2.1.4 -> 2.1.5
+Date: Thu, 11 Jun 2026 17:25:48 +0000
+Message-ID: <530797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530655#discussion_r3397842629
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530797
+X-GitHub-Login: tmuehlbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -995,6 +995,54 @@ in
-> [...]
-> +            "creates a day datetree before a past day"
-> +            "creates a day datetree between a past and future day"
-> +            "creates a month datetree"
-> +            "creates a month datetree after an existing future month"
-> +            "creates a month datetree after a past month"
-> +            "creates a month datetree before an existing future month"
-> +            "creates a month datetree before an existing past month"
-> +            "creates a month datetree between a past and future month"
+## Things done
 
-Was just trying to be more granular with which tests to disable, but touché 😅
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530797
+base-commit: 129235ea7dcbf03c5f0c6ad9506b9ca99264e17b
