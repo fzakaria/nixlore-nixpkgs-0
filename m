@@ -1,23 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "asininemonkey" <asininemonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.172 -> 2.1.175
-Date: Thu, 11 Jun 2026 18:34:53 +0000
-Message-ID: <530748.rc3398257985@nixpkgs.nixlore.dev>
-In-Reply-To: <530748.rc3397928702@nixpkgs.nixlore.dev>
-References: <530748@nixpkgs.nixlore.dev> <530748.rc3397928702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] geekbench_6: 6.4.0->6.7.1, move to by-name, support riscv64
+Date: Thu, 11 Jun 2026 18:35:31 +0000
+Message-ID: <530806.r4479524534@nixpkgs.nixlore.dev>
+In-Reply-To: <530806@nixpkgs.nixlore.dev>
+References: <530806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530748#discussion_r3398257985
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530806#pullrequestreview-4479524534
+X-GitHub-Login: asininemonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-> @@ -92,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
->      description = "Agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster";
->      homepage = "https://github.com/anthropics/claude-code";
->      downloadPage = "https://claude.com/product/claude-code";
-> -    changelog = "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md";
-> +    changelog = "https://github.com/anthropics/claude-code/v${finalAttrs.version}/main/CHANGELOG.md";
+Approved.
 
-Yes, I did thanks. Clearly replaced the wrong segment.
+Reviewed-by: asininemonkey <asininemonkey@users.noreply.github.com>
