@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.43 -> 0.1.44
-Date: Thu, 11 Jun 2026 20:43:29 +0000
-Message-ID: <530841.c4684892368@nixpkgs.nixlore.dev>
-In-Reply-To: <530841@nixpkgs.nixlore.dev>
-References: <530841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noctalia: init at 4.7.7-unstable-2026-06-11
+Date: Thu, 11 Jun 2026 20:43:35 +0000
+Message-ID: <530804.c4684892975@nixpkgs.nixlore.dev>
+In-Reply-To: <530804@nixpkgs.nixlore.dev>
+References: <530804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530841#issuecomment-4684892368
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530804#issuecomment-4684892975
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@EpicEric wants to merge this PR.
+cc @spacedentist, I think we would just bump the `noctalia-shell` package though and maybe rename it... not like upstream will keep maintaining v4 (they merged v5 into mainline and renamed the v4 branch to `legacy-v4`, so that tells me they are sunsetting it), so a seperate package doesn't really make sense.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: EpicEric is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: EpicEric is a maintainer of all touched packages on the master branch.
+Thanks for taking the time to contribute tho!
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Edit: oh and also [this](https://github.com/noctalia-dev/noctalia/commit/3af934e632eb43e6d61393971f6bb5bbe2e90039#diff-eacf0ab76e96de5697de5cdb1dd21fcb8a02ba464f80ad11b930a0b437ca5b80R43-R49) explicitly says they aren't even shipping fixes anymore and they are entirely focused on v5. v4 will soon be obsolete.
