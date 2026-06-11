@@ -1,53 +1,59 @@
-From: "baalajimaestro" <baalajimaestro@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Backport_to_Stable:_rio_0.4.4_=E2=86=92_0.4.5?=
-Date: Thu, 11 Jun 2026 04:18:05 +0000
-Message-ID: <530593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vwifi: 6.3-unstable-2025-02-04 -> 7.1; move to CMake
+Date: Thu, 11 Jun 2026 04:40:53 +0000
+Message-ID: <530586.c4677235112@nixpkgs.nixlore.dev>
+In-Reply-To: <530586@nixpkgs.nixlore.dev>
+References: <530586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530593
-X-GitHub-Login: baalajimaestro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530586#issuecomment-4677235112
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Package name
+## `nixpkgs-review` result
 
-rio
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
 
-### Version in unstable
+Command: `nixpkgs-review pr 530586`
+Commit: [`809df45b785db25c57d61466b92d35db0ecb4794`](https://github.com/NixOS/nixpkgs/commit/809df45b785db25c57d61466b92d35db0ecb4794) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/809df45b785db25c57d61466b92d35db0ecb4794..pull/530586/head))
+Merge: [`8ef69ddf84b1fbd349973167cdd4409cb61424ff`](https://github.com/NixOS/nixpkgs/commit/8ef69ddf84b1fbd349973167cdd4409cb61424ff)
 
-0.4.5
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27324182485/attempts/1
 
-### Version in stable
+Download packages from cache:
 
-0.4.4
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/1v0a3j5rbbaxc88wcnrbm4svs15x7skr-vwifi-7.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/54bwja4bfc84nw2cmd4yhb5pb5i6mq80-vwifi-7.1
+```
+---
+### `x86_64-linux`
 
-### Reasoning for backport
+  :white_check_mark: 1 package built:
 
-Minor Version & it is just bug fixes
-
-### Notify maintainers
-
-
+- vwifi
 
 ---
+### `aarch64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+port+to+stable%22+).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/530593
+- vwifi
