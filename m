@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services/networking/wpa_supplicant.nix: failed to mkdir
-Date: Thu, 11 Jun 2026 06:13:23 +0000
-Message-ID: <528867.closed.1781158403@nixpkgs.nixlore.dev>
-In-Reply-To: <528867@nixpkgs.nixlore.dev>
-References: <528867@nixpkgs.nixlore.dev>
+Subject: Re: astro-language-server: Error: Cannot find module 'typescript'
+Date: Thu, 11 Jun 2026 06:39:04 +0000
+Message-ID: <528614.c4677872460@nixpkgs.nixlore.dev>
+In-Reply-To: <528614@nixpkgs.nixlore.dev>
+References: <528614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528867
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528614#issuecomment-4677872460
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It just got merged like 4 days ago, so I am pretty sure *-unstable channel does not contain it just yet.
