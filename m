@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 0.55.3 -> 0.55.4
-Date: Thu, 11 Jun 2026 20:23:53 +0000
-Message-ID: <530831.merged.1781209433@nixpkgs.nixlore.dev>
-In-Reply-To: <530831@nixpkgs.nixlore.dev>
-References: <530831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright-mcp: 0.0.74 -> 0.0.76
+Date: Thu, 11 Jun 2026 20:24:44 +0000
+Message-ID: <530681.r4480335417@nixpkgs.nixlore.dev>
+In-Reply-To: <530681@nixpkgs.nixlore.dev>
+References: <530681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530831
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530681#pullrequestreview-4480335417
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 033557245be470d9cb16d46469399e0d6b418865.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
