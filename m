@@ -1,15 +1,17 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pgdog: 0.1.43 -> 0.1.44
-Date: Thu, 11 Jun 2026 21:01:46 +0000
-Message-ID: <530852.c4685040726@nixpkgs.nixlore.dev>
-In-Reply-To: <530852@nixpkgs.nixlore.dev>
-References: <530852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] neovim-unwrapped: 0.12.2 -> 0.12.3
+Date: Thu, 11 Jun 2026 21:03:36 +0000
+Message-ID: <530838.r4480591786@nixpkgs.nixlore.dev>
+In-Reply-To: <530838@nixpkgs.nixlore.dev>
+References: <530838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530852#issuecomment-4685040726
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530838#pullrequestreview-4480591786
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
