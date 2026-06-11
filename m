@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] tclPackages.rl_json: 0.16 -> 0.17.6
-Date: Thu, 11 Jun 2026 20:01:03 +0000
-Message-ID: <530843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tclPackages.rl_json: 0.16 -> 0.17.6
+Date: Thu, 11 Jun 2026 20:01:04 +0000
+Message-ID: <530843.patch.aed7fead0a9a@nixpkgs.nixlore.dev>
+In-Reply-To: <530843@nixpkgs.nixlore.dev>
+References: <530843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530843/commits/aed7fead0a9a4e85b8f92595a9eb2506773e28ea
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #527899.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8894990e8af8dfc14095e479fc884b9ac30ef546)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530843
-base-commit: b20469a5484e19cb5e7e981e27df041ad2f2f807
+ pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix b/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
+index dfc56bc68fd1..67a9717397ac 100644
+--- a/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
++++ b/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rl_json";
+-  version = "0.16";
++  version = "0.17.6";
+ 
+   src = fetchFromGitHub {
+     owner = "RubyLane";
+     repo = "rl_json";
+-    tag = finalAttrs.version;
+-    hash = "sha256-rXr7x9Cr+gD938+NEPguvYVWH5s9bKccMobuZsb0IQY=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-18WMNHzGn0Hio07zuuaINN85b82pNEIgeLjsRy9jQEs=";
+     fetchSubmodules = true;
+   };
+ 
