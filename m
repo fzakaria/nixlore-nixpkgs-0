@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "BastianAsmussen" <BastianAsmussen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.executorch: fix failing test
-Date: Thu, 11 Jun 2026 08:33:30 +0000
-Message-ID: <530636.c4678692129@nixpkgs.nixlore.dev>
-In-Reply-To: <530636@nixpkgs.nixlore.dev>
-References: <530636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update BastianAsmussen's keys
+Date: Thu, 11 Jun 2026 08:36:25 +0000
+Message-ID: <530634.c4678714849@nixpkgs.nixlore.dev>
+In-Reply-To: <530634@nixpkgs.nixlore.dev>
+References: <530634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530636#issuecomment-4678692129
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530634#issuecomment-4678714849
+X-GitHub-Login: BastianAsmussen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,5 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 530636`
-Commit: `45f0137e81ff0576e3c46f6974aa131e7b314513`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- python313Packages.executorch
+Command: `nixpkgs-review pr 530634`
+Commit: `638c76da033135d3ea7ee96ecaf2378a7c86ac51`
