@@ -1,96 +1,105 @@
 From: "Gautier DI FOLCO" <foss@difolco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.bm25s: init at 0.3.9
-Date: Thu, 11 Jun 2026 19:32:25 +0000
-Message-ID: <530834.patch.4c90fb4fd16f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] semble: init at 0.3.3
+Date: Thu, 11 Jun 2026 19:32:26 +0000
+Message-ID: <530834.patch.c402ebc0ea09@nixpkgs.nixlore.dev>
 In-Reply-To: <530834@nixpkgs.nixlore.dev>
 References: <530834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530834/commits/4c90fb4fd16f7f1ffdce4cd8e98854bcc894258d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530834/commits/c402ebc0ea091e131f16e0434369920c0e544fb0
 X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ultrafast implementation of BM25 in pure Python, powered by Numpy.
+Fast and accurate code search for agents.
 
 Assisted-by: Z.Ai/GLM
 ---
- .../python-modules/bm25s/default.nix          | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/bm25s/default.nix
+ pkgs/by-name/se/semble/package.nix | 77 ++++++++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/se/semble/package.nix
 
-diff --git a/pkgs/development/python-modules/bm25s/default.nix b/pkgs/development/python-modules/bm25s/default.nix
+diff --git a/pkgs/by-name/se/semble/package.nix b/pkgs/by-name/se/semble/package.nix
 new file mode 100644
-index 000000000000..3c49dafd62fc
+index 000000000000..00c8124b5b9f
 --- /dev/null
-+++ b/pkgs/development/python-modules/bm25s/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/by-name/se/semble/package.nix
+@@ -0,0 +1,77 @@
 +{
 +  lib,
 +  fetchFromGitHub,
-+  buildPythonPackage,
-+  setuptools,
-+  numpy,
-+  orjson,
-+  tqdm,
-+  pystemmer,
-+  huggingface-hub,
++  git,
++  python3Packages,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "bm25s";
-+  version = "0.3.9";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "semble";
++  version = "0.3.3";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "xhluca";
-+    repo = "bm25s";
-+    tag = finalAttrs.version;
-+    hash = "sha256-/aIQCJnOInjaxRTbAJgYMs20zEayWLz+uBKGhqX5ULM=";
++    owner = "MinishLab";
++    repo = "semble";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-AZJYGrYrvAa+qm95lU8Dz1Gq+bHUgrGay8chgZzhs68=";
 +  };
 +
-+  build-system = [
++  build-system = with python3Packages; [
 +    setuptools
++    setuptools-scm
 +  ];
 +
-+  env.BM25S_VERSION = finalAttrs.version;
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
 +
-+  dependencies = [
-+    numpy
-+  ];
-+
-+  pythonImportsCheck = [ "bm25s" ];
-+
-+  passthru.optional-dependencies = {
-+    core = [
++  dependencies =
++    with python3Packages;
++    [
++      bm25s
++      model2vec
++      numpy
 +      orjson
-+      tqdm
++      pathspec
++      questionary
++      tree-sitter
++      tree-sitter-language-pack
++      vicinity
++    ]
++    ++ finalAttrs.passthru.optional-dependencies.mcp;
++
++  passthru.optional-dependencies = with python3Packages; {
++    mcp = [
++      mcp
++      watchfiles
 +    ];
-+    stem = [ pystemmer ];
-+    hf = [ huggingface-hub ];
 +  };
++
++  nativeCheckInputs = [
++    git
++  ]
++  ++ (with python3Packages; [
++    pytestCheckHook
++    pytest-cov
++  ]);
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  disabledTestPaths = [
++    # Downloads a tree-sitter JSON5 grammar at runtime (requires network)
++    "tests/test_installer.py"
++  ];
++
++  pythonImportsCheck = [ "semble" ];
 +
 +  meta = {
-+    description = "Ultrafast implementation of BM25 in pure Python, powered by Numpy";
-+    homepage = "https://github.com/xhluca/bm25s";
-+    changelog = "https://github.com/xhluca/bm25s/releases/tag/${finalAttrs.version}";
++    description = "Fast and accurate code search for agents";
++    homepage = "https://github.com/MinishLab/semble";
++    changelog = "https://github.com/MinishLab/semble/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.gdifolco ];
++    mainProgram = "semble";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c122dea17c44..94beef98c37b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2292,6 +2292,8 @@ self: super: with self; {
- 
-   blurhash-python = callPackage ../development/python-modules/blurhash-python { };
- 
-+  bm25s = callPackage ../development/python-modules/bm25s { };
-+
-   bme280spi = callPackage ../development/python-modules/bme280spi { };
- 
-   bme680 = callPackage ../development/python-modules/bme680 { };
