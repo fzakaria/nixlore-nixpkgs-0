@@ -1,20 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/syncthing: fix defaults config and use PATCH for settings
-Date: Thu, 11 Jun 2026 10:39:18 +0000
-Message-ID: <529449.c4679674913@nixpkgs.nixlore.dev>
-In-Reply-To: <529449@nixpkgs.nixlore.dev>
-References: <529449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nlopt: 2.10.1 -> 2.11.0
+Date: Thu, 11 Jun 2026 10:47:58 +0000
+Message-ID: <529125.c4679744701@nixpkgs.nixlore.dev>
+In-Reply-To: <529125@nixpkgs.nixlore.dev>
+References: <529125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529449#issuecomment-4679674913
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529125#issuecomment-4679744701
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > A general comment regarding the `PUT` v.s `PATCH` curl arguments:
-> > The NixOS module's default behavior is designed such that Nix settings override settings one might set in the GUI imperatively. For folders & devices we have `services.syncthing.override{Folders,Devices}`, that allows to disable that, but I'm not sure I'd like to add a setting that will allow imperative general settings. That would miss the whole point of the NixOS module don't you think?
-> 
-> If PUT was used on the gui object for example, it will delete the existing API key, unless its been hardcoded in your nix config. PATCH is not destructive to existing state, and still allows us to be declarative.
+@bengsparks wants to merge this PR.
 
-Hmm I understand. But still, it is a bit problematic to use `PATCH` as that will allow all the settings that are not declared in Nix to be set to a value which is not the default, and that value will persist after startups... I'm not totally against this change, but it is breaking, and should come in a separate commit, with a post in [this discourse thread](https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/) (after the PR is merged), and along with a release notes line.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: bengsparks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bengsparks is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
