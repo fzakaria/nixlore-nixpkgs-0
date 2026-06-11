@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/espanso: add extraPackages option
-Date: Wed, 10 Jun 2026 01:08:39 +0000
-Message-ID: <511721.merged.1781053719@nixpkgs.nixlore.dev>
-In-Reply-To: <511721@nixpkgs.nixlore.dev>
-References: <511721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptpad: 2025.9.0 -> 2026.10.0
+Date: Thu, 11 Jun 2026 06:37:21 +0000
+Message-ID: <511890.c4677861898@nixpkgs.nixlore.dev>
+In-Reply-To: <511890@nixpkgs.nixlore.dev>
+References: <511890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511721
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511890#issuecomment-4677861898
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 828ca06a440339ae77fdd173286a5b89adb613b5.
+Closes #515464
