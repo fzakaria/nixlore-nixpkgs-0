@@ -1,51 +1,48 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hue-plus: migrate to pyproject; use finalAttrs, tag, hash and mainProgram; doCheck
-Date: Thu, 11 Jun 2026 10:14:31 +0000
-Message-ID: <530676.c4679492613@nixpkgs.nixlore.dev>
-In-Reply-To: <530676@nixpkgs.nixlore.dev>
-References: <530676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] transmission_4-mac: set meta.platforms to lib.platforms.darwin
+Date: Thu, 11 Jun 2026 10:14:42 +0000
+Message-ID: <530682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530676#issuecomment-4679492613
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530682
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 530676`
-Commit: [`9d008f892012aafd2391010fe96c94452a3d39c8`](https://github.com/NixOS/nixpkgs/commit/9d008f892012aafd2391010fe96c94452a3d39c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d008f892012aafd2391010fe96c94452a3d39c8..pull/530676/head))
-Merge: [`f8f6a45421d3c71e1f039c2f4617f23686a9f71e`](https://github.com/NixOS/nixpkgs/commit/f8f6a45421d3c71e1f039c2f4617f23686a9f71e)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/27339422743/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hue-plus
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hue-plus
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- hue-plus
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- hue-plus
+GitHub: https://github.com/NixOS/nixpkgs/pull/530682
+base-commit: e783501ad2cfc71407406ab138b4a04f09091dd8
