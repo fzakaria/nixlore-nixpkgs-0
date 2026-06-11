@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prosody: 13.0.3 -> 13.0.6
-Date: Thu, 11 Jun 2026 06:35:44 +0000
-Message-ID: <524955.c4677850971@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2026 06:35:49 +0000
+Message-ID: <524955.c4677851414@nixpkgs.nixlore.dev>
 In-Reply-To: <524955@nixpkgs.nixlore.dev>
 References: <524955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524955#issuecomment-4677850971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524955#issuecomment-4677851414
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
