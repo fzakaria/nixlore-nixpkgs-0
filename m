@@ -1,125 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aquamarine: 0.12.0 -> 0.12.1
-Date: Thu, 11 Jun 2026 19:37:23 +0000
-Message-ID: <530832.c4684267104@nixpkgs.nixlore.dev>
-In-Reply-To: <530832@nixpkgs.nixlore.dev>
-References: <530832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim-unwrapped: 0.12.2 -> 0.12.3
+Date: Thu, 11 Jun 2026 19:38:10 +0000
+Message-ID: <530655.r4480002685@nixpkgs.nixlore.dev>
+In-Reply-To: <530655@nixpkgs.nixlore.dev>
+References: <530655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530832#issuecomment-4684267104
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530655#pullrequestreview-4480002685
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 530832`
-Commit: `df5eafdfb729fbce640e1fad567e3abb64a6e642`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- hyprlandPlugins.hypr-darkwindow
-- hyprlandPlugins.hyprgrass
-- hyprlandPlugins.hyprsplit
-- hyprlandPlugins.imgborders
-
-  :white_check_mark: 22 packages built:
-
-- aquamarine
-- grimblast
-- hdrop
-- hyprland
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hypr-dynamic-cursors
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprfocus
-- hyprlandPlugins.hyprspace
-- hyprlauncher
-- hyprpanel
-- hyprpaper
-- hyprpwcenter
-- hyprshade
-- hyprshell
-- hyprshot
-- hyprshutdown
-- hyprtoolkit
-- nwg-panel
-- xdg-desktop-portal-hyprland
-
----
-
-Error logs: `x86_64-linux`
-
-hyprlandPlugins.hypr-darkwindow
-<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/p9d612728yn3qyf44x2y3naniyqclpgw-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-build flags: SHELL=/nix/store/gik3rh1vz2jlgnifb9dh6vc6sxwwz9jj-bash-5.3p9/bin/bash
-g++ -I/nix/store/fkqnig75hyr20snl7ahr7qmilphrs84a-hyprland-0.55.3-dev/include -I/nix/store/fkqnig75hyr20snl7ahr7qmilphrs84a-hyprland-0.55.3-dev/include/hyprland/protocols -I/nix/store/fkqnig75hyr20snl7ahr7qmilphrs84a-hyprland-0.55.3-dev/include/hyprland -I/nix/store/fkqnig75hyr20snl7ahr7qmilphrs84a-hyprland-0.55.3-dev/include/hyprland/src -I/nix/store/md7zjllfjpn2drg9ypxl7xljillx2pyn-aquamarine-0.12.1-dev/include -I/nix/store/rjadd507fdm0mxb5gy8xbygnszg22mg8-cairo-1.18.4-dev/include/cairo -I/nix/store/xxvp72sjvk902yd2z59gw3fmg6z4rcbm-freetype-2.14.2-dev/include/freetype2 -I/nix/store/xxvp72sjvk902yd2z59gw3fmg6z4rcbm-freetype-2.14.2-dev/include -I/nix/store/hm1ms40h2srvff9kznnj9rj40cc6qcax-pixman-0.46.4/include/pixman-1 -I/nix/store/6fbkwxv11i13lsgq8w1lzlaxm4c2a90b-libxcb-1.17.0-dev/include -I/nix/store/ywm8wgbb0mi4r900ahjl9n0h4ld30lp9-hyprcursor-0.1.13-dev/include -I/nix/store/ik0jblharj7fx41055pxc1k1g31zqyx9-hyprgraphics-0.5.1-dev/include -I/nix/store/9lss7hs1q6fwzdl7fwylpd1hrpw1ypic-hyprlang-0.6.8-dev/include -I/nix/store/7ldsqpb3qhazribry5211c54bmmym8nb-hyprutils-0.13.1-dev/include -I/nix/store/0jngqd8asdfjk44si8yalhrrzvyk6azh-libglvnd-1.7.0-dev/include -I/nix/store/3i890jzxi73yrw268g2glpbqqgzgrv3p-libdrm-2.4.133-dev/include -I/nix/store/3i890jzxi73yrw268g2glpbqqgzgrv3p-libdrm-2.4.133-dev/include/libdrm -I/nix/store/a28ipzn9mp73bz8rmj0aamy8hg8zzs17-libinput-1.31.3-dev/include -I/nix/store/rlzm88ay9s27biynqbypdsjb64lypacy-libxkbcommon-1.13.1-dev/include -I/nix/store/v3jm5z02mx668hx7gwd9kwxqxpfyd62i-wayland-1.25.0-dev/include -I/nix/store/z0yk4piqi4m776xrl5m1y1hvsn5g2p8g-libxcb-errors-1.0.1-dev/include -I/nix/store/d1ifwrvdbmlbaf5bdwbx5b2yh9c58sjk-libxcb-wm-0.4.2-dev/include -fPIC --no-gnu-unique -Isrc/ -g -std=c++2b -MT out/obj/CustomShader.o -MMD -MP -MF out/obj/CustomShader.d -c src/CustomShader.cpp -o out/obj/CustomShader.o
-g++ -I/nix/store/fkqnig75hyr20snl7ahr7qmilphrs84a-hyprland-0.55.3-dev/include -I/nix/store/fkqnig75hyr20snl7ahr7qmilphrs84a-hyprland-0.55.3-dev/include/hyprland/protocols -I/nix/store/fkqnig75hyr20snl7ahr7qmilphrs84a-hyprland-0.55.3-dev/include/hyprland -I/nix/store/fkqnig75hyr20snl7ahr7qmilphrs84a-hyprland-0.55.3-dev/include/hyprland/src -I/nix/store/md7zjllfjpn2drg9ypxl7xljillx2pyn-aquamarine-0.12.1-dev/include -I/nix/store/rjadd507fdm0mxb5gy8xbygnszg22mg8-cairo-1.18.4-dev/include/cairo -I/nix/store/xxvp72sjvk902yd2z59gw3fmg6z4rcbm-freetype-2.14.2-dev/include/freetype2 -I/nix/store/xxvp72sjvk902yd2z59gw3fmg6z4rcbm-freetype-2.14.2-dev/include -I/nix/store/hm1ms40h2srvff9kznnj9rj40cc6qcax-pixman-0.46.4/include/pixman-1 -I/nix/store/6fbkwxv11i13lsgq8w1lzlaxm4c2a90b-libxcb-1.17.0-dev/include -I/nix/store/ywm8wgbb0mi4r900ahjl9n0h4ld30lp9-hyprcursor-0.1.13-dev/include -I/nix/store/ik0jblharj7fx41055pxc1k1g31zqyx9-hyprgraphics-0.5.1-dev/include -I/nix/store/9lss7hs1q6fwzdl7fwylpd1hrpw1ypic-hyprlang-0.6.8-dev/include -I/nix/store/7ldsqpb3qhazribry5211c54bmmym8nb-hyprutils-0.13.1-dev/include -I/nix/store/0jngqd8asdfjk44si8yalhrrzvyk6azh-libglvnd-1.7.0-dev/include -I/nix/store/3i890jzxi73yrw268g2glpbqqgzgrv3p-libdrm-2.4.133-dev/include -I/nix/store/3i890jzxi73yrw268g2glpbqqgzgrv3p-libdrm-2.4.133-dev/include/libdrm -I/nix/store/a28ipzn9mp73bz8rmj0aamy8hg8zzs17-libinput-1.31.3-dev/include -I/nix/store/rlzm88ay9s27biynqbypdsjb64lypacy-libxkbcommon-1.13.1-dev/include -I/nix/store/v3jm5z02mx668hx7gwd9kwxqxpfyd62i-wayland-1.25.0-dev/include -I/nix/store/z0yk4piqi4m776xrl5m1y1hvsn5g2p8g-libxcb-errors-1.0.1-dev/include -I/nix/store/d1ifwrvdbmlbaf5bdwbx5b2yh9c58sjk-libxcb-wm-0.4.2-dev/include -fPIC --no-gnu-unique -Isrc/ -g -std=c++2b -MT out/obj/Hooks.o -MMD -MP -MF out/obj/Hooks.d -c src/Hooks.cpp -o out/obj/Hooks.o
-src/Hooks.cpp: In function &#x27;Hyprutils::Math::CRegion _ns_className_render::hook(Render::CRenderPass*, const Hyprutils::Math::CRegion&amp;)&#x27;:
-src/Hooks.cpp:19:79: error: base operand of &#x27;-&gt;&#x27; has non-pointer type &#x27;Render::CRenderPass::SPassElementData&#x27;
-   19 |         if (CSurfacePassElement* s = dynamic_cast&lt;CSurfacePassElement*&gt;(elData-&gt;element.get()))
-      |                                                                               ^~
-make: *** [Makefile:24: out/obj/Hooks.o] Error 1</pre>
-
-hyprlandPlugins.hyprsplit
-<pre>      |                                 ^~~~~~~~~~~~~~
-../src/main.cpp:506:32: warning: &#x27;bool HyprlandAPI::addConfigValue(void*, const std::string&amp;, const Hyprlang::CConfigValue&amp;)&#x27; is deprecated [-Wdeprecated-declarations]
-  506 |     HyprlandAPI::addConfigValue(PHANDLE, &quot;plugin:hyprsplit:persistent_workspaces&quot;, Hyprlang::INT{0});
-      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/nix/store/fkqnig75hyr20snl7ahr7qmilphrs84a-hyprland-0.55.3-dev/include/hyprland/src/plugins/PluginAPI.hpp:140:33: note: declared here
-  140 |     APICALL [[deprecated]] bool addConfigValue(HANDLE handle, const std::string&amp; name, const Hyprlang::CConfigValue&amp; value);
-      |                                 ^~~~~~~~~~~~~~
-../src/main.cpp: In function &#x27;void pluginExit()&#x27;:
-../src/main.cpp:539:23: error: &#x27;g_pConfigManager&#x27; was not declared in this scope; did you mean &#x27;g_pInputManager&#x27;?
-  539 |         std::erase_if(g_pConfigManager-&gt;m_workspaceRules, [](SWorkspaceRule const&amp; rule) { return rule.layoutopts.contains(&quot;hyprsplit&quot;); });
-      |                       ^~~~~~~~~~~~~~~~
-      |                       g_pInputManager
-../src/main.cpp: In lambda function:
-../src/main.cpp:539:99: error: invalid use of incomplete type &#x27;const struct SWorkspaceRule&#x27;
-  539 |         std::erase_if(g_pConfigManager-&gt;m_workspaceRules, [](SWorkspaceRule const&amp; rule) { return rule.layoutopts.contains(&quot;hyprsplit&quot;); });
-      |                                                                                                   ^~~~
-/nix/store/fkqnig75hyr20snl7ahr7qmilphrs84a-hyprland-0.55.3-dev/include/hyprland/src/Compositor.hpp:19:8: note: forward declaration of &#x27;struct SWorkspaceRule&#x27;
-   19 | struct SWorkspaceRule;
-      |        ^~~~~~~~~~~~~~
-ninja: build stopped: subcommand failed.</pre>
-
-hyprlandPlugins.imgborders
-<pre>   99 |                               Hyprlang::INT{1});
-      |                               ~~~~~~~~~~~~~~~~~
-/nix/store/fkqnig75hyr20snl7ahr7qmilphrs84a-hyprland-0.55.3-dev/include/hyprland/src/plugins/PluginAPI.hpp:140:33: note: declared here
-  140 |     APICALL [[deprecated]] bool addConfigValue(HANDLE handle, const std::string&amp; name, const Hyprlang::CConfigValue&amp; value);
-      |                                 ^~~~~~~~~~~~~~
-/build/source/main.cpp:100:30: warning: &#x27;bool HyprlandAPI::addConfigValue(void*, const std::string&amp;, const Hyprlang::CConfigValue&amp;)&#x27; is deprecated [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
-  100 |   HyprlandAPI::addConfigValue(PHANDLE, &quot;plugin:imgborders:blur&quot;,
-      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  101 |                               Hyprlang::INT{0});
-      |                               ~~~~~~~~~~~~~~~~~
-/nix/store/fkqnig75hyr20snl7ahr7qmilphrs84a-hyprland-0.55.3-dev/include/hyprland/src/plugins/PluginAPI.hpp:140:33: note: declared here
-  140 |     APICALL [[deprecated]] bool addConfigValue(HANDLE handle, const std::string&amp; name, const Hyprlang::CConfigValue&amp; value);
-      |                                 ^~~~~~~~~~~~~~
-make[2]: *** [CMakeFiles/imgborders.dir/build.make:107: CMakeFiles/imgborders.dir/ImgUtils.cpp.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-make[2]: *** [CMakeFiles/imgborders.dir/build.make:93: CMakeFiles/imgborders.dir/ImgBorderPassElement.cpp.o] Error 1
-make[2]: *** [CMakeFiles/imgborders.dir/build.make:79: CMakeFiles/imgborders.dir/ImgBorder.cpp.o] Error 1
-make[2]: *** [CMakeFiles/imgborders.dir/build.make:135: CMakeFiles/imgborders.dir/main.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/imgborders.dir/all] Error 2
-make: *** [Makefile:136: all] Error 2</pre>
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
