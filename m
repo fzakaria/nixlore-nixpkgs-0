@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/services/desktop-managers/plasma6 : "Region & Language" system settings GUI menu doesn't work with `i18n`
-Date: Wed, 10 Jun 2026 06:18:03 +0000
-Message-ID: <504794.c4667150262@nixpkgs.nixlore.dev>
-In-Reply-To: <504794@nixpkgs.nixlore.dev>
-References: <504794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] granted: 0.38.0 -> 0.39.0
+Date: Thu, 11 Jun 2026 08:22:54 +0000
+Message-ID: <504704.c4678609313@nixpkgs.nixlore.dev>
+In-Reply-To: <504704@nixpkgs.nixlore.dev>
+References: <504704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504794#issuecomment-4667150262
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504704#issuecomment-4678609313
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, so to fix that, you'd need to implement some sort of code path in https://github.com/KDE/plasma-workspace/blob/52e2465a9d2a43d2fa62adcde9eeeb19bf604ed4/kcms/region_language/glibclocaleconstructor.cpp#L60, which reads `/run/current-system/sw/share/i18n/SUPPORTED` and then exposes those locales. That or fix `localectl list-locales`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 504704`
+Commit: `ad3d3788cdee87ef3a9f7bb70d7b5f95c70a0005`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- granted
