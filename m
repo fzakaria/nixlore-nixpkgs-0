@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.plover_{4,5}: install desktop entry
-Date: Thu, 11 Jun 2026 01:55:51 +0000
-Message-ID: <530547.c4676484280@nixpkgs.nixlore.dev>
-In-Reply-To: <530547@nixpkgs.nixlore.dev>
-References: <530547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pipdeptree: 2.30.0 -> 3.1.0
+Date: Thu, 11 Jun 2026 02:19:17 +0000
+Message-ID: <530533.c4676592222@nixpkgs.nixlore.dev>
+In-Reply-To: <530533@nixpkgs.nixlore.dev>
+References: <530533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530547#issuecomment-4676484280
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530533#issuecomment-4676592222
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3089
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530533`
+Commit: `70ace1402a238326f4f04166cfaf4906dbbf5e7a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pipdeptree
+- python314Packages.pipdeptree
