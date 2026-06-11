@@ -1,19 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "catuhana" <catuhana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
-Date: Thu, 11 Jun 2026 20:10:40 +0000
-Message-ID: <530106.c4684531787@nixpkgs.nixlore.dev>
-In-Reply-To: <530106@nixpkgs.nixlore.dev>
-References: <530106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] impactor: init at 2.5.0
+Date: Thu, 11 Jun 2026 20:13:31 +0000
+Message-ID: <530056.c4684562443@nixpkgs.nixlore.dev>
+In-Reply-To: <530056@nixpkgs.nixlore.dev>
+References: <530056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#issuecomment-4684531787
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530056#issuecomment-4684562443
+X-GitHub-Login: catuhana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/a04cdfd12c383a79531ab6a537af1262e5f2d7ac/nixos/tests/lomiri.nix#L670-L672
-
-So turns out lomiri expects `pkexec`, but it should work to just replace this by `run0` (which also spawns a polkit agent window thingy)
-
-Edit: oops, seems i was a second later than the push with that
+Simplified copying the icon files.
