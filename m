@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvirt: 12.2.0 -> 12.4.0
-Date: Thu, 11 Jun 2026 06:42:29 +0000
-Message-ID: <529577.merged.1781160149@nixpkgs.nixlore.dev>
-In-Reply-To: <529577@nixpkgs.nixlore.dev>
-References: <529577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.11.1 -> 0.11.4
+Date: Thu, 11 Jun 2026 07:04:52 +0000
+Message-ID: <529982.c4678037077@nixpkgs.nixlore.dev>
+In-Reply-To: <529982@nixpkgs.nixlore.dev>
+References: <529982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529577
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529982#issuecomment-4678037077
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3cb74a6bfa266f6dc283c42ad018ac03b08c003.
+* https://github.com/NixOS/nixpkgs/pull/530624
