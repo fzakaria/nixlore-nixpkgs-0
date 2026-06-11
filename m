@@ -1,55 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.redisvl: 0.20.0 -> 0.21.0
+Subject: [PATCH 0/1] [Backport release-25.11] ci/treefmt: move settings to a separate file
 Date: Thu, 11 Jun 2026 18:02:54 +0000
-Message-ID: <530802.c4683520959@nixpkgs.nixlore.dev>
-In-Reply-To: <530802@nixpkgs.nixlore.dev>
-References: <530802@nixpkgs.nixlore.dev>
+Message-ID: <530807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530802#issuecomment-4683520959
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530807
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #530490.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 530802`
-Commit: [`c5df7aa8f4e125e11d22513a87cbb1c3c5d1c97d`](https://github.com/NixOS/nixpkgs/commit/c5df7aa8f4e125e11d22513a87cbb1c3c5d1c97d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c5df7aa8f4e125e11d22513a87cbb1c3c5d1c97d..pull/530802/head))
-Merge: [`8835f097c4b0aec9ac9a25c564da72236f2bd27b`](https://github.com/NixOS/nixpkgs/commit/8835f097c4b0aec9ac9a25c564da72236f2bd27b)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/27366724879
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.redisvl
-- python314Packages.redisvl
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.redisvl
-- python314Packages.redisvl
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.redisvl
-- python314Packages.redisvl
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.redisvl
-- python314Packages.redisvl
+GitHub: https://github.com/NixOS/nixpkgs/pull/530807
+base-commit: 3c4306822f7b6c9a9b4d05b0099b7b9cacbc82b1
