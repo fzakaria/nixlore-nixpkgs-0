@@ -1,15 +1,15 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fabric-ai: 1.4.453 -> 1.4.455
-Date: Thu, 11 Jun 2026 12:24:13 +0000
-Message-ID: <530482.c4680493337@nixpkgs.nixlore.dev>
-In-Reply-To: <530482@nixpkgs.nixlore.dev>
-References: <530482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2026.5.2 -> 2026.6.0
+Date: Thu, 11 Jun 2026 12:24:21 +0000
+Message-ID: <530307.merged.1781180661@nixpkgs.nixlore.dev>
+In-Reply-To: <530307@nixpkgs.nixlore.dev>
+References: <530307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530482#issuecomment-4680493337
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530307
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 8d9ff73ee3ed1a1d9a759b7e409d73ba77a223e2.
