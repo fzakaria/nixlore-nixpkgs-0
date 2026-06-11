@@ -1,60 +1,62 @@
 From: "Gautier DI FOLCO" <foss@difolco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.vicinity: init at 0.4.4
-Date: Thu, 11 Jun 2026 19:32:23 +0000
-Message-ID: <530834.patch.7985a16c0b45@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.model2vec: init at 0.8.2
+Date: Thu, 11 Jun 2026 19:32:24 +0000
+Message-ID: <530834.patch.9c189a90c077@nixpkgs.nixlore.dev>
 In-Reply-To: <530834@nixpkgs.nixlore.dev>
 References: <530834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530834/commits/7985a16c0b4555f607954f9f552db12269a5d1e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530834/commits/9c189a90c077468b019c76a0f7b643e625987b3a
 X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lightweight Nearest Neighbors with Flexible Backends.
+Fast State-of-the-Art Static Embeddings.
 
 Assisted-by: Z.Ai/GLM
 ---
- .../python-modules/vicinity/default.nix       | 62 +++++++++++++++++++
+ .../python-modules/model2vec/default.nix      | 75 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/vicinity/default.nix
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/python-modules/model2vec/default.nix
 
-diff --git a/pkgs/development/python-modules/vicinity/default.nix b/pkgs/development/python-modules/vicinity/default.nix
+diff --git a/pkgs/development/python-modules/model2vec/default.nix b/pkgs/development/python-modules/model2vec/default.nix
 new file mode 100644
-index 000000000000..e021367b4f3a
+index 000000000000..2e52f6517da4
 --- /dev/null
-+++ b/pkgs/development/python-modules/vicinity/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/model2vec/default.nix
+@@ -0,0 +1,75 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  buildPythonPackage,
 +  setuptools,
 +  setuptools-scm,
++  jinja2,
++  joblib,
 +  numpy,
-+  orjson,
++  safetensors,
++  tokenizers,
 +  tqdm,
-+  datasets,
-+  hnswlib,
-+  pynndescent,
-+  annoy,
-+  faiss,
-+  usearch,
++  torch,
++  transformers,
++  scikit-learn,
++  onnx,
++  skops,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "vicinity";
-+  version = "0.4.4";
++  pname = "model2vec";
++  version = "0.8.2";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "MinishLab";
-+    repo = "vicinity";
++    repo = "model2vec";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-VRDCtPjuuEXeiJ2r4PqCDGnTyYlb3OVeemsN9VrS6Wc=";
++    hash = "sha256-hDNDvx2kbvJE3eR8UDgWIQYa7ZUWbtuzX76i+kpDJx4=";
 +  };
 +
 +  build-system = [
@@ -65,40 +67,51 @@ index 000000000000..e021367b4f3a
 +  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
 +
 +  dependencies = [
++    jinja2
++    joblib
 +    numpy
-+    orjson
++    safetensors
++    tokenizers
 +    tqdm
 +  ];
 +
-+  pythonImportsCheck = [ "vicinity" ];
++  pythonImportsCheck = [ "model2vec" ];
 +
 +  passthru.optional-dependencies = {
-+    huggingface = [ datasets ];
-+    hnsw = [ hnswlib ];
-+    pynndescent = [ pynndescent ];
-+    annoy = [ annoy ];
-+    faiss = [ faiss ];
-+    usearch = [ usearch ];
++    distill = [
++      torch
++      transformers
++      scikit-learn
++    ];
++    onnx = [
++      onnx
++      torch
++    ];
++    inference = [
++      scikit-learn
++      skops
++    ];
++    quantization = [ scikit-learn ];
 +  };
 +
 +  meta = {
-+    description = "Lightweight Nearest Neighbors with Flexible Backends";
-+    homepage = "https://github.com/MinishLab/vicinity";
-+    changelog = "https://github.com/MinishLab/vicinity/releases/tag/${finalAttrs.src.tag}";
++    description = "Fast State-of-the-Art Static Embeddings";
++    homepage = "https://github.com/MinishLab/model2vec";
++    changelog = "https://github.com/MinishLab/model2vec/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.gdifolco ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 07ba15628bb2..989c926efd82 100644
+index 989c926efd82..c122dea17c44 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21456,6 +21456,8 @@ self: super: with self; {
+@@ -10459,6 +10459,8 @@ self: super: with self; {
  
-   viaggiatreno-ha = callPackage ../development/python-modules/viaggiatreno-ha { };
+   model-signing = callPackage ../development/python-modules/model-signing { };
  
-+  vicinity = callPackage ../development/python-modules/vicinity { };
++  model2vec = callPackage ../development/python-modules/model2vec { };
 +
-   victron-ble = callPackage ../development/python-modules/victron-ble { };
+   modelcif = callPackage ../development/python-modules/modelcif { };
  
-   victron-ble-ha-parser = callPackage ../development/python-modules/victron-ble-ha-parser { };
+   modelscope = callPackage ../development/python-modules/modelscope { };
