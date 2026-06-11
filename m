@@ -1,117 +1,96 @@
 From: "Gautier DI FOLCO" <foss@difolco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.model2vec: init at 0.8.2
-Date: Thu, 11 Jun 2026 19:32:24 +0000
-Message-ID: <530834.patch.9c189a90c077@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.bm25s: init at 0.3.9
+Date: Thu, 11 Jun 2026 19:32:25 +0000
+Message-ID: <530834.patch.4c90fb4fd16f@nixpkgs.nixlore.dev>
 In-Reply-To: <530834@nixpkgs.nixlore.dev>
 References: <530834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530834/commits/9c189a90c077468b019c76a0f7b643e625987b3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530834/commits/4c90fb4fd16f7f1ffdce4cd8e98854bcc894258d
 X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fast State-of-the-Art Static Embeddings.
+Ultrafast implementation of BM25 in pure Python, powered by Numpy.
 
 Assisted-by: Z.Ai/GLM
 ---
- .../python-modules/model2vec/default.nix      | 75 +++++++++++++++++++
+ .../python-modules/bm25s/default.nix          | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/python-modules/model2vec/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bm25s/default.nix
 
-diff --git a/pkgs/development/python-modules/model2vec/default.nix b/pkgs/development/python-modules/model2vec/default.nix
+diff --git a/pkgs/development/python-modules/bm25s/default.nix b/pkgs/development/python-modules/bm25s/default.nix
 new file mode 100644
-index 000000000000..2e52f6517da4
+index 000000000000..3c49dafd62fc
 --- /dev/null
-+++ b/pkgs/development/python-modules/model2vec/default.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/development/python-modules/bm25s/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  buildPythonPackage,
 +  setuptools,
-+  setuptools-scm,
-+  jinja2,
-+  joblib,
 +  numpy,
-+  safetensors,
-+  tokenizers,
++  orjson,
 +  tqdm,
-+  torch,
-+  transformers,
-+  scikit-learn,
-+  onnx,
-+  skops,
++  pystemmer,
++  huggingface-hub,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "model2vec";
-+  version = "0.8.2";
++  pname = "bm25s";
++  version = "0.3.9";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "MinishLab";
-+    repo = "model2vec";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hDNDvx2kbvJE3eR8UDgWIQYa7ZUWbtuzX76i+kpDJx4=";
++    owner = "xhluca";
++    repo = "bm25s";
++    tag = finalAttrs.version;
++    hash = "sha256-/aIQCJnOInjaxRTbAJgYMs20zEayWLz+uBKGhqX5ULM=";
 +  };
 +
 +  build-system = [
 +    setuptools
-+    setuptools-scm
 +  ];
 +
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
++  env.BM25S_VERSION = finalAttrs.version;
 +
 +  dependencies = [
-+    jinja2
-+    joblib
 +    numpy
-+    safetensors
-+    tokenizers
-+    tqdm
 +  ];
 +
-+  pythonImportsCheck = [ "model2vec" ];
++  pythonImportsCheck = [ "bm25s" ];
 +
 +  passthru.optional-dependencies = {
-+    distill = [
-+      torch
-+      transformers
-+      scikit-learn
++    core = [
++      orjson
++      tqdm
 +    ];
-+    onnx = [
-+      onnx
-+      torch
-+    ];
-+    inference = [
-+      scikit-learn
-+      skops
-+    ];
-+    quantization = [ scikit-learn ];
++    stem = [ pystemmer ];
++    hf = [ huggingface-hub ];
 +  };
 +
 +  meta = {
-+    description = "Fast State-of-the-Art Static Embeddings";
-+    homepage = "https://github.com/MinishLab/model2vec";
-+    changelog = "https://github.com/MinishLab/model2vec/releases/tag/${finalAttrs.src.tag}";
++    description = "Ultrafast implementation of BM25 in pure Python, powered by Numpy";
++    homepage = "https://github.com/xhluca/bm25s";
++    changelog = "https://github.com/xhluca/bm25s/releases/tag/${finalAttrs.version}";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.gdifolco ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 989c926efd82..c122dea17c44 100644
+index c122dea17c44..94beef98c37b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10459,6 +10459,8 @@ self: super: with self; {
+@@ -2292,6 +2292,8 @@ self: super: with self; {
  
-   model-signing = callPackage ../development/python-modules/model-signing { };
+   blurhash-python = callPackage ../development/python-modules/blurhash-python { };
  
-+  model2vec = callPackage ../development/python-modules/model2vec { };
++  bm25s = callPackage ../development/python-modules/bm25s { };
 +
-   modelcif = callPackage ../development/python-modules/modelcif { };
+   bme280spi = callPackage ../development/python-modules/bme280spi { };
  
-   modelscope = callPackage ../development/python-modules/modelscope { };
+   bme680 = callPackage ../development/python-modules/bme680 { };
