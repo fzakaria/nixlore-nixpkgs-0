@@ -1,29 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] topgrade: 17.5.1 -> 17.6.1
-Date: Thu, 11 Jun 2026 02:30:54 +0000
-Message-ID: <530478.c4676647756@nixpkgs.nixlore.dev>
-In-Reply-To: <530478@nixpkgs.nixlore.dev>
-References: <530478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.fireworks-ai: 0.19.20 -> 1.2.0.alpha.71
+Date: Thu, 11 Jun 2026 02:31:04 +0000
+Message-ID: <530131.c4676648529@nixpkgs.nixlore.dev>
+In-Reply-To: <530131@nixpkgs.nixlore.dev>
+References: <530131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530478#issuecomment-4676647756
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530131#issuecomment-4676648529
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@XYenon wants to merge this PR.
+> This is atop current master and immediately after a garbage collect, so both versions should be built.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: XYenon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: XYenon is a maintainer of all touched packages on the master branch.
+It seems as if those packages build fine, checked using nixpkg-review-gha's build job for those 4 packages. I rebased your branch onto current master (pushed to bump-firework-ai branch in my fork). 
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27318842839/job/80705302546
+
+I am going to run nixpkgs-review-gha review one more time.
