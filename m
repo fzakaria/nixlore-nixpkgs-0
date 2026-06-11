@@ -1,50 +1,36 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc@jakobi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.orgmode: disable flaky UI tests
-Date: Thu, 11 Jun 2026 15:37:21 +0000
-Message-ID: <530767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.orgmode: disable flaky UI tests
+Date: Thu, 11 Jun 2026 15:37:22 +0000
+Message-ID: <530767.patch.b9c875fba478@nixpkgs.nixlore.dev>
+In-Reply-To: <530767@nixpkgs.nixlore.dev>
+References: <530767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530767/commits/b9c875fba478fef5e343838507063b704693a7b0
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/530655#issuecomment-4682276070.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530767
-base-commit: 0405f43b83894ec3ff8eaba8eadea8a061099990
+ pkgs/development/lua-modules/overrides.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 7344b3753205..2dfdf5fd83d0 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -1004,9 +1004,11 @@ in
+       rm tests/plenary/colors/colors_spec.lua # colors depend on neovim version usually
+       rm tests/plenary/capture/capture_spec.lua # because clipboard not available
+ 
++      # UI tests depend on the neovim version
++      rm -r tests/plenary/ui/*
++
+       # not sure why yet
+-      rm tests/plenary/ui/mappings/date_spec.lua \
+-        tests/plenary/capture/templates_spec.lua
++      rm tests/plenary/capture/templates_spec.lua
+ 
+       # bypass upstream launcher that interacts with network
+       nvim --headless -i NONE \
