@@ -1,15 +1,15 @@
-From: "toast003" <toast003@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rpcs3
-Date: Thu, 11 Jun 2026 09:47:51 +0000
-Message-ID: <529700.c4679283581@nixpkgs.nixlore.dev>
-In-Reply-To: <529700@nixpkgs.nixlore.dev>
-References: <529700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packer: add withPlugins
+Date: Thu, 11 Jun 2026 09:48:21 +0000
+Message-ID: <529920.c4679287855@nixpkgs.nixlore.dev>
+In-Reply-To: <529920@nixpkgs.nixlore.dev>
+References: <529920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529700#issuecomment-4679283581
-X-GitHub-Login: toast003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529920#issuecomment-4679287855
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to bisect this to commit 25a9fcf472b40915d49a9f9524806a5cb2370cb1
+Thanks for the feedback @RossSmyth, super helpful. I've made the changes and the PR is ready for another look
