@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebrowser: 2.63.5 -> 2.63.14
-Date: Thu, 11 Jun 2026 15:11:21 +0000
-Message-ID: <530744.c4682044754@nixpkgs.nixlore.dev>
-In-Reply-To: <530744@nixpkgs.nixlore.dev>
-References: <530744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-server: 3.4.0 -> 3.9.0
+Date: Thu, 11 Jun 2026 15:16:33 +0000
+Message-ID: <530763.r4478130072@nixpkgs.nixlore.dev>
+In-Reply-To: <530763@nixpkgs.nixlore.dev>
+References: <530763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530744#issuecomment-4682044754
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530763#pullrequestreview-4478130072
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Changes requested.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-530744-to-release-26.05 origin/release-26.05
-cd .worktree/backport-530744-to-release-26.05
-git switch --create backport-530744-to-release-26.05
-git cherry-pick -x bd64720c1771d16e956e859c819f993a5eaa5088
-```
+please fix your commit message: `zwave-js-server: 3.4.0 -> 3.9.0`
