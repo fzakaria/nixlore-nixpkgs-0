@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Peronia" <Peronia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxmaxima: 26.05.0 -> 26.06.1
-Date: Thu, 11 Jun 2026 08:32:33 +0000
-Message-ID: <530342.merged.1781166753@nixpkgs.nixlore.dev>
-In-Reply-To: <530342@nixpkgs.nixlore.dev>
-References: <530342@nixpkgs.nixlore.dev>
+Subject: Re: freshrss: default-user cannot be empty but is set
+Date: Thu, 11 Jun 2026 08:51:54 +0000
+Message-ID: <530367.c4678833966@nixpkgs.nixlore.dev>
+In-Reply-To: <530367@nixpkgs.nixlore.dev>
+References: <530367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530342
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530367#issuecomment-4678833966
+X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c9dfadc3b8e83b4ee5c0de7b3a29d793f74be3a.
+I don't know if this is expected. I completed the install, using same details (database, user) defined in nix. All is working, I'm connected to the existing db instance, all data in place. After a restart the `freshrss-config` service is happy. So it seems that the issue is only about "fresh installs".
