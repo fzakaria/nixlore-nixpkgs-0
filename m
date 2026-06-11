@@ -1,22 +1,27 @@
 From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-ai-generativelanguage: 0.10.0 -> 0.12.0
-Date: Thu, 11 Jun 2026 08:29:10 +0000
-Message-ID: <530626.r4475027380@nixpkgs.nixlore.dev>
-In-Reply-To: <530626@nixpkgs.nixlore.dev>
-References: <530626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.533 -> 3.3.0
+Date: Thu, 11 Jun 2026 08:29:53 +0000
+Message-ID: <530625.c4678663185@nixpkgs.nixlore.dev>
+In-Reply-To: <530625@nixpkgs.nixlore.dev>
+References: <530625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530626#pullrequestreview-4475027380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530625#issuecomment-4678663185
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result (with `NIXPKGS_ALLOW_INSECURE=1`)
 
-python3Packages.pgmpy is failing to build on x86_64-darwin.
-- https://hydra.nixos.org/build/331392812
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-python3Packages.flyingsquid depends on pgmpy. no breakage.
+Command: `nixpkgs-review pr 530625`
+Commit: `332a14a3846592243c233b812cdc6f0e150c5425`
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- checkov
