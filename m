@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.imagecodecs: 2026.3.6 -> 2026.6.26
-Date: Thu, 11 Jun 2026 06:42:50 +0000
-Message-ID: <530617.patch.7142a2a31d9e@nixpkgs.nixlore.dev>
-In-Reply-To: <530617@nixpkgs.nixlore.dev>
-References: <530617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.iamdata: 0.1.202606101 -> 0.1.202606111
+Date: Thu, 11 Jun 2026 06:47:51 +0000
+Message-ID: <530618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530617/commits/7142a2a31d9ee9d87f3d768c769fc8c00deb980d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530618
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/imagecodecs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202606101...v0.1.202606111
 
-diff --git a/pkgs/development/python-modules/imagecodecs/default.nix b/pkgs/development/python-modules/imagecodecs/default.nix
-index f40a7a1e321a..e07a06619ef2 100644
---- a/pkgs/development/python-modules/imagecodecs/default.nix
-+++ b/pkgs/development/python-modules/imagecodecs/default.nix
-@@ -29,7 +29,7 @@
- }:
- 
- let
--  version = "2026.3.6";
-+  version = "2026.6.26";
- in
- buildPythonPackage rec {
-   pname = "imagecodecs";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "cgohlke";
-     repo = "imagecodecs";
-     tag = "v${version}";
--    hash = "sha256-UOyhTzejLJ1HnwHtvFe9Mo8nxOkLNANnJL2z/SSRjXs=";
-+    hash = "sha256-0o4zSf1iCzxph9tQ+b2nShaRWeCBuszf/r85Zg1BGTY=";
-   };
- 
-   build-system = [
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202606111
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530618
+base-commit: 0f859b777c22e8720464753cd881eb7d435b9d6e
