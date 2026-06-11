@@ -1,15 +1,27 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zen-browser: init at 1.19.5b
-Date: Thu, 11 Jun 2026 16:33:06 +0000
-Message-ID: <530731.c4682760495@nixpkgs.nixlore.dev>
-In-Reply-To: <530731@nixpkgs.nixlore.dev>
-References: <530731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golazo: 0.25.0 -> 0.26.0
+Date: Thu, 11 Jun 2026 16:33:51 +0000
+Message-ID: <530671.c4682767155@nixpkgs.nixlore.dev>
+In-Reply-To: <530671@nixpkgs.nixlore.dev>
+References: <530671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530731#issuecomment-4682760495
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530671#issuecomment-4682767155
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@taranarmo  Thanks for the feedback ! I've applied it.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530671`
+Commit: `69dbe525f3b9d66da6bce3828f3a24ab06757d9a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- golazo
