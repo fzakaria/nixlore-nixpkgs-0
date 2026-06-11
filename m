@@ -1,34 +1,21 @@
-From: "Heman Gandhi" <hemangandhi@gmail.com>
+From: "farnoy" <farnoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: clarify how 26.05's wpa_supplicant changes affect the ctrl_interface
-Date: Thu, 11 Jun 2026 06:22:44 +0000
-Message-ID: <530612.patch.5ee5ac1341a2@nixpkgs.nixlore.dev>
-In-Reply-To: <530612@nixpkgs.nixlore.dev>
-References: <530612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vivaldi: 8.0.4033.42 -> 8.0.4033.46
+Date: Thu, 11 Jun 2026 06:31:08 +0000
+Message-ID: <530571.r4474277049@nixpkgs.nixlore.dev>
+In-Reply-To: <530571@nixpkgs.nixlore.dev>
+References: <530571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530612/commits/5ee5ac1341a2cbd896553376cea4038ae19b0e57
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530571#pullrequestreview-4474277049
+X-GitHub-Login: farnoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #528867
+Approved.
 
-(cherry picked from commit b8f80210b18c082c3f8196dc84a47fa415a8993e)
----
- nixos/doc/manual/release-notes/rl-2605.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+https://forum.vivaldi.net/topic/118727/vivaldi-8.0.4033.42-and-cloudflare-issue-solved-in-vivaldi-8.0.4033.44?lang=en-US&page=1
 
-diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-index 8c4fc4fec0f1..72adfb5c298b 100644
---- a/nixos/doc/manual/release-notes/rl-2605.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2605.section.md
-@@ -354,6 +354,8 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
- 
-   If client certificates, keys or other files are needed, these should be stored under `/etc/wpa_supplicant` and owned by `wpa_supplicant` to ensure the daemon can read them.
- 
-+  Similarly, the `ctrl_interface` directory set in `wpa_supplicant`'s conf must be writeable by the `wpa_supplicant` user so that the `wpa_supplicant` daemon can start successfully. If you were changing `ctrl_interface` in [extraConfig](#opt-networking.wireless.extraConfig) or in `/etc/wpa_supplicant/imperative.conf`, please remove that line.
-+
-   Also, the {option}`networking.wireless.userControlled.group` option has been removed since there is now a dedicated `wpa_supplicant` group to control the daemon, and {option}`networking.wireless.userControlled.enable` has been renamed to [](#opt-networking.wireless.userControlled).
- 
-   No functionality should have been impacted by these changes (including controlling via `wpa_cli`, integration with NetworkManager or connman), but if you find any problems, please open an issue on GitHub.
+This update addresses a key regression introduced in .42 and present on 26.05
+
+Reviewed-by: farnoy <farnoy@users.noreply.github.com>
