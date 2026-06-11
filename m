@@ -1,17 +1,36 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-26.05] zenoh: 1.4.0 -> 1.9.0
-Date: Thu, 11 Jun 2026 07:22:06 +0000
-Message-ID: <530057.c4678154681@nixpkgs.nixlore.dev>
-In-Reply-To: <530057@nixpkgs.nixlore.dev>
-References: <530057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi-unwrapped: add shell completions for ya cli
+Date: Thu, 11 Jun 2026 07:23:22 +0000
+Message-ID: <530484.c4678163038@nixpkgs.nixlore.dev>
+In-Reply-To: <530484@nixpkgs.nixlore.dev>
+References: <530484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530057#issuecomment-4678154681
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530484#issuecomment-4678163038
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test zenohd
-@ofborg build pyhton3Packages.zenoh
-@ofborg build zenohc
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530484`
+Commit: `850707eb57599d07ccdf1a53899b27dd317293a5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- yazi
+- yazi-unwrapped
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- yazi
+- yazi-unwrapped
