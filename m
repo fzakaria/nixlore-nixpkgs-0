@@ -1,15 +1,17 @@
-From: "snoweuph" <snoweuph@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: astro-language-server: Error: Cannot find module 'typescript'
-Date: Thu, 11 Jun 2026 18:38:18 +0000
-Message-ID: <528614.c4683797244@nixpkgs.nixlore.dev>
-In-Reply-To: <528614@nixpkgs.nixlore.dev>
-References: <528614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfyaml: fix libfyaml.pc on darwin
+Date: Thu, 11 Jun 2026 20:59:59 +0000
+Message-ID: <528747.c4685024485@nixpkgs.nixlore.dev>
+In-Reply-To: <528747@nixpkgs.nixlore.dev>
+References: <528747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528614#issuecomment-4683797244
-X-GitHub-Login: snoweuph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528747#issuecomment-4685024485
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ahh okay, so I gotta have to wait to test it I guess
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7056
