@@ -1,42 +1,52 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PR-Discussion: mass adoption by nick-linux8
-Date: Thu, 11 Jun 2026 19:45:54 +0000
-Message-ID: <530839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chuckya: init at 0-unstable-2026-09-25
+Date: Thu, 11 Jun 2026 19:46:54 +0000
+Message-ID: <530840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530839
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530840
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest instead of discussing and reviewing each of the PRs by themselves we address them here.
+> Chuckya is a close-to-upstream soft fork of Mastodon Glitch Edition (more commonly known as glitch-soc) that aims to introduce more experimental features/fixes with the goal of making the overall experience more enjoyable
 
-@nick-linux8 offers adoption of packages:
+https://github.com/TheEssem/mastodon
 
-- #530209 **xf86-input-libinput**: add nick-linux to maintainers
-- #530205 **xf86-input-evdev**: add nick-linux to maintainers
-- #530201 **xsetroot**: added nick-linux to maintainers
-- #530198 **xset**: add nick-linux to maintainers
-- #530184 **xrdb**: add nick-linux to maintainers
-- #530182 **xrandr**: add nick-linux to maintainers
-- #530179 **xprop**: add nick-linux to maintainers
-- #530178 **xinput**: add nick-linux to maintainers
-- #530175 **xauth**: add nick-linux to maintainers
-- #530170 **xorg-server**: add nick-linux to maintainers
-- #530167 **yaml-lang-server**: add nick-linux to maintainers
-- #530166 **yamlfmt**: add nick-linux to maintainers
-- #530164 **vlc**: add nick-linux to maintainers
-- #530132 **iw**: add nick-linux to maintainers
+## Things done
 
-Furthermore updates of these two include two more adoptions and could act as reference of skills:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-- #530193 **xdotool**: 3.20211022.1 -> 4.20260303.1 and adopt package
-- #529745 **cups**: Adopt package and modernize --replace usage
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-While I appreciate adoption of program like the two latter PRs, I'm unsure about mass adopting all of them without any significant content just to fill a blank. But that's just my two cents.
-
-I just wanted to avoid 14 parallel discussions.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/530839
+GitHub: https://github.com/NixOS/nixpkgs/pull/530840
+base-commit: 06f2535f3931bd4d0da25917e3d200e2af92252c
