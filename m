@@ -1,24 +1,27 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] factor: deploy script reports its path (fixes 0.101 compat) + setting 0.101 as the default
-Date: Thu, 11 Jun 2026 07:37:14 +0000
-Message-ID: <527945.rc3394112123@nixpkgs.nixlore.dev>
-In-Reply-To: <527945.rc3391394447@nixpkgs.nixlore.dev>
-References: <527945@nixpkgs.nixlore.dev> <527945.rc3391394447@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2026 07:38:02 +0000
+Message-ID: <527945.rc3394116414@nixpkgs.nixlore.dev>
+In-Reply-To: <527945.rc3391415389@nixpkgs.nixlore.dev>
+References: <527945@nixpkgs.nixlore.dev> <527945.rc3391415389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527945#discussion_r3394112123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527945#discussion_r3394116414
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/factor-packages.nix b/pkgs/top-level/factor-packages.nix
-> @@ -20,15 +20,20 @@ let
+> diff --git a/pkgs/development/compilers/factor-lang/mk-factor-application.nix b/pkgs/development/compilers/factor-lang/mk-factor-application.nix
+> @@ -91,44 +108,47 @@ in
+> [...]
+>          mkdir -p "$out/lib/factor" "$TMPDIR/.cache"
+>          export XDG_CACHE_HOME="$TMPDIR/.cache"
 >  
->        inherit factor-unwrapped;
->  
-> -      factor-lang = callPackage ../development/compilers/factor-lang/wrapper.nix { };
-> +      factor-lang = callPackage ../development/compilers/factor-lang/wrapper.nix {
-> +        inherit (self) buildFactorApplication buildFactorVocab;
+> -        factor "${deployScript}" "./$vocabName" "$out/lib/factor"
+> -        cp "$TMPDIR/factor-temp"/*.image "$out/lib/factor/$vocabBaseName"
+> +        deploy_output=$(mktemp --suffix="output")
+> +        factor "${deployScript}" "./$vocabName" "$out/lib/factor" | tee "$deploy_output"
+> +        deploy_path=$(tail -n1 "$deploy_output")
 
-This was a bit back, but I feel like I tried that & something wasn’t working. I will look again tho…
+This makes sense too… maybe more sense 😂
