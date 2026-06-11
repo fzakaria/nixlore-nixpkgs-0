@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-24 -> 7.1.2-25
-Date: Thu, 11 Jun 2026 16:26:38 +0000
-Message-ID: <530675.c4682706926@nixpkgs.nixlore.dev>
-In-Reply-To: <530675@nixpkgs.nixlore.dev>
-References: <530675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] luaPackages.orgmode: disable flaky UI tests
+Date: Thu, 11 Jun 2026 16:28:23 +0000
+Message-ID: <530780.merged.1781195303@nixpkgs.nixlore.dev>
+In-Reply-To: <530780@nixpkgs.nixlore.dev>
+References: <530780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530675#issuecomment-4682706926
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530780
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #530782
+Merged into release-26.05 as c7f2f4ecf0f766c9e55eb0b3429cff0338fe9192.
