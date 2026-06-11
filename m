@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 149.0.7827.102 -> 149.0.7827.114
-Date: Thu, 11 Jun 2026 21:53:33 +0000
-Message-ID: <530869.c4685433863@nixpkgs.nixlore.dev>
-In-Reply-To: <530869@nixpkgs.nixlore.dev>
-References: <530869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] element-{web,desktop}: 1.12.18 -> 1.12.21
+Date: Thu, 11 Jun 2026 21:53:34 +0000
+Message-ID: <530754.c4685434016@nixpkgs.nixlore.dev>
+In-Reply-To: <530754@nixpkgs.nixlore.dev>
+References: <530754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530869#issuecomment-4685433863
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530754#issuecomment-4685434016
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,29 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 530869`
-Commit: `5dfd75b38fb929c10ba0d10d959c7f2622f9d149`
+Command: `nixpkgs-review pr 530754`
+Commit: `2699ef1f5af1e991cdd5c0734414369f9b7f6358`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :white_check_mark: 2 packages built:
 
-- google-chrome
-- netflix
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
+- element-desktop
+- element-web (element-web-unwrapped)
