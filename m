@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] minimal-bootstrap: trim static outputs
-Date: Thu, 11 Jun 2026 06:21:54 +0000
-Message-ID: <522894.merged.1781158914@nixpkgs.nixlore.dev>
-In-Reply-To: <522894@nixpkgs.nixlore.dev>
-References: <522894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x3270: 4.4ga6 -> 4.5ga5
+Date: Thu, 11 Jun 2026 14:43:07 +0000
+Message-ID: <522609.closed.1781188987@nixpkgs.nixlore.dev>
+In-Reply-To: <522609@nixpkgs.nixlore.dev>
+References: <522609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522894
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522609
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e3b810434b00e0e48a85a4737695da6630b4f99d.
+Closed without merging.
