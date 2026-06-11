@@ -1,16 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 7.0.11 -> 7.0.12
+Subject: [PATCH 1/1] linux_zen: 7.0.11 -> 7.0.12
 Date: Thu, 11 Jun 2026 14:55:20 +0000
-Message-ID: <530738.c4681888398@nixpkgs.nixlore.dev>
-In-Reply-To: <530738@nixpkgs.nixlore.dev>
-References: <530738@nixpkgs.nixlore.dev>
+Message-ID: <530761.patch.01733f7eff9f@nixpkgs.nixlore.dev>
+In-Reply-To: <530761@nixpkgs.nixlore.dev>
+References: <530761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530738#issuecomment-4681888398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530761/commits/01733f7eff9ffe882b57a3ceee12073f28b30c9d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #530761
+(cherry picked from commit 6c26c1e13d861c5a2767ea94cbd9002f4808e9b6)
+---
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 6102340485fc..aca3b795ba1e 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -18,7 +18,7 @@ in
+ buildLinux (
+   args
+   // rec {
+-    version = "7.0.11";
++    version = "7.0.12";
+     pname = "linux-zen";
+     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
+     isZen = true;
+@@ -27,7 +27,7 @@ buildLinux (
+       owner = "zen-kernel";
+       repo = "zen-kernel";
+       rev = "v${version}-${suffix}";
+-      sha256 = "03h6f1pa96xdszpxcnd846n5jgwqmc49gf9wbyq1gy8rlzpc59yr";
++      sha256 = "02fkkmmc28rw0kg02807jvv6k745zqfb9wg65dfd8sl298krp0fp";
+     };
+ 
+     # This is based on the following source:
