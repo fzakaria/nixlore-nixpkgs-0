@@ -1,15 +1,22 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "arcayr" <arcayr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_code-cursor_code-cursor-fhs_3.6_=E2=86=92_3?= =?utf-8?q?.7?=
-Date: Thu, 11 Jun 2026 00:20:59 +0000
-Message-ID: <530552.closed.1781137259@nixpkgs.nixlore.dev>
-In-Reply-To: <530552@nixpkgs.nixlore.dev>
-References: <530552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
+Date: Thu, 11 Jun 2026 00:26:08 +0000
+Message-ID: <530106.c4675999091@nixpkgs.nixlore.dev>
+In-Reply-To: <530106@nixpkgs.nixlore.dev>
+References: <530106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530552
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#issuecomment-4675999091
+X-GitHub-Login: arcayr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> > Actually sure looks like Plasma doesn't need it: [github.com/search?q=org%3AKDE%20pkexec&type=code](https://github.com/search?q=org%3AKDE%20pkexec&type=code)
+> > (but the installer image still does, to launch Calamares)
+> 
+> I found one tiny usage https://invent.kde.org/search?group_id=1568&project_id=2119&scope=blobs&search=pkexec but that doesn't seem that important.
+
+i believe this might actually wig out kinfocenter, or at least its memory monitor: https://invent.kde.org/plasma/kinfocenter/-/merge_requests/202
+
+so at least that might need a wrapper to function as people are used to.
