@@ -1,17 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deep-ep: add missing ninja build-system
-Date: Thu, 11 Jun 2026 06:51:49 +0000
-Message-ID: <530347.c4677953596@nixpkgs.nixlore.dev>
-In-Reply-To: <530347@nixpkgs.nixlore.dev>
-References: <530347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.46 -> 0.0.47
+Date: Thu, 11 Jun 2026 06:52:32 +0000
+Message-ID: <530515.r4474394410@nixpkgs.nixlore.dev>
+In-Reply-To: <530515@nixpkgs.nixlore.dev>
+References: <530515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530347#issuecomment-4677953596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530515#pullrequestreview-4474394410
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hmmm, `--pkgs=pkgsCuda --eval local` did not find it, must be a nixpkgs-review evaluator bug
+Approved.
 
-No, it fails to evaluate with the default set of `cudaCapabilities`, it only works with a narrower, more recent selection.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
