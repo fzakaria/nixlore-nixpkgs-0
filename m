@@ -1,36 +1,52 @@
-From: "Cass" <44643640+cxandru@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: add libxcb-util to FHS dependencies
-Date: Thu, 11 Jun 2026 15:58:27 +0000
-Message-ID: <530774.patch.7600c6efbd45@nixpkgs.nixlore.dev>
-In-Reply-To: <530774@nixpkgs.nixlore.dev>
-References: <530774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.14.21 -> 0.14.25
+Date: Thu, 11 Jun 2026 15:59:08 +0000
+Message-ID: <530732.c4682472031@nixpkgs.nixlore.dev>
+In-Reply-To: <530732@nixpkgs.nixlore.dev>
+References: <530732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530774/commits/7600c6efbd45a14872c77e91d7acc5b8d8cf780f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530732#issuecomment-4682472031
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #524832
+## `nixpkgs-review` result
 
-(cherry picked from commit b6b31116d8f6054f9771c9bc2f00d679ff2aade1)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530732`
+Commit: `8170f556a8e796518a927cf9e27b15ef1e14e5eb`
+
 ---
- pkgs/by-name/zo/zoom-us/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-index 916792aec826..75bdf2ed11c3 100644
---- a/pkgs/by-name/zo/zoom-us/package.nix
-+++ b/pkgs/by-name/zo/zoom-us/package.nix
-@@ -197,8 +197,9 @@ let
-       pkgs.libxrandr
-       pkgs.libxrender
-       pkgs.libxtst
--      pkgs.libxcb
-       pkgs.libxshmfence
-+      pkgs.libxcb
-+      pkgs.libxcb-util
-       pkgs.libxcb-cursor
-       pkgs.libxcb-image
-       pkgs.libxcb-keysyms
+  :white_check_mark: 2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist
