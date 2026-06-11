@@ -1,31 +1,52 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins: resolve github repository redirects
-Date: Thu, 11 Jun 2026 01:27:26 +0000
-Message-ID: <530559.patch.a1ebc5097710@nixpkgs.nixlore.dev>
-In-Reply-To: <530559@nixpkgs.nixlore.dev>
-References: <530559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] file: 5.47 -> 5.48
+Date: Thu, 11 Jun 2026 01:47:06 +0000
+Message-ID: <530560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530559/commits/a1ebc50977108fcf46e27287a1eacc00c54b1594
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530560
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The patches that were required for v5.47 are now part of the v5.48 release.
 
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index d4a7bfa86c94..d813e9230d58 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -64,7 +64,7 @@ https://github.com/dense-analysis/ale/,,
- https://github.com/vim-scripts/align/,,
- https://github.com/Vonr/align.nvim/,,
- https://github.com/goolord/alpha-nvim/,,
--https://github.com/sourcegraph/amp.nvim/,,
-+https://github.com/ampcode/amp.nvim/,,
- https://github.com/anuvyklack/animation.nvim/,,
- https://github.com/Olical/aniseed/,,
- https://github.com/pearofducks/ansible-vim/,,
+Changelog: <https://github.com/file/file/compare/FILE5_47...FILE5_48>
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530560
+base-commit: 78e362a4334176b48f2bcdcfe20187b39b623c51
