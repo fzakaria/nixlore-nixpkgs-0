@@ -1,15 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirrord: 3.213.0 -> 3.216.0
-Date: Thu, 11 Jun 2026 07:51:10 +0000
-Message-ID: <529903.c4678372791@nixpkgs.nixlore.dev>
-In-Reply-To: <529903@nixpkgs.nixlore.dev>
-References: <529903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Frida python add update script
+Date: Thu, 11 Jun 2026 07:54:31 +0000
+Message-ID: <529874.c4678396399@nixpkgs.nixlore.dev>
+In-Reply-To: <529874@nixpkgs.nixlore.dev>
+References: <529874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529903#issuecomment-4678372791
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529874#issuecomment-4678396399
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@s1341 if you have the time, a quick look at this would be appreciated. If you don't have time/energy/etc. I'll try to get someone else to review this :)
