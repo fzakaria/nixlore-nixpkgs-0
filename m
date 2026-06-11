@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.labgrid: 25.0.1 -> 26.0
-Date: Thu, 11 Jun 2026 06:28:36 +0000
-Message-ID: <530356.merged.1781159316@nixpkgs.nixlore.dev>
-In-Reply-To: <530356@nixpkgs.nixlore.dev>
-References: <530356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterjs-server: 0.8.0 -> 1.0.0
+Date: Thu, 11 Jun 2026 06:31:37 +0000
+Message-ID: <530447.merged.1781159497@nixpkgs.nixlore.dev>
+In-Reply-To: <530447@nixpkgs.nixlore.dev>
+References: <530447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530356
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530447
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf90adfb78b8207515c31eabef21e38839481f03.
+Merged into master as 812c9438bdd1f505bc50faff673d7fde57cf913e.
