@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Terry Garcia" <terry@terryg.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] simplex-chat-desktop: 6.5.2 -> 6.5.4
-Date: Thu, 11 Jun 2026 18:27:35 +0000
-Message-ID: <530816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simplex-chat-desktop: 6.5.2 -> 6.5.4
+Date: Thu, 11 Jun 2026 18:27:36 +0000
+Message-ID: <530816.patch.3e63427a335d@nixpkgs.nixlore.dev>
+In-Reply-To: <530816@nixpkgs.nixlore.dev>
+References: <530816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530816/commits/3e63427a335db2a1b15cbf0eb8d1d6b37c56ef75
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #530769.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3ccd28ab76675cf623d252767f37ed8ed5ec381a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530816
-base-commit: db28c69b089dae50c20d2c55ac1c72a65530d415
+ pkgs/by-name/si/simplex-chat-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
+index 1c707c969b25..08edd2d4d3bb 100644
+--- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
++++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
+@@ -7,16 +7,16 @@
+ 
+ let
+   pname = "simplex-chat-desktop";
+-  version = "6.5.2";
++  version = "6.5.4";
+ 
+   sources = {
+     "aarch64-linux" = fetchurl {
+       url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-aarch64.AppImage";
+-      hash = "sha256-VrPNKXgVO/9yvGqseOVkYKMFVqhtExL2PCJb6stn3ko=";
++      hash = "sha256-/tlCdCyy7FRlDMFWsx1S4JbIJqombk23LPum/tH6psU=";
+     };
+     "x86_64-linux" = fetchurl {
+       url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
+-      hash = "sha256-caRL09PKJ33XHRReZ5qSpfgKH0wpJxGSHXfA83sz5UE=";
++      hash = "sha256-iQdy8nxakCv0XxpN04W50X3OWibcMn1ZnT+qYvkyfXg=";
+     };
+   };
+ 
