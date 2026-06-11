@@ -1,23 +1,27 @@
-From: "Alexey-T" <Alexey-T@users.noreply.github.com>
+From: "eetwas" <eetwas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_cudatext:_1.202.1_=E2=86=92_1.234.4.0?=
-Date: Wed, 10 Jun 2026 08:15:47 +0000
-Message-ID: <508925.c4668052272@nixpkgs.nixlore.dev>
-In-Reply-To: <508925@nixpkgs.nixlore.dev>
-References: <508925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog-7.0: init at 7.0.6, opensearch-2: reinit at 2.19.5
+Date: Thu, 11 Jun 2026 15:09:47 +0000
+Message-ID: <508573.rc3397032289@nixpkgs.nixlore.dev>
+In-Reply-To: <508573.rc3327134268@nixpkgs.nixlore.dev>
+References: <508573@nixpkgs.nixlore.dev> <508573.rc3327134268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508925#issuecomment-4668052272
-X-GitHub-Login: Alexey-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508573#discussion_r3397032289
+X-GitHub-Login: eetwas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will be better if you rename packages
+> diff --git a/pkgs/by-name/op/opensearch-2/package.nix b/pkgs/by-name/op/opensearch-2/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  meta = {
+> +    description = "Open Source, Distributed, RESTful Search Engine";
+> +    homepage = "https://github.com/opensearch-project/OpenSearch";
+> +    license = lib.licenses.asl20;
+> +    maintainers = [ ];
 
-cudatext (cudatext-qt)
-cudatext-gtk
-
-to
-
-cudatext-qt5
-cudatext-gtk3 (i guess that 'gtk' means 'gtk3'?)
+I'd volunteer to maintain (or co-maintain) that, if there is no one else that wants to
