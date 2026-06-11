@@ -1,23 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdash: Remove
-Date: Thu, 11 Jun 2026 09:07:10 +0000
-Message-ID: <530643.r4475298063@nixpkgs.nixlore.dev>
-In-Reply-To: <530643@nixpkgs.nixlore.dev>
-References: <530643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bartender: 6.4.1 -> 6.5.2
+Date: Thu, 11 Jun 2026 09:08:04 +0000
+Message-ID: <530591.r4475303981@nixpkgs.nixlore.dev>
+In-Reply-To: <530591@nixpkgs.nixlore.dev>
+References: <530591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530643#pullrequestreview-4475298063
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530591#pullrequestreview-4475303981
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-- Diff LGTM
-- Verified that attempting to build `kdash` throws as expected
-- Verified that `nix-env -qaP -f . --show-trace` still passes
-
-Thanks! Let's wait for https://github.com/NixOS/nixpkgs/pull/530639 to get merged and then send it. :)
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
