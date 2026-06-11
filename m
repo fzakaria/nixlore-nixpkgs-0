@@ -1,15 +1,18 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: Adjust config to allow booting of installer ISO on ppc64
-Date: Wed, 10 Jun 2026 12:36:54 +0000
-Message-ID: <486572.merged.1781095014@nixpkgs.nixlore.dev>
-In-Reply-To: <486572@nixpkgs.nixlore.dev>
-References: <486572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcamera-qcam: 0.6.0 -> 0.7.0
+Date: Thu, 11 Jun 2026 00:04:50 +0000
+Message-ID: <486774.r4472553904@nixpkgs.nixlore.dev>
+In-Reply-To: <486774@nixpkgs.nixlore.dev>
+References: <486774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486572
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486774#pullrequestreview-4472553904
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c47d498673c0eb8efb14cb6cbc08342a0c0683f9.
+Changes requested.
+
+Claims to be updating libcamera-qcam but is actually updating the underlying libcamera (qcam is just an override)?
+Also, hasn't this update already been merged?
