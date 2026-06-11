@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] jasterix: init at 0.1.4
-Date: Thu, 11 Jun 2026 05:58:51 +0000
-Message-ID: <530045.merged.1781157531@nixpkgs.nixlore.dev>
-In-Reply-To: <530045@nixpkgs.nixlore.dev>
-References: <530045@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_remind:_06.02.06_=E2=86=92_06.02.07?=
+Date: Thu, 11 Jun 2026 09:46:15 +0000
+Message-ID: <530042.merged.1781171175@nixpkgs.nixlore.dev>
+In-Reply-To: <530042@nixpkgs.nixlore.dev>
+References: <530042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530045
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530042
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 59c134f3a359a2e017a9c6445109f7c1d3a7184d.
+Merged into master as 58416a86772220131ab50ac4e9e1eda832bc1067.
