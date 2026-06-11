@@ -1,19 +1,15 @@
-From: "zacharyarnaise" <zacharyarnaise@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ly: settings with typed options
-Date: Tue, 09 Jun 2026 11:03:54 +0000
-Message-ID: <469020.r4457946002@nixpkgs.nixlore.dev>
-In-Reply-To: <469020@nixpkgs.nixlore.dev>
-References: <469020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zmx: init at 0.0.2
+Date: Thu, 11 Jun 2026 02:55:13 +0000
+Message-ID: <468608.c4676761346@nixpkgs.nixlore.dev>
+In-Reply-To: <468608@nixpkgs.nixlore.dev>
+References: <468608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469020#pullrequestreview-4457946002
-X-GitHub-Login: zacharyarnaise
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468608#issuecomment-4676761346
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Awesome, tested on my machines and saw no issues!
-
-Reviewed-by: zacharyarnaise <zacharyarnaise@users.noreply.github.com>
+zmx just released a version with binaries in github releases so that is one possible route
