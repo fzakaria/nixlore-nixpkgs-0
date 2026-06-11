@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_remind:_06.02.06_=E2=86=92_06.02.07?=
-Date: Thu, 11 Jun 2026 09:46:15 +0000
-Message-ID: <530042.merged.1781171175@nixpkgs.nixlore.dev>
-In-Reply-To: <530042@nixpkgs.nixlore.dev>
-References: <530042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] docker: 29.5.2 -> 29.5.3
+Date: Thu, 11 Jun 2026 13:12:35 +0000
+Message-ID: <530036.c4680926914@nixpkgs.nixlore.dev>
+In-Reply-To: <530036@nixpkgs.nixlore.dev>
+References: <530036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530042
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530036#issuecomment-4680926914
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58416a86772220131ab50ac4e9e1eda832bc1067.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530036 --package nixosTests.docker`
+Commit: `4cafc3ba9b56b3a1e7d6032cb988370f44438715`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.docker
