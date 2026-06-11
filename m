@@ -1,27 +1,29 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-auditable: 0.7.2 -> 0.7.5
-Date: Thu, 11 Jun 2026 15:11:44 +0000
-Message-ID: <522350.rc3397046055@nixpkgs.nixlore.dev>
-In-Reply-To: <522350.rc3393630517@nixpkgs.nixlore.dev>
-References: <522350@nixpkgs.nixlore.dev> <522350.rc3393630517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iqmol: init at 3.2.2
+Date: Thu, 11 Jun 2026 18:13:03 +0000
+Message-ID: <522151.rc3398127765@nixpkgs.nixlore.dev>
+In-Reply-To: <522151.patch.3dc972d899e4@nixpkgs.nixlore.dev>
+References: <522151@nixpkgs.nixlore.dev> <522151.patch.3dc972d899e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522350#discussion_r3397046055
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522151#discussion_r3398127765
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-auditable/builder.nix b/pkgs/by-name/ca/cargo-auditable/builder.nix
-> @@ -16,11 +16,14 @@ lib.extendMkDerivation {
+> diff --git a/pkgs/by-name/iq/iqmol/package.nix b/pkgs/by-name/iq/iqmol/package.nix
+> @@ -0,0 +1,109 @@
 > [...]
-> +      passthru ? { },
->        ...
->      }:
->      {
->        inherit auditable pname;
->  
-> +      __structuredAttrs = true;
 > +
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A molecular builder and visualization package";
 
-It's not, but it also just migrates it to the preferred format.
+```suggestion
+    description = "Molecular builder and visualization package";
+```
