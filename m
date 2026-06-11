@@ -1,48 +1,19 @@
-From: "Soliprem" <Soliprem@users.noreply.github.com>
+From: "Soliprem" <franci.solidoro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] watt: init at 1.2.0
-Date: Thu, 11 Jun 2026 23:31:57 +0000
-Message-ID: <530887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] watt: init at 1.2.0
+Date: Thu, 11 Jun 2026 23:31:58 +0000
+Message-ID: <530887.patch.613af5863bae@nixpkgs.nixlore.dev>
+In-Reply-To: <530887@nixpkgs.nixlore.dev>
+References: <530887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530887/commits/613af5863bae910d5697b53a07da669ea091d561
 X-GitHub-Login: Soliprem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530887
-base-commit: 70334ac68055d7258f3a0caf9b6cd0e46a19e818
+[nixlore: this commit changes 52870 files, too many to show as a patch.]
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/613af5863bae910d5697b53a07da669ea091d561.patch
