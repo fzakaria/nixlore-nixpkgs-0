@@ -1,19 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file: 5.47 -> 5.48
-Date: Thu, 11 Jun 2026 08:26:31 +0000
-Message-ID: <530560.r4475009072@nixpkgs.nixlore.dev>
-In-Reply-To: <530560@nixpkgs.nixlore.dev>
-References: <530560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdash: fix source hash
+Date: Thu, 11 Jun 2026 08:28:28 +0000
+Message-ID: <530639.c4678650794@nixpkgs.nixlore.dev>
+In-Reply-To: <530639@nixpkgs.nixlore.dev>
+References: <530639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530560#pullrequestreview-4475009072
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530639#issuecomment-4678650794
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> But let's at least fix it on 26.05 (merge this and then backport?).
 
-LGTM. Will merge in a day or two if no objections rise.
+Agreed.
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+> It would probably also make sense to inform upstream about this. In my experience, many upstream projects are not aware of the issues that come with deleting/moving tags.
+
+Also agreed.
+
+I will file a deletion PR shortly and merge this beforehand.
