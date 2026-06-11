@@ -1,17 +1,21 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gob: init at 3.5.0
-Date: Thu, 11 Jun 2026 06:08:44 +0000
-Message-ID: <530438.r4474161302@nixpkgs.nixlore.dev>
-In-Reply-To: <530438@nixpkgs.nixlore.dev>
-References: <530438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.7.0 -> 1.7.1
+Date: Thu, 11 Jun 2026 06:13:37 +0000
+Message-ID: <530480.r4474187043@nixpkgs.nixlore.dev>
+In-Reply-To: <530480@nixpkgs.nixlore.dev>
+References: <530480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530438#pullrequestreview-4474161302
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530480#pullrequestreview-4474187043
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Packaging looks good straightforward for GO but I can't help but notice you didn't fill in the checklist does this build? Does it follow all the guidelines? Have you tested this package yourself? Please fill in the checklist and add a little information on what this is
+Changes look good.  Approved.
+
+Just to set expectations, I don't know when this is going to get merged because all the committers seem to be busy ([two](https://github.com/NixOS/nixpkgs/pull/528878) [other](https://github.com/NixOS/nixpkgs/pull/521402) tiny tuwunel PRs have been ready to merge for weeks).
+
+Reviewed-by: scvalex <scvalex@users.noreply.github.com>
