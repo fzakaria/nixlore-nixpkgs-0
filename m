@@ -1,52 +1,49 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] various: switch buildRustPackage packages to use finalAttrs
-Date: Thu, 11 Jun 2026 09:25:15 +0000
-Message-ID: <530666.patch.22e153b4b004@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] kdash: 0.6.2 -> 1.0.0
+Date: Thu, 11 Jun 2026 09:25:16 +0000
+Message-ID: <530666.patch.b630ba1a5d8b@nixpkgs.nixlore.dev>
 In-Reply-To: <530666@nixpkgs.nixlore.dev>
 References: <530666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530666/commits/22e153b4b004355a3634ad773115c42f5658eeb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530666/commits/b630ba1a5d8b372bb7abcf3631afd983de0d4077
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit applies d26a1a9e5e2a286f8a16f1abfbaf184e577febe3
-for only the kdash package.
-
-This was done manually since cherry-pick did not work without conflicts.
-
-Not-cherry-picked-because: Conflicts. Done manually for this package
+(cherry picked from commit 8c3f3ecded24dae6c6d95c3bfe796922b6a0d512)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
  pkgs/by-name/kd/kdash/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/kd/kdash/package.nix b/pkgs/by-name/kd/kdash/package.nix
-index ad2de8193f0b..f9cc5f64fa11 100644
+index f9cc5f64fa11..4a343d03851d 100644
 --- a/pkgs/by-name/kd/kdash/package.nix
 +++ b/pkgs/by-name/kd/kdash/package.nix
-@@ -9,14 +9,14 @@
-   libxcb-util,
- }:
+@@ -11,13 +11,13 @@
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
+ rustPlatform.buildRustPackage (finalAttrs: {
    pname = "kdash";
-   version = "0.6.2";
+-  version = "0.6.2";
++  version = "1.0.0";
  
    src = fetchFromGitHub {
      owner = "kdash-rs";
      repo = "kdash";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-fFpdWVoeWycnp/hRw2S+hYpnXYmCs+rLqcZdmSSMGwI=";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-fFpdWVoeWycnp/hRw2S+hYpnXYmCs+rLqcZdmSSMGwI=";
++    sha256 = "sha256-1ZG0u4k95tm+k/cvLIzWD/pvVrdP3+ivTqtKr3Pniqw=";
    };
  
-@@ -43,4 +43,4 @@ rustPlatform.buildRustPackage rec {
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ matthiasbeyer ];
-   };
--}
-+})
+   nativeBuildInputs = [
+@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # Fix for build failure with gcc15
+   env.NIX_CFLAGS_COMPILE = "-std=gnu17";
+ 
+-  cargoHash = "sha256-72DuM64wj8WW6soagodOFIeHvVn1CPpb1T3Y7GQYsbs=";
++  cargoHash = "sha256-zcvlR7BDkeTcwhGi2Fyz2VdfZH4+JOMRTIjIXkTAHOU=";
+ 
+   meta = {
+     description = "Simple and fast dashboard for Kubernetes";
