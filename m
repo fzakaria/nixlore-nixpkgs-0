@@ -1,22 +1,15 @@
-From: "arcayr" <arcayr@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
-Date: Thu, 11 Jun 2026 00:26:08 +0000
-Message-ID: <530106.c4675999091@nixpkgs.nixlore.dev>
-In-Reply-To: <530106@nixpkgs.nixlore.dev>
-References: <530106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] librsvg: 2.62.1 -> 2.62.3
+Date: Thu, 11 Jun 2026 00:28:59 +0000
+Message-ID: <530109.merged.1781137739@nixpkgs.nixlore.dev>
+In-Reply-To: <530109@nixpkgs.nixlore.dev>
+References: <530109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#issuecomment-4675999091
-X-GitHub-Login: arcayr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530109
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Actually sure looks like Plasma doesn't need it: [github.com/search?q=org%3AKDE%20pkexec&type=code](https://github.com/search?q=org%3AKDE%20pkexec&type=code)
-> > (but the installer image still does, to launch Calamares)
-> 
-> I found one tiny usage https://invent.kde.org/search?group_id=1568&project_id=2119&scope=blobs&search=pkexec but that doesn't seem that important.
-
-i believe this might actually wig out kinfocenter, or at least its memory monitor: https://invent.kde.org/plasma/kinfocenter/-/merge_requests/202
-
-so at least that might need a wrapper to function as people are used to.
+Merged into staging-26.05 as 476abdf45bbc4be485e9d8e10a403b264ff824aa.
