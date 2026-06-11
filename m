@@ -1,19 +1,28 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pipdeptree: 2.30.0 -> 3.1.0
-Date: Thu, 11 Jun 2026 02:26:30 +0000
-Message-ID: <530533.r4473211234@nixpkgs.nixlore.dev>
-In-Reply-To: <530533@nixpkgs.nixlore.dev>
-References: <530533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] python3Packages.nptyping: migrate to pyproject, enable __structuredAttrs, use finalAttrs
+Date: Thu, 11 Jun 2026 02:30:44 +0000
+Message-ID: <530526.c4676646924@nixpkgs.nixlore.dev>
+In-Reply-To: <530526@nixpkgs.nixlore.dev>
+References: <530526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530533#pullrequestreview-4473211234
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530526#issuecomment-4676646924
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Pandapip1 wants to merge this PR.
 
-You being the maintainer you'd know better than me but I tested and didn't see any issue and code is clean so LGTM
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Pandapip1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Reviewed-by: nick-linux8 <nick-linux8@users.noreply.github.com>
+:x: Pull Request could not be merged (#305350)
