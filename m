@@ -1,15 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.attrsets.mergeAttrsList: small arithmetic performance improvements
-Date: Thu, 11 Jun 2026 15:07:11 +0000
-Message-ID: <528677.merged.1781190431@nixpkgs.nixlore.dev>
-In-Reply-To: <528677@nixpkgs.nixlore.dev>
-References: <528677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.saxonche: 12.9.0 -> 13.0.0
+Date: Thu, 11 Jun 2026 16:27:17 +0000
+Message-ID: <528853.closed.1781195237@nixpkgs.nixlore.dev>
+In-Reply-To: <528853@nixpkgs.nixlore.dev>
+References: <528853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528677
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528853
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c0202028d54757aa4a442c35766124d884f722c.
+Closed without merging.
