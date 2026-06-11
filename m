@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.types-deprecated: 1.3.1.20251101 -> 1.3.1.20260520
-Date: Thu, 11 Jun 2026 11:08:08 +0000
-Message-ID: <530505.c4679894210@nixpkgs.nixlore.dev>
-In-Reply-To: <530505@nixpkgs.nixlore.dev>
-References: <530505@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocaml-r:_0.6.0_=E2=86=92_0.7.0?=
+Date: Thu, 11 Jun 2026 11:09:01 +0000
+Message-ID: <530217.rc3395354490@nixpkgs.nixlore.dev>
+In-Reply-To: <530217.rc3391840404@nixpkgs.nixlore.dev>
+References: <530217@nixpkgs.nixlore.dev> <530217.rc3391840404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530505#issuecomment-4679894210
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530217#discussion_r3395354490
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `fittrackee` failure will be addressed with [#444673](https://github.com/NixOS/nixpkgs/pull/444673).
+> diff --git a/pkgs/development/ocaml-modules/ocaml-r/default.nix b/pkgs/development/ocaml-modules/ocaml-r/default.nix
+> @@ -12,24 +12,22 @@
+> [...]
+> -  src = fetchFromGitHub {
+> -    owner = "pveber";
+> -    repo = "ocaml-r";
+> -    rev = "v${finalAttrs.version}";
+> -    sha256 = "sha256-jPyVMxjeh9+xu0dD1gelAxcOhxouKczyvzVoKZ5oSrs=";
+> +  src = fetchurl {
+> +    url = "https://github.com/pveber/ocaml-r/releases/download/v${finalAttrs.version}/ocaml-r-${finalAttrs.version}.tbz";
+> +    hash = "sha256-nbO36z/bSMb2vQjW5A9O2hjuF2RVzefFN53l/u3KF+o=";
+
+Yes. It breaks the output of `ocamlfind query -format '%v' ocaml-r`.
