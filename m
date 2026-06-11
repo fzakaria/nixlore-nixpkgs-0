@@ -1,15 +1,17 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "lpulley" <lpulley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] netbox_4_6: init at 4.6.8
-Date: Thu, 11 Jun 2026 15:20:02 +0000
-Message-ID: <530025.c4682124138@nixpkgs.nixlore.dev>
-In-Reply-To: <530025@nixpkgs.nixlore.dev>
-References: <530025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.18.1 -> 0.19.0
+Date: Thu, 11 Jun 2026 15:24:27 +0000
+Message-ID: <530032.c4682164340@nixpkgs.nixlore.dev>
+In-Reply-To: <530032@nixpkgs.nixlore.dev>
+References: <530032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025#issuecomment-4682124138
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530032#issuecomment-4682164340
+X-GitHub-Login: lpulley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh and I just noticed, please remove changes in pkgs/top-level/python-packages.nix. We moved to a package set recently and the netbox plugin entries in python3Packages are deprecated and will be removed soon.
+> Please include something like that in the commit updating restic.
+
+Done! The passthrough tests pass now.
