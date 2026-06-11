@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.5.4 -> 1.6.3
-Date: Thu, 11 Jun 2026 07:45:04 +0000
-Message-ID: <530498.merged.1781163904@nixpkgs.nixlore.dev>
-In-Reply-To: <530498@nixpkgs.nixlore.dev>
-References: <530498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [Backport release-26.05] zenoh: 1.4.0 -> 1.9.0
+Date: Thu, 11 Jun 2026 07:59:12 +0000
+Message-ID: <530057.merged.1781164752@nixpkgs.nixlore.dev>
+In-Reply-To: <530057@nixpkgs.nixlore.dev>
+References: <530057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530498
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530057
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01d1e086f6b1ea59d70c887e90b16de66188d955.
+Merged into release-26.05 as 6c8827d7b5f3528a992b04194d5109b982f234c4.
