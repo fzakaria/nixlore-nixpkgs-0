@@ -1,17 +1,19 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hooksmith: init at 1.13.0
-Date: Thu, 11 Jun 2026 06:26:27 +0000
-Message-ID: <530437.r4474252024@nixpkgs.nixlore.dev>
-In-Reply-To: <530437@nixpkgs.nixlore.dev>
-References: <530437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterjs-server: 0.8.0 -> 1.0.0
+Date: Thu, 11 Jun 2026 06:26:34 +0000
+Message-ID: <530447.r4474252557@nixpkgs.nixlore.dev>
+In-Reply-To: <530447@nixpkgs.nixlore.dev>
+References: <530447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530437#pullrequestreview-4474252024
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530447#pullrequestreview-4474252557
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Package code looks correct but again PR template not filled out has this been built and tested to work? Please fill out the template and we can do a review
+tested successfully with my matter setup
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
