@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.azure-common: migrate to pyproject
-Date: Wed, 10 Jun 2026 23:37:19 +0000
-Message-ID: <527632.merged.1781134639@nixpkgs.nixlore.dev>
-In-Reply-To: <527632@nixpkgs.nixlore.dev>
-References: <527632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gp{auth,client}: 2.5.1 -> 2.5.4
+Date: Thu, 11 Jun 2026 06:33:45 +0000
+Message-ID: <527790.merged.1781159625@nixpkgs.nixlore.dev>
+In-Reply-To: <527790@nixpkgs.nixlore.dev>
+References: <527790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527632
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527790
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa20bb664b474f5cf7cacfd33e20b9f1c8efdcbe.
+Merged into master as 315a58c7aa3985328b4a13549fdf145962a3b961.
