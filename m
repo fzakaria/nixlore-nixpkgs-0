@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxlint: 1.68.0 -> 1.69.0
-Date: Thu, 11 Jun 2026 22:19:28 +0000
-Message-ID: <530793.c4685586776@nixpkgs.nixlore.dev>
-In-Reply-To: <530793@nixpkgs.nixlore.dev>
-References: <530793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.55.0 -> 1.56.0
+Date: Thu, 11 Jun 2026 22:19:29 +0000
+Message-ID: <530848.c4685586928@nixpkgs.nixlore.dev>
+In-Reply-To: <530848@nixpkgs.nixlore.dev>
+References: <530848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530793#issuecomment-4685586776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530848#issuecomment-4685586928
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
