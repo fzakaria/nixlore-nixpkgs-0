@@ -1,60 +1,91 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3Packages.mace-torch: init at 0.3.16
-Date: Thu, 11 Jun 2026 14:45:26 +0000
-Message-ID: <530757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.opt-einsum-fx: init at 0.1.4
+Date: Thu, 11 Jun 2026 14:45:27 +0000
+Message-ID: <530757.patch.89cf57284e70@nixpkgs.nixlore.dev>
+In-Reply-To: <530757@nixpkgs.nixlore.dev>
+References: <530757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530757/commits/89cf57284e70900200272b3bb3c91c1db160a97b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [mace-torch](https://github.com/acesuit/mace), fast and accurate machine learning interatomic potentials with higher order equivariant message passing.
-
-- **python3Packages.opt-einsum-fx: init at 0.1.4**
-- **python3Packages.e3nn: init at 0.6.0**
-- **python3Packages.pytest-subtests: init at 0.15.0**
-- **python3Packages.matscipy: init at 1.2.0**
-- **python3Packages.torch-ema: init at 0.3.0**
-- **python3Packages.python-hostlist: init at 2.3.0**
-- **python3Packages.mace-torch: init at 0.3.16**
-
 ---
+ .../python-modules/opt-einsum-fx/default.nix  | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opt-einsum-fx/default.nix
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/530757
-base-commit: c5d92ed8f9ac67678963cdbbed1ba9e7da0e8cb7
+diff --git a/pkgs/development/python-modules/opt-einsum-fx/default.nix b/pkgs/development/python-modules/opt-einsum-fx/default.nix
+new file mode 100644
+index 000000000000..d183970cc557
+--- /dev/null
++++ b/pkgs/development/python-modules/opt-einsum-fx/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  opt-einsum,
++  torch,
++
++  # tests
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "opt-einsum-fx";
++  version = "0.1.4";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Linux-cpp-lisp";
++    repo = "opt_einsum_fx";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-HamDghqmdX4Q+4zXQvCly588p3TaYFCSnzgEKLVMXSo=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    opt-einsum
++    torch
++  ];
++
++  pythonImportsCheck = [ "opt_einsum_fx" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "Einsum optimization using opt_einsum and PyTorch FX graph rewriting";
++    homepage = "https://github.com/Linux-cpp-lisp/opt_einsum_fx";
++    changelog = "https://github.com/Linux-cpp-lisp/opt_einsum_fx/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cb255c8fb62c..da7abac6b097 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12052,6 +12052,8 @@ self: super: with self; {
+ 
+   opt-einsum = callPackage ../development/python-modules/opt-einsum { };
+ 
++  opt-einsum-fx = callPackage ../development/python-modules/opt-einsum-fx { };
++
+   optax = callPackage ../development/python-modules/optax { };
+ 
+   optiland = callPackage ../development/python-modules/optiland { };
