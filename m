@@ -1,28 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
-Date: Thu, 11 Jun 2026 09:59:12 +0000
-Message-ID: <530106.c4679374812@nixpkgs.nixlore.dev>
-In-Reply-To: <530106@nixpkgs.nixlore.dev>
-References: <530106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.7.0 -> 1.7.1
+Date: Thu, 11 Jun 2026 10:02:17 +0000
+Message-ID: <530480.c4679398707@nixpkgs.nixlore.dev>
+In-Reply-To: <530480@nixpkgs.nixlore.dev>
+References: <530480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#issuecomment-4679374812
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530480#issuecomment-4679398707
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `nixosTests.gnome`
-- [x] `nixosTests.rtkit`
-- [x] `nixosTests.networking`
-- [x] `nixosTests.lomiri` ~~consistently times out at polkit agent things~~ (replaced pkexec with run0)
-- [ ] `nixosTests.nixos-rebuild-target-host`: ~~**FAILS**, worked in https://github.com/NixOS/nixpkgs/pull/512018. Seems *something* broke here.~~ regressed in https://github.com/NixOS/nixpkgs/pull/518544
-- [x] `nixosTests.switchTest`
-- [x] `nixosTests.udisks2`
-- [ ] `nixosTests.pam-u2f-polkit`: failed, broken qemu overrides
-- [x] `nixosTests.startx`
-- [x] `nixosTests.cosmic` ~~login somehow times out, not sure what is wrong~~
-- [x] `nixosTests.tuned`
-- [x] `nixosTests.xfce`
-- [x] `nixosTests.cinnamon`
-- [x] `nixosTests.plasma6`
+> Alright! I think this change could also be backported just as #525790 was?
+
+Yep.  I've added the tag now.
