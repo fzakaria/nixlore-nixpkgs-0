@@ -1,85 +1,33 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mumble, murmur, mumble_overlay: migrate to pkgs/by-name
-Date: Thu, 11 Jun 2026 00:41:10 +0000
-Message-ID: <530537.c4676095008@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2026 00:46:13 +0000
+Message-ID: <530537.c4676130485@nixpkgs.nixlore.dev>
 In-Reply-To: <530537@nixpkgs.nixlore.dev>
 References: <530537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530537#issuecomment-4676095008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530537#issuecomment-4676130485
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+quake3arena error unrelated:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`19a7901`](https://github.com/Defelo/nixpkgs-review-gha/commit/19a79016d8320d672b290ee46185540067f241e8))
-
-Command: `nixpkgs-review pr 530537`
-Commit: [`dfdc5cbc3c9a2081965922b761c453d2f44c54f0`](https://github.com/NixOS/nixpkgs/commit/dfdc5cbc3c9a2081965922b761c453d2f44c54f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dfdc5cbc3c9a2081965922b761c453d2f44c54f0..pull/530537/head))
-Merge: [`f6ec869d7966c47007008b614978644b92341963`](https://github.com/NixOS/nixpkgs/commit/f6ec869d7966c47007008b614978644b92341963)
-
-Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/27315363287/attempts/1
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :x: 2 packages failed to build:
-
-- quake3arena
-- quake3arena-hires
-
-  :white_check_mark: 8 packages built:
-
-- ioq3-scion
-- ioquake3
-- mumble
-- mumble_overlay
-- murmur
-- quake3demo
-- quake3demo-hires
-- wahay
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :x: 2 packages failed to build:
-
-- quake3arena
-- quake3arena-hires
-
-  :white_check_mark: 7 packages built:
-
-- ioq3-scion
-- ioquake3
-- mumble
-- murmur
-- quake3demo
-- quake3demo-hires
-- wahay
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :x: 2 packages failed to build:
-
-- quake3arena
-- quake3arena-hires
-
-  :white_check_mark: 4 packages built:
-
-- ioquake3
-- mumble
-- quake3demo
-- quake3demo-hires
+       > Quake 3 Arena requires the original pak0.pk3 file, from any legal source of the game.
+       >
+       > This could be an old CD-ROM you have lying around or you can try to buy the game.
+       >
+       > To my knowledge the Steam Quake-Collection-Package, is about the last legal way to get it.
+       >
+       > Please note, there are plenty of versions of this file online like:
+       >
+       > - https://github.com/nrempel/q3-server/raw/master/baseq3/pak0.pk3
+       > - https://archive.org/details/quake-3-arena
+       >
+       > However, none of these have the blessing of ID-Software and thus do not qualify.
+       >
+       > Once you download a version or checked your old CD-ROM, locate the pak0.pk3 file
+       > inside the baseq3 folder and then run the following command on it:
+       >
+       > nix-prefetch-url file:///path/to/baseq3/pak0.pk3
