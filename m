@@ -1,15 +1,15 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PR-Discussion: mass adoption by nick-linux8
-Date: Thu, 11 Jun 2026 20:45:05 +0000
-Message-ID: <530839.c4684904063@nixpkgs.nixlore.dev>
-In-Reply-To: <530839@nixpkgs.nixlore.dev>
-References: <530839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tera-cli: 0.5.0 -> 0.5.1
+Date: Thu, 11 Jun 2026 20:46:05 +0000
+Message-ID: <530595.merged.1781210765@nixpkgs.nixlore.dev>
+In-Reply-To: <530595@nixpkgs.nixlore.dev>
+References: <530595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530839#issuecomment-4684904063
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530595
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Went through the X related PRs :)
+Merged into master as 8279777758f0a6341de5f70cdd5461a71cee778d.
