@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lstk: 0.10.0 -> 0.11.0
-Date: Thu, 11 Jun 2026 12:24:21 +0000
-Message-ID: <530535.merged.1781180661@nixpkgs.nixlore.dev>
-In-Reply-To: <530535@nixpkgs.nixlore.dev>
-References: <530535@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocaml-r:_0.6.0_=E2=86=92_0.7.0?=
+Date: Thu, 11 Jun 2026 12:56:49 +0000
+Message-ID: <530217.r4476882072@nixpkgs.nixlore.dev>
+In-Reply-To: <530217@nixpkgs.nixlore.dev>
+References: <530217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530535
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530217#pullrequestreview-4476882072
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82326ecc5f545fd7711fdbbac24694d3b49ebc80.
+Approved.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>
