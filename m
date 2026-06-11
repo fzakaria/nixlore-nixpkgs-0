@@ -1,12 +1,12 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngtcp2: 1.22.1 -> 1.23.0
-Date: Thu, 11 Jun 2026 15:18:59 +0000
-Message-ID: <526384.r4478149980@nixpkgs.nixlore.dev>
-In-Reply-To: <526384@nixpkgs.nixlore.dev>
-References: <526384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp3: 1.15.0 -> 1.16.0
+Date: Thu, 11 Jun 2026 15:19:47 +0000
+Message-ID: <526379.r4478157035@nixpkgs.nixlore.dev>
+In-Reply-To: <526379@nixpkgs.nixlore.dev>
+References: <526379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526384#pullrequestreview-4478149980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526379#pullrequestreview-4478157035
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
