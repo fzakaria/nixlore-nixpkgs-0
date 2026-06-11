@@ -1,17 +1,19 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.5.4 -> 1.6.3
-Date: Thu, 11 Jun 2026 07:39:55 +0000
-Message-ID: <530498.r4474687262@nixpkgs.nixlore.dev>
-In-Reply-To: <530498@nixpkgs.nixlore.dev>
-References: <530498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] COSMIC stable 1.0.16
+Date: Thu, 11 Jun 2026 07:40:10 +0000
+Message-ID: <530443.c4678284641@nixpkgs.nixlore.dev>
+In-Reply-To: <530443@nixpkgs.nixlore.dev>
+References: <530443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530498#pullrequestreview-4474687262
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530443#issuecomment-4678284641
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > I forgot #501979 was merged in `staging`, not `master`. I've addressed that in the latest force push. Sorry about that.
+> 
+> if this is merged now, will we have a conflict once staging-next makes it to master?
 
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+No conflicts nor build issues will rise when commits from both PRs will eventually land in the master branch.
