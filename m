@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LinuxHeki" <LinuxHeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.43 -> 0.1.44
-Date: Thu, 11 Jun 2026 20:49:03 +0000
-Message-ID: <530841.c4684933331@nixpkgs.nixlore.dev>
-In-Reply-To: <530841@nixpkgs.nixlore.dev>
-References: <530841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-cli: 0.14.3 -> 0.14.5
+Date: Thu, 11 Jun 2026 20:49:13 +0000
+Message-ID: <530853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530841#issuecomment-4684933331
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530853
+X-GitHub-Login: LinuxHeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #530852
+Signal updated some API that broke signal-cli. It's fixed in the latest version.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530853
+base-commit: 00e4eb97c883f352e6bf1d69bcfc0f0f3c15ff9a
