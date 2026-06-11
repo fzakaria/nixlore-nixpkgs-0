@@ -1,51 +1,49 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gp-saml-gui: migrate to pyproject; use finalAttrs
-Date: Thu, 11 Jun 2026 09:27:58 +0000
-Message-ID: <530652.c4679123178@nixpkgs.nixlore.dev>
-In-Reply-To: <530652@nixpkgs.nixlore.dev>
-References: <530652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xwpe: init at 1.6.3
+Date: Thu, 11 Jun 2026 09:28:42 +0000
+Message-ID: <530667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530652#issuecomment-4679123178
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530667
+X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Add [xwpe](https://codeberg.org/mendezr/xwpe) which is a IDE for unix terminal and X11.
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 530652`
-Commit: [`8bd541bff318f7c9d983bda68d1da9d4582ae8f1`](https://github.com/NixOS/nixpkgs/commit/8bd541bff318f7c9d983bda68d1da9d4582ae8f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8bd541bff318f7c9d983bda68d1da9d4582ae8f1..pull/530652/head))
-Merge: [`4ccada2a2ad1e5a79c8e9ea24aa5955f0c66ed56`](https://github.com/NixOS/nixpkgs/commit/4ccada2a2ad1e5a79c8e9ea24aa5955f0c66ed56)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/27336829383/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gp-saml-gui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gp-saml-gui
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gp-saml-gui
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gp-saml-gui
+GitHub: https://github.com/NixOS/nixpkgs/pull/530667
+base-commit: a87cd6392cfa2c2052a153bf0e648c9ca64cddad
