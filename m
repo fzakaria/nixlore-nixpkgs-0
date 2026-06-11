@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.roadlib: 1.6.0 -> 1.7.0, python3Packages.roadrecon: 1.7.4 -> 2.0.0, python3Packages.roadtx: 1.21.1 -> 1.22.0, python3Packages.selenium-wire-roadtx: init at 0-unstable-2026-05-20
-Date: Thu, 11 Jun 2026 21:11:37 +0000
-Message-ID: <530745.merged.1781212297@nixpkgs.nixlore.dev>
-In-Reply-To: <530745@nixpkgs.nixlore.dev>
-References: <530745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.copilot-cmp: patch deprecated function call
+Date: Thu, 11 Jun 2026 21:12:54 +0000
+Message-ID: <530820.merged.1781212374@nixpkgs.nixlore.dev>
+In-Reply-To: <530820@nixpkgs.nixlore.dev>
+References: <530820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530745
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530820
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd37b33386129f3f803c591995239f26bda7e1a8.
+Merged into master as 90adbfd087a37cbd9b3cb2bea620f953a2d792c0.
