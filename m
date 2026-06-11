@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.orgmode: disable flaky UI tests
-Date: Thu, 11 Jun 2026 15:55:05 +0000
-Message-ID: <530767.merged.1781193305@nixpkgs.nixlore.dev>
-In-Reply-To: <530767@nixpkgs.nixlore.dev>
-References: <530767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: disable git background maintenance during clean_git
+Date: Thu, 11 Jun 2026 15:56:00 +0000
+Message-ID: <530594.r4478421478@nixpkgs.nixlore.dev>
+In-Reply-To: <530594@nixpkgs.nixlore.dev>
+References: <530594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530767
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530594#pullrequestreview-4478421478
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13dd7bfec90820b4893d919d9990eb35b33aa217.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
