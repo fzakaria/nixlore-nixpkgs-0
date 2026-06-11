@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: clarify how 26.05's wpa_supplicant changes affect the ctrl_interface
-Date: Thu, 11 Jun 2026 10:53:32 +0000
-Message-ID: <529993.c4679785030@nixpkgs.nixlore.dev>
-In-Reply-To: <529993@nixpkgs.nixlore.dev>
-References: <529993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.hxd: 0.4.0 -> 0.5.0
+Date: Thu, 11 Jun 2026 13:16:51 +0000
+Message-ID: <529742.merged.1781183811@nixpkgs.nixlore.dev>
+In-Reply-To: <529742@nixpkgs.nixlore.dev>
+References: <529742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529993#issuecomment-4679785030
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529742
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Merged into master as a072f09c3060aae6a14b7012d34203f59d4e85ca.
