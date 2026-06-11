@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] jasterix: init at 0.1.4
-Date: Thu, 11 Jun 2026 05:48:18 +0000
-Message-ID: <530045.c4677584373@nixpkgs.nixlore.dev>
-In-Reply-To: <530045@nixpkgs.nixlore.dev>
-References: <530045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jasterix: init at 0.1.4
+Date: Thu, 11 Jun 2026 05:48:20 +0000
+Message-ID: <530046.c4677584560@nixpkgs.nixlore.dev>
+In-Reply-To: <530046@nixpkgs.nixlore.dev>
+References: <530046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530045#issuecomment-4677584373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530046#issuecomment-4677584560
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: vog is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: vog is a maintainer of all touched packages on the release-25.11 branch.
+- :x: vog is a maintainer of all touched packages on the release-26.05 branch.
 
 :x: Pull Request could not be merged (#305350)
