@@ -1,22 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cargo-auditable: 0.7.2 -> 0.7.5
-Date: Thu, 11 Jun 2026 11:31:45 +0000
-Message-ID: <522350.r4476250503@nixpkgs.nixlore.dev>
-In-Reply-To: <522350@nixpkgs.nixlore.dev>
-References: <522350@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2026 15:11:44 +0000
+Message-ID: <522350.rc3397046055@nixpkgs.nixlore.dev>
+In-Reply-To: <522350.rc3393630517@nixpkgs.nixlore.dev>
+References: <522350@nixpkgs.nixlore.dev> <522350.rc3393630517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522350#pullrequestreview-4476250503
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522350#discussion_r3397046055
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ca/cargo-auditable/builder.nix b/pkgs/by-name/ca/cargo-auditable/builder.nix
+> @@ -16,11 +16,14 @@ lib.extendMkDerivation {
+> [...]
+> +      passthru ? { },
+>        ...
+>      }:
+>      {
+>        inherit auditable pname;
+>  
+> +      __structuredAttrs = true;
+> +
 
-changelog: https://github.com/rust-secure-code/cargo-auditable/blob/v0.7.5/cargo-auditable/CHANGELOG.md
-diff: https://github.com/rust-secure-code/cargo-auditable/compare/v0.7.2...v0.7.5
-
-Built on `x86_64-linux`, `aarch64-linux` and `x86_64-darwin`. Built a few dependencies. Update itself LGTM.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+It's not, but it also just migrates it to the preferred format.
