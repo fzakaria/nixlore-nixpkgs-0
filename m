@@ -1,19 +1,15 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zen-browser: init at 1.19.5b
-Date: Thu, 11 Jun 2026 16:04:35 +0000
-Message-ID: <530731.c4682516809@nixpkgs.nixlore.dev>
-In-Reply-To: <530731@nixpkgs.nixlore.dev>
-References: <530731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.14.21 -> 0.14.25
+Date: Thu, 11 Jun 2026 16:05:05 +0000
+Message-ID: <530732.merged.1781193905@nixpkgs.nixlore.dev>
+In-Reply-To: <530732@nixpkgs.nixlore.dev>
+References: <530732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530731#issuecomment-4682516809
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530732
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy)
-
-You need to check that
-
-Also I think there should be less commits for this (one per package + one for adding yourself to the nixpkgs' maintainers list)
+Merged into master as 6d9bcb01887dc2d048fb47e4c12f424cf256885f.
