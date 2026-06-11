@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] xen: patch with XSAs 490 through 494
-Date: Thu, 11 Jun 2026 13:12:33 +0000
-Message-ID: <530399.merged.1781183553@nixpkgs.nixlore.dev>
-In-Reply-To: <530399@nixpkgs.nixlore.dev>
-References: <530399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emmet-language-server: migrate to pnpm_11, add test, refactor
+Date: Thu, 11 Jun 2026 13:19:28 +0000
+Message-ID: <530542.merged.1781183968@nixpkgs.nixlore.dev>
+In-Reply-To: <530542@nixpkgs.nixlore.dev>
+References: <530542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530399
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530542
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as decd98af6083818e1e31dcfe8cf25a63192b025d.
+Merged into master as 63bf5f918aace679a9f9aa9a1b5ed0fcd9d1f8c4.
