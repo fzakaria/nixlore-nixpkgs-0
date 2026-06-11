@@ -1,19 +1,29 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwdata: 0.406 -> 0.408
-Date: Thu, 11 Jun 2026 06:10:22 +0000
-Message-ID: <530606.r4474168769@nixpkgs.nixlore.dev>
-In-Reply-To: <530606@nixpkgs.nixlore.dev>
-References: <530606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quesoglc: fix build by disabling system glew
+Date: Thu, 11 Jun 2026 06:12:43 +0000
+Message-ID: <530605.c4677718502@nixpkgs.nixlore.dev>
+In-Reply-To: <530605@nixpkgs.nixlore.dev>
+References: <530605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530606#pullrequestreview-4474168769
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530605#issuecomment-4677718502
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-The PR's base branch is set to `master`, but this PR causes 18947 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530605`
+Commit: `eaa6948c8f4cb0a98af1b859ec98bd41264b717f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- chromium-bsu
+- methane
+- quesoglc
