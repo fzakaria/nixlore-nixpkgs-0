@@ -1,38 +1,24 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hwdata: 0.406 -> 0.408
-Date: Thu, 11 Jun 2026 06:35:51 +0000
-Message-ID: <530613.patch.55199b0bb1cc@nixpkgs.nixlore.dev>
-In-Reply-To: <530613@nixpkgs.nixlore.dev>
-References: <530613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] prosody: 13.0.3 -> 13.0.6
+Date: Thu, 11 Jun 2026 06:36:06 +0000
+Message-ID: <530614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530613/commits/55199b0bb1cc0e1959002da688529970b9619e62
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530614
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hw/hwdata/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #524955.
 
-diff --git a/pkgs/by-name/hw/hwdata/package.nix b/pkgs/by-name/hw/hwdata/package.nix
-index 0678443277a9..0fc7c9022a62 100644
---- a/pkgs/by-name/hw/hwdata/package.nix
-+++ b/pkgs/by-name/hw/hwdata/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hwdata";
--  version = "0.406";
-+  version = "0.408";
- 
-   src = fetchFromGitHub {
-     owner = "vcrhonek";
-     repo = "hwdata";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-6GXXkDzunbtea+MmmWV2gpHgCgdGi75U+TV9H/6Emtk=";
-+    hash = "sha256-fgKOvVGAdB3uBFuKfGPFfF9wQEdLtnlMdQrLNIr3teo=";
-   };
- 
-   doCheck = false; # this does build machine-specific checks (e.g. enumerates PCI bus)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530614
+base-commit: bec07d8d936c6aca34379197647282fc219e0e49
