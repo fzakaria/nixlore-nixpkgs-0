@@ -1,65 +1,34 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vmTools: point in-VM module loading at kernelModules too
-Date: Thu, 11 Jun 2026 15:24:20 +0000
-Message-ID: <530764.patch.e741e9834601@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] doc/rl-2611: mention vmTools `img` -> `kernelImage` rename and `kernelModules`
+Date: Thu, 11 Jun 2026 15:24:21 +0000
+Message-ID: <530764.patch.e3b9f1e866ed@nixpkgs.nixlore.dev>
 In-Reply-To: <530764@nixpkgs.nixlore.dev>
 References: <530764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530764/commits/e741e983460195b9e3815a2d24c95c4cd4d16666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530764/commits/e3b9f1e866edc0d8108a041f111acb45ace8e518
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous commit split the module tree out of `kernel` into a new
-`kernelModules` argument, but only updated the initrd modules closure.
-Two other places still referenced `kernel` for modules:
-
-* `MODULE_DIR` in stage2Init, which backs both the kernel automatic
-  module loader (/proc/sys/kernel/modprobe) and any explicit modprobe
-  run inside the VM;
-* the `/lib` symlinks in extractFs and extractMTDfs.
-
-Before the split these pointed at the aggregated tree whenever callers
-overrode `kernel` with one, so e.g. `modprobe zfs` inside the VM found
-the out-of-tree module. Verified by running modprobe of a module
-present only in `kernelModules` inside runInLinuxVM: it fails with
-"FATAL: Module zfs not found" before this change and succeeds after.
-
 Assisted-by: Claude Code (claude-fable-5)
 ---
- pkgs/build-support/vm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ doc/release-notes/rl-2611.section.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index ad2e50b1a7b7..b508dba83f33 100644
---- a/pkgs/build-support/vm/default.nix
-+++ b/pkgs/build-support/vm/default.nix
-@@ -235,7 +235,7 @@ let
-     fi
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 20aa808653cd..6e038b1bc223 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -26,6 +26,10 @@
+   - `linux-kernel.DTB` is available as the `buildDTBs` parameter and passthru attribute on the kernel builders.
+   - `linux-kernel.{autoModules,preferBuiltin,extraConfig}` were already available as kernel builder parameters.
  
-     # Set up automatic kernel module loading.
--    export MODULE_DIR=${lib.getOutput "modules" kernel}/lib/modules/
-+    export MODULE_DIR=${lib.getOutput "modules" kernelModules}/lib/modules/
-     ${coreutils}/bin/cat <<EOF > /run/modprobe
-     #! ${bash}/bin/sh
-     export MODULE_DIR=$MODULE_DIR
-@@ -432,7 +432,7 @@ let
-         name = "extract-file";
-         buildInputs = [ util-linux ];
-         buildCommand = ''
--          ln -s ${kernel}/lib /lib
-+          ln -s ${kernelModules}/lib /lib
-           ${kmod}/bin/modprobe loop
-           ${kmod}/bin/modprobe ext4
-           ${kmod}/bin/modprobe hfs
-@@ -464,7 +464,7 @@ let
-           mtdutils
-         ];
-         buildCommand = ''
--          ln -s ${kernel}/lib /lib
-+          ln -s ${kernelModules}/lib /lib
-           ${kmod}/bin/modprobe mtd
-           ${kmod}/bin/modprobe mtdram total_size=131072
-           ${kmod}/bin/modprobe mtdchar
++- The `img` argument of `vmTools` has been renamed to `kernelImage`, as it collided with the top-level `img` package.
++  Additionally, the kernel module tree used inside the VM has been split out of the `kernel` argument into a new `kernelModules` argument (defaulting to `kernel`).
++  Callers that overrode `kernel` with a module tree (e.g. from `pkgs.aggregateModules`) to make extra modules available must now pass it via `kernelModules` instead, keeping `kernel` pointing at a bootable kernel derivation.
++
+ - The ARMv5 Linux kernel build now uses a standard configuration and generates a standard compressed image instead of the deprecated legacy U‐Boot image format.
+   `lib.systems.{examples,platforms}.{sheevaplug,pogoplug4}` have been unified into `lib.systems.examples.armv5tel-multiplatform`.
+   Note that there is no official support for ARMv5 and it is not possible to build even a simple NixOS configuration out of the box.
