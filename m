@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.stringzilla: 4.6.1 -> 4.6.2
-Date: Thu, 11 Jun 2026 19:18:17 +0000
-Message-ID: <530826.patch.1906be824f0e@nixpkgs.nixlore.dev>
-In-Reply-To: <530826@nixpkgs.nixlore.dev>
-References: <530826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [25.11] atlantis: 0.37.1 -> 0.44.0
+Date: Thu, 11 Jun 2026 19:20:05 +0000
+Message-ID: <530818.c4684128051@nixpkgs.nixlore.dev>
+In-Reply-To: <530818@nixpkgs.nixlore.dev>
+References: <530818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530826/commits/1906be824f0e6590a26765f5c870882bd4447eea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530818#issuecomment-4684128051
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stringzilla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/stringzilla/default.nix b/pkgs/development/python-modules/stringzilla/default.nix
-index a1caba5b81f7..6aa6904c8b81 100644
---- a/pkgs/development/python-modules/stringzilla/default.nix
-+++ b/pkgs/development/python-modules/stringzilla/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "stringzilla";
--  version = "4.6.1";
-+  version = "4.6.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ashvardanian";
-     repo = "stringzilla";
-     tag = "v${version}";
--    hash = "sha256-yAxHOcxS4YYX0lvKwUExIBFBM5RDyFgeW9QA0WZBthA=";
-+    hash = "sha256-PAs5j+J3BH23Yk2K0tYvCmz7cTU4djePzUpjsCk8YZs=";
-   };
- 
-   build-system = [
+@AiyionPrime thanks! I had forgotten about that. Hopefully I did that right.
