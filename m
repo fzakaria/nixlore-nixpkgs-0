@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: J: fails to launch on x64
-Date: Thu, 11 Jun 2026 09:40:47 +0000
-Message-ID: <527824.c4679227835@nixpkgs.nixlore.dev>
-In-Reply-To: <527824@nixpkgs.nixlore.dev>
-References: <527824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] factor: deploy script reports its path (fixes 0.101 compat) + setting 0.101 as the default
+Date: Thu, 11 Jun 2026 09:56:47 +0000
+Message-ID: <527945.c4679355958@nixpkgs.nixlore.dev>
+In-Reply-To: <527945@nixpkgs.nixlore.dev>
+References: <527945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527824#issuecomment-4679227835
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527945#issuecomment-4679355958
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But if the original code you propose to patch did `-p` `-r` `-r`, this patch will do either only `-p` or only `-r` `-r`, won't it?
+@spacefrogg … thanks for finally having time for reviewing! I have a feeling that 0.102 will come as soon as the aarch64 is tested!
