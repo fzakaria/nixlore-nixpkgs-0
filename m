@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastremap: 1.19.0 -> 1.20.1
-Date: Thu, 11 Jun 2026 22:18:45 +0000
-Message-ID: <530875.patch.c208af5a1193@nixpkgs.nixlore.dev>
-In-Reply-To: <530875@nixpkgs.nixlore.dev>
-References: <530875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 1.68.0 -> 1.69.0
+Date: Thu, 11 Jun 2026 22:19:28 +0000
+Message-ID: <530793.c4685586776@nixpkgs.nixlore.dev>
+In-Reply-To: <530793@nixpkgs.nixlore.dev>
+References: <530793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530875/commits/c208af5a11935070c64a4b757635ecd60073ca87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530793#issuecomment-4685586776
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastremap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@iamanaws wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/fastremap/default.nix b/pkgs/development/python-modules/fastremap/default.nix
-index 0849db7dd601..bcb61f4c68e8 100644
---- a/pkgs/development/python-modules/fastremap/default.nix
-+++ b/pkgs/development/python-modules/fastremap/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "fastremap";
--  version = "1.19.0";
-+  version = "1.20.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "seung-lab";
-     repo = "fastremap";
-     tag = version;
--    hash = "sha256-fPDgCpCJrMomxr0dicM9NBqzH4s+/Ux37hTsnsGts2g=";
-+    hash = "sha256-ULxjG61AE7BiBh3cMRmxsQZmY8nTEo/Rcq40zwKvNiU=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
