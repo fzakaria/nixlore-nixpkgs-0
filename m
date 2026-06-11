@@ -1,40 +1,104 @@
-From: "blackheaven" <blackheaven@users.noreply.github.com>
+From: "Gautier DI FOLCO" <foss@difolco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] semble: init at 0.3.3
-Date: Thu, 11 Jun 2026 19:32:22 +0000
-Message-ID: <530834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.vicinity: init at 0.4.4
+Date: Thu, 11 Jun 2026 19:32:23 +0000
+Message-ID: <530834.patch.7985a16c0b45@nixpkgs.nixlore.dev>
+In-Reply-To: <530834@nixpkgs.nixlore.dev>
+References: <530834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530834/commits/7985a16c0b4555f607954f9f552db12269a5d1e3
 X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know, I'm supposed to make one PR By package, but it will add a lot of delay.
+Lightweight Nearest Neighbors with Flexible Backends.
 
-I'll do it if asked.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
+Assisted-by: Z.Ai/GLM
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530834
-base-commit: 4a18a3f445f488881474c5ad7865cbc8595416c3
+ .../python-modules/vicinity/default.nix       | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/vicinity/default.nix
+
+diff --git a/pkgs/development/python-modules/vicinity/default.nix b/pkgs/development/python-modules/vicinity/default.nix
+new file mode 100644
+index 000000000000..e021367b4f3a
+--- /dev/null
++++ b/pkgs/development/python-modules/vicinity/default.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildPythonPackage,
++  setuptools,
++  setuptools-scm,
++  numpy,
++  orjson,
++  tqdm,
++  datasets,
++  hnswlib,
++  pynndescent,
++  annoy,
++  faiss,
++  usearch,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "vicinity";
++  version = "0.4.4";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "MinishLab";
++    repo = "vicinity";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-VRDCtPjuuEXeiJ2r4PqCDGnTyYlb3OVeemsN9VrS6Wc=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
++
++  dependencies = [
++    numpy
++    orjson
++    tqdm
++  ];
++
++  pythonImportsCheck = [ "vicinity" ];
++
++  passthru.optional-dependencies = {
++    huggingface = [ datasets ];
++    hnsw = [ hnswlib ];
++    pynndescent = [ pynndescent ];
++    annoy = [ annoy ];
++    faiss = [ faiss ];
++    usearch = [ usearch ];
++  };
++
++  meta = {
++    description = "Lightweight Nearest Neighbors with Flexible Backends";
++    homepage = "https://github.com/MinishLab/vicinity";
++    changelog = "https://github.com/MinishLab/vicinity/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.gdifolco ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 07ba15628bb2..989c926efd82 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -21456,6 +21456,8 @@ self: super: with self; {
+ 
+   viaggiatreno-ha = callPackage ../development/python-modules/viaggiatreno-ha { };
+ 
++  vicinity = callPackage ../development/python-modules/vicinity { };
++
+   victron-ble = callPackage ../development/python-modules/victron-ble { };
+ 
+   victron-ble-ha-parser = callPackage ../development/python-modules/victron-ble-ha-parser { };
