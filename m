@@ -1,31 +1,24 @@
-From: =?utf-8?q?Tom=C3=A1s_Rivera?= <tomas.riveral@icloud.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gp-saml-gui: follow version conventions
-Date: Thu, 11 Jun 2026 09:12:19 +0000
-Message-ID: <530652.patch.cd9c622f33b4@nixpkgs.nixlore.dev>
-In-Reply-To: <530652@nixpkgs.nixlore.dev>
-References: <530652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] kdash: fix source hash
+Date: Thu, 11 Jun 2026 09:12:37 +0000
+Message-ID: <530653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530652/commits/cd9c622f33b47246e375eb61a225ee0a01a528db
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530653
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gp-saml-gui/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #530639.
 
-diff --git a/pkgs/by-name/gp/gp-saml-gui/package.nix b/pkgs/by-name/gp/gp-saml-gui/package.nix
-index d110c103cdcd..eea5dec1c21e 100644
---- a/pkgs/by-name/gp/gp-saml-gui/package.nix
-+++ b/pkgs/by-name/gp/gp-saml-gui/package.nix
-@@ -11,7 +11,7 @@
- }:
- python3Packages.buildPythonPackage (finalAttrs: {
-   pname = "gp-saml-gui";
--  version = "0.1+20240731-${lib.strings.substring 0 7 finalAttrs.src.rev}";
-+  version = "0.1-unstable-2024-07-31";
-   pyproject = true;
- 
-   build-system = with python3Packages; [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530653
+base-commit: 6c8827d7b5f3528a992b04194d5109b982f234c4
