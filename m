@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] jasterix: fix tests
-Date: Thu, 11 Jun 2026 07:30:09 +0000
-Message-ID: <530603.c4678211225@nixpkgs.nixlore.dev>
-In-Reply-To: <530603@nixpkgs.nixlore.dev>
-References: <530603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jasterix: fix tests
+Date: Thu, 11 Jun 2026 07:30:11 +0000
+Message-ID: <530604.c4678211449@nixpkgs.nixlore.dev>
+In-Reply-To: <530604@nixpkgs.nixlore.dev>
+References: <530604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530603#issuecomment-4678211225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530604#issuecomment-4678211449
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: vog is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: vog is a maintainer of all touched packages on the release-25.11 branch.
+- :white_check_mark: vog is a maintainer of all touched packages on the release-26.05 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
