@@ -1,34 +1,29 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: 0.11.1 -> 0.11.4
-Date: Thu, 11 Jun 2026 05:37:13 +0000
-Message-ID: <529982.rc3393521124@nixpkgs.nixlore.dev>
-In-Reply-To: <529982.patch.890c3e0ba087@nixpkgs.nixlore.dev>
-References: <529982@nixpkgs.nixlore.dev> <529982.patch.890c3e0ba087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] cinny{-unwrapped,-desktop}: 4.12.1 -> 4.12.2
+Date: Thu, 11 Jun 2026 05:48:13 +0000
+Message-ID: <529758.c4677583788@nixpkgs.nixlore.dev>
+In-Reply-To: <529758@nixpkgs.nixlore.dev>
+References: <529758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529982#discussion_r3393521124
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529758#issuecomment-4677583788
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-> @@ -115,9 +117,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      pname = "tauri-plugin-turso";
->      version = finalAttrs.version;
->      src = "${finalAttrs.src}/apps/readest-app/src-tauri/plugins/tauri-plugin-turso";
-> -    pnpm = pnpm_10;
-> +    pnpm = pnpm_11;
->      fetcherVersion = 3;
-> -    hash = "sha256-Jf/UaEaLUg/v9ZRInBCEfkDY4d6nwyAIegCMKZe0iAQ=";
-> +    hash = "sha256-NEnZYXN83zYkkIJ5ZjzPqaaee+GE5jYGNGcaxzY9ae8=";
+@ryand56 wants to merge this PR.
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/frhqky15aah7pr73k78s9xdszg6zw88y-tauri-plugin-turso-pnpm-deps.drv':
-         specified: sha256-NEnZYXN83zYkkIJ5ZjzPqaaee+GE5jYGNGcaxzY9ae8=
-            got:    sha256-RIoTkX0ivaM9EJt3fsLpZhHd2lE4ZtDnAi9syONXUus=
-error: Cannot build '/nix/store/8bqc0dd8ls6hb7g7ww6v6sw19b81m8w4-tauri-plugin-turso-0.11.4.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/v2vcyi5ryvymk5zz6m56mhdyf02l388s-tauri-plugin-turso-0.11.4
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryand56 is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
