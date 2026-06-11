@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telegram-desktop: 6.8.1 -> 6.8.2, _64gram: 1.2.1 -> 1.2.2
-Date: Wed, 10 Jun 2026 23:38:54 +0000
-Message-ID: <520208.merged.1781134734@nixpkgs.nixlore.dev>
-In-Reply-To: <520208@nixpkgs.nixlore.dev>
-References: <520208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nih-plug: init at 0-unstable-2026-05-10
+Date: Thu, 11 Jun 2026 16:48:20 +0000
+Message-ID: <520231.merged.1781196500@nixpkgs.nixlore.dev>
+In-Reply-To: <520231@nixpkgs.nixlore.dev>
+References: <520231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520208
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520231
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c5e0768423a2aed509ad5dffb0e4a5afc51618c.
+Merged into master as bf2b8375dec05d4e5a2789271115a2e28dcd6e87.
