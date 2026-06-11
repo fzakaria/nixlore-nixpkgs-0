@@ -1,15 +1,51 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nethack: 3.6.7 -> 5.0.0
-Date: Thu, 11 Jun 2026 06:15:30 +0000
-Message-ID: <529234.merged.1781158530@nixpkgs.nixlore.dev>
-In-Reply-To: <529234@nixpkgs.nixlore.dev>
-References: <529234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.50.18 -> 0.51.0
+Date: Thu, 11 Jun 2026 06:25:38 +0000
+Message-ID: <529057.c4677792178@nixpkgs.nixlore.dev>
+In-Reply-To: <529057@nixpkgs.nixlore.dev>
+References: <529057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529234
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529057#issuecomment-4677792178
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d5e04f775e0493a30882c01ce593f73ab316614.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`19a7901`](https://github.com/Defelo/nixpkgs-review-gha/commit/19a79016d8320d672b290ee46185540067f241e8))
+
+Command: `nixpkgs-review pr 529057`
+Commit: [`0892e721873491d0d21601703599d6e36f0312b1`](https://github.com/NixOS/nixpkgs/commit/0892e721873491d0d21601703599d6e36f0312b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0892e721873491d0d21601703599d6e36f0312b1..pull/529057/head))
+Merge: [`4fd6e654161eb15bbceef9ed3249b0c7f65a6ebe`](https://github.com/NixOS/nixpkgs/commit/4fd6e654161eb15bbceef9ed3249b0c7f65a6ebe)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/27293524504/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- k9s
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- k9s
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- k9s
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- k9s
