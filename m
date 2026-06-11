@@ -1,30 +1,28 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thrive: init at 1.6.0
-Date: Thu, 11 Jun 2026 17:03:23 +0000
-Message-ID: <521762.rc3397732459@nixpkgs.nixlore.dev>
-In-Reply-To: <521762.patch.5f91d3a427c4@nixpkgs.nixlore.dev>
-References: <521762@nixpkgs.nixlore.dev> <521762.patch.5f91d3a427c4@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2026 17:05:45 +0000
+Message-ID: <521762.r4478885684@nixpkgs.nixlore.dev>
+In-Reply-To: <521762@nixpkgs.nixlore.dev>
+References: <521762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#discussion_r3397732459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#pullrequestreview-4478885684
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/thrive/package.nix b/pkgs/by-name/th/thrive/package.nix
-> @@ -0,0 +1,285 @@
-> [...]
-> +        writableTmpDirAsHomeHook
-> +      ]
-> +      ++ lib.optionals stdenv.hostPlatform.isLinux [
-> +        autoPatchelfHook
-> +      ];
-> +
-> +      buildInputs = lib.optionals stdenv.hostPlatform.isLinux (
-> +        map lib.getLib [
+Changes requested.
 
-This shouldn't be necessary (btw, I find it surprising that there are no `buildInputs` for darwin)
-```suggestion
-        [
+Still the same error:
 ```
+[ 97%] Linking CXX static library ../../bin/libgodot-cpp.linux.template_release.x86_64.a
+/nix/store/788mx070y81zjlg5ipcl0cra3afviw9k-gcc-wrapper-15.2.0/bin/ar: invalid option -- 'e'
+Usage: /nix/store/788mx070y81zjlg5ipcl0cra3afviw9k-gcc-wrapper-15.2.0/bin/ar [emulation options] [-]{dmpqrstx}[abcDfilMNoOPsSTuvV] [--plugin <name>] [member-name] [count] archive-file file...
+       /nix/store/788mx070y81zjlg5ipcl0cra3afviw9k-gcc-wrapper-15.2.0/bin/ar -M [<mri-script]
+```
+Also, the commit message and PR title still contain the old version.
+
+---
+
+I didn't know that my GitHub profile looks scary and it wasn't my intention, I was going for minimalist :)
