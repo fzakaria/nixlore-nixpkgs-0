@@ -1,12 +1,12 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: 2.6.4 -> 2.6.5
-Date: Thu, 11 Jun 2026 15:12:32 +0000
-Message-ID: <526512.r4478099453@nixpkgs.nixlore.dev>
-In-Reply-To: <526512@nixpkgs.nixlore.dev>
-References: <526512@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-rerunfailures:_16.1_?= =?utf-8?q?=E2=86=92_16.3?=
+Date: Thu, 11 Jun 2026 15:18:26 +0000
+Message-ID: <526455.r4478145176@nixpkgs.nixlore.dev>
+In-Reply-To: <526455@nixpkgs.nixlore.dev>
+References: <526455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526512#pullrequestreview-4478099453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526455#pullrequestreview-4478145176
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
