@@ -1,27 +1,19 @@
 From: "TheColorman" <TheColorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yafc-ce: 2.18.1 -> 2.19.0
-Date: Thu, 11 Jun 2026 20:51:22 +0000
-Message-ID: <527832.c4684949745@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2026 20:51:33 +0000
+Message-ID: <527832.r4480508858@nixpkgs.nixlore.dev>
 In-Reply-To: <527832@nixpkgs.nixlore.dev>
 References: <527832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527832#issuecomment-4684949745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527832#pullrequestreview-4480508858
 X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Works with my saves!
 
-Command: `nixpkgs-review pr 527832`
-Commit: `e8a9da85099afd09d6ff63108f61f93824089638`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yafc-ce
+Reviewed-by: TheColorman <TheColorman@users.noreply.github.com>
