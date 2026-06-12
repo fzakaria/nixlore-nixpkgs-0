@@ -1,19 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.parsnip: 0.5.0 -> 0.6.0
-Date: Fri, 12 Jun 2026 07:01:31 +0000
-Message-ID: <530546.r4483264153@nixpkgs.nixlore.dev>
-In-Reply-To: <530546@nixpkgs.nixlore.dev>
-References: <530546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu-native: 27.0.4.0 -> 29.0.0.0
+Date: Fri, 12 Jun 2026 07:09:03 +0000
+Message-ID: <530500.c4688367105@nixpkgs.nixlore.dev>
+In-Reply-To: <530500@nixpkgs.nixlore.dev>
+References: <530500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530546#pullrequestreview-4483264153
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530500#issuecomment-4688367105
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for cooperating with commit separation etc. :). I pushed a branch with all the cleanups happening before the version bump, to emphasize these don't depend on the version bump (Yes I'm perfectionist).
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Please remove the parentheses from the version part of the commit description, thanks!
