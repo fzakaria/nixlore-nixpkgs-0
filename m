@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-26.05] electron_{40,41,42}: updates
-Date: Fri, 12 Jun 2026 18:38:26 +0000
-Message-ID: <530940.c4694196850@nixpkgs.nixlore.dev>
-In-Reply-To: <530940@nixpkgs.nixlore.dev>
-References: <530940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/treefmt: use wrapper from `pkgs.treefmt`
+Date: Fri, 12 Jun 2026 18:39:49 +0000
+Message-ID: <530947.r4488220403@nixpkgs.nixlore.dev>
+In-Reply-To: <530947@nixpkgs.nixlore.dev>
+References: <530947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530940#issuecomment-4694196850
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530947#pullrequestreview-4488220403
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built `electron_42`, `electron_41`, `electron_40` on `x86_64-linux`.
+Other ci-team members: are you ok with this direction (dropping the treefmt-nix dependency)?
+
+Personally, I've been planning to do it for a while.
