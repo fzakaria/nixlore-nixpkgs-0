@@ -1,17 +1,15 @@
-From: "bogorad" <bogorad@users.noreply.github.com>
+From: "backspace-phill" <backspace-phill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Anytype : not deploy correctly on NixOS 25.11 (no menu entry, duplicate dock with whatsapp-electron)
-Date: Wed, 10 Jun 2026 10:02:10 +0000
-Message-ID: <518769.c4668909378@nixpkgs.nixlore.dev>
-In-Reply-To: <518769@nixpkgs.nixlore.dev>
-References: <518769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiiuse: move lib to lib output in darwin
+Date: Fri, 12 Jun 2026 20:28:56 +0000
+Message-ID: <518728.closed.1781296136@nixpkgs.nixlore.dev>
+In-Reply-To: <518728@nixpkgs.nixlore.dev>
+References: <518728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518769#issuecomment-4668909378
-X-GitHub-Login: bogorad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518728
+X-GitHub-Login: backspace-phill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran across a similar issue. Turned out to be a bug working with keystore. I patched it, allowing to use SOPS-nix backed files for secrets.
-
-https://github.com/bogorad/anytype-nix-latest
+Closed without merging.
