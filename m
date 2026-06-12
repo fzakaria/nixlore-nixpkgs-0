@@ -1,92 +1,63 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: perlPackages.DBDCSV
-Date: Fri, 12 Jun 2026 11:59:06 +0000
-Message-ID: <531017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] glitchtip: 6.1.6 -> 6.1.8
+Date: Fri, 12 Jun 2026 12:01:06 +0000
+Message-ID: <531012.c4691072311@nixpkgs.nixlore.dev>
+In-Reply-To: <531012@nixpkgs.nixlore.dev>
+References: <531012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531017
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531012#issuecomment-4691072311
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`feda3ef`](https://github.com/Defelo/nixpkgs-review-gha/commit/feda3ef36fd99c4a0055d697fb32bb0565b852cd))
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 531012 -a glitchtip.tests`
+Commit: [`427084383937c61536f399a062638b9e4a804ada`](https://github.com/NixOS/nixpkgs/commit/427084383937c61536f399a062638b9e4a804ada) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/427084383937c61536f399a062638b9e4a804ada..pull/531012/head))
+Merge: [`9c9e7f8c34ab154ac9af7834508b0610ac14c408`](https://github.com/NixOS/nixpkgs/commit/9c9e7f8c34ab154ac9af7834508b0610ac14c408)
 
-1. `nix-build -A perlPackages.DBDCSV`
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/27414089222/attempts/1
 
-### Can Hydra reproduce this build failure?
+Download packages from cache:
 
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/331481609
-
-### Relevant log output
-
-```console
-t/70_csv.t ................ 1/? DBD::CSV::db do failed: 
-Execution ERROR: Using data files in /build/DBD-CSV-0.60/output256 is unsafe and not allowed.
-Use f_dir or f_dir_search.
- at /nix/store/b03yz7k5h4r6dia0bqmahsg5ww4mf210-perl5.42.0-DBI-1.648/lib/perl5/site_perl/5.42.0/x86_64-linux-thread-multi/DBI/DBD/SqlEngine.pm line 1534.
- called from t/70_csv.t at 90.
-
- [for Statement "CREATE TABLE testad (id INTEGER NOT NULL, str CHAR (64), name CHAR (64))"] at t/70_csv.t line 90.
-
-#   Failed test 'create table'
-#   at t/70_csv.t line 90.
-
-#   Failed test 'does exists'
-#   at t/70_csv.t line 91.
-DBD::CSV::db do failed: 
-Execution ERROR: Using data files in /build/DBD-CSV-0.60/output256 is unsafe and not allowed.
-Use f_dir or f_dir_search.
- at /nix/store/b03yz7k5h4r6dia0bqmahsg5ww4mf210-perl5.42.0-DBI-1.648/lib/perl5/site_perl/5.42.0/x86_64-linux-thread-multi/DBI/DBD/SqlEngine.pm line 1534.
- called from /nix/store/b03yz7k5h4r6dia0bqmahsg5ww4mf210-perl5.42.0-DBI-1.648/lib/perl5/site_perl/5.42.0/x86_64-linux-thread-multi/DBI.pm at 1630.
-
- [for Statement "drop table testad"] at t/70_csv.t line 93.
-
-#   Failed test 'drop table'
-#   at t/70_csv.t line 93.
-# Looks like you failed 3 tests of 73.
-t/70_csv.t ................ Dubious, test returned 3 (wstat 768, 0x300)
-Failed 3/73 subtests
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/fdd4a3ffriylsp5dak9xk86nx5z1xnh3-glitchtip-6.1.8 \
+  /nix/store/b07xasdwxhmpvxcfnqxbaphblzqx8v1p-vm-test-run-glitchtip
 ```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/wd4n3l32amn8zhbvmw98bwjwrz0xryp4-glitchtip-6.1.8
+```
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-### Additional context
-
-_No response_
-
-### System metadata
-
-hydra
-
-### Notify maintainers
-
-@stigtsp @marcusramberg 
+- glitchtip
+- glitchtip.tests.glitchtip
 
 ---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+- glitchtip
+:grey_question: 1 package not supported on this runner:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/531017
+- glitchtip.tests.glitchtip
