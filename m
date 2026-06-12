@@ -1,31 +1,29 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_skim:_4.0.0_=E2=86=92_4.7.0?=
-Date: Fri, 12 Jun 2026 16:27:34 +0000
-Message-ID: <530891.rc3404777437@nixpkgs.nixlore.dev>
-In-Reply-To: <530891.rc3401686783@nixpkgs.nixlore.dev>
-References: <530891@nixpkgs.nixlore.dev> <530891.rc3401686783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/treefmt: use wrapper from `pkgs.treefmt`
+Date: Fri, 12 Jun 2026 16:30:43 +0000
+Message-ID: <530947.rc3404793552@nixpkgs.nixlore.dev>
+In-Reply-To: <530947.rc3401358202@nixpkgs.nixlore.dev>
+References: <530947@nixpkgs.nixlore.dev> <530947.rc3401358202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530891#discussion_r3404777437
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530947#discussion_r3404793552
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sk/skim/package.nix b/pkgs/by-name/sk/skim/package.nix
-> @@ -24,14 +24,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> diff --git a/ci/treefmt.nix b/ci/treefmt.nix
+> @@ -1,122 +1,179 @@
 > [...]
->      repo = "skim";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-1ckQ9ZWf4PWgRxE8jtQL7yuitPGvgebNJFPMWQ3xdrU=";
-> +    hash = "sha256-ek+h/MWxvUZKfUKSYL501+qqwFKHifopj2PicvnEr0Y=";
->    };
-> 
->    postPatch = ''
->      sed -i -e "s|expand('<sfile>:h:h')|'$out'|" plugin/skim.vim
+> +          "*.tsx"
+> +          "*.d.ts"
+> +          "*.d.cts"
+> +          "*.d.mts"
+> +          "*.json"
+> +          "*.jsonc"
+> +          "*.css"
+> +        ];
 
-Now changed to:
-```sh
-    substituteInPlace plugin/skim.vim \
-      --replace-fail "expand('<sfile>:h:h')" "'$out'"
-```
+I may be mis-remembering, but didn't we manually exclude some of these before, like `.json`? The argument being json (for example) is almost always a generated file, and we don't want to cause friction with update-script generated formatting. Actually, I may be thinking of an editorconfig issue we had?
+
+Otherwise, I'm fine matching `biome`'s supported file extensions as treefmt-nix does. But at least now it's an explicit list, we have the option to consider which Nixpkgs may wish to not format.
