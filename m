@@ -1,17 +1,56 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "d18g" <d18g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtbase: fix darwin permissions for statically linked plugins
-Date: Fri, 12 Jun 2026 13:13:21 +0000
-Message-ID: <530890.c4691583228@nixpkgs.nixlore.dev>
-In-Reply-To: <530890@nixpkgs.nixlore.dev>
-References: <530890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Module system types.attrTag implement declaration info in options
+Date: Fri, 12 Jun 2026 13:13:47 +0000
+Message-ID: <531031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530890#issuecomment-4691583228
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531031
+X-GitHub-Login: d18g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qtwebengine currently has a failure on darwin: https://github.com/NixOS/nixpkgs/issues/514179
+It is about time that `types.attrTag` will have declaration information in the documentation.
+Implemented `getSubModules` and `substSubModule` for `types.attrTag`.
+Added asserts in the relevant tests.
 
-When cherry picked onto `09061f748ee21f68a089cd5d91ec1859cd93d0be` (the most recent successful hydra build of qt6.qtwebengine for aarch64-darwin), I can confirm that this patch results in a build of golden cheetah with working bluetooth, with no other changes to that package (making https://github.com/NixOS/nixpkgs/pull/530885 unnecessary), and the PoC test package above also builds successfully (including its `checkPhase`).
+Previous PR #531021 closed because of Merge commits issues.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/303082
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531031
+base-commit: 949c0636d7f37b91ca4d91f5adcb02c4af2960c3
