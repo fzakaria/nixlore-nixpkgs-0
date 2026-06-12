@@ -1,17 +1,17 @@
-From: "gautaz" <gautaz@users.noreply.github.com>
+From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] add taws package
-Date: Fri, 12 Jun 2026 08:33:15 +0000
-Message-ID: <506812.c4689158651@nixpkgs.nixlore.dev>
-In-Reply-To: <506812@nixpkgs.nixlore.dev>
-References: <506812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/images: use hostPlatform for picking sd-image module
+Date: Fri, 12 Jun 2026 15:34:23 +0000
+Message-ID: <507043.r4487001641@nixpkgs.nixlore.dev>
+In-Reply-To: <507043@nixpkgs.nixlore.dev>
+References: <507043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506812#issuecomment-4689158651
-X-GitHub-Login: gautaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507043#pullrequestreview-4487001641
+X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I am also interested in this.
-I assume @SuperSandro2000 is already quite busy with reviews—would someone else be able to review this PR?
-I would volunteer, but I do not have the expertise to provide a meaningful review.
+Approved.
+
+Reviewed-by: Gskartwii <Gskartwii@users.noreply.github.com>
