@@ -1,26 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.token-bucket: 0.3.0 -> 0.4.0
+Subject: [PATCH 0/6] pkgs/top-level/aliases.nix: prune old aliases
 Date: Fri, 12 Jun 2026 23:57:37 +0000
-Message-ID: <531191@nixpkgs.nixlore.dev>
+Message-ID: <531192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531191
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531192
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/falconry/token-bucket/releases/tag/0.4.0
+After the release, all the aliases from before the release are converted to warnings.
+
+All warnings from before 2025-11-01 are converted to throws, so everyone has at least one release cycle to fix their code removing the warnings, before eval breaks.
+
+All throws from before 2025-11- 1 are removed. Should we keep them around for longer?
+
 
 ## Things done
 
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests]. (pinnwand)
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -46,5 +51,5 @@ https://github.com/falconry/token-bucket/releases/tag/0.4.0
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531191
-base-commit: 1eee1a273e2e3fdc3db5b1a4a66f06cd5749db69
+GitHub: https://github.com/NixOS/nixpkgs/pull/531192
+base-commit: 1a748f3d84cc02a2f59b3a35e44d66a2c8668aae
