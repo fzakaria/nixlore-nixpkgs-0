@@ -1,37 +1,29 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 149.0.7827.53-1 -> 149.0.7827.102-1
-Date: Fri, 12 Jun 2026 10:39:21 +0000
-Message-ID: <531007.r4484839067@nixpkgs.nixlore.dev>
-In-Reply-To: <531007@nixpkgs.nixlore.dev>
-References: <531007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] errbot: 6.2.0 -> 6.2.1
+Date: Fri, 12 Jun 2026 10:39:27 +0000
+Message-ID: <530938.c4690339028@nixpkgs.nixlore.dev>
+In-Reply-To: <530938@nixpkgs.nixlore.dev>
+References: <530938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531007#pullrequestreview-4484839067
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530938#issuecomment-4690339028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@hlad wants to merge this PR.
 
-~~~shellSession
-$ nix-build -A ungoogled nixos/tests/chromium.nix
-/nix/store/zz31kxafv0bfpiqjs5zmcrybra861xa6-vm-test-run-chromium-ungoogled
-~~~
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: hlad is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: hlad is a maintainer of all touched packages on the master branch.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 531007`
-Commit: `dbc1de22d763e6ecacd4fbe485c8d5b14d9c997e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ungoogled-chromium
-- vscode-extensions.yzane.markdown-pdf
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
