@@ -1,15 +1,24 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litestar: 2.21.1 -> 2.23.0
-Date: Fri, 12 Jun 2026 09:50:20 +0000
-Message-ID: <526578.c4689840957@nixpkgs.nixlore.dev>
-In-Reply-To: <526578@nixpkgs.nixlore.dev>
-References: <526578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiohttp: 3.13.5 -> 3.14.0
+Date: Fri, 12 Jun 2026 18:43:25 +0000
+Message-ID: <526853.c4694229157@nixpkgs.nixlore.dev>
+In-Reply-To: <526853@nixpkgs.nixlore.dev>
+References: <526853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526578#issuecomment-4689840957
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526853#issuecomment-4694229157
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke `python3Packages.cross-web` in combination with #528725. As it's primarily used for `python3Packages.cross-web` and then `netbox`, I suggest reverting this as there isn't yet a fix yet for `cross-web`.
+Backport failed for `staging-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-25.11
+git worktree add -d .worktree/backport-526853-to-staging-25.11 origin/staging-25.11
+cd .worktree/backport-526853-to-staging-25.11
+git switch --create backport-526853-to-staging-25.11
+git cherry-pick -x 783b53f760b46e44e1cf98dd94018566030b67c2 a5069b2b356a49d168890e5a25417a068f9ed7e5
+```
