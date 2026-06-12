@@ -1,15 +1,15 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snixembed: adopt, modernize package
-Date: Thu, 11 Jun 2026 23:39:06 +0000
-Message-ID: <528683.c4686015919@nixpkgs.nixlore.dev>
-In-Reply-To: <528683@nixpkgs.nixlore.dev>
-References: <528683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fprintd: replace systemd dependency with systemdLibs
+Date: Fri, 12 Jun 2026 00:11:58 +0000
+Message-ID: <528571.merged.1781223118@nixpkgs.nixlore.dev>
+In-Reply-To: <528571@nixpkgs.nixlore.dev>
+References: <528571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528683#issuecomment-4686015919
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528571
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#458096 Adding tracking Issue relevant to this PR
+Merged into master as b5fe71a44a0f98c585938b163ce62d04b98ce392.
