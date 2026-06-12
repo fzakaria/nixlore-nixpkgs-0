@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openssl_4_0: 4.0.0 -> 4.0.1; openssl_3_5: 3.5.6 -> 3.5.7; openssl_3: 3.0.20 -> 3.0.21
-Date: Fri, 12 Jun 2026 08:12:30 +0000
-Message-ID: <530955.reopened.1781251950@nixpkgs.nixlore.dev>
-In-Reply-To: <530955@nixpkgs.nixlore.dev>
-References: <530955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flash-attn-4: 4.0.0.beta15 -> 4.0.0.beta17
+Date: Fri, 12 Jun 2026 08:13:28 +0000
+Message-ID: <530833.merged.1781252008@nixpkgs.nixlore.dev>
+In-Reply-To: <530833@nixpkgs.nixlore.dev>
+References: <530833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530955
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530833
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as df0456452d8f64c9ba914c9864c745f22b144acf.
