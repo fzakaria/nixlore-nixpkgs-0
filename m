@@ -1,17 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] serve: 14.2.4 -> 14.2.6, bump to pnpm 10
-Date: Fri, 12 Jun 2026 15:47:47 +0000
-Message-ID: <530316.r4487101700@nixpkgs.nixlore.dev>
-In-Reply-To: <530316@nixpkgs.nixlore.dev>
-References: <530316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/polkit: modernize, make pkexec wrapper opt-in
+Date: Fri, 12 Jun 2026 16:54:44 +0000
+Message-ID: <530106.r4487565178@nixpkgs.nixlore.dev>
+In-Reply-To: <530106@nixpkgs.nixlore.dev>
+References: <530106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530316#pullrequestreview-4487101700
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530106#pullrequestreview-4487565178
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Alright, lets do it. Some things probably will break, but considering this change is necessary and fixing the fallout is trivial, i see no good reason to delay this.
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
