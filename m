@@ -1,57 +1,67 @@
-From: =?utf-8?b?zrt4Lng=?= <44802527+corps-fini@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skim: 4.0.0 -> 4.7.0
-Date: Fri, 12 Jun 2026 08:09:19 +0000
-Message-ID: <530974.patch.4d296669c45f@nixpkgs.nixlore.dev>
-In-Reply-To: <530974@nixpkgs.nixlore.dev>
-References: <530974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] arpa2cm: 1.0.4 -> 1.0.7, modernize, add ngi team
+Date: Fri, 12 Jun 2026 08:09:38 +0000
+Message-ID: <530967.c4688997579@nixpkgs.nixlore.dev>
+In-Reply-To: <530967@nixpkgs.nixlore.dev>
+References: <530967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530974/commits/4d296669c45f9efe5ae4a713221614c86b54ad1a
-X-GitHub-Login: corps-fini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530967#issuecomment-4688997579
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sk/skim/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sk/skim/package.nix b/pkgs/by-name/sk/skim/package.nix
-index 5793e55418db..d40ed80f5203 100644
---- a/pkgs/by-name/sk/skim/package.nix
-+++ b/pkgs/by-name/sk/skim/package.nix
-@@ -12,7 +12,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "skim";
--  version = "4.0.0";
-+  version = "4.7.0";
- 
-   outputs = [
-     "out"
-@@ -24,14 +24,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "skim-rs";
-     repo = "skim";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1ckQ9ZWf4PWgRxE8jtQL7yuitPGvgebNJFPMWQ3xdrU=";
-+    hash = "sha256-ek+h/MWxvUZKfUKSYL501+qqwFKHifopj2PicvnEr0Y=";
-   };
- 
-   postPatch = ''
-     sed -i -e "s|expand('<sfile>:h:h')|'$out'|" plugin/skim.vim
-   '';
- 
--  cargoHash = "sha256-AIMmgspcj40Ktw5THk2p/bOcPBsqjD0/9jfpOJEm23w=";
-+  cargoHash = "sha256-n+fLtinvMchjsztH5GmPIjG+2spUu0Ayw9yqHTJRxAQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   nativeCheckInputs = [
-@@ -65,7 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   useNextest = true;
- 
-   checkPhase = ''
--    cargo nextest run --features test-utils --release --offline --lib --bins --examples --tests
-+    cargo nextest run --release --offline --lib --bins --examples --tests
-   '';
- 
-   passthru = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 530967`
+Commit: [`1a6e5e2d2b101473325324b9dcc281fb44c0ded1`](https://github.com/NixOS/nixpkgs/commit/1a6e5e2d2b101473325324b9dcc281fb44c0ded1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1a6e5e2d2b101473325324b9dcc281fb44c0ded1..pull/530967/head))
+Merge: [`f1e282dd5cca8e8505c48e7b6545d9859dd2cbe1`](https://github.com/NixOS/nixpkgs/commit/f1e282dd5cca8e8505c48e7b6545d9859dd2cbe1)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/27402803288/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- arpa2-leaf
+- arpa2cm
+- arpa2common
+- lillydap
+- quick-sasl
+- quickder
+- quickmem
+- steamworks
+- tlspool
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- arpa2-leaf
+- arpa2cm
+- arpa2common
+- lillydap
+- quick-sasl
+- quickder
+- quickmem
+- steamworks
+- tlspool
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- arpa2cm
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- arpa2cm
