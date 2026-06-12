@@ -1,88 +1,107 @@
-From: "d18g" <gootvilig.davidhai@gmail.com>
+From: "Gleydar" <Gleydar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.types: types.attrTag declaration info
-Date: Fri, 12 Jun 2026 13:13:48 +0000
-Message-ID: <531031.patch.495906d50abd@nixpkgs.nixlore.dev>
-In-Reply-To: <531031@nixpkgs.nixlore.dev>
-References: <531031@nixpkgs.nixlore.dev>
+Subject: tectonic: Incompatible biber version
+Date: Fri, 12 Jun 2026 13:22:14 +0000
+Message-ID: <531032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531031/commits/495906d50abddbe724d52b5bb29987bab7ba7272
-X-GitHub-Login: d18g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531032
+X-GitHub-Login: Gleydar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #303082
----
- lib/tests/modules/types-attrTag.nix | 17 +++++++++++++++--
- lib/types.nix                       | 21 +++++++++++++++++++++
- 2 files changed, 36 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/lib/tests/modules/types-attrTag.nix b/lib/tests/modules/types-attrTag.nix
-index d48badae391f..167f839c027c 100644
---- a/lib/tests/modules/types-attrTag.nix
-+++ b/lib/tests/modules/types-attrTag.nix
-@@ -120,7 +120,17 @@ in
-       assert config.merged.positive == { yay = 100; };
-       assert config.merged.extensi-foo == { extensible = "foo"; };
-       assert config.merged.extensi-bar == { extensible = "bar"; };
-+      assert config.docs."submodules.<name>.foo.bar".declarations == [ __curPos.file ];
-       assert config.docs."submodules.<name>.foo.bar".type == "signed integer";
-+      assert
-+        lib.length
-+          (options.submodules.type.nestedTypes.elemType.nestedTypes.foo.type.getSubOptions [ ])
-+          .bar.declarationPositions == 1;
-+      assert
-+        (lib.head
-+          (options.submodules.type.nestedTypes.elemType.nestedTypes.foo.type.getSubOptions [ ])
-+          .bar.declarationPositions
-+        ).file == __curPos.file;
-       assert config.docs."submodules.<name>.qux".type == "string";
-       assert config.docs."submodules.<name>.qux".declarations == [ __curPos.file ];
-       assert
-@@ -133,8 +143,11 @@ in
-       assert config.docs."submodules.<name>.qux".description == "A qux for when you don't want a foo";
-       assert config.docs."submodules.<name>.qux".readOnly == false;
-       assert config.docs."submodules.<name>.qux".visible == true;
--      # Not available (yet?)
--      # assert config.docs."submodules.<name>.qux".declarationsWithPositions == [ ... ];
-+      assert
-+        lib.length options.submodules.type.nestedTypes.elemType.nestedTypes.qux.declarationPositions == 1;
-+      assert
-+        (lib.head options.submodules.type.nestedTypes.elemType.nestedTypes.qux.declarationPositions).file
-+        == __curPos.file;
-       assert options.submodules.declarations == [ __curPos.file ];
-       assert lib.length options.submodules.declarationPositions == 1;
-       assert (lib.head options.submodules.declarationPositions).file == __curPos.file;
-diff --git a/lib/types.nix b/lib/types.nix
-index f9ae3c82a172..1581fa44d943 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -1140,6 +1140,27 @@ rec {
-         else
-           throw "The option `${showOption loc}` is defined as ${lib.strings.escapeNixIdentifier choice}, but ${lib.strings.escapeNixIdentifier choice} is not among the valid choices (${choicesStr}). Value ${choice} was defined in ${showFiles (getFiles defs)}.";
-       nestedTypes = tags;
-+      getSubModules =
-+        let
-+          tagsWithSubModules = filterAttrs (_: mods: mods != null) (
-+            mapAttrs (_: opt: opt.type.getSubModules) tags
-+          );
-+        in
-+        if tagsWithSubModules == { } then null else [ tagsWithSubModules ];
-+      substSubModules =
-+        allWrappedModules:
-+        let
-+          tagsWithNewTypes = zipAttrsWith (tag: tags.${tag}.type.substSubModules) (
-+            concatMap (
-+              { _file, imports }: map (mapAttrs (_: imports: { inherit _file imports; })) imports
-+            ) allWrappedModules
-+          );
-+        in
-+        attrTag (
-+          mapAttrs (
-+            tag: opt: opt // (optionalAttrs (tagsWithNewTypes ? ${tag}) { type = tagsWithNewTypes.${tag}; })
-+          ) tags
-+        );
-       functor = defaultFunctor "attrTag" // {
-         type = { tags, ... }: lib.types.attrTag tags;
-         payload = { inherit tags; };
+- Stable (26.05)
+
+### Describe the bug
+
+When using `tectonic` and the corresponding biber backend for biblatex, the versions of biber and biblatex don't match:
+```
+===============================================================================
+INFO - This is Biber 2.17
+INFO - Logfile is 'guidelines.blg'
+INFO - Reading 'guidelines.bcf'
+ERROR - Error: Found biblatex control file version 3.7, expected version 3.8.
+This means that your biber (2.17) and biblatex (3.14) versions are incompatible.
+See compat matrix in biblatex or biber PDF documentation.
+INFO - ERRORS: 1
+===============================================================================
+```
+
+### Steps to reproduce
+
+Build a plain file with a biber backed citation:
+```tex
+\documentclass{article}
+\usepackage[bibencoding=auto, backend=biber, sorting=ynt]{biblatex}
+
+\begin{filecontents*}{\jobname.bib}
+@article{article1,
+  author    = {Author One},
+  title     = {Title of the Article},
+  journal   = {Journal Name},
+  year      = {2022},
+  pages     = {1-10},
+}
+\end{filecontents*}
+
+\addbibresource{\jobname.bib}
+
+\begin{document}
+\cite{article1}
+\printbibliography
+\end{document}
+```
+
+### Expected behaviour
+
+The file should compile successfully 
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+see above
+
+### Additional context
+
+According to the compatibility matrix I found at https://mirrors.rit.edu/CTAN/biblio/biber/base/documentation/biber.pdf, the biber version should be 2.14, instead of 2.17
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.26.1-microsoft-standard-WSL2, NixOS, 26.05 (Yarara), 26.05.20260608.bd0ff2d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - nixpkgs: `/nix/store/vlq3lnsh2xij0d9blab16pq0sr09z4nl-source`
+```
+
+### Notify maintainers
+
+
+@doronbehar @bryango
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/531032
