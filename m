@@ -1,65 +1,45 @@
 From: "pmeinhold" <paulmatti@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] scipopt-zimpl: 3.7.0 -> 3.7.1
-Date: Fri, 12 Jun 2026 12:29:46 +0000
-Message-ID: <531024.patch.e3656373447f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] scipopt-ug: remove misleading changelog url
+Date: Fri, 12 Jun 2026 12:29:47 +0000
+Message-ID: <531024.patch.618470a69d99@nixpkgs.nixlore.dev>
 In-Reply-To: <531024@nixpkgs.nixlore.dev>
 References: <531024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531024/commits/e3656373447f95f46b08748497993af944b68530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531024/commits/618470a69d99f8fa6925c9a3024ff0ed8a04a325
 X-GitHub-Login: pmeinhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scipopt-zimpl/package.nix | 24 ++++++-----------------
- 1 file changed, 6 insertions(+), 18 deletions(-)
+ pkgs/by-name/sc/scipopt-ug/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scipopt-zimpl/package.nix b/pkgs/by-name/sc/scipopt-zimpl/package.nix
-index c8f965653c42..cd69c823bbc3 100644
---- a/pkgs/by-name/sc/scipopt-zimpl/package.nix
-+++ b/pkgs/by-name/sc/scipopt-zimpl/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/sc/scipopt-ug/package.nix b/pkgs/by-name/sc/scipopt-ug/package.nix
+index 28c0b668b0db..a439e8a9259c 100644
+--- a/pkgs/by-name/sc/scipopt-ug/package.nix
++++ b/pkgs/by-name/sc/scipopt-ug/package.nix
+@@ -14,12 +14,12 @@ stdenv.mkDerivation rec {
+   version = "1.0.1";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "scipopt-zimpl";
--  version = "3.7.0";
-+  version = "3.7.1";
+   # To correlate scipVersion and version, check: https://scipopt.org/#news
+-  scipVersion = "10.0.1";
++  scipVersion = "10.0.2";
  
-   src = fetchFromGitHub {
-     owner = "scipopt";
-     repo = "zimpl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ataepqBfdA7CgqPhbw+Xy7PC3VZTLcSrF2/xnFyx+YI=";
-+    hash = "sha256-CUWLI12rH+NggQph+qWmWCTtbQubnhFKanuMlADLiHs=";
+   # Take the SCIPOptSuite source since no other source exists publicly.
+   src = fetchzip {
+     url = "https://github.com/scipopt/scip/releases/download/v${scipVersion}/scipoptsuite-${scipVersion}.tgz";
+-    hash = "sha256-U5tbgGCzUkDL/22RwQLQmvCjSAhxehJe0P5rwNupW6Q=";
++    hash = "sha256-y2u/mAbIELAGHXcwF3UQCuzUTmYXgoINxq3wkvZ8imc=";
    };
  
-   postPatch = ''
-@@ -50,22 +50,10 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://zimpl.zib.de/download/CHANGELOG.txt";
-     description = "Zuse Institute Mathematical Programming Language";
-     longDescription = ''
--      ZIMPL is a little language to translate the mathematical model of a
--      problem into a linear or (mixed-)integer mathematical program
--      expressed in .lp or .mps file format which can be read by a LP or MIP
--      solver.
--
--      If you use Zimpl for research and publish results, the best way
--      to refer to Zimpl is to cite my Ph.d. thesis:
--
--      @PHDTHESIS{Koch2004,
--         author      = "Thorsten Koch",
--         title       = "Rapid Mathematical Programming",
--         year        = "2004",
--         school      = "Technische {Universit\"at} Berlin",
--         url         = "http://www.zib.de/Publications/abstracts/ZR-04-58/",
--         note        = "ZIB-Report 04-58",
--      }
-+      Zimpl is a little language to translate the mathematical model of a
-+      problem into a linear or nonlinear (mixed-)integer mathematical
-+      program expressed in .lp or .mps file format which can be read and
-+      (hopefully) solved by a LP or MIP solver.
-     '';
+   sourceRoot = "${src.name}/ug";
+@@ -37,7 +37,6 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     maintainers = with lib.maintainers; [ pmeinhold ];
+-    changelog = "https://scipopt.org/doc-${scipVersion}/html/RN${lib.versions.major scipVersion}.php";
+     description = "Ubiquity Generator framework to parallelize branch-and-bound based solvers";
      license = lib.licenses.lgpl3Plus;
-     homepage = "https://zimpl.zib.de";
+     homepage = "https://ug.zib.de";
