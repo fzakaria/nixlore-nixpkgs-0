@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thermald: 2.5.11 -> 2.5.12
-Date: Fri, 12 Jun 2026 19:01:25 +0000
-Message-ID: <531115.patch.35335fec8506@nixpkgs.nixlore.dev>
-In-Reply-To: <531115@nixpkgs.nixlore.dev>
-References: <531115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iperf{2,3}: migrate to by-name, use finalAttrs, strictDeps, and structuredAttrs
+Date: Fri, 12 Jun 2026 19:01:35 +0000
+Message-ID: <531077.c4694375505@nixpkgs.nixlore.dev>
+In-Reply-To: <531077@nixpkgs.nixlore.dev>
+References: <531077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531115/commits/35335fec850616fa1a7512775a28bf165199d2f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531077#issuecomment-4694375505
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thermald/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@guylamar2006 oh nice!  That's great.  iperf2 just got release 2.2.2.  The flag ship feature is improvement to locking/mutexes on ARM (raspberry pi) devices.  Would you be cool to bump the version while we are making the changes?
 
-diff --git a/pkgs/by-name/th/thermald/package.nix b/pkgs/by-name/th/thermald/package.nix
-index 290a605ff6c3..d648a7f4d7aa 100644
---- a/pkgs/by-name/th/thermald/package.nix
-+++ b/pkgs/by-name/th/thermald/package.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "thermald";
--  version = "2.5.11";
-+  version = "2.5.12";
- 
-   outputs = [
-     "out"
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "intel";
-     repo = "thermal_daemon";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-IHBfNqiMd2q5vj+xpo31LFy19zwv0GkB0GoHq8Ni7aA=";
-+    sha256 = "sha256-pppza3HVKl27K/dM4G5h9095N9Fw4a/7FZD95/2Llu8=";
-   };
- 
-   nativeBuildInputs = [
+Oh wait.  I don't see the update at https://sourceforge.net/projects/iperf2/ - Please standby, I just asked the iperf2 maintainer, who's a friend of mine.
