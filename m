@@ -1,64 +1,27 @@
-From: "starhazze" <starhazze@proton.me>
+From: "ottnorml" <ottnorml@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] varlpenis: init at 3.0.4
-Date: Fri, 12 Jun 2026 00:07:33 +0000
-Message-ID: <530893.patch.6666a3c80c3e@nixpkgs.nixlore.dev>
-In-Reply-To: <530893@nixpkgs.nixlore.dev>
-References: <530893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mas: 6.0.1 -> 7.0.0
+Date: Fri, 12 Jun 2026 00:12:43 +0000
+Message-ID: <530592.c4686186254@nixpkgs.nixlore.dev>
+In-Reply-To: <530592@nixpkgs.nixlore.dev>
+References: <530592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530893/commits/6666a3c80c3e46e60b0ee936da315523ee777a58
-X-GitHub-Login: heyarwie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530592#issuecomment-4686186254
+X-GitHub-Login: ottnorml
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:claude-sonnet-4-6
----
- pkgs/by-name/va/varlpenis/package.nix | 38 +++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/va/varlpenis/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/varlpenis/package.nix b/pkgs/by-name/va/varlpenis/package.nix
-new file mode 100644
-index 000000000000..bb7e239ff034
---- /dev/null
-+++ b/pkgs/by-name/va/varlpenis/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromCodeberg,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "varlpenis";
-+  version = "3.0.4";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromCodeberg {
-+    owner = "ssterling";
-+    repo = "varlpenis";
-+    tag = "v${version}";
-+    hash = "sha256-XfdflE+IsJSWgjafruVyC8KagQ+RC84A5PGYI6Fjni4=";
-+  };
-+
-+  # fixes upstream typo in configure script ("$cd_pwd" instead of "$cs_pwd", causing the working directory check to fail)
-+  postPatch = ''
-+    substituteInPlace configure \
-+      --replace-fail 'cd "$cd_pwd"' 'cd "$cs_pwd"'
-+  '';
-+
-+  # upstream defaults to BSD make options (ifndef_guards="yes")
-+  configureFlags = [ "--no-ifndef-guards" ];
-+
-+  meta = {
-+    description = "Generate an ASCII-art penis of arbitrary length";
-+    homepage = "https://codeberg.org/ssterling/varlpenis";
-+    license = lib.licenses.mit;
-+    mainProgram = "varlpenis";
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ starhaze ];
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530592`
+Commit: `59165829dac1af2c22ec48bac75e953c68bd6d32`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mas
