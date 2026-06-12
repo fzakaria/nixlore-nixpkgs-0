@@ -1,17 +1,60 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.16.2 -> 1.17.4
-Date: Fri, 12 Jun 2026 14:51:40 +0000
-Message-ID: <530962.c4692378078@nixpkgs.nixlore.dev>
-In-Reply-To: <530962@nixpkgs.nixlore.dev>
-References: <530962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] highlight: migrate to by-name, use finalAttrs
+Date: Fri, 12 Jun 2026 14:52:08 +0000
+Message-ID: <531052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530962#issuecomment-4692378078
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531052
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is actually electron failing to build rather than opencode-desktop itself, will try to look into it.
+This pull request refactors the packaging of the `highlight` tool by moving and updating its Nix expression, improving its structure, and removing its old registration from the package set. The most important changes are as follows:
 
-The build is OOMing, nice. Given it works ok on aarch64-linux and there's no evidence there's a problem with opencode itself, I'd say this is probably ok to merge, but if someone wants to try to validate nixpkgs-review on x86_64 that would be handy. I'll try with lower parallelism.
+**Package Refactoring and Migration:**
+* Renamed and moved the `highlight` package definition from `pkgs/tools/text/highlight/default.nix` to `pkgs/by-name/hi/highlight/package.nix`, aligning it with the new package organization.
+
+**Nix Expression Modernization:**
+* Updated the derivation to use the modern function argument style (`finalAttrs`) and enabled `strictDeps` and `__structuredAttrs` for stricter and more reproducible builds.
+* Changed the GitLab source fetching to use the `tag` attribute instead of `rev` for clarity and correctness.
+
+**Package Set Registration:**
+* Removed the old registration of `highlight` from `pkgs/top-level/all-packages.nix`, reflecting its migration to the new location.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531052
+base-commit: b6e01e95edd14ec785c929c37f0f7c66e9c08c0f
