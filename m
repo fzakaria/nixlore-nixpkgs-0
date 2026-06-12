@@ -1,15 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kip: init at 0.15.0
-Date: Fri, 12 Jun 2026 08:42:05 +0000
-Message-ID: <530983.c4689219403@nixpkgs.nixlore.dev>
-In-Reply-To: <530983@nixpkgs.nixlore.dev>
-References: <530983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 26.6.2 -> 26.6.5
+Date: Fri, 12 Jun 2026 08:42:26 +0000
+Message-ID: <530933.r4483896660@nixpkgs.nixlore.dev>
+In-Reply-To: <530933@nixpkgs.nixlore.dev>
+References: <530933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530983#issuecomment-4689219403
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530933#pullrequestreview-4483896660
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/27404859260
+Approved.
+
+Reviewed-by: totoroot <totoroot@users.noreply.github.com>
