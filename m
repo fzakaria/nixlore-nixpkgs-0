@@ -1,27 +1,30 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-changes: 0.0.78 -> 0.2.6
-Date: Fri, 12 Jun 2026 20:14:24 +0000
-Message-ID: <520193.rc3406008070@nixpkgs.nixlore.dev>
-In-Reply-To: <520193.rc3382395977@nixpkgs.nixlore.dev>
-References: <520193@nixpkgs.nixlore.dev> <520193.rc3382395977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sink-rotate: update src and accept upstream versioning
+Date: Fri, 12 Jun 2026 21:00:39 +0000
+Message-ID: <520113.rc3406217450@nixpkgs.nixlore.dev>
+In-Reply-To: <520113.patch.f42490dc69e2@nixpkgs.nixlore.dev>
+References: <520113@nixpkgs.nixlore.dev> <520113.patch.f42490dc69e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520193#discussion_r3406008070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520113#discussion_r3406217450
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openapi-changes/package.nix b/pkgs/by-name/op/openapi-changes/package.nix
-> @@ -9,27 +9,50 @@
+> diff --git a/pkgs/by-name/si/sink-rotate/package.nix b/pkgs/by-name/si/sink-rotate/package.nix
+> @@ -5,22 +5,20 @@
 > [...]
->  
->    src = fetchFromGitHub {
->      owner = "pb33f";
->      repo = "openapi-changes";
->      rev = "v${finalAttrs.version}";
-> -    hash = "sha256-Ct4VyYFqdMmROg9SE/pFNOJozSkQtKpgktJVgvtW/HA=";
-> +    hash = "sha256-zPDZFJuru67rw4xFSa4tMucmHiin27a112wdCpIpjiQ=";
->    };
+>  }:
+> -let
+> -  version = "2.3.0";
+> -in
+>  rustPlatform.buildRustPackage {
+>    pname = "sink-rotate";
+> -  inherit version;
+> +  version = "0-unstable-2026-05-14";
 
-This can lead to nondeterministic hashes, see https://github.com/NixOS/nixpkgs/issues/8567. I think the current solution is preferable.
+The [guideline](https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning) is to put the latest release before unstable, `0` is used when there are no releases.
+```suggestion
+  version = "2.3.0-unstable-2026-05-14";
+```
