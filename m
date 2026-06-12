@@ -1,43 +1,43 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.arviz-plots: 1.1.0 -> 1.2.0
-Date: Fri, 12 Jun 2026 21:33:30 +0000
-Message-ID: <531161.patch.b0690d3a4e5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.arviz: 1.1.0 -> 1.2.0
+Date: Fri, 12 Jun 2026 21:33:31 +0000
+Message-ID: <531161.patch.0d73a01dcc7d@nixpkgs.nixlore.dev>
 In-Reply-To: <531161@nixpkgs.nixlore.dev>
 References: <531161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531161/commits/b0690d3a4e5bc90e8a9a2acb2318fbf3300f3b1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531161/commits/0d73a01dcc7dda9b92996dfa0cf65d6bf8cf0f57
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/arviz-devs/arviz-plots/compare/v1.1.0...v1.2.0
+Diff: https://github.com/arviz-devs/arviz/compare/v1.1.0...v1.2.0
 
-Changelog: https://github.com/arviz-devs/arviz-plots/blob/v1.2.0/CHANGELOG.md
+Changelog: https://github.com/arviz-devs/arviz/blob/v1.2.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/arviz-plots/default.nix | 4 ++--
+ pkgs/development/python-modules/arviz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/arviz-plots/default.nix b/pkgs/development/python-modules/arviz-plots/default.nix
-index 5e7a4a87e052..124dfb4ae34e 100644
---- a/pkgs/development/python-modules/arviz-plots/default.nix
-+++ b/pkgs/development/python-modules/arviz-plots/default.nix
-@@ -41,7 +41,7 @@
+diff --git a/pkgs/development/python-modules/arviz/default.nix b/pkgs/development/python-modules/arviz/default.nix
+index abfabf9053ae..84f681b56191 100644
+--- a/pkgs/development/python-modules/arviz/default.nix
++++ b/pkgs/development/python-modules/arviz/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "arviz-plots";
+   pname = "arviz";
 -  version = "1.1.0";
 +  version = "1.2.0";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -49,7 +49,7 @@ buildPythonPackage (finalAttrs: {
+@@ -25,7 +25,7 @@ buildPythonPackage (finalAttrs: {
      owner = "arviz-devs";
-     repo = "arviz-plots";
+     repo = "arviz";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-ti1wD/aPNCk59wkad+xkvIKTB2Wkupovlo0Hg0YqK1o=";
-+    hash = "sha256-C08HLWnCixreeMj5imN7iOnYgYUZZ3+XG0lPExL4O1c=";
+-    hash = "sha256-M9tj1X65hiLpI32X+t/gPYZHGwmAQ+9n52e8lVptg7k=";
++    hash = "sha256-pbYc9ofBTAZ9e7IqAgHXT0EXhbQzovSdc6X3SysAKhw=";
    };
  
    build-system = [
