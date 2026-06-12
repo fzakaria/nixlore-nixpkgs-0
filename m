@@ -1,39 +1,24 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci: update pinned
-Date: Fri, 12 Jun 2026 16:20:49 +0000
-Message-ID: <531073.patch.410392ba2202@nixpkgs.nixlore.dev>
-In-Reply-To: <531073@nixpkgs.nixlore.dev>
-References: <531073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ci: update pinned
+Date: Fri, 12 Jun 2026 16:21:09 +0000
+Message-ID: <531074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531073/commits/410392ba22029eb46dbfa5ce2f3b332ab2b60591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531074
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had managed to not actually include the nixpkgs-vet update (0.3.0 -> 0.3.2)
-in my last pin bump.
+Bot-based backport to `release-26.05`, triggered by a label in #530903.
 
-(cherry picked from commit 524e78abe63b72872ca0053e9d658961fd868a82)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- ci/pinned.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/ci/pinned.json b/ci/pinned.json
-index d161a3d78e1c..0e8f2b8ff61c 100644
---- a/ci/pinned.json
-+++ b/ci/pinned.json
-@@ -9,9 +9,9 @@
-       },
-       "branch": "nixpkgs-unstable",
-       "submodules": false,
--      "revision": "cbb5cf358f50aa6acc9efd6113b7bcfbc352cd73",
--      "url": "https://github.com/NixOS/nixpkgs/archive/cbb5cf358f50aa6acc9efd6113b7bcfbc352cd73.tar.gz",
--      "hash": "sha256-IX7G1dlKrOqPOImfbo7ADDfV5yU1+j+MRChI3TL4tAA="
-+      "revision": "8c91a71d13451abc40eb9dae8910f972f979852f",
-+      "url": "https://github.com/NixOS/nixpkgs/archive/8c91a71d13451abc40eb9dae8910f972f979852f.tar.gz",
-+      "hash": "sha256-fnzKKPvS+oieI/pTzotA5tkoM47EB1NpaBcgk4R97hE="
-     },
-     "treefmt-nix": {
-       "type": "Git",
+GitHub: https://github.com/NixOS/nixpkgs/pull/531074
+base-commit: b4379de8be262fb003071a748386b2d1436d2847
