@@ -1,48 +1,24 @@
-From: "Andreas Wiese" <aw-devel@meterriblecrew.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bcachefs: fix scrub command
-Date: Fri, 12 Jun 2026 17:49:36 +0000
-Message-ID: <531094.patch.4a5ddc13dc6d@nixpkgs.nixlore.dev>
-In-Reply-To: <531094@nixpkgs.nixlore.dev>
-References: <531094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/bcachefs: fix scrub command
+Date: Fri, 12 Jun 2026 17:50:06 +0000
+Message-ID: <531095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531094/commits/4a5ddc13dc6d00af6c2831ed0fcc33e431c45408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531095
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before bcachefs-tools v1.34.0, scrub command was `bcachefs data scrub
-…`, then it got `bcachefs scrub …` with the old one still working.  The
-old one doesn't work anymore.
+Bot-based backport to `release-26.05`, triggered by a label in #518198.
 
-Fix the command for `services.bcachefs.autoScrub`, including version switch.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-(cherry picked from commit 84ef80c6e737c2b15d9f96f797a9857664bf95c8)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/modules/tasks/filesystems/bcachefs.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-index d6d08f232738..5c4cbe88bed2 100644
---- a/nixos/modules/tasks/filesystems/bcachefs.nix
-+++ b/nixos/modules/tasks/filesystems/bcachefs.nix
-@@ -368,12 +368,16 @@ in
-                   "sleep.target"
-                 ];
- 
--                script = "${lib.getExe cfg.package} data scrub ${fs}";
--
-                 serviceConfig = {
-                   Type = "oneshot";
-                   Nice = 19;
-                   IOSchedulingClass = "idle";
-+
-+                  ExecStart = lib.join " " [
-+                    (lib.getExe cfg.package)
-+                    (if lib.versionOlder cfg.package.version "v1.34.0" then "data scrub" else "scrub")
-+                    (utils.escapeSystemdExecArg fs)
-+                  ];
-                 };
-               };
-           in
+GitHub: https://github.com/NixOS/nixpkgs/pull/531095
+base-commit: a06029d13f9b4a70db3aae42d4f233e6f6c92075
