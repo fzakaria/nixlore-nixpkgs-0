@@ -1,50 +1,67 @@
-From: "jecaro" <jecaro@users.noreply.github.com>
+From: "jecaro" <jeancharles.quillet@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] id3: 0.81 -> 0.82
-Date: Fri, 12 Jun 2026 16:18:09 +0000
-Message-ID: <531072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] id3: 0.81 -> 0.82
+Date: Fri, 12 Jun 2026 16:18:10 +0000
+Message-ID: <531072.patch.f47f34442f81@nixpkgs.nixlore.dev>
+In-Reply-To: <531072@nixpkgs.nixlore.dev>
+References: <531072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531072/commits/f47f34442f81671f51f9b512c3749516a91ba225
 X-GitHub-Login: jecaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelog: https://github.com/squell/id3/releases/tag/0.82
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog:
+https://github.com/squell/id3/releases/tag/0.82
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531072
-base-commit: efde0aa842acd479121e85c3c86f58d6119d5bd3
+ pkgs/by-name/id/id3/fix-gcc15.patch | 12 ------------
+ pkgs/by-name/id/id3/package.nix     |  9 ++-------
+ 2 files changed, 2 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/by-name/id/id3/fix-gcc15.patch
+
+diff --git a/pkgs/by-name/id/id3/fix-gcc15.patch b/pkgs/by-name/id/id3/fix-gcc15.patch
+deleted file mode 100644
+index ddce9ac753fc..000000000000
+--- a/pkgs/by-name/id/id3/fix-gcc15.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/fileops.c b/fileops.c
+-index 1e70af1..9017bd0 100644
+---- a/fileops.c
+-+++ b/fileops.c
+-@@ -68,7 +68,6 @@ FILE *ftemp(char *templ, const char *mode)
+- #else
+-     int fd = mkstemp(templ);
+-     if(fd >= 0) {
+--        FILE* fdopen();                         /* in case -ansi is used */
+-         if(f = fdopen(fd, mode)) return f;
+-         close(fd);
+- #endif
+diff --git a/pkgs/by-name/id/id3/package.nix b/pkgs/by-name/id/id3/package.nix
+index 99be080a9af1..0fb5c1829da5 100644
+--- a/pkgs/by-name/id/id3/package.nix
++++ b/pkgs/by-name/id/id3/package.nix
+@@ -7,20 +7,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "id3";
+-  version = "0.81";
++  version = "0.82";
+ 
+   src = fetchFromGitHub {
+     owner = "squell";
+     repo = "id3";
+     rev = finalAttrs.version;
+-    hash = "sha256-+h1wwgTB7CpbjyUAK+9BNRhmy83D+1I+cZ70E1m3ENk=";
++    hash = "sha256-WwE+DotmA4Z5H4J5ShSWERk1K2QqvY01f8qnw0IRXR8=";
+   };
+ 
+-  patches = [
+-    # https://github.com/squell/id3/pull/35
+-    ./fix-gcc15.patch
+-  ];
+-
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+ 
+   makeFlags = [ "prefix=$(out)" ];
