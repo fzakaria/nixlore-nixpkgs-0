@@ -1,52 +1,46 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libqrtr-glib: 1.2.2 -> 1.4.0
-Date: Fri, 12 Jun 2026 18:27:30 +0000
-Message-ID: <531104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libqrtr-glib: 1.2.2 -> 1.4.0
+Date: Fri, 12 Jun 2026 18:27:31 +0000
+Message-ID: <531104.patch.a734897cbe8f@nixpkgs.nixlore.dev>
+In-Reply-To: <531104@nixpkgs.nixlore.dev>
+References: <531104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531104/commits/a734897cbe8f60b361c7b376e749a3727adcd70b
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 diff: https://gitlab.freedesktop.org/mobile-broadband/libqrtr-glib/-/compare/1.2.2...1.4.0
-
-`gtk_doc` has been disabled by default and doesn't seem to be too important.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531104
-base-commit: 75a5fbf9c0266ecf6bc54a4fbff7222760c20ba1
+ pkgs/by-name/li/libqrtr-glib/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libqrtr-glib/package.nix b/pkgs/by-name/li/libqrtr-glib/package.nix
+index 16f5a7cb6301..0f8857b2d204 100644
+--- a/pkgs/by-name/li/libqrtr-glib/package.nix
++++ b/pkgs/by-name/li/libqrtr-glib/package.nix
+@@ -15,12 +15,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libqrtr-glib";
+-  version = "1.2.2";
++  version = "1.4.0";
+ 
+   outputs = [
+     "out"
+     "dev"
+-    "devdoc"
+   ];
+ 
+   src = fetchFromGitLab {
+@@ -28,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "mobile-broadband";
+     repo = "libqrtr-glib";
+     rev = finalAttrs.version;
+-    sha256 = "kHLrOXN6wgBrHqipo2KfAM5YejS0/bp7ziBSpt0s1i0=";
++    sha256 = "sha256-1zsGwZogsI0QvIvvQy5FhcRSq2Q75/J724OcM+K/QBo=";
+   };
+ 
+   strictDeps = true;
