@@ -1,64 +1,54 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tests.trivial-builders: add requireFile test
-Date: Fri, 12 Jun 2026 23:25:09 +0000
-Message-ID: <531184.patch.1c0d1c032317@nixpkgs.nixlore.dev>
-In-Reply-To: <531184@nixpkgs.nixlore.dev>
-References: <531184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-*: remove (moved to netboxPlugins package set)
+Date: Fri, 12 Jun 2026 23:26:26 +0000
+Message-ID: <531181.c4696444180@nixpkgs.nixlore.dev>
+In-Reply-To: <531181@nixpkgs.nixlore.dev>
+References: <531181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531184/commits/1c0d1c0323171aca0617aae821a67f47e0dab1cf
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531181#issuecomment-4696444180
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This asserts that the names of derivations created with requireFile
-are not influenced by differing package sets.
+## `nixpkgs-review` result
 
-(cherry picked from commit cdf24c1fec6c1ec68566b9879a065706d771fd2a)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e4d85fb`](https://github.com/Defelo/nixpkgs-review-gha/commit/e4d85fb8b5a01c682542fa455775fee7804edfb0))
+
+Command: `nixpkgs-review pr 531181`
+Commit: [`6e9a34f355acba7a99f9ef1250a519a661825428`](https://github.com/NixOS/nixpkgs/commit/6e9a34f355acba7a99f9ef1250a519a661825428) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e9a34f355acba7a99f9ef1250a519a661825428..pull/531181/head))
+Merge: [`1343938ad7b2370aba1e554fc844460bca68a1e5`](https://github.com/NixOS/nixpkgs/commit/1343938ad7b2370aba1e554fc844460bca68a1e5)
+
+Triggered by @felbinger (26925347)
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/27448249861/attempts/2
+
 ---
- .../trivial-builders/test/default.nix         |  1 +
- .../trivial-builders/test/requireFile.nix     | 22 +++++++++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/build-support/trivial-builders/test/requireFile.nix
+### `x86_64-linux`
+:fast_forward: 1 package blacklisted:
 
-diff --git a/pkgs/build-support/trivial-builders/test/default.nix b/pkgs/build-support/trivial-builders/test/default.nix
-index 836a29342168..e83a41a1cc7b 100644
---- a/pkgs/build-support/trivial-builders/test/default.nix
-+++ b/pkgs/build-support/trivial-builders/test/default.nix
-@@ -25,6 +25,7 @@ recurseIntoAttrs {
-   symlinkJoin = recurseIntoAttrs (callPackage ./symlink-join.nix { });
-   overriding = callPackage ../test-overriding.nix { };
-   inherit references;
-+  requireFile = callPackage ./requireFile.nix { };
-   writeCBin = callPackage ./writeCBin.nix { };
-   writeClosure-union = callPackage ./writeClosure-union.nix {
-     inherit (references) samples;
-diff --git a/pkgs/build-support/trivial-builders/test/requireFile.nix b/pkgs/build-support/trivial-builders/test/requireFile.nix
-new file mode 100644
-index 000000000000..da06e73646d1
---- /dev/null
-+++ b/pkgs/build-support/trivial-builders/test/requireFile.nix
-@@ -0,0 +1,22 @@
-+{
-+  pkgsStatic,
-+  lib,
-+  requireFile,
-+  emptyFile,
-+}:
-+let
-+  name = "this-is-a-test";
-+  requireFileTest =
-+    requireFile:
-+    requireFile {
-+      inherit name;
-+      url = "this-is-a-test";
-+      hash = lib.fakeHash;
-+    };
-+  requireFile-native = requireFileTest requireFile;
-+  requireFile-static = requireFileTest pkgsStatic.requireFile;
-+in
-+assert lib.assertMsg (
-+  requireFile-native.name == name && requireFile-static.name == name
-+) "requireFile derivation name must be the same across different package sets";
-+emptyFile
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+:fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- nixpkgs-manual
