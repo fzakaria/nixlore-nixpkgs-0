@@ -1,15 +1,16 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modular-services: add portable `process.environment`
-Date: Fri, 12 Jun 2026 15:35:04 +0000
-Message-ID: <518860.r4486957398@nixpkgs.nixlore.dev>
-In-Reply-To: <518860@nixpkgs.nixlore.dev>
-References: <518860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.38.2 -> 1.38.3
+Date: Fri, 12 Jun 2026 17:51:20 +0000
+Message-ID: <518937.c4693866568@nixpkgs.nixlore.dev>
+In-Reply-To: <518937@nixpkgs.nixlore.dev>
+References: <518937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518860#pullrequestreview-4486957398
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518937#issuecomment-4693866568
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In pretty good shape
+Successfully created backport PR for `release-25.11`:
+- #531096
