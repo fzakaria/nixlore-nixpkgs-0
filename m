@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enlightenment.evisum: 2.0.10 -> 2.0.11
-Date: Fri, 12 Jun 2026 20:11:25 +0000
-Message-ID: <531134.patch.18c1a450a611@nixpkgs.nixlore.dev>
-In-Reply-To: <531134@nixpkgs.nixlore.dev>
-References: <531134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-mail: 5.3.6 -> 5.3.7
+Date: Fri, 12 Jun 2026 20:11:27 +0000
+Message-ID: <531133.c4694941395@nixpkgs.nixlore.dev>
+In-Reply-To: <531133@nixpkgs.nixlore.dev>
+References: <531133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531134/commits/18c1a450a611bd5d51d30aa36d2403ab7326e0f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531133#issuecomment-4694941395
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/enlightenment/evisum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/desktops/enlightenment/evisum/default.nix b/pkgs/desktops/enlightenment/evisum/default.nix
-index 9e2bf8f773ef..f1ab980b1fd1 100644
---- a/pkgs/desktops/enlightenment/evisum/default.nix
-+++ b/pkgs/desktops/enlightenment/evisum/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "evisum";
--  version = "2.0.10";
-+  version = "2.0.11";
- 
-   src = fetchurl {
-     url = "https://download.enlightenment.org/rel/apps/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "ipp0Yv6uOcEnymkq6A534/pch8Eb2v7E38BgT99XNB4=";
-+    sha256 = "dc7m5o7xIEPacBH1Zo+bb7MLgEidRjPwlB0U63B2/w4=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531133`
+Commit: `db4669fffcaa5c503e53ef2695e7fc1e85ca7443`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- electron-mail
