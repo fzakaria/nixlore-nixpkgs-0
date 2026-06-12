@@ -1,15 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nix-prefetch-git: disable maintenance mode via environment variables
-Date: Fri, 12 Jun 2026 23:15:46 +0000
-Message-ID: <531122.merged.1781306146@nixpkgs.nixlore.dev>
-In-Reply-To: <531122@nixpkgs.nixlore.dev>
-References: <531122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [WIP] Deprecation warnings for maintainerless leaf packages
+Date: Fri, 12 Jun 2026 23:23:09 +0000
+Message-ID: <531180.c4696416452@nixpkgs.nixlore.dev>
+In-Reply-To: <531180@nixpkgs.nixlore.dev>
+References: <531180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531122
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531180#issuecomment-4696416452
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 12602a2167ba5157367eb003a8b3985246a61735.
+Before further progress on this, can you please review
+https://github.com/NixOS/nixpkgs/pull/519600? I also see several performance pitfalls in this PR. Depending on outputsMeta will require forcing the value of the generated meta, which is very bad for performance.
