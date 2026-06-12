@@ -1,17 +1,15 @@
-From: "ngerstle" <ngerstle@users.noreply.github.com>
+From: "krishnans2006" <krishnans2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.0
-Date: Thu, 11 Jun 2026 19:55:33 +0000
-Message-ID: <512341.c4684417137@nixpkgs.nixlore.dev>
-In-Reply-To: <512341@nixpkgs.nixlore.dev>
-References: <512341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-wakatime-ls: init at 0.1.10
+Date: Fri, 12 Jun 2026 03:05:56 +0000
+Message-ID: <512098.c4686947384@nixpkgs.nixlore.dev>
+In-Reply-To: <512098@nixpkgs.nixlore.dev>
+References: <512098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512341#issuecomment-4684417137
-X-GitHub-Login: ngerstle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512098#issuecomment-4686947384
+X-GitHub-Login: krishnans2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, merging this will break the module and all existing instances. We need to update the module alongside.
-
-Instead of completely halting, can we introduce 16 (or 16.1) as a separate package named `stalwart_0_16` and an assert in the module to highlight incompatibility 0.16 until the module is updated?
+@tomasriveral thanks for the review, wish this info on best practices was a bit more public (or maybe I just don't know where to look). I believe I've made every change you requested.
