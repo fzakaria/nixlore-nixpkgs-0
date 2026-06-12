@@ -1,15 +1,1985 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fprintd: replace systemd dependency with systemdLibs
-Date: Fri, 12 Jun 2026 00:11:58 +0000
-Message-ID: <528571.merged.1781223118@nixpkgs.nixlore.dev>
-In-Reply-To: <528571@nixpkgs.nixlore.dev>
-References: <528571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dulwich: 1.2.1 -> 1.2.6
+Date: Fri, 12 Jun 2026 04:51:18 +0000
+Message-ID: <528874.c4687577340@nixpkgs.nixlore.dev>
+In-Reply-To: <528874@nixpkgs.nixlore.dev>
+References: <528874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528571
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528874#issuecomment-4687577340
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5fe71a44a0f98c585938b163ce62d04b98ce392.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 528874`
+Commit: [`0031bcfa22b0d3013a2ef33a1d608a576cfa95e0`](https://github.com/NixOS/nixpkgs/commit/0031bcfa22b0d3013a2ef33a1d608a576cfa95e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0031bcfa22b0d3013a2ef33a1d608a576cfa95e0..pull/528874/head))
+Merge: [`500e4e69f65e6979f94dc89f08b49ee86abe703e`](https://github.com/NixOS/nixpkgs/commit/500e4e69f65e6979f94dc89f08b49ee86abe703e)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27390748991/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/zwqkqsspv8jrpixi0s8najb2l4zx4m5q-devpi-client-7.2.1 \
+  /nix/store/n7nv3d06yyrsxaj429j2n5ayn17z32g7-python3.13-python-otcextensions-0.34.1 \
+  /nix/store/5b7ckbb0hfyibbyclpd4shrdzinv3hsc-python3.14-swh-web-client-0.9.2 \
+  /nix/store/1fi6y8b0pvabgg8f742dvgdkl61wvwrb-python3.13-dvc-3.67.1-dist \
+  /nix/store/73gvrz3547safzlmsw3pn55ia34qbdzs-python3.13-gto-1.9.0 \
+  /nix/store/4lysq0hs2ly4mk7882wksbzfyc7y3ci3-python3.13-python-octaviaclient-3.13.0 \
+  /nix/store/102z3m20pkndp8r0i1k1gnwa0px9pnb1-python3.14-oslo-utils-10.0.1 \
+  /nix/store/g9mqppb1jwrya5whs351jksd2s8bsg0n-python3.13-silver-platter-0.8.4-dist \
+  /nix/store/kna69cngylhms5hgwnqql3nwvnvhs7b6-python3.14-cometx-3.6.6 \
+  /nix/store/1xsrq30xb385al3ck5zwqkk2p9ncns3s-python3.14-oslo-context-6.3.0 \
+  /nix/store/3c4x91mdb7bfc2xk0840dd5l94mwdccy-python3.13-pyghmi-1.6.16 \
+  /nix/store/0icnbgkb5712mf0n0slyapagp6ihgb3b-python3.13-python-troveclient-8.10.0 \
+  /nix/store/c8xxvwqj9pnzkh5zr9292539lrv9wlqk-gaphor-3.3.2-dist \
+  /nix/store/851rfinshvgh9rb86ydwzgkx5h8mh48k-python3.13-python-manilaclient-6.0.0 \
+  /nix/store/0wh9hgcva34bbzy1mgmqnjl1v057434g-python3.13-osc-placement-4.8.0 \
+  /nix/store/d55gr22rs26r2ds6pd452bhz2l262lfg-python3.13-swh-journal-2.0.0 \
+  /nix/store/zwzs8f4rbmn3130baj9v9l8dfq732zha-stestr-check-hook \
+  /nix/store/pl4myb430bw8zf187bdvzxfrdl9ns84w-errbot-6.2.0 \
+  /nix/store/rfsbwaciv13vpw7ncb3a001ydcij2a4b-python3.14-caldav-3.2.1-dist \
+  /nix/store/9brrlxmlxd1q8j19vgfsrs2qpz3rm8bl-python3.14-python-aodhclient-3.10.1 \
+  /nix/store/xdk3dyc6s72pf8pm9c18manzcvgy740p-python3.13-stestr-4.2.0 \
+  /nix/store/kzsncd7h2vvhnj2nlgzi655yx5gq8qci-python3.14-osc-placement-4.8.0 \
+  /nix/store/6gy93360b7rypbx97ff976sxacvlny9j-python3.14-breezy-3.3.21 \
+  /nix/store/wsm27702601r19hdpn2i26j47jx3jd9f-python3.14-python-novaclient-18.12.0 \
+  /nix/store/cgx0l87zz1y9v23c3ic1lcbm9kchn6xa-python3.14-pyghmi-1.6.16-dist \
+  /nix/store/aa9mdp60n18h82cvkf4ppf7rvkzdz9xx-python3.13-poetry-plugin-export-1.10.0-dist \
+  /nix/store/1arr08hylha3ncf1ww68n3x9xq0fm3kq-python3.14-hacking-8.0.0-dist \
+  /nix/store/ppjdyhzr0q56idifwx3in3kdpzn7z6ml-python3.14-dvc-studio-client-0.22.0-dist \
+  /nix/store/f5zsarw1akkgv0xwb4blb5gdqrgd2lli-python3.14-python-jenkins-1.8.3 \
+  /nix/store/sn9bm4b0hbggvkyai28s6g42bl0mb4id-python3.14-swh-scheduler-3.3.2-dist \
+  /nix/store/rsr8ja0m2i5wdnnq7yr7wmzrajzqfi54-python3.13-python-openstackclient-10.0.0-dist \
+  /nix/store/na3nrm6nzng8x8hngifz59yq7wncs1cn-prowler-5.12.3-dist \
+  /nix/store/xpp7vp8sivvwyi0p6lx45ivlhk5p56h8-bashate-2.1.1-dist \
+  /nix/store/r202xbmmdhrkw2f19cxii3byn6wf1ds7-python3.14-klaus-3.0.1 \
+  /nix/store/3s6s59l0c6vnxgw7qc4xvz4cvbq5c7k6-python3.14-python-manilaclient-6.0.0 \
+  /nix/store/d06c2349a7cjmyscgnvdsv64j5cgcszh-nix-prefetch-scripts \
+  /nix/store/vgicdgd32ws07kqa9hf1w1fa25f7xxki-python3.13-oslo-log-8.1.0-dist \
+  /nix/store/a5wxfzf62nlyhdd3fxl4pv4f4h6gfhgm-python3.13-python-mistralclient-6.2.0-dist \
+  /nix/store/hf9xadlhqlw8vrnxls6v6gz6y4armcb2-python3.14-python-watcherclient-4.10.0 \
+  /nix/store/f8yrqwyphk2jas1nna3nsqqnn7rvz3yq-python3.13-python-octaviaclient-3.13.0-dist \
+  /nix/store/p9wjdnfblzxl4ggsfd1fzrgpa6q04wz1-python3.13-oslo-serialization-5.9.1 \
+  /nix/store/s1fbbzll7vy0742s5wrbl7k8j2dshcdg-python3.13-dvc-3.67.1-dist \
+  /nix/store/nrcdkqyixjph85prjdcpzzy64j8h280h-python3.13-python-cinderclient-9.9.0 \
+  /nix/store/abacblk5xkmrx8grs2f7cyqxm46vf8sb-python3.14-python-octaviaclient-3.13.0-dist \
+  /nix/store/ghwp02gljdnwb7kgc4nr96rpqvchbsvi-python3.14-oslo-concurrency-7.4.1-dist \
+  /nix/store/1h52dfjhjbrzrjd2wmf1x1pl4jl0bc2c-python3.13-python-cinderclient-9.9.0-dist \
+  /nix/store/wxavhzj0zqrl5wrf749pv9l1nad31s2h-python3.14-osc-lib-4.6.0-dist \
+  /nix/store/v11hvbnlbsfm8160j1a25np882xhwf5g-python3.13-openstacksdk-4.13.0 \
+  /nix/store/nh4llj5kqm1z4blnkcsrwb01ih3x05f2-python3.13-openstacksdk-4.13.0-man \
+  /nix/store/8b6gnxq0jynqjahy0n2a97wjia8h0xh4-python3.13-python-barbicanclient-7.3.0-dist \
+  /nix/store/g0r28pyqd3g6hib893f6cxlq8j7k8wld-python3.13-dvclive-3.49.0-dist \
+  /nix/store/857m4jnjj3xm0r65cfzm4raqf5a1shim-python3.13-oslo-db-18.0.0 \
+  /nix/store/0mp3xr3nkql5ls123spjrkn9m4yx4g3v-python3.14-debtcollector-3.0.0-dist \
+  /nix/store/ppfs1bc8ir82qgqp8slnnd46d08lapfy-python3.13-pygerber-2.4.3-dist \
+  /nix/store/7085c20sbv3hnp16ryyqdjc8r6wzzcmq-python3.13-python-otcextensions-0.34.1-dist \
+  /nix/store/gdm383zfy79aqbvpxs903wsljz96il0a-python3.14-keystoneauth1-5.14.0-dist \
+  /nix/store/3vbdpsqya1hg7470ysa8wqh75g2vz0qw-python3.13-swh-journal-2.0.0-dist \
+  /nix/store/yypbnn2m54c7xlyaxnzgqyrlsxhknbcy-python3.13-check-manifest-0.51-dist \
+  /nix/store/0gxmrq12wbybpqydamr6axb7sipk77kg-python3.14-dvclive-3.49.0-dist \
+  /nix/store/yb150v65miapi8fnbz5v9lymbd8s3d5f-python3.13-python-glanceclient-4.11.0 \
+  /nix/store/5llvinc460l3ywmlch65c0ncj9wdlk1p-python3.14-python-otcextensions-0.34.1-dist \
+  /nix/store/b4zkf0i8jci0f99snm8dznkds6b9j4jj-python3.13-dvc-studio-client-0.22.0-dist \
+  /nix/store/ivcf1lbgcx9j0xs5djma9s25aizskx9n-python3.13-caldav-3.2.1-dist \
+  /nix/store/z6x3zacr90bqy6bhhcdxi0j8x9w4b6gw-python3.13-breezy-3.3.21 \
+  /nix/store/pfdmccgj8r9y2r3i70l7fq2f3kgdhqs8-python3.13-python-swiftclient-4.10.0-dist \
+  /nix/store/k0m1jxqmkw1sn9pn941jqg0wlknhbf0h-python3.14-cliff-4.13.2-dist \
+  /nix/store/0h8ny7xnihmfh64wdzc20zn7pnmlmlmg-python3.13-caldav-3.2.1 \
+  /nix/store/4k1y7w56abr5klcwdlsy6s60rwh2hkml-python3.13-python-openstackclient-10.0.0 \
+  /nix/store/l572wf7j3yfz5k263qxql1hlbi3spc55-python3.13-python-watcherclient-4.10.0-dist \
+  /nix/store/piv4ad06jybs8z6h3qm4sbackj9z11qq-python3.13-swh-export-1.11.7 \
+  /nix/store/nfi69sdj9dh8r5lg6hi4r8c3dj8rgn53-python3.13-scmrepo-3.6.2 \
+  /nix/store/ckp2q0wmfyzl0s32bl4sfj2lc0kwp1pk-python3.14-python-keystoneclient-5.8.0-dist \
+  /nix/store/yf8d8rwmvwy70bpa7wz25pfvd8wfxbdb-python3.14-dvc-3.67.1-dist \
+  /nix/store/cvm6rmb06nic32bcqvs5h5qrzscwflqp-python3.14-reno-4.1.0 \
+  /nix/store/0cdfvxfd3akwn2chmssrr5cmrk7yi4xd-python3.13-keystoneauth1-5.14.0-dist \
+  /nix/store/sqbv98rmzqzh1vlbk7ji3hqjj1wchkyd-python3.13-executorch-1.2.0-dist \
+  /nix/store/njpgczibq71ghcqfymdn9iwj9vza64g9-flatpak-builder-1.4.4-doc \
+  /nix/store/lvnqhigcvpa9sqp6q541silcad9pfpdq-python3.13-python-aodhclient-3.10.1-dist \
+  /nix/store/rg8h9lximgm8h5milqnz2gg4qp1sln22-bashate-2.1.1 \
+  /nix/store/yk8mdv1342vnjw0kjc9n6n1v3q5fbw3g-flatpak-builder-1.4.4-installedTests \
+  /nix/store/sccvr9l1yi5bjykqx4rm08qmf9rh7xcw-python3.13-silver-platter-0.8.4 \
+  /nix/store/sb0lgcx87siqz5xvxj6pymwbrkgjnf4w-python3.13-cliff-4.13.2-dist \
+  /nix/store/nnh3nm7w5ib48xzi6i6r6wkpg4sm80yj-python3.13-python-watcherclient-4.10.0 \
+  /nix/store/9ab0w4hxyd801bzjmx7shk595xfn036x-python3.13-dvc-3.67.1 \
+  /nix/store/1h493ih8g11jdlgzazybqx1y93xf4w9s-python3.14-mmcv-2.2.0 \
+  /nix/store/isg0wma1yi0nh9nrikjr8fgg2f1c8b3y-python3.13-poetry-2.4.1-dist \
+  /nix/store/bbl0r0b8yzmf3gz9m7iqh2gsf50gbklg-python3.13-pygerber-2.4.3 \
+  /nix/store/hknlf1q7jmcjvggla41ckl8nff8aras8-python3.13-swh-export-1.11.7-dist \
+  /nix/store/hp302q0lvdfrbq4n876y3mppk50w93li-python3.14-swh-storage-4.2.0-dist \
+  /nix/store/2vcy8rlw1nk0mgjz257m1lcn5bcjrs2z-python3.14-python-cinderclient-9.9.0-dist \
+  /nix/store/248hhfw6hxl8vcxxz6ccm4313jqbqqdj-watchgha-2.7.0-dist \
+  /nix/store/06im8m0jb8cim7mngb3gnkq3666qq3h9-nix-prefetch-bzr-26.11 \
+  /nix/store/2vyw0yy6y6jbphbk38rpdzkksihnsg07-python3.12-reno-4.1.0 \
+  /nix/store/56f8njcd82vh22dbava37p7awpxiwrs9-python3.14-python-aodhclient-3.10.1-dist \
+  /nix/store/vkacsn5ayjyqwl11324i9j7f3kkc5qlv-python3.13-dulwich-1.2.6 \
+  /nix/store/a0yz4jvpyip09shjalmv5n8l8yvssv1g-python3.13-python-magnumclient-4.10.0 \
+  /nix/store/064hraq7nzfx77cppncddxvc3n93j3gw-python3.13-python-neutronclient-11.8.0 \
+  /nix/store/cdni9pqn879zfpic3mgj1g6yrbxglbhr-python3.13-python-jenkins-1.8.3-dist \
+  /nix/store/gdcvsrypay8ddfd9bivsn3jk8n8vc7pc-python3.14-stestr-4.2.0 \
+  /nix/store/816qhq4gkkqy09bb324i75xs0mrz5vcy-python3.14-swh-journal-2.0.0 \
+  /nix/store/n164h8n77kzlqfcydy5p30gbmwzxl5mc-python3.13-hacking-8.0.0 \
+  /nix/store/md00a7zb7br6c7s3gy2m0am80s5kxj94-flatpak-builder-1.4.4-man \
+  /nix/store/sdvwfc98p4sb001aa9pwliqbjfzh4q19-python3.13-poetry-2.4.1 \
+  /nix/store/sg1gn5lfwkhgp46cgbl7rcyc0bsgg214-python3.13-gto-1.9.0-dist \
+  /nix/store/q4ribxnrk0s9wx27c5b94mph40qnz8ja-python3.13-oslo-log-8.1.0 \
+  /nix/store/nbdjpi7v3jxadg5zimhnx6as6k5n64p0-python3.14-dvc-studio-client-0.22.0 \
+  /nix/store/b2684ms87dvx302sn6qrlipbxl78ly75-python3.14-python-manilaclient-6.0.0-dist \
+  /nix/store/sffznjn8ys9hp1ly9yabcb9675r27j58-devpi-client-7.2.1-dist \
+  /nix/store/mjak9k7x2y4m11385ny5nd88aifh979x-open-web-calendar-1.51 \
+  /nix/store/ik03155mv37isrh7knzjid9sdxiivs7k-python3.14-python-openstackclient-10.0.0-dist \
+  /nix/store/934g6shayy84np94gaij880s6pdymq88-python3.14-reno-4.1.0-dist \
+  /nix/store/bhdkjwfckzpbqb29cfdaq184h5nsmscs-python3.13-poetry-audit-plugin-1.0.0 \
+  /nix/store/yzkg7br7hcr677k7djkifwzgwpp89m4n-python3.14-python-zunclient-5.4.0-dist \
+  /nix/store/3mmplhn4nbrqm8inf1yg6405krrb3p20-python3.14-osc-placement-4.8.0-dist \
+  /nix/store/s8xpydkr0mwp8zjm3zm0aayc3hdkxnla-xandikos-0.4.0 \
+  /nix/store/xl3ywfsx6skf4md2z93szagihpfj40rq-python3.13-breezy-3.3.21-dist \
+  /nix/store/3dn2il3bcvbn6v29k1y1lz9z34327m16-python3.13-swh-auth-0.10.0 \
+  /nix/store/arj71gfv224c5x2hl7vnp6h7x3pv4a4i-python3.14-oslo-i18n-6.8.0 \
+  /nix/store/wcydpnxgs0hwvkwjx1nw7xhyz02w144f-python3.13-swh-web-client-0.9.2-dist \
+  /nix/store/dmcmbalmi6rjhk7x1ih30vxvfhayz8kp-python3.13-python-jenkins-1.8.3 \
+  /nix/store/1ji5587faxphi8scisk469r8yzjpb2b9-python3.14-python-zunclient-5.4.0 \
+  /nix/store/z8n81z8254nvgwqh6xbls2j3kkw0676r-python3.13-oslo-context-6.3.0-dist \
+  /nix/store/q2h52466yz25g9mgrsagv8z92p3zgyil-python3.14-silver-platter-0.8.4 \
+  /nix/store/y4817x9npcfihi50gx06yw4i7wg5mxyc-silver-platter-0.8.4 \
+  /nix/store/abh52agb54d0kk366r3ad82r3382qp9n-python3.14-os-client-config-2.3.0 \
+  /nix/store/jwlscvkqcdmla59jgzs70yg1w6km9nx7-python3.13-cliff-4.13.2 \
+  /nix/store/gmxs3h38h52dgjcd21sa2wb1yr6vfg3f-python3.13-python-heatclient-5.1.0 \
+  /nix/store/j1niyiz21nxy0060cvvbsm24py5pzc04-python3.13-hg-git-1.2.0-dist \
+  /nix/store/bd3pybblp3wng4c6bicskywr81qpr2q4-python3.14-oslo-metrics-0.16.0 \
+  /nix/store/jasgypsg6m16yn0gf2ags8pwzc4jkkq7-python3.13-oslo-metrics-0.16.0 \
+  /nix/store/xjcx11rcjjmb4mrvwrcrcawzigdai4r4-hydra-0-unstable-2026-03-16-doc \
+  /nix/store/s8cw7yzq796mrs3jxdrbzk2qv844w8ha-python3.13-reno-4.1.0-dist \
+  /nix/store/mzz5dajpmcdb4l44vm99bdcngp21wqpc-python3.14-klaus-3.0.1-dist \
+  /nix/store/nszkkqrqbyxksjxsyawhh61jz1cmd93m-kolla-21.0.0-dist \
+  /nix/store/hs4m97b836mls4a4ism59c5dc187mwpx-python3.14-swh-core-4.6.2 \
+  /nix/store/y9lqcr0fzr50w5y7mampa9nq8sjfaj60-python3.13-keystoneauth1-5.14.0 \
+  /nix/store/mymhihlpyhvx3bf7rwix28k555a43fad-python3.13-hacking-8.0.0-dist \
+  /nix/store/m9nw3ad6vkhyaaqbchjcavac38qx2nvg-python3.14-comet-ml-3.55.0 \
+  /nix/store/ihl3mpw2zqi305nn0pxz19hn8knqsy8z-python3.13-oslo-db-18.0.0-dist \
+  /nix/store/4i43p2nii0xa3mprwdpzrm1bh43qvc2r-python3.14-mmengine-0.10.7 \
+  /nix/store/i37by722yxkxlk7wr9hvp4hybx3ia8c1-python3.13-python-keystoneclient-5.8.0-dist \
+  /nix/store/k4zj9cyjsisw4v16h4ywsp4rg5365mzf-python3.13-python-zaqarclient-4.4.0 \
+  /nix/store/g2ma19xmyhk8djsph0rf2y1p6zxmcbnq-nix-update-source-0.7.0 \
+  /nix/store/1mr5y271lhv0c5rzph781kjwd6877f7p-python3.13-python-barbicanclient-7.3.0 \
+  /nix/store/f6hlwzjzvrh2ai033m5g1z9326582b11-python3.14-oslo-config-10.4.0 \
+  /nix/store/l3mc0gsp6r411jad3ba674hwyl3mybyf-python3.13-swh-scheduler-3.3.2 \
+  /nix/store/9pi9r0nwvp51blqgyxbg38l3i67jmlw4-python3.14-oslo-log-8.1.0-dist \
+  /nix/store/nk2wfwj7999p19xjyyf3193xzc00980l-python3.14-swh-model-8.4.1-dist \
+  /nix/store/4j6bqb9wczqb9mllkxjqpyi84jfag3c9-python3.14-oslo-db-18.0.0 \
+  /nix/store/z0v9gyvikziq3kwa67rx79m3yb6nfg0p-python3.13-tempest-46.2.0-dist \
+  /nix/store/ydbr8yrh3nj2wl7246258dg4ylv8bklp-python3.13-hg-git-1.2.0 \
+  /nix/store/k13c4jqf6lpy5sv15r3a0rhfc5z799iq-python3.14-hg-git-1.2.0-dist \
+  /nix/store/7c4scx1x44hgq4b3i61hyvcl6v154xpp-luarocks-packages-updater-0.0.1 \
+  /nix/store/a9nq22ryv2nzviiw8fr1bn0blaq5rmch-xandikos-0.4.0-dist \
+  /nix/store/p1pvqvqhac5xmfv0krn3m73i9xyadigq-python3.13-executorch-1.2.0 \
+  /nix/store/wx4g0qza5gw79jm2g4vq9jc0kif46rl0-python3.14-python-barbicanclient-7.3.0 \
+  /nix/store/5r2qwqxppwiz0h0jgm3niy7yzh4y77q1-python3.14-oslo-utils-10.0.1-dist \
+  /nix/store/rzk8755gj5kqzi9bm795xxg0bsiym1lv-python3.14-silver-platter-0.8.4-dist \
+  /nix/store/y3454cf6b0d31zdhj4wahydaaqvg33wy-sigil-2.7.6 \
+  /nix/store/p9j3zfihdhlkggiyx49d0ndhmnlvackr-python3.13-openstacksdk-4.13.0-dist \
+  /nix/store/zkg3lcqy4aid06c51y4ln8vbyy9ssqnp-swh \
+  /nix/store/kdr640rc2yz28md8snniv52m3b5r6sqf-python3.13-python-ironicclient-6.0.0 \
+  /nix/store/06kgzq357dqixwcw97bw1cndnsmv9avz-python3.14-breezy-3.3.21-dist \
+  /nix/store/i97zdmlpxs8fiv502k2gv4xlilbrljmi-python3.13-debtcollector-3.0.0-dist \
+  /nix/store/33rm0792ppvy1vyxiky3297b0k270dq9-python3.13-torchtune-0.6.2-unstable-2026-02-19-dist \
+  /nix/store/0gcxz4il37blg7zf89vda3nc56shn76p-python3.14-python-cinderclient-9.9.0 \
+  /nix/store/8hmsiw5pyzmdygjyp6c7c5vhrz3f743x-python3.14-swh-journal-2.0.0-dist \
+  /nix/store/b2jbz0lmxy8q7fjrknz6mqd7z1dx3b6k-python3.13-mmcv-2.2.0-dist \
+  /nix/store/8sclg6s0gikj2xp6jlcay0ki7nmbmm3s-python3.14-gto-1.9.0-dist \
+  /nix/store/q5imgnxkq5xa1441as0bh38g9a5r4djx-python3.14-oslo-metrics-0.16.0-dist \
+  /nix/store/3ckd9fkfm70vmfcfwm2vlrr7jji3hfyz-python3.14-python-watcherclient-4.10.0-dist \
+  /nix/store/zgd549q9xlmlpqlhqqj5ichig77a7bil-python3.14-python-octaviaclient-3.13.0 \
+  /nix/store/1x6l1995x3szj09wphdw481izl9a415k-prowler-5.12.3 \
+  /nix/store/pr6r316mnx1n4dzyiz34nxn74z62rcqs-python3.13-klaus-3.0.1-dist \
+  /nix/store/7i9987ykcmi74g0gisj3ha16jx09jaa8-python3.13-osc-lib-4.6.0 \
+  /nix/store/c4xz03fdqf5ldbxagjp7fb3g74ny0mkx-python3.14-swh-core-4.6.2-dist \
+  /nix/store/ncclihjxxnx5x2djbs90j09lkpq490jz-python3.13-python-manilaclient-6.0.0-dist \
+  /nix/store/36fx2qxjcn42w3qnyxi6ihn4ya09hib0-python3.14-dvclive-3.49.0 \
+  /nix/store/i7f12g2m0y1n8nr5ijpqrb9hwxnm6fv1-python3.13-debtcollector-3.0.0 \
+  /nix/store/nl19mx70v98alyribyzjs0pkg2y3wcbp-python3.13-python-keystoneclient-5.8.0 \
+  /nix/store/0z6sl3xjwz1lr1kvghi6d8d85az13jwy-python3.14-osprofiler-4.3.0 \
+  /nix/store/9778qhrg0yrhw1hq1mqqpqhni3vy00lf-python3.14-check-manifest-0.51-dist \
+  /nix/store/nvngqkp0y2igj3ff37000fq1kpkwssfg-python3.14-python-neutronclient-11.8.0-dist \
+  /nix/store/ca7xv3zhyjlwzfz9fbvr8f9aillvvdm9-python3.14-dvc-hdfs-3.0.0 \
+  /nix/store/dj7q7g04laxggvlwx2ckigaf6z93mk94-python3.14-python-magnumclient-4.10.0-dist \
+  /nix/store/mppwy2ga5gdm09xzfl4i4hbr3d6506j8-python3.13-python-zunclient-5.4.0 \
+  /nix/store/jljr3f4rw3l1ds3lw6jl9l8iqsxn0csq-python3.14-dvc-3.67.1 \
+  /nix/store/f37ni58ywz78hzr5l2panywjdksfkgav-python3.13-tempest-46.2.0 \
+  /nix/store/0x8h2bwpk60rx88av0h4119q5415bhnd-python3.13-torchtune-0.6.2-unstable-2026-02-19 \
+  /nix/store/xk6wckzsv0m8iakflzy9a69ss9fky2v7-python3.13-python-glanceclient-4.11.0-dist \
+  /nix/store/bdr07ps736w3lv9dbmifc160iz9snn1l-python3.14-jenkins-job-builder-6.4.4 \
+  /nix/store/873q2b2vv5cwi22lpd6dha3nwy591hf2-python3.14-python-novaclient-18.12.0-dist \
+  /nix/store/3x618yxgq826vcnnlbhh9a844ns4n6zy-python3.13-python-mistralclient-6.2.0 \
+  /nix/store/5gnbfxbcyxan9gb8jhi6qcifsiizgs28-python3.14-openstacksdk-4.13.0 \
+  /nix/store/yf680ygc4cb3f49qxf6mjgfg4i88cbdn-python3.13-mmengine-0.10.7-dist \
+  /nix/store/h79x1jyb7jh9f6sdxmzc2kggfkf62d5i-python3.13-oslo-serialization-5.9.1-dist \
+  /nix/store/8181r6g6w1m6vylkh8nr7wyfmgx4951a-python3.13-dvc-hdfs-3.0.0-dist \
+  /nix/store/c8ayf4x8bi3picvsr4l0lxkyc6gib714-python3.13-swh-storage-4.2.0 \
+  /nix/store/5j22brbly09yl8a2l22q0xmlyfxmj88h-python3.13-python-neutronclient-11.8.0-dist \
+  /nix/store/1kji5189xxdyxh6ha9rqwl9rvrwh644i-python3.13-poetry-plugin-shell-1.0.1-dist \
+  /nix/store/rrvj779d4516502jnvw25xqh0k2ahgkj-python3.14-tempest-46.2.0 \
+  /nix/store/n4h4as491hm8a6psynif6cdyhb33drd9-python3.13-jenkins-job-builder-6.4.4 \
+  /nix/store/v4jz28lghhxj9029icr7wbcdz88qsfq9-vcs2l-1.1.7-dist \
+  /nix/store/bfg5jrwfrz1kqh67z6waf18gywl40n5d-python3.13-python-swiftclient-4.10.0 \
+  /nix/store/yy69v2i4kd8xxrjmqf22k80llw449w4c-python3.13-python-troveclient-8.10.0-dist \
+  /nix/store/2a3p8qig7622apsbh18mrgaima360bc8-python3.13-oslo-config-10.4.0 \
+  /nix/store/fy1mz5x88r3r7sjncg1ayrni7k5z1dln-python3.13-swh-model-8.4.1-dist \
+  /nix/store/fzqfy0f8ww169rkrqh1pknh163mi3jl9-python3.13-dvclive-3.49.0 \
+  /nix/store/w6vmg3mkcnhaam5s7im0qx2wi5qycc3q-python3.14-cometx-3.6.6-dist \
+  /nix/store/f1fvcxv9k09hs7i915zfka60jm8zchvd-python3.13-mmengine-0.10.7 \
+  /nix/store/15c5x4wiwyvg3m0vkhwfp1scapby9m9i-python3.13-os-client-config-2.3.0 \
+  /nix/store/65ln1yvk8ayfwim1k88a0dwhm1w8i855-python3.13-swh-model-8.4.1 \
+  /nix/store/5vqb39g8kb95d7r7f00d6v18r11jybn4-python3.13-oslo-config-10.4.0-dist \
+  /nix/store/cwnnmbmi0syhd8nf23ah0gdyvhzd47rm-errands-46.2.10 \
+  /nix/store/bn9f68v924bqh43jfkb6836llqna6hp8-vcs2l-1.1.7 \
+  /nix/store/zvmv7i3gmlmz6v5xpgz7vmvvn7ghnmgd-hydra-0-unstable-2026-03-16 \
+  /nix/store/7hslb0m0ywirw1wc1nkds00c6xl07vf8-python3.14-jenkins-job-builder-6.4.4-dist \
+  /nix/store/yfcy2yk0m3bpcm45vw1pkwp29pyl5zyf-errbot-6.2.0-dist \
+  /nix/store/m470016n56fbska2z48vvl0659y6n9c9-python3.14-oslo-log-8.1.0 \
+  /nix/store/4n0fyd4gw6kfgr534q6b01nqkby54mlb-python3.13-oslo-i18n-6.8.0-dist \
+  /nix/store/avp4pz9z6618cv4vvn73n8qyznh2q2c4-python3.14-comet-ml-3.55.0-dist \
+  /nix/store/nbnq8cd5zf9qfzd3g6shdvf715b8w7cf-python3.14-swh-scanner-0.8.3 \
+  /nix/store/1jb2hild1cj63fpvav32nn2vb36r5a31-python3.13-osprofiler-4.3.0 \
+  /nix/store/cm3zi9kfvhmgn3w5b11k4d6vmkpsc07a-python3.14-oslo-serialization-5.9.1-dist \
+  /nix/store/lgqs63cjbkr55w09vm10zm864ll6vg68-python3.14-oslo-i18n-6.8.0-dist \
+  /nix/store/6mq7mgjpc2r5b2sx4q7b09n1bfmdvisk-python3.14-hacking-8.0.0 \
+  /nix/store/6ny7vadg2d43wlwrf783vsr7l5zvbz83-python3.13-python-novaclient-18.12.0 \
+  /nix/store/azsc9n7z7iv78lsbhfgzgnahcni5hwnp-html5validator-0.4.2-dist \
+  /nix/store/0iq53szchssfclyhqdjni3qd3p3vqyyp-python3.13-dvc-studio-client-0.22.0 \
+  /nix/store/1h8999ckk2s726dmzmhqv9y5zvbr1cyp-python3.14-python-ironicclient-6.0.0-dist \
+  /nix/store/gqnlkh340fyjhsg7rvibmwm92634xzik-python3.14-python-ironicclient-6.0.0 \
+  /nix/store/67qb3zws4igy2j28ql8ljinpdrj83qw4-python3.14-swh-objstorage-5.1.0-dist \
+  /nix/store/6fv0gjd2yxnb8lqwgw4akf1x1snwkbim-python3.13-mmcv-2.2.0 \
+  /nix/store/l5n69dr71fmlla9kfwagixfy4i5s8wdg-python3.13-comet-ml-3.55.0 \
+  /nix/store/rn78cilxfl2chi8bvvvwsfp89l9jzxbj-kolla-21.0.0 \
+  /nix/store/z2bzvh97q4vqlvf1q4nncckxn1arja0l-python3.13-python-ironicclient-6.0.0-dist \
+  /nix/store/vj5ndagwv533y2vjbaxv00y3z60w7wmk-python3.13-python-designateclient-6.4.0-dist \
+  /nix/store/dwcsvq7l8ghslrggybib2jb0iz8f7vcq-python3.13-poetry-plugin-migrate-0.1.1-dist \
+  /nix/store/1s7rgkbnvasq6hnjvfwnkmdvrqybjv3y-python3.13-stestr-4.2.0-dist \
+  /nix/store/w5f13xv8bazfjvy7dh4vjqmdwy42r3g3-gtg-0.6 \
+  /nix/store/56n5mxri227l8zzm8yhw328vc5ybg4wy-python3.14-swh-auth-0.10.0 \
+  /nix/store/pi1pm6rww0p8x6a6gbqn93j40g1x1bpm-python3.13-swh-scanner-0.8.3 \
+  /nix/store/7f87js81n1cgjaahzclv84lx27a5wk45-python3.13-python-zaqarclient-4.4.0-dist \
+  /nix/store/01l2h44g8bv39zxb9ism9h7d3blznim8-calendar-cli-1.0.2 \
+  /nix/store/in29713qr5qd15y8ikk0yx53jvq4xbdi-python3.14-oslo-db-18.0.0-dist \
+  /nix/store/iqfd5q44v2qqzgcvzyrxra4zdcih61rh-python3.14-openstacksdk-4.13.0-dist \
+  /nix/store/bld55jspb932p6hnsayzzz73vm1xpx47-python3.14-osprofiler-4.3.0-dist \
+  /nix/store/hiqx52fiqvc0n1vsk20yy7vhd1n1xbpm-python3.13-python-novaclient-18.12.0-dist \
+  /nix/store/fj7d44ni9mvd64f0crqhzq6djmvgb7li-flatpak-builder-1.4.4 \
+  /nix/store/45k6912scdhc6yx1va5gy05kkj51yx4h-python3.13-poetry-plugin-up-0.9.0-dist \
+  /nix/store/0l17fhcjjsvsw564hwbf9hpxhz2psi1r-python3.14-python-keystoneclient-5.8.0 \
+  /nix/store/w48cgx88m73mq57c5h8kd5ks05qrcnf2-python3.13-swh-web-client-0.9.2 \
+  /nix/store/r8c0bnsfkn8brnzkhwp50vznzzn2dxss-luarocks-packages-updater-0.0.1-dist \
+  /nix/store/d0zvyihdk9ivnlr7npgqwafdy85cj9r7-python3.13-openstackdocstheme-3.5.0-dist \
+  /nix/store/ahyva0c1yh5gqg3c8cncgjwi1y32n5xc-python3.13-poetry-plugin-migrate-0.1.1 \
+  /nix/store/yj0q66lb00kndih78p1653093yxvnia2-python3.14-python-mistralclient-6.2.0 \
+  /nix/store/lk4hk28xczx3q78nsdz5fqc5dgygaj82-python3.14-oslo-config-10.4.0-dist \
+  /nix/store/d2995r891griwi7712dq9ff0pj1znnsc-python3.14-debtcollector-3.0.0 \
+  /nix/store/kwhnqq27ybxj0gmzf8nb9jfiy6ikdcy0-python3.13-oslo-context-6.3.0 \
+  /nix/store/ipzxrdn1w9qlsrwpgflrpvap68bnqqcd-python3.14-swh-scanner-0.8.3-dist \
+  /nix/store/fv1fdpwnjhy97adhb9rc1v9qzq2560k3-python3.13-poetry-plugin-shell-1.0.1 \
+  /nix/store/kr06xs3agvawl7w29654wyfjmk5ysblp-python3.14-python-jenkins-1.8.3-dist \
+  /nix/store/gpgf8rzg3cb5s465kzf0aaw26xsf4g5j-python3.13-cometx-3.6.6 \
+  /nix/store/6bx65yxjykq9b29652fqbak32ml5drcp-python3.14-python-swiftclient-4.10.0-dist \
+  /nix/store/r3mlcx6pgjvihmgkn456wfyzspcxbg7a-python3.14-oslo-serialization-5.9.1 \
+  /nix/store/ml48b1y9i09mrsb1j02fprzyyixdl0kh-python3.14-check-manifest-0.51 \
+  /nix/store/szyi90c6v4npmq4fn26vnrlrwf5m8kzb-python3.14-python-glanceclient-4.11.0 \
+  /nix/store/ipagvz6hi4rskcd427wc0fc26qg72hbh-python3.13-oslo-utils-10.0.1-dist \
+  /nix/store/5xmr7snbkxc4kavhm9nv87576r34r19r-python3.14-keystoneauth1-5.14.0 \
+  /nix/store/fgsssqw7zba5z7fac71cl0xjhwnx2cvw-python3.13-jenkins-job-builder-6.4.4-dist \
+  /nix/store/amilymm3q8iwbi2i9xf2ng0kg68phzhs-python3.14-python-barbicanclient-7.3.0-dist \
+  /nix/store/1mpi809k20ydjdzcs1lhca7z4wbx52xj-python3.13-python-heatclient-5.1.0-dist \
+  /nix/store/dkly432dwcsszag9g490sr94gkd3asj6-python3.14-python-designateclient-6.4.0-dist \
+  /nix/store/lq1j1cvrfs5d60qdpkxd9cxd5bn1sbrk-python3.14-scmrepo-3.6.2-dist \
+  /nix/store/64k313vkx64bacgzjrf5zs8hs5d4x4gf-python3.14-swh-web-client-0.9.2-dist \
+  /nix/store/gb44sz8w3q1i0anln8ya36w7a4gac4gq-python3.14-cliff-4.13.2 \
+  /nix/store/6may4il2846jcibqf7rhgsl9pc1p0fda-python3.14-dvc-hdfs-3.0.0-dist \
+  /nix/store/4rnjfvsjkppjkgzd7idvpkbpl3llp9rp-python3.13-swh-scheduler-3.3.2-dist \
+  /nix/store/hdbyz6bhbxwgf09faqbjgxfa5sivzb5n-python3.14-swh-scheduler-3.3.2 \
+  /nix/store/6flprcxyjf35x1wf5q33iddmam54308i-python3.13-oslo-concurrency-7.4.1-dist \
+  /nix/store/zq224niqx99ylndlrwlr84xlvyi011x7-python3.13-oslo-utils-10.0.1 \
+  /nix/store/rs5g6qc9prh4jg4ka4yk2rx4qzyw1f3m-python3.14-osc-lib-4.6.0 \
+  /nix/store/as4gw6bi2nbnpp3pphzbiad3726kqy4c-python3.14-python-magnumclient-4.10.0 \
+  /nix/store/gl7m5dcsq6d838k7fkydnl8icxgjm674-python3.14-scmrepo-3.6.2 \
+  /nix/store/6942lfqcnz7vgnd9hmib0ndgpxzk3nnm-openllm-0.6.30-dist \
+  /nix/store/5vdiyjrp5fpxj85h5xpd4kzb05yjv5zk-python3.13-oslo-i18n-6.8.0 \
+  /nix/store/cnc3gwdizmb54widx86j9pv7i5yinbjk-calendar-cli-1.0.2-dist \
+  /nix/store/r0fmrwib84rfkjj2i3fzm4hbcslsidj1-python3.14-oslo-context-6.3.0-dist \
+  /nix/store/dig04b6i0ryp6ak0nicp31fkaby661mh-python3.14-python-swiftclient-4.10.0 \
+  /nix/store/pa18n8xpcvsgrkk078z4a66y88xbdphz-python3.13-osc-lib-4.6.0-dist \
+  /nix/store/p3b49fq4fl66jivarc2kjfpyip2v18h2-python3.13-oslo-concurrency-7.4.1 \
+  /nix/store/3xn6a9ci8lzav7317s6nygxl8rym9k03-python3.14-swh-auth-0.10.0-dist \
+  /nix/store/jfd5n6nimi2qa51dr8pw3k8qsn4kfqxx-python3.14-python-zaqarclient-4.4.0 \
+  /nix/store/8ls0a878phzbv4jfpralrxacjrm2dkc7-python3.13-osprofiler-4.3.0-dist \
+  /nix/store/g7rgqz8y9w42msddhi6fy1i2y4di1b5y-python3.14-python-neutronclient-11.8.0 \
+  /nix/store/f6ik888b3g0dx0l7lk9bynl09x92f53j-python3.14-mmcv-2.2.0-dist \
+  /nix/store/fan45zqlbfanvhlzkcmq07qgzy1k2flx-python3.13-swh-auth-0.10.0-dist \
+  /nix/store/7bnxzc18aqzqya0zyp83szlmgiqd1y83-python3.14-hg-git-1.2.0 \
+  /nix/store/7q7swfd95insb2zrl7mcj27ln3g0xyp7-python3.14-gto-1.9.0 \
+  /nix/store/g5g7rv4mhs8shmmjjr0a2fazag1c97iz-pimsync-0.5.9 \
+  /nix/store/00v0addfwr82s89z54p8fxg3d85gbjxk-python3.14-dulwich-1.2.6-dist \
+  /nix/store/8wfs56dm1jgxp10606kl2kckhysxw816-python3.14-caldav-3.2.1 \
+  /nix/store/1dg4af2jf070dy91a3cm08dnw8wbpi33-python3.14-python-troveclient-8.10.0-dist \
+  /nix/store/vldnv3wqz6dyjfzic3slgxy162vkn9fc-python3.13-check-manifest-0.51 \
+  /nix/store/52n483jks3bz9akk21qp4l5hw7pk7ysz-python3.13-swh-objstorage-5.1.0-dist \
+  /nix/store/xks15vwj2f47c1sqgxik8p1j5ccjmvhi-python3.13-scmrepo-3.6.2-dist \
+  /nix/store/0xfg9rifki7rm2z5bjh3mfibvbgjs5yf-html5validator-0.4.2 \
+  /nix/store/yrlqfmka7xl14mw1bca7rdqhz9dv80jw-python3.14-pyghmi-1.6.16 \
+  /nix/store/mqxd0vcflnbhhz730m4hdyj35zib6kcb-git-dumper-1.0.8-dist \
+  /nix/store/2n5vkzia52yh2jr474wvh6xhgdsmmx92-nix-update-source-0.7.0-dist \
+  /nix/store/qpy3p7gfgmbjr0axfirigh77nvw3l975-python3.13-python-openstackclient-10.0.0-dist \
+  /nix/store/k1c7k9dajn5zkp31vx5hkp9ak8mz9cp9-python3.14-python-designateclient-6.4.0 \
+  /nix/store/zghy1mm6b4diw546p5jxya40zyaljc0p-python3.13-openstackdocstheme-3.5.0 \
+  /nix/store/6gf9xdxg5dajiv2s43l8y72q15f2nhmq-python3.14-python-heatclient-5.1.0 \
+  /nix/store/rzfx3dqlf9816d3xx593ysph4wjb6h20-python3.12-reno-4.1.0-dist \
+  /nix/store/i44lbiisk73s1smx5g1mb76jm51q87qn-python3.13-oslo-metrics-0.16.0-dist \
+  /nix/store/mi9cc3znq5p0bm2ghxs7mjb5vf3kvjxi-python3.13-os-client-config-2.3.0-dist \
+  /nix/store/m6sygrl4fii2myyjm20kmg5qjp27brl8-python3.13-pyghmi-1.6.16-dist \
+  /nix/store/xvplfxrbb3lq69zw5iblfszix6dh77n3-python3.13-swh-objstorage-5.1.0 \
+  /nix/store/kaic6yf48vil6z6z1qipk3n4myvyy54v-python3.14-swh-objstorage-5.1.0 \
+  /nix/store/g76d7psh253xawzk9wc8n8xj0yw9jjpm-python3.14-simplekv-0.14.1 \
+  /nix/store/3bazkgyamd4vzniwhbyr173rsc93w5sx-python3.13-osc-placement-4.8.0-dist \
+  /nix/store/04bqv0b3hlycdk45czcarwyd591y53l9-python3.14-openstackdocstheme-3.5.0 \
+  /nix/store/ccj532qhyqn6bzgc3fzilccjjhb555k7-peering-manager-1.10.4 \
+  /nix/store/75j1bh2kn5b1d3app676qj8rrfd79dhr-python3.14-python-zaqarclient-4.4.0-dist \
+  /nix/store/zc8624q8vaqa2q4zb0mx68yhz6rir9jz-python3.13-dulwich-1.2.6-dist \
+  /nix/store/m0v1n64qx87djvdaiwq7r0sd49v6vh78-cabal2nix-2.21.3 \
+  /nix/store/471rljcpc1h6bqazd668p741qqqi3ajc-python3.13-python-zunclient-5.4.0-dist \
+  /nix/store/1b9wpx052855wdi20wivf4jbkqh2a4ml-python3.13-swh-scanner-0.8.3-dist \
+  /nix/store/k11j0ps53m38p0wgb7x0yr8ba92nzd6n-python3.13-simplekv-0.14.1-dist \
+  /nix/store/0c06cljqm7ja7zmvgy55ld8mqpzqz2pb-python3.13-python-aodhclient-3.10.1 \
+  /nix/store/1zy18p384awm72qkfmk0mqckr7sjw2bs-python3.14-swh-storage-4.2.0 \
+  /nix/store/ip3sn64ij39z8s9si333sky4zsxs28yr-python3.14-openstackdocstheme-3.5.0-dist \
+  /nix/store/nmn3cxl4zv1gn3cv9ff353v81khc0aj5-python3.13-python-magnumclient-4.10.0-dist \
+  /nix/store/259zllsmyirxvqcdq06nh04iglvyd0jd-python3.13-dvc-3.67.1 \
+  /nix/store/kcw9lx1pmrrliyxcg03svarj0gppzf2h-python3.13-cometx-3.6.6-dist \
+  /nix/store/3fgfr6v0nf2mbsfd002a8d6kq2ja27vc-python3.14-python-openstackclient-10.0.0 \
+  /nix/store/rb536zfpycl18b0n63y1lc2db6jrx8pd-open-web-calendar-1.51-dist \
+  /nix/store/p9qgglm5kwng08ibkdbhgyn00a0k6g10-python3.13-dvc-hdfs-3.0.0 \
+  /nix/store/x6mgl8r4aig460qx5409mp1six91k1v0-python3.14-python-mistralclient-6.2.0-dist \
+  /nix/store/s8mz8rinwzzmkk0mik6pj8psa008i4h7-python3.14-python-heatclient-5.1.0-dist \
+  /nix/store/jjngv249zlgdjkf0maihhq3d0fvspy77-python3.14-swh-model-8.4.1 \
+  /nix/store/bsqqdrvhw8bw1l0hqdzmyjagjcyhgzqk-python3.13-python-designateclient-6.4.0 \
+  /nix/store/wdyqnnbdahng75k2sapngphn3a7zmc4z-python3.13-klaus-3.0.1 \
+  /nix/store/crbx7nbcjn8jyjyyjl01l3rrh37dbcwr-python3.13-simplekv-0.14.1 \
+  /nix/store/nimcl424l5xvdx8nzlmwfhpavi0dwwmx-python3.14-openstacksdk-4.13.0-man \
+  /nix/store/967axj14mzxwbc0qfvy4rp80gqymnljz-python3.14-python-otcextensions-0.34.1 \
+  /nix/store/ms946agdg99fh5njgc7gn8zkbscbgb92-python3.13-reno-4.1.0 \
+  /nix/store/0q5jlvrmllc47nwjijpa2bk04isld6yx-python3.13-poetry-plugin-up-0.9.0 \
+  /nix/store/7qjfawl926d042ab7kp0k09dwl07czx8-git-dumper-1.0.8 \
+  /nix/store/qaf0i04bl3sr1dk7594b98rhjb72pwnm-python3.14-python-glanceclient-4.11.0-dist \
+  /nix/store/pm193jd040v24p9sapcr33kkydnndz6q-python3.14-mmengine-0.10.7-dist \
+  /nix/store/150aky5xpz7w0z1bzlgmpla3zz81wkx2-python3.14-simplekv-0.14.1-dist \
+  /nix/store/ama248h211cgm7j800azv3k2mz12mall-python3.14-pygerber-2.4.3-dist \
+  /nix/store/s99my6dd6k5fpmfd2jk2ic5ci3lmrwcq-stestr-check-hook \
+  /nix/store/qxaphcayc7rrgh20i01iz7qd4jwniv7g-python3.13-swh-core-4.6.2 \
+  /nix/store/c02ffr3aw28nm2jh75vyh1wf6ny3s9pn-python3.14-os-client-config-2.3.0-dist \
+  /nix/store/ngnxr1bcciigblsmr6bn034y61pk1ia3-python3.14-pygerber-2.4.3 \
+  /nix/store/9ks0bzji5h9qvqmyylif12afmyya3z49-watchgha-2.7.0 \
+  /nix/store/4v546mmil1sh0lmwv6ah1m9ph3hngwwd-python3.13-poetry-audit-plugin-1.0.0-dist \
+  /nix/store/zmmz28zkr5avwfagwaa6lalqgldj2fs6-python3.13-swh-storage-4.2.0-dist \
+  /nix/store/w0w7i0gix7mk9w978d208lw5x6k84izz-python3.13-swh-core-4.6.2-dist \
+  /nix/store/kwxbm9ly7zm9a8xyf16zbipp9cyk3iri-python3.14-tempest-46.2.0-dist \
+  /nix/store/cwj344hv0v2l3ax1za6078wc3nz935p9-python3.13-comet-ml-3.55.0-dist \
+  /nix/store/xbz2dr21v25sxnhinw8mhkvpg5mqdp25-python3.14-oslo-concurrency-7.4.1 \
+  /nix/store/q6rx2mc4knliabzgg1b1ckv07amyhv3j-python3.13-python-openstackclient-10.0.0 \
+  /nix/store/8dr3r1h9sm7vpfmhm15wp806r8v3ywf1-openllm-0.6.30 \
+  /nix/store/ddrm8inf758zcvlgl7ixk9jyryrw5fmb-python3.13-poetry-plugin-export-1.10.0 \
+  /nix/store/s6rvj6jbrzrxdrw6bzz98bp1wyfarz63-python3.14-stestr-4.2.0-dist \
+  /nix/store/a8msny9l1v3gbs9hxdv1gsfvwkwrimdk-python3.14-dulwich-1.2.6 \
+  /nix/store/b9vmyy03kw7xqbd5ky32f70708v5zdsm-python3.14-python-troveclient-8.10.0 \
+  /nix/store/3w2qzycnf6bw3nnhf9x9ky169v1ribdy-gaphor-3.3.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/zjapcv7wfp9s4js7cdp4kzzd0kwfadxr-python3.14-reno-4.1.0-dist \
+  /nix/store/7grgilj0wgncfbbl40y5yscmi9r1yagr-python3.14-python-otcextensions-0.34.1 \
+  /nix/store/n2pcgfih919w4w0pjyxbjqvl3aj9kkwq-python3.14-dvclive-3.49.0 \
+  /nix/store/mrn576rpkwbwpy8dqcpgv1q322jdyzkc-python3.13-dvc-3.67.1 \
+  /nix/store/bwa7fcsx0wk4raqh6zhllx4hw8wrppar-python3.14-python-heatclient-5.1.0 \
+  /nix/store/6d2ykqiimc93rpdjqlng8w9z0ywfmr4a-python3.14-mmcv-2.2.0-dist \
+  /nix/store/msv70lxwab77j40fr8ssxkylmlv4rhak-python3.13-mmengine-0.10.7-dist \
+  /nix/store/66zd92v06mw8k9xhwz3a27ay52sb37gi-python3.14-python-zaqarclient-4.4.0-dist \
+  /nix/store/n0kgq2gf3kivi95lf27a0rfz4v9m9948-python3.13-cliff-4.13.2-dist \
+  /nix/store/hl7brhda0hqcwfv24m65cv2ndrljrjy2-python3.13-oslo-utils-10.0.1 \
+  /nix/store/wn1hmvc96pbrarsxf9zjxhqnnpbnq7rs-python3.13-python-swiftclient-4.10.0 \
+  /nix/store/gb86y0w0mqdrnnqiyxh48fk66baqg0i7-python3.14-swh-web-client-0.9.2-dist \
+  /nix/store/6j25wfi25ip15rhnllsw9gzkncxd4bhm-python3.13-oslo-metrics-0.16.0 \
+  /nix/store/c74wpwmv80nc2s7fqj9ayl1qsnw7rxq2-python3.14-oslo-utils-10.0.1 \
+  /nix/store/asr5m4f7mpy564vvxk2d98cgymr1wc66-xandikos-0.4.0 \
+  /nix/store/5s42nkdgxs7max0n5zxxw27685yra9fc-python3.14-jenkins-job-builder-6.4.4 \
+  /nix/store/jr4lqvfrif8lcjck98wk5md0z927x6j7-python3.13-python-aodhclient-3.10.1-dist \
+  /nix/store/3sydsgwfcg5dmpdf9apgv9sh9rp0gbar-python3.13-openstacksdk-4.13.0 \
+  /nix/store/c0xxv10sjfjd2v3pplx83ad0dzl2pqxn-python3.13-simplekv-0.14.1 \
+  /nix/store/ffycdbd54ihls35xbwalm28x6l8bmff7-python3.13-swh-journal-2.0.0 \
+  /nix/store/hqk14i25fxsrwv5azvvi6sscbcg3aj70-python3.14-swh-auth-0.10.0-dist \
+  /nix/store/q6mzcd7invs3f45bbx0prdzd23cbzc0d-python3.13-swh-journal-2.0.0-dist \
+  /nix/store/ks88j3zfyj3sdzd09vcbg9183vzn7mxa-python3.13-tempest-46.2.0-dist \
+  /nix/store/9snwz7b2imli6nrd9bwcbgxvcvhwp4mr-python3.14-osc-placement-4.8.0-dist \
+  /nix/store/nzdwhxzwrh12a67xlpqavjn1rglmp2aa-python3.13-python-zunclient-5.4.0-dist \
+  /nix/store/394c72qrz0nf2r27nxw8fm58z0zhgils-python3.14-python-manilaclient-6.0.0 \
+  /nix/store/cjinza3952sqw1az4zmgzw7ivz62rkyb-python3.13-python-zunclient-5.4.0 \
+  /nix/store/rhjwp694b80ark33ci6kd6kz75f76f3w-python3.13-oslo-serialization-5.9.1-dist \
+  /nix/store/6r7cm14dfq01w7z444b2mggdmm75iljg-openllm-0.6.30 \
+  /nix/store/c4i44yc76mxx7m6zyq7aay0a9dl1aq16-sigil-2.7.6 \
+  /nix/store/qil6qzwl839fx339hgkybwging25p287-python3.14-oslo-log-8.1.0 \
+  /nix/store/mjjidpb3f9z7zvsq790i9zh6wri4zmbc-python3.14-swh-scheduler-3.3.2-dist \
+  /nix/store/g5g6krh7gphja2r13xzh9zn2r5s4qnvl-python3.14-tempest-46.2.0 \
+  /nix/store/kgqdpx12f4kk1wh17vsbi66v5ddnrr43-vcs2l-1.1.7 \
+  /nix/store/wp8c8ph6xj5bjsilmr5vjli9mw2i1dhh-python3.14-python-keystoneclient-5.8.0 \
+  /nix/store/c3psjvn257rdm2dm0digqar7iwgf8a2k-python3.13-python-ironicclient-6.0.0 \
+  /nix/store/00d0wa01npjb1rfq60v72n5ccyrcb4wm-python3.14-python-barbicanclient-7.3.0-dist \
+  /nix/store/43n97y53rycyg15sg4hbim60jil6xbg9-git-dumper-1.0.8-dist \
+  /nix/store/qq1gcjrdhhmdpdy80mijxc1hsj0ms6zc-python3.14-python-glanceclient-4.11.0 \
+  /nix/store/j199bhx9fz8lq0mh5adwvrmhhh4xf782-html5validator-0.4.2-dist \
+  /nix/store/h2hxyz1bzz7d8q2ks23crrw8jgzcr8x3-python3.13-python-mistralclient-6.2.0 \
+  /nix/store/ay6f5lvkbybrm94hzbx9fg9djd11qdyd-python3.14-osc-lib-4.6.0-dist \
+  /nix/store/f7z57hr1qqzddcv4a37r5kd9f9ksc51f-python3.13-osc-placement-4.8.0 \
+  /nix/store/ndjbmyy4l51pvc2n3r1cv7wfck3mizc7-python3.13-python-barbicanclient-7.3.0 \
+  /nix/store/32yjww2hazwnszkskjlfhlxq8l5b3bzn-python3.13-dulwich-1.2.6-dist \
+  /nix/store/szs1amw894fpa8qycaq97my3ip9y4sqz-python3.14-swh-scheduler-3.3.2 \
+  /nix/store/3xdji5cd5pyml09q0avq6d1mjd1b9k2h-python3.13-hacking-8.0.0 \
+  /nix/store/h25y2hm8pq52ajrbdpzshhknq7650jzd-watchgha-2.7.0 \
+  /nix/store/2kz9iq2wci90jiyy143sdyh57kdbjsq7-python3.14-swh-scanner-0.8.3 \
+  /nix/store/0z11msx9909v59ssl222agf2qdlcr9ff-python3.14-python-octaviaclient-3.13.0 \
+  /nix/store/yzq8gi27x5hlfi21kvckwynyn7nwjjb9-python3.13-python-magnumclient-4.10.0 \
+  /nix/store/a0m1xikn2qgiy8gp8r5kya8ly7fjpmvp-python3.14-python-openstackclient-10.0.0-dist \
+  /nix/store/ccvy5cxlkx6s0gg0lrdy6vcy1l5b3wis-flatpak-builder-1.4.4 \
+  /nix/store/4d0kzvi0xkjli0mwh8747lhqjxyj8rr3-python3.13-openstackdocstheme-3.5.0 \
+  /nix/store/qr2jdx2cxj7hqahvyygq4bmqk4iz7gg9-kolla-21.0.0-dist \
+  /nix/store/261i29j23hl0gcash88ng2y33n8il3q2-python3.14-oslo-db-18.0.0-dist \
+  /nix/store/cv477h5knqrd4s72raz4x5b3z9dry73p-python3.13-pygerber-2.4.3-dist \
+  /nix/store/sw487nbg2x3jqg1qb6vnf2jxksvx9fqg-python3.14-osprofiler-4.3.0 \
+  /nix/store/4kizg219iq19arjsbjmj1c1p65qkjpny-python3.14-python-mistralclient-6.2.0 \
+  /nix/store/bgmjdx0nf0bica0nk57ps18nb8408hzy-nix-prefetch-scripts \
+  /nix/store/zasdrz4mnmlgpkmzqs5sfczh1ihf4a1q-python3.13-python-openstackclient-10.0.0-dist \
+  /nix/store/dz4bbap2p5nxywhcfck9p0z9pjpa9kz7-python3.14-simplekv-0.14.1 \
+  /nix/store/bmq8f852vklpf4c1x4wazriymn2x886p-python3.13-oslo-config-10.4.0 \
+  /nix/store/gwd3gffs8arn80b5fw0bkfmyrzpnp47s-gtg-0.6 \
+  /nix/store/c7dff9px457bnfc3z7lgcwfm646q5h0z-python3.13-python-troveclient-8.10.0-dist \
+  /nix/store/65q5vnzikcq38js319h90ph7ma1v6zl8-python3.13-python-keystoneclient-5.8.0 \
+  /nix/store/h2qgw7pmzky8f5f7p08xas2cs00v58fg-python3.14-swh-scanner-0.8.3-dist \
+  /nix/store/s7wp19ijz71vs406jhm6h3hxgyfdgg2v-python3.14-openstackdocstheme-3.5.0-dist \
+  /nix/store/yljkkh8sz9bbbpa9j9i49g45a50ncihd-prowler-5.12.3 \
+  /nix/store/kfnvzsy57ff9qij1dw9d7gd0agx1zm75-python3.14-pyghmi-1.6.16-dist \
+  /nix/store/8f37ahnrxccwa1aphk4g9f03qrlb5fbd-python3.13-poetry-plugin-export-1.10.0 \
+  /nix/store/dgzcf6j75cpi83a9dvial8mxw0y4rjp4-python3.14-hacking-8.0.0 \
+  /nix/store/jm3a69jqvj5wrdg86v1zgmsq9dw46140-python3.14-pygerber-2.4.3-dist \
+  /nix/store/id6x18y9x6i761lv8im9dc3b8hg0b5lj-python3.13-swh-auth-0.10.0 \
+  /nix/store/74cn50zfb4vzc5m54vqmp50v1a7pq0zi-python3.14-python-aodhclient-3.10.1-dist \
+  /nix/store/zxa84qba4nr32fh861z913bhvpmvccxa-errands-46.2.10 \
+  /nix/store/l9sflqj3adqilfd6ad6ka9wskdd3vqiw-python3.14-gto-1.9.0-dist \
+  /nix/store/3kq4w7qiscj1cg8b9x7zqm9m37knm9yp-python3.14-python-jenkins-1.8.3-dist \
+  /nix/store/cj0ywvmqxawpflxiy8m812s8lfbz5dbl-python3.13-openstackdocstheme-3.5.0-dist \
+  /nix/store/vzwpdqmadj0539xw3idlsw2cxajr2111-luarocks-packages-updater-0.0.1 \
+  /nix/store/29r9x6zmlyfi1972469lr4l190ld0kqd-python3.13-gto-1.9.0-dist \
+  /nix/store/a3fjbgg4d55v34rsv9jrddm3vbkxgr5i-python3.13-python-designateclient-6.4.0 \
+  /nix/store/hw2yhnmn5ksycbcv3rddr52vw7jf1ad0-python3.14-python-otcextensions-0.34.1-dist \
+  /nix/store/x38h3ay5mcqqzgcgf4xag3jyfl9hlr6j-python3.13-osprofiler-4.3.0-dist \
+  /nix/store/a6aymxiq7n1spi7r6h5238qni7h6qsm9-watchgha-2.7.0-dist \
+  /nix/store/bxn3w5bwqk5jghh8rbhbfcys6a3id6yr-inventree-1.3.3 \
+  /nix/store/5fbz9qa0x0dkplhl7c5z8bnvk5mlnnlz-python3.14-oslo-serialization-5.9.1-dist \
+  /nix/store/p332wxvk2vq4b94piwsq5icp7wwd7q5s-swh \
+  /nix/store/krw97w7haxk83di5n6c3an1b4vqbfysk-python3.13-poetry-plugin-migrate-0.1.1 \
+  /nix/store/4808my3mjy9ghwwnc7v7zzk3mdw6hd33-python3.13-swh-web-client-0.9.2-dist \
+  /nix/store/svglhj5fxsyw12dazl06njjc8yfqck2s-nix-update-source-0.7.0 \
+  /nix/store/qxzccy3wv2kpjilvh97wqzp3qj0g34sp-python3.14-python-novaclient-18.12.0-dist \
+  /nix/store/pv58nf6yxw6vi9p495r4qwlikwqbx4fg-python3.14-python-watcherclient-4.10.0 \
+  /nix/store/542fl86p9b0kyxdbqpnw3s8479qgxgd6-python3.14-python-ironicclient-6.0.0 \
+  /nix/store/40a5p4wvv843siq9b2bvb7v3x185n5wr-python3.13-oslo-config-10.4.0-dist \
+  /nix/store/6fb6jhsbwm6nxnlph27jsl30ycqnvfb9-python3.13-python-mistralclient-6.2.0-dist \
+  /nix/store/sx35dk8wsw4i70rm818asq5lzkv6rc9y-python3.13-oslo-serialization-5.9.1 \
+  /nix/store/s56yjpbaf25lvqsf22zihxd0fl3sdkz7-python3.13-swh-model-8.4.1 \
+  /nix/store/ddws7b91bxyzwb5xvxznbg3l0mxd8jlb-python3.13-check-manifest-0.51 \
+  /nix/store/si4qdkqr0s6265ak54pbagff8q8yk3bl-calendar-cli-1.0.2 \
+  /nix/store/z61gfdfhjmpvn97kx8lnbibxmq063y6c-python3.13-poetry-plugin-shell-1.0.1-dist \
+  /nix/store/r9bv18i196l8diir206l48zn1s2kdpbp-python3.14-klaus-3.0.1-dist \
+  /nix/store/g55ai5nkla46k78izbh091k7b9rfngbs-python3.13-debtcollector-3.0.0 \
+  /nix/store/sn9wrcmg7264w0jrgi4jzl4kvi3aivzn-python3.13-swh-storage-4.2.0 \
+  /nix/store/7cijqlrb8lr89zr1b719qlwnclbkz18r-python3.13-swh-storage-4.2.0-dist \
+  /nix/store/4wg11q2g8kcpmqialy7lxanklh2ffbm2-python3.14-python-magnumclient-4.10.0 \
+  /nix/store/q88hsq8vbjrch4mxbvmzbc9rpdl8nn6b-python3.14-silver-platter-0.8.4-dist \
+  /nix/store/48lj4a2mpi0n4iin9l4l4xipwcyi8ll7-python3.13-oslo-i18n-6.8.0-dist \
+  /nix/store/j7v8fq1q0h1d4jhf8z8i04bgjj0v8prs-python3.13-stestr-4.2.0 \
+  /nix/store/i92smcj0lbq7b0i4bfxgg0svlagqa525-python3.14-python-keystoneclient-5.8.0-dist \
+  /nix/store/wixnba1dxv8qci07bhv5vs2664nbigck-python3.13-dvc-hdfs-3.0.0-dist \
+  /nix/store/5cvzm9fgdgf6fwgikrmrfsv24n2ii2qr-python3.14-pygerber-2.4.3 \
+  /nix/store/j4f1zz5jxv64za08nrlkcxlyb7ags8vw-python3.14-swh-storage-4.2.0-dist \
+  /nix/store/lwi05b00cy6vcl1mkgp2hvzzvphnvvcc-python3.13-python-neutronclient-11.8.0-dist \
+  /nix/store/i2gnyyg5c1l6f118vl8zs1z1mbci0qjc-python3.13-swh-scheduler-3.3.2-dist \
+  /nix/store/nkc94ffx8n19j83j4nsi7wr07bzha8wz-python3.14-openstacksdk-4.13.0 \
+  /nix/store/c0q95vi4bx9l91grj2prmd9qkgkz4xr9-python3.13-poetry-plugin-export-1.10.0-dist \
+  /nix/store/qfskwb8jpjj1wskyz6glp5bks5zlpjb9-python3.13-scmrepo-3.6.2-dist \
+  /nix/store/hsxnm6szrin5s2h9brsvi69m0pjgykd2-python3.13-klaus-3.0.1 \
+  /nix/store/5i9qzxxdv1jma37qmmg4dx57jxrzpfd8-python3.14-mmcv-2.2.0 \
+  /nix/store/kh8kbq0lvmssf1fxxh6x481agm4bx2dm-python3.13-caldav-3.2.1-dist \
+  /nix/store/qzjd4rk4np58draacj9sphyic7w80444-python3.13-dvc-3.67.1-dist \
+  /nix/store/2nk641h62bbsh88vkhrkspc5n1k4vnnz-python3.13-pyghmi-1.6.16-dist \
+  /nix/store/gk6q18dvhx2wslhb5jrmkvk8a3y5l8zh-python3.14-python-cinderclient-9.9.0-dist \
+  /nix/store/d1089jzkanak2qkgd5drpjnd0zb1bvar-python3.13-jenkins-job-builder-6.4.4-dist \
+  /nix/store/jvxyly1zfy6g1sjyb1v6b43nyzr2x927-silver-platter-0.8.4 \
+  /nix/store/pi82kwm68n84bp5cviz6z2xhwgdfd58z-python3.13-python-aodhclient-3.10.1 \
+  /nix/store/24v50y60m9nrdg9s6izk08hgk4n2l5c4-python3.13-osprofiler-4.3.0 \
+  /nix/store/6d43vqzlfj090qdn2jh85015pn75m33h-python3.13-python-heatclient-5.1.0-dist \
+  /nix/store/3vlprzzbd6h76n4v4sxf9mxcw45sk81l-python3.14-python-novaclient-18.12.0 \
+  /nix/store/1gqfnfncwk4imzvw7myxw36k062x5slj-python3.13-poetry-plugin-up-0.9.0 \
+  /nix/store/fr9d90v7vr0lnm6fizim4x6daawx6cym-python3.13-python-otcextensions-0.34.1-dist \
+  /nix/store/5caq2qv5x8spl0ppx8zazksngl3dyiwy-flatpak-builder-1.4.4-doc \
+  /nix/store/nrkw3cvg0a4k3gy15k8l9yq38rjxr8ym-python3.13-mmcv-2.2.0-dist \
+  /nix/store/y1w6angabb2vwj7xyrqmrbg0d6vfsbl3-python3.13-python-barbicanclient-7.3.0-dist \
+  /nix/store/zvwwviy3r3kqw4cknalx8vfzjzn4y8k5-python3.13-python-keystoneclient-5.8.0-dist \
+  /nix/store/20y9pr857i783b2l27xi5q3aq833bi8d-python3.14-python-zaqarclient-4.4.0 \
+  /nix/store/4lchpczkj4gcvi8idl9l3fbj93yzlj33-python3.14-simplekv-0.14.1-dist \
+  /nix/store/0bq6874yp4skagqbx1cy5n7zn948hniq-python3.13-openstacksdk-4.13.0-dist \
+  /nix/store/aa7hd8rpnfhhdydyiqmfmskjcd0x7yfk-python3.13-dvclive-3.49.0-dist \
+  /nix/store/ccfkxfvq1llyf39arqahm069qfcmafjc-python3.14-dvc-studio-client-0.22.0-dist \
+  /nix/store/mak91mgg0rqib8kh1i38r5rgyx67n62i-python3.13-python-heatclient-5.1.0 \
+  /nix/store/06k914l92dkn3dz6snan9dg6ljzyyjk6-python3.13-poetry-plugin-shell-1.0.1 \
+  /nix/store/xdc6w7nbx6czj7apmxf08la01s0x6f6m-python3.13-reno-4.1.0 \
+  /nix/store/pl30ak56waw7m3a66xa15a35zb6dkcfl-python3.13-python-troveclient-8.10.0 \
+  /nix/store/qm807f2a75v12jam9jan45z0fxnbwfir-python3.14-os-client-config-2.3.0 \
+  /nix/store/mpwial72fwgx4cqjlkddw8zv3kdb6kql-python3.13-swh-scanner-0.8.3-dist \
+  /nix/store/f8c6igk1klg0rr0rchyqaz3ng9b9z5ah-python3.13-check-manifest-0.51-dist \
+  /nix/store/vqs07s8izfrc9fkmh6in6wf6l2j3l8r9-python3.13-poetry-2.4.1-dist \
+  /nix/store/a7ki90rv6ibk9bnfw6xd20pxmwra2ak6-python3.14-python-glanceclient-4.11.0-dist \
+  /nix/store/k2gs89r0jrlka1lnfhd00zrrrb557y41-python3.14-klaus-3.0.1 \
+  /nix/store/r7qw40q3hra4f0iia1j5h6s4pnssvzmb-python3.14-oslo-log-8.1.0-dist \
+  /nix/store/dxvyzbg07zh0g625rih8drqd21wimr4r-python3.14-cliff-4.13.2-dist \
+  /nix/store/kq20qfpd2cx9cb945n2h13q3878hq5fk-python3.13-python-manilaclient-6.0.0 \
+  /nix/store/cgna6614scvkp7n41czicmdbqfwn7zhv-python3.13-mmengine-0.10.7 \
+  /nix/store/rd2898hzxrqg64i2zvgalad5h7k5i4q2-python3.13-python-swiftclient-4.10.0-dist \
+  /nix/store/kww8n3pdmmrxc5f50h0h3573l0gla4ym-python3.13-python-jenkins-1.8.3-dist \
+  /nix/store/gdm894218ipwspqb56k79jnmc8n27i1j-python3.14-breezy-3.3.21 \
+  /nix/store/c8ay8apk4s2zx2yh3lhar1h26vvyqy6z-python3.14-dulwich-1.2.6-dist \
+  /nix/store/32da66xq7v9kn1rl56f2pn9wqp09z2ll-python3.14-python-designateclient-6.4.0 \
+  /nix/store/g03dxsxminy9maxihih20hjvl3mk6fmr-python3.14-python-aodhclient-3.10.1 \
+  /nix/store/wvvivbx9sh0vaycn71x5xmjg01am3413-python3.13-oslo-metrics-0.16.0-dist \
+  /nix/store/13953ncy99p97jm3qwwn198kljbly2c6-openllm-0.6.30-dist \
+  /nix/store/1j2ssph6s3f9qd3sgawknx8gwd2mas1j-python3.14-reno-4.1.0 \
+  /nix/store/bagiin79lsdwgqwhxg8v082q4ldnj3zd-python3.13-python-watcherclient-4.10.0 \
+  /nix/store/9kfh584rrxrr6nb65wv5g4f0pa1if0la-python3.13-swh-auth-0.10.0-dist \
+  /nix/store/n21iy5sppczyzipyh5f1kh47aj5gwihp-python3.13-oslo-context-6.3.0-dist \
+  /nix/store/nwjq20nvbjq1gykjij8bw6gnc6lb54j7-python3.14-oslo-context-6.3.0-dist \
+  /nix/store/awbzf3ylibk69jgn90hg6vgz7vvwsn2a-python3.13-python-ironicclient-6.0.0-dist \
+  /nix/store/xaq9ksw0lkw4q0n6zx706pbf8gcjhi0s-python3.13-python-magnumclient-4.10.0-dist \
+  /nix/store/wpjj5vz7mafhizz8i56znlww3v4875kg-python3.14-hg-git-1.2.0-dist \
+  /nix/store/rdygjzhl38c78pq19025c8s9cydg9f0r-python3.14-python-neutronclient-11.8.0-dist \
+  /nix/store/r2q2qxb04pc2zxryp4xypryq290y5m3v-python3.14-python-mistralclient-6.2.0-dist \
+  /nix/store/xs1r91bnawrpddj5k5ma6gmprxkzf3ws-python3.14-python-zunclient-5.4.0 \
+  /nix/store/ycxk9vyvr1hkgl8v9jzl3ig7msq26dc0-python3.14-python-zunclient-5.4.0-dist \
+  /nix/store/9whmabpnd58f41f9zb7hlzay43s253yp-python3.14-swh-core-4.6.2 \
+  /nix/store/by7l20kmnxllp4ch5qxwp136kycxmi7i-python3.13-silver-platter-0.8.4 \
+  /nix/store/8kphqh0db4y3v832n09azxxz03xrd5i7-python3.14-dvclive-3.49.0-dist \
+  /nix/store/1z31p3kcrfapsqwkmx7pdc7m5918yc26-python3.14-python-ironicclient-6.0.0-dist \
+  /nix/store/n9xn2a2s2k06lkrcip3d55f4yz2kmcnj-python3.13-keystoneauth1-5.14.0-dist \
+  /nix/store/p2jmg9vcfjmi6j738gx85qbyjmkbl75n-python3.13-python-watcherclient-4.10.0-dist \
+  /nix/store/qj9frp1388frjgcf3v2w6xwj6a0av4yh-stestr-check-hook \
+  /nix/store/bsg4n2s9nk6wdf7y5gzn7hl99s8x5lr6-python3.13-oslo-context-6.3.0 \
+  /nix/store/rjdpwzkwv6gni2rr2pdagk282prmkkc9-python3.14-swh-journal-2.0.0 \
+  /nix/store/5x77av8mszy0i2xci5gyzlz1yd8yg0vh-python3.13-python-octaviaclient-3.13.0 \
+  /nix/store/7ar5mr0j78qrrpzcksyl36wrilv70jl9-python3.14-swh-model-8.4.1 \
+  /nix/store/cczw96vzhr1rhr8f8jk2jzah9jifpm9y-python3.14-swh-auth-0.10.0 \
+  /nix/store/07knfwlz7q4h24i1zsr8wd87k3wzf568-python3.14-breezy-3.3.21-dist \
+  /nix/store/w6xrxykmhf20biv157w6yh2rr854kyam-python3.13-swh-model-8.4.1-dist \
+  /nix/store/f20nrmf6azx30yyr8f6bg343ggn6zg8s-python3.14-oslo-concurrency-7.4.1 \
+  /nix/store/ai4fcy17d7k9snsl77x44sch0v23z8yy-gaphor-3.3.2-dist \
+  /nix/store/l1znbbyhrv0rqalbfxp8yhzfjymsa62g-inventree-1.3.3-dist \
+  /nix/store/2llfa749barb51b5lxx8ql7if4c2l8r8-python3.13-hg-git-1.2.0-dist \
+  /nix/store/q3f51g5alvdc27mgi70a4az6b4p03cfx-python3.13-dvc-studio-client-0.22.0-dist \
+  /nix/store/ach8bd6sw5bmkaj7b5r0b33y8hvlki34-python3.14-oslo-metrics-0.16.0-dist \
+  /nix/store/00s5m3idy65giwppbcw5nncqpjrpxp4x-python3.14-python-swiftclient-4.10.0-dist \
+  /nix/store/zwhg0ikp89g9kplncvsz81kfnxsqcq7y-python3.14-osc-placement-4.8.0 \
+  /nix/store/9744had1brzdwf3fq0y9xvkyvyms4h9w-kolla-21.0.0 \
+  /nix/store/9ijpy80wfdsiw1nhb632xzlkbg4gvza8-python3.14-stestr-4.2.0-dist \
+  /nix/store/iadla8qvmfqs1cscbw7lkkjz864q8anw-python3.14-oslo-utils-10.0.1-dist \
+  /nix/store/nqbajq5gpxpry3554ascnjg9v43r976j-python3.14-osprofiler-4.3.0-dist \
+  /nix/store/iyifspfw5h0q3rnf71nis883py45vjxw-bashate-2.1.1-dist \
+  /nix/store/vp1rvcmbq51z10cim5lhmjbmd17l05c5-devpi-client-7.2.1 \
+  /nix/store/g29jv563ng1zgskf9aj1lafrvgq6y2r6-python3.13-breezy-3.3.21-dist \
+  /nix/store/7qk6c7cp9a8dyykf5rhfw26hwf9xdf6f-python3.12-reno-4.1.0 \
+  /nix/store/59g4ylyfdzqy852gr75wg6dbjpgwcv0q-python3.13-mmcv-2.2.0 \
+  /nix/store/8wdnc6x8b59386ydnyjcczvk2smim966-python3.14-cometx-3.6.6-dist \
+  /nix/store/094zjsp0kf2228mghhnlldb2z4rrzs82-python3.14-mmengine-0.10.7 \
+  /nix/store/63z9inqrv341xvds79zrhgwgiyqyvf19-python3.14-openstacksdk-4.13.0-dist \
+  /nix/store/c9rzcvrlsdqqn1m2liv7jx09zhps00cc-python3.13-oslo-i18n-6.8.0 \
+  /nix/store/2ff58w5ghmppqg8rnmhdnqgpz9w43hfl-python3.13-swh-core-4.6.2 \
+  /nix/store/5zw8mja4qdnzqfafjpq07sxwqiw5hrg2-python3.14-debtcollector-3.0.0-dist \
+  /nix/store/ssfhqbw08nhigdi1lcys83xgy078xwc5-python3.13-silver-platter-0.8.4-dist \
+  /nix/store/idzxzdi51xrwsq0f1i4lcm0d4glv2mgi-python3.13-comet-ml-3.55.0-dist \
+  /nix/store/swn8wv5wqr81w2564jqammxd803m8f7m-python3.13-swh-export-1.11.7 \
+  /nix/store/ms07vyqd67rm282n45bza6a3yxzxg5wh-python3.13-caldav-3.2.1 \
+  /nix/store/vkzvkskbi8n9nf0xqb1a7pj2dprg5zdf-python3.13-reno-4.1.0-dist \
+  /nix/store/pf73mksxa0xfch8g55hc0rxzlq4rxxzd-python3.14-python-manilaclient-6.0.0-dist \
+  /nix/store/g7rd5q0k69bz01l1n4a0sdg20z7m9k1y-devpi-client-7.2.1-dist \
+  /nix/store/wpan7yqn2a90ks9frsjmkznzas4wdhrz-bashate-2.1.1 \
+  /nix/store/516xzp9yg8rai0brfav96sl6s086s9pk-python3.13-osc-placement-4.8.0-dist \
+  /nix/store/s9cx0368viy9r3mw6dzch91n5simh2ns-python3.13-osc-lib-4.6.0-dist \
+  /nix/store/gzin64fjzcny0rf64yxjj07m1xad9fqy-python3.14-dvc-hdfs-3.0.0 \
+  /nix/store/y69ip5y3c0zpx685kb575d0q0q1yywjs-python3.13-os-client-config-2.3.0-dist \
+  /nix/store/ph11lwndcmdn7n4qsk4knm9hmvz05vk6-hydra-0-unstable-2026-03-16 \
+  /nix/store/wbv62dhkyp940vk9rv5cbwjs8zcfrm3b-python3.14-check-manifest-0.51 \
+  /nix/store/8r81g3wfvynm81vivxj0b9c9xw0j6j8n-python3.14-oslo-concurrency-7.4.1-dist \
+  /nix/store/ivbd16yp62r2qcidqj41p8sfqdva1n59-python3.14-jenkins-job-builder-6.4.4-dist \
+  /nix/store/y52h42fvj660wycs00ss76dxzm66za5w-errbot-6.2.0 \
+  /nix/store/ayhgxdwc7wvrkcjmxbhi32hsb75x00lj-open-web-calendar-1.51 \
+  /nix/store/mx10mxvinifafa4wyvbr9m91ll5pgm8h-python3.14-mmengine-0.10.7-dist \
+  /nix/store/r54ds28rmcw1x0swf7jksx666birppw0-python3.14-oslo-serialization-5.9.1 \
+  /nix/store/5607w3h9184fmfp68icxlqvfyb4nzaq3-python3.13-swh-web-client-0.9.2 \
+  /nix/store/y9slbzd8s0n0kz7igvkwvxrhqxfg66wi-python3.14-dvc-studio-client-0.22.0 \
+  /nix/store/ny57mngg0s7b5vc6a5la7vbd76i91hn9-python3.13-poetry-plugin-migrate-0.1.1-dist \
+  /nix/store/wxy52940l7z51bk1npi6q64k9m81yv0k-python3.13-jenkins-job-builder-6.4.4 \
+  /nix/store/4434rks1mp021r97jwdpg6i1sy7blqdz-python3.13-pygerber-2.4.3 \
+  /nix/store/8lq767xkmrbvprq8ybp0p68jrcrvkphq-open-web-calendar-1.51-dist \
+  /nix/store/6bw59q1i002fl0zymz5nwdcjlq5d03p5-python3.14-caldav-3.2.1-dist \
+  /nix/store/jfs39yn4csg33w6xaqyyz58s6afs7lan-python3.14-oslo-i18n-6.8.0-dist \
+  /nix/store/z9if290i3113ca8sh9amn7jsvf7zihk3-python3.14-dvc-hdfs-3.0.0-dist \
+  /nix/store/y5cpccqags8ixqg67pphazvhdi9p560s-python3.13-cometx-3.6.6 \
+  /nix/store/ng6vq0x39864n05n983gn8ljpzcbxqm4-python3.14-oslo-context-6.3.0 \
+  /nix/store/rglbc6gchpk28bp4z0sb7bakmbpicfxa-python3.13-python-novaclient-18.12.0-dist \
+  /nix/store/vlrwdgd0zrr9v1jw9nspys45jrczdzp9-python3.13-cometx-3.6.6-dist \
+  /nix/store/r5vvl8i7bh5i2m43l4srg0895f916y7y-python3.13-swh-export-1.11.7-dist \
+  /nix/store/gdydsl1wbishpy55dcwzk16q71jw5wa9-python3.13-debtcollector-3.0.0-dist \
+  /nix/store/z3z3gjp7cqrj39s9gcdsa6ixkn0m9d5z-python3.14-swh-journal-2.0.0-dist \
+  /nix/store/ximqgcb86c4g6ra8j0l30p8gq45jb3ck-python3.14-caldav-3.2.1 \
+  /nix/store/wf2qj4g1mbaxyyl82ydwjk2v1h9l62j3-nix-update-source-0.7.0-dist \
+  /nix/store/vv4vkrxf0zx8w6c1xm3ryaw694flh6qi-python3.13-python-cinderclient-9.9.0 \
+  /nix/store/4clx0y5wlj7b3hx5a26cd7rps1g862b2-python3.13-swh-objstorage-5.1.0 \
+  /nix/store/0jm2gaara73cb5n29bnmmp66f2zh60sq-python3.12-reno-4.1.0-dist \
+  /nix/store/7pl3nlq8g0valsjbmdsr40w2i94ixzh9-python3.13-dvclive-3.49.0 \
+  /nix/store/inv62r0n66xs4dpxprbbb54fxdi8vjva-python3.14-python-cinderclient-9.9.0 \
+  /nix/store/x7mna4pk1lm8lp8yif8f0h7mvmms6ldi-flatpak-builder-1.4.4-installedTests \
+  /nix/store/mflvyprbrx144gch0d56fy09zmx8afbn-python3.13-python-zaqarclient-4.4.0-dist \
+  /nix/store/vycxihvyzap7x1g3jnq55ylcyhdqkaf5-python3.13-hacking-8.0.0-dist \
+  /nix/store/w3qxay32szxsc9zp9xsig918inp75x6y-python3.14-python-jenkins-1.8.3 \
+  /nix/store/0iclgjii3dqrhh1q94j7azfhxq6p4jq1-python3.13-python-neutronclient-11.8.0 \
+  /nix/store/s8zdvp7riq92zv6kpak01r3mmpgfh6c4-python3.13-python-cinderclient-9.9.0-dist \
+  /nix/store/jdq567hpvc85w5jfrqcq8xw2bviqr7af-python3.14-swh-model-8.4.1-dist \
+  /nix/store/ppvbzqhc4cqv2pgyac3dxmlb1x7kncb9-python3.13-poetry-audit-plugin-1.0.0 \
+  /nix/store/dkll72fa9h6psnpsfbl1f4m664iazqz4-python3.14-python-openstackclient-10.0.0 \
+  /nix/store/zw1z9drkyjg7l8plc59yd4srprxfs09w-python3.14-swh-objstorage-5.1.0-dist \
+  /nix/store/jc6mq4kqsr8blija2w6d73rs16mzq7xn-python3.13-dvc-3.67.1-dist \
+  /nix/store/0jg1588s02m4l0lfwnpsf6aaa2r2pi7b-python3.14-swh-web-client-0.9.2 \
+  /nix/store/fv5j4wh62q4fv40abrzbhddv3lld1skw-calendar-cli-1.0.2-dist \
+  /nix/store/657gv581wkpr1ayr8n1mmd55m2d0f1mv-python3.13-swh-scheduler-3.3.2 \
+  /nix/store/dm6gnclimvid2wqr4rr63d52f6kqdlmy-python3.14-dvc-3.67.1 \
+  /nix/store/s5lmy3x5drk730pkzdgmc09ydha9m5c3-python3.14-scmrepo-3.6.2-dist \
+  /nix/store/mx8ix25v2fxkqphbx1fwxrp7hj8brcva-python3.14-python-barbicanclient-7.3.0 \
+  /nix/store/d04p10hhnqgq8h8sdqjlaydva2m36j1q-python3.13-oslo-db-18.0.0 \
+  /nix/store/g1g6xx5k29mfc2kan5djs6bmsvrg0nfp-python3.13-hg-git-1.2.0 \
+  /nix/store/dkwk8nvj0iyg0n886s1f6yc2lwsbmy53-nix-prefetch-bzr-26.11 \
+  /nix/store/pxp7rmcjp871y9q1d54md13bd3ksghpj-python3.13-python-otcextensions-0.34.1 \
+  /nix/store/b4hb2g93jmwgfpijx6la03kj3na5rlgj-python3.13-python-openstackclient-10.0.0 \
+  /nix/store/fsqvwm3xfprjmb40xp9m0yz1dsswlfv8-python3.13-klaus-3.0.1-dist \
+  /nix/store/44yi39qjmx5haqslc0bfjq23hl0ans77-python3.14-keystoneauth1-5.14.0 \
+  /nix/store/4s9i6vcqfphv1v3rksi9qi9awa3qpq34-python3.14-pyghmi-1.6.16 \
+  /nix/store/jkbnisaq7yhxkpk9x3il0b9zlir10r6n-python3.14-python-magnumclient-4.10.0-dist \
+  /nix/store/k0lg9z8i3xwqg81nk662c30f7gr54r8h-python3.13-dulwich-1.2.6 \
+  /nix/store/1akrr29c2qwkzvdk3rgzby2bsv3d4qm4-gaphor-3.3.2 \
+  /nix/store/4n4ck0i9gv6r6j4863pyb2pav5wqdb7d-python3.14-gto-1.9.0 \
+  /nix/store/jaz0bz67h6vbckbjsvlq1204x3r7fwv0-python3.13-dvc-studio-client-0.22.0 \
+  /nix/store/8s34h7inw0k0nm1s5a73j8384das46r4-python3.13-swh-objstorage-5.1.0-dist \
+  /nix/store/xsysi9c10iyvx8rns56jlwma80ik17yp-python3.14-debtcollector-3.0.0 \
+  /nix/store/nig39aw2w8iqpmwr0xnfggfnllrvbcxa-flatpak-builder-1.4.4-man \
+  /nix/store/qdskaacz4y6flw3i17dqh3j109ny2sb0-python3.14-oslo-config-10.4.0-dist \
+  /nix/store/45w53hy18y3bg5q3s4gcxpcnlipz63my-python3.13-simplekv-0.14.1-dist \
+  /nix/store/nw6pb8ygvkv9vhmwb7wban6m5daj999q-python3.14-oslo-metrics-0.16.0 \
+  /nix/store/zfd2slshdsbwsbx9wzkd0ayh3md3b1qn-python3.13-tempest-46.2.0 \
+  /nix/store/8dpqngw120lhbs0fscpjb7ddpbnwcnph-python3.14-oslo-db-18.0.0 \
+  /nix/store/w9bpc41bk9lgqsj05z9q5pqbgd6csa8h-hydra-0-unstable-2026-03-16-doc \
+  /nix/store/86kd2r29mg01x59l804gb5ll2066skxq-python3.13-python-manilaclient-6.0.0-dist \
+  /nix/store/ly8h6r3n6v9cjwqwb22vfd0kvxs615fv-python3.14-openstacksdk-4.13.0-man \
+  /nix/store/f4p16348p1n4m83ycnmvr2zviv13c3sb-prowler-5.12.3-dist \
+  /nix/store/kkp1y8yajawqlys8zrzcs7s011zz1jcy-python3.14-hg-git-1.2.0 \
+  /nix/store/mkn38wvy2yvwzc3n7gi01cgxhkv74a62-python3.14-osc-lib-4.6.0 \
+  /nix/store/61pvmm1xqsivhg3csr4sc1jcz6c838ww-python3.13-os-client-config-2.3.0 \
+  /nix/store/ahhigijz1g7dp61kr3x2cf2d86lj5i97-python3.13-python-designateclient-6.4.0-dist \
+  /nix/store/wfdighaqrq36nf3kq3ahz1ghdy05jaml-python3.14-keystoneauth1-5.14.0-dist \
+  /nix/store/a3vmyibx9cvgiz570ys7f78ma724hf84-python3.14-python-heatclient-5.1.0-dist \
+  /nix/store/dy8mzivvhfrd6bvngkm8cljb87h4s3s5-luarocks-packages-updater-0.0.1-dist \
+  /nix/store/rdmyqbpdd2vqkfc0bwb0xbvxsl35lfvr-python3.13-python-zaqarclient-4.4.0 \
+  /nix/store/sx73i7jkk6380fgy9hj83g12ad7qziif-xandikos-0.4.0-dist \
+  /nix/store/582y8gn0pn99gswn09ak4i40gn428v9c-python3.14-python-octaviaclient-3.13.0-dist \
+  /nix/store/x32fnkyw4bq8i4m9afnds9hqg10frri2-python3.14-swh-objstorage-5.1.0 \
+  /nix/store/5q8s7bmhzac7wf1lvl0vj3avrbgnszrz-python3.14-dvc-3.67.1-dist \
+  /nix/store/akiba4279p74f5sxc75g78xv1ji1mh46-python3.13-oslo-utils-10.0.1-dist \
+  /nix/store/6p1ihv5vpjh30n9qjvhwpmpzm1fqrwnp-python3.14-openstackdocstheme-3.5.0 \
+  /nix/store/1q8qixj6y43d8d0rc0navq69yw7rgrkc-python3.13-python-novaclient-18.12.0 \
+  /nix/store/iv4sry7zzics95g1nhr5w6dak5dwf42q-python3.13-breezy-3.3.21 \
+  /nix/store/yfw9axidzv12mmzn0ic1g1ajzyczq9ra-python3.13-python-openstackclient-10.0.0 \
+  /nix/store/0pcl3dzrkmpprjfh43xqq9432d5ac42w-python3.14-python-neutronclient-11.8.0 \
+  /nix/store/x0plkiw7f2gkwd34qd4rkl1lq128kgvc-python3.14-dulwich-1.2.6 \
+  /nix/store/8wfqkifyn3m095kjlvzvkzc6kdgcqidy-python3.14-oslo-i18n-6.8.0 \
+  /nix/store/sa654a89mn6a5rgwcfd8zv3b2zxx58dq-python3.13-oslo-log-8.1.0-dist \
+  /nix/store/2jprl9z8gc85ll61aqxkqzib37dyqqhg-python3.13-python-openstackclient-10.0.0-dist \
+  /nix/store/ndrcki0aymc1fjjaki3mvrjwjlyy4zny-python3.14-python-swiftclient-4.10.0 \
+  /nix/store/rlvvp4ni8sim8xilsp4gmaswbvgwy591-python3.13-openstacksdk-4.13.0-man \
+  /nix/store/8mbx6a0mrsnfjsspwbmf3zlngnr7nj7m-python3.13-oslo-db-18.0.0-dist \
+  /nix/store/4ijsnf27dixswz8cx3iml0j5b8ikgdb8-python3.13-oslo-concurrency-7.4.1 \
+  /nix/store/k79hnwgmigfm20wijd1g5agsfl67i4xl-python3.13-stestr-4.2.0-dist \
+  /nix/store/hjqzh5wvyzvhcr7vk4hnbr83in7lg4sr-python3.13-swh-core-4.6.2-dist \
+  /nix/store/hyz7yavqzqnwp3z9650rp7bgzx9i4anr-python3.14-silver-platter-0.8.4 \
+  /nix/store/gpi2aayzwg6k54k9lppdfa06i31dc7b0-python3.13-python-glanceclient-4.11.0 \
+  /nix/store/q2njlkj4a440i5zzighcf8qpkgypkq97-python3.13-python-jenkins-1.8.3 \
+  /nix/store/avlw7qvj3mmlkwl8504nlz51f58rsm04-peering-manager-1.10.4 \
+  /nix/store/c9x6n9v0gvcrr0yqz5346lh1krnkp809-python3.13-oslo-concurrency-7.4.1-dist \
+  /nix/store/qrr7z7q9c19i53rp4gmbvwbxyapd7zdh-cabal2nix-2.21.3 \
+  /nix/store/vlp1wf1hgiy0skz164zwxcy1xmrw5114-pimsync-0.5.9 \
+  /nix/store/zszialqka4z0w2naxz8iqyxapackchnx-python3.14-oslo-config-10.4.0 \
+  /nix/store/y776ss7j4gvhcyqapp6c9s4nblxi3d88-html5validator-0.4.2 \
+  /nix/store/zfkk1nya68rwyjzjp0gb554nl6xhr24i-python3.13-poetry-2.4.1 \
+  /nix/store/83hzjl50z17kw4g9i1836pzxm69wb0wy-python3.14-python-watcherclient-4.10.0-dist \
+  /nix/store/s527dq5vdbnm86ja0xnjy6blz6ahbkzb-python3.13-comet-ml-3.55.0 \
+  /nix/store/ll49wikyibb1qvq25d4l6bj8jqryr37k-python3.13-pyghmi-1.6.16 \
+  /nix/store/nzhhwn1d5m4gbh7b102yp92kzqrg6zy4-python3.14-stestr-4.2.0 \
+  /nix/store/c5jxz7x01zawx9yhvwscqrw8s7pladc1-python3.14-hacking-8.0.0-dist \
+  /nix/store/i4fnd69x9bif0xqwnbdi0ia68sx4ksr8-python3.14-check-manifest-0.51-dist \
+  /nix/store/j8ah19ksx3s5f2wh0aijxkz32hqhdch4-python3.13-oslo-log-8.1.0 \
+  /nix/store/sj9kr592jzf6p9fq6ykiw1zzq9dqklfj-python3.14-swh-core-4.6.2-dist \
+  /nix/store/8qqlzqf5ik5dgdjhhcv83kcbkzc6cw26-python3.13-osc-lib-4.6.0 \
+  /nix/store/akayzd5wdxd27k5r4k7gvr14pyb86whi-python3.13-python-octaviaclient-3.13.0-dist \
+  /nix/store/4lhfdmwz45vpvq5m7a3ic27dwnm0rqwl-python3.13-dvc-hdfs-3.0.0 \
+  /nix/store/h0wrsr0w8f6bf0h1810g380aqv632835-python3.14-comet-ml-3.55.0 \
+  /nix/store/0pmr3bffci8jpgdlmcwgvlnpsfkng12n-stestr-check-hook \
+  /nix/store/5jdk781hizxypci617dkczn5rkqh1qrk-python3.14-cliff-4.13.2 \
+  /nix/store/6vnh0xl872vrcfb1kzq6ny3v83xryzih-python3.13-dvc-3.67.1 \
+  /nix/store/79phzfifmmcmkgdva3sgjzgaz6ykkcfp-errbot-6.2.0-dist \
+  /nix/store/vj93d0l2r728ih4xsnn0xs1nib3lzd8i-python3.14-python-troveclient-8.10.0-dist \
+  /nix/store/nvl3028fcsfnwf1xjq1j6gny99lwinv4-python3.14-tempest-46.2.0-dist \
+  /nix/store/d5q8nlxcbhrapqassrsh5c1mm12lrnp1-python3.13-scmrepo-3.6.2 \
+  /nix/store/1d7mjk17wxwd5rp3gwh7j7rsv8a77wvc-python3.13-cliff-4.13.2 \
+  /nix/store/4kqbiphybz3j9l6038k0cl0vz0z3im1k-python3.14-scmrepo-3.6.2 \
+  /nix/store/irhrrhp05va5lr6f07qi8ya8g3j51d94-vcs2l-1.1.7-dist \
+  /nix/store/8gfz6p49lajy4951rsi8x8l73dn08yqq-python3.14-swh-storage-4.2.0 \
+  /nix/store/ab0vyrz8aghnlqab9cbim5wy7vkcrgjv-python3.14-python-troveclient-8.10.0 \
+  /nix/store/k6rip827l0n308daak0b76c4x0myc4h0-python3.14-python-designateclient-6.4.0-dist \
+  /nix/store/6l9h5afx18abn31ffh25mixwq5dw189j-python3.14-cometx-3.6.6 \
+  /nix/store/rak2vmjxxa6g7y0mf5g3dxr3vlndhj63-python3.13-poetry-plugin-up-0.9.0-dist \
+  /nix/store/q08cb2wgjvyfybfhnjrpg11rkaf6b4pb-python3.14-os-client-config-2.3.0-dist \
+  /nix/store/jwrvkvf2i1vcbcv2siyxhr0abqfwfbma-python3.13-swh-scanner-0.8.3 \
+  /nix/store/rqyxjak28j130hjkphs4v2zgpb9ghly4-git-dumper-1.0.8 \
+  /nix/store/gbr1i1f3c01rdvw25q47ljs0p6wz5ilm-python3.13-keystoneauth1-5.14.0 \
+  /nix/store/hwmc156iv4qszybfp7hjar40iwrsk06k-python3.13-python-glanceclient-4.11.0-dist \
+  /nix/store/dgr6l4h43j6vmg9a5k42fksmh7vmgqc1-python3.13-poetry-audit-plugin-1.0.0-dist \
+  /nix/store/bb56jnbxnzl0i708gskvlpk7jafqjnih-python3.14-comet-ml-3.55.0-dist \
+  /nix/store/c93s6hmysvh3k528zb388hxhw6xif7xg-python3.13-gto-1.9.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/yks4ni65x8bzlpxcrbfs96dj4xx92nvb-python3.13-python-watcherclient-4.10.0 \
+  /nix/store/s64yl1rz8dqzdrnglmar1apvlcwrxw4j-python3.14-swh-web-client-0.9.2-dist \
+  /nix/store/vfanisca7wdd6cxrbxilzw9xl6q9n42d-python3.14-python-mistralclient-6.2.0-dist \
+  /nix/store/vqpghdm14q4sqjl8niif5b7w9i5lfyzz-python3.14-keystoneauth1-5.14.0 \
+  /nix/store/nxq01h5lw20zsbw4b1ryl39a8x9d8ar5-python3.13-python-designateclient-6.4.0-dist \
+  /nix/store/ilk9hxfbjm1vsw0b7clrqpxkj3b9p3l6-python3.14-python-mistralclient-6.2.0 \
+  /nix/store/w95kj1zyyr0kp7ixjr8zqaw538jfnm9d-python3.14-debtcollector-3.0.0 \
+  /nix/store/mwv10ryz55271pbg0l9i5qy3kx5dnd74-python3.13-comet-ml-3.55.0 \
+  /nix/store/vxx35ckf201ph0nsy50s0r5j2nkp2yw3-python3.13-keystoneauth1-5.14.0 \
+  /nix/store/wbry7y6ynf7m0i6s1p2rzyfnma5jcmld-python3.13-check-manifest-0.51-dist \
+  /nix/store/l77vax6p7d3q30qzkcm1bmhql939yh29-python3.13-python-watcherclient-4.10.0-dist \
+  /nix/store/yh339gn0x98x06fx5blz38ms1r40dlcr-xandikos-0.4.0-dist \
+  /nix/store/wviz3rdmn2kh5k2q6g2xmvkwy0rgyncr-python3.13-python-openstackclient-10.0.0-dist \
+  /nix/store/p96h47s8yszg1lqcxhji1vsskp7k5q6m-python3.13-debtcollector-3.0.0 \
+  /nix/store/hldl5xggqydmg4pgfc50vlq6bqlggkyc-python3.14-python-openstackclient-10.0.0 \
+  /nix/store/ngf5biafaanh6imxfzayy3nf5lwplk79-python3.13-oslo-i18n-6.8.0-dist \
+  /nix/store/j85qkyijg671fsmglia7s3kqfik5n5xy-python3.13-oslo-context-6.3.0-dist \
+  /nix/store/d25ya4d19ggkhypiqvbfdf990y29l5pd-python3.14-hacking-8.0.0 \
+  /nix/store/0k9ksk7d8g71hnfrzzpgakp12s2553jx-python3.14-klaus-3.0.1-dist \
+  /nix/store/fqnj658m46yahsvx0ybd2nqpag5iixgv-python3.14-python-glanceclient-4.11.0 \
+  /nix/store/8ji4x1cj7szc341f9cavihkbpa2vb47x-python3.13-oslo-concurrency-7.4.1 \
+  /nix/store/iyxpjh5n9wajw3hwk95kpmgqdn97yslx-python3.13-breezy-3.3.21 \
+  /nix/store/6fa966qf25nx0lcw05zql192iff2w7qz-python3.14-mmengine-0.10.7-dist \
+  /nix/store/130wjjg7hixbspnm9y5rxgwpqikpvkw1-python3.13-simplekv-0.14.1 \
+  /nix/store/hminqsxkmz6f76idx6kilmx1ra1njfc8-python3.13-mmcv-2.2.0-dist \
+  /nix/store/6w3s0fmrwsc503vch2ips2vdrgwsni84-python3.13-oslo-i18n-6.8.0 \
+  /nix/store/g6xvi0xrwnm2ybnwcws8hmdnx38winhg-python3.13-python-aodhclient-3.10.1 \
+  /nix/store/5wk7lih419j9prjpyw29r48jbkxbwqld-python3.13-swh-storage-4.2.0 \
+  /nix/store/j1d9skyiynqjg0bx10z2zli1sz929f06-python3.13-mmengine-0.10.7-dist \
+  /nix/store/vqdmv9kivqncw6zsmjkddy9cajkazwd8-python3.13-python-octaviaclient-3.13.0-dist \
+  /nix/store/7dx89zjmnhllx0cl639hzj6jz96jjvx6-python3.13-breezy-3.3.21-dist \
+  /nix/store/ng80z62dfl18bg5gizy856ykszg2zm3z-python3.13-python-glanceclient-4.11.0 \
+  /nix/store/6zmc5xpiv2mpqa5jg9s9mfy75fbak84l-python3.13-oslo-metrics-0.16.0-dist \
+  /nix/store/y1g70rawidvm9dnillwhgs7g2aav471i-openllm-0.6.30 \
+  /nix/store/n857jf7v5ay9bx0pl9bykahpv282s61q-python3.13-python-zaqarclient-4.4.0-dist \
+  /nix/store/dcl52yaa60airm8jn34dygibks1sj3m4-python3.13-python-openstackclient-10.0.0-dist \
+  /nix/store/k0qgcg0lny3qjh3b7bynj42zvalqb9sq-python3.13-mmengine-0.10.7 \
+  /nix/store/ka8hf8278mwn3ha1y4bcdfbcdwlj8lk8-python3.12-reno-4.1.0-dist \
+  /nix/store/ndrvm9db5rj1lps0blc8ldfm051hyghk-python3.14-stestr-4.2.0-dist \
+  /nix/store/6x0jdi0qk2kqj2gnx8vp2n9y93wh7nr7-python3.14-openstacksdk-4.13.0-dist \
+  /nix/store/ympqmdbj39jp5j53a94fa9s6lc71y1mz-python3.14-openstacksdk-4.13.0 \
+  /nix/store/pyilc8qiqn5qfppzs3h0fwxcnzikvvly-python3.14-oslo-config-10.4.0-dist \
+  /nix/store/fj5j4vcybfgrbh8rgbkj7xc7vd6zx2ng-python3.14-oslo-i18n-6.8.0-dist \
+  /nix/store/ql409pbppli3j1x4s646i3h8s8d5mrlb-python3.13-python-manilaclient-6.0.0-dist \
+  /nix/store/lw70i5adkzpypc3vlda3745ign8wiwkk-python3.14-dvclive-3.49.0 \
+  /nix/store/l2n8g2cwcksyiqz2x00zy98ksqqdavh2-python3.13-python-novaclient-18.12.0-dist \
+  /nix/store/2zd7bbdlk2695a3ks136in28ws2mn47k-python3.12-reno-4.1.0 \
+  /nix/store/wf00lnahqwqmp3dymmnbb7p5g0xva4zb-python3.13-gto-1.9.0-dist \
+  /nix/store/mmbc580j8dvf2pkqcnpq1wrh98kcs995-python3.13-reno-4.1.0-dist \
+  /nix/store/90v1zrqd1jd56hr1xbmli9w99swghpja-python3.14-oslo-log-8.1.0-dist \
+  /nix/store/gp6pysbqllx3aw4g74c179x9nwmarq39-python3.14-python-aodhclient-3.10.1-dist \
+  /nix/store/mr00ixkxybgibw3b8gr6zdc3nfsg8shh-kolla-21.0.0-dist \
+  /nix/store/3l6yrp5cq8sjd0sgksa09lj4dbzx6d0i-python3.13-python-keystoneclient-5.8.0 \
+  /nix/store/ap4ckwzs7wgbl6xxmwg16alykkpza4dk-python3.13-python-troveclient-8.10.0 \
+  /nix/store/z6hzimi416mg4llrqxfdv3nz788ccyjw-python3.14-pygerber-2.4.3 \
+  /nix/store/8n4m48gc8dlyijqkpqr0l83q5zr6vg8c-python3.13-python-otcextensions-0.34.1 \
+  /nix/store/jd99ym0svm87gxlnj6rc5zfwmmi3kkx4-python3.13-cometx-3.6.6-dist \
+  /nix/store/bmm5gr9n84gvyzicb7w4g99izi4r41dp-python3.13-oslo-log-8.1.0-dist \
+  /nix/store/hihs2fah55iyn38jimcyh0lqscyak086-python3.13-dvc-hdfs-3.0.0 \
+  /nix/store/gj67f327cvfmzb7vll7n0k69ynd9fjgj-python3.13-poetry-2.4.1-dist \
+  /nix/store/dhli2s0lfa2f5g022dz203a91dh1whl2-python3.14-openstacksdk-4.13.0-man \
+  /nix/store/npjj5kxlh74z2adzcw4bnlf63060q2ly-python3.13-dvc-studio-client-0.22.0 \
+  /nix/store/94nhnccgnz47dm2987aa2i1759zpjzf7-python3.14-python-glanceclient-4.11.0-dist \
+  /nix/store/69pkpxph65knwzci07fcan0n91kr22ym-python3.14-python-cinderclient-9.9.0-dist \
+  /nix/store/yyh6cb4xkpa6q83xd83gm65cgzk2bybb-python3.14-python-neutronclient-11.8.0 \
+  /nix/store/2gd63zamrdw4l8yhg6r9s3h9hcy265zp-python3.13-oslo-db-18.0.0 \
+  /nix/store/g6cbhghxiywbnm49qgyn50nlpyhvswhn-python3.14-dulwich-1.2.6-dist \
+  /nix/store/br4p1mpgp3lr6hanrs8016sdz799a6ik-python3.13-dvc-3.67.1-dist \
+  /nix/store/x3wraw23nbap7ykc8dr94nar9gr1y8r9-python3.13-swh-storage-4.2.0-dist \
+  /nix/store/gf3ilrifcxrn55xv0hrwm6dqgp7clix2-python3.14-dvc-studio-client-0.22.0-dist \
+  /nix/store/xjy4fll1qrhd47g8gz2iy64c3v7cpl14-python3.13-oslo-utils-10.0.1-dist \
+  /nix/store/y8c0ag08399fy5amcbx13y1p969q6i0m-python3.13-torchtune-0.6.2-unstable-2026-02-19 \
+  /nix/store/crsyn23ikbly3kizx4fxh5qfdyvcr341-python3.13-poetry-plugin-export-1.10.0-dist \
+  /nix/store/wl582x0l2nhrm6674m46ds2pzhq68q76-python3.14-scmrepo-3.6.2 \
+  /nix/store/ngw8kllay7jmyjjrzsryja4nmy2nkbgh-python3.14-python-novaclient-18.12.0 \
+  /nix/store/iknx3cp9mfsy92z0ms11qva3dnnsqymb-python3.13-python-heatclient-5.1.0-dist \
+  /nix/store/9cvql1r8z69hqifmb3jfvrhiixd0r898-python3.13-oslo-log-8.1.0 \
+  /nix/store/g89cb74ibzpki6nb0x8mzfbxly3q3v5q-python3.13-klaus-3.0.1-dist \
+  /nix/store/12dbkv97bgm2h6irsmxifrqb4819x9jd-python3.14-python-ironicclient-6.0.0 \
+  /nix/store/pzrqraa8s1d11s16xb7gnb1h2m0c10pz-python3.14-oslo-db-18.0.0-dist \
+  /nix/store/k4m538cabfc4ii2zpxnbl2lf7i91mjlx-python3.13-python-novaclient-18.12.0 \
+  /nix/store/gcby3fi3ardnw7hs7vjl3kisv1nbzfdx-python3.14-cometx-3.6.6 \
+  /nix/store/6ydcdyrckvmg3k1ip9i673h0rjciw5lr-python3.13-oslo-config-10.4.0-dist \
+  /nix/store/d36wplx5nhjklmzbi0m48lazffb84ba6-python3.14-scmrepo-3.6.2-dist \
+  /nix/store/6jn1f30qlj7jdf439338kpgv6qa0zcn6-python3.14-oslo-utils-10.0.1 \
+  /nix/store/wmm0znajcyyks1zvgjqs5v25d65kqchz-python3.14-osprofiler-4.3.0 \
+  /nix/store/nhyzlb2qp6kvcax68zc779hy6w0g3vif-python3.13-python-ironicclient-6.0.0 \
+  /nix/store/z8gdg8352d9p6gp6vhy7xyaybj6f0pnj-python3.14-breezy-3.3.21 \
+  /nix/store/kdgahppvzhzdk6czb7a8cq9x495hx417-python3.14-oslo-concurrency-7.4.1 \
+  /nix/store/pw1cb26hnql387yxbivznjy2hrcwn980-python3.14-python-jenkins-1.8.3 \
+  /nix/store/z4jrbsvi06wqgi10k91pmbm797b6143c-python3.13-python-magnumclient-4.10.0-dist \
+  /nix/store/i0zv0zy7irix0046wx8vn6llxrazhpc1-python3.13-python-octaviaclient-3.13.0 \
+  /nix/store/k2zmwk0s5nddnlsn0ff112mjhpnygkq4-python3.14-oslo-context-6.3.0 \
+  /nix/store/sfrmji9avr04b0mw3qnc27f8hbccn45i-python3.14-dvc-studio-client-0.22.0 \
+  /nix/store/hzsq7anbchbc1f9jyiwvwnfh92j2zfws-python3.13-hacking-8.0.0 \
+  /nix/store/5x53jcn3zzkv9h4v8rjafh13088iqnff-git-dumper-1.0.8-dist \
+  /nix/store/a163k5mix8hkd9fmy63cmrpm4fpwwk70-python3.13-debtcollector-3.0.0-dist \
+  /nix/store/d1zxx6vlgx29x96sxaddi8jgkj6i07qw-python3.14-reno-4.1.0 \
+  /nix/store/pcx1kjn5fl3w46rv88sylad9jz992k4p-python3.13-python-cinderclient-9.9.0-dist \
+  /nix/store/npmsvgswp0dvz1ynww2j3h54g8l1vmk8-python3.13-python-barbicanclient-7.3.0-dist \
+  /nix/store/rfgs55ljnvkgsb4hlwxx2ywg7xxhnxyp-python3.14-silver-platter-0.8.4 \
+  /nix/store/37zhsrjxrv2xwq2288qrixaf4npm39l7-prowler-5.12.3-dist \
+  /nix/store/yfsnfy96z5yy3hzsgwac9rfx9nmj7rz8-python3.13-osprofiler-4.3.0-dist \
+  /nix/store/91nf6ny3180vksryankda9jqb5dag93y-python3.13-python-zaqarclient-4.4.0 \
+  /nix/store/0gc2wpq0b4f450z9aj33kp23j3cl60vj-python3.13-osc-lib-4.6.0-dist \
+  /nix/store/k5zinshrdkgj3q4vr0ly9ig86ffwjhsv-python3.13-python-jenkins-1.8.3 \
+  /nix/store/g3pf9jfywxm5s35q24niqiz4qjq1bhzl-python3.13-python-jenkins-1.8.3-dist \
+  /nix/store/3jhfhpp85n3k1jiyxng9r91ni0qmlq5f-python3.14-cometx-3.6.6-dist \
+  /nix/store/893n5jpxw0xki2fx23vm4vpiv4nm50n9-python3.13-poetry-audit-plugin-1.0.0-dist \
+  /nix/store/q18h7lscwqm58ygq9wgl8ggb9af8phqz-python3.13-python-zunclient-5.4.0-dist \
+  /nix/store/sci1rpxn5spgzvhnqkm7xri4wffk1q8i-python3.14-oslo-serialization-5.9.1 \
+  /nix/store/im8j9jwz1bhfzggah8l5d2nn799kc5c4-python3.14-python-keystoneclient-5.8.0-dist \
+  /nix/store/wadk65gsilmbkszv0awpjqlsmmixr941-bashate-2.1.1 \
+  /nix/store/q0kvcky2sicfp1351rnlqva9pw3flgky-python3.13-silver-platter-0.8.4 \
+  /nix/store/bhc5lg8g7q61qfhlji2wni735yysjwa4-python3.14-python-cinderclient-9.9.0 \
+  /nix/store/n2rfxdjjdfwmvhpniki0kwda609php3v-python3.13-cliff-4.13.2-dist \
+  /nix/store/1blx7zlyz5c69ri0lix7jgzman7n4jkk-python3.14-python-heatclient-5.1.0-dist \
+  /nix/store/ls34y89fjxr52199ndw14mmbwdvii0h0-python3.13-jenkins-job-builder-6.4.4-dist \
+  /nix/store/yfsgi5i201jrfw2dj5zkz5r4h7gkyzvx-python3.14-simplekv-0.14.1-dist \
+  /nix/store/pdmydhz9la2p3ih5gzpbwlakrh39hazi-python3.13-swh-scheduler-3.3.2 \
+  /nix/store/pfgmsc6nq0n5544hs6gm4iwc82a2pkn6-python3.13-python-mistralclient-6.2.0-dist \
+  /nix/store/5kf9br0sizwhjz54kma6fix7cdxqb559-python3.13-mmcv-2.2.0 \
+  /nix/store/xmkgmnijr217315yz5924zf8nzq6lkdm-python3.13-poetry-plugin-shell-1.0.1-dist \
+  /nix/store/gmqlqj288zl24pr975xmyhbjwix7ims2-python3.14-python-watcherclient-4.10.0-dist \
+  /nix/store/3q22l85bs74svry18fasnf385ybl6m4m-python3.14-breezy-3.3.21-dist \
+  /nix/store/a0jjmm3ryjg5pc36kw9wv9r40h18d0am-prowler-5.12.3 \
+  /nix/store/c1qxhkr8r8akys40zl89j9xgcry6y70j-python3.13-simplekv-0.14.1-dist \
+  /nix/store/ibf52pamy1d7n3wv68spq68f4xn93jw5-python3.14-swh-scheduler-3.3.2 \
+  /nix/store/kdzknsx18w0704wfjfx9kv7rk1hvqhwq-python3.14-silver-platter-0.8.4-dist \
+  /nix/store/crzraa3bcrvffdiqzqdb6vgnxap4648j-python3.14-tempest-46.2.0-dist \
+  /nix/store/s5li82k4n7r21gp8wmkhaarnxadyshin-python3.14-python-swiftclient-4.10.0-dist \
+  /nix/store/5fc6rb25pw58f1wvl810vgfr3gzbp8m1-python3.14-reno-4.1.0-dist \
+  /nix/store/99h19k69bnbd6jqq566jix6l5l0v1p97-python3.14-python-zaqarclient-4.4.0-dist \
+  /nix/store/44pnfir8yw0i0gl4h3iwy9pvxi63q30q-python3.13-cometx-3.6.6 \
+  /nix/store/biy0bpm2h6xy8d63h927hv220fifa483-python3.13-python-openstackclient-10.0.0 \
+  /nix/store/8dc1k323xw6nsaby8jngjfzjk0hd6x7r-python3.13-dvclive-3.49.0 \
+  /nix/store/wq4lihv77mc385r8a0r9ql42j0bxsa3z-python3.14-python-barbicanclient-7.3.0 \
+  /nix/store/4pzq1bdj5s5kpkmqivr1cvnsx0bmyl4d-python3.14-python-troveclient-8.10.0 \
+  /nix/store/5nlq3k9xiqa50b5zz74bdwb92fimgfdq-python3.14-python-designateclient-6.4.0-dist \
+  /nix/store/r3q8hbxcf0ns05scm9irksrqvba9jiz3-python3.13-stestr-4.2.0-dist \
+  /nix/store/33y8cf8d4445xzpsyncvxc6lm8sx2m19-python3.14-python-zaqarclient-4.4.0 \
+  /nix/store/x615sp5sj374jjb12vjw1qsqvrcccbsv-python3.13-openstacksdk-4.13.0-dist \
+  /nix/store/2isc07kdninkfavs2z5v2ayc43py1wyg-devpi-client-7.2.1 \
+  /nix/store/g6j0xcqkdz1vlh7lp2453hiwi8zcifag-python3.13-python-ironicclient-6.0.0-dist \
+  /nix/store/mabikv1xhvxwm210lic40k4ypwxg7db5-python3.14-debtcollector-3.0.0-dist \
+  /nix/store/qsaycbb8w73a2wc8jb51sn56xhrxv4cr-python3.14-klaus-3.0.1 \
+  /nix/store/835pvch4b8sy74i5zm6mkyj0jdf5z58x-python3.14-python-aodhclient-3.10.1 \
+  /nix/store/x560jy30gv5mxgnn48hb1dv8rjfckcf4-python3.14-oslo-i18n-6.8.0 \
+  /nix/store/nmjr9bc4fi0vjlbg10v1p7nhkzlml7c7-python3.14-mmcv-2.2.0-dist \
+  /nix/store/0vqw2aq6xr5n511hlfgcyf1af81g57c8-python3.14-python-keystoneclient-5.8.0 \
+  /nix/store/jqg9i1dja6k2yqxyvqw4kbrna81zqa0y-python3.13-openstacksdk-4.13.0-man \
+  /nix/store/c2ldxv3rpxdf0yzih4b31qa7aplf4d99-python3.14-swh-storage-4.2.0 \
+  /nix/store/r8fhi3dzy27mw0srpyisxnrddq7jipcc-python3.14-swh-objstorage-5.1.0-dist \
+  /nix/store/1wsl54v6zxpsjrkylmbvy0qavyl1mmxb-python3.13-klaus-3.0.1 \
+  /nix/store/yslf7qv5qs0r4imhvqzaa1pknz2n2p3l-python3.13-oslo-metrics-0.16.0 \
+  /nix/store/0l277yv0hpkva2zqq7rxwiwbzhc268g7-vcs2l-1.1.7 \
+  /nix/store/n9qd9hgn4x4bb5zyvcfh1wkp7idx7sjf-python3.14-oslo-metrics-0.16.0-dist \
+  /nix/store/3afg0b52crsikvkw0b9mlc8i12wb65kc-python3.14-dvclive-3.49.0-dist \
+  /nix/store/axlcqqrxvjkq8dlpxlz0m47fhsqk02zf-python3.14-swh-storage-4.2.0-dist \
+  /nix/store/cnhnff1p014nm4ycjpfwcaaz0d092rwh-python3.13-python-zunclient-5.4.0 \
+  /nix/store/jsiihm8xlxniwfghxn4dd2d8bz6xdn5m-vcs2l-1.1.7-dist \
+  /nix/store/cj5f7nq5fvs970w5bjr73kvkc6kl3shh-python3.14-swh-scanner-0.8.3 \
+  /nix/store/ki73yfbcznzhagd0ridblh68bd6wzg3b-python3.14-oslo-context-6.3.0-dist \
+  /nix/store/4iscm6is1hwng37fbdf1prmcgvrdvykn-stestr-check-hook \
+  /nix/store/321jvrsdl2bv491hl6v5i3madqva19s3-python3.14-oslo-db-18.0.0 \
+  /nix/store/3l4xkz9wdz5bgql319413a0fsbl8b87a-python3.13-python-otcextensions-0.34.1-dist \
+  /nix/store/sr4zdiyv2fzv74z327mm6qrrn8fjqfhm-python3.13-dvc-3.67.1-dist \
+  /nix/store/y99y8rk22y2828ip2cyphg06r1ncnni5-python3.13-hacking-8.0.0-dist \
+  /nix/store/minhm5amflkmb3prj1xnffr642kg7084-python3.13-scmrepo-3.6.2 \
+  /nix/store/lk9dhviy7sg0a3f6bfwpkcnrvfkhbvri-python3.14-cliff-4.13.2 \
+  /nix/store/6is1z9l1ksakl7jfmkn1kcsf5r00540j-python3.13-oslo-serialization-5.9.1 \
+  /nix/store/zwx7s2n11445z5vvk4qj2cna06sahh55-python3.14-jenkins-job-builder-6.4.4-dist \
+  /nix/store/cjgkqg2q3jxg432ggi15yzi2sgr3qlbg-python3.13-python-designateclient-6.4.0 \
+  /nix/store/7f07f9yrv9rkj3h3lx5y106lqb3l2gi5-python3.13-python-troveclient-8.10.0-dist \
+  /nix/store/6zpaxi4c938k5vm51cqw4l0406i393l4-python3.13-poetry-plugin-up-0.9.0-dist \
+  /nix/store/n6jklalfzf2maniykm9anzh9155ckkwz-luarocks-packages-updater-0.0.1-dist \
+  /nix/store/c0859xgr0lv2qb4qwhlfbqvrx3azffwp-python3.13-os-client-config-2.3.0 \
+  /nix/store/kgrz2669bdbmjlxi78lw7ah5xa09w1hb-python3.13-comet-ml-3.55.0-dist \
+  /nix/store/58mqak7n22pxy16g45nc3j1x3nf2k2rv-python3.14-python-octaviaclient-3.13.0 \
+  /nix/store/747ajjm3dmcwq1gv1h3cfgd7jvgh03qf-python3.13-poetry-plugin-migrate-0.1.1-dist \
+  /nix/store/182y4x81gffmg2vmafnq5lv6r6ximv7j-python3.13-pygerber-2.4.3 \
+  /nix/store/8x91d3icwnsnhy1vqr4wj6bw79qrij9l-python3.14-python-openstackclient-10.0.0-dist \
+  /nix/store/gwrhc0lcbgiinnnhjjwb4sv3mb1nlqs7-python3.14-dvc-hdfs-3.0.0-dist \
+  /nix/store/q02lp341l4k6fx86m72ypc0lzj3nwy6n-python3.13-oslo-context-6.3.0 \
+  /nix/store/r0qd7hz0s6jfps8mw2655xgxarmwkjm9-python3.14-python-designateclient-6.4.0 \
+  /nix/store/qyzm0sjccryhv0dng0sqlnlafck1kwiy-python3.14-python-neutronclient-11.8.0-dist \
+  /nix/store/jghrnm6ddl6fn5zqky12c4525m1mzqcz-python3.14-comet-ml-3.55.0-dist \
+  /nix/store/kx3pa4xlpnz1g8762fxmhcd3j99j19nr-python3.14-osc-lib-4.6.0-dist \
+  /nix/store/3gzn7sqbhm2b4bpvv5yn3572bf704vvq-python3.13-dvc-hdfs-3.0.0-dist \
+  /nix/store/gg6wd6ay6281zf0899lszbx190z335kv-python3.13-oslo-db-18.0.0-dist \
+  /nix/store/i7i1k41c83bxa7lmyb2y6n569b1w3f9f-python3.14-check-manifest-0.51 \
+  /nix/store/6mjdn9b67c7r20w198f8zar7rmaybi8j-watchgha-2.7.0 \
+  /nix/store/xfpwcg8c5x7wl2lna6ffbc336syy19rk-python3.14-python-zunclient-5.4.0-dist \
+  /nix/store/n71h757azyr9dlylvy9jwj2sx6701yrd-python3.13-swh-journal-2.0.0-dist \
+  /nix/store/mfw9208xkgh4c8ilp0svwff8lxy9pir8-python3.14-swh-web-client-0.9.2 \
+  /nix/store/m0rr1y81p96136cg4x2xhgfvwsqiaa6z-python3.14-swh-model-8.4.1 \
+  /nix/store/ns9wja7z1wm440kgp8llfh4sl9nvp1g2-python3.13-scmrepo-3.6.2-dist \
+  /nix/store/cxx28pgyhap8zqb5kfpk2cpaq4gzr47m-luarocks-packages-updater-0.0.1 \
+  /nix/store/nhn77509xsbzbrbwwg7x9mqh9rymaky3-python3.14-osprofiler-4.3.0-dist \
+  /nix/store/k0ssdx2nnqf5xdvh8mrjgfqyhl98mpz0-python3.13-swh-journal-2.0.0 \
+  /nix/store/d8zq1iirpbg6907jvbxpa21wa7hkfqyq-python3.14-gto-1.9.0-dist \
+  /nix/store/lfpdlilgj5zhp5hnx756bjgx6z57cnbl-python3.13-pygerber-2.4.3-dist \
+  /nix/store/h85k8dd0mwg5kbvr7ap56pdndi6f61x8-python3.13-check-manifest-0.51 \
+  /nix/store/knc8lk4h2c6aal40l244dmhxl9a9f23i-python3.13-python-manilaclient-6.0.0 \
+  /nix/store/bsw2pccpdgrar19kiiq652wlaci255py-python3.13-python-magnumclient-4.10.0 \
+  /nix/store/nrb4pzcl3jsr79rzdhv79lyg8lkf0fp4-python3.13-openstackdocstheme-3.5.0 \
+  /nix/store/qpwy1r4a5fx8i4l8bqssxd2hfi70dw09-html5validator-0.4.2-dist \
+  /nix/store/77a3050pihfx5n207is1xdrbq7z9lk3s-watchgha-2.7.0-dist \
+  /nix/store/si0cd3d4q8w82i1jj887123nmzjv9iff-python3.13-tempest-46.2.0-dist \
+  /nix/store/h886ky5848miv1mgg1wzdmxsv8sk1j0l-python3.14-pygerber-2.4.3-dist \
+  /nix/store/i5hv7a7v8n2pq9qmkbz6p53adyzs2a7k-git-dumper-1.0.8 \
+  /nix/store/3dksb3b0rnmibdm1jg9svc4vh0xb2djv-python3.14-python-magnumclient-4.10.0 \
+  /nix/store/kj03y9ssdrff0warb9fj0272fr7p8nba-python3.14-oslo-log-8.1.0 \
+  /nix/store/zm1jvk5k15fgnh7apjrifj5nppbndppv-python3.14-python-manilaclient-6.0.0 \
+  /nix/store/n1b97mjqbms9x10qsn29plnrxh3s5fbn-python3.14-dulwich-1.2.6 \
+  /nix/store/0hp79n4m130izr054qjk1997ydgpfjy8-python3.14-dvc-hdfs-3.0.0 \
+  /nix/store/p8nkgmgw92d836kssajybml06wk468k7-python3.14-stestr-4.2.0 \
+  /nix/store/03pc1cnv7i2d3fiyj887ngx3csrbzdjp-python3.14-python-swiftclient-4.10.0 \
+  /nix/store/ns3pswz2gzk65ph8qbflcajv21kh7n5j-html5validator-0.4.2 \
+  /nix/store/xgxdyx26mchi3d6wijd3i3dxg894k7a0-xandikos-0.4.0 \
+  /nix/store/mix6njn4dnvmkyvhgcw9p1n5pmp98ll0-python3.13-python-heatclient-5.1.0 \
+  /nix/store/fi20zd0vxk7jnbb8h5dvpgwv7ph768fj-python3.14-osc-lib-4.6.0 \
+  /nix/store/83y8jwmgpbykvqsg5ylc0yqr4a6f0sz4-nix-prefetch-scripts \
+  /nix/store/bh967lsqali6a2zv7nf1fvira4q62fzf-python3.13-hg-git-1.2.0-dist \
+  /nix/store/gfhh784csdqkd0r36jpfsv60iav5kl95-python3.13-python-swiftclient-4.10.0-dist \
+  /nix/store/f2awh6gjqbmj4jx6np6a0q0p9hb4cpmn-nix-update-source-0.7.0-dist \
+  /nix/store/c9fy3jhndvldnlza40c7n1qf9gjwhxbg-python3.13-pyghmi-1.6.16 \
+  /nix/store/xwai4n44vpqxaxz5y4qm1rvj6gqy3hff-python3.14-python-magnumclient-4.10.0-dist \
+  /nix/store/8sckifxxn7xbw2zvy4y0sf9cihcpz1s0-python3.14-swh-model-8.4.1-dist \
+  /nix/store/mbwf0g3y66w86yysdmm3vx9f5q5z6pkh-python3.14-python-zunclient-5.4.0 \
+  /nix/store/yn4h1ac15jrhndqh81sdscgqhzbawllh-python3.14-tempest-46.2.0 \
+  /nix/store/194lal88k4xspsxg25112qms24ixy2mx-python3.14-python-octaviaclient-3.13.0-dist \
+  /nix/store/ggdd7ax0qjj467hjyjimynb0cgk8q699-python3.13-dvclive-3.49.0-dist \
+  /nix/store/19ma2rkhlxfknkxxxpakf9a5jyj8mjqg-python3.13-poetry-plugin-shell-1.0.1 \
+  /nix/store/kx37wi614d1v7c4lw54rw2zdxm781nvx-python3.13-openstackdocstheme-3.5.0-dist \
+  /nix/store/cv3pf520vzla5kh1rimzrvc617ff9rk9-python3.14-oslo-metrics-0.16.0 \
+  /nix/store/vh26qnnjv6zhxd0hz4xh12gxn3n1yqal-python3.14-dvc-3.67.1 \
+  /nix/store/r21yay4r9kpszsnqsg4jmw5a7k5njmhc-pimsync-0.5.9 \
+  /nix/store/b5s4wvc1f6jqk71awpz2ydkqqdb99wdr-python3.13-oslo-config-10.4.0 \
+  /nix/store/239l7yh7yjvkxbsg35p48hgpmzvwfvfs-python3.13-python-keystoneclient-5.8.0-dist \
+  /nix/store/d8gab5n3is884wq56bd96r4f6h86d7rs-python3.14-comet-ml-3.55.0 \
+  /nix/store/v6azs2pk8wn18bj9z5714aynjw7b44cb-nix-prefetch-bzr-26.11 \
+  /nix/store/pyg609fscnqg1dicval136dlcmzd1c3r-python3.14-check-manifest-0.51-dist \
+  /nix/store/dav59m9s9d95ld35c78jvmr8xii3xvn2-python3.14-oslo-serialization-5.9.1-dist \
+  /nix/store/5qg1wyjpd0h7d2s75dix6l9vm06qmv6j-python3.14-python-ironicclient-6.0.0-dist \
+  /nix/store/ips5b0sc1izck3l8p1bz718rsj5i5kdb-devpi-client-7.2.1-dist \
+  /nix/store/i5wkhfirxpjp02mylh5r9mlfb4qlssf0-python3.14-hacking-8.0.0-dist \
+  /nix/store/aqhslgaglgx8slhsjyc1x12h3asljmhp-python3.14-mmengine-0.10.7 \
+  /nix/store/4vqhk6pzb9vqxaf2mynw91as4blqzskx-openllm-0.6.30-dist \
+  /nix/store/h59xkx5yid1wjm15yzq0iqdy394kq9f7-stestr-check-hook \
+  /nix/store/lybqgcg9yc8w79zyfx0yl738b4kcwras-python3.13-os-client-config-2.3.0-dist \
+  /nix/store/slg6mcm4x60h9vkrbanrg5pp3jgss2dz-python3.13-pyghmi-1.6.16-dist \
+  /nix/store/4zjq5lbpnmnxczhd9f972i23z7c3b7s6-python3.13-poetry-plugin-export-1.10.0 \
+  /nix/store/nvf6xkfn7lvknc9xb7wnwzsb1f42k7qk-python3.14-simplekv-0.14.1 \
+  /nix/store/9pmwzb28wx9562r309ickp2lmsv2an0r-python3.13-oslo-concurrency-7.4.1-dist \
+  /nix/store/a66fgsafk8phazp0s5ljjr2gvn9wmcjy-python3.13-swh-model-8.4.1-dist \
+  /nix/store/q7pksyqr28dfy679zv55507vc1aj7g86-python3.14-openstackdocstheme-3.5.0 \
+  /nix/store/jzlxwy6lnc4vsac7zrijlsxgng1i88kv-python3.14-pyghmi-1.6.16 \
+  /nix/store/ykaxxq4y0v7lzymyha60yfr5dzad3qg4-python3.13-python-barbicanclient-7.3.0 \
+  /nix/store/p11ijd5p8gy0q86cw86r13rnv1si56i3-python3.14-python-troveclient-8.10.0-dist \
+  /nix/store/vg8smbcgaknx696ga4q6xrm6yxf8x6nm-python3.13-jenkins-job-builder-6.4.4 \
+  /nix/store/lyfwjc01bq9rsl2v6ccpjxsnm0ys6zd1-python3.13-stestr-4.2.0 \
+  /nix/store/2wg42ab49lmdgik3w40fjk11ncq84xca-python3.13-dvc-studio-client-0.22.0-dist \
+  /nix/store/r3nd8lpx8ryidrccg0w0s32gc81qmad0-python3.13-swh-objstorage-5.1.0-dist \
+  /nix/store/aq2jr6244s7kmk9d6k39di5gv7a4f0n7-python3.13-dvc-3.67.1 \
+  /nix/store/0sbvn4d0rdvm92car9h7h4fbbxbfcspf-python3.14-python-otcextensions-0.34.1-dist \
+  /nix/store/sjqd4ajik61dfksilm07jfklh5cvq6id-python3.14-pyghmi-1.6.16-dist \
+  /nix/store/95fj0mbqh0zy7wb4p1r71sj75qrbb491-python3.13-keystoneauth1-5.14.0-dist \
+  /nix/store/97m0x3z6w1azdgir3rdsa9rkhk3i0f1p-python3.13-osc-placement-4.8.0-dist \
+  /nix/store/bgwqsfmvh9cdbb1agh122dz6h6haimgb-python3.13-poetry-2.4.1 \
+  /nix/store/p1n9j01wcvajdkf9qsgkmdxryjfv8312-python3.14-python-watcherclient-4.10.0 \
+  /nix/store/7nbj130abf9js64x58wkz8i0xc4p5pmy-python3.13-python-mistralclient-6.2.0 \
+  /nix/store/pdzmnd8a3wxv4vw5k1n6zm5xz3fjmqcm-python3.14-swh-objstorage-5.1.0 \
+  /nix/store/3dg529x3pc6j3642fylj0sicqbxbbfi2-python3.13-swh-scheduler-3.3.2-dist \
+  /nix/store/kxb4435gz59xzg90ghfm2bl37k2577pz-python3.13-python-swiftclient-4.10.0 \
+  /nix/store/srwj44bp5r0nl0vf9yyrs379drxakg0v-python3.14-swh-journal-2.0.0-dist \
+  /nix/store/46xphs9n51d0skcja6zc6zi03d047spx-python3.14-swh-scanner-0.8.3-dist \
+  /nix/store/j3h7g2mfcc2vxfgghmklgkxxrpypxzcl-python3.13-torchtune-0.6.2-unstable-2026-02-19-dist \
+  /nix/store/j02z0q7is0vlwqqcb63z0vpjx7jz0qa1-python3.13-python-aodhclient-3.10.1-dist \
+  /nix/store/zh65ksascp6bm5hqqmms2qw904ld3yc2-python3.14-oslo-config-10.4.0 \
+  /nix/store/3n6hj38y0rrcxpbq5rvp5g63cbx78lhl-python3.14-python-heatclient-5.1.0 \
+  /nix/store/m0c1m5dqpp7cbgwnfqabpwa5yif7q33k-python3.13-poetry-audit-plugin-1.0.0 \
+  /nix/store/h3pgvz1d3a6cc6l6a0r9mvdfadblridq-python3.13-openstacksdk-4.13.0 \
+  /nix/store/g474vspwldi2x5wdyljda001bzwap8s0-python3.14-hg-git-1.2.0 \
+  /nix/store/cpbcmbpm4iq94f9a3zz9wry1fzc1raqp-python3.13-swh-objstorage-5.1.0 \
+  /nix/store/0canw91sdbpx0a8s1b7dsg4xybp4djqc-python3.13-dulwich-1.2.6 \
+  /nix/store/9g71lyslh0pq3gzk4778ka8jkn559b13-silver-platter-0.8.4 \
+  /nix/store/1vbp3cpg6hc1qc8l2ylfwsrx1hry7hnp-python3.14-os-client-config-2.3.0 \
+  /nix/store/zcqysma36f40947plqilzk0gq02xfvhk-python3.14-python-novaclient-18.12.0-dist \
+  /nix/store/wfxlzm71shbjgnjays9dgpnv0qzs8hdj-python3.13-dvc-3.67.1 \
+  /nix/store/65x6vy3jzhjz4asbi74pizdnagmx537n-nix-update-source-0.7.0 \
+  /nix/store/693rxl6z6g42m1jbdyji7rbhjcphwbhn-python3.13-osc-lib-4.6.0 \
+  /nix/store/xcnj5ljy751ni1rjz8xixgw32grzhmk2-python3.13-gto-1.9.0 \
+  /nix/store/asw9i19qa6414apkcg537q6n8s4bnnln-python3.13-python-neutronclient-11.8.0-dist \
+  /nix/store/l0kbiplnjqfg3vr9irvf2i9afi1kyin4-kolla-21.0.0 \
+  /nix/store/qfkqj0i7yawxijxdczqjdss9pvkv29fk-python3.14-osc-placement-4.8.0-dist \
+  /nix/store/jmn743mwh96fs3c630yp12d671g6njm4-python3.14-openstackdocstheme-3.5.0-dist \
+  /nix/store/0nqlr36vnnbnzzgpy7mpc7f02rnf1azh-python3.13-python-openstackclient-10.0.0 \
+  /nix/store/rb0anqck2czbvaspfa1zrdz5v3mymxrb-python3.14-jenkins-job-builder-6.4.4 \
+  /nix/store/dqifjgf6g94xynl2p94vrp7ybrq6jp97-python3.14-python-otcextensions-0.34.1 \
+  /nix/store/nwa7hxnxf6fqg69nq0bs2a6992111hj1-python3.14-hg-git-1.2.0-dist \
+  /nix/store/5lv0hff08gynk2q0ad9snfp16h3kc43r-python3.13-python-glanceclient-4.11.0-dist \
+  /nix/store/gq0hailf1vhpfvd98cn9h2zwppy8jg30-python3.14-keystoneauth1-5.14.0-dist \
+  /nix/store/xba98ah5mng259xyfrvrh90bk4d9180j-python3.14-gto-1.9.0 \
+  /nix/store/ffgc9ls9y96k81yrk2gxckqz5fp8wirp-python3.13-tempest-46.2.0 \
+  /nix/store/rbfazg47cjcmzi05ni9pjr42wv2v17x6-python3.14-swh-scheduler-3.3.2-dist \
+  /nix/store/y6sn3x3p4kvyshm2gh2cyw93vnrblycd-python3.14-cliff-4.13.2-dist \
+  /nix/store/vmbajq9l2p8g4mvdih1c468gmrry9g3k-bashate-2.1.1-dist \
+  /nix/store/60q122b4yrqcmzimz785w3hnsf5727a5-python3.14-dvc-3.67.1-dist \
+  /nix/store/jp9y2jzf20hcjp2figw14p9zp3v338sj-python3.14-mmcv-2.2.0 \
+  /nix/store/fdlqf1a0d8nly5la3ycmlccxff1q2ihp-python3.14-swh-journal-2.0.0 \
+  /nix/store/24hksy7w9vsdw8fmvrzng5bmh347sb2j-python3.13-hg-git-1.2.0 \
+  /nix/store/mmgsykvs2ny0m3c53mqvxll2ld557lcv-python3.14-python-barbicanclient-7.3.0-dist \
+  /nix/store/2hlimf92jz7dwfgp0l4ad9v4j46614a9-python3.13-swh-model-8.4.1 \
+  /nix/store/f5x7c7xz6q58s63k5d8hyf00613nj59g-python3.13-silver-platter-0.8.4-dist \
+  /nix/store/w53z54k9bix3mpg4qfa6msq0kn105vj3-python3.13-oslo-utils-10.0.1 \
+  /nix/store/5psl6ayb0mv19wvly3sz6jip3kyzh98r-python3.13-osprofiler-4.3.0 \
+  /nix/store/cac2ywk6ajfrqa00gsjbph9lhdjp62s7-python3.13-oslo-serialization-5.9.1-dist \
+  /nix/store/rpmlapkg0i3xwskx330gdf0kvkgli80w-python3.14-python-manilaclient-6.0.0-dist \
+  /nix/store/d7gb7xb9ghg10kds61jjxahc2q32vhp4-python3.14-os-client-config-2.3.0-dist \
+  /nix/store/nlq0j7m75qjl31f70ckg99l7ab8zyhq0-python3.14-python-jenkins-1.8.3-dist \
+  /nix/store/25jsjbfkvblq6f8a7mhkhqjb36bl3q5f-python3.14-oslo-concurrency-7.4.1-dist \
+  /nix/store/k3a4dg5gba8brbh04ybkf67cswhjdw2g-python3.13-reno-4.1.0 \
+  /nix/store/q3nwhmcnzprh39iymzcrssl28lgcf98k-python3.13-poetry-plugin-up-0.9.0 \
+  /nix/store/crffx97flhi9dzycq937phiw3m5pkniy-python3.13-python-neutronclient-11.8.0 \
+  /nix/store/n2pfivw1vz1qfjwn6fmpm8shwddpwy5q-python3.14-osc-placement-4.8.0 \
+  /nix/store/qmh7hnas1gfksr0fs5s7km24smfd66iv-python3.14-oslo-utils-10.0.1-dist \
+  /nix/store/shj8zs8sb9bcpjwbdfrwv2vbnzc30vmd-python3.13-dulwich-1.2.6-dist \
+  /nix/store/ky3748l2i2dyw61nkkdjc91ngl1isvwb-python3.13-cliff-4.13.2 \
+  /nix/store/03g47kzvmmxhcdwffydqgwfy1s6sj2xg-cabal2nix-2.21.3 \
+  /nix/store/qnx8wxi3wk57gikbdf2h8zy0izbig4c8-python3.13-poetry-plugin-migrate-0.1.1 \
+  /nix/store/ww2zw5hsiav29rlalp4mn04k272ryj0k-python3.13-osc-placement-4.8.0 \
+  /nix/store/518nsg1qx0xij34jlyd6zj7mly5klv5h-python3.13-python-cinderclient-9.9.0
+```
+---
+### `x86_64-linux`
+:fast_forward: 1 package marked as broken and skipped:
+
+- netbox_4_4
+:x: 30 packages failed to build:
+
+- inventree
+- netbox (netbox_4_5)
+- netboxPlugins.netbox-attachments (python313Packages.netbox-attachments)
+- netboxPlugins.netbox-bgp (python313Packages.netbox-bgp)
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-contract (python313Packages.netbox-contract)
+- netboxPlugins.netbox-custom-objects
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-documents (python313Packages.netbox-documents)
+- netboxPlugins.netbox-floorplan-plugin (python313Packages.netbox-floorplan-plugin)
+- netboxPlugins.netbox-interface-synchronization (python313Packages.netbox-interface-synchronization)
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-napalm-plugin (python313Packages.netbox-napalm-plugin)
+- netboxPlugins.netbox-plugin-prometheus-sd (python313Packages.netbox-plugin-prometheus-sd)
+- netboxPlugins.netbox-qrcode (python313Packages.netbox-qrcode)
+- netboxPlugins.netbox-reorder-rack (python313Packages.netbox-reorder-rack)
+- netboxPlugins.netbox-routing (python313Packages.netbox-routing)
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-security
+- netboxPlugins.netbox-topology-views (python313Packages.netbox-topology-views)
+- python314Packages.netbox-bgp
+- python314Packages.netbox-documents
+- python314Packages.netbox-interface-synchronization
+- python314Packages.netbox-plugin-prometheus-sd
+- python314Packages.netbox-qrcode
+- python314Packages.netbox-reorder-rack
+- python314Packages.netbox-routing
+- python314Packages.swh-export
+:white_check_mark: 190 packages built:
+
+- barbicanclient (python313Packages.python-barbicanclient)
+- bashate
+- breezy (python313Packages.breezy)
+- cabal2nix
+- calendar-cli
+- devpi-client
+- dvc (python313Packages.dvc)
+- dvc-with-remotes
+- errands
+- errbot
+- flatpak-builder
+- gaphor
+- git-dumper
+- glanceclient (python313Packages.python-glanceclient)
+- gtg
+- heatclient (python313Packages.python-heatclient)
+- html5validator
+- hydra
+- ironicclient (python313Packages.python-ironicclient)
+- jenkins-job-builder (python313Packages.jenkins-job-builder)
+- klaus (python313Packages.klaus)
+- kolla
+- luarocks-packages-updater
+- magnumclient (python313Packages.python-magnumclient)
+- manilaclient (python313Packages.python-manilaclient)
+- mistralclient (python313Packages.python-mistralclient)
+- neutronclient (python313Packages.python-neutronclient)
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- open-web-calendar
+- openllm
+- openstackclient (python313Packages.python-openstackclient)
+- openstackclient-full
+- peering-manager
+- pimsync
+- poetry
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-migrate
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-up
+- prowler
+- python313Packages.caldav
+- python313Packages.check-manifest
+- python313Packages.cliff
+- python313Packages.comet-ml
+- python313Packages.cometx
+- python313Packages.debtcollector
+- python313Packages.dulwich
+- python313Packages.dvc-hdfs
+- python313Packages.dvc-studio-client
+- python313Packages.dvclive
+- python313Packages.executorch
+- python313Packages.gto
+- python313Packages.hacking
+- python313Packages.hg-git
+- python313Packages.keystoneauth1
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.openstackdocstheme
+- python313Packages.openstacksdk
+- python313Packages.os-client-config
+- python313Packages.osc-lib
+- python313Packages.osc-placement
+- python313Packages.oslo-concurrency
+- python313Packages.oslo-config
+- python313Packages.oslo-context
+- python313Packages.oslo-db
+- python313Packages.oslo-i18n
+- python313Packages.oslo-log
+- python313Packages.oslo-metrics
+- python313Packages.oslo-serialization
+- python313Packages.oslo-utils
+- python313Packages.osprofiler
+- python313Packages.pygerber
+- python313Packages.pyghmi
+- python313Packages.python-aodhclient
+- python313Packages.python-cinderclient
+- python313Packages.python-designateclient
+- python313Packages.python-jenkins
+- python313Packages.python-keystoneclient
+- python313Packages.python-novaclient
+- python313Packages.python-octaviaclient
+- python313Packages.python-otcextensions
+- swiftclient (python313Packages.python-swiftclient)
+- troveclient (python313Packages.python-troveclient)
+- watcherclient (python313Packages.python-watcherclient)
+- python313Packages.python-zaqarclient
+- zunclient (python313Packages.python-zunclient)
+- python313Packages.reno
+- python313Packages.scmrepo
+- python313Packages.silver-platter
+- python313Packages.simplekv
+- python313Packages.stestr
+- python313Packages.stestrCheckHook
+- python313Packages.swh-auth
+- python313Packages.swh-core
+- python313Packages.swh-export
+- python313Packages.swh-journal
+- python313Packages.swh-model
+- python313Packages.swh-objstorage
+- python313Packages.swh-scanner
+- python313Packages.swh-scheduler
+- python313Packages.swh-storage
+- python313Packages.swh-web-client
+- python313Packages.tempest
+- python313Packages.torchtune
+- python314Packages.breezy
+- python314Packages.caldav
+- python314Packages.check-manifest
+- python314Packages.cliff
+- python314Packages.comet-ml
+- python314Packages.cometx
+- python314Packages.debtcollector
+- python314Packages.dulwich
+- python314Packages.dvc
+- python314Packages.dvc-hdfs
+- python314Packages.dvc-studio-client
+- python314Packages.dvclive
+- python314Packages.gto
+- python314Packages.hacking
+- python314Packages.hg-git
+- python314Packages.jenkins-job-builder
+- python314Packages.keystoneauth1
+- python314Packages.klaus
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.openstackdocstheme
+- python314Packages.openstacksdk
+- python314Packages.os-client-config
+- python314Packages.osc-lib
+- python314Packages.osc-placement
+- python314Packages.oslo-concurrency
+- python314Packages.oslo-config
+- python314Packages.oslo-context
+- python314Packages.oslo-db
+- python314Packages.oslo-i18n
+- python314Packages.oslo-log
+- python314Packages.oslo-metrics
+- python314Packages.oslo-serialization
+- python314Packages.oslo-utils
+- python314Packages.osprofiler
+- python314Packages.pygerber
+- python314Packages.pyghmi
+- python314Packages.python-aodhclient
+- python314Packages.python-barbicanclient
+- python314Packages.python-cinderclient
+- python314Packages.python-designateclient
+- python314Packages.python-glanceclient
+- python314Packages.python-heatclient
+- python314Packages.python-ironicclient
+- python314Packages.python-jenkins
+- python314Packages.python-keystoneclient
+- python314Packages.python-magnumclient
+- python314Packages.python-manilaclient
+- python314Packages.python-mistralclient
+- python314Packages.python-neutronclient
+- python314Packages.python-novaclient
+- python314Packages.python-octaviaclient
+- python314Packages.python-openstackclient
+- python314Packages.python-otcextensions
+- python314Packages.python-swiftclient
+- python314Packages.python-troveclient
+- python314Packages.python-watcherclient
+- python314Packages.python-zaqarclient
+- python314Packages.python-zunclient
+- python314Packages.reno
+- python314Packages.scmrepo
+- python314Packages.silver-platter
+- python314Packages.simplekv
+- python314Packages.stestr
+- python314Packages.stestrCheckHook
+- python314Packages.swh-auth
+- python314Packages.swh-core
+- python314Packages.swh-journal
+- python314Packages.swh-model
+- python314Packages.swh-objstorage
+- python314Packages.swh-scanner
+- python314Packages.swh-scheduler
+- python314Packages.swh-storage
+- python314Packages.swh-web-client
+- python314Packages.tempest
+- reno
+- sigil
+- silver-platter
+- swh
+- vcs2l
+- watchgha
+- xandikos
+
+---
+### `aarch64-linux`
+:fast_forward: 1 package marked as broken and skipped:
+
+- netbox_4_4
+:x: 29 packages failed to build:
+
+- netbox (netbox_4_5)
+- netboxPlugins.netbox-attachments (python313Packages.netbox-attachments)
+- netboxPlugins.netbox-bgp (python313Packages.netbox-bgp)
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-contract (python313Packages.netbox-contract)
+- netboxPlugins.netbox-custom-objects
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-documents (python313Packages.netbox-documents)
+- netboxPlugins.netbox-floorplan-plugin (python313Packages.netbox-floorplan-plugin)
+- netboxPlugins.netbox-interface-synchronization (python313Packages.netbox-interface-synchronization)
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-napalm-plugin (python313Packages.netbox-napalm-plugin)
+- netboxPlugins.netbox-plugin-prometheus-sd (python313Packages.netbox-plugin-prometheus-sd)
+- netboxPlugins.netbox-qrcode (python313Packages.netbox-qrcode)
+- netboxPlugins.netbox-reorder-rack (python313Packages.netbox-reorder-rack)
+- netboxPlugins.netbox-routing (python313Packages.netbox-routing)
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-security
+- netboxPlugins.netbox-topology-views (python313Packages.netbox-topology-views)
+- python314Packages.netbox-bgp
+- python314Packages.netbox-documents
+- python314Packages.netbox-interface-synchronization
+- python314Packages.netbox-plugin-prometheus-sd
+- python314Packages.netbox-qrcode
+- python314Packages.netbox-reorder-rack
+- python314Packages.netbox-routing
+- python314Packages.swh-export
+:white_check_mark: 189 packages built:
+
+- barbicanclient (python313Packages.python-barbicanclient)
+- bashate
+- breezy (python313Packages.breezy)
+- cabal2nix
+- calendar-cli
+- devpi-client
+- dvc (python313Packages.dvc)
+- dvc-with-remotes
+- errands
+- errbot
+- flatpak-builder
+- gaphor
+- git-dumper
+- glanceclient (python313Packages.python-glanceclient)
+- gtg
+- heatclient (python313Packages.python-heatclient)
+- html5validator
+- hydra
+- inventree
+- ironicclient (python313Packages.python-ironicclient)
+- jenkins-job-builder (python313Packages.jenkins-job-builder)
+- klaus (python313Packages.klaus)
+- kolla
+- luarocks-packages-updater
+- magnumclient (python313Packages.python-magnumclient)
+- manilaclient (python313Packages.python-manilaclient)
+- mistralclient (python313Packages.python-mistralclient)
+- neutronclient (python313Packages.python-neutronclient)
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- open-web-calendar
+- openllm
+- openstackclient (python313Packages.python-openstackclient)
+- openstackclient-full
+- peering-manager
+- pimsync
+- poetry
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-migrate
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-up
+- prowler
+- python313Packages.caldav
+- python313Packages.check-manifest
+- python313Packages.cliff
+- python313Packages.comet-ml
+- python313Packages.cometx
+- python313Packages.debtcollector
+- python313Packages.dulwich
+- python313Packages.dvc-hdfs
+- python313Packages.dvc-studio-client
+- python313Packages.dvclive
+- python313Packages.gto
+- python313Packages.hacking
+- python313Packages.hg-git
+- python313Packages.keystoneauth1
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.openstackdocstheme
+- python313Packages.openstacksdk
+- python313Packages.os-client-config
+- python313Packages.osc-lib
+- python313Packages.osc-placement
+- python313Packages.oslo-concurrency
+- python313Packages.oslo-config
+- python313Packages.oslo-context
+- python313Packages.oslo-db
+- python313Packages.oslo-i18n
+- python313Packages.oslo-log
+- python313Packages.oslo-metrics
+- python313Packages.oslo-serialization
+- python313Packages.oslo-utils
+- python313Packages.osprofiler
+- python313Packages.pygerber
+- python313Packages.pyghmi
+- python313Packages.python-aodhclient
+- python313Packages.python-cinderclient
+- python313Packages.python-designateclient
+- python313Packages.python-jenkins
+- python313Packages.python-keystoneclient
+- python313Packages.python-novaclient
+- python313Packages.python-octaviaclient
+- python313Packages.python-otcextensions
+- swiftclient (python313Packages.python-swiftclient)
+- troveclient (python313Packages.python-troveclient)
+- watcherclient (python313Packages.python-watcherclient)
+- python313Packages.python-zaqarclient
+- zunclient (python313Packages.python-zunclient)
+- python313Packages.reno
+- python313Packages.scmrepo
+- python313Packages.silver-platter
+- python313Packages.simplekv
+- python313Packages.stestr
+- python313Packages.stestrCheckHook
+- python313Packages.swh-auth
+- python313Packages.swh-core
+- python313Packages.swh-export
+- python313Packages.swh-journal
+- python313Packages.swh-model
+- python313Packages.swh-objstorage
+- python313Packages.swh-scanner
+- python313Packages.swh-scheduler
+- python313Packages.swh-storage
+- python313Packages.swh-web-client
+- python313Packages.tempest
+- python314Packages.breezy
+- python314Packages.caldav
+- python314Packages.check-manifest
+- python314Packages.cliff
+- python314Packages.comet-ml
+- python314Packages.cometx
+- python314Packages.debtcollector
+- python314Packages.dulwich
+- python314Packages.dvc
+- python314Packages.dvc-hdfs
+- python314Packages.dvc-studio-client
+- python314Packages.dvclive
+- python314Packages.gto
+- python314Packages.hacking
+- python314Packages.hg-git
+- python314Packages.jenkins-job-builder
+- python314Packages.keystoneauth1
+- python314Packages.klaus
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.openstackdocstheme
+- python314Packages.openstacksdk
+- python314Packages.os-client-config
+- python314Packages.osc-lib
+- python314Packages.osc-placement
+- python314Packages.oslo-concurrency
+- python314Packages.oslo-config
+- python314Packages.oslo-context
+- python314Packages.oslo-db
+- python314Packages.oslo-i18n
+- python314Packages.oslo-log
+- python314Packages.oslo-metrics
+- python314Packages.oslo-serialization
+- python314Packages.oslo-utils
+- python314Packages.osprofiler
+- python314Packages.pygerber
+- python314Packages.pyghmi
+- python314Packages.python-aodhclient
+- python314Packages.python-barbicanclient
+- python314Packages.python-cinderclient
+- python314Packages.python-designateclient
+- python314Packages.python-glanceclient
+- python314Packages.python-heatclient
+- python314Packages.python-ironicclient
+- python314Packages.python-jenkins
+- python314Packages.python-keystoneclient
+- python314Packages.python-magnumclient
+- python314Packages.python-manilaclient
+- python314Packages.python-mistralclient
+- python314Packages.python-neutronclient
+- python314Packages.python-novaclient
+- python314Packages.python-octaviaclient
+- python314Packages.python-openstackclient
+- python314Packages.python-otcextensions
+- python314Packages.python-swiftclient
+- python314Packages.python-troveclient
+- python314Packages.python-watcherclient
+- python314Packages.python-zaqarclient
+- python314Packages.python-zunclient
+- python314Packages.reno
+- python314Packages.scmrepo
+- python314Packages.silver-platter
+- python314Packages.simplekv
+- python314Packages.stestr
+- python314Packages.stestrCheckHook
+- python314Packages.swh-auth
+- python314Packages.swh-core
+- python314Packages.swh-journal
+- python314Packages.swh-model
+- python314Packages.swh-objstorage
+- python314Packages.swh-scanner
+- python314Packages.swh-scheduler
+- python314Packages.swh-storage
+- python314Packages.swh-web-client
+- python314Packages.tempest
+- reno
+- sigil
+- silver-platter
+- swh
+- vcs2l
+- watchgha
+- xandikos
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:fast_forward: 1 package marked as broken and skipped:
+
+- netbox_4_4
+:x: 184 packages failed to build:
+
+- barbicanclient (python313Packages.python-barbicanclient)
+- bashate
+- breezy (python313Packages.breezy)
+- cabal2nix
+- calendar-cli
+- devpi-client
+- dvc (python313Packages.dvc)
+- dvc-with-remotes
+- git-dumper
+- glanceclient (python313Packages.python-glanceclient)
+- heatclient (python313Packages.python-heatclient)
+- html5validator
+- ironicclient (python313Packages.python-ironicclient)
+- jenkins-job-builder (python313Packages.jenkins-job-builder)
+- klaus (python313Packages.klaus)
+- kolla
+- luarocks-packages-updater
+- magnumclient (python313Packages.python-magnumclient)
+- manilaclient (python313Packages.python-manilaclient)
+- mistralclient (python313Packages.python-mistralclient)
+- netbox (netbox_4_5)
+- netboxPlugins.netbox-bgp (python313Packages.netbox-bgp)
+- netboxPlugins.netbox-custom-objects
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-floorplan-plugin (python313Packages.netbox-floorplan-plugin)
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-plugin-prometheus-sd (python313Packages.netbox-plugin-prometheus-sd)
+- netboxPlugins.netbox-reorder-rack (python313Packages.netbox-reorder-rack)
+- netboxPlugins.netbox-routing (python313Packages.netbox-routing)
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-security
+- neutronclient (python313Packages.python-neutronclient)
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- openstackclient (python313Packages.python-openstackclient)
+- openstackclient-full
+- pimsync
+- poetry
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-migrate
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-up
+- python313Packages.caldav
+- python313Packages.check-manifest
+- python313Packages.cliff
+- python313Packages.comet-ml
+- python313Packages.debtcollector
+- python313Packages.dulwich
+- python313Packages.dvc-studio-client
+- python313Packages.dvclive
+- python313Packages.gto
+- python313Packages.hacking
+- python313Packages.hg-git
+- python313Packages.keystoneauth1
+- python313Packages.openstackdocstheme
+- python313Packages.openstacksdk
+- python313Packages.os-client-config
+- python313Packages.osc-lib
+- python313Packages.osc-placement
+- python313Packages.oslo-concurrency
+- python313Packages.oslo-config
+- python313Packages.oslo-context
+- python313Packages.oslo-db
+- python313Packages.oslo-i18n
+- python313Packages.oslo-log
+- python313Packages.oslo-metrics
+- python313Packages.oslo-serialization
+- python313Packages.oslo-utils
+- python313Packages.osprofiler
+- python313Packages.pygerber
+- python313Packages.pyghmi
+- python313Packages.python-aodhclient
+- python313Packages.python-cinderclient
+- python313Packages.python-designateclient
+- python313Packages.python-jenkins
+- python313Packages.python-keystoneclient
+- python313Packages.python-novaclient
+- python313Packages.python-octaviaclient
+- python313Packages.python-otcextensions
+- swiftclient (python313Packages.python-swiftclient)
+- troveclient (python313Packages.python-troveclient)
+- watcherclient (python313Packages.python-watcherclient)
+- python313Packages.python-zaqarclient
+- zunclient (python313Packages.python-zunclient)
+- python313Packages.reno
+- python313Packages.scmrepo
+- python313Packages.silver-platter
+- python313Packages.simplekv
+- python313Packages.stestr
+- python313Packages.stestrCheckHook
+- python313Packages.swh-export
+- python313Packages.swh-journal
+- python313Packages.swh-model
+- python313Packages.swh-objstorage
+- python313Packages.swh-scanner
+- python313Packages.swh-scheduler
+- python313Packages.swh-storage
+- python313Packages.swh-web-client
+- python313Packages.tempest
+- python314Packages.breezy
+- python314Packages.caldav
+- python314Packages.check-manifest
+- python314Packages.cliff
+- python314Packages.comet-ml
+- python314Packages.debtcollector
+- python314Packages.dulwich
+- python314Packages.dvc
+- python314Packages.dvc-studio-client
+- python314Packages.dvclive
+- python314Packages.gto
+- python314Packages.hacking
+- python314Packages.hg-git
+- python314Packages.jenkins-job-builder
+- python314Packages.keystoneauth1
+- python314Packages.klaus
+- python314Packages.netbox-bgp
+- python314Packages.netbox-plugin-prometheus-sd
+- python314Packages.netbox-reorder-rack
+- python314Packages.netbox-routing
+- python314Packages.openstackdocstheme
+- python314Packages.openstacksdk
+- python314Packages.os-client-config
+- python314Packages.osc-lib
+- python314Packages.osc-placement
+- python314Packages.oslo-concurrency
+- python314Packages.oslo-config
+- python314Packages.oslo-context
+- python314Packages.oslo-db
+- python314Packages.oslo-i18n
+- python314Packages.oslo-log
+- python314Packages.oslo-metrics
+- python314Packages.oslo-serialization
+- python314Packages.oslo-utils
+- python314Packages.osprofiler
+- python314Packages.pygerber
+- python314Packages.pyghmi
+- python314Packages.python-aodhclient
+- python314Packages.python-barbicanclient
+- python314Packages.python-cinderclient
+- python314Packages.python-designateclient
+- python314Packages.python-glanceclient
+- python314Packages.python-heatclient
+- python314Packages.python-ironicclient
+- python314Packages.python-jenkins
+- python314Packages.python-keystoneclient
+- python314Packages.python-magnumclient
+- python314Packages.python-manilaclient
+- python314Packages.python-mistralclient
+- python314Packages.python-neutronclient
+- python314Packages.python-novaclient
+- python314Packages.python-octaviaclient
+- python314Packages.python-openstackclient
+- python314Packages.python-otcextensions
+- python314Packages.python-swiftclient
+- python314Packages.python-troveclient
+- python314Packages.python-watcherclient
+- python314Packages.python-zaqarclient
+- python314Packages.python-zunclient
+- python314Packages.reno
+- python314Packages.scmrepo
+- python314Packages.silver-platter
+- python314Packages.simplekv
+- python314Packages.stestr
+- python314Packages.stestrCheckHook
+- python314Packages.swh-export
+- python314Packages.swh-journal
+- python314Packages.swh-model
+- python314Packages.swh-objstorage
+- python314Packages.swh-scanner
+- python314Packages.swh-scheduler
+- python314Packages.swh-storage
+- python314Packages.swh-web-client
+- python314Packages.tempest
+- reno
+- sigil
+- silver-platter
+- swh
+- vcs2l
+- watchgha
+- xandikos
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:fast_forward: 1 package marked as broken and skipped:
+
+- netbox_4_4
+:x: 28 packages failed to build:
+
+- calendar-cli
+- netbox (netbox_4_5)
+- netboxPlugins.netbox-bgp (python313Packages.netbox-bgp)
+- netboxPlugins.netbox-custom-objects
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-documents (python313Packages.netbox-documents)
+- netboxPlugins.netbox-floorplan-plugin (python313Packages.netbox-floorplan-plugin)
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-plugin-prometheus-sd (python313Packages.netbox-plugin-prometheus-sd)
+- netboxPlugins.netbox-reorder-rack (python313Packages.netbox-reorder-rack)
+- netboxPlugins.netbox-routing (python313Packages.netbox-routing)
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-security
+- python313Packages.caldav
+- python313Packages.swh-export
+- python313Packages.swh-scanner
+- python313Packages.swh-web-client
+- python314Packages.caldav
+- python314Packages.netbox-bgp
+- python314Packages.netbox-documents
+- python314Packages.netbox-plugin-prometheus-sd
+- python314Packages.netbox-reorder-rack
+- python314Packages.netbox-routing
+- python314Packages.swh-export
+- sigil
+- swh
+:white_check_mark: 169 packages built:
+
+- barbicanclient (python313Packages.python-barbicanclient)
+- bashate
+- breezy (python313Packages.breezy)
+- cabal2nix
+- devpi-client
+- dvc (python313Packages.dvc)
+- dvc-with-remotes
+- git-dumper
+- glanceclient (python313Packages.python-glanceclient)
+- heatclient (python313Packages.python-heatclient)
+- html5validator
+- ironicclient (python313Packages.python-ironicclient)
+- jenkins-job-builder (python313Packages.jenkins-job-builder)
+- klaus (python313Packages.klaus)
+- kolla
+- luarocks-packages-updater
+- magnumclient (python313Packages.python-magnumclient)
+- manilaclient (python313Packages.python-manilaclient)
+- mistralclient (python313Packages.python-mistralclient)
+- neutronclient (python313Packages.python-neutronclient)
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- openllm
+- openstackclient (python313Packages.python-openstackclient)
+- openstackclient-full
+- pimsync
+- poetry
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-migrate
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-up
+- prowler
+- python313Packages.check-manifest
+- python313Packages.cliff
+- python313Packages.comet-ml
+- python313Packages.cometx
+- python313Packages.debtcollector
+- python313Packages.dulwich
+- python313Packages.dvc-hdfs
+- python313Packages.dvc-studio-client
+- python313Packages.dvclive
+- python313Packages.gto
+- python313Packages.hacking
+- python313Packages.hg-git
+- python313Packages.keystoneauth1
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.openstackdocstheme
+- python313Packages.openstacksdk
+- python313Packages.os-client-config
+- python313Packages.osc-lib
+- python313Packages.osc-placement
+- python313Packages.oslo-concurrency
+- python313Packages.oslo-config
+- python313Packages.oslo-context
+- python313Packages.oslo-db
+- python313Packages.oslo-i18n
+- python313Packages.oslo-log
+- python313Packages.oslo-metrics
+- python313Packages.oslo-serialization
+- python313Packages.oslo-utils
+- python313Packages.osprofiler
+- python313Packages.pygerber
+- python313Packages.pyghmi
+- python313Packages.python-aodhclient
+- python313Packages.python-cinderclient
+- python313Packages.python-designateclient
+- python313Packages.python-jenkins
+- python313Packages.python-keystoneclient
+- python313Packages.python-novaclient
+- python313Packages.python-octaviaclient
+- python313Packages.python-otcextensions
+- swiftclient (python313Packages.python-swiftclient)
+- troveclient (python313Packages.python-troveclient)
+- watcherclient (python313Packages.python-watcherclient)
+- python313Packages.python-zaqarclient
+- zunclient (python313Packages.python-zunclient)
+- python313Packages.reno
+- python313Packages.scmrepo
+- python313Packages.silver-platter
+- python313Packages.simplekv
+- python313Packages.stestr
+- python313Packages.stestrCheckHook
+- python313Packages.swh-journal
+- python313Packages.swh-model
+- python313Packages.swh-objstorage
+- python313Packages.swh-scheduler
+- python313Packages.swh-storage
+- python313Packages.tempest
+- python313Packages.torchtune
+- python314Packages.breezy
+- python314Packages.check-manifest
+- python314Packages.cliff
+- python314Packages.comet-ml
+- python314Packages.cometx
+- python314Packages.debtcollector
+- python314Packages.dulwich
+- python314Packages.dvc
+- python314Packages.dvc-hdfs
+- python314Packages.dvc-studio-client
+- python314Packages.dvclive
+- python314Packages.gto
+- python314Packages.hacking
+- python314Packages.hg-git
+- python314Packages.jenkins-job-builder
+- python314Packages.keystoneauth1
+- python314Packages.klaus
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.openstackdocstheme
+- python314Packages.openstacksdk
+- python314Packages.os-client-config
+- python314Packages.osc-lib
+- python314Packages.osc-placement
+- python314Packages.oslo-concurrency
+- python314Packages.oslo-config
+- python314Packages.oslo-context
+- python314Packages.oslo-db
+- python314Packages.oslo-i18n
+- python314Packages.oslo-log
+- python314Packages.oslo-metrics
+- python314Packages.oslo-serialization
+- python314Packages.oslo-utils
+- python314Packages.osprofiler
+- python314Packages.pygerber
+- python314Packages.pyghmi
+- python314Packages.python-aodhclient
+- python314Packages.python-barbicanclient
+- python314Packages.python-cinderclient
+- python314Packages.python-designateclient
+- python314Packages.python-glanceclient
+- python314Packages.python-heatclient
+- python314Packages.python-ironicclient
+- python314Packages.python-jenkins
+- python314Packages.python-keystoneclient
+- python314Packages.python-magnumclient
+- python314Packages.python-manilaclient
+- python314Packages.python-mistralclient
+- python314Packages.python-neutronclient
+- python314Packages.python-novaclient
+- python314Packages.python-octaviaclient
+- python314Packages.python-openstackclient
+- python314Packages.python-otcextensions
+- python314Packages.python-swiftclient
+- python314Packages.python-troveclient
+- python314Packages.python-watcherclient
+- python314Packages.python-zaqarclient
+- python314Packages.python-zunclient
+- python314Packages.reno
+- python314Packages.scmrepo
+- python314Packages.silver-platter
+- python314Packages.simplekv
+- python314Packages.stestr
+- python314Packages.stestrCheckHook
+- python314Packages.swh-journal
+- python314Packages.swh-model
+- python314Packages.swh-objstorage
+- python314Packages.swh-scanner
+- python314Packages.swh-scheduler
+- python314Packages.swh-storage
+- python314Packages.swh-web-client
+- python314Packages.tempest
+- reno
+- silver-platter
+- vcs2l
+- watchgha
+- xandikos
