@@ -1,23 +1,18 @@
-From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.unsloth: fix on darwin aarch64
-Date: Fri, 12 Jun 2026 02:53:41 +0000
-Message-ID: <513735.rc3400353956@nixpkgs.nixlore.dev>
-In-Reply-To: <513735.rc3143964213@nixpkgs.nixlore.dev>
-References: <513735@nixpkgs.nixlore.dev> <513735.rc3143964213@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jun 2026 03:03:13 +0000
+Message-ID: <513735.r4482075759@nixpkgs.nixlore.dev>
+In-Reply-To: <513735@nixpkgs.nixlore.dev>
+References: <513735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513735#discussion_r3400353956
-X-GitHub-Login: dzmitry-lahoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513735#pullrequestreview-4482075759
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
-> @@ -55,6 +55,12 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
->    postPatch = ''
->      touch xformers/components/__init__.py
->      touch xformers/components/attention/__init__.py
-> +
-> +    # https://github.com/facebookresearch/xformers/issues/1394
-
-@Eveeifyeve do you suggest create `.patch` file instead of calling `substituteInPlace`?
+The PR's base branch is set to `master`, and this PR causes 625 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
