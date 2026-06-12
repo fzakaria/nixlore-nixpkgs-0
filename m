@@ -1,13 +1,13 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] run0-sudo-shim: init at 1.3.1
-Date: Fri, 12 Jun 2026 14:54:59 +0000
-Message-ID: <531037.c4692405264@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jun 2026 14:55:18 +0000
+Message-ID: <531037.c4692407935@nixpkgs.nixlore.dev>
 In-Reply-To: <531037@nixpkgs.nixlore.dev>
 References: <531037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531037#issuecomment-4692405264
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531037#issuecomment-4692407935
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,4 +16,4 @@ Content-Transfer-Encoding: 8bit
 > 
 > The nix update script is unnecesarry unless you want to pass extra params to it.
 
-is it? i can't find any documentation for it and remember one of the packages i maintain (and isn't packaged by any other repo in repology) never getting an update PR before i added it.
+for r-ryantm, maybe (it seems iffy, and i think part of it is that it falls back to repology), but it's nice for manually invoking `maintainers/scripts/update.nix` locally and such.
