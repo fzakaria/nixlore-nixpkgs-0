@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] veracrypt: 1.26.24 -> 1.26.29
-Date: Fri, 12 Jun 2026 12:56:42 +0000
-Message-ID: <531029.patch.7634b8f49b43@nixpkgs.nixlore.dev>
-In-Reply-To: <531029@nixpkgs.nixlore.dev>
-References: <531029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] redis: 8.6.3 -> 8.6.4
+Date: Fri, 12 Jun 2026 12:57:05 +0000
+Message-ID: <531015.r4485802574@nixpkgs.nixlore.dev>
+In-Reply-To: <531015@nixpkgs.nixlore.dev>
+References: <531015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531029/commits/7634b8f49b43b561d797f1c3829d6415f631e51f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531015#pullrequestreview-4485802574
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/veracrypt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ve/veracrypt/package.nix b/pkgs/by-name/ve/veracrypt/package.nix
-index dc19606ebea4..25bfcf8663b8 100644
---- a/pkgs/by-name/ve/veracrypt/package.nix
-+++ b/pkgs/by-name/ve/veracrypt/package.nix
-@@ -19,11 +19,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "veracrypt";
--  version = "1.26.24";
-+  version = "1.26.29";
- 
-   src = fetchurl {
-     url = "https://launchpad.net/veracrypt/trunk/${finalAttrs.version}/+download/VeraCrypt_${finalAttrs.version}_Source.tar.bz2";
--    hash = "sha256-f1wgr0KTd6tW97UsqGiTa5kj14T0YG2piGw2KXiQPng=";
-+    hash = "sha256-YIJnMeKYK0vSMeOTDoWkQ5EWljhnGhsgDFGPjItGyyo=";
-   };
- 
-   patches = [
+LGTM. Quoted advice from upstream: 
+
+```
+Update urgency: HIGH: There are critical bugs that may affect a subset of users.
+```
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
