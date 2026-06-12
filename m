@@ -1,17 +1,28 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taler-waller-core: clean up nodeSources
-Date: Fri, 12 Jun 2026 12:51:50 +0000
-Message-ID: <531025.r4485767276@nixpkgs.nixlore.dev>
-In-Reply-To: <531025@nixpkgs.nixlore.dev>
-References: <531025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.16.2 -> 1.17.4
+Date: Fri, 12 Jun 2026 12:52:35 +0000
+Message-ID: <530962.c4691419929@nixpkgs.nixlore.dev>
+In-Reply-To: <530962@nixpkgs.nixlore.dev>
+References: <530962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531025#pullrequestreview-4485767276
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530962#issuecomment-4691419929
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530962`
+Commit: `f428206ec1fe825f50dda9c1176b34d053e6bee2`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
