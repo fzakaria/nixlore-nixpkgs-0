@@ -1,38 +1,51 @@
 From: "pmeinhold" <paulmatti@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] scipopt-soplex: 8.0.1 -> 8.0.2
-Date: Fri, 12 Jun 2026 12:29:44 +0000
-Message-ID: <531024.patch.a89ad52c3cf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] scipopt-gcg: 4.0.1 -> 4.0.2
+Date: Fri, 12 Jun 2026 12:29:45 +0000
+Message-ID: <531024.patch.ce6b0a61d619@nixpkgs.nixlore.dev>
 In-Reply-To: <531024@nixpkgs.nixlore.dev>
 References: <531024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531024/commits/a89ad52c3cf45b75c19472c724db3747c2e2e965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531024/commits/ce6b0a61d6193d591ad697d303edbf17a497dda1
 X-GitHub-Login: pmeinhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scipopt-soplex/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sc/scipopt-gcg/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scipopt-soplex/package.nix b/pkgs/by-name/sc/scipopt-soplex/package.nix
-index 36bfe673c7af..748358d57eb2 100644
---- a/pkgs/by-name/sc/scipopt-soplex/package.nix
-+++ b/pkgs/by-name/sc/scipopt-soplex/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/sc/scipopt-gcg/package.nix b/pkgs/by-name/sc/scipopt-gcg/package.nix
+index d484f66315fe..6664a6cad408 100644
+--- a/pkgs/by-name/sc/scipopt-gcg/package.nix
++++ b/pkgs/by-name/sc/scipopt-gcg/package.nix
+@@ -13,13 +13,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "scipopt-soplex";
--  version = "8.0.1";
-+  version = "8.0.2";
+ stdenv.mkDerivation rec {
+   pname = "scipopt-gcg";
+-  version = "4.0.1";
++  version = "4.0.2";
  
    src = fetchFromGitHub {
      owner = "scipopt";
-     repo = "soplex";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NN1UwwvLPfRIpL49UV8f2G4glUmTEywKNXK3m1LFHcg=";
-+    hash = "sha256-TW3OSBw8ok64kZedsXYjkO2eFqr0LH8uvrOsi3bwQC4=";
+     repo = "gcg";
+     tag = "v${version}";
+-    hash = "sha256-eu7JHtG10/4rzr4xSdoFJjGQ+X5OeWelkEWJOO7QQmE=";
++    hash = "sha256-Nzv4T4R6hxbKCKhpZF4w8N2smYVCmAIXCPaOB4mT+PQ=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [
+@@ -53,10 +53,10 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     maintainers = with lib.maintainers; [ pmeinhold ];
+-    changelog = "https://gcg.or.rwth-aachen.de/doc-3.5.0/RN${lib.versions.major version}${lib.versions.minor version}.html";
++    changelog = "https://github.com/scipopt/gcg/blob/master/CHANGELOG";
+     description = "Branch-and-Price & Column Generation for Everyone";
+     license = lib.licenses.lgpl3Plus;
+-    homepage = "https://gcg.zib.de";
++    homepage = "https://gcg.or.rwth-aachen.de";
+     mainProgram = "gcg";
+   };
+ }
