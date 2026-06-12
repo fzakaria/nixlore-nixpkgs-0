@@ -1,49 +1,129 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "ylbeethoven" <ylbeethoven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] electron-chromedriver_42: 42.3.0 -> 42.4.0
-Date: Fri, 12 Jun 2026 06:25:27 +0000
-Message-ID: <530940.patch.acd2dafde023@nixpkgs.nixlore.dev>
-In-Reply-To: <530940@nixpkgs.nixlore.dev>
-References: <530940@nixpkgs.nixlore.dev>
+Subject: kubernetes-helm: fails to built on aarch64-darwin
+Date: Fri, 12 Jun 2026 06:25:46 +0000
+Message-ID: <530941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530940/commits/acd2dafde0237d29ec39edda5edd927ba21de939
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530941
+X-GitHub-Login: ylbeethoven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v42.4.0
-- Diff: https://github.com/electron/electron/compare/refs/tags/v42.3.0...v42.4.0
-- Fixes CVE-2026-9115
-- Fixes CVE-2026-9116
+### Nixpkgs version
 
-(cherry picked from commit d9cf234350c4f82fdb3edf31c6bb9cdcb2f0be67)
+- Unstable (26.11)
+
+### Describe the bug
+
+_kubernetes-helm_ 4.2.0 package failed to built on aarch64-darwin. x86_64-linux works fine
+
+### Steps to reproduce
+
+I am getting below error
+```bash
+➜ nix build github:NixOS/nixpkgs/nixpkgs-unstable#kubernetes-helm
+error: Cannot build '/nix/store/c6kqmn1z0ybqwanzbb273pv6l2fb8qpj-kubernetes-helm-4.2.0.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/a8p3n3mqhzw12wldn91yhmd8zfkrhq5x-kubernetes-helm-4.2.0
+       Last 12 log lines:
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/5qdl6mp7rr6ax8nw2c1r4ja9l5xbm29b-source
+       > source root is source
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > Running phase: buildPhase
+       > Building subPackage ./cmd/helm
+       > Running phase: checkPhase
+       > patching script interpreter paths in pkg/cmd/testdata/helmhome/helm/plugins/exitwith/exitwith.sh
+       > pkg/cmd/testdata/helmhome/helm/plugins/exitwith/exitwith.sh: interpreter directive changed from "#!/usr/bin/env sh" to "/nix/store/55976waa157aqb1ncbwm6b8sa64b6m3h-bash-5.3p9/bin/sh"
+       > substitute(): ERROR: file 'cmd/helm/dependency_build_test.go' does not exist
+       For full logs, run:
+         nix log /nix/store/c6kqmn1z0ybqwanzbb273pv6l2fb8qpj-kubernetes-helm-4.2.0.drv
+```
+
+Built from a specific commit (previous version) works
+```bash
+➜ nix build github:NixOS/nixpkgs/f59882096e06dfbccc8ca0cbd788a9e5d45a991c#kubernetes-helm
+➜ result/bin/helm version
+version.BuildInfo{Version:"v3.20.2", GitCommit:"v3.20.2", GitTreeState:"", GoVersion:"go1.26.1"}
+```
+
+### Expected behaviour
+
+We should be able to build the package on aarch64-darwin
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/5qdl6mp7rr6ax8nw2c1r4ja9l5xbm29b-source
+source root is source
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Building subPackage ./cmd/helm
+Running phase: checkPhase
+@nix { "action": "setPhase", "phase": "checkPhase" }
+patching script interpreter paths in pkg/cmd/testdata/helmhome/helm/plugins/exitwith/exitwith.sh
+pkg/cmd/testdata/helmhome/helm/plugins/exitwith/exitwith.sh: interpreter directive changed from "#!/usr/bin/env sh" to "/nix/store/55976waa157aqb1ncbwm6b8sa64b6m3h-bash-5.3p9/bin/sh"
+substitute(): ERROR: file 'cmd/helm/dependency_build_test.go' does not exist
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.5.0, macOS 26.5.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.34.7+1`
+ - nixpkgs: `/nix/store/p51y9mrn8fcmrhjmkn4dqkgdcvkbv7xx-source`
+```
+
+### Notify maintainers
+
+@rlupton20 
+@edude03 
+@saschagrunert 
+@Frostman 
+@Chili-Man 
+@techknowlogick 
+     
 ---
- .../tools/electron/chromedriver/info.json          | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index f472313c3bed..08852cf6d17e 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -45,13 +45,13 @@
-     },
-     "42": {
-         "hashes": {
--            "aarch64-darwin": "caaf3fe945de448b908aec28eb2012eebd091dd7604d586ccba9d8dcde570564",
--            "aarch64-linux": "140bac763a2793c82782eef9c27272027a1aace5b02ad2dda99a1bb342063d35",
--            "armv7l-linux": "e4ddb1ff88404ca0c189a54466924eba6c67e0bd67aeeefe4f894ef09eff7423",
--            "headers": "1jh4r2ivgrgwq3bvw3a89lic97xmr9r37y5xfy2sqzqlss6sq2c7",
--            "x86_64-darwin": "c50daf833921ce7c9c4628d8fb8d9b294394cd4202a3dd4cd3a750dec6656ba9",
--            "x86_64-linux": "3c29fef7bf4873a57318fc25e77bc57bec1758e40ec8c56b4717f8dac2decc71"
-+            "aarch64-darwin": "0ad0294171f61678036771f0a9e9de84b79a063d6781f166991d52d21d41a31f",
-+            "aarch64-linux": "22fc9f5566d3a701965ae2cc77b0625644e827d67a80dfa86fbfd8076354a447",
-+            "armv7l-linux": "b1ec1b8aec371b3b13303074739ddcd006a08060150f10a6c7a364c4b1bfd40c",
-+            "headers": "1jim5dw909wzczdlcrajn03j4v8gsvq6zpk85nl3713b3rx0pjyz",
-+            "x86_64-darwin": "2a736793968997a9f312156a7cb6575b23479ae4f23539d2b0fd1774589576eb",
-+            "x86_64-linux": "09b69da1569f2d0bbf2015a976a314cefa212243cbfcfb32dcb82ef263c52942"
-         },
--        "version": "42.3.0"
-+        "version": "42.4.0"
-     }
- }
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/530941
