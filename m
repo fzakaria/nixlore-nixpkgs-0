@@ -1,15 +1,24 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass-cli: 2.1.2 -> 2.1.3
-Date: Fri, 12 Jun 2026 19:59:53 +0000
-Message-ID: <531124.c4694838568@nixpkgs.nixlore.dev>
-In-Reply-To: <531124@nixpkgs.nixlore.dev>
-References: <531124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] systemdUkify: fix missing cryptography dependency
+Date: Fri, 12 Jun 2026 20:00:58 +0000
+Message-ID: <531131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531124#issuecomment-4694838568
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531131
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-26.05`, triggered by a label in #531090.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531131
+base-commit: 770f24b979f8793740e4e260e0ce23b8f384830e
