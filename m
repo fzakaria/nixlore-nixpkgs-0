@@ -1,26 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/treefmt: use wrapper from `pkgs.treefmt`
-Date: Fri, 12 Jun 2026 18:04:13 +0000
-Message-ID: <530947.rc3405334266@nixpkgs.nixlore.dev>
-In-Reply-To: <530947.rc3404756062@nixpkgs.nixlore.dev>
-References: <530947@nixpkgs.nixlore.dev> <530947.rc3404756062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scarlett2: 0-unstable-2024-04-06 -> 1.0
+Date: Fri, 12 Jun 2026 18:05:34 +0000
+Message-ID: <531046.r4487473527@nixpkgs.nixlore.dev>
+In-Reply-To: <531046@nixpkgs.nixlore.dev>
+References: <531046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530947#discussion_r3405334266
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531046#pullrequestreview-4487473527
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/pinned.json b/ci/pinned.json
-> @@ -9,22 +9,9 @@
->        },
->        "branch": "nixpkgs-unstable",
->        "submodules": false,
-> -      "revision": "cbb5cf358f50aa6acc9efd6113b7bcfbc352cd73",
-> -      "url": "https://github.com/NixOS/nixpkgs/archive/cbb5cf358f50aa6acc9efd6113b7bcfbc352cd73.tar.gz",
-> -      "hash": "sha256-IX7G1dlKrOqPOImfbo7ADDfV5yU1+j+MRChI3TL4tAA="
-> -    },
-> -    "treefmt-nix": {
+Changes requested.
 
-using Npins, but the result is the same. will rebase in a mo
+I dont have a scarlett at hand right now, but the tool seems to work in general
+
+It would probably be good to migrate the package to the `finalAttrs` pattern and, if possible, allow  overriding `firmwareSrc` by moving it out of the let binding.
