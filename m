@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.48 -> 0.0.49
-Date: Fri, 12 Jun 2026 09:39:34 +0000
-Message-ID: <530979.r4484340674@nixpkgs.nixlore.dev>
-In-Reply-To: <530979@nixpkgs.nixlore.dev>
-References: <530979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bombsquad: 1.7.62 -> 1.7.63
+Date: Fri, 12 Jun 2026 09:39:35 +0000
+Message-ID: <530949.c4689732643@nixpkgs.nixlore.dev>
+In-Reply-To: <530949@nixpkgs.nixlore.dev>
+References: <530949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530979#pullrequestreview-4484340674
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530949#issuecomment-4689732643
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
