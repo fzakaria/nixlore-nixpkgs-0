@@ -1,48 +1,37 @@
-From: "Soliprem" <Soliprem@users.noreply.github.com>
+From: "Soliprem" <franci.solidoro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] watt: init at 1.2.0
-Date: Fri, 12 Jun 2026 00:20:24 +0000
-Message-ID: <530895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Soliprem
+Date: Fri, 12 Jun 2026 00:20:25 +0000
+Message-ID: <530895.patch.1eceba956fa2@nixpkgs.nixlore.dev>
+In-Reply-To: <530895@nixpkgs.nixlore.dev>
+References: <530895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530895/commits/1eceba956fa235333e485e9747d6f370977f89b9
 X-GitHub-Login: Soliprem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530895
-base-commit: 36797cbfccf29f95c65f85e075be321e3890e822
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d7605ec55ebe..908f1ce4e8ef 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26091,6 +26091,14 @@
+     githubId = 7116239;
+     keys = [ { fingerprint = "E067 520F 5EF2 C175 3F60  50C0 BA46 725F 6A26 7442"; } ];
+   };
++  Soliprem = {
++    email = "me@soliprem.eu";
++    matrix = "@soliprem:soliprem.eu";
++    name = "Francesco Prem Solidoro";
++    github = "Soliprem";
++    githubId = 73885403;
++    keys = [ { fingerprint = "F779 4E05 D8BB A608 73D0  1312 4FD6 B0D5 1C9A B6BD"; } ];
++  };
+   solson = {
+     email = "scott@solson.me";
+     matrix = "@solson:matrix.org";
