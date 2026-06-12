@@ -1,15 +1,16 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ghostfolio: 2.254.0 -> 3.3.0
-Date: Thu, 11 Jun 2026 20:32:00 +0000
-Message-ID: <519800.merged.1781209920@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jun 2026 03:10:16 +0000
+Message-ID: <519800.c4686974961@nixpkgs.nixlore.dev>
 In-Reply-To: <519800@nixpkgs.nixlore.dev>
 References: <519800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519800
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519800#issuecomment-4686974961
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 540bc83f1c2014f3fdbd1b42cfb2679cc2dfd4df.
+Successfully created backport PR for `release-26.05`:
+- #530912
