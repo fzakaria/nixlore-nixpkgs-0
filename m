@@ -1,38 +1,50 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] syncyomi: 1.1.7 -> 1.1.8
-Date: Fri, 12 Jun 2026 17:08:57 +0000
-Message-ID: <531089.patch.23a127e34228@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] syncyomi: use pnpm11
+Date: Fri, 12 Jun 2026 17:08:58 +0000
+Message-ID: <531089.patch.3f573e032181@nixpkgs.nixlore.dev>
 In-Reply-To: <531089@nixpkgs.nixlore.dev>
 References: <531089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531089/commits/23a127e3422886db2c41e066e4e3300863246941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531089/commits/3f573e032181b89dd15c3f14c30196725cdcd9c5
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sy/syncyomi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sy/syncyomi/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/sy/syncyomi/package.nix b/pkgs/by-name/sy/syncyomi/package.nix
-index d496a193a4fc..efa5fe51b9cc 100644
+index efa5fe51b9cc..b099f5dab6c9 100644
 --- a/pkgs/by-name/sy/syncyomi/package.nix
 +++ b/pkgs/by-name/sy/syncyomi/package.nix
-@@ -28,13 +28,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "syncyomi";
--  version = "1.1.7";
-+  version = "1.1.8";
+@@ -6,7 +6,7 @@
+   libredirect,
+   buildGoModule,
+   nodejs,
+-  pnpm_10,
++  pnpm_11,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   esbuild,
+@@ -51,15 +51,15 @@ buildGoModule (finalAttrs: {
+         src
+         sourceRoot
+         ;
+-      pnpm = pnpm_10;
++      pnpm = pnpm_11;
+       fetcherVersion = 4;
+-      hash = "sha256-i4ji/NjK6/hpqrma+DJ2x5kKq/YEN3Cy8mKQLy1M+dU=";
++      hash = "sha256-8grlBi//dO+mgU5HKYHwNtlCbNbYV4VrptbSgg+ntvQ=";
+     };
  
-   src = fetchFromGitHub {
-     owner = "SyncYomi";
-     repo = "SyncYomi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ot8c7+a/YLhjt9HkcI8QZ2ICgtBj3VGJhxtnhWC0f+0=";
-+    hash = "sha256-Dk6s5NXa9NY33/d4F9GDB5T1nKu8/OSEOY5cpIXz7ZA=";
-   };
+     nativeBuildInputs = [
+       nodejs
+       pnpmConfigHook
+-      pnpm_10
++      pnpm_11
+     ];
  
-   vendorHash = "sha256-7AySGQBQHaTp2M1uj5581ZqcpzgexI1KvanWMOc6rx0=";
+     env.ESBUILD_BINARY_PATH = lib.getExe lockedEsbuild;
