@@ -1,15 +1,15 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_3_6: 3.6.2 -> 3.6.3
-Date: Fri, 12 Jun 2026 08:41:20 +0000
-Message-ID: <530964.c4689214389@nixpkgs.nixlore.dev>
-In-Reply-To: <530964@nixpkgs.nixlore.dev>
-References: <530964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kip: init at 0.15.0
+Date: Fri, 12 Jun 2026 08:42:05 +0000
+Message-ID: <530983.c4689219403@nixpkgs.nixlore.dev>
+In-Reply-To: <530983@nixpkgs.nixlore.dev>
+References: <530983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530964#issuecomment-4689214389
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530983#issuecomment-4689219403
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for fixing this up!
+Started https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/27404859260
