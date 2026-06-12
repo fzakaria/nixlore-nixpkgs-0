@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mihomo: 1.19.26 -> 1.19.27
-Date: Fri, 12 Jun 2026 19:23:13 +0000
-Message-ID: <530919.merged.1781292193@nixpkgs.nixlore.dev>
-In-Reply-To: <530919@nixpkgs.nixlore.dev>
-References: <530919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] highlight: migrate to by-name, use finalAttrs
+Date: Fri, 12 Jun 2026 19:23:26 +0000
+Message-ID: <531052.r4488533847@nixpkgs.nixlore.dev>
+In-Reply-To: <531052@nixpkgs.nixlore.dev>
+References: <531052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530919
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531052#pullrequestreview-4488533847
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a928e89b99f5bd1d06b1bccd3c3daac472a32151.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
