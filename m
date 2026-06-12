@@ -1,19 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-server-git: 2026.1.26 -> 2026.6.3
-Date: Fri, 12 Jun 2026 19:04:03 +0000
-Message-ID: <531112.r4488426090@nixpkgs.nixlore.dev>
-In-Reply-To: <531112@nixpkgs.nixlore.dev>
-References: <531112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/hyprland: migrate Systemd user settings to RFC 42-style attrs
+Date: Fri, 12 Jun 2026 19:04:55 +0000
+Message-ID: <531116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531112#pullrequestreview-4488426090
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531116
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+My system fails to build otherwise :(
 
-Approved automatically following the successful run of `nixpkgs-review`.
+This PR reflects the changes to Systemd user settings made in #516329.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+
+Change-Id: I6f9330373d89a24ccc191104deaa7236a6a6964
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531116
+base-commit: 22cc5a0772d99aeecb4a5e7824924ecfae1e4ef5
