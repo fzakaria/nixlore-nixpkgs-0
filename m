@@ -1,42 +1,51 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noctalia: init at 4.7.7-unstable-2026-06-11
-Date: Fri, 12 Jun 2026 19:21:09 +0000
-Message-ID: <530804.rc3405721036@nixpkgs.nixlore.dev>
-In-Reply-To: <530804.patch.16382d1eab98@nixpkgs.nixlore.dev>
-References: <530804@nixpkgs.nixlore.dev> <530804.patch.16382d1eab98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.apollographql.vscode-apollo: 2.6.5 -> 2.6.6
+Date: Fri, 12 Jun 2026 19:21:38 +0000
+Message-ID: <530954.c4694515411@nixpkgs.nixlore.dev>
+In-Reply-To: <530954@nixpkgs.nixlore.dev>
+References: <530954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530804#discussion_r3405721036
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530954#issuecomment-4694515411
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "A lightweight Wayland shell and bar built directly on Wayland + OpenGL ES";
-> +    homepage = "https://github.com/noctalia-dev/noctalia-shell";
-> +    license = licenses.mit;
-> +    platforms = platforms.linux;
-> +    mainProgram = "noctalia";
-> +  };
+## `nixpkgs-review` result
 
-various
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
 
-```suggestion
-  meta = {
-    description = "Sleek and minimal desktop shell thoughtfully crafted for Wayland";
-    homepage = "https://github.com/noctalia-dev/noctalia-shell";
-    license = lib.licenses.mit;
-    platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [
-      spacedentist
-      kruemmelspalter
-      dtomvan
-    ];
-    mainProgram = "noctalia";
-  };
-```
+Command: `nixpkgs-review pr 530954`
+Commit: [`56fc40d4b0f2caee2ef62e33e321cf9b5e68e025`](https://github.com/NixOS/nixpkgs/commit/56fc40d4b0f2caee2ef62e33e321cf9b5e68e025) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56fc40d4b0f2caee2ef62e33e321cf9b5e68e025..pull/530954/head))
+Merge: [`13dbbdb532743e6feb75fe722c24a9e54d0a90f1`](https://github.com/NixOS/nixpkgs/commit/13dbbdb532743e6feb75fe722c24a9e54d0a90f1)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/27436901683/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.apollographql.vscode-apollo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.apollographql.vscode-apollo
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.apollographql.vscode-apollo
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.apollographql.vscode-apollo
