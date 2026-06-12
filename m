@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dexter: 0.7.0 -> 0.7.1
-Date: Fri, 12 Jun 2026 22:47:31 +0000
-Message-ID: <531176.patch.9119e5bc3d75@nixpkgs.nixlore.dev>
-In-Reply-To: <531176@nixpkgs.nixlore.dev>
-References: <531176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntpd-rs: 1.8.0 -> 1.9.0
+Date: Fri, 12 Jun 2026 22:48:34 +0000
+Message-ID: <531059.c4696087135@nixpkgs.nixlore.dev>
+In-Reply-To: <531059@nixpkgs.nixlore.dev>
+References: <531059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531176/commits/9119e5bc3d756435bb6750d9084e39fcfa0b0721
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531059#issuecomment-4696087135
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f8e71c06ad82275121a76fdb719ee1cfc6a0ea81)
----
- pkgs/by-name/de/dexter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I guess there are tests to disable...
 
-diff --git a/pkgs/by-name/de/dexter/package.nix b/pkgs/by-name/de/dexter/package.nix
-index f10dd17adeb1..cff8f20d1dd0 100644
---- a/pkgs/by-name/de/dexter/package.nix
-+++ b/pkgs/by-name/de/dexter/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dexter";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "remoteoss";
-     repo = "dexter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MQ8LxSI2amecFUiNK6vED/nJKHgs5sRT7rJVi6cLdkc=";
-+    hash = "sha256-VrKLi92fCkAL6C5dvydXuwOCp3dYXsDJSGk9rkHv1t8=";
-   };
- 
-   vendorHash = "sha256-1mJ4HdDCsZl/g8F+L+NrW2ACuiHe2aSheJO/1XfKAb4=";
+For Darwin?
