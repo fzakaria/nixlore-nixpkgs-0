@@ -1,50 +1,71 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] npm-groovy-lint: init at 17.0.5
-Date: Fri, 12 Jun 2026 20:17:15 +0000
-Message-ID: <531136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] npm-groovy-lint: init at 17.0.5
+Date: Fri, 12 Jun 2026 20:17:16 +0000
+Message-ID: <531136.patch.fe14e362b27d@nixpkgs.nixlore.dev>
+In-Reply-To: <531136@nixpkgs.nixlore.dev>
+References: <531136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531136/commits/fe14e362b27d99fade2c6b5db6f9fa81c3c1f2fb
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add https://github.com/nvuillam/npm-groovy-lint
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531136
-base-commit: 852179795cca394099e600b5dbf8cb28decd6a25
+ pkgs/by-name/np/npm-groovy-lint/package.nix | 46 +++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/np/npm-groovy-lint/package.nix
+
+diff --git a/pkgs/by-name/np/npm-groovy-lint/package.nix b/pkgs/by-name/np/npm-groovy-lint/package.nix
+new file mode 100644
+index 000000000000..62d3301f4f94
+--- /dev/null
++++ b/pkgs/by-name/np/npm-groovy-lint/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  buildNpmPackage,
++  versionCheckHook,
++  jdk,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "npm-groovy-lint";
++  version = "17.0.5";
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "nvuillam";
++    repo = "npm-groovy-lint";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Cq4SPOqR2mb2Foc1jlrA6B7qJBcmgLfcC84iTc4+tcw=";
++  };
++
++  npmDepsHash = "sha256-XGXiuqA0JmuFVretXDjWejV9HJAK6eWR9/LR3rUI99s=";
++
++  passthru.updateScript = nix-update-script { };
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  makeWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [ jdk ])
++  ];
++
++  meta = {
++    description = "Lint, format and auto-fix your Groovy / Jenkinsfile / Gradle files using command line";
++    homepage = "https://github.com/nvuillam/npm-groovy-lint";
++    changelog = "https://github.com/nvuillam/npm-groovy-lint/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ jlesquembre ];
++    mainProgram = "npm-groovy-lint";
++    platforms = lib.platforms.all;
++  };
++})
