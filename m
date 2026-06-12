@@ -1,242 +1,58 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iperf{2,3}: migrate to by-name
-Date: Fri, 12 Jun 2026 16:27:04 +0000
-Message-ID: <531077.patch.91f3bd4ea006@nixpkgs.nixlore.dev>
-In-Reply-To: <531077@nixpkgs.nixlore.dev>
-References: <531077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wivrn: 26.2.3 -> 26.6.1
+Date: Fri, 12 Jun 2026 16:34:50 +0000
+Message-ID: <531078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531077/commits/91f3bd4ea006a124a27694368064f7adcae4db43
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531078
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Cursor Composer 2.5
----
- pkgs/by-name/ip/iperf2/package.nix | 36 ++++++++++++++++++++
- pkgs/by-name/ip/iperf3/package.nix | 53 ++++++++++++++++++++++++++++++
- pkgs/tools/networking/iperf/2.nix  | 36 --------------------
- pkgs/tools/networking/iperf/3.nix  | 53 ------------------------------
- pkgs/top-level/all-packages.nix    |  2 --
- 5 files changed, 89 insertions(+), 91 deletions(-)
- create mode 100644 pkgs/by-name/ip/iperf2/package.nix
- create mode 100644 pkgs/by-name/ip/iperf3/package.nix
- delete mode 100644 pkgs/tools/networking/iperf/2.nix
- delete mode 100644 pkgs/tools/networking/iperf/3.nix
+Bumped WiVRn version and added necessary dependencies
 
-diff --git a/pkgs/by-name/ip/iperf2/package.nix b/pkgs/by-name/ip/iperf2/package.nix
-new file mode 100644
-index 000000000000..15e393afa8b2
---- /dev/null
-+++ b/pkgs/by-name/ip/iperf2/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "iperf";
-+  version = "2.2.1";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/iperf2/files/iperf-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-dUqwp+KAM9vqgTCO9CS8ffTW4v4xtgzFNrYbUf772Ps=";
-+  };
-+
-+  configureFlags = [ "--enable-fastsampling" ];
-+
-+  postInstall = ''
-+    mv $out/bin/iperf $out/bin/iperf2
-+    ln -s $out/bin/iperf2 $out/bin/iperf
-+  '';
-+
-+  meta = {
-+    homepage = "https://sourceforge.net/projects/iperf/";
-+    description = "Tool to measure IP bandwidth using UDP or TCP";
-+    platforms = lib.platforms.unix;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ randomizedcoder ];
-+
-+    # prioritize iperf3
-+    priority = 10;
-+  };
-+})
-diff --git a/pkgs/by-name/ip/iperf3/package.nix b/pkgs/by-name/ip/iperf3/package.nix
-new file mode 100644
-index 000000000000..eabc0312af4c
---- /dev/null
-+++ b/pkgs/by-name/ip/iperf3/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  openssl,
-+  fetchpatch,
-+  lksctp-tools,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "iperf";
-+  version = "3.21";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchurl {
-+    url = "https://downloads.es.net/pub/iperf/iperf-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-ZW5EBevWIBId587KPq9DqI956huFfQQaagsTFIAazdg=";
-+  };
-+
-+  buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isLinux [ lksctp-tools ];
-+  configureFlags = [ "--with-openssl=${openssl.dev}" ];
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "lib"
-+    "man"
-+  ];
-+
-+  patches = lib.optionals stdenv.hostPlatform.isMusl [
-+    (fetchpatch {
-+      url = "https://git.alpinelinux.org/aports/plain/main/iperf3/remove-pg-flags.patch?id=7f979fc51ae31d5c695d8481ba84a4afc5080efb";
-+      name = "remove-pg-flags.patch";
-+      hash = "sha256-cT3etRWaNRQrw7Gz4oTp6L5SJdKI/lrDywhYelzVf3w=";
-+    })
-+  ];
-+
-+  postInstall = ''
-+    ln -s $out/bin/iperf3 $out/bin/iperf
-+    ln -s $man/share/man/man1/iperf3.1 $man/share/man/man1/iperf.1
-+  '';
-+
-+  meta = {
-+    homepage = "https://software.es.net/iperf/";
-+    description = "Tool to measure IP bandwidth using UDP or TCP";
-+    platforms = lib.platforms.unix;
-+    license = lib.licenses.bsd3;
-+    mainProgram = "iperf3";
-+    maintainers = with lib.maintainers; [ fpletz ];
-+  };
-+})
-diff --git a/pkgs/tools/networking/iperf/2.nix b/pkgs/tools/networking/iperf/2.nix
-deleted file mode 100644
-index 15e393afa8b2..000000000000
---- a/pkgs/tools/networking/iperf/2.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "iperf";
--  version = "2.2.1";
--
--  strictDeps = true;
--  __structuredAttrs = true;
--
--  src = fetchurl {
--    url = "mirror://sourceforge/iperf2/files/iperf-${finalAttrs.version}.tar.gz";
--    hash = "sha256-dUqwp+KAM9vqgTCO9CS8ffTW4v4xtgzFNrYbUf772Ps=";
--  };
--
--  configureFlags = [ "--enable-fastsampling" ];
--
--  postInstall = ''
--    mv $out/bin/iperf $out/bin/iperf2
--    ln -s $out/bin/iperf2 $out/bin/iperf
--  '';
--
--  meta = {
--    homepage = "https://sourceforge.net/projects/iperf/";
--    description = "Tool to measure IP bandwidth using UDP or TCP";
--    platforms = lib.platforms.unix;
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ randomizedcoder ];
--
--    # prioritize iperf3
--    priority = 10;
--  };
--})
-diff --git a/pkgs/tools/networking/iperf/3.nix b/pkgs/tools/networking/iperf/3.nix
-deleted file mode 100644
-index eabc0312af4c..000000000000
---- a/pkgs/tools/networking/iperf/3.nix
-+++ /dev/null
-@@ -1,53 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  openssl,
--  fetchpatch,
--  lksctp-tools,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "iperf";
--  version = "3.21";
--
--  strictDeps = true;
--  __structuredAttrs = true;
--
--  src = fetchurl {
--    url = "https://downloads.es.net/pub/iperf/iperf-${finalAttrs.version}.tar.gz";
--    hash = "sha256-ZW5EBevWIBId587KPq9DqI956huFfQQaagsTFIAazdg=";
--  };
--
--  buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isLinux [ lksctp-tools ];
--  configureFlags = [ "--with-openssl=${openssl.dev}" ];
--
--  outputs = [
--    "out"
--    "dev"
--    "lib"
--    "man"
--  ];
--
--  patches = lib.optionals stdenv.hostPlatform.isMusl [
--    (fetchpatch {
--      url = "https://git.alpinelinux.org/aports/plain/main/iperf3/remove-pg-flags.patch?id=7f979fc51ae31d5c695d8481ba84a4afc5080efb";
--      name = "remove-pg-flags.patch";
--      hash = "sha256-cT3etRWaNRQrw7Gz4oTp6L5SJdKI/lrDywhYelzVf3w=";
--    })
--  ];
--
--  postInstall = ''
--    ln -s $out/bin/iperf3 $out/bin/iperf
--    ln -s $man/share/man/man1/iperf3.1 $man/share/man/man1/iperf.1
--  '';
--
--  meta = {
--    homepage = "https://software.es.net/iperf/";
--    description = "Tool to measure IP bandwidth using UDP or TCP";
--    platforms = lib.platforms.unix;
--    license = lib.licenses.bsd3;
--    mainProgram = "iperf3";
--    maintainers = with lib.maintainers; [ fpletz ];
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8944205f1b1f..5aaafff6850d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2408,8 +2408,6 @@ with pkgs;
- 
-   iocsearcher = with python3Packages; toPythonApplication iocsearcher;
- 
--  iperf2 = callPackage ../tools/networking/iperf/2.nix { };
--  iperf3 = callPackage ../tools/networking/iperf/3.nix { };
-   iperf = iperf3;
- 
-   i-pi = with python3Packages; toPythonApplication i-pi;
+<strike>Something to note is the `GIT_COMMIT` and `GIT_DESC` cmake flags. They expect the full commit hash and the short (8 char long) respectively and normally these would be automatically determined from the cmake file [here](https://github.com/WiVRn/WiVRn/blob/master/cmake/GitVersion.cmake) but I tested with git in both nativeBuildInputs and buildInputs but neither was able to resolve the commit hashes.
+
+I've got it to build by just plugging in our release version but I'm unsure of any potential side-effects to this and I have not tested the server because I would like to figure out what we want to do about this before then. Do we want to hard-code a commit hash and fill these flags with the expected information? Maybe there's a different way to automatically get the hashes?</strike>
+
+<strike>Another thing we might be able to include in this PR is https://github.com/NixOS/nixpkgs/issues/514926. I had tested it and didn't encounter any issues but I didn't experience the issues that prompted adding the toolkit in the first place.</strike>
+
+Fixes https://github.com/NixOS/nixpkgs/issues/514926
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531078
+base-commit: 465e51a9cc246b8000f3c65c0e0afd462641c0e6
