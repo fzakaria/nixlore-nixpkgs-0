@@ -1,66 +1,52 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.dev>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure: add versionCheckHook
-Date: Fri, 12 Jun 2026 12:44:12 +0000
-Message-ID: <531026.patch.2e3c13c459af@nixpkgs.nixlore.dev>
-In-Reply-To: <531026@nixpkgs.nixlore.dev>
-References: <531026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchPnpmDeps: remove redundant guard for pnpm-fixup-state-db override
+Date: Fri, 12 Jun 2026 12:45:57 +0000
+Message-ID: <531027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531026/commits/2e3c13c459af40de53bb9a3385497ea0bf280a53
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531027
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clojure/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+- [x] Depends on https://github.com/NixOS/nixpkgs/pull/528786
 
-diff --git a/pkgs/by-name/cl/clojure/package.nix b/pkgs/by-name/cl/clojure/package.nix
-index 89657a94199b..5e6ee69fd55c 100644
---- a/pkgs/by-name/cl/clojure/package.nix
-+++ b/pkgs/by-name/cl/clojure/package.nix
-@@ -10,7 +10,9 @@
-   rlwrap,
-   makeWrapper,
-   writeScript,
-+  versionCheckHook,
- }:
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clojure";
-   version = "1.12.5.1654";
-@@ -31,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   strictDeps = true;
-+  __structuredAttrs = true;
- 
-   # See https://github.com/clojure/brew-install/blob/1.10.3/src/main/resources/clojure/install/linux-install.sh
-   installPhase =
-@@ -69,11 +72,17 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doInstallCheck = true;
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   installCheckPhase = ''
-+    runHook preInstallCheck
-+
-     CLJ_CONFIG=$TMPDIR CLJ_CACHE=$TMPDIR/.clj_cache $out/bin/clojure \
-       -Spath \
-       -Sverbose \
-       -Scp $out/libexec/clojure-tools-${finalAttrs.version}.jar
-+
-+    runHook postInstallCheck
-   '';
- 
-   passthru.updateScript = writeScript "update-clojure" ''
-@@ -99,6 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://clojure.org/";
-     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-     license = lib.licenses.epl10;
-+    mainProgram = "clojure";
-     longDescription = ''
-       Clojure is a dynamic programming language that targets the Java
-       Virtual Machine. It is designed to be a general-purpose language,
+This check was added with  `pnpm_11` (thought at the time it was pointing at `nodejs` and not `nodejs-slim`), it seems redundant as we always provide `nodejs-slim` in `pnpm`'s `passthruough`.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531027
+base-commit: 49a4bd0573c376468dd7996ddb6f9fa31d8c4d97
