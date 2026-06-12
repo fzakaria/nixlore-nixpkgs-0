@@ -1,15 +1,15 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.16.2 -> 1.17.4
-Date: Fri, 12 Jun 2026 09:51:52 +0000
-Message-ID: <530962.c4689855450@nixpkgs.nixlore.dev>
-In-Reply-To: <530962@nixpkgs.nixlore.dev>
-References: <530962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kip: init at 0.15.0
+Date: Fri, 12 Jun 2026 09:52:19 +0000
+Message-ID: <530983.c4689859908@nixpkgs.nixlore.dev>
+In-Reply-To: <530983@nixpkgs.nixlore.dev>
+References: <530983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530962#issuecomment-4689855450
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530983#issuecomment-4689859908
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I'm running nixpkgs-review on x86_64-linux and aarch64-linux, but it seems to want to rebuild electron for some reason, which is huge!)
+@phanirithvij , would you mind to order lists of packages ?
