@@ -1,87 +1,83 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.dev>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudquery: init at 6.36.1
-Date: Fri, 12 Jun 2026 21:13:31 +0000
-Message-ID: <531153.patch.2985ed912bba@nixpkgs.nixlore.dev>
-In-Reply-To: <531153@nixpkgs.nixlore.dev>
-References: <531153@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] neatvnc: 0.9.6 -> 1.0.0
+Date: Fri, 12 Jun 2026 21:13:32 +0000
+Message-ID: <531152.patch.258b6c00c604@nixpkgs.nixlore.dev>
+In-Reply-To: <531152@nixpkgs.nixlore.dev>
+References: <531152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531153/commits/2985ed912bba646a5446788c97fbb3fba1b8ea20
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531152/commits/258b6c00c604beb17f0ca45e1a6d241fdb83f998
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudquery/package.nix | 62 ++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/cl/cloudquery/package.nix
+Diff: https://github.com/any1/neatvnc/compare/v0.9.6...v1.0.0
 
-diff --git a/pkgs/by-name/cl/cloudquery/package.nix b/pkgs/by-name/cl/cloudquery/package.nix
-new file mode 100644
-index 000000000000..08f046705476
---- /dev/null
-+++ b/pkgs/by-name/cl/cloudquery/package.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  installShellFiles,
-+  versionCheckHook,
-+}:
+Changelog: https://github.com/any1/neatvnc/releases/tag/v1.0.0
+(cherry picked from commit 5b9438fa89e52b663f5188932f8b9472317b6683)
+---
+ pkgs/by-name/ne/neatvnc/package.nix | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ne/neatvnc/package.nix b/pkgs/by-name/ne/neatvnc/package.nix
+index 4acbb12b429a..4d0730f08e66 100644
+--- a/pkgs/by-name/ne/neatvnc/package.nix
++++ b/pkgs/by-name/ne/neatvnc/package.nix
+@@ -8,21 +8,25 @@
+   aml,
+   ffmpeg,
+   gnutls,
++  libdrm,
+   libjpeg_turbo,
+   libgbm,
++  nettle,
+   pixman,
+   zlib,
++  python3,
++  openssl,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "neatvnc";
+-  version = "0.9.6";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "any1";
+     repo = "neatvnc";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-VStlTsfXbFxTnRGdK1y7MLtCzxbHzraw5GGph3sS/kI=";
++    hash = "sha256-yEWNiazRxc8G7ToqOcTtCXEuBCgXO64v31Xx1YeOPCM=";
+   };
+ 
+   strictDeps = true;
+@@ -37,17 +41,26 @@ stdenv.mkDerivation (finalAttrs: {
+     aml
+     ffmpeg
+     gnutls
++    libdrm
+     libjpeg_turbo
+     libgbm
++    nettle
+     pixman
+     zlib
+   ];
+ 
++  nativeCheckInputs = [
++    python3
++    openssl
++  ];
 +
-+buildGoModule (finalAttrs: {
-+  pname = "cloudquery";
-+  version = "6.36.1";
+   mesonFlags = [
+-    (lib.mesonBool "tests" true)
++    (lib.mesonBool "tests" finalAttrs.finalPackage.doCheck)
+   ];
+ 
+-  doCheck = true;
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
 +  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cloudquery";
-+    repo = "cloudquery";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-D0gciTH5OwYXBPabOmn6bMHyWZwS6y5uAQIdNS+WugE=";
-+  };
-+
-+  modRoot = "cli";
-+
-+  vendorHash = "sha256-gY/FQ71Nwk9i7QXgMmOVlJe9lEW9ViPZ3Eh1NusIizE=";
-+
-+  subPackages = [
-+    "."
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/cloudquery/cloudquery/cli/v${lib.versions.major finalAttrs.version}/cmd.Version=${finalAttrs.version}"
-+  ];
-+
-+  doInstallCheck = true;
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    versionCheckHook
-+  ];
-+
-+  postInstall = ''
-+    mv $out/bin/cli $out/bin/cloudquery
-+
-+    installShellCompletion --cmd cloudquery \
-+       --bash <($out/bin/cloudquery completion bash) \
-+       --fish <($out/bin/cloudquery completion fish) \
-+       --zsh <($out/bin/cloudquery completion zsh)
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Data pipelines for cloud config and security data";
-+    homepage = "https://github.com/cloudquery/cloudquery";
-+    changelog = "https://github.com/cloudquery/cloudquery/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [ jlesquembre ];
-+    mainProgram = "cloudquery";
-+  };
-+})
+ 
+   meta = {
+     description = "VNC server library";
