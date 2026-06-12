@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intelli-shell: 3.4.2 -> 3.4.3
-Date: Fri, 12 Jun 2026 19:22:36 +0000
-Message-ID: <531101.c4694521746@nixpkgs.nixlore.dev>
-In-Reply-To: <531101@nixpkgs.nixlore.dev>
-References: <531101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plausible: 3.0.1 -> 3.2.1
+Date: Fri, 12 Jun 2026 19:25:26 +0000
+Message-ID: <531121.c4694542350@nixpkgs.nixlore.dev>
+In-Reply-To: <531121@nixpkgs.nixlore.dev>
+References: <531121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531101#issuecomment-4694521746
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531121#issuecomment-4694542350
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lasantosr wants to merge this PR.
+https://github.com/stepbrobd/inc/actions/runs/27436362127/job/81100241720
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: lasantosr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lasantosr is a maintainer of all touched packages on the master branch.
+https://github.com/stepbrobd/inc/actions/runs/27436362127/job/81100244627
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+also deployed on my instance
