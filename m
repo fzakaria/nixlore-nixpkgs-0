@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.apollographql.vscode-apollo: 2.6.5 -> 2.6.6
-Date: Fri, 12 Jun 2026 19:27:46 +0000
-Message-ID: <530954.merged.1781292466@nixpkgs.nixlore.dev>
-In-Reply-To: <530954@nixpkgs.nixlore.dev>
-References: <530954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noctalia: init at 4.7.7-unstable-2026-06-11
+Date: Fri, 12 Jun 2026 19:28:14 +0000
+Message-ID: <530804.r4488475637@nixpkgs.nixlore.dev>
+In-Reply-To: <530804@nixpkgs.nixlore.dev>
+References: <530804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530954
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530804#pullrequestreview-4488475637
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78987ae24c91aef6c01ea519d452c10a4ef29472.
+Also, looks like you copypasted this from upstream. This is fine, since upstream probably knows what they're doing regarding packaging their own software, and it's also MIT-licensed, so that's okay. Might be good etiquette if we'd write a comment like `# adapted from upstream` or something.
