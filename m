@@ -1,42 +1,64 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] zfs_2_3: 2.3.7 -> 2.3.8
-Date: Fri, 12 Jun 2026 15:16:06 +0000
-Message-ID: <531060.patch.ec560ff46994@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] zfs_2_4: 2.4.2 -> 2.4.3
+Date: Fri, 12 Jun 2026 15:16:07 +0000
+Message-ID: <531060.patch.b524bd96d9ff@nixpkgs.nixlore.dev>
 In-Reply-To: <531060@nixpkgs.nixlore.dev>
 References: <531060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531060/commits/ec560ff469946eb2959c827b46e2331b1a56bb73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531060/commits/b524bd96d9ffaf04a4312f18b9d773192ff6b96c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openzfs/zfs/compare/zfs-2.3.7...zfs-2.3.8
+Diff: https://github.com/openzfs/zfs/compare/zfs-2.4.2...zfs-2.4.3
 
-Changelog: https://github.com/openzfs/zfs/releases/tag/zfs-2.3.8
-(cherry picked from commit 138d8d6bc89e5259079eb1b321a2de51b6a9a251)
+Changelog: https://github.com/openzfs/zfs/releases/tag/zfs-2.4.3
+(cherry picked from commit e431b35de8ca352c6bc1de1945a74a447fa7ec7b)
 ---
- pkgs/os-specific/linux/zfs/2_3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/zfs/2_4.nix      | 4 ++--
+ pkgs/os-specific/linux/zfs/unstable.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/2_3.nix b/pkgs/os-specific/linux/zfs/2_3.nix
-index bf6701cc0ff8..34e173e12d78 100644
---- a/pkgs/os-specific/linux/zfs/2_3.nix
-+++ b/pkgs/os-specific/linux/zfs/2_3.nix
+diff --git a/pkgs/os-specific/linux/zfs/2_4.nix b/pkgs/os-specific/linux/zfs/2_4.nix
+index 80d3cb8e8487..7de7664f4dff 100644
+--- a/pkgs/os-specific/linux/zfs/2_4.nix
++++ b/pkgs/os-specific/linux/zfs/2_4.nix
 @@ -16,7 +16,7 @@ callPackage ./generic.nix args {
    kernelMaxSupportedMajorMinor = "7.0";
  
    # this package should point to the latest release.
--  version = "2.3.7";
-+  version = "2.3.8";
+-  version = "2.4.2";
++  version = "2.4.3";
  
-   tests = {
-     inherit (nixosTests.zfs) series_2_3;
-@@ -30,5 +30,5 @@ callPackage ./generic.nix args {
+   extraPatches = [
+     # https://github.com/openzfs/zfs/issues/18366
+@@ -39,5 +39,5 @@ callPackage ./generic.nix args {
      amarshall
    ];
  
--  hash = "sha256-67Yo5bAJP3dXC94xybrC4xhwz7pGtrp0MUT9P6OInog=";
-+  hash = "sha256-qNBInNRpWrmImcermSHC0emYmnnjNvxWj3QnGtA6SUg=";
+-  hash = "sha256-OqsKHzyFjjyX8CoajDGydY4TbuQqMA37PIaEOL+vDug=";
++  hash = "sha256-I1wLbstr0cFiGsyynP9kJ9ATRp/2b+fnnsdz0up+IzM=";
  }
+diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
+index f72e792a16c0..dfc43de1c33e 100644
+--- a/pkgs/os-specific/linux/zfs/unstable.nix
++++ b/pkgs/os-specific/linux/zfs/unstable.nix
+@@ -16,14 +16,14 @@ callPackage ./generic.nix args {
+   # IMPORTANT: Always use a tagged release candidate or commits from the
+   # zfs-<version>-staging branch, because this is tested by the OpenZFS
+   # maintainers.
+-  version = "2.4.2";
++  version = "2.4.3";
+   # rev = "";
+ 
+   tests = {
+     inherit (nixosTests.zfs) unstable;
+   };
+ 
+-  hash = "sha256-OqsKHzyFjjyX8CoajDGydY4TbuQqMA37PIaEOL+vDug=";
++  hash = "sha256-I1wLbstr0cFiGsyynP9kJ9ATRp/2b+fnnsdz0up+IzM=";
+ 
+   extraLongDescription = ''
+     This is "unstable" ZFS, and will usually be a pre-release version of ZFS.
