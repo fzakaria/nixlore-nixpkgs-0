@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.unsloth: fix on darwin aarch64
-Date: Fri, 12 Jun 2026 03:27:22 +0000
-Message-ID: <513735.closed.1781234842@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jun 2026 03:27:23 +0000
+Message-ID: <513735.reopened.1781234843@nixpkgs.nixlore.dev>
 In-Reply-To: <513735@nixpkgs.nixlore.dev>
 References: <513735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
