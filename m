@@ -1,34 +1,111 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] acl: `strictDeps`, `__structuredAttrs`, `enableParallelBuilding`
-Date: Fri, 12 Jun 2026 23:30:11 +0000
-Message-ID: <531185.patch.7661bd9f8cee@nixpkgs.nixlore.dev>
-In-Reply-To: <531185@nixpkgs.nixlore.dev>
-References: <531185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlc: libaacs repair and convention update
+Date: Fri, 12 Jun 2026 23:31:37 +0000
+Message-ID: <531177.c4696486342@nixpkgs.nixlore.dev>
+In-Reply-To: <531177@nixpkgs.nixlore.dev>
+References: <531177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531185/commits/7661bd9f8cee33b387bbb9f18cba6aeeea76a847
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531177#issuecomment-4696486342
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does not change the output (modulo path)
----
- pkgs/development/libraries/acl/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/acl/default.nix b/pkgs/development/libraries/acl/default.nix
-index 477e69555871..3397e6e27a14 100644
---- a/pkgs/development/libraries/acl/default.nix
-+++ b/pkgs/development/libraries/acl/default.nix
-@@ -28,6 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "doc"
-   ];
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+  enableParallelBuilding = true;
-+
-   nativeBuildInputs = [ gettext ];
-   buildInputs = [ attr ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531177`
+Commit: `98cbdb32153f860fc2a9fc7f1c12734e19bcfe25`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- obs-studio-plugins.distroav
+
+  :white_check_mark: 81 packages built:
+
+- anilibria-winmaclinux
+- arcan
+- arcan-all-wrapped
+- arcan-wrapped
+- cantata
+- castero
+- cat9-wrapped
+- ctune
+- durden-wrapped
+- eaglemode
+- gemrb
+- gopro-tool
+- kdePackages.elisa
+- kdePackages.kasts
+- kdePackages.phonon-vlc
+- kphotoalbum
+- libvlc
+- libvlcpp
+- megaglest
+- mfaomp
+- obs-studio
+- obs-studio-plugins.advanced-scene-switcher
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-3d-effect
+- obs-studio-plugins.obs-advanced-masks
+- obs-studio-plugins.obs-aitum-multistream
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-browser-transition
+- obs-studio-plugins.obs-color-monitor
+- obs-studio-plugins.obs-command-source
+- obs-studio-plugins.obs-composite-blur
+- obs-studio-plugins.obs-dir-watch-media
+- obs-studio-plugins.obs-dvd-screensaver
+- obs-studio-plugins.obs-freeze-filter
+- obs-studio-plugins.obs-gradient-source
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-hyperion
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-markdown
+- obs-studio-plugins.obs-media-controls
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-mute-filter
+- obs-studio-plugins.obs-noise
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-plugin-countdown
+- obs-studio-plugins.obs-recursion-effect
+- obs-studio-plugins.obs-replay-source
+- obs-studio-plugins.obs-retro-effects
+- obs-studio-plugins.obs-rgb-levels
+- obs-studio-plugins.obs-scale-to-sound
+- obs-studio-plugins.obs-scene-as-transition
+- obs-studio-plugins.obs-shaderfilter
+- obs-studio-plugins.obs-source-clone
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-stroke-glow-shadow
+- obs-studio-plugins.obs-teleport
+- obs-studio-plugins.obs-text-pthread
+- obs-studio-plugins.obs-transition-table
+- obs-studio-plugins.obs-tuna
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vertical-canvas
+- obs-studio-plugins.obs-vintage-filter
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.obs-vnc
+- obs-studio-plugins.obs-websocket
+- obs-studio-plugins.pixel-art
+- obs-studio-plugins.waveform
+- obs-studio-plugins.wlrobs
+- pipeworld-wrapped
+- prio-wrapped
+- pympress
+- python313Packages.python-vlc
+- python314Packages.python-vlc
+- reaper
+- vlc
+- vlc-bittorrent
+- xarcan
