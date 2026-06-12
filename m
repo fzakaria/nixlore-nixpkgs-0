@@ -1,54 +1,79 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.aiohttp: 3.13.5 -> 3.14.0
-Date: Fri, 12 Jun 2026 18:43:55 +0000
-Message-ID: <531109.patch.98a50c8eadc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.aiohttp: use finalAttrs
+Date: Fri, 12 Jun 2026 18:43:56 +0000
+Message-ID: <531109.patch.2d7e51004dc0@nixpkgs.nixlore.dev>
 In-Reply-To: <531109@nixpkgs.nixlore.dev>
 References: <531109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531109/commits/98a50c8eadc231d4d4f4d5d0c7869a041d5ba49b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531109/commits/2d7e51004dc03dca67cfc65231735e32cafa9834
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aio-libs/aiohttp/compare/v3.13.5...v3.14.0
-
-Changelog: https://docs.aiohttp.org/en/v3.14.0/changes.html
-(cherry picked from commit 783b53f760b46e44e1cf98dd94018566030b67c2)
+(cherry picked from commit a5069b2b356a49d168890e5a25417a068f9ed7e5)
 ---
- pkgs/development/python-modules/aiohttp/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiohttp/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index 9b76c5565090..b9c21b556fc3 100644
+index b9c21b556fc3..06844833573d 100644
 --- a/pkgs/development/python-modules/aiohttp/default.nix
 +++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -50,14 +50,14 @@
+@@ -41,6 +41,7 @@
+   pytest-codspeed,
+   pytest-cov-stub,
+   pytest-mock,
++  pytest-timeout,
+   pytest-xdist,
+   pytestCheckHook,
+   re-assert,
+@@ -48,7 +49,7 @@
+   zlib-ng,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "aiohttp";
--  version = "3.13.5";
-+  version = "3.14.0";
+   version = "3.14.0";
    pyproject = true;
- 
+@@ -56,7 +57,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "aio-libs";
      repo = "aiohttp";
-     tag = "v${version}";
--    hash = "sha256-bAP1/a2COHbe+39KY3GHXSo1Iq9x9xX8O2mLhmFlMlE=";
-+    hash = "sha256-RRXdDDkQlL7erfYgs4+gSy6GMlVUG7PrDLTQBYJJ1To=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-RRXdDDkQlL7erfYgs4+gSy6GMlVUG7PrDLTQBYJJ1To=";
    };
  
-   postPatch = ''
-@@ -68,6 +68,10 @@ buildPythonPackage rec {
-     # don't install Cython using pip
-     substituteInPlace Makefile \
-       --replace-fail "cythonize: .install-cython" "cythonize:"
-+
-+    # don't depend on coverage for tests
-+    substituteInPlace setup.cfg \
-+      --replace-fail "ignore:Couldn't import C tracer:coverage.exceptions.CoverageWarning" ""
+@@ -99,7 +100,7 @@ buildPythonPackage rec {
+     propcache
+     yarl
+   ]
+-  ++ optional-dependencies.speedups;
++  ++ finalAttrs.passthru.optional-dependencies.speedups;
+ 
+   optional-dependencies.speedups = [
+     aiodns
+@@ -119,6 +120,7 @@ buildPythonPackage rec {
+     pytest-codspeed
+     pytest-cov-stub
+     pytest-mock
++    pytest-timeout
+     pytest-xdist
+     pytestCheckHook
+     re-assert
+@@ -167,10 +169,10 @@ buildPythonPackage rec {
    '';
  
-   build-system = [
+   meta = {
+-    changelog = "https://docs.aiohttp.org/en/${src.tag}/changes.html";
++    changelog = "https://docs.aiohttp.org/en/${finalAttrs.src.tag}/changes.html";
+     description = "Asynchronous HTTP Client/Server for Python and asyncio";
+     license = lib.licenses.asl20;
+     homepage = "https://github.com/aio-libs/aiohttp";
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
