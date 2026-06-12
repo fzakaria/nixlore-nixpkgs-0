@@ -1,69 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hexadecimal233" <hexadecimal233@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glitchtip: 6.1.6 -> 6.1.8
-Date: Fri, 12 Jun 2026 04:00:24 +0000
-Message-ID: <530921.patch.bda71c4b7130@nixpkgs.nixlore.dev>
-In-Reply-To: <530921@nixpkgs.nixlore.dev>
-References: <530921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sox_ng: 14.7.1.2 -> 14.8.0.1
+Date: Fri, 12 Jun 2026 04:01:46 +0000
+Message-ID: <530922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530921/commits/bda71c4b7130dee4b3b6e1bf2f99b80099762113
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530922
+X-GitHub-Login: hexadecimal233
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glitchtip/frontend.nix | 6 +++---
- pkgs/by-name/gl/glitchtip/package.nix  | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/gl/glitchtip/frontend.nix b/pkgs/by-name/gl/glitchtip/frontend.nix
-index 6e87db12f35d..e57cd1aef060 100644
---- a/pkgs/by-name/gl/glitchtip/frontend.nix
-+++ b/pkgs/by-name/gl/glitchtip/frontend.nix
-@@ -10,13 +10,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "glitchtip-frontend";
--  version = "6.1.6";
-+  version = "6.1.8";
- 
-   src = fetchFromGitLab {
-     owner = "glitchtip";
-     repo = "glitchtip-frontend";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CDszzMDvjC8GOg/Nuh1G2Vwq75tOrwBithYOTNubQhM=";
-+    hash = "sha256-y8NPj1xjGnGS9yBFaRjFRxLdTGrAq08T9N7cZN5IeSc=";
-   };
- 
-   nodejs = nodejs_22;
-@@ -25,7 +25,7 @@ buildNpmPackage (finalAttrs: {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src;
-     npmDepsFetcherVersion = 3;
--    hash = "sha256-pakglYUPHTB872cVG1IZ3WyYXR5+fFYQr5zvTh2IrMo=";
-+    hash = "sha256-AIzPJpNvGV/U71UFAUwOqx8kb31s7LXhMha4bXV+oCU=";
-   };
- 
-   postPatch = ''
-diff --git a/pkgs/by-name/gl/glitchtip/package.nix b/pkgs/by-name/gl/glitchtip/package.nix
-index 9b3c6949bbb7..194c96134d45 100644
---- a/pkgs/by-name/gl/glitchtip/package.nix
-+++ b/pkgs/by-name/gl/glitchtip/package.nix
-@@ -76,14 +76,14 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glitchtip";
--  version = "6.1.6";
-+  version = "6.1.8";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "glitchtip";
-     repo = "glitchtip-backend";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BUWLN3+ob934MgIoDLirY0O8fn6G3zmGA5wuVGPPp7w=";
-+    hash = "sha256-4RAZYGoS1tUbcPVv8L0sFWqFfBX05yXKZHFZDbEn0C0=";
-   };
- 
-   postPatch = ''
+Updated to latest version. Also fixed `ladspa-sdk-1.17` unsupported error on darwin systems.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530922
+base-commit: 173d0ad7a974f8543a9ab01d2271b2e290341b33
