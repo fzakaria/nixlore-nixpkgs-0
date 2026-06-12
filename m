@@ -1,43 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vips: 8.18.2 -> 8.18.3
-Date: Fri, 12 Jun 2026 19:10:57 +0000
-Message-ID: <531119.patch.50ba7068921d@nixpkgs.nixlore.dev>
-In-Reply-To: <531119@nixpkgs.nixlore.dev>
-References: <531119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntpd-rs: 1.8.0 -> 1.9.0
+Date: Fri, 12 Jun 2026 19:13:10 +0000
+Message-ID: <531059.c4694458833@nixpkgs.nixlore.dev>
+In-Reply-To: <531059@nixpkgs.nixlore.dev>
+References: <531059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531119/commits/50ba7068921d70a164cc9f09007b86199bab5e79
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531059#issuecomment-4694458833
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libvips/libvips/compare/v8.18.2...v8.18.3
+## `nixpkgs-review` result
 
-Changelog: https://github.com/libvips/libvips/blob/refs/tags/v8.18.3/ChangeLog
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 531059`
+Commit: [`cf7a01297bc64b1ccfa4399f72c55cc50b41d6bf`](https://github.com/NixOS/nixpkgs/commit/cf7a01297bc64b1ccfa4399f72c55cc50b41d6bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cf7a01297bc64b1ccfa4399f72c55cc50b41d6bf..pull/531059/head))
+Merge: [`4643b13d4b3670a5bdddf6d1ee22620c043e023c`](https://github.com/NixOS/nixpkgs/commit/4643b13d4b3670a5bdddf6d1ee22620c043e023c)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/27436687588/attempts/1
+
 ---
- pkgs/by-name/vi/vips/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
-index 6a2516a3e2d3..b8416afee457 100644
---- a/pkgs/by-name/vi/vips/package.nix
-+++ b/pkgs/by-name/vi/vips/package.nix
-@@ -58,7 +58,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vips";
--  version = "8.18.2";
-+  version = "8.18.3";
- 
-   outputs = [
-     "bin"
-@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "libvips";
-     repo = "libvips";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-w42igzcvnCBoGHAvyb27Z6IciSuGeHctgSsZY30TtWo=";
-+    hash = "sha256-P8qjbCcpWNgKthZrXd+GykfPoU2x6avMNoYX1I+YE+k=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     postFetch = ''
+  :white_check_mark: 1 package built:
+
+- ntpd-rs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ntpd-rs
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- ntpd-rs
