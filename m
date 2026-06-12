@@ -1,15 +1,17 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonobus: 1.7.2 -> ios_1.7.3
-Date: Fri, 12 Jun 2026 10:21:09 +0000
-Message-ID: <531002.closed.1781259669@nixpkgs.nixlore.dev>
-In-Reply-To: <531002@nixpkgs.nixlore.dev>
-References: <531002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 149.0.7827.53-1 -> 149.0.7827.102-1
+Date: Fri, 12 Jun 2026 10:22:54 +0000
+Message-ID: <530960.r4484699002@nixpkgs.nixlore.dev>
+In-Reply-To: <530960@nixpkgs.nixlore.dev>
+References: <530960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531002
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530960#pullrequestreview-4484699002
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
