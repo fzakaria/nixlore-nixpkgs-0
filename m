@@ -1,24 +1,17 @@
-From: "PandeCode" <PandeCode@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgpu-native: 27.0.4.0 -> 29.0.0.0
-Date: Fri, 12 Jun 2026 15:01:08 +0000
-Message-ID: <530500.rc3404277100@nixpkgs.nixlore.dev>
-In-Reply-To: <530500.rc3401394364@nixpkgs.nixlore.dev>
-References: <530500@nixpkgs.nixlore.dev> <530500.rc3401394364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffutils: move to by-name
+Date: Fri, 12 Jun 2026 15:25:48 +0000
+Message-ID: <530512.c4692656158@nixpkgs.nixlore.dev>
+In-Reply-To: <530512@nixpkgs.nixlore.dev>
+References: <530512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530500#discussion_r3404277100
-X-GitHub-Login: PandeCode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530512#issuecomment-4692656158
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wg/wgpu-native/package.nix b/pkgs/by-name/wg/wgpu-native/package.nix
-> @@ -35,6 +35,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
->  
->    buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
->      vulkan-loader
-> +
-> +    (makePkgconfigItem (
+> To do this, we have to also drop diffutils from the `inherit (prevStage)` overrides in `pkgs/stdenv/linux/default.nix`. Once the package lives in `pkgs/by-name`, that pin gives the top-level `diffutils` attribute a source location even though it is defined via `_internalCallByNamePackageFile`, which nixpkgs-vet rejects ([NPV-102](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-102)). Dropping the pin lets the by-name auto-definition stand on its own, at the cost of no longer reusing the bootstrap-stage build (hence staging).
 
-All done `pkg-config --libs --cflags wgpu-native` has the same output.
-Thank you for this, i plan on eventually adding `.pc` files to other pkgs so I dont have to manually do it in my buildInputs everytime.
+What's the practical impact of not reusing the bootstrap-stage build? Does diffutils just get built an additional time? Or is there some other sort of impact that I'm not understanding here. Just want to get an idea of the result of this pr.
