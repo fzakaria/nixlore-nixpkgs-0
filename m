@@ -1,17 +1,15 @@
-From: "Anillc" <Anillc@users.noreply.github.com>
+From: "Shiphan" <Shiphan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.banacorn.agda-mode: 0.8.0 -> 0.10.0
-Date: Fri, 12 Jun 2026 04:56:49 +0000
-Message-ID: <530396.r4482597382@nixpkgs.nixlore.dev>
-In-Reply-To: <530396@nixpkgs.nixlore.dev>
-References: <530396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] googlesans-code: 7.000 -> 7.001
+Date: Fri, 12 Jun 2026 05:21:30 +0000
+Message-ID: <530250.c4687715039@nixpkgs.nixlore.dev>
+In-Reply-To: <530250@nixpkgs.nixlore.dev>
+References: <530250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530396#pullrequestreview-4482597382
-X-GitHub-Login: Anillc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530250#issuecomment-4687715039
+X-GitHub-Login: Shiphan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Anillc <Anillc@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
