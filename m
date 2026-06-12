@@ -1,35 +1,27 @@
-From: "beviu" <contact@beviu.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/bcachefs: add upstream Systemd units to initrd
-Date: Fri, 12 Jun 2026 17:54:02 +0000
-Message-ID: <531097.patch.84be12799c12@nixpkgs.nixlore.dev>
-In-Reply-To: <531097@nixpkgs.nixlore.dev>
-References: <531097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] fractal: 13 -> 14
+Date: Fri, 12 Jun 2026 18:00:20 +0000
+Message-ID: <531082.c4693925061@nixpkgs.nixlore.dev>
+In-Reply-To: <531082@nixpkgs.nixlore.dev>
+References: <531082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531097/commits/84be12799c12b9e12622d636e4220e8d1b2a4738
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531082#issuecomment-4693925061
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bcachefs-wait-devices@.service unit can be added as a Wants
-dependency to a .mount units to wait until every device in the
-filesystem is initialized before doing the mount.
+## `nixpkgs-review` result
 
-(cherry picked from commit 04beb061642a720e1de097678e0add14b40aa4a0)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531082`
+Commit: `eac9bd5fd93f0471f1021b9c89a828a9234d849b`
+
 ---
- nixos/modules/tasks/filesystems/bcachefs.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-index bc1649c5516c..6236fdb033b0 100644
---- a/nixos/modules/tasks/filesystems/bcachefs.nix
-+++ b/nixos/modules/tasks/filesystems/bcachefs.nix
-@@ -292,6 +292,7 @@ in
-           commonFunctions + lib.concatStrings (lib.mapAttrsToList openCommand bootFs)
-         );
- 
-+        boot.initrd.systemd.packages = [ cfg.package ];
-         boot.initrd.systemd.services = lib.mapAttrs' (mkUnits "/sysroot") bootFs;
-       })
- 
+  :white_check_mark: 1 package built:
+
+- fractal
