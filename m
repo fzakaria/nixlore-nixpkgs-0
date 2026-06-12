@@ -1,15 +1,15 @@
-From: "kintrix007" <kintrix007@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.pop-shell: 2025-10-01 -> 2026-03-31
-Date: Thu, 11 Jun 2026 12:32:57 +0000
-Message-ID: <529026.c4680577695@nixpkgs.nixlore.dev>
-In-Reply-To: <529026@nixpkgs.nixlore.dev>
-References: <529026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-{firmware,plugins}: adopt packages, fix https
+Date: Fri, 12 Jun 2026 00:56:51 +0000
+Message-ID: <529037.merged.1781225811@nixpkgs.nixlore.dev>
+In-Reply-To: <529037@nixpkgs.nixlore.dev>
+References: <529037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529026#issuecomment-4680577695
-X-GitHub-Login: kintrix007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529037
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's already on unstable, but it is definitely needed on 26.05. All the people running 26.05 have it broken until then.
+Merged into master as e2cf054909434d1a052c526447be023c50e5dddd.
