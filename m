@@ -1,99 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] melos: 7.8.1 -> 7.8.2
-Date: Fri, 12 Jun 2026 08:55:43 +0000
-Message-ID: <530993.patch.3ceb28928eee@nixpkgs.nixlore.dev>
-In-Reply-To: <530993@nixpkgs.nixlore.dev>
-References: <530993@nixpkgs.nixlore.dev>
+Subject: Krb5: krb5: integer underflow in berval2tl_data() leads to heap out-of-bounds read
+Date: Fri, 12 Jun 2026 08:56:29 +0000
+Message-ID: <530994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530993/commits/3ceb28928eee8fe90ab739d697820ffa93910095
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530994
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/melos/package.nix       |  4 ++--
- pkgs/by-name/me/melos/pubspec.lock.json | 22 ++++++++++++++++------
- 2 files changed, 18 insertions(+), 8 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1911)
 
-diff --git a/pkgs/by-name/me/melos/package.nix b/pkgs/by-name/me/melos/package.nix
-index 1bf026e12c1b..fffcfb13ef57 100644
---- a/pkgs/by-name/me/melos/package.nix
-+++ b/pkgs/by-name/me/melos/package.nix
-@@ -5,12 +5,12 @@
- }:
- buildDartApplication (finalAttrs: {
-   pname = "melos";
--  version = "7.8.1";
-+  version = "7.8.2";
-   src = fetchFromGitHub {
-     owner = "invertase";
-     repo = "melos";
-     tag = "melos-v${finalAttrs.version}";
--    hash = "sha256-ApD4F0JljoRKNnRVXZq4c2VFr8ewN1Bf0iKyeC/RF0Q=";
-+    hash = "sha256-5HLd0NUaRd0zl8WtTOGX4nHXwzCOOvCQcUW8GmmBqEw=";
-   };
- 
-   patches = [
-diff --git a/pkgs/by-name/me/melos/pubspec.lock.json b/pkgs/by-name/me/melos/pubspec.lock.json
-index 849179d32320..15f4ee2a3413 100644
---- a/pkgs/by-name/me/melos/pubspec.lock.json
-+++ b/pkgs/by-name/me/melos/pubspec.lock.json
-@@ -4,21 +4,21 @@
-       "dependency": "transitive",
-       "description": {
-         "name": "_fe_analyzer_shared",
--        "sha256": "563c6992eaeda8625f45b87f6a6a0c547df16565d1c93d8271c7c11057710ca7",
-+        "sha256": "1b0e6a07425a3e460666e88bf1c949ccc7bb0116ad562ce94a1eca60fe820725",
-         "url": "https://pub.dev"
-       },
-       "source": "hosted",
--      "version": "101.0.0"
-+      "version": "103.0.0"
-     },
-     "analyzer": {
-       "dependency": "transitive",
-       "description": {
-         "name": "analyzer",
--        "sha256": "aa6a9365901532864cae51208f2a6bb18dd01972ebead19c431efc848f60080b",
-+        "sha256": "61c04d0c1bfed555c681ea079519933f071a5a026578ff73c4ff0df2d3462e5e",
-         "url": "https://pub.dev"
-       },
-       "source": "hosted",
--      "version": "13.1.0"
-+      "version": "13.3.0"
-     },
-     "ansi_styles": {
-       "dependency": "transitive",
-@@ -134,11 +134,11 @@
-       "dependency": "transitive",
-       "description": {
-         "name": "cli_util",
--        "sha256": "ff6785f7e9e3c38ac98b2fb035701789de90154024a75b6cb926445e83197d1c",
-+        "sha256": "5909d2c6b66817222779e1eedc19e0e28b76d1df7bd9856a4792ccb9881df358",
-         "url": "https://pub.dev"
-       },
-       "source": "hosted",
--      "version": "0.4.2"
-+      "version": "0.5.1"
-     },
-     "code_builder": {
-       "dependency": "transitive",
-@@ -200,6 +200,16 @@
-       "source": "hosted",
-       "version": "3.1.9"
-     },
-+    "ffi": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "ffi",
-+        "sha256": "6d7fd89431262d8f3125e81b50d3847a091d846eafcd4fdb88dd06f36d705a45",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "2.2.0"
-+    },
-     "file": {
-       "dependency": "transitive",
-       "description": {
+## [CVE-2026-11850](https://nvd.nist.gov/vuln/detail/CVE-2026-11850)
+
+**5.0 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:L/I:N/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Privileges Required (MPR): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
+
+**Krb5: krb5: integer underflow in berval2tl_data() leads to heap out-of-bounds read**
+An integer underflow vulnerability was found in MIT krb5 in the berval2tl_data() function in plugins/kdb/ldap/libkdb_ldap/ldap_principal2.c. The function performs an unsigned subtraction (bv_len - 2) without a prior bounds check. When bv_len is 0 or 1, the subtraction wraps to a large value which is then truncated to uint16_t, yielding 0xFFFE (65534) or 0xFFFF (65535). The subsequent malloc succeeds and memcpy reads up to 65534 bytes from a 0-1 byte buffer, resulting in a heap out-of-bounds read.
+The attack vector involves a malicious or compromised LDAP KDB backend returning a krbExtraData attribute with bv_len < 2, triggering the underflow when the KDC or kadmind reads principal data.
+
+### References
+
+- https://access.redhat.com/security/cve/CVE-2026-11850 (`vdb-entry`, `x_refsource_REDHAT`)
+- [RHBZ#2459970](https://bugzilla.redhat.com/show_bug.cgi?id=2459970) (`issue-tracking`, `x_refsource_REDHAT`)
+
+### Affected packages
+
+- `krb5` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+krb5+in%3Atitle+-%3E+in%3Atitle))
+  - 1.22.1@nixos-26.05
+  - 1.22.1@nixos-unstable
+- `libkrb5` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libkrb5+in%3Atitle+-%3E+in%3Atitle))
+  - 1.22.1@nixos-26.05
+  - 1.22.1@nixos-unstable
+
+### Additional comment
+```
+Patch: https://github.com/krb5/krb5/commit/2a5fd83d4436583f2ddc0e193269a4d800ee45c4
+```
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/530994
