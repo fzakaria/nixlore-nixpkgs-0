@@ -1,50 +1,47 @@
-From: "hexadecimal233" <hexadecimal233@users.noreply.github.com>
+From: "hexzii" <hexzii@nichijou.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sox_ng: 14.7.1.2 -> 14.8.0.1
-Date: Fri, 12 Jun 2026 04:01:46 +0000
-Message-ID: <530922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sox_ng: 14.7.1.2 -> 14.8.0.1
+Date: Fri, 12 Jun 2026 04:01:47 +0000
+Message-ID: <530922.patch.a3d0fd582448@nixpkgs.nixlore.dev>
+In-Reply-To: <530922@nixpkgs.nixlore.dev>
+References: <530922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530922/commits/a3d0fd582448f4f83fad9444fe70300a59464be7
 X-GitHub-Login: hexadecimal233
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated to latest version. Also fixed `ladspa-sdk-1.17` unsupported error on darwin systems.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530922
-base-commit: 173d0ad7a974f8543a9ab01d2271b2e290341b33
+ pkgs/by-name/so/sox_ng/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/so/sox_ng/package.nix b/pkgs/by-name/so/sox_ng/package.nix
+index a94ec98e06c9..3b557df01d9c 100644
+--- a/pkgs/by-name/so/sox_ng/package.nix
++++ b/pkgs/by-name/so/sox_ng/package.nix
+@@ -48,13 +48,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sox";
+-  version = "14.7.1.2";
++  version = "14.8.0.1";
+ 
+   src = fetchFromCodeberg {
+     owner = "sox_ng";
+     repo = "sox_ng";
+     tag = "sox_ng-${finalAttrs.version}";
+-    hash = "sha256-yIebX0a/fbpr/NMgiK+gjDPNValf3gITpxDSJAc6eAw=";
++    hash = "sha256-dHyDbMYvydC7ayG0n+RXK59w1vMTsi6y9jsYHBppC9k=";
+   };
+ 
+   strictDeps = true;
+@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optional enableAMR opencore-amr
+     ++ lib.optional enableFLAC flac
+     ++ lib.optional enableFFTW fftw
+-    ++ lib.optional enableLadspa ladspa-sdk
++    ++ lib.optional (enableLadspa && stdenv.hostPlatform.isLinux) ladspa-sdk
+     ++ lib.optional enableLame lame
+     ++ lib.optional enableLibao libao
+     ++ lib.optional enableLibid3tag libid3tag
