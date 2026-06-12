@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove ivan-tkatchev
-Date: Fri, 12 Jun 2026 19:53:35 +0000
-Message-ID: <531049.merged.1781294015@nixpkgs.nixlore.dev>
-In-Reply-To: <531049@nixpkgs.nixlore.dev>
-References: <531049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] redis: 8.6.3 -> 8.6.4
+Date: Fri, 12 Jun 2026 19:57:28 +0000
+Message-ID: <531015.merged.1781294248@nixpkgs.nixlore.dev>
+In-Reply-To: <531015@nixpkgs.nixlore.dev>
+References: <531015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531049
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531015
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef555990812bcd70b596b1f1f09bf769f106141b.
+Merged into release-25.11 as f39bca43f5dae71da548874bf51e436227190397.
