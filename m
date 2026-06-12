@@ -1,33 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] arpa2cm: 1.0.4 -> 1.0.7, modernize, add ngi team
-Date: Fri, 12 Jun 2026 08:58:22 +0000
-Message-ID: <530967.c4689333951@nixpkgs.nixlore.dev>
-In-Reply-To: <530967@nixpkgs.nixlore.dev>
-References: <530967@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_transmission=5F4-gtk:_bump_build_dep_GTK3?= =?utf-8?q?=E2=86=92GTK4?=
+Date: Fri, 12 Jun 2026 08:58:24 +0000
+Message-ID: <530986.c4689334239@nixpkgs.nixlore.dev>
+In-Reply-To: <530986@nixpkgs.nixlore.dev>
+References: <530986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530967#issuecomment-4689333951
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530986#issuecomment-4689334239
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: ethancedwards8 is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> [!TIP]
-> Maintainers eligible to merge are:
-> - fufexan
+Command: `nixpkgs-review pr 530986`
+Commit: `e8e3fd94e774af0b69bf03b9c67a2afa5ef346e8`
 
-:x: Pull Request could not be merged (#305350)
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- transmission_4-gtk4
