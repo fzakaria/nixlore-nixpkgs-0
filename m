@@ -1,27 +1,24 @@
-From: "AdrielVelazquez" <AdrielVelazquez@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] antigravity-cli: 1.0.7 -> 1.0.8
-Date: Fri, 12 Jun 2026 13:46:40 +0000
-Message-ID: <530753.c4691849568@nixpkgs.nixlore.dev>
-In-Reply-To: <530753@nixpkgs.nixlore.dev>
-References: <530753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] efficient-compression-tool: fix segfault with gcc15
+Date: Fri, 12 Jun 2026 13:48:24 +0000
+Message-ID: <531038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530753#issuecomment-4691849568
-X-GitHub-Login: AdrielVelazquez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531038
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #517041.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 530753 --extra-nixpkgs-config '{ allowUnfree = true; }' --package antigravity-cli`
-Commit: `1b8f4254ac04925f15cd0a1350a54b9d9620e871`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- antigravity-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/531038
+base-commit: b1c93e7b9fea8a7e647e9aef018737acf8bb9a8b
