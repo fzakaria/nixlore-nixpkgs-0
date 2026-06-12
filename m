@@ -1,15 +1,17 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dovecot: place globals first in rendered config
-Date: Fri, 12 Jun 2026 22:23:39 +0000
-Message-ID: <526068.c4695900114@nixpkgs.nixlore.dev>
-In-Reply-To: <526068@nixpkgs.nixlore.dev>
-References: <526068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] requireFile: use stdenvNoCC
+Date: Fri, 12 Jun 2026 23:14:39 +0000
+Message-ID: <526409.r4489774564@nixpkgs.nixlore.dev>
+In-Reply-To: <526409@nixpkgs.nixlore.dev>
+References: <526409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526068#issuecomment-4695900114
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526409#pullrequestreview-4489774564
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
