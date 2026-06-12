@@ -1,15 +1,24 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slothy: 0.2.1 -> 0.2.2
-Date: Fri, 12 Jun 2026 17:06:37 +0000
-Message-ID: <531063.merged.1781283997@nixpkgs.nixlore.dev>
-In-Reply-To: <531063@nixpkgs.nixlore.dev>
-References: <531063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] plocate: Fix the package license
+Date: Fri, 12 Jun 2026 17:06:51 +0000
+Message-ID: <531087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531063
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531087
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a54f5c935bec45ca54dbc1a34f98bb2a32391458.
+Bot-based backport to `release-25.11`, triggered by a label in #528102.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531087
+base-commit: 460266dc2e5ec193b25229b7e8ef7bfe053a83c9
