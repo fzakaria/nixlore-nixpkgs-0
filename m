@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] factor: deploy script reports its path (fixes 0.101 compat) + setting 0.101 as the default
-Date: Fri, 12 Jun 2026 21:02:49 +0000
-Message-ID: <527945.c4695442010@nixpkgs.nixlore.dev>
-In-Reply-To: <527945@nixpkgs.nixlore.dev>
-References: <527945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop cirno-999
+Date: Fri, 12 Jun 2026 21:13:48 +0000
+Message-ID: <527903.r4489241218@nixpkgs.nixlore.dev>
+In-Reply-To: <527903@nixpkgs.nixlore.dev>
+References: <527903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527945#issuecomment-4695442010
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527903#pullrequestreview-4489241218
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #531149
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
