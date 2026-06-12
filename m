@@ -1,15 +1,27 @@
-From: "krovuxdev" <krovuxdev@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skim: 4.0.0 -> 4.7.0
-Date: Fri, 12 Jun 2026 19:17:59 +0000
-Message-ID: <530974.c4694491033@nixpkgs.nixlore.dev>
-In-Reply-To: <530974@nixpkgs.nixlore.dev>
-References: <530974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noctalia: init at 4.7.7-unstable-2026-06-11
+Date: Fri, 12 Jun 2026 19:18:03 +0000
+Message-ID: <530804.rc3405705581@nixpkgs.nixlore.dev>
+In-Reply-To: <530804.patch.16382d1eab98@nixpkgs.nixlore.dev>
+References: <530804@nixpkgs.nixlore.dev> <530804.patch.16382d1eab98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530974#issuecomment-4694491033
-X-GitHub-Login: krovuxdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530804#discussion_r3405705581
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate #530891
+> diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +    freetype
+> +    fontconfig
+> +    cairo
+> +    pango
+> +    harfbuzz
+> +    libxkbcommon
+> +    sdbus-cpp_2
+> +    systemd
+
+This should probably be `systemdLibs` for closure size reasons, if that works.
