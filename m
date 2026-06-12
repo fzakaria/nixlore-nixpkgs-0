@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-cli: fix version, add versionCheckHook
-Date: Fri, 12 Jun 2026 19:24:25 +0000
-Message-ID: <531022.r4488539955@nixpkgs.nixlore.dev>
-In-Reply-To: <531022@nixpkgs.nixlore.dev>
-References: <531022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.4.57 -> 0.4.59
+Date: Fri, 12 Jun 2026 19:24:28 +0000
+Message-ID: <530878.r4488540283@nixpkgs.nixlore.dev>
+In-Reply-To: <530878@nixpkgs.nixlore.dev>
+References: <530878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531022#pullrequestreview-4488539955
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530878#pullrequestreview-4488540283
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
