@@ -1,41 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutt: 2.3.2 -> 2.3.3
-Date: Fri, 12 Jun 2026 21:17:39 +0000
-Message-ID: <531157.patch.9e6ec866bf14@nixpkgs.nixlore.dev>
-In-Reply-To: <531157@nixpkgs.nixlore.dev>
-References: <531157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thermald: 2.5.11 -> 2.5.12
+Date: Fri, 12 Jun 2026 21:18:28 +0000
+Message-ID: <531115.c4695538838@nixpkgs.nixlore.dev>
+In-Reply-To: <531115@nixpkgs.nixlore.dev>
+References: <531115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531157/commits/9e6ec866bf147eb0a7e3bc3d6cbf4afd998b6421
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531115#issuecomment-4695538838
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: http://www.mutt.org/
----
- pkgs/by-name/mu/mutt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/mutt/package.nix b/pkgs/by-name/mu/mutt/package.nix
-index 29ef1c0cd5ad..861fb72d8c03 100644
---- a/pkgs/by-name/mu/mutt/package.nix
-+++ b/pkgs/by-name/mu/mutt/package.nix
-@@ -31,7 +31,7 @@ assert gpgmeSupport -> sslSupport;
- 
- stdenv.mkDerivation rec {
-   pname = "mutt";
--  version = "2.3.2";
-+  version = "2.3.3";
-   outputs = [
-     "out"
-     "doc"
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
--    hash = "sha256-m096RC5BwFd3S6fDb6Qaui7dLnoSqGAx5uuxE7qyx54=";
-+    hash = "sha256-vOdTOZsowO/PqKRGEV8NMNnCflUatRsOU3md0MNz3MQ=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531115`
+Commit: `35335fec850616fa1a7512775a28bf165199d2f6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- thermald
