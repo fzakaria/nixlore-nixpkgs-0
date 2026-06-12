@@ -1,74 +1,48 @@
 From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] factor: deploy script prints its path handling version differences
-Date: Fri, 12 Jun 2026 21:02:52 +0000
-Message-ID: <531149.patch.4da966059e53@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] factor: override deployment copy-file to skip setting file permissions
+Date: Fri, 12 Jun 2026 21:02:53 +0000
+Message-ID: <531149.patch.f2b4d87ba66c@nixpkgs.nixlore.dev>
 In-Reply-To: <531149@nixpkgs.nixlore.dev>
 References: <531149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531149/commits/4da966059e53128ca9946ba180b7ba0fc7071738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531149/commits/f2b4d87ba66cdd1846f7d74def5f41b0fc733fa4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 0.101 & on non-macOS builds, Factor added a .out extension to
-deployments. The current Nix derivation is built with path assumptions
-in mind. Rather than running switch-cases on versions+OS or relying on
-globbing in the shell scripts, the deploy script has been modified to
-print its resolved deploy path to a file so that the build can continue
-knowing exactly where the files are / should go. This handles both with
-& without .out extension as the tests pass on 0.99, 0.100, & 0.101.
-
-(cherry picked from commit 7aaa9694b89a3027bb716fa2f6e339d08aadc231)
+Assisted-by: DeepSeek V4 Flash
+(cherry picked from commit dde6eefd58cca2ff6c5e1237863cc7a3ca033657)
 ---
- .../factor-lang/mk-factor-application.nix      | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ .../factor-lang/mk-factor-application.nix          | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/factor-lang/mk-factor-application.nix b/pkgs/development/compilers/factor-lang/mk-factor-application.nix
-index 4c76a6d99aec..d191e973285a 100644
+index d191e973285a..de83f9f7ecef 100644
 --- a/pkgs/development/compilers/factor-lang/mk-factor-application.nix
 +++ b/pkgs/development/compilers/factor-lang/mk-factor-application.nix
-@@ -44,10 +44,15 @@ in
-               file-name dup reload deploy
-           ] bi ;
+@@ -33,10 +33,22 @@ in
+     extraVocabs ? [ ],
+     deployScriptText ? /* factor */ ''
+       USING: command-line io io.backend io.pathnames kernel namespaces sequences
+-      tools.deploy tools.deploy.config tools.deploy.backend vocabs.loader ;
++      tools.deploy tools.deploy.config tools.deploy.backend vocabs.loader
++      io.directories.unix ;
  
-+      ! Factor 0.101 added a .out extension on not macOS. Rather than
-+      ! having shell scripts dealing path name changes per-OS &
-+      ! per-version, the deploy script prints its deploy path to a file.
-       : deploy-vocab ( path/vocab path/target -- )
-           normalize-path deploy-directory set
-           f open-directory-after-deploy? set
--          load-and-deploy ;
-+          dup file-name
-+          [ load-and-deploy ] dip
-+          deploy-path "deploy-path.txt" utf8 set-file-contents ;
+       IN: deploy-me
  
-       : deploy-me ( -- )
-           command-line get dup length 2 = [
-@@ -97,8 +102,15 @@ in
-         mkdir -p "$out/lib/factor" "$TMPDIR/.cache"
-         export XDG_CACHE_HOME="$TMPDIR/.cache"
- 
-+        # Deploy script writes the deploy path to to $PWD/deploy-path.txt
-         factor "${deployScript}" "./$vocabName" "$out/lib/factor"
--        cp "$TMPDIR/factor-temp"/*.image "$out/lib/factor/$vocabBaseName"
-+        deploy_path=$(cat "$PWD/deploy-path.txt")
-+        if [ ! -x "$deploy_path" ]; then
-+          echo "Not a valid deploy path for Factor: $deploy_path"
-+          exit 1
-+        fi
++      ! The Nix sandbox’s seccomp filter blocks chmod(2). Factor’s
++      ! copy-file calls set-file-permissions which chmod’s the target
++      ! to the source’s mode, 0o444. The blocked syscall returns
++      ! EACCES, crashing the deploys. The method override skips the
++      ! set-file-permissions call (Nix will manage its output
++      ! permissions).
++      !
++      ! Surfaced with Factor 0.101 which added icon PNG resources to
++      ! the definitions.icons vocab to copy-vocab-resources.
++      M: unix copy-file call-next-method ;
 +
-+        cp "$TMPDIR/factor-temp"/*.image "$(dirname "$deploy_path")/$(basename "$deploy_path").image"
-         runHook postBuild
-       '';
- 
-@@ -119,7 +131,7 @@ in
-           appendToVar makeWrapperArgs --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath wrapped-factor.runtimeLibs}"
-         ''}
-         mkdir -p "$out/bin"
--        makeWrapper "$out/lib/factor/$vocabBaseName/$vocabBaseName" \
-+        makeWrapper "$deploy_path" \
-           "$out/bin/$binName" \
-           --prefix PATH : "${lib.makeBinPath runtimePaths}" \
-           "''${makeWrapperArgs[@]}"
+       : load-and-deploy ( path/vocab -- )
+           normalize-path [
+               parent-directory add-vocab-root
