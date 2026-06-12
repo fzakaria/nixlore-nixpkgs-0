@@ -1,29 +1,24 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.aeneas: init at 2026.06.12
-Date: Fri, 12 Jun 2026 10:45:14 +0000
-Message-ID: <530999.rc3402712341@nixpkgs.nixlore.dev>
-In-Reply-To: <530999.patch.ce4a299968e0@nixpkgs.nixlore.dev>
-References: <530999@nixpkgs.nixlore.dev> <530999.patch.ce4a299968e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] libtoxcore: 0.2.22 -> 0.2.23
+Date: Fri, 12 Jun 2026 10:45:48 +0000
+Message-ID: <531009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530999#discussion_r3402712341
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531009
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/aeneas/default.nix b/pkgs/development/ocaml-modules/aeneas/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +  nix-update-script,
-> +}:
-> +
-> +buildDunePackage (finalAttrs: {
-> +  pname = "aeneas";
-> +  version = "2026.06.12";
-> +  __structuredAttrs = true;
+Bot-based backport to `release-26.05`, triggered by a label in #527803.
 
-i think for structured attrs it may be better to enable directly on ocaml build support files
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-did you add this because of the new CI requirement?
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531009
+base-commit: 6e8efb08125b6a7728a5d96684e9483fe5ad417b
