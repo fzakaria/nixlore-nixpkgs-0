@@ -1,51 +1,53 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] tabby-agent: migrate to pnpm 11 and fetcherVersion 4
-Date: Fri, 12 Jun 2026 14:21:21 +0000
-Message-ID: <531047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tabby-agent: migrate to pnpm 11 and fetcherVersion 4
+Date: Fri, 12 Jun 2026 14:21:22 +0000
+Message-ID: <531047.patch.c9ab01d7e77b@nixpkgs.nixlore.dev>
+In-Reply-To: <531047@nixpkgs.nixlore.dev>
+References: <531047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531047/commits/c9ab01d7e77b67167bcc36f00843e807b7d2c616
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: https://github.com/NixOS/nixpkgs/issues/529285
-Changelog: https://github.com/TabbyML/tabby/releases/tag/v0.32.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531047
-base-commit: b92da2f2657ac53385da92d40c5f0b0d13640507
+ pkgs/by-name/ta/tabby-agent/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tabby-agent/package.nix b/pkgs/by-name/ta/tabby-agent/package.nix
+index 380e93f36c17..ce4c71dde583 100644
+--- a/pkgs/by-name/ta/tabby-agent/package.nix
++++ b/pkgs/by-name/ta/tabby-agent/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   nix-update-script,
+   nodejs,
+-  pnpm_9,
++  pnpm_11,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   wrapGAppsHook3,
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     pnpmConfigHook
+-    pnpm_9
++    pnpm_11
+     wrapGAppsHook3
+   ];
+ 
+@@ -51,9 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+-    pnpm = pnpm_9;
+-    fetcherVersion = 3;
+-    hash = "sha256-xx45vudeW6OnUgyH0N+gQI5GPT8k5B4x0HdCvHF+f9A=";
++    pnpm = pnpm_11;
++    fetcherVersion = 4;
++    hash = "sha256-idEByCnQmqpnvni0RahZ7qEa0C/0zVPRFv0jaj3BcnM=";
+   };
+ 
+   passthru.updateScript = nix-update-script {
