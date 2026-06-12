@@ -1,27 +1,15 @@
-From: "MatthieuBarthel" <MatthieuBarthel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipqr: 1.3.0 -> 1.4.0
-Date: Fri, 12 Jun 2026 09:03:34 +0000
-Message-ID: <530988.c4689370208@nixpkgs.nixlore.dev>
-In-Reply-To: <530988@nixpkgs.nixlore.dev>
-References: <530988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melos: 7.8.1 -> 7.8.2
+Date: Fri, 12 Jun 2026 09:05:33 +0000
+Message-ID: <530993.merged.1781255133@nixpkgs.nixlore.dev>
+In-Reply-To: <530993@nixpkgs.nixlore.dev>
+References: <530993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530988#issuecomment-4689370208
-X-GitHub-Login: MatthieuBarthel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530993
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 530988`
-Commit: `2742edbf36f7554d8d50ee8b24aeb197cbee92ca`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clipqr
+Merged into master as ed48dbf7c67029f7b98637dd98b27a12f261d7ba.
