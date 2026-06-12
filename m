@@ -1,24 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alex Galvin" <alex.v.galvin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] bcachefs-tools: 1.38.2 -> 1.38.3
-Date: Fri, 12 Jun 2026 17:51:18 +0000
-Message-ID: <531096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bcachefs-tools: 1.38.2 -> 1.38.3
+Date: Fri, 12 Jun 2026 17:51:19 +0000
+Message-ID: <531096.patch.013399082d75@nixpkgs.nixlore.dev>
+In-Reply-To: <531096@nixpkgs.nixlore.dev>
+References: <531096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531096/commits/013399082d75df93f9369679a45d9c06c9d8bf95
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #518937.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3f846e0169178e89bf366a0e7f08e3407462941f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531096
-base-commit: 460266dc2e5ec193b25229b7e8ef7bfe053a83c9
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+index 9fc72267d488..faa4c82fbc70 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/package.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
+@@ -5,6 +5,7 @@
+   pkg-config,
+   libuuid,
+   libsodium,
++  libunwind,
+   keyutils,
+   kmod,
+   liburcu,
+@@ -29,18 +30,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bcachefs-tools";
+-  version = "1.38.2";
++  version = "1.38.3";
+ 
+   src = fetchFromGitHub {
+     owner = "koverstreet";
+     repo = "bcachefs-tools";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-zUrvqds6gkqZLV5BbwZDf+IsClNn8CwiC4VdAUO2CWY=";
++    hash = "sha256-DR/aGCfqXUOubVEVmeJYOiF71rMYRYq8k23EXqluh5k=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+-    hash = "sha256-vk5nI8CPYp9ux984yiFWRdOGWrabx/VWPNlgihuLCMM=";
++    hash = "sha256-aiLSgpK3wadrBvclrQrdCzCiSjLcxg58oeP6ijL+JbY=";
+   };
+ 
+   postPatch = ''
+@@ -66,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     keyutils
+     lz4
+     libsodium
++    libunwind
+     liburcu
+     libuuid
+     zstd
