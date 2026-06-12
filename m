@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rain-bittorrent: 2.3.0 -> 2.3.1
-Date: Fri, 12 Jun 2026 19:10:49 +0000
-Message-ID: <530730.r4488464708@nixpkgs.nixlore.dev>
-In-Reply-To: <530730@nixpkgs.nixlore.dev>
-References: <530730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alglib: 4.07.0 -> 4.08.0
+Date: Fri, 12 Jun 2026 19:11:03 +0000
+Message-ID: <531048.c4694445184@nixpkgs.nixlore.dev>
+In-Reply-To: <531048@nixpkgs.nixlore.dev>
+References: <531048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530730#pullrequestreview-4488464708
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531048#issuecomment-4694445184
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
