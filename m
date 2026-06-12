@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xournalpp: 1.3.4 -> 1.3.5
-Date: Fri, 12 Jun 2026 19:37:58 +0000
-Message-ID: <530982.merged.1781293078@nixpkgs.nixlore.dev>
-In-Reply-To: <530982@nixpkgs.nixlore.dev>
-References: <530982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asteval: 1.0.8 -> 1.0.9
+Date: Fri, 12 Jun 2026 19:38:33 +0000
+Message-ID: <531005.r4488650186@nixpkgs.nixlore.dev>
+In-Reply-To: <531005@nixpkgs.nixlore.dev>
+References: <531005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530982
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531005#pullrequestreview-4488650186
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52367d8eed2b86597594c837cc168646a9de6d66.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
