@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "refactoriel" <refactoriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-websearch: init at 1.2.7
-Date: Tue, 09 Jun 2026 00:50:20 +0000
-Message-ID: <499687.merged.1780966220@nixpkgs.nixlore.dev>
-In-Reply-To: <499687@nixpkgs.nixlore.dev>
-References: <499687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalk: init at 0.7.3
+Date: Fri, 12 Jun 2026 08:02:28 +0000
+Message-ID: <499562.c4688948766@nixpkgs.nixlore.dev>
+In-Reply-To: <499562@nixpkgs.nixlore.dev>
+References: <499562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499687
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499562#issuecomment-4688948766
+X-GitHub-Login: refactoriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b758e47d60cd2bfd34da8e30275e50a6fac70fb6.
+I see this check pending: https://github.com/NixOS/nixpkgs/pull/499562/checks?check_run_id=68872685396
+
+Can I do anything about it?
