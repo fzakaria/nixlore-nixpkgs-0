@@ -1,17 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/treefmt: use wrapper from `pkgs.treefmt`
-Date: Fri, 12 Jun 2026 16:36:41 +0000
-Message-ID: <530947.r4487343016@nixpkgs.nixlore.dev>
-In-Reply-To: <530947@nixpkgs.nixlore.dev>
-References: <530947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tabby-agent: migrate to pnpm 11 and fetcherVersion 4
+Date: Fri, 12 Jun 2026 16:39:36 +0000
+Message-ID: <531047.r4487449132@nixpkgs.nixlore.dev>
+In-Reply-To: <531047@nixpkgs.nixlore.dev>
+References: <531047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530947#pullrequestreview-4487343016
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531047#pullrequestreview-4487449132
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> depends on #530903
+Approved.
 
-merged
+Diff looks good, `tabby-agent --stdio` speaks JSON.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
