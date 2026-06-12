@@ -1,19 +1,44 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-update: 1.15.1 -> 1.16.0
-Date: Fri, 12 Jun 2026 01:10:20 +0000
-Message-ID: <530898.c4686442633@nixpkgs.nixlore.dev>
-In-Reply-To: <530898@nixpkgs.nixlore.dev>
-References: <530898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-vandelay: init at 1.0.2
+Date: Fri, 12 Jun 2026 01:13:25 +0000
+Message-ID: <530899.c4686455742@nixpkgs.nixlore.dev>
+In-Reply-To: <530899@nixpkgs.nixlore.dev>
+References: <530899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530898#issuecomment-4686442633
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530899#issuecomment-4686455742
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is going to trigger all the rate limits
+## `nixpkgs-review` result
 
-It's "capped at 1000 to not hammer the API on repos with huge release counts." And "[t]he cap can be changed with --github-releases-limit" (Mic92/nix-update#613)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
 
-So not as much of a concern as if it were uncapped, I think.
+Command: `nixpkgs-review pr 530899`
+Commit: [`fff0206f425043bab9cd4317c1ba9d0706b3f3fe`](https://github.com/NixOS/nixpkgs/commit/fff0206f425043bab9cd4317c1ba9d0706b3f3fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fff0206f425043bab9cd4317c1ba9d0706b3f3fe..pull/530899/head))
+Merge: [`a8c17b8052cd879bd68e52f6131e46fa8c7e55c7`](https://github.com/NixOS/nixpkgs/commit/a8c17b8052cd879bd68e52f6131e46fa8c7e55c7)
+
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/27387260105/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- stalwart-vandelay
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- stalwart-vandelay
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- stalwart-vandelay
