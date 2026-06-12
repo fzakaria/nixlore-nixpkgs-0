@@ -1,24 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/treefmt: use wrapper from `pkgs.treefmt`
-Date: Fri, 12 Jun 2026 18:11:44 +0000
-Message-ID: <530947.c4694007957@nixpkgs.nixlore.dev>
-In-Reply-To: <530947@nixpkgs.nixlore.dev>
-References: <530947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 26.6.2 -> 26.6.5
+Date: Fri, 12 Jun 2026 18:13:59 +0000
+Message-ID: <530933.r4488140163@nixpkgs.nixlore.dev>
+In-Reply-To: <530933@nixpkgs.nixlore.dev>
+References: <530933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530947#issuecomment-4694007957
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530933#pullrequestreview-4488140163
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Q: what was your methodology?
+Approved.
 
-since Treefmt-nix uses a shell wrapper, it was a matter of
-```sh
-bat `which treefmt`
-install -Dm644 /nix/store/path-to-treefmt.toml treefmt-reference.toml
-```
-and `lib.importTOML` in Nix repl for easier copypasting
-
-sadly, original `(import ./ci).fmt` did not expose the config in any way
+Reviewed-by: pbek <pbek@users.noreply.github.com>
