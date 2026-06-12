@@ -1,139 +1,30 @@
-From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Proxmox-LXC container fails to activate
-Date: Fri, 12 Jun 2026 10:35:33 +0000
-Message-ID: <529888.c4690300793@nixpkgs.nixlore.dev>
-In-Reply-To: <529888@nixpkgs.nixlore.dev>
-References: <529888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/facter: add debug reporting for generated config
+Date: Fri, 12 Jun 2026 11:59:26 +0000
+Message-ID: <530006.rc3403171465@nixpkgs.nixlore.dev>
+In-Reply-To: <530006.patch.12b1c7c2866f@nixpkgs.nixlore.dev>
+References: <530006@nixpkgs.nixlore.dev> <530006.patch.12b1c7c2866f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529888#issuecomment-4690300793
-X-GitHub-Login: Sciencentistguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530006#discussion_r3403171465
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related, I think: my /etc/pam.d is not being generated properly:
-```
-file chfn
-file chpasswd
-file chsh
-file groupadd
-file groupdel
-file groupmems
-file groupmod
-file login
-file other
-file passwd
-file runuser
-file runuser-l
-file sshd
-file su
-# Account management.
-account required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so # unix (order 11000)
+> diff --git a/nixos/modules/hardware/facter/debug.nix b/nixos/modules/hardware/facter/debug.nix
+> @@ -29,53 +29,65 @@
+> [...]
+> +          nvd diff \
+> +            ${config.system.build.noFacter.config.system.build.toplevel} \
+> +            ${config.system.build.toplevel} \
+> +            "$@"
+> +        '';
+> +      };
+>  
+> -    nvd = pkgs.writeShellApplication {
 
-# Authentication management.
-auth sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_rootok.so # rootok (order 10200)
-auth required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_faillock.so # faillock (order 10400)
-auth sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so likeauth try_first_pass # unix (order 11700)
-auth required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_deny.so # deny (order 12500)
+I would say `nvd` is still valuable to keep. Its captures derivation level diff which has different guarantees.
 
-# Password management.
-password sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so nullok yescrypt # unix (order 10200)
-
-# Session management.
-session required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_env.so conffile=/etc/pam/environment readenv=0 # env (order 10100)
-session required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so # unix (order 10200)
-session optional /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_xauth.so systemuser=99 xauthpath=/nix/store/mlgwzp7y6nmxryn806l7jadpz71pwj9z-xauth-1.1.5/bin/xauth # xauth (order 12100)
-file sudo
-# Account management.
-account required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so # unix (order 11000)
-
-# Authentication management.
-auth sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so likeauth try_first_pass # unix (order 11700)
-auth required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_deny.so # deny (order 12500)
-
-# Password management.
-password sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so nullok yescrypt # unix (order 10200)
-
-# Session management.
-session required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_env.so conffile=/etc/pam/environment readenv=0 # env (order 10100)
-session required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so # unix (order 10200)
-file systemd-user
-# Account management.
-account required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so # unix (order 11000)
-
-# Authentication management.
-auth sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so likeauth try_first_pass # unix (order 11700)
-auth required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_deny.so # deny (order 12500)
-
-# Password management.
-password sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so nullok yescrypt # unix (order 10200)
-
-# Session management.
-session required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_env.so conffile=/etc/pam/environment readenv=0 # env (order 10100)
-session required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so # unix (order 10200)
-session optional /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_loginuid.so # loginuid (order 10300)
-session optional /nix/store/a8avqfxd649rfgfpqldja6v38ljb8fj5-systemd-260.1/lib/security/pam_systemd.so # systemd (order 12000)
-file useradd
-# Account management.
-account required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so # unix (order 11000)
-
-# Authentication management.
-auth sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_rootok.so # rootok (order 10200)
-auth sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so likeauth try_first_pass # unix (order 11700)
-auth required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_deny.so # deny (order 12500)
-
-# Password management.
-password sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so nullok yescrypt # unix (order 10200)
-
-# Session management.
-session required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_env.so conffile=/etc/pam/environment readenv=0 # env (order 10100)
-session required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so # unix (order 10200)
-file userdel
-# Account management.
-account required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so # unix (order 11000)
-
-# Authentication management.
-auth sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_rootok.so # rootok (order 10200)
-auth sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so likeauth try_first_pass # unix (order 11700)
-auth required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_deny.so # deny (order 12500)
-
-# Password management.
-password sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so nullok yescrypt # unix (order 10200)
-
-# Session management.
-session required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_env.so conffile=/etc/pam/environment readenv=0 # env (order 10100)
-session required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so # unix (order 10200)
-file usermod
-# Account management.
-account required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so # unix (order 11000)
-
-# Authentication management.
-auth sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_rootok.so # rootok (order 10200)
-auth sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so likeauth try_first_pass # unix (order 11700)
-auth required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_deny.so # deny (order 12500)
-
-# Password management.
-password sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so nullok yescrypt # unix (order 10200)
-
-# Session management.
-session required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_env.so conffile=/etc/pam/environment readenv=0 # env (order 10100)
-session required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so # unix (order 10200)
-file vlock
-# Account management.
-account required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so # unix (order 11000)
-
-# Authentication management.
-auth sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so likeauth try_first_pass # unix (order 11700)
-auth required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_deny.so # deny (order 12500)
-
-# Password management.
-password sufficient /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so nullok yescrypt # unix (order 10200)
-
-# Session management.
-session required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_env.so conffile=/etc/pam/environment readenv=0 # env (order 10100)
-session required /nix/store/6rkgcwb98qy9ik9yvxa0kf0zzz9fj9dv-linux-pam-1.7.1/lib/security/pam_unix.so # unix (order 10200)
-```
-`/etc/fstab` is also empty, so this feels like a problem with /etc in general
-
-I think the only reason I am able to log in is because i'm using tailscale ssh, which doesn't use pam.
+nix-diff shows emited option definitions; *But* only given that everyone strictly used `mkFacterAssignment` 
+If someone forgot to use it nix-diff would not capture that. nvd would still catch it, even though it might be not trivially readable. Also there might be a benefit in observing store-paths. Which are not observable from nix-diff
