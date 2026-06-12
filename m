@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-rpxy: 0.12.0 -> 0.13.0
-Date: Fri, 12 Jun 2026 21:01:17 +0000
-Message-ID: <530965.c4695432210@nixpkgs.nixlore.dev>
-In-Reply-To: <530965@nixpkgs.nixlore.dev>
-References: <530965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noctalia: init at 4.7.7-unstable-2026-06-11
+Date: Fri, 12 Jun 2026 21:01:36 +0000
+Message-ID: <530804.rc3406222190@nixpkgs.nixlore.dev>
+In-Reply-To: <530804.patch.16382d1eab98@nixpkgs.nixlore.dev>
+References: <530804@nixpkgs.nixlore.dev> <530804.patch.16382d1eab98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530965#issuecomment-4695432210
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530804#discussion_r3406222190
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpteb wants to merge this PR.
+> diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +    libxml2
+> +  ];
+> +
+> +  mesonBuildType = "release";
+> +
+> +  ninjaFlags = [ "-v" ];
+> +
+> +  meta = with lib; {
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: jpteb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jpteb is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Remove `with lib;`
