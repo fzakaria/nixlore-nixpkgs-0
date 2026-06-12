@@ -1,50 +1,51 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scarlett2: 0-unstable-2024-04-06 -> 1.0
-Date: Fri, 12 Jun 2026 14:15:00 +0000
-Message-ID: <531046.patch.05c9e1b26d6e@nixpkgs.nixlore.dev>
-In-Reply-To: <531046@nixpkgs.nixlore.dev>
-References: <531046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode-remote.remote-ssh: 0.123.0 -> 0.124.0
+Date: Fri, 12 Jun 2026 14:17:11 +0000
+Message-ID: <530823.c4692099258@nixpkgs.nixlore.dev>
+In-Reply-To: <530823@nixpkgs.nixlore.dev>
+References: <530823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531046/commits/05c9e1b26d6e379b9db614d9cec19ec308be8be2
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530823#issuecomment-4692099258
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scarlett2/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sc/scarlett2/package.nix b/pkgs/by-name/sc/scarlett2/package.nix
-index 30eb6364b48c..65cb1c88139d 100644
---- a/pkgs/by-name/sc/scarlett2/package.nix
-+++ b/pkgs/by-name/sc/scarlett2/package.nix
-@@ -13,8 +13,8 @@ let
-   firmwareSrc = fetchFromGitHub {
-     owner = "geoffreybennett";
-     repo = "scarlett2-firmware";
--    rev = "f628dfb4d2e874b2078dbb43e8c1d59dd6553dd1";
--    hash = "sha256-s61eyS47SuIbK9KR59XxHpybvl9tHFWPLkpHmdqwO24=";
-+    rev = "a81d62812903cddde15f6d84d07152802cab10b2";
-+    hash = "sha256-r1Wj9cq8+HwXOrC5OIsC8D0XuN8WpqvZPdPWAH1Ohfs=";
-   };
- 
- in
-@@ -22,13 +22,13 @@ stdenv.mkDerivation {
- 
-   pname = "scarlett2";
- 
--  version = "0-unstable-2024-04-06";
-+  version = "1.0";
- 
-   src = fetchFromGitHub {
-     owner = "geoffreybennett";
-     repo = "scarlett2";
--    rev = "1c262bcac11bceb6da8334b8f5b56d3c9331bfc8";
--    hash = "sha256-yhmXVfys300NwZ8UJ7WvOyNkGP3OkIVoRaToF+SenQA=";
-+    rev = "1.0";
-+    hash = "sha256-GfWfIOQfH5SoBdExIT1p/OHXJG2pwzTW/RS8Rs4QSGQ=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 530823`
+Commit: [`af1883ed43e35d3f934d76976f0957aa38364daf`](https://github.com/NixOS/nixpkgs/commit/af1883ed43e35d3f934d76976f0957aa38364daf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/af1883ed43e35d3f934d76976f0957aa38364daf..pull/530823/head))
+Merge: [`062290977c267d94b3e9e4e65a9f01fecbb33a47`](https://github.com/NixOS/nixpkgs/commit/062290977c267d94b3e9e4e65a9f01fecbb33a47)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/27420519410/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.ms-vscode-remote.remote-ssh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.ms-vscode-remote.remote-ssh
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.ms-vscode-remote.remote-ssh
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.ms-vscode-remote.remote-ssh
