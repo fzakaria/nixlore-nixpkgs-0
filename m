@@ -1,45 +1,19 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "LuckShiba" <LuckShiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zfs: remove patch
-Date: Fri, 12 Jun 2026 02:35:42 +0000
-Message-ID: <530908.patch.e99eb6d14515@nixpkgs.nixlore.dev>
-In-Reply-To: <530908@nixpkgs.nixlore.dev>
-References: <530908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: fix hardware-accelerated and DMABUF screen sharing
+Date: Fri, 12 Jun 2026 02:40:04 +0000
+Message-ID: <530836.c4686835546@nixpkgs.nixlore.dev>
+In-Reply-To: <530836@nixpkgs.nixlore.dev>
+References: <530836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530908/commits/e99eb6d145151539d4117ef1449997a934c657af
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530836#issuecomment-4686835546
+X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-included in 2.3.8 and 2.4.3
----
- pkgs/os-specific/linux/zfs/generic.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+> unfortunately i don't think these changes work for me on my AMD gpu. all i did was use the discord package from this branch in place of discord in my dotfiles. am i missing anything?
+> 
+> i am running niri as well
 
-diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
-index 1dc98829da38..ea017985f78e 100644
---- a/pkgs/os-specific/linux/zfs/generic.nix
-+++ b/pkgs/os-specific/linux/zfs/generic.nix
-@@ -4,7 +4,6 @@ let
-       lib,
-       stdenv,
-       fetchFromGitHub,
--      fetchpatch2,
-       autoreconfHook269,
-       util-linux,
-       nukeReferences,
-@@ -100,12 +99,7 @@ let
-         inherit rev hash;
-       };
- 
--      patches =
--        extraPatches
--        ++ lib.optional (kernel != null && lib.versionOlder kernel.version "5.14") (fetchpatch2 {
--          url = "https://github.com/openzfs/zfs/commit/58c8dc5f6926eb96903a3f38b141e8998ef9261b.patch?full_index=1";
--          hash = "sha256-eYkMhHsHBA9MKXnB/GuHpuv44g1SCGV5Or0InPBeNkU=";
--        });
-+      patches = extraPatches;
- 
-       postPatch =
-         optionalString buildKernel ''
+@muni-corn, the only thing you should need is `hardware.graphics.enable` and the necessary drivers in `extraPackages` (but in AMD's case, it should already be in mesa). Unfortunately, I don't have an AMD GPU device to be able to test what else could be needed, so you'd have to check the logs in `.config/discord/logs/discord-webrtc_0`. If you want help in trying to figure it out, feel free to ping me on niri's Discord or Matrix rooms :)
