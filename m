@@ -1,32 +1,24 @@
-From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] whichllm: fix description
-Date: Fri, 12 Jun 2026 14:07:51 +0000
-Message-ID: <531043.patch.089c4eae1c6d@nixpkgs.nixlore.dev>
-In-Reply-To: <531043@nixpkgs.nixlore.dev>
-References: <531043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbox: 1.4.7 -> 1.4.8
+Date: Fri, 12 Jun 2026 14:08:03 +0000
+Message-ID: <530973.c4692027778@nixpkgs.nixlore.dev>
+In-Reply-To: <530973@nixpkgs.nixlore.dev>
+References: <530973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531043/commits/089c4eae1c6dcd7df6d123d143592b29eb69cf6d
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530973#issuecomment-4692027778
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 12681f52ad4bfc67a18ba618f758b5e40cb4c827)
----
- pkgs/by-name/wh/whichllm/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/wh/whichllm/package.nix b/pkgs/by-name/wh/whichllm/package.nix
-index 46649e8066db..79fd5f198c5c 100644
---- a/pkgs/by-name/wh/whichllm/package.nix
-+++ b/pkgs/by-name/wh/whichllm/package.nix
-@@ -45,7 +45,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   pythonImportsCheck = [ "whichllm" ];
- 
-   meta = {
--    description = "Find the local LLM that actually runs and performs best on your hardware. Ranked by real, recency-aware benchmarks, not parameter count. One command, run it instantly";
-+    description = "Find the local LLM that actually runs and performs best on your hardware";
-     homepage = "https://github.com/Andyyyy64/whichllm";
-     changelog = "https://github.com/Andyyyy64/whichllm/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-530973-to-release-26.05 origin/release-26.05
+cd .worktree/backport-530973-to-release-26.05
+git switch --create backport-530973-to-release-26.05
+git cherry-pick -x 5287b701a378aa6235490d8f9e374a5e4b19baf3
+```
