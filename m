@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.193 -> 0.0.201
-Date: Fri, 12 Jun 2026 15:13:22 +0000
-Message-ID: <531020.merged.1781277202@nixpkgs.nixlore.dev>
-In-Reply-To: <531020@nixpkgs.nixlore.dev>
-References: <531020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zfs_2_3: 2.3.7 -> 2.3.8, zfs_2_4: 2.4.2 -> 2.4.3
+Date: Fri, 12 Jun 2026 15:15:21 +0000
+Message-ID: <530908.merged.1781277321@nixpkgs.nixlore.dev>
+In-Reply-To: <530908@nixpkgs.nixlore.dev>
+References: <530908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531020
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530908
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b938aff87b85305bea8f49031541606bade1104.
+Merged into master as 7085145e0895b762ffb9709b907eb02aec3abc94.
