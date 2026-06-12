@@ -1,17 +1,29 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio-module-xrdp: fix typo
-Date: Fri, 12 Jun 2026 13:28:20 +0000
-Message-ID: <530920.r4486024059@nixpkgs.nixlore.dev>
-In-Reply-To: <530920@nixpkgs.nixlore.dev>
-References: <530920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taler-waller-core: clean up nodeSources
+Date: Fri, 12 Jun 2026 13:28:23 +0000
+Message-ID: <531025.c4691699590@nixpkgs.nixlore.dev>
+In-Reply-To: <531025@nixpkgs.nixlore.dev>
+References: <531025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530920#pullrequestreview-4486024059
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531025#issuecomment-4691699590
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@eljamm wants to merge this PR.
 
-Reviewed-by: lucasew <lucasew@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
