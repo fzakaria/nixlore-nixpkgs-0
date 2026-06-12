@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazysql: 0.5.3 -> 0.5.4
-Date: Fri, 12 Jun 2026 17:02:59 +0000
-Message-ID: <531084.patch.e5ea3b74dae7@nixpkgs.nixlore.dev>
-In-Reply-To: <531084@nixpkgs.nixlore.dev>
-References: <531084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] {ungoogled-,}chromium,chromedriver: 149.0.7827.102 -> 149.0.7827.114
+Date: Fri, 12 Jun 2026 17:03:46 +0000
+Message-ID: <531085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531084/commits/e5ea3b74dae7bc9e45b15915c4d7f16437df187f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531085
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lazysql/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #531054.
 
-diff --git a/pkgs/by-name/la/lazysql/package.nix b/pkgs/by-name/la/lazysql/package.nix
-index bda9fa1ae2a2..7ccbcaf947dd 100644
---- a/pkgs/by-name/la/lazysql/package.nix
-+++ b/pkgs/by-name/la/lazysql/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "lazysql";
--  version = "0.5.3";
-+  version = "0.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "jorgerojas26";
-     repo = "lazysql";
-     rev = "v${version}";
--    hash = "sha256-XjBEbaNxdKnfheTeb0wPkqzYMs62TDJ6ZrUmvfxzdew=";
-+    hash = "sha256-srQyUQM7lvJD5SLLX9tr3x8U2/sv/fIrspUgSPbnsac=";
-   };
- 
-   vendorHash = "sha256-FbAt/HsjoxqAKWQqqWN2xuyyTG2Ic4DcyEU4O0rjpQE=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531085
+base-commit: 460266dc2e5ec193b25229b7e8ef7bfe053a83c9
