@@ -1,30 +1,51 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] tabby-agent: adopt
-Date: Fri, 12 Jun 2026 14:21:25 +0000
-Message-ID: <531047.patch.d9f2553da8dc@nixpkgs.nixlore.dev>
-In-Reply-To: <531047@nixpkgs.nixlore.dev>
-References: <531047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 3.86.2 -> 3.89.2
+Date: Fri, 12 Jun 2026 14:21:56 +0000
+Message-ID: <530741.c4692138955@nixpkgs.nixlore.dev>
+In-Reply-To: <530741@nixpkgs.nixlore.dev>
+References: <530741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531047/commits/d9f2553da8dc567f0ca9593199e41c31eef84565
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530741#issuecomment-4692138955
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tabby-agent/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tabby-agent/package.nix b/pkgs/by-name/ta/tabby-agent/package.nix
-index 38cebb8dfbac..f53f6d877d11 100644
---- a/pkgs/by-name/ta/tabby-agent/package.nix
-+++ b/pkgs/by-name/ta/tabby-agent/package.nix
-@@ -69,6 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Language server used to communicate with Tabby server";
-     mainProgram = "tabby-agent";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.skohtv ];
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 530741`
+Commit: [`1ae517acfc59acc4ee7acf601508734dac9cbc44`](https://github.com/NixOS/nixpkgs/commit/1ae517acfc59acc4ee7acf601508734dac9cbc44) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1ae517acfc59acc4ee7acf601508734dac9cbc44..pull/530741/head))
+Merge: [`cc6f10fc2b046ee11dabadaedfd72fd903a739e0`](https://github.com/NixOS/nixpkgs/commit/cc6f10fc2b046ee11dabadaedfd72fd903a739e0)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/27420547341/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
