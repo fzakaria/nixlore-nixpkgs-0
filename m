@@ -1,17 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kip: init at 0.15.0
-Date: Fri, 12 Jun 2026 09:08:28 +0000
-Message-ID: <530983.r4484074849@nixpkgs.nixlore.dev>
-In-Reply-To: <530983@nixpkgs.nixlore.dev>
-References: <530983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.mace-torch: init at 0.3.16
+Date: Fri, 12 Jun 2026 09:10:15 +0000
+Message-ID: <530757.rc3402059292@nixpkgs.nixlore.dev>
+In-Reply-To: <530757@nixpkgs.nixlore.dev>
+References: <530757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530983#pullrequestreview-4484074849
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530757#discussion_r3402059292
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/matscipy/ase-filters-compat.patch b/pkgs/development/python-modules/matscipy/ase-filters-compat.patch
+> @@ -0,0 +1,295 @@
+> +diff --git a/matscipy/calculators/fitting.py b/matscipy/calculators/fitting.py
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+@GaetanLepage is this upstreamable ?
