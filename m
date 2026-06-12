@@ -1,10 +1,12 @@
-From: "yilisharcs" <yilisharcs@users.noreply.github.com>
+From: "yilisharcs" <yilisharcs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lua5_5: add readline support on linux
-Date: Fri, 12 Jun 2026 02:53:39 +0000
-Message-ID: <530910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lua5_5: add readline support on linux
+Date: Fri, 12 Jun 2026 02:53:40 +0000
+Message-ID: <530910.patch.e201345dc45e@nixpkgs.nixlore.dev>
+In-Reply-To: <530910@nixpkgs.nixlore.dev>
+References: <530910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530910/commits/e201345dc45ea7ba3a59dd528347016e58f7cd57
 X-GitHub-Login: yilisharcs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,22 @@ Content-Transfer-Encoding: 8bit
 5.5 uses dlopen for readline, not DT_NEEDED. add it back in postFixup
 
 Assisted-by: opencode <google/gemini-3-flash-preview>
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/530910
-base-commit: 2ff3dd5224af83dc570bfe5394924f4ae8aa6894
+ pkgs/development/interpreters/lua-5/interpreter.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
+index c4fc149074ee..00d59151f59e 100644
+--- a/pkgs/development/interpreters/lua-5/interpreter.nix
++++ b/pkgs/development/interpreters/lua-5/interpreter.nix
+@@ -188,6 +188,10 @@ stdenv.mkDerivation (
+       mv $out/share/doc/lua $out/share/doc/lua-${finalAttrs.version}
+     '';
+ 
++    postFixup = lib.optionalString (stdenv.hostPlatform.isLinux && luaversion == "5.5" && !staticOnly) ''
++      patchelf --add-rpath "${readline}/lib" "$out/bin/lua"
++    '';
++
+     # copied from python
+     passthru =
+       let
