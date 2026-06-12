@@ -1,15 +1,29 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 149.0.7827.53-1 -> 149.0.7827.102-1
-Date: Fri, 12 Jun 2026 10:44:45 +0000
-Message-ID: <531007.merged.1781261085@nixpkgs.nixlore.dev>
-In-Reply-To: <531007@nixpkgs.nixlore.dev>
-References: <531007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.aeneas: init at 2026.06.12
+Date: Fri, 12 Jun 2026 10:45:14 +0000
+Message-ID: <530999.rc3402712341@nixpkgs.nixlore.dev>
+In-Reply-To: <530999.patch.ce4a299968e0@nixpkgs.nixlore.dev>
+References: <530999@nixpkgs.nixlore.dev> <530999.patch.ce4a299968e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531007
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530999#discussion_r3402712341
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6e8efb08125b6a7728a5d96684e9483fe5ad417b.
+> diff --git a/pkgs/development/ocaml-modules/aeneas/default.nix b/pkgs/development/ocaml-modules/aeneas/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  nix-update-script,
+> +}:
+> +
+> +buildDunePackage (finalAttrs: {
+> +  pname = "aeneas";
+> +  version = "2026.06.12";
+> +  __structuredAttrs = true;
+
+i think for structured attrs it may be better to enable directly on ocaml build support files
+
+did you add this because of the new CI requirement?
