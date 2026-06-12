@@ -1,34 +1,50 @@
 From: "Reynald Affeldt" <reynald.affeldt@aist.go.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rocqPackages.mathcomp-analysis: update dependencies
-Date: Fri, 12 Jun 2026 08:45:18 +0000
-Message-ID: <530989.patch.8e376c4fbecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocqPackages.mathcomp-analysis: change how to specify dependencies
+Date: Fri, 12 Jun 2026 08:45:19 +0000
+Message-ID: <530989.patch.da9109b99c89@nixpkgs.nixlore.dev>
 In-Reply-To: <530989@nixpkgs.nixlore.dev>
 References: <530989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530989/commits/8e376c4fbecc60bac12f89dbdfb8bca869bb6100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530989/commits/da9109b99c89b9928c6bf994eff41c93e4b69be2
 X-GitHub-Login: affeldt-aist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/mathcomp-analysis/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/coq-modules/mathcomp-analysis/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/coq-modules/mathcomp-analysis/default.nix b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
-index 0df390b8a9ee..3b366df94276 100644
+index 3b366df94276..be83ed4778a9 100644
 --- a/pkgs/development/coq-modules/mathcomp-analysis/default.nix
 +++ b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
-@@ -84,7 +84,10 @@ let
+@@ -4,6 +4,7 @@
+   mathcomp,
+   mathcomp-finmap,
+   mathcomp-bigenough,
++  mathcomp-real-closed,
+   hierarchy-builder,
+   stdlib,
+   single ? false,
+@@ -84,10 +85,7 @@ let
      "classical" = [ ];
      "reals" = [ "classical" ];
      "experimental-reals" = [ "reals" ];
--    "analysis" = [ "reals" ];
-+    "analysis" = [
-+      "reals"
-+      "real-closed"
-+    ];
+-    "analysis" = [
+-      "reals"
+-      "real-closed"
+-    ];
++    "analysis" = [ "reals" ];
      "reals-stdlib" = [ "reals" ];
      "analysis-stdlib" = [
        "analysis"
+@@ -107,6 +105,7 @@ let
+       analysis-deps = [
+         mathcomp.field
+         mathcomp-bigenough
++        mathcomp-real-closed
+       ];
+       intra-deps = lib.optionals (package != "single") (map mathcomp_ packages.${package});
+       pkgpath = lib.switch package [
