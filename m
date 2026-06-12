@@ -1,15 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] {ungoogled-,}chromium,chromedriver: 149.0.7827.102 -> 149.0.7827.114
-Date: Fri, 12 Jun 2026 22:03:52 +0000
-Message-ID: <531085.merged.1781301832@nixpkgs.nixlore.dev>
-In-Reply-To: <531085@nixpkgs.nixlore.dev>
-References: <531085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thokr: adopt
+Date: Fri, 12 Jun 2026 22:06:19 +0000
+Message-ID: <531168.c4695811458@nixpkgs.nixlore.dev>
+In-Reply-To: <531168@nixpkgs.nixlore.dev>
+References: <531168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531085
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531168#issuecomment-4695811458
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 0c21b4cd8a6b561283f8ae412c7e795f51e753fa.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531168`
+Commit: `08c7e40155f8de829b5a58df01a09bad312ab404`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- thokr
