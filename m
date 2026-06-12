@@ -1,19 +1,52 @@
-From: "wariuccio" <wariuccio@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_papra_26.4.0_=E2=86=92_26.5.0?=
-Date: Fri, 12 Jun 2026 12:33:47 +0000
-Message-ID: <530865.c4691294574@nixpkgs.nixlore.dev>
-In-Reply-To: <530865@nixpkgs.nixlore.dev>
-References: <530865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taler-waller-core: clean up nodeSources
+Date: Fri, 12 Jun 2026 12:35:27 +0000
+Message-ID: <531025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530865#issuecomment-4691294574
-X-GitHub-Login: wariuccio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531025
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I spent some time looking into this but with limited success so far. I discovered that the issue with `sharp`/`node-addon-api` got introduced between 26.4.0 (version on nixpkgs) and 26.4.2. Broken diff here https://github.com/NixOS/nixpkgs/compare/master...wariuccio:nixpkgs:papra-26.4.2
+- [x] Depends on https://github.com/NixOS/nixpkgs/pull/528786.
 
-That might allow us to address this issue separately from the pnpm upgrade to v11. I'm going to keep having a look but I am not very familiar with pnpm so any help is appreciated.
+This reverts a workaround that was added in https://github.com/NixOS/nixpkgs/pull/514575 to fix build, it's unnecessary since https://github.com/NixOS/nixpkgs/pull/528786/changes/eaad2d4d3c0835d8e2838455bcf51645bbfabb11
 
-By the way @MiniHarinn any idea why https://github.com/NixOS/nixpkgs/pull/507696/changes#diff-bc9bb7ef22534ad63277945fab454f93390891f103e5ca8f6c98d6fd447e3786R96 didn't notify us of 26.4.1 and 26.4.2?
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531025
+base-commit: 49a4bd0573c376468dd7996ddb6f9fa31d8c4d97
