@@ -1,32 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifcopenshell,python3Packages.ifcopenshell: 0.8.3 -> 0.9.0 and split package in 2
-Date: Fri, 12 Jun 2026 17:02:43 +0000
-Message-ID: <531034.c4693433998@nixpkgs.nixlore.dev>
-In-Reply-To: <531034@nixpkgs.nixlore.dev>
-References: <531034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {ungoogled-,}chromium,chromedriver: 149.0.7827.102 -> 149.0.7827.114
+Date: Fri, 12 Jun 2026 17:03:02 +0000
+Message-ID: <531054.merged.1781283782@nixpkgs.nixlore.dev>
+In-Reply-To: <531054@nixpkgs.nixlore.dev>
+References: <531054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531034#issuecomment-4693433998
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531054
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 531034`
-Commit: `930bd1daa90f83788100a82310e3a5e340b89348`
-
----
-### `x86_64-linux`
-
-  :x: 6 packages failed to build:
-
-- freecad
-- ifcopenshell
-- py3dtiles (python313Packages.py3dtiles)
-- python313Packages.ifcopenshell
-- python314Packages.ifcopenshell
-- python314Packages.py3dtiles
+Merged into master as 4220f10089f3b67f3b3fb2277cd07797ae47bc40.
