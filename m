@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdotool: 3.20211022.1 -> 4.20260303.1 and adopt package
-Date: Fri, 12 Jun 2026 01:03:00 +0000
-Message-ID: <530193.merged.1781226180@nixpkgs.nixlore.dev>
-In-Reply-To: <530193@nixpkgs.nixlore.dev>
-References: <530193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yamlfmt: add nick-linux to maintainers
+Date: Fri, 12 Jun 2026 01:04:39 +0000
+Message-ID: <530166.merged.1781226279@nixpkgs.nixlore.dev>
+In-Reply-To: <530166@nixpkgs.nixlore.dev>
+References: <530166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530166
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7f1c347e7fb49b3b62c8b5650ecdab7f01c8ceb.
+Merged into master as f92563f8c7f6da85bc81abb8a77b884c74a69248.
