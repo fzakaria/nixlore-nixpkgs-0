@@ -1,51 +1,15 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: 0.0.48 -> 0.0.49
-Date: Fri, 12 Jun 2026 08:23:58 +0000
-Message-ID: <530979.patch.1ed537fbefcb@nixpkgs.nixlore.dev>
-In-Reply-To: <530979@nixpkgs.nixlore.dev>
-References: <530979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages: Frameworks 6.26 -> 6.27
+Date: Fri, 12 Jun 2026 08:24:15 +0000
+Message-ID: <530976.merged.1781252655@nixpkgs.nixlore.dev>
+In-Reply-To: <530976@nixpkgs.nixlore.dev>
+References: <530976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530979/commits/1ed537fbefcb216dac074e0d8247ca5be0b36ba7
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530976
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.49
-Diff: https://github.com/astral-sh/ty/compare/0.0.48...0.0.49
----
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 82e02009fd91..41db756b4492 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -17,7 +17,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.48";
-+  version = "0.0.49";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-DNVuve6aX/om6NmiGL2GhrAKIL759VsIv8tAPxnyLCE=";
-+    hash = "sha256-IKeoskueujGYFjhUd3V7iwKwZjFZqG3OYfe36S6J2aw=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-mBps5HM1ELSn77++RASpCUrUE1bgLnI4PKAhkBAMF+4=";
-+  cargoHash = "sha256-y1sKf+KXya/K+WUiIE357U6DXh/d+AQgj0SQIi1gpUw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = [ rust-jemalloc-sys ];
+Merged into master as 6c03813f476b1f7a5cce4e5905dcb0387acd2274.
