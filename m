@@ -1,17 +1,39 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openssl_4_0: 4.0.0 -> 4.0.1; openssl_3_5: 3.5.6 -> 3.5.7; openssl_3: 3.0.20 -> 3.0.21
-Date: Fri, 12 Jun 2026 07:45:04 +0000
-Message-ID: <530955.c4688794490@nixpkgs.nixlore.dev>
-In-Reply-To: <530955@nixpkgs.nixlore.dev>
-References: <530955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.mypy-boto3-*: updates
+Date: Fri, 12 Jun 2026 07:45:52 +0000
+Message-ID: <530958.c4688802960@nixpkgs.nixlore.dev>
+In-Reply-To: <530958@nixpkgs.nixlore.dev>
+References: <530958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530955#issuecomment-4688794490
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530958#issuecomment-4688802960
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You might want to separate 3.6 from the others which can go directly to `master`/`release-*`. The difference will be weeks of time.
+## `nixpkgs-review` result
 
-Done -> https://github.com/NixOS/nixpkgs/pull/530964
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530958`
+Commit: `1b9aa403020cc5a52203f830c7fc8f42689f6f16`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- aws-sam-cli
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-eks
+- python313Packages.mypy-boto3-healthlake
+- python313Packages.mypy-boto3-neptune
+- python313Packages.mypy-boto3-omics
+- python313Packages.mypy-boto3-support
+- python314Packages.boto3-stubs
+- python314Packages.mypy-boto3-eks
+- python314Packages.mypy-boto3-healthlake
+- python314Packages.mypy-boto3-neptune
+- python314Packages.mypy-boto3-omics
+- python314Packages.mypy-boto3-support
