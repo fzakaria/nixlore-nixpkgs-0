@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages: fix sources order
-Date: Fri, 12 Jun 2026 08:40:02 +0000
-Message-ID: <530984.merged.1781253602@nixpkgs.nixlore.dev>
-In-Reply-To: <530984@nixpkgs.nixlore.dev>
-References: <530984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgrest: 14.12 -> 14.13
+Date: Fri, 12 Jun 2026 08:40:42 +0000
+Message-ID: <530981.merged.1781253642@nixpkgs.nixlore.dev>
+In-Reply-To: <530981@nixpkgs.nixlore.dev>
+References: <530981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530984
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530981
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d19041b2e93a36b42cf82e0d2955ed3772d3965d.
+Merged into master as 3299d9d97a88c78f24b534c3fe6b756efe2fdc3b.
