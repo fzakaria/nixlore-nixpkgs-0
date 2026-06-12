@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] highlight: migrate to by-name, use finalAttrs
-Date: Fri, 12 Jun 2026 19:23:26 +0000
-Message-ID: <531052.r4488533847@nixpkgs.nixlore.dev>
-In-Reply-To: <531052@nixpkgs.nixlore.dev>
-References: <531052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bdffont: 0.0.37 -> 0.0.39
+Date: Fri, 12 Jun 2026 19:23:39 +0000
+Message-ID: <530873.r4488534987@nixpkgs.nixlore.dev>
+In-Reply-To: <530873@nixpkgs.nixlore.dev>
+References: <530873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531052#pullrequestreview-4488533847
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530873#pullrequestreview-4488534987
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
