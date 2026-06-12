@@ -1,17 +1,33 @@
-From: "axis-esto" <axis-esto@users.noreply.github.com>
+From: "PadowYT2" <PadowYT2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pterodactyl-panel: init at 1.15.1, pterodactyl-wings: init at 1.13.3, nixos/pterodactyl-{panel, wings}: init
-Date: Mon, 08 Jun 2026 09:08:50 +0000
-Message-ID: <456521.r4447965606@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jun 2026 13:32:12 +0000
+Message-ID: <456521.c4691730491@nixpkgs.nixlore.dev>
 In-Reply-To: <456521@nixpkgs.nixlore.dev>
 References: <456521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#pullrequestreview-4447965606
-X-GitHub-Login: axis-esto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#issuecomment-4691730491
+X-GitHub-Login: PadowYT2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: axis-esto <axis-esto@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456521`
+Commit: `bac727284ec39189e9c773412a2cac8fe1187f62`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- pterodactyl-panel
+- pterodactyl-wings
