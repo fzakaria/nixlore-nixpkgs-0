@@ -1,15 +1,46 @@
-From: "KiKoS0" <KiKoS0@users.noreply.github.com>
+From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inngest: init at 1.34.0
-Date: Wed, 10 Jun 2026 13:55:25 +0000
-Message-ID: <513849.c4670996188@nixpkgs.nixlore.dev>
-In-Reply-To: <513849@nixpkgs.nixlore.dev>
-References: <513849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: fix on darwin aarch64
+Date: Fri, 12 Jun 2026 02:51:15 +0000
+Message-ID: <513735.rc3400346509@nixpkgs.nixlore.dev>
+In-Reply-To: <513735.rc3379274324@nixpkgs.nixlore.dev>
+References: <513735@nixpkgs.nixlore.dev> <513735.rc3379274324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513849#issuecomment-4670996188
-X-GitHub-Login: KiKoS0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513735#discussion_r3400346509
+X-GitHub-Login: dzmitry-lahoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've ran the update script to update to 1.31.0 instead of 1.19.2
+> diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+
+it feels using existing `cudaSupport` as I did is more correct?
+
+
+
+> cudaSupport ? config.cudaSupport,
+
+```
+  supportedSystems ? [
+    "x86_64-linux"
+    "aarch64-linux"
+  ],
+  # Attributes passed to nixpkgs.
+  nixpkgsArgs ? {
+    config = {
+      allowAliases = false;
+      allowUnfree = true;
+      cudaSupport = true;
+      inHydra = true;
+    };
+
+    __allowFileset = false;
+  };
+```
+
+```
+  magma-hip = magma.override {
+    cudaSupport = false;
+    rocmSupport = true;
+  };
+```
