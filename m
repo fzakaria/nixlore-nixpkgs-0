@@ -1,23 +1,55 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgpu-native: 27.0.4.0 -> 29.0.0.0
-Date: Fri, 12 Jun 2026 07:09:57 +0000
-Message-ID: <530500.rc3401394364@nixpkgs.nixlore.dev>
-In-Reply-To: <530500.patch.9cf5ce4afebc@nixpkgs.nixlore.dev>
-References: <530500@nixpkgs.nixlore.dev> <530500.patch.9cf5ce4afebc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foks: 0.1.7 -> 0.1.8
+Date: Fri, 12 Jun 2026 07:10:58 +0000
+Message-ID: <530076.c4688386176@nixpkgs.nixlore.dev>
+In-Reply-To: <530076@nixpkgs.nixlore.dev>
+References: <530076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530500#discussion_r3401394364
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530076#issuecomment-4688386176
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wg/wgpu-native/package.nix b/pkgs/by-name/wg/wgpu-native/package.nix
-> @@ -35,6 +35,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
->  
->    buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
->      vulkan-loader
-> +
-> +    (makePkgconfigItem (
+## `nixpkgs-review` result
 
-Judging from other packages, I don't think this is meant to go into `buildInputs`. Have a look at https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/boost/generic.nix or https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/sy/symfpu/package.nix for example. Also note the use of `copyPkgconfigItems` and `env.includedir` in these examples.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 530076`
+Commit: [`8dbe0b53b60b23e790d4d561d303d2a5e82611b0`](https://github.com/NixOS/nixpkgs/commit/8dbe0b53b60b23e790d4d561d303d2a5e82611b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8dbe0b53b60b23e790d4d561d303d2a5e82611b0..pull/530076/head))
+Merge: [`0a873be862cac18cb1ec10cf4ee960bd537d7473`](https://github.com/NixOS/nixpkgs/commit/0a873be862cac18cb1ec10cf4ee960bd537d7473)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/27399875864/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- foks
+- foks-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- foks
+- foks-server
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- foks
+- foks-server
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- foks
+- foks-server
