@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pscale: 0.286.0 -> 0.291.0
-Date: Fri, 12 Jun 2026 19:19:41 +0000
-Message-ID: <531120.patch.6733112c4997@nixpkgs.nixlore.dev>
-In-Reply-To: <531120@nixpkgs.nixlore.dev>
-References: <531120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reframe: 1.15.2 -> 1.16.0
+Date: Fri, 12 Jun 2026 19:20:20 +0000
+Message-ID: <531091.c4694506498@nixpkgs.nixlore.dev>
+In-Reply-To: <531091@nixpkgs.nixlore.dev>
+References: <531091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531120/commits/6733112c499795205ba3cdc9fddc95fa2e9cce85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531091#issuecomment-4694506498
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/pscale/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/ps/pscale/package.nix b/pkgs/by-name/ps/pscale/package.nix
-index 5d72f309a0b3..e264a5560224 100644
---- a/pkgs/by-name/ps/pscale/package.nix
-+++ b/pkgs/by-name/ps/pscale/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pscale";
--  version = "0.286.0";
-+  version = "0.291.0";
- 
-   src = fetchFromGitHub {
-     owner = "planetscale";
-     repo = "cli";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-fYhw+zkbl/MKygF9flh3TIHG2FQXiIBVt6ubfudTetg=";
-+    sha256 = "sha256-dvWUriwAMgJMSkQPVNu5Ff4KFbp4KPE8lbY2OlttbzA=";
-   };
- 
--  vendorHash = "sha256-dKL76vTkaniYBmHhozKRapJeyc0kY7GR+DBOXKUBtSE=";
-+  vendorHash = "sha256-n09VZjMHFnP/myZ0gqWdeD8QOQf3PpTJ9PUfb4x2zHo=";
- 
-   ldflags = [
-     "-s"
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-531091-to-release-26.05 origin/release-26.05
+cd .worktree/backport-531091-to-release-26.05
+git switch --create backport-531091-to-release-26.05
+git cherry-pick -x 1aa2077de9d7c4d1558fb88b292a00e8ed469586
+```
