@@ -1,41 +1,48 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "1nv0k32" <1nv0k32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] wlvncc: 0-unstable-2025-07-07 -> 0-unstable-2026-04-29
-Date: Fri, 12 Jun 2026 21:13:35 +0000
-Message-ID: <531152.patch.8bf725a2cfa0@nixpkgs.nixlore.dev>
-In-Reply-To: <531152@nixpkgs.nixlore.dev>
-References: <531152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alpaca-proxy: fix changelog
+Date: Fri, 12 Jun 2026 21:13:38 +0000
+Message-ID: <531154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531152/commits/8bf725a2cfa06cf368fbd81b11edfd2564fffb27
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531154
+X-GitHub-Login: 1nv0k32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/any1/wlvncc/compare/bc6063aeacd4fbe9ac8f58f4ba3c5388b3e1f1f2...cc0abf87c37920540f2439a556e6a480c28f8f46
-(cherry picked from commit 1bbd587ee37deb7069f862053e6d146df655b884)
----
- pkgs/by-name/wl/wlvncc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/wl/wlvncc/package.nix b/pkgs/by-name/wl/wlvncc/package.nix
-index 33209a300ed9..b2abde634167 100644
---- a/pkgs/by-name/wl/wlvncc/package.nix
-+++ b/pkgs/by-name/wl/wlvncc/package.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation {
-   pname = "wlvncc";
--  version = "0-unstable-2025-07-07";
-+  version = "0-unstable-2026-04-29";
- 
-   src = fetchFromGitHub {
-     owner = "any1";
-     repo = "wlvncc";
--    rev = "bc6063aeacd4fbe9ac8f58f4ba3c5388b3e1f1f2";
--    hash = "sha256-Udu/CtrNBqnlgZCK2cS8VWNTfHJGXdijTnNIWnAW2Nw=";
-+    rev = "cc0abf87c37920540f2439a556e6a480c28f8f46";
-+    hash = "sha256-VPZJd4/yerWZeLl+NVH1EDtSokeS/XMS6lQUXOn9a7Q=";
-   };
- 
-   nativeBuildInputs = [
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531154
+base-commit: 8f0b1087a1c07d93a71861748a5c3bd1deff2ee0
