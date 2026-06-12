@@ -1,37 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "w4tsn" <w4tsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] veracrypt: 1.26.24 -> 1.26.29
-Date: Fri, 12 Jun 2026 20:19:36 +0000
-Message-ID: <531139.patch.12af1c035d47@nixpkgs.nixlore.dev>
-In-Reply-To: <531139@nixpkgs.nixlore.dev>
-References: <531139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Init iou-cli at 0.3.5
+Date: Fri, 12 Jun 2026 20:19:37 +0000
+Message-ID: <531140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531139/commits/12af1c035d4706518d2fe5388060cec32b1fcf8f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531140
+X-GitHub-Login: w4tsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7634b8f49b43b561d797f1c3829d6415f631e51f)
----
- pkgs/by-name/ve/veracrypt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Init the IOU CLI client (python based) package.
 
-diff --git a/pkgs/by-name/ve/veracrypt/package.nix b/pkgs/by-name/ve/veracrypt/package.nix
-index 5990e3969025..acdf73f0bbef 100644
---- a/pkgs/by-name/ve/veracrypt/package.nix
-+++ b/pkgs/by-name/ve/veracrypt/package.nix
-@@ -19,11 +19,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "veracrypt";
--  version = "1.26.24";
-+  version = "1.26.29";
- 
-   src = fetchurl {
-     url = "https://launchpad.net/veracrypt/trunk/${finalAttrs.version}/+download/VeraCrypt_${finalAttrs.version}_Source.tar.bz2";
--    hash = "sha256-f1wgr0KTd6tW97UsqGiTa5kj14T0YG2piGw2KXiQPng=";
-+    hash = "sha256-YIJnMeKYK0vSMeOTDoWkQ5EWljhnGhsgDFGPjItGyyo=";
-   };
- 
-   patches = [
+This currently pulls the sources from my private gitlab instance on git.221b.uk. I intend on moving this to codeberg in a fully maintained fashion for broader access and a more stable platform with higher uptime though,
+
+IOU is a new expense tracking / splitting client-server application. The current user-base is small, but a public instance is available on darmstadt.social using auth.darmstadt.social as IdP.
+
+Note that I'm the upstream maintainer / developer of the server, cli- and android clients.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531140
+base-commit: 84625eceb7d6b9b341945a0a742a1710cd029281
