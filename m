@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qownnotes: 26.6.2 -> 26.6.5
-Date: Fri, 12 Jun 2026 05:59:46 +0000
-Message-ID: <530933.patch.4739bc83842e@nixpkgs.nixlore.dev>
-In-Reply-To: <530933@nixpkgs.nixlore.dev>
-References: <530933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] watt: init at 1.2.0
+Date: Fri, 12 Jun 2026 06:01:15 +0000
+Message-ID: <530895.rc3401061717@nixpkgs.nixlore.dev>
+In-Reply-To: <530895.patch.451d7918ff45@nixpkgs.nixlore.dev>
+References: <530895@nixpkgs.nixlore.dev> <530895.patch.451d7918ff45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530933/commits/4739bc83842e525c2948389ead11b2674623169b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530895#discussion_r3401061717
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qo/qownnotes/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/hardware/watt.nix b/nixos/modules/services/hardware/watt.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  cfg = config.services.watt;
+> +
+> +  format = pkgs.formats.toml { };
+> +  cfgFile = format.generate "watt-config.toml" cfg.settings;
+> +in
+> +{
+> +  options.services.watt = {
+> +    enable = mkEnableOption "Automatic CPU speed & power optimizer for Linux";
 
-diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
-index 1068cf819afb..b5262ca64293 100644
---- a/pkgs/by-name/qo/qownnotes/package.nix
-+++ b/pkgs/by-name/qo/qownnotes/package.nix
-@@ -19,11 +19,11 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qownnotes";
-   appname = "QOwnNotes";
--  version = "26.6.2";
-+  version = "26.6.5";
- 
-   src = fetchurl {
-     url = "https://github.com/pbek/QOwnNotes/releases/download/v${finalAttrs.version}/qownnotes-${finalAttrs.version}.tar.xz";
--    hash = "sha256-+tyOP+nx28gM/IYkwQ9jaM0PNbvJIX95RGO1kOAw4zY=";
-+    hash = "sha256-M1Yqiyl0aUodvEva4y3fQiTthslDo2/54NNDEdcPsJY=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    enable = mkEnableOption "automatic CPU speed & power optimizer for Linux";
+```
+
+`mkEnableOption` prefixes string arg ("Automatic ...") with "Whether to enable" so this would look inconsistent; lowercase a is correct here.
