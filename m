@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libksba: 1.6.7 -> 1.8.0
-Date: Wed, 03 Jun 2026 19:13:41 +0000
-Message-ID: <493493.merged.1780514021@nixpkgs.nixlore.dev>
-In-Reply-To: <493493@nixpkgs.nixlore.dev>
-References: <493493@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tiledb
+Date: Fri, 12 Jun 2026 05:54:18 +0000
+Message-ID: <493531.c4687900776@nixpkgs.nixlore.dev>
+In-Reply-To: <493531@nixpkgs.nixlore.dev>
+References: <493531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493493
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493531#issuecomment-4687900776
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e1c45172a8c574d822b697e3b1cf8b1631e94dae.
+Fixed in https://github.com/NixOS/nixpkgs/pull/491215
