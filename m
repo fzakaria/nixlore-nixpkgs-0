@@ -1,35 +1,53 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_7/7]_factorPackages:_0.100_=E2=86=92_0.101?=
-Date: Fri, 12 Jun 2026 21:02:54 +0000
-Message-ID: <531149.patch.15afe9dbaae1@nixpkgs.nixlore.dev>
-In-Reply-To: <531149@nixpkgs.nixlore.dev>
-References: <531149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] naps2: fix darwin build
+Date: Fri, 12 Jun 2026 21:04:45 +0000
+Message-ID: <531150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531149/commits/15afe9dbaae1cf572b14cfffb42bfa720b7d15ef
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531150
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this was an oversight. If the default factor-lang is 0.101 the
-packages should match.
+## Things done
+- This was fiendishly difficult to get working due to the weird and absurd requirements imposed for Darwin builds and an overreliance on xcode, but luckily it WAS feasible
+- Was able to remove both of the patches and simplified the icon creation logic
+- There is a lot of tricks here so the code is rather verbose, and still quite large, just for the platform addition which sort of sucks, but I tried to make it as readable as possible. Let me know if there's any questions that remain!
+- Full disclosure: I did use $llm assistance for research and prototyping when I got stuck, yet none of the code in this PR is theirs.
+- Will LIKELY work on Linux, as that build plan is much simpler and I tried to maintain it. Most of these changes are never triggered unless run from a Darwin machine.
 
-(cherry picked from commit 401cab2cb7ff3014bccde58ef86de8d3f9a3f73b)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 99a323485426..e5e7b44386dc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5969,7 +5969,7 @@ with pkgs;
-       stdenv = clangStdenv;
-     };
-   };
--  factorPackages = factorPackages-0_100;
-+  factorPackages = factorPackages-0_101;
- 
-   factor-lang-0_99 = factorPackages-0_99.factor-lang;
-   factor-lang-0_100 = factorPackages-0_100.factor-lang;
+GitHub: https://github.com/NixOS/nixpkgs/pull/531150
+base-commit: 2c7fdaab0d4ad87fd6ac03f5f159d76c2088a992
