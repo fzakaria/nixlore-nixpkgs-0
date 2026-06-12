@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] render-cli: 2.19.0 -> 2.20.0
-Date: Fri, 12 Jun 2026 19:20:26 +0000
-Message-ID: <530945.r4488514891@nixpkgs.nixlore.dev>
-In-Reply-To: <530945@nixpkgs.nixlore.dev>
-References: <530945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.greeclimate: 2.1.4 -> 3.0.0
+Date: Fri, 12 Jun 2026 19:20:27 +0000
+Message-ID: <530689.merged.1781292027@nixpkgs.nixlore.dev>
+In-Reply-To: <530689@nixpkgs.nixlore.dev>
+References: <530689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530945#pullrequestreview-4488514891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530689
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 2dee48bd8d71dba4228a55fcebb8251681a3bc12.
