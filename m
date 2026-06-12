@@ -1,21 +1,50 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.mace-torch: init at 0.3.16
-Date: Fri, 12 Jun 2026 09:59:27 +0000
-Message-ID: <530757.rc3402395903@nixpkgs.nixlore.dev>
-In-Reply-To: <530757.rc3402059292@nixpkgs.nixlore.dev>
-References: <530757@nixpkgs.nixlore.dev> <530757.rc3402059292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.15.16 -> 0.15.17
+Date: Fri, 12 Jun 2026 10:03:36 +0000
+Message-ID: <530863.c4689971626@nixpkgs.nixlore.dev>
+In-Reply-To: <530863@nixpkgs.nixlore.dev>
+References: <530863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530757#discussion_r3402395903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530863#issuecomment-4689971626
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/matscipy/ase-filters-compat.patch b/pkgs/development/python-modules/matscipy/ase-filters-compat.patch
-> @@ -0,0 +1,295 @@
-> +diff --git a/matscipy/calculators/fitting.py b/matscipy/calculators/fitting.py
+## `nixpkgs-review` result
 
-I forgot to check upstream. The fix is already merged: https://github.com/libAtoms/matscipy/pull/301
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I dropped the vendored patch and migrated to `fetchpatch`.
+Command: `nixpkgs-review pr 530863 --package ruff.tests --package ruff`
+Commit: `1b92c623ee72fceb65d82c8f043789616ae9434e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ruff
+- ruff.tests.nixos-test-driver-busybox
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ruff
+- ruff.tests.nixos-test-driver-busybox
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ruff
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ruff
