@@ -1,38 +1,15 @@
-From: "bitbloxhub" <45184892+bitbloxhub@users.noreply.github.com>
+From: "bleetube" <bleetube@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reframe: 1.15.2 -> 1.16.0
-Date: Fri, 12 Jun 2026 17:31:20 +0000
-Message-ID: <531091.patch.1aa2077de9d7@nixpkgs.nixlore.dev>
-In-Reply-To: <531091@nixpkgs.nixlore.dev>
-References: <531091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] albyhub: 1.22.2 -> 1.23.0
+Date: Fri, 12 Jun 2026 17:34:02 +0000
+Message-ID: <531083.c4693730878@nixpkgs.nixlore.dev>
+In-Reply-To: <531083@nixpkgs.nixlore.dev>
+References: <531083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531091/commits/1aa2077de9d7c4d1558fb88b292a00e8ed469586
-X-GitHub-Login: bitbloxhub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531083#issuecomment-4693730878
+X-GitHub-Login: bleetube
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reframe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/re/reframe/package.nix b/pkgs/by-name/re/reframe/package.nix
-index 7ce80f88692e..3db4f76a6284 100644
---- a/pkgs/by-name/re/reframe/package.nix
-+++ b/pkgs/by-name/re/reframe/package.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "reframe";
--  version = "1.15.2";
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "AlynxZhou";
-     repo = "reframe";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-R0l/sXRT+B3mb1SMoX9DLUbFP4lcTK2dVJox8OWwY6Y=";
-+    hash = "sha256-2GuQ+Qwlbv83OBgg017MU0n58lGpY1yjsCWQMpXeQlw=";
-     fetchSubmodules = true;
-   };
- 
+I don't know much about passthru.tests so hopefully someone else can sanity check that. `nixpkgs-review` finishes quickly so it looks like it stops the test immediately when the daemon logs "http server started" - that's a nice touch.
