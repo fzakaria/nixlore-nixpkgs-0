@@ -1,13 +1,13 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "krishnans2006" <krishnans2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eas-cli: fix missing commands
-Date: Wed, 10 Jun 2026 08:15:03 +0000
-Message-ID: <512975.c4668046622@nixpkgs.nixlore.dev>
-In-Reply-To: <512975@nixpkgs.nixlore.dev>
-References: <512975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logic2-automation: init at 1.0.11
+Date: Fri, 12 Jun 2026 03:38:27 +0000
+Message-ID: <512633.c4687121295@nixpkgs.nixlore.dev>
+In-Reply-To: <512633@nixpkgs.nixlore.dev>
+References: <512633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512975#issuecomment-4668046622
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512633#issuecomment-4687121295
+X-GitHub-Login: krishnans2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 512975`
-Commit: `56523b7447499a4bf1a28a4eafc5c054a55f99bc`
+Command: `nixpkgs-review pr 512633`
+Commit: `46113240dc640ef3223fc032dc3b3a652bce9502`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- eas-cli
+- python313Packages.logic2-automation
+- python313Packages.logic2-automation.dist
+- python314Packages.logic2-automation
+- python314Packages.logic2-automation.dist
