@@ -1,29 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veracrypt: 1.26.24 -> 1.26.29
-Date: Fri, 12 Jun 2026 20:13:46 +0000
-Message-ID: <531029.c4694963547@nixpkgs.nixlore.dev>
-In-Reply-To: <531029@nixpkgs.nixlore.dev>
-References: <531029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: 3.7.7 -> 3.7.8
+Date: Fri, 12 Jun 2026 20:13:56 +0000
+Message-ID: <530777.c4694965171@nixpkgs.nixlore.dev>
+In-Reply-To: <530777@nixpkgs.nixlore.dev>
+References: <530777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531029#issuecomment-4694963547
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530777#issuecomment-4694965171
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryand56 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ryand56 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 530777`
+Commit: [`abae3f910432f495e838f9e80e1ce6566c79dc3d`](https://github.com/NixOS/nixpkgs/commit/abae3f910432f495e838f9e80e1ce6566c79dc3d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/abae3f910432f495e838f9e80e1ce6566c79dc3d..pull/530777/head))
+Merge: [`6b02dd522d09a536588c4c66e91fe8179d0e85c9`](https://github.com/NixOS/nixpkgs/commit/6b02dd522d09a536588c4c66e91fe8179d0e85c9)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/27439996184/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- audacity
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- audacity
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- audacity
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- audacity
