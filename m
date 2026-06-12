@@ -1,15 +1,15 @@
-From: "ylbeethoven" <ylbeethoven@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kubernetes-helm: fails to built on aarch64-darwin
-Date: Fri, 12 Jun 2026 07:40:06 +0000
-Message-ID: <530941.closed.1781250006@nixpkgs.nixlore.dev>
-In-Reply-To: <530941@nixpkgs.nixlore.dev>
-References: <530941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hydra-core: 1.3.2 -> 1.3.3
+Date: Fri, 12 Jun 2026 07:40:34 +0000
+Message-ID: <530855.merged.1781250034@nixpkgs.nixlore.dev>
+In-Reply-To: <530855@nixpkgs.nixlore.dev>
+References: <530855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530941
-X-GitHub-Login: ylbeethoven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530855
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as f7906fc3f3db9429586ca4ff46d9c100267f1bac.
