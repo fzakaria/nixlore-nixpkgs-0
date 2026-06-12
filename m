@@ -1,19 +1,24 @@
-From: "71rd" <71rd@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scarlett2: 0-unstable-2024-04-06 -> 1.0
-Date: Fri, 12 Jun 2026 18:05:34 +0000
-Message-ID: <531046.r4487473527@nixpkgs.nixlore.dev>
-In-Reply-To: <531046@nixpkgs.nixlore.dev>
-References: <531046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/treefmt: use wrapper from `pkgs.treefmt`
+Date: Fri, 12 Jun 2026 18:11:44 +0000
+Message-ID: <530947.c4694007957@nixpkgs.nixlore.dev>
+In-Reply-To: <530947@nixpkgs.nixlore.dev>
+References: <530947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531046#pullrequestreview-4487473527
-X-GitHub-Login: 71rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530947#issuecomment-4694007957
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Q: what was your methodology?
 
-I dont have a scarlett at hand right now, but the tool seems to work in general
+since Treefmt-nix uses a shell wrapper, it was a matter of
+```sh
+bat `which treefmt`
+install -Dm644 /nix/store/path-to-treefmt.toml treefmt-reference.toml
+```
+and `lib.importTOML` in Nix repl for easier copypasting
 
-It would probably be good to migrate the package to the `finalAttrs` pattern and, if possible, allow  overriding `firmwareSrc` by moving it out of the let binding.
+sadly, original `(import ./ci).fmt` did not expose the config in any way
