@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.inkbird-ble: 1.4.4 -> 1.5.2
-Date: Fri, 12 Jun 2026 23:23:25 +0000
-Message-ID: <531183.patch.e61e17cfafe8@nixpkgs.nixlore.dev>
-In-Reply-To: <531183@nixpkgs.nixlore.dev>
-References: <531183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] requireFile: use stdenvNoCC
+Date: Fri, 12 Jun 2026 23:25:07 +0000
+Message-ID: <531184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531183/commits/e61e17cfafe8ffdac4a0fc95c792bf07419c16aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531184
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/inkbird-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #526409.
 
-diff --git a/pkgs/development/python-modules/inkbird-ble/default.nix b/pkgs/development/python-modules/inkbird-ble/default.nix
-index 46f4d840756b..94b2d814951c 100644
---- a/pkgs/development/python-modules/inkbird-ble/default.nix
-+++ b/pkgs/development/python-modules/inkbird-ble/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "inkbird-ble";
--  version = "1.4.4";
-+  version = "1.5.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Bluetooth-Devices";
-     repo = "inkbird-ble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-URmWIsWoPctuYtSLeX8AU4ml6o9c5BH6YgqCINppQdk=";
-+    hash = "sha256-I07HIbrYXTlaP4TSfyZmEhj1HAjus05JEiPD9UxRatc=";
-   };
- 
-   build-system = [ poetry-core ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531184
+base-commit: fdb187a3b8bede69b299e363eafa0e4c2578b9f4
