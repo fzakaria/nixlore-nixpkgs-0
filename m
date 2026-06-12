@@ -1,27 +1,30 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] onnxruntime: add support for openvino execution provider
-Date: Wed, 03 Jun 2026 20:04:21 +0000
-Message-ID: <457745.rc3351524427@nixpkgs.nixlore.dev>
-In-Reply-To: <457745.rc2704625750@nixpkgs.nixlore.dev>
-References: <457745@nixpkgs.nixlore.dev> <457745.rc2704625750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.autodoc-pydantic: init at 2.2.0
+Date: Fri, 12 Jun 2026 11:41:25 +0000
+Message-ID: <457805.rc3403056889@nixpkgs.nixlore.dev>
+In-Reply-To: <457805.patch.4a1c0b6fa915@nixpkgs.nixlore.dev>
+References: <457805@nixpkgs.nixlore.dev> <457805.patch.4a1c0b6fa915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457745#discussion_r3351524427
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457805#discussion_r3403056889
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
-> @@ -174,16 +178,19 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/autodoc-pydantic/default.nix b/pkgs/development/python-modules/autodoc-pydantic/default.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +    mv $lib/lib/python* $python/lib/
->    '';
->  
->    postFixup = ''
->      # Link to OpenCL
->      find $out -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
->        addDriverRunpath "$lib"
->      done
+> +  pytestCheckHook,
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "autodoc-pydantic";
+> +  version = "2.2.0";
+> +  pyproject = true;
+> +
 
-better late than never: #527714
+```suggestion
+  __structuredAttrs = true;
+
+```
