@@ -1,13 +1,13 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] run0-sudo-shim: init at 1.3.1
-Date: Fri, 12 Jun 2026 14:12:43 +0000
-Message-ID: <531037.rc3403961470@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jun 2026 14:14:27 +0000
+Message-ID: <531037.rc3403971885@nixpkgs.nixlore.dev>
 In-Reply-To: <531037.rc3403798770@nixpkgs.nixlore.dev>
 References: <531037@nixpkgs.nixlore.dev> <531037.rc3403798770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531037#discussion_r3403961470
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531037#discussion_r3403971885
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    POLKIT_STDIN_AGENT = lib.getExe polkit-stdin-agent;
 > +    RUN0 = lib.getExe' systemd "run0";
 
-unsure. definitely seems off as is (for example, not being able to patch the run0 in use by overriding `config.systemd.package` feels weird), but i'll defer to others for the correct solution.
+ok. giving it some more thought. this is probably better off being bound by a wrapper from a nixos module if at all, which also gives ppl some more flexibility when only using nix as a package manager
