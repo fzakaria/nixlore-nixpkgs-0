@@ -1,35 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] halo: 2.24.2 -> 2.25.4
-Date: Fri, 12 Jun 2026 07:37:07 +0000
-Message-ID: <530961.patch.9df9f7112372@nixpkgs.nixlore.dev>
-In-Reply-To: <530961@nixpkgs.nixlore.dev>
-References: <530961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flash-attn-4: 4.0.0.beta15 -> 4.0.0.beta17
+Date: Fri, 12 Jun 2026 07:37:30 +0000
+Message-ID: <530833.c4688706601@nixpkgs.nixlore.dev>
+In-Reply-To: <530833@nixpkgs.nixlore.dev>
+References: <530833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530961/commits/9df9f711237239e994668887204b1a5ba7bcd925
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530833#issuecomment-4688706601
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/halo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ha/halo/package.nix b/pkgs/by-name/ha/halo/package.nix
-index 5637cf73031e..ce9d4cc4ef5e 100644
---- a/pkgs/by-name/ha/halo/package.nix
-+++ b/pkgs/by-name/ha/halo/package.nix
-@@ -8,10 +8,10 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "halo";
--  version = "2.24.2";
-+  version = "2.25.4";
-   src = fetchurl {
-     url = "https://github.com/halo-dev/halo/releases/download/v${finalAttrs.version}/halo-${finalAttrs.version}.jar";
--    hash = "sha256-ONaSclpfNQtuSllndIylm759NUcfKL7dYTQYVj4jSjs=";
-+    hash = "sha256-U3dWxAb/AT2zTUejdACT7SzRy97fWz2jTKgBfeYaoE4=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530833 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `8e4ed01ccd88afdfd10be6b73513b64328dfc7e7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.flash-attn-4
+- python314Packages.flash-attn-4
