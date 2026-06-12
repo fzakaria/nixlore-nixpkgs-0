@@ -1,38 +1,41 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 318 -> 319
-Date: Fri, 12 Jun 2026 21:37:02 +0000
-Message-ID: <531163.patch.ac7b44060886@nixpkgs.nixlore.dev>
-In-Reply-To: <531163@nixpkgs.nixlore.dev>
-References: <531163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharp-ls: 0.24.0 -> 0.25.0
+Date: Fri, 12 Jun 2026 21:38:32 +0000
+Message-ID: <531069.c4695655653@nixpkgs.nixlore.dev>
+In-Reply-To: <531069@nixpkgs.nixlore.dev>
+References: <531069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531163/commits/ac7b44060886518eb315c655b786fd4369504444
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531069#issuecomment-4695655653
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://diffoscope.org/news/diffoscope-319-released/
----
- pkgs/by-name/di/diffoscope/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
-index 20e30df4e5ea..4f91c440e5c9 100644
---- a/pkgs/by-name/di/diffoscope/package.nix
-+++ b/pkgs/by-name/di/diffoscope/package.nix
-@@ -108,12 +108,12 @@ in
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "318";
-+  version = "319";
-   pyproject = true;
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-rvZxd0mFDzmMFg2QYihkfizYGwiK1QQB9flyYn1uESM=";
-+    hash = "sha256-oIEC3ssdp0p2cE0VunTv6oo5CFuMQyftr4e5kqWmfP4=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531069`
+Commit: `5e8c975ae69f0705e7f784591bf0f95e7d1be260`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- csharp-ls
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- csharp-ls
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- csharp-ls
