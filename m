@@ -1,30 +1,53 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] autoprefixer: adopt
-Date: Fri, 12 Jun 2026 13:48:43 +0000
-Message-ID: <531039.patch.7ec013fcede9@nixpkgs.nixlore.dev>
-In-Reply-To: <531039@nixpkgs.nixlore.dev>
-References: <531039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/plausible: re-add declarative admin user creation (secure initial deployment)
+Date: Fri, 12 Jun 2026 13:49:01 +0000
+Message-ID: <531040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531039/commits/7ec013fcede9709ef144e81402110faccd70577c
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531040
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/autoprefixer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Fixes the previous removal of this caused by upstream Plausible:
 
-diff --git a/pkgs/by-name/au/autoprefixer/package.nix b/pkgs/by-name/au/autoprefixer/package.nix
-index a5cf80ecbb09..35ea1a5adc2c 100644
---- a/pkgs/by-name/au/autoprefixer/package.nix
-+++ b/pkgs/by-name/au/autoprefixer/package.nix
-@@ -63,6 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/postcss/autoprefixer/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     mainProgram = "autoprefixer";
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.skohtv ];
-   };
- })
+* #356221
+* https://github.com/plausible/analytics/pull/2357#issuecomment-4595200593
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531040
+base-commit: c239c4afafea220fe23b00601644d5488c8d781e
