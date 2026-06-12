@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.11] percona-server_8_0: 8.0.45-36 -> 8.0.46-37
-Date: Fri, 12 Jun 2026 20:30:45 +0000
-Message-ID: <530483.merged.1781296245@nixpkgs.nixlore.dev>
-In-Reply-To: <530483@nixpkgs.nixlore.dev>
-References: <530483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iw: add nick-linux to maintainers
+Date: Fri, 12 Jun 2026 20:45:40 +0000
+Message-ID: <530132.merged.1781297140@nixpkgs.nixlore.dev>
+In-Reply-To: <530132@nixpkgs.nixlore.dev>
+References: <530132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530483
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530132
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 26209571ac41f9886a25aea0c6cbdd4f4067bd35.
+Merged into master as e0adee25b4d012f9bddf9982bb9637df5808a82f.
