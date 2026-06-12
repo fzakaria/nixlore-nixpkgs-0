@@ -1,45 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] read-it-later: 0.6.2 -> 0.6.3
-Date: Fri, 12 Jun 2026 05:12:04 +0000
-Message-ID: <530930.patch.ba9121f9e25f@nixpkgs.nixlore.dev>
-In-Reply-To: <530930@nixpkgs.nixlore.dev>
-References: <530930@nixpkgs.nixlore.dev>
+Subject: Orin Jetsons with JetPack 7 use SBSA packages, but Nixpkgs does not allow this
+Date: Fri, 12 Jun 2026 05:17:15 +0000
+Message-ID: <530931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530930/commits/ba9121f9e25f5e1a9feca5b3daa0121b85e85092
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530931
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/read-it-later/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+With JetPack 7.2, the Jetson Orin series is supported. This means that the CUDA 13 SBSA packages can be used with compute capability 8.7.
 
-diff --git a/pkgs/by-name/re/read-it-later/package.nix b/pkgs/by-name/re/read-it-later/package.nix
-index 6fa1a6ea725e..a663436934b3 100644
---- a/pkgs/by-name/re/read-it-later/package.nix
-+++ b/pkgs/by-name/re/read-it-later/package.nix
-@@ -21,19 +21,19 @@
- 
- stdenv.mkDerivation rec {
-   pname = "read-it-later";
--  version = "0.6.2";
-+  version = "0.6.3";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "read-it-later";
-     tag = version;
--    hash = "sha256-dXDpZ5CXR/+lJUpQ1EpGgzYC6WKE4Y6CKytvCPrsMNk=";
-+    hash = "sha256-m4s5oW8JlRogPVriJ+WHhEmf1asmZoC8f5zgPW0Crpc=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-zC9rb+yUWKozTTc3aBOnpTkhqykhQYemnzPtjjKnOdQ=";
-+    hash = "sha256-hAdWDzEs1Xs5Ywa7uxCvB8E9NqKVWbMtJSjoCeXHklM=";
-   };
- 
-   nativeBuildInputs = [
+There are measures in place to prevent this from working in Nixpkgs, though.
+
+Notably:
+- `getRedistSystem` [maps compute capability > 10.1 to SBSA](https://github.com/NixOS/nixpkgs/blob/173d0ad7a974f8543a9ab01d2271b2e290341b33/pkgs/development/cuda-modules/_cuda/lib/redist.nix#L191-L202) (this should probably be based on `isJetson` and CUDA 13+ instead)
+- `backendStdenv` [has an assertion on the above behaviour](https://github.com/NixOS/nixpkgs/blob/173d0ad7a974f8543a9ab01d2271b2e290341b33/pkgs/development/cuda-modules/backendStdenv/default.nix#L176-L182), but this is also no longer accurate
+- `backendStdenv` [does not allow mixing pre and post-Thor compute capabilities](https://github.com/NixOS/nixpkgs/blob/173d0ad7a974f8543a9ab01d2271b2e290341b33/pkgs/development/cuda-modules/backendStdenv/default.nix#L167-L175), but this is now possible for Orin and Thor on CUDA 13
+
+There may also be other places where such assumptions are made that I haven't found yet.
+
+Resolved by https://github.com/NixOS/nixpkgs/pull/528562.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/530931
