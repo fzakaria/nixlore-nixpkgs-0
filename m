@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.golang.go: 0.52.2 -> 0.54.0
-Date: Fri, 12 Jun 2026 19:26:14 +0000
-Message-ID: <530929.r4488549902@nixpkgs.nixlore.dev>
-In-Reply-To: <530929@nixpkgs.nixlore.dev>
-References: <530929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unstructured-client: 0.44.1 -> 0.45.0
+Date: Fri, 12 Jun 2026 19:26:20 +0000
+Message-ID: <530932.merged.1781292380@nixpkgs.nixlore.dev>
+In-Reply-To: <530932@nixpkgs.nixlore.dev>
+References: <530932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530929#pullrequestreview-4488549902
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530932
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 64b6df29d5dfe81f92f5ad396c2ce9ce7e1bab00.
