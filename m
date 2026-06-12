@@ -1,15 +1,15 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] t3code: 0.0.25 -> 0.0.27, add optional Cursor CLI and OpenCode integrations
-Date: Fri, 12 Jun 2026 15:35:52 +0000
-Message-ID: <529733.c4692736029@nixpkgs.nixlore.dev>
-In-Reply-To: <529733@nixpkgs.nixlore.dev>
-References: <529733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seanime: 3.8.3 -> 3.8.4
+Date: Fri, 12 Jun 2026 18:46:56 +0000
+Message-ID: <529761.merged.1781290016@nixpkgs.nixlore.dev>
+In-Reply-To: <529761@nixpkgs.nixlore.dev>
+References: <529761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529733#issuecomment-4692736029
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529761
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can remove the structured attrs workaround in a future PR btw, the fix has been merged
+Merged into master as 51360a14fd9cb6cec9e8d9d228a24341abc6dcc8.
