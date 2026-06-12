@@ -1,48 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tabby-agent: migrate to pnpm 11 and fetcherVersion 4
-Date: Fri, 12 Jun 2026 14:32:51 +0000
-Message-ID: <531047.c4692229477@nixpkgs.nixlore.dev>
-In-Reply-To: <531047@nixpkgs.nixlore.dev>
-References: <531047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] jaq: 3.0.0 -> 3.1.0
+Date: Fri, 12 Jun 2026 14:33:57 +0000
+Message-ID: <531050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531047#issuecomment-4692229477
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531050
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #530808.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 531047`
-Commit: [`67a06d564ef2e0075b9e126dfba777b1cd377da0`](https://github.com/NixOS/nixpkgs/commit/67a06d564ef2e0075b9e126dfba777b1cd377da0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67a06d564ef2e0075b9e126dfba777b1cd377da0..pull/531047/head))
-Merge: [`b6c07ef73e6ef2bb61c00f1eb787ae8c77a16b89`](https://github.com/NixOS/nixpkgs/commit/b6c07ef73e6ef2bb61c00f1eb787ae8c77a16b89)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @SkohTV (101289702)
-Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/27421715151/attempts/2
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- tabby-agent
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- tabby-agent
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- tabby-agent
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- tabby-agent
+GitHub: https://github.com/NixOS/nixpkgs/pull/531050
+base-commit: b1c93e7b9fea8a7e647e9aef018737acf8bb9a8b
