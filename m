@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] junit_4: init at 4.13.2
-Date: Tue, 09 Jun 2026 13:49:02 +0000
-Message-ID: <521970.c4660435142@nixpkgs.nixlore.dev>
-In-Reply-To: <521970@nixpkgs.nixlore.dev>
-References: <521970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] truenas-incus-ctl: init at 0.7.7
+Date: Fri, 12 Jun 2026 17:27:48 +0000
+Message-ID: <522004.c4693684271@nixpkgs.nixlore.dev>
+In-Reply-To: <522004@nixpkgs.nixlore.dev>
+References: <522004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521970#issuecomment-4660435142
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522004#issuecomment-4693684271
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@airone01 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: airone01 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: airone01 is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+Anybody willing to test https://github.com/NixOS/nixpkgs/pull/527154 ?
