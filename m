@@ -1,15 +1,19 @@
-From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.validation: pin to 1.1.5
-Date: Fri, 12 Jun 2026 12:00:16 +0000
-Message-ID: <530365.c4691066764@nixpkgs.nixlore.dev>
-In-Reply-To: <530365@nixpkgs.nixlore.dev>
-References: <530365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pnpm_11: 11.5.2 -> 11.5.3
+Date: Fri, 12 Jun 2026 12:08:50 +0000
+Message-ID: <530506.r4485494852@nixpkgs.nixlore.dev>
+In-Reply-To: <530506@nixpkgs.nixlore.dev>
+References: <530506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530365#issuecomment-4691066764
-X-GitHub-Login: Ai-Ya-Ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530506#pullrequestreview-4485494852
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build haskellPackages.validation
+Approved.
+
+`qui` failure is unrelated, fix is at https://github.com/NixOS/nixpkgs/pull/531016
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
