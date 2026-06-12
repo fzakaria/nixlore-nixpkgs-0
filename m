@@ -1,67 +1,24 @@
-From: "jecaro" <jeancharles.quillet@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] id3: 0.81 -> 0.82
-Date: Fri, 12 Jun 2026 16:18:10 +0000
-Message-ID: <531072.patch.f47f34442f81@nixpkgs.nixlore.dev>
-In-Reply-To: <531072@nixpkgs.nixlore.dev>
-References: <531072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ci: update pinned
+Date: Fri, 12 Jun 2026 16:20:48 +0000
+Message-ID: <531073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531072/commits/f47f34442f81671f51f9b512c3749516a91ba225
-X-GitHub-Login: jecaro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531073
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/squell/id3/releases/tag/0.82
----
- pkgs/by-name/id/id3/fix-gcc15.patch | 12 ------------
- pkgs/by-name/id/id3/package.nix     |  9 ++-------
- 2 files changed, 2 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/by-name/id/id3/fix-gcc15.patch
+Bot-based backport to `release-25.11`, triggered by a label in #530903.
 
-diff --git a/pkgs/by-name/id/id3/fix-gcc15.patch b/pkgs/by-name/id/id3/fix-gcc15.patch
-deleted file mode 100644
-index ddce9ac753fc..000000000000
---- a/pkgs/by-name/id/id3/fix-gcc15.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/fileops.c b/fileops.c
--index 1e70af1..9017bd0 100644
----- a/fileops.c
--+++ b/fileops.c
--@@ -68,7 +68,6 @@ FILE *ftemp(char *templ, const char *mode)
-- #else
--     int fd = mkstemp(templ);
--     if(fd >= 0) {
---        FILE* fdopen();                         /* in case -ansi is used */
--         if(f = fdopen(fd, mode)) return f;
--         close(fd);
-- #endif
-diff --git a/pkgs/by-name/id/id3/package.nix b/pkgs/by-name/id/id3/package.nix
-index 99be080a9af1..0fb5c1829da5 100644
---- a/pkgs/by-name/id/id3/package.nix
-+++ b/pkgs/by-name/id/id3/package.nix
-@@ -7,20 +7,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "id3";
--  version = "0.81";
-+  version = "0.82";
- 
-   src = fetchFromGitHub {
-     owner = "squell";
-     repo = "id3";
-     rev = finalAttrs.version;
--    hash = "sha256-+h1wwgTB7CpbjyUAK+9BNRhmy83D+1I+cZ70E1m3ENk=";
-+    hash = "sha256-WwE+DotmA4Z5H4J5ShSWERk1K2QqvY01f8qnw0IRXR8=";
-   };
- 
--  patches = [
--    # https://github.com/squell/id3/pull/35
--    ./fix-gcc15.patch
--  ];
--
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
- 
-   makeFlags = [ "prefix=$(out)" ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531073
+base-commit: 5d8892facd2052e34a0ce78e6afa2cde9d285b06
