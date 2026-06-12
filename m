@@ -1,27 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/treefmt: use wrapper from `pkgs.treefmt`
-Date: Fri, 12 Jun 2026 16:26:48 +0000
-Message-ID: <530947.rc3404773285@nixpkgs.nixlore.dev>
-In-Reply-To: <530947.patch.d1d493404142@nixpkgs.nixlore.dev>
-References: <530947@nixpkgs.nixlore.dev> <530947.patch.d1d493404142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tabby-agent: migrate to pnpm 11 and fetcherVersion 4
+Date: Fri, 12 Jun 2026 16:27:32 +0000
+Message-ID: <531047.rc3404777271@nixpkgs.nixlore.dev>
+In-Reply-To: <531047.rc3404679442@nixpkgs.nixlore.dev>
+References: <531047@nixpkgs.nixlore.dev> <531047.rc3404679442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530947#discussion_r3404773285
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531047#discussion_r3404777271
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/shell.nix b/shell.nix
-> @@ -28,15 +28,17 @@ let
+> diff --git a/pkgs/by-name/ta/tabby-agent/package.nix b/pkgs/by-name/ta/tabby-agent/package.nix
+> @@ -65,10 +65,11 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> -    # See CONTRIBUTING.md
-> -    nixpkgs-reviewFull
-> -    # Command-line utility for working with GitHub
-> -    # Used by nixpkgs-review to fetch eval results
-> -    gh
-> -  ];
-> +  packages =
-> +    with pkgs;
+>      homepage = "https://github.com/TabbyML/tabby";
+> -    changelog = "https://github.com/TabbyML/tabby/releases/tag/v${finalAttrs.version}";
+> +    changelog = "https://github.com/TabbyML/tabby/releases/tag/v${finalAttrs.src.tag}";
+>      description = "Language server used to communicate with Tabby server";
+>      mainProgram = "tabby-agent";
+>      license = lib.licenses.asl20;
+> -    maintainers = [ ];
+> +    platforms = lib.platforms.linux;
 
-If we're now mixing items from `pkgs` and items from scope (`fmt.pkg`), can we use that as an excuse to drop the `with pkgs`?
+It looks **really** similar, it's likely the reason
+I'll subscribe to the issue and re-check this PR once the issue is fixed :+1:
