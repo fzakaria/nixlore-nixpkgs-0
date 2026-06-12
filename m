@@ -1,40 +1,38 @@
 From: "Philipp Bartsch" <phil@grmr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vectorscan: make use of compound licenses
-Date: Fri, 12 Jun 2026 21:50:12 +0000
-Message-ID: <531167.patch.b72aa0e2903c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pyperscan: make use of compound licenses
+Date: Fri, 12 Jun 2026 21:50:13 +0000
+Message-ID: <531167.patch.3b2e99d335cf@nixpkgs.nixlore.dev>
 In-Reply-To: <531167@nixpkgs.nixlore.dev>
 References: <531167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531167/commits/b72aa0e2903cc97624cb8c66d43d5bd99729cc4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531167/commits/3b2e99d335cf0df38e74c491c01ef0381784c6c0
 X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ve/vectorscan/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pyperscan/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ve/vectorscan/package.nix b/pkgs/by-name/ve/vectorscan/package.nix
-index 2f7a23143f85..72262bd49747 100644
---- a/pkgs/by-name/ve/vectorscan/package.nix
-+++ b/pkgs/by-name/ve/vectorscan/package.nix
-@@ -116,11 +116,13 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.vectorcamp.gr/vectorscan/";
-     changelog = "https://github.com/VectorCamp/vectorscan/blob/${finalAttrs.src.rev}/CHANGELOG-vectorscan.md";
+diff --git a/pkgs/development/python-modules/pyperscan/default.nix b/pkgs/development/python-modules/pyperscan/default.nix
+index 29a3068ede4c..c4f9a66ecbfa 100644
+--- a/pkgs/development/python-modules/pyperscan/default.nix
++++ b/pkgs/development/python-modules/pyperscan/default.nix
+@@ -43,10 +43,12 @@ buildPythonPackage rec {
+     homepage = "https://vlaci.github.io/pyperscan/";
+     changelog = "https://github.com/vlaci/pyperscan/releases/tag/${src.rev}";
      platforms = lib.platforms.unix;
 -    license = with lib.licenses; [
--      bsd3 # and
--      bsd2 # and
--      lib.licenses.boost
+-      asl20 # or
+-      mit
 -    ];
 +    license =
 +      with lib.licenses;
-+      AND [
-+        bsd3
-+        bsd2
-+        lib.licenses.boost
++      OR [
++        asl20
++        mit
 +      ];
      maintainers = with lib.maintainers; [
        tnias
