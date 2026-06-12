@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ab-av1: 0.11.2 -> 0.11.3
-Date: Fri, 12 Jun 2026 13:56:57 +0000
-Message-ID: <531041.patch.1dc52d429994@nixpkgs.nixlore.dev>
-In-Reply-To: <531041@nixpkgs.nixlore.dev>
-References: <531041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] autoprefixer: migrate to pnpm 10 and fetcherVersion 4
+Date: Fri, 12 Jun 2026 13:57:59 +0000
+Message-ID: <531039.c4691946020@nixpkgs.nixlore.dev>
+In-Reply-To: <531039@nixpkgs.nixlore.dev>
+References: <531039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531041/commits/1dc52d429994001f5c1ef1fb4228900ebaaac871
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531039#issuecomment-4691946020
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ab/ab-av1/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ab/ab-av1/package.nix b/pkgs/by-name/ab/ab-av1/package.nix
-index e6bf4c01c2c3..04446daddba3 100644
---- a/pkgs/by-name/ab/ab-av1/package.nix
-+++ b/pkgs/by-name/ab/ab-av1/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ab-av1";
--  version = "0.11.2";
-+  version = "0.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "alexheretic";
-     repo = "ab-av1";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kT0BJr4xoYigKObD6vZNRieslaJj/MWuqQmhYLWNwvs=";
-+    hash = "sha256-lLZAECwF8V19Qx/FugbjLeVns7lhVlwWDTK9cdYb0xo=";
-   };
- 
--  cargoHash = "sha256-o64GrmHvwF2VUKw+nIRK0jesSuelxNo0TFnyKaP/YlQ=";
-+  cargoHash = "sha256-AONJz1BoDi6weHT7W9DmzwoPW5khfgYjDqLNl7OM5bY=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 531039`
+Commit: [`7ec013fcede9709ef144e81402110faccd70577c`](https://github.com/NixOS/nixpkgs/commit/7ec013fcede9709ef144e81402110faccd70577c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ec013fcede9709ef144e81402110faccd70577c..pull/531039/head))
+Merge: [`85f2eae3cf19be0f437b0886f4e4a461055804ae`](https://github.com/NixOS/nixpkgs/commit/85f2eae3cf19be0f437b0886f4e4a461055804ae)
+
+Triggered by @SkohTV (101289702)
+Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/27419884059/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- autoprefixer
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- autoprefixer
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- autoprefixer
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- autoprefixer
