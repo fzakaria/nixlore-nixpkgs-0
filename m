@@ -1,31 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/treefmt: use wrapper from `pkgs.treefmt`
-Date: Fri, 12 Jun 2026 18:22:34 +0000
-Message-ID: <530947.rc3405431950@nixpkgs.nixlore.dev>
-In-Reply-To: <530947.rc3401372301@nixpkgs.nixlore.dev>
-References: <530947@nixpkgs.nixlore.dev> <530947.rc3401372301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] efficient-compression-tool: fix segfault with gcc15
+Date: Fri, 12 Jun 2026 18:22:57 +0000
+Message-ID: <531038.c4694080218@nixpkgs.nixlore.dev>
+In-Reply-To: <531038@nixpkgs.nixlore.dev>
+References: <531038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530947#discussion_r3405431950
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531038#issuecomment-4694080218
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/shell.nix b/shell.nix
-> @@ -28,15 +28,17 @@ let
-> [...]
-> +      nixpkgs-reviewFull
-> +      # Command-line utility for working with GitHub
-> +      # Used by nixpkgs-review to fetch eval results
-> +      gh
-> +      # treefmt wrapper
-> +      fmt.pkg
-> +    ]
-> +    ++ fmt.runtimeInputs;
+## `nixpkgs-review` result
 
-Ideally, `treefmt.withConfig` stays simple to avoid bloating nixpkgs and avoid stepping on treefmt-nix's toes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-`runtimeInputs` exists mostly for users who don't want to use `getExe`. I don't see a reason to attempt to extract actual exes from users' `settings` just for use in shells.
+Command: `nixpkgs-review pr 531038`
+Commit: `f08c2075b727aed82d6c5222eab7a749b8703020`
 
-In nixpkgs, I think exposing actual formatter exes via the shell is a mistake, we should only need to expose `treefmt`. Else, we risk encouraging users to use individual formatters, without our configured options, and without other formatters that may also be relevant to the file being formatted.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- efficient-compression-tool
