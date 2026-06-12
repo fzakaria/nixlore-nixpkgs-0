@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nim: huge refactor of packages
-Date: Thu, 11 Jun 2026 17:25:23 +0000
-Message-ID: <496960.c4683180703@nixpkgs.nixlore.dev>
-In-Reply-To: <496960@nixpkgs.nixlore.dev>
-References: <496960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode-extensions.elijah-potter.harper: pin architecture to linux-x64
+Date: Fri, 12 Jun 2026 18:28:42 +0000
+Message-ID: <496604.c4694127493@nixpkgs.nixlore.dev>
+In-Reply-To: <496604@nixpkgs.nixlore.dev>
+References: <496604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496960#issuecomment-4683180703
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496604#issuecomment-4694127493
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+These hashes are very manual and laborious to update
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3092
+Do we need all the different sources when you delete all the binaries anyway? Could we instead make do with e.g. the x86_64-linux download only?
