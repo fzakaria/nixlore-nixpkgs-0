@@ -1,242 +1,197 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/21] nixosTests/cosmic: add test for polkit authentication
-Date: Fri, 12 Jun 2026 03:17:56 +0000
-Message-ID: <530915.patch.5b01aec3e870@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/21] nixos/polkit: modernize
+Date: Fri, 12 Jun 2026 03:17:57 +0000
+Message-ID: <530915.patch.6c79e551e6e2@nixpkgs.nixlore.dev>
 In-Reply-To: <530915@nixpkgs.nixlore.dev>
 References: <530915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530915/commits/5b01aec3e870763711f35ef365248ea0772588d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530915/commits/6c79e551e6e294fd5588a286bca4d60cd4edab23
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/cosmic/default.nix    |  15 ++-
- nixos/tests/cosmic/test-script.py | 149 ++++++++++++++++++++++++++++++
- 2 files changed, 162 insertions(+), 2 deletions(-)
+ nixos/modules/security/polkit.nix | 90 ++++++++++++++++++++-----------
+ nixos/tests/rtkit.nix             |  2 +-
+ 2 files changed, 59 insertions(+), 33 deletions(-)
 
-diff --git a/nixos/tests/cosmic/default.nix b/nixos/tests/cosmic/default.nix
-index 671906f55b8c..3b6dce9f55a4 100644
---- a/nixos/tests/cosmic/default.nix
-+++ b/nixos/tests/cosmic/default.nix
-@@ -17,8 +17,7 @@ let
-         --log-file-path ${logFilePath} \
-         --cosmic-reader-pdf ${config.node.pkgs.empty-pdf} \
-         --polkit-agent-helper-path ${config.node.pkgs.polkit.out}/lib/polkit-1/polkit-agent-helper-1 \
--        --root-user-password ${user.password} \
--        --ydotool-drv-store-path ${config.node.pkgs.ydotool}
-+        --root-user-password ${user.password}
-   '';
-   cosmicTestDesktop = config.node.pkgs.makeDesktopItem {
-     name = "cosmicTest";
-@@ -57,7 +56,19 @@ in
-       user = user.name;
+diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
+index c2bbe706529f..cc62f22df6bd 100644
+--- a/nixos/modules/security/polkit.nix
++++ b/nixos/modules/security/polkit.nix
+@@ -6,27 +6,51 @@
+ }:
+ let
+ 
+-  cfg = config.security.polkit;
++  inherit (lib)
++    mkEnableOption
++    mkOption
++    mkIf
++    mkPackageOption
++    mkRemovedOptionModule
++    types
++    ;
+ 
++  cfg = config.security.polkit;
+ in
+ 
+ {
++  imports = [
++    (mkRemovedOptionModule [ "security" "polkit" "debug" ] "Use security.polkit.extraArgs instead")
++  ];
++
++  options.security.polkit = {
++    enable = mkEnableOption "polkit";
+ 
+-  options = {
+ 
+-    security.polkit.enable = lib.mkEnableOption "polkit";
++    package = mkPackageOption pkgs "polkit" { };
+ 
+-    security.polkit.package = lib.mkPackageOption pkgs "polkit" { };
++    extraArgs = mkOption {
++      type = types.listOf types.str;
++      default = [
++        "--no-debug"
++        "--log-level=notice"
++      ];
++      description = ''
++        List of arguments to pass to the polkitd executable.
+ 
+-    security.polkit.debug = lib.mkEnableOption "debug logs from polkit. This is required in order to see log messages from rule definitions";
++        ::: {.note}
++        To see debug logs you need to negate the default `--no-debug` setting.
++        :::
++      '';
++    };
+ 
+-    security.polkit.extraConfig = lib.mkOption {
+-      type = lib.types.lines;
++    extraConfig = mkOption {
++      type = types.lines;
+       default = "";
+       example = ''
+         /* Log authorization checks. */
+         polkit.addRule(function(action, subject) {
+-          // Make sure to set { security.polkit.debug = true; } in configuration.nix
++          // Make sure to negate --no-debug in services.polkit.extraArgs: { security.polkit.extraArgs = [ "--log-level=notice" ]; }
+           polkit.log("user " +  subject.user + " is attempting action " + action.id + " from PID " + subject.pid);
+         });
+ 
+@@ -41,8 +65,8 @@ in
+       '';
      };
  
-+    users.users = {
-+      alice.extraGroups = [
-+        "uinput" # for ydotoold
+-    security.polkit.adminIdentities = lib.mkOption {
+-      type = lib.types.listOf lib.types.str;
++    adminIdentities = mkOption {
++      type = with types; listOf str;
+       default = [ "unix-group:wheel" ];
+       example = [
+         "unix-user:alice"
+@@ -58,25 +82,35 @@ in
+ 
+   };
+ 
+-  config = lib.mkIf cfg.enable {
++  config = mkIf cfg.enable {
+ 
+     environment.systemPackages = [
+       cfg.package.bin
+       cfg.package.out
+     ];
+ 
+-    systemd.packages = [ cfg.package.out ];
++    services.dbus.packages = [ cfg.package.out ];
+ 
+-    systemd.services.polkit.serviceConfig.ExecStart = [
+-      ""
+-      "${cfg.package.out}/lib/polkit-1/polkitd ${lib.optionalString (!cfg.debug) "--no-debug"}"
+-    ];
++    systemd.packages = [ cfg.package.out ];
+ 
+-    systemd.services.polkit.restartTriggers = [ config.system.path ];
+-    systemd.services.polkit.reloadTriggers = [
+-      config.environment.etc."polkit-1/rules.d/10-nixos.rules".source
+-    ];
+-    systemd.services.polkit.stopIfChanged = false;
++    systemd.services.polkit = {
++      restartTriggers = [ config.system.path ];
++      reloadTriggers = [
++        config.environment.etc."polkit-1/rules.d/10-nixos.rules".source
 +      ];
-+
-+      root.password = user.password;
-+      root.hashedPasswordFile = lib.mkForce null;
++      stopIfChanged = false;
++      serviceConfig.ExecStart = [
++        # nuke default ExecStart
++        ""
++        # provide our own instead
++        (toString (
++          [
++            "${lib.getLib cfg.package}/lib/polkit-1/polkitd"
++          ]
++          ++ cfg.extraArgs
++        ))
++      ];
 +    };
-+
-+    hardware.uinput.enable = true;
-+
-     environment.systemPackages = with config.node.pkgs; [
-+      ydotool
-       cosmicTest
-       cosmicTestAutostartItem
  
-diff --git a/nixos/tests/cosmic/test-script.py b/nixos/tests/cosmic/test-script.py
-index be87c1088859..07377fa95fac 100644
---- a/nixos/tests/cosmic/test-script.py
-+++ b/nixos/tests/cosmic/test-script.py
-@@ -1,6 +1,7 @@
- #!/usr/bin/env python3
- import argparse
- import logging
-+import os
- import pathlib
- import subprocess
- import time
-@@ -20,10 +21,38 @@ def parse_cli_args() -> argparse.Namespace:
-         type=str,
-         help="The PDF that the `cosmic-reader` should open for testing",
-     )
-+    parser.add_argument(
-+        "--polkit-agent-helper-path",
-+        required=True,
-+        type=str,
-+        help="The path to the polkit agent helper (`${pkgs.polkit.out}/lib/polkit-1/polkit-agent-helper-1`)",
-+    )
-+    parser.add_argument(
-+        "--root-user-password", required=True, type=str, help="The root user's password"
-+    )
-     args = parser.parse_args()
-     return args
+     systemd.sockets."polkit-agent-helper".wantedBy = [ "sockets.target" ];
  
+@@ -89,7 +123,7 @@ in
+       # The upstream unit uses PrivateDevices=yes and ProtectHome=yes,
+       # which prevents PAM modules from accessing hardware (e.g. FIDO
+       # tokens via /dev/hidraw*) or reading key files from home directories.
+-      (lib.mkIf config.security.pam.u2f.enable {
++      (mkIf config.security.pam.u2f.enable {
+         # Override upstream PrivateDevices=yes to allow access to /dev/hidraw*
+         PrivateDevices = false;
+         DeviceAllow = [
+@@ -100,7 +134,7 @@ in
+         # ~/.config/Yubico/u2f_keys (the default key file location)
+         ProtectHome = "read-only";
+       })
+-      (lib.mkIf config.security.pam.zfs.enable {
++      (mkIf config.security.pam.zfs.enable {
+         PrivateDevices = false;
+         DeviceAllow = [
+           "/dev/zfs rw"
+@@ -120,23 +154,15 @@ in
+       ${cfg.extraConfig}
+     ''; # TODO: validation on compilation (at least against typos)
  
-+def start_ydotool_daemon() -> tuple[str, subprocess.Popen]:
-+    """
-+    The ydotool requires a daemon to be running.
-+    """
-+    xdg_runtime_dir = os.getenv("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
-+    ydotool_daemon_socket_path = f"{xdg_runtime_dir}/.ydotool_socket"
-+    ydotool_daemon_process = subprocess.Popen(
-+        [
-+            "ydotoold",
-+            "--socket-path",
-+            ydotool_daemon_socket_path,
-+            "--mouse-off",
-+        ],
-+        stdout=subprocess.DEVNULL,
-+        stderr=subprocess.DEVNULL,
-+    )
-+    return ydotool_daemon_socket_path, ydotool_daemon_process
-+
-+
- def wait_for_cosmic_de_readiness() -> None:
-     """
-     Wait for the COSMIC DE to be ready, before running the tests. This
-@@ -56,6 +85,121 @@ def wait_for_cosmic_de_readiness() -> None:
-     return
+-    services.dbus.packages = [ cfg.package.out ];
+-
+     security.pam.services.polkit-1 = { };
  
+     security.wrappers.pkexec = {
+       setuid = true;
+       owner = "root";
+       group = "root";
+-      source = "${cfg.package.bin}/bin/pkexec";
++      source = lib.getExe' cfg.package "pkexec";
+     };
  
-+def perform_polkit_authentication_test(
-+    cli_args: argparse.Namespace,
-+    ydotool_daemon_socket_path: str,
-+    ydotool_daemon_process: subprocess.Popen,
-+) -> None:
-+    """
-+    1. Run `pkexec` as a background process that produces a specific
-+       output to stdout upon successful completion.
-+    2. Wait unil it has been confimred that `cosmic-osd` has created
-+       a pop-up requesting the root user's password.
-+    3. Use ydotool to type the root user's password in the pop-up
-+       prompt.
-+    4. Ensure that the the `pkexec` background process' stdout matches
-+       the output that we expect.
-+
-+    Any breakage in this flow is considered a failure of the polkit
-+    authenticaion test.
-+    """
-+    logging.info("=" * 80)
-+    logging.info("Performing polkit authentication test")
-+
-+    polkit_test_passed = False
-+    polkit_test_command = [
-+        "pkexec",
-+        "--disable-internal-agent",
-+        "bash",
-+        "-c",
-+        "echo -n 'polkit test was successful'",
-+    ]
-+    logging.info(f"Running: {polkit_test_command}")
-+    polkit_test_process = subprocess.Popen(
-+        polkit_test_command,
-+        stdout=subprocess.PIPE,
-+        stderr=subprocess.PIPE,
-+        text=True,
-+    )
-+
-+    polkit_popup_deadline = time.monotonic() + 60
-+    pop_up_msg = "the pop-up for polkit password authentication"
-+    encountered_polkit_authentication_popup = False
-+    while time.monotonic() < polkit_popup_deadline:
-+        polkit_popup_check_process = subprocess.run(
-+            [
-+                "pgrep",
-+                "-afx",
-+                f"{cli_args.polkit_agent_helper_path} --socket-activated",
-+            ],
-+            check=False,
-+        )
-+        if polkit_popup_check_process.returncode == 0:
-+            encountered_polkit_authentication_popup = True
-+            logging.info(f"Noticed {pop_up_msg}")
-+            if ydotool_daemon_process.poll() is None:
-+                # The polkit-agent-helper process exists, but that
-+                # doesn't necessarily mean that the pop-up is
-+                # **rendered** and ready to accept the password. So we
-+                # sleep for a few seconds.
-+                time.sleep(20)
-+                ydotool_process = subprocess.run(
-+                    [
-+                        "ydotool",
-+                        "type",
-+                        "--key-delay=500",
-+                        f"{cli_args.root_user_password}\n",
-+                    ],
-+                    env={
-+                        **os.environ.copy(),
-+                        "YDOTOOL_SOCKET": ydotool_daemon_socket_path,
-+                    },
-+                    check=False,
-+                )
-+                ydotool_msg = (
-+                    "the root user's password in the pop-up for polkit authentication"
-+                )
-+                if ydotool_process.returncode == 0:
-+                    logging.info(f"ydotool typed {ydotool_msg}")
-+                else:
-+                    logging.error(f"ydotool did not type {ydotool_msg}")
-+            else:
-+                logging.error(
-+                    "The ydotool daemon exited for some reason before it could be used"
-+                )
-+            break
-+        time.sleep(1)
-+    if not encountered_polkit_authentication_popup:
-+        logging.error(f"Did not notice {pop_up_msg}")
-+
-+    polkit_test_process_stdout = ""
-+    polkit_test_process_stderr = ""
-+    try:
-+        polkit_test_process_stdout, polkit_test_process_stderr = (
-+            polkit_test_process.communicate(timeout=45)
-+        )
-+    except subprocess.TimeoutExpired:
-+        polkit_test_process.kill()
-+        polkit_test_process_stdout, polkit_test_process_stderr = (
-+            polkit_test_process.communicate()
-+        )
-+
-+    logging.info(f"polkit stdout: '{polkit_test_process_stdout}'")
-+    logging.info(f"polkit stderr: '{polkit_test_process_stderr}'")
-+
-+    if polkit_test_process_stdout:
-+        logging.info(f"pkexec command stdout: {polkit_test_process_stdout}")
-+        polkit_test_passed = "polkit test was successful" in polkit_test_process_stdout
-+    else:
-+        logging.warning("Could not capture stdout from the polkit test command")
-+
-+    if polkit_test_passed:
-+        logging.info("The polkit authentication test passed")
-+    else:
-+        logging.error("The polkit authentication test failed")
-+    return
-+
-+
- def perform_gui_application_test(cli_args: argparse.Namespace) -> None:
-     """
-     1. Start one GUI application as a background process.
-@@ -152,10 +296,15 @@ def main() -> None:
-     logging.Formatter.converter = time.gmtime
-     logging.info(f"Logging to '{cli_args.log_file_path}.log'")
+-    systemd.tmpfiles.rules = [
+-      # Probably no more needed, clean up
+-      "R /var/lib/polkit-1"
+-      "R /var/lib/PolicyKit"
+-    ];
+-
+     users.users.polkituser = {
+       description = "PolKit daemon";
+       uid = config.ids.uids.polkituser;
+diff --git a/nixos/tests/rtkit.nix b/nixos/tests/rtkit.nix
+index 74bf69e02a83..295fd36a1391 100644
+--- a/nixos/tests/rtkit.nix
++++ b/nixos/tests/rtkit.nix
+@@ -55,7 +55,7 @@
  
-+    ydotool_daemon_socket_path, ydotool_daemon_process = start_ydotool_daemon()
-+
-     # Wait for the DE to be ready
-     wait_for_cosmic_de_readiness()
- 
-     # tests go here
-+    perform_polkit_authentication_test(
-+        cli_args, ydotool_daemon_socket_path, ydotool_daemon_process
-+    )
-     perform_gui_application_test(cli_args)
- 
-     pathlib.Path(f"{cli_args.log_file_path}.done").touch()
+       # Provide a little logging of polkit checks - otherwise it's
+       # impossible to know what's going on.
+-      security.polkit.debug = true;
++      security.polkit.extraArgs = [ "--log-level=notice" ];
+       security.polkit.extraConfig = ''
+         polkit.addRule(function(action, subject) {
+           const ns = "org.freedesktop.RealtimeKit1.";
