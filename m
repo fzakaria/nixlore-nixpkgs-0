@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-vibe: 2.13.0 -> 2.14.1
-Date: Fri, 12 Jun 2026 08:56:30 +0000
-Message-ID: <530969.merged.1781254590@nixpkgs.nixlore.dev>
-In-Reply-To: <530969@nixpkgs.nixlore.dev>
-References: <530969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melos: 7.8.1 -> 7.8.2
+Date: Fri, 12 Jun 2026 08:56:31 +0000
+Message-ID: <530993.c4689321498@nixpkgs.nixlore.dev>
+In-Reply-To: <530993@nixpkgs.nixlore.dev>
+References: <530993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530969
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530993#issuecomment-4689321498
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39b5e8af7b72928b49cfcf50a147d66f92069ec5.
+@NixOS/nixpkgs-merge-bot merge
