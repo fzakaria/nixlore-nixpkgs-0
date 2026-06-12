@@ -1,19 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quesoglc: fix build by disabling system glew
-Date: Fri, 12 Jun 2026 18:48:37 +0000
-Message-ID: <530605.r4488330977@nixpkgs.nixlore.dev>
-In-Reply-To: <530605@nixpkgs.nixlore.dev>
-References: <530605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] update scipopt-{soplex,gcg,zimpl}, fix changelogs
+Date: Fri, 12 Jun 2026 18:49:51 +0000
+Message-ID: <531024.r4488338287@nixpkgs.nixlore.dev>
+In-Reply-To: <531024@nixpkgs.nixlore.dev>
+References: <531024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530605#pullrequestreview-4488330977
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531024#pullrequestreview-4488338287
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+This will close the tracking issue once it get merges, consider avoiding Github's keyword
