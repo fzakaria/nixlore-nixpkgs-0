@@ -1,31 +1,61 @@
-From: "satstack" <satstack@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] albyhub: 1.22.2 -> 1.23.0
-Date: Fri, 12 Jun 2026 17:12:54 +0000
-Message-ID: <531083.c4693535033@nixpkgs.nixlore.dev>
-In-Reply-To: <531083@nixpkgs.nixlore.dev>
-References: <531083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] {ungoogled-,}chromium,chromedriver: 149.0.7827.102 -> 149.0.7827.114
+Date: Fri, 12 Jun 2026 17:15:06 +0000
+Message-ID: <531086.r4487732046@nixpkgs.nixlore.dev>
+In-Reply-To: <531086@nixpkgs.nixlore.dev>
+References: <531086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531083#issuecomment-4693535033
-X-GitHub-Login: satstack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531086#pullrequestreview-4487732046
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+Approved.
 
-Add a small `passthru.tests.startup` smoke test for `albyhub`.
+~~~shellSession
+$ nix-build -A stable -A ungoogled nixos/tests/chromium.nix
+/nix/store/36g9f607m0xxsh20mh7j892x13iqr8rx-vm-test-run-chromium-stable
+/nix/store/01jlvppjgi1vm1jp110v0s067qzv7b4a-vm-test-run-chromium-ungoogled
+~~~
 
-The test starts the packaged `albyhub` binary with temporary state, disables automatic account linking, and waits for the HTTP server startup log line. This gives future update PRs a lightweight package-level runtime check without enabling the much heavier upstream LDK test suite.
+## `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Added `albyhub.passthru.tests.startup`
-- Formatted `pkgs/by-name/al/albyhub/package.nix`
+Command: `nixpkgs-review pr 531086`
+Commit: `c90095eef13b31772a6bc93ce8af4b82fad04793`
 
-## Testing
+---
+### `x86_64-linux`
 
-- [x] `nix-build -A albyhub.passthru.tests.startup`
-- [x] `nixpkgs-review wip --no-shell`
+  :white_check_mark: 25 packages built:
 
-Note: `nixpkgs-review wip --no-shell` completed but reported no impacted package builds for this passthru-only change; the direct `passthru.tests.startup` build is the relevant validation.
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- decktape
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- percollate
+- puppeteer-cli
+- repath-studio
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- ungoogled-chromium
+- vhs
+- vscode-extensions.yzane.markdown-pdf
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
