@@ -1,27 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noctalia: init at 4.7.7-unstable-2026-06-11
-Date: Fri, 12 Jun 2026 19:18:03 +0000
-Message-ID: <530804.rc3405705581@nixpkgs.nixlore.dev>
-In-Reply-To: <530804.patch.16382d1eab98@nixpkgs.nixlore.dev>
-References: <530804@nixpkgs.nixlore.dev> <530804.patch.16382d1eab98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mihomo: 1.19.26 -> 1.19.27
+Date: Fri, 12 Jun 2026 19:18:10 +0000
+Message-ID: <530919.r4488502562@nixpkgs.nixlore.dev>
+In-Reply-To: <530919@nixpkgs.nixlore.dev>
+References: <530919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530804#discussion_r3405705581
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530919#pullrequestreview-4488502562
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +    freetype
-> +    fontconfig
-> +    cairo
-> +    pango
-> +    harfbuzz
-> +    libxkbcommon
-> +    sdbus-cpp_2
-> +    systemd
+Approved.
 
-This should probably be `systemdLibs` for closure size reasons, if that works.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
