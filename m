@@ -1,32 +1,24 @@
-From: "Skye Soss" <skye@soss.website>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plocate: Fix the package license
-Date: Fri, 12 Jun 2026 17:06:52 +0000
-Message-ID: <531087.patch.77c559f039da@nixpkgs.nixlore.dev>
-In-Reply-To: <531087@nixpkgs.nixlore.dev>
-References: <531087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] plocate: Fix the package license
+Date: Fri, 12 Jun 2026 17:07:27 +0000
+Message-ID: <531088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531087/commits/77c559f039da586bade3f90dbff2ecc84811e6dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531088
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c228984ad626cd35d118e329e967555190443814)
----
- pkgs/by-name/pl/plocate/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #528102.
 
-diff --git a/pkgs/by-name/pl/plocate/package.nix b/pkgs/by-name/pl/plocate/package.nix
-index c4dcb8bff05e..22fec9f70740 100644
---- a/pkgs/by-name/pl/plocate/package.nix
-+++ b/pkgs/by-name/pl/plocate/package.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Much faster locate";
-     homepage = "https://plocate.sesse.net/";
--    license = lib.licenses.mit;
-+    license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [
-       peterhoeg
-       SuperSandro2000
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531088
+base-commit: c0f006512f3ea4e21ae43de7c5ccb5635ec226fe
