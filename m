@@ -1,15 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noctalia: init at 4.7.7-unstable-2026-06-11
-Date: Fri, 12 Jun 2026 19:28:14 +0000
-Message-ID: <530804.r4488475637@nixpkgs.nixlore.dev>
-In-Reply-To: <530804@nixpkgs.nixlore.dev>
-References: <530804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dns-collector: 2.2.3 -> 2.3.0
+Date: Fri, 12 Jun 2026 19:28:57 +0000
+Message-ID: <530970.r4488566727@nixpkgs.nixlore.dev>
+In-Reply-To: <530970@nixpkgs.nixlore.dev>
+References: <530970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530804#pullrequestreview-4488475637
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530970#pullrequestreview-4488566727
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, looks like you copypasted this from upstream. This is fine, since upstream probably knows what they're doing regarding packaging their own software, and it's also MIT-licensed, so that's okay. Might be good etiquette if we'd write a comment like `# adapted from upstream` or something.
+Approved.
+
+Reviewed-by: paepckehh <paepckehh@users.noreply.github.com>
