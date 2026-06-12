@@ -1,57 +1,29 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.autodoc-pydantic: init at 2.2.0
-Date: Fri, 12 Jun 2026 11:47:11 +0000
-Message-ID: <457805.r4485312513@nixpkgs.nixlore.dev>
-In-Reply-To: <457805@nixpkgs.nixlore.dev>
-References: <457805@nixpkgs.nixlore.dev>
+Subject: Re: nixos/stage-1: failed to boot system with zfs root
+Date: Fri, 12 Jun 2026 21:43:55 +0000
+Message-ID: <457782.c4695684109@nixpkgs.nixlore.dev>
+In-Reply-To: <457782@nixpkgs.nixlore.dev>
+References: <457782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457805#pullrequestreview-4485312513
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457782#issuecomment-4695684109
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I hit the zfs boot issue and have only got around to fixing it locally.
+The general fix / upstream change isn't _that_ bad.
 
-Looks like this project is broken with newer versions of sphinx
-https://github.com/mansenfranzen/autodoc_pydantic/issues/343
+I don't think the fix should be config driven, the correct option depends on the dataset's `mountpoint` property, but fstab generation can't see runtime pool state. Also, `zfsutil` on a legacy dataset is refused, which is why static advice keeps half-working in this thread.
 
-## `nixpkgs-review` result
+Thoughts:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Wrap the initrd `mount.zfs` (`nixos/modules/tasks/filesystems/zfs.nix`, the `extraBin` entry from #414391) in a small shim that queries `zfs get -H -o value mountpoint <dataset>` (noticed the pool is already imported before sysroot mount units run) and injects or strips `-o zfsutil` to match [the check in `mount_zfs.c`](https://github.com/openzfs/zfs/blob/7f7d4934cbc37ef96f5007a21c3b7d7a8f69193d/cmd/mount_zfs.c#L309-L330). Fixes both native and legacy datasets, no user config changes.
 
-Command: `nixpkgs-review --package python314Packages.autodoc-pydantic --package python313Packages.autodoc-pydantic`
-Commit: `d5a93335fb06645e9c572a0ea25757b83ded677e`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.autodoc-pydantic
-- python314Packages.autodoc-pydantic
+Follow up with changing `nixos-generate-config` to emit `options = [ "zfsutil" ]` for zfs filesystems on native-mountpoint datasets, plus a release-notes entry so generated configs stop encoding the trap.
 
 ---
-### `aarch64-linux`
 
-  :x: 2 packages failed to build:
-
-- python313Packages.autodoc-pydantic
-- python314Packages.autodoc-pydantic
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.autodoc-pydantic
-- python314Packages.autodoc-pydantic
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.autodoc-pydantic
-- python314Packages.autodoc-pydantic
+@chetgurevitch @ElvishJerricco would you take a PR shaped like this, or is there a layer you'd prefer?
+Happy to write it, including a `nixos/tests/zfs.nix` native-mountpoint-root scenario that reproduces this issue.
