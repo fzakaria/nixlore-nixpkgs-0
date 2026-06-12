@@ -1,42 +1,81 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-bin-unwrapped: 151.0.1-2 -> 152.0-1
-Date: Fri, 12 Jun 2026 14:58:05 +0000
-Message-ID: <531055.patch.acb15a98da39@nixpkgs.nixlore.dev>
-In-Reply-To: <531055@nixpkgs.nixlore.dev>
-References: <531055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.193 -> 0.0.201
+Date: Fri, 12 Jun 2026 15:06:33 +0000
+Message-ID: <531020.c4692502728@nixpkgs.nixlore.dev>
+In-Reply-To: <531020@nixpkgs.nixlore.dev>
+References: <531020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531055/commits/acb15a98da393809378bab05c8084608831a7630
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531020#issuecomment-4692502728
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librewolf-bin-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-index 396111b43ddf..8ba4536b6953 100644
---- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-+++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-@@ -36,7 +36,7 @@ let
- 
-   pname = "librewolf-bin-unwrapped";
- 
--  version = "151.0.1-2";
-+  version = "152.0-1";
- in
- 
- stdenv.mkDerivation {
-@@ -46,8 +46,8 @@ stdenv.mkDerivation {
-     url = "https://codeberg.org/api/packages/librewolf/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
-     hash =
-       {
--        x86_64-linux = "sha256-YqFUKUK4GoP2JAIa3aJqz/iAAmD8hh5UqVzbm4jjvm8=";
--        aarch64-linux = "sha256-TIJEiffEa7X51RGmntCAR7NLP51qcJ08aTvKxVAYNsY=";
-+        x86_64-linux = "sha256-sIpyCpfo9igZ0PMd1Y7sdIoui88dC9DjlwjN5M5HLsQ=";
-+        aarch64-linux = "sha256-H1HtyZPcE8RpJTuqTnCOMC5gb+s1Dp80OE66KCdRM4g=";
-       }
-       .${stdenv.hostPlatform.system} or throwSystem;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531020`
+Commit: `659f26db42e3042ad2b63fed9a6a8f45318638a5`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- weblate
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.disposable-email-domains
+- python314Packages.disposable-email-domains
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.disposable-email-domains
+- python314Packages.disposable-email-domains
+- weblate
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.disposable-email-domains
+- python314Packages.disposable-email-domains
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.disposable-email-domains
+- python314Packages.disposable-email-domains
+
+---
+
+weblate
+<pre>ERROR weblate/trans/tests/test_widgets.py::WidgetsLanguageRenderTest::test_language_badge - django.db.utils.OperationalError: out of shared memory
+ERROR weblate/trans/tests/test_widgets.py::WidgetsLanguageRenderTest::test_multi_auto - django.db.utils.OperationalError: out of shared memory
+ERROR weblate/trans/tests/test_widgets.py::WidgetsLanguageRenderTest::test_multi_blue - django.db.utils.OperationalError: out of shared memory
+ERROR weblate/trans/tests/test_widgets.py::WidgetsLanguageRenderTest::test_multi_green - django.db.utils.OperationalError: out of shared memory
+ERROR weblate/trans/tests/test_widgets.py::WidgetsLanguageRenderTest::test_multi_red - django.db.utils.OperationalError: out of shared memory
+ERROR weblate/trans/tests/test_widgets.py::WidgetsLanguageRenderTest::test_open_graph - django.db.utils.OperationalError: out of shared memory
+ERROR weblate/trans/tests/test_widgets.py::WidgetsLanguageRenderTest::test_status_badge - django.db.utils.OperationalError: out of shared memory
+ERROR weblate/trans/tests/test_widgets.py::WidgetsLanguageRenderTest::test_svg_badge - django.db.utils.OperationalError: out of shared memory
+= 331 failed, 6431 passed, 662 skipped, 25 warnings, 52 errors in 259.26s (0:04:19) =
+stopping postgresql
+waiting for server to shut down....2026-06-12 13:25:52.654 UTC [4285] LOG:  received fast shutdown request
+2026-06-12 13:25:52.655 UTC [4285] LOG:  aborting any active transactions
+2026-06-12 13:25:52.656 UTC [4285] LOG:  background worker &quot;logical replication launcher&quot; (PID 4291) exited with exit code 1
+2026-06-12 13:25:52.918 UTC [4286] LOG:  checkpoint complete: wrote 827 buffers (5.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=169.234 s, sync=0.049 s, total=169.504 s; sync files=13566, longest=0.001 s, average=0.001 s; distance=540619 kB, estimate=540619 kB; lsn=0/4679E408, redo lsn=0/4300AB50
+2026-06-12 13:25:52.919 UTC [4286] LOG:  shutting down
+2026-06-12 13:25:52.919 UTC [4286] LOG:  checkpoint starting: shutdown immediate
+2026-06-12 13:25:53.183 UTC [4286] LOG:  checkpoint complete: wrote 3301 buffers (20.1%); 0 WAL file(s) added, 0 removed, 3 recycled; write=0.020 s, sync=0.243 s, total=0.264 s; sync files=1163, longest=0.001 s, average=0.001 s; distance=56910 kB, estimate=492248 kB; lsn=0/4679E480, redo lsn=0/4679E480
+2026-06-12 13:25:53.207 UTC [4285] LOG:  database system is shut down
+ done
+server stopped</pre>
