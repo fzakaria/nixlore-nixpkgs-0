@@ -1,28 +1,31 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tabby-agent: migrate to pnpm 11 and fetcherVersion 4
-Date: Fri, 12 Jun 2026 16:27:32 +0000
-Message-ID: <531047.rc3404777271@nixpkgs.nixlore.dev>
-In-Reply-To: <531047.rc3404679442@nixpkgs.nixlore.dev>
-References: <531047@nixpkgs.nixlore.dev> <531047.rc3404679442@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_skim:_4.0.0_=E2=86=92_4.7.0?=
+Date: Fri, 12 Jun 2026 16:27:34 +0000
+Message-ID: <530891.rc3404777437@nixpkgs.nixlore.dev>
+In-Reply-To: <530891.rc3401686783@nixpkgs.nixlore.dev>
+References: <530891@nixpkgs.nixlore.dev> <530891.rc3401686783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531047#discussion_r3404777271
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530891#discussion_r3404777437
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tabby-agent/package.nix b/pkgs/by-name/ta/tabby-agent/package.nix
-> @@ -65,10 +65,11 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/sk/skim/package.nix b/pkgs/by-name/sk/skim/package.nix
+> @@ -24,14 +24,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
 > [...]
->      homepage = "https://github.com/TabbyML/tabby";
-> -    changelog = "https://github.com/TabbyML/tabby/releases/tag/v${finalAttrs.version}";
-> +    changelog = "https://github.com/TabbyML/tabby/releases/tag/v${finalAttrs.src.tag}";
->      description = "Language server used to communicate with Tabby server";
->      mainProgram = "tabby-agent";
->      license = lib.licenses.asl20;
-> -    maintainers = [ ];
-> +    platforms = lib.platforms.linux;
+>      repo = "skim";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-1ckQ9ZWf4PWgRxE8jtQL7yuitPGvgebNJFPMWQ3xdrU=";
+> +    hash = "sha256-ek+h/MWxvUZKfUKSYL501+qqwFKHifopj2PicvnEr0Y=";
+>    };
+> 
+>    postPatch = ''
+>      sed -i -e "s|expand('<sfile>:h:h')|'$out'|" plugin/skim.vim
 
-It looks **really** similar, it's likely the reason
-I'll subscribe to the issue and re-check this PR once the issue is fixed :+1:
+Now changed to:
+```sh
+    substituteInPlace plugin/skim.vim \
+      --replace-fail "expand('<sfile>:h:h')" "'$out'"
+```
