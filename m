@@ -1,32 +1,60 @@
-From: "Armin Mahdilou" <Armin.Mahdilou@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alpaca-proxy: fix changelog
-Date: Fri, 12 Jun 2026 21:13:39 +0000
-Message-ID: <531154.patch.e513c288e0b1@nixpkgs.nixlore.dev>
-In-Reply-To: <531154@nixpkgs.nixlore.dev>
-References: <531154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plotnine: 0.15.5 -> 0.15.6
+Date: Fri, 12 Jun 2026 21:13:42 +0000
+Message-ID: <531066.c4695509909@nixpkgs.nixlore.dev>
+In-Reply-To: <531066@nixpkgs.nixlore.dev>
+References: <531066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531154/commits/e513c288e0b1b209d611eb09427bc2c38b6b3b3c
-X-GitHub-Login: 1nv0k32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531066#issuecomment-4695509909
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Armin Mahdilou <Armin.Mahdilou@gmail.com>
----
- pkgs/by-name/al/alpaca-proxy/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/alpaca-proxy/package.nix b/pkgs/by-name/al/alpaca-proxy/package.nix
-index 9db4f78d4720..959a64a7867e 100644
---- a/pkgs/by-name/al/alpaca-proxy/package.nix
-+++ b/pkgs/by-name/al/alpaca-proxy/package.nix
-@@ -30,7 +30,7 @@ buildGoModule (finalAttrs: {
-   meta = {
-     description = "HTTP forward proxy with PAC and NTLM authentication support";
-     homepage = "https://github.com/samuong/alpaca";
--    changelog = "https://github.com/samuong/alpaca/releases/tag/v${finalAttrs.src.rev}";
-+    changelog = "https://github.com/samuong/alpaca/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     maintainers = with lib.maintainers; [ _1nv0k32 ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531066`
+Commit: `e356cf3239b679a41cc0fc9423ee1a8e3056503c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- pyspread
+- python313Packages.bsuite
+- python313Packages.lida
+- python313Packages.plotnine
+- python313Packages.shimmy
+- python313Packages.vmas
+- python314Packages.bsuite
+- python314Packages.lida
+- python314Packages.plotnine
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- pyspread
+- python313Packages.bsuite
+- python313Packages.lida
+- python313Packages.plotnine
+- python313Packages.shimmy
+- python313Packages.vmas
+- python314Packages.bsuite
+- python314Packages.lida
+- python314Packages.plotnine
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.bsuite
+- python313Packages.plotnine
+- python314Packages.bsuite
+- python314Packages.plotnine
