@@ -1,71 +1,19 @@
-From: "Colin King" <colin@hakuj.in>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shen-sbcl: 41 -> 41.1
-Date: Fri, 12 Jun 2026 12:50:47 +0000
-Message-ID: <531028.patch.1264e5d45027@nixpkgs.nixlore.dev>
-In-Reply-To: <531028@nixpkgs.nixlore.dev>
-References: <531028@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_papra_26.4.0_=E2=86=92_26.5.0?=
+Date: Fri, 12 Jun 2026 12:51:36 +0000
+Message-ID: <530865.c4691413204@nixpkgs.nixlore.dev>
+In-Reply-To: <530865@nixpkgs.nixlore.dev>
+References: <530865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531028/commits/1264e5d45027a6f1e1a87a689c8dca95e0908485
-X-GitHub-Login: hakujin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530865#issuecomment-4691413204
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Like it says on the tin. Now supports installing concurrency, THORN, and
-Logic Lab libraries into the default image.
----
- pkgs/by-name/sh/shen-sbcl/package.nix | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+I will look into upgrading to pnpm11 while you're attempting to bump the package then. If you need some further help feel free to drop me a message or open your update attempt as a draft pr so we have somewhere to discuss :D
 
-diff --git a/pkgs/by-name/sh/shen-sbcl/package.nix b/pkgs/by-name/sh/shen-sbcl/package.nix
-index 605d5f17fe8f..35eaafd5ccc6 100644
---- a/pkgs/by-name/sh/shen-sbcl/package.nix
-+++ b/pkgs/by-name/sh/shen-sbcl/package.nix
-@@ -4,16 +4,20 @@
-   fetchzip,
-   sbcl,
-   installStandardLibrary ? true,
-+  installConcurrency ? true,
-+  installThorn ? true,
-+  installLogicLab ? true,
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "shen-sbcl";
--  version = "41";
-+  version = "41.1";
- 
-   src = fetchzip {
-     url = "https://www.shenlanguage.org/Download/S${finalAttrs.version}.zip";
--    hash = "sha256-uWGMET1zjGbI/+yM1zeMfhVYBgrGawafAEBBGXANXGE=";
-+    hash = "sha256-v/hlP23yfpkpFEDCTKYoxeMJbfR2qVF9LFUkqsFwo6g=";
-   };
- 
-+  sourceRoot = "${finalAttrs.src.name}/S41";
-   nativeBuildInputs = [ sbcl ];
-   dontStrip = true; # necessary to prevent runtime errors with sbcl
- 
-@@ -38,11 +42,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     substituteInPlace Primitives/globals.lsp \
-       --replace-fail '"2.0.0"' '(LISP-IMPLEMENTATION-VERSION)'
- 
--    # remove interactive prompt during image creation
--    substituteInPlace install.lsp \
--      --replace-fail '(Y-OR-N-P "Load Shen Standard Library? ")' '${
--        if installStandardLibrary then "T" else "NIL"
--      }'
-+    # remove interactive prompts during image creation
-+    # shen/tk requires further configuration and isn't supported by default
-+    substituteInPlace Lib/install.shen \
-+      --replace-fail '(y-or-n? "install standard library?")' '${
-+        if installStandardLibrary then "true" else "false"
-+      }' \
-+      --replace-fail '(y-or-n? "install concurrency? (required for Shen/tk)")' '${
-+        if installConcurrency then "true" else "false"
-+      }' \
-+      --replace-fail '(y-or-n? "install Shen/tk + IDE?")' 'false' \
-+      --replace-fail '(y-or-n? "install THORN?")' '${if installThorn then "true" else "false"}' \
-+      --replace-fail '(y-or-n? "install Logic Lab?")' '${if installLogicLab then "true" else "false"}'
-   '';
- 
-   meta = {
+> By the way [@MiniHarinn](https://github.com/MiniHarinn) any idea why https://github.com/NixOS/nixpkgs/pull/507696/changes#diff-bc9bb7ef22534ad63277945fab454f93390891f103e5ca8f6c98d6fd447e3786R96 didn't notify us of 26.4.1 and 26.4.2?
+
+I guess something is broken when r-ryantm attempt to update our package at 26.4.1 and by the time 26.4.2 arrive its already broken with `sharp/node-addon-api` issue: https://nixpkgs-update-logs.nix-community.org/papra/2026-05-23.log
