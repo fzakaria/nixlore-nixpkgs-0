@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/syncthing: fix defaults config and use PATCH for settings
-Date: Fri, 12 Jun 2026 10:33:22 +0000
-Message-ID: <529449.c4690278080@nixpkgs.nixlore.dev>
-In-Reply-To: <529449@nixpkgs.nixlore.dev>
-References: <529449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rasm: modernize
+Date: Fri, 12 Jun 2026 10:40:04 +0000
+Message-ID: <529402.r4484844975@nixpkgs.nixlore.dev>
+In-Reply-To: <529402@nixpkgs.nixlore.dev>
+References: <529402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529449#issuecomment-4690278080
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529402#pullrequestreview-4484844975
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exactly.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
