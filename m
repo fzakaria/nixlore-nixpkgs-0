@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] fractal: 13 -> 14
-Date: Fri, 12 Jun 2026 18:18:56 +0000
-Message-ID: <531082.merged.1781288336@nixpkgs.nixlore.dev>
-In-Reply-To: <531082@nixpkgs.nixlore.dev>
-References: <531082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] plocate: Fix the package license
+Date: Fri, 12 Jun 2026 18:20:06 +0000
+Message-ID: <531087.merged.1781288406@nixpkgs.nixlore.dev>
+In-Reply-To: <531087@nixpkgs.nixlore.dev>
+References: <531087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531082
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531087
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a05555936c047965bb5a0051f586e9fffce32dc3.
+Merged into release-25.11 as d7feec545c061f18424b970eb51b9a7dda20c48b.
