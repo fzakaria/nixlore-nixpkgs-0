@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-26.05] util-linux: 2.42 -> 2.42.1
-Date: Thu, 11 Jun 2026 20:45:50 +0000
-Message-ID: <526976.c4684909600@nixpkgs.nixlore.dev>
-In-Reply-To: <526976@nixpkgs.nixlore.dev>
-References: <526976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman-desktop: disable pnpm auto-bump & derive `.desktop` entry
+Date: Fri, 12 Jun 2026 07:51:24 +0000
+Message-ID: <527041.c4688858954@nixpkgs.nixlore.dev>
+In-Reply-To: <527041@nixpkgs.nixlore.dev>
+References: <527041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526976#issuecomment-4684909600
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527041#issuecomment-4688858954
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+What happened with merge bot here? 🤔
